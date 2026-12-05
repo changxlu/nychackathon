@@ -1,0 +1,39 @@
+{
+  "local_branch": "a/scissors-current-geometry",
+  "branch_base_at_receipt": "69a88454e6630834cf513e58108196971e801721",
+  "case_analysis_pin": "459f0895a377e6a042e22318d7dc1ab4e6e5bc86",
+  "relevant_paths_unchanged_to_branch_base": [
+    "assets/case_001",
+    "assets/case_004",
+    "assets/instruments/grasper",
+    "assets/instruments/TOOL_SPEC.md",
+    "assets/instruments/optional-visuals/laparoscopic-instrument-finishes-v1.zip",
+    "pipeline/model_cystic.py",
+    "unity/Assets/Scripts/Runtime/Chole/TubeModel.cs"
+  ],
+  "original_historical_anatomy": "ffee2b904f1d0d367354ca3eb38b1cf09a3a2db8",
+  "archived_pr139_head": "d44d9b2c31fcc0b1abb7d7878572e3f41baaa367",
+  "generator_input_archive_sha256": "63baf56ec3fa0006cc2aeda3c01debf844698830dd73d28e3f08801ee4c17fc2",
+  "archive_member_sha256": "4812e4c4188a995e56b363a306f0e6b9619139a0438bdf93d0f8eee9499e6a88",
+  "binary_hash_check": [
+    {
+      "path": "scissors.glb",
+      "bytes": 168588,
+      "sha256": "cb07db253de5092560ab8da08990a166f0a64d0ca382c1f09224e939a725f6c1",
+      "independent_clean_out_rebuild_equal": true
+    },
+    {
+      "path": "companion/proxy_reference.glb",
+      "bytes": 61160,
+      "sha256": "174b9f325c1e050aef0eed17f6b6153fd1c7cf5d9f429cdeec8ffefbee60dec7",
+      "independent_clean_out_rebuild_equal": true
+    }
+  ],
+  "validator": "Khronos 2.0.0-dev.3.10: zero errors, warnings, infos and hints on both",
+  "loose_frames_sha256": "10889fa484fd5637e83dd156f0b3abd735ac56363624e980e8e88f81d6faf0c2",
+  "loose_physics_profile_sha256": "ccf91849124533e1b9492caa5f259bc95c06825526721c5229e61353f0e32852",
+  "current_fitted_finite_results": "4/4 positive; min +0.22008575 mm",
+  "diagnostic_3D_results": "5/12 fixed delta-sign \u00d7 jaw pose examples intersected the artery; no general path guarantee",
+  "unity_status": "not imported, bound, playtested or scored; no runtime/clinical acceptance",
+  "remote_status": "Snapshot of offline verification before publication. See the draft PR for live branch status. Remote LFS and Unity verification remain outstanding."
+}
