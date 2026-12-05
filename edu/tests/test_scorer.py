@@ -13,10 +13,10 @@ from edu.tools import make_fake_session
 REPO = Path(__file__).resolve().parents[2]
 PEG_TASK = REPO / "contracts" / "tasks" / "fls_peg_transfer.json"
 OVERLAY = REPO / "edu" / "fixtures" / "fake_peg.overlay.jsonl"
-FIXTURE_ASSETS = REPO / "edu" / "fixtures" / "assets"  # holds the placeholder case_000
+FIXTURE_ASSETS = REPO / "edu" / "fixtures" / "assets"  # holds the placeholder case_999
 
 HEADER = {"schema_version": 1, "session_id": "s_t", "user_id": "u_t", "task_id": "fls_peg_transfer",
-          "case_id": None, "mode": "practice"}
+          "case_id": "case_000", "mode": "practice"}
 # A minimal complete attempt: 40 s, both steps done, no drops.
 COMPLETE = [
     {"t": 0.0, "event": "task_start"},
@@ -144,12 +144,12 @@ class FailLoudly(ScorerCase):
         self.assertIn(text, str(caught.exception))
 
     def test_unknown_structure_in_contact(self):
-        self.assertRejected(COMPLETE + [pose(1.0, contact="cystic_ductt")], "cystic_ductt", case_id="case_000")
+        self.assertRejected(COMPLETE + [pose(1.0, contact="cystic_ductt")], "cystic_ductt", case_id="case_999")
 
     def test_structure_from_the_case_manifest_is_accepted(self):
         result = self.score(COMPLETE + [pose(1.0, contact="cystic_duct"),
                                         {"t": 1.1, "event": "critical_contact:cystic_duct", "tool": "hook"}],
-                            case_id="case_000")
+                            case_id="case_999")
         self.assertEqual(result["metrics"]["critical_contacts"], 1)
 
     def test_structure_is_unknown_without_its_case(self):
@@ -178,10 +178,13 @@ class FailLoudly(ScorerCase):
                 score_file(self.write(COMPLETE, schema_version=bad), load_task(PEG_TASK))
 
     def test_case_that_does_not_exist(self):
-        self.assertRejected(COMPLETE, "no manifest for case", case_id="case_999")
+        self.assertRejected(COMPLETE, "no manifest for case", case_id="case_404")
 
     def test_case_id_cannot_point_outside_the_assets_folder(self):
-        self.assertRejected(COMPLETE, "is not a case ID", case_id="../assets/case_000")
+        self.assertRejected(COMPLETE, "is not a case ID", case_id="../assets/case_999")
+
+    def test_null_case_id_is_rejected(self):
+        self.assertRejected(COMPLETE, "is not a case ID", case_id=None)
 
     def test_bad_rot_jaw_and_quiz_choice_are_rejected(self):
         self.assertRejected(COMPLETE + [pose(1.0, rot="nope")], "'rot'")
