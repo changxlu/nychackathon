@@ -1,4 +1,5 @@
-"""Add rough teaching models of the cystic duct and cystic artery to a case bundle.
+"""Add rough teaching models of the cystic duct, cystic artery and the bile duct and
+right hepatic artery they branch from to a case bundle.
 
 TotalSegmentator does not label these structures, so they are not reconstructed from
 the scan. Each is a curved tube placed from the case's own anatomy: it starts at the
@@ -21,6 +22,7 @@ import nibabel as nib
 import numpy as np
 import trimesh
 from scipy import ndimage
+from scipy.interpolate import PchipInterpolator
 from scipy.spatial import cKDTree
 
 from build_case import export_glb
@@ -28,13 +30,19 @@ from build_case import export_glb
 GALLBLADDER, LIVER, PORTAL_VEIN = 4, 5, 64
 # id, tissue, radius in meters
 TUBES = (("cystic_duct", "duct", 0.002), ("cystic_artery", "vessel", 0.00125),
-         ("common_bile_duct", "duct", 0.003))
+         ("common_bile_duct", "duct", 0.003), ("common_hepatic_duct", "duct", 0.003),
+         ("right_hepatic_artery", "vessel", 0.00175))
 TRUNK_RADIUS_MM = 5
 BILE_DUCT_OFFSET_M = 0.014
 # Distances along the portal vein, measured from the point level with the gallbladder neck.
 JUNCTION_BELOW_NECK_M = 0.015
 ARTERY_ABOVE_JUNCTION_M = 0.020
 BILE_DUCT_BELOW_M, BILE_DUCT_ABOVE_M = 0.050, 0.012
+# The right hepatic artery is shown from where it comes out behind the hepatic duct, one of
+# these distances below the cystic artery's origin, to this far past it toward the liver.
+# It keeps the last distance from the walls of the ducts.
+HEPATIC_ARTERY_BEFORE_M, HEPATIC_ARTERY_AFTER_M = (0.010, 0.008, 0.006, 0.004), 0.014
+HEPATIC_ARTERY_CLEAR_M = 0.001
 SIDES, SEGMENTS = 12, 24
 # The grasper jaw is 4.4 mm wide; one closure must be able to hold the duct or the artery alone.
 MIN_WALL_GAP_M = 0.0045
@@ -115,6 +123,26 @@ def clip_room(duct, bile, gallbladder):
     return np.linalg.norm(np.diff(fine, axis=0), axis=1)[free[:-1] & free[1:]].sum()
 
 
+def hepatic_artery(paths, branch, beside, front, hilumward):
+    """Right hepatic artery through the cystic artery's origin, clear of both ducts."""
+    radius = TUBES[4][2]
+    onward = branch + (beside + hilumward) * HEPATIC_ARTERY_AFTER_M / 2 ** 0.5
+    # Start as far below the branch and as far behind the hepatic duct as leaves room.
+    for before, round_back in ((before, round_back) for before in HEPATIC_ARTERY_BEFORE_M
+                               for round_back in (2, 1, 0.5, 0)):
+        out = beside - round_back * front
+        start = (branch - beside * 0.007 - hilumward * before
+                 + out / np.linalg.norm(out) * (TUBES[3][2] + radius + 2 * HEPATIC_ARTERY_CLEAR_M))
+        knots = np.array([start, branch, onward])
+        along = np.concatenate([[0], np.linalg.norm(np.diff(knots, axis=0), axis=1).cumsum()])
+        # Monotone between knots, so the curve does not swing back toward the duct.
+        path = PchipInterpolator(along, knots)(np.linspace(0, along[-1], SEGMENTS + 1))
+        if all(np.linalg.norm(path[:, None] - paths[name][None], axis=2).min() - radius - other
+               >= HEPATIC_ARTERY_CLEAR_M for name, _, other in TUBES[:1] + TUBES[2:4]):
+            return path
+    raise ValueError("No right hepatic artery course clears the ducts")
+
+
 def tube_paths(mask_path, case_dir):
     """Centreline of each tube in case space, gallbladder end first for the duct and artery."""
     image = nib.as_closest_canonical(nib.load(mask_path))
@@ -187,6 +215,13 @@ def tube_paths(mask_path, case_dir):
                      "common_bile_duct": bile}
             if (wall_gap(paths) >= MIN_WALL_GAP_M
                     and not liver.contains(paths["cystic_artery"]).any()):
+                # Above the cystic duct's junction the bile duct is the common hepatic duct.
+                paths["common_bile_duct"] = np.linspace(bile[0], duct[-1], SEGMENTS + 1)
+                paths["common_hepatic_duct"] = np.linspace(duct[-1], bile[-1], SEGMENTS + 1)
+                # The right hepatic artery comes out from behind the hepatic duct, gives off
+                # the cystic artery and runs on toward the right lobe.
+                paths["right_hepatic_artery"] = hepatic_artery(
+                    paths, artery_origin, beside / np.linalg.norm(beside), front, hilumward)
                 return paths
     raise ValueError("No artery course leaves a jaw-wide gap to the cystic duct outside the liver")
 
