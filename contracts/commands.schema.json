@@ -1,0 +1,92 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "contracts/commands.schema.json",
+  "title": "Contract 4: one command (C to B) or one task_launch reply (B to C), schema_version 1",
+  "description": "Machine-readable form of AGENTS.md section 3, Contract 4. Every message is one JSON object in one text frame on ws://localhost:8765. Commands go from C to B. The task_launch reply goes from B to C on the socket only: it is not telemetry, carries no `t`, and is never written to sessions/<session_id>.jsonl. The B-to-C events overlay_answer, talk_start and talk_end are telemetry lines and live in contracts/telemetry.schema.json. Owner: C.",
+  "oneOf": [
+    { "$ref": "#/$defs/overlay_show" },
+    { "$ref": "#/$defs/overlay_clear" },
+    { "$ref": "#/$defs/task_launch" },
+    { "$ref": "#/$defs/task_launch_reply" }
+  ],
+  "$defs": {
+    "task_id": { "enum": ["fls_peg_transfer", "fls_pattern_cut", "chole_cvs"] },
+    "case_id": {
+      "description": "case_000 for box-trainer tasks with no anatomy.",
+      "type": "string",
+      "pattern": "^case_[0-9]{3,}$"
+    },
+    "mode": { "enum": ["practice", "assessed"] },
+    "user_id": { "type": "string", "pattern": "^[A-Za-z0-9_-]{1,40}$" },
+    "structure_id": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" },
+    "overlay_show": {
+      "type": "object",
+      "required": ["cmd", "id", "kind", "text"],
+      "properties": {
+        "cmd": { "const": "overlay_show" },
+        "id": { "type": "string", "minLength": 1 },
+        "kind": { "enum": ["quiz", "hint", "label", "caption"] },
+        "text": { "type": "string", "minLength": 1 },
+        "options": { "description": "Answer choices, on a quiz only.", "type": "array", "items": { "type": "string", "minLength": 1 }, "minItems": 2 },
+        "anchor": { "description": "Structure to pin the card near, or null for a screen corner.", "oneOf": [ { "$ref": "#/$defs/structure_id" }, { "type": "null" } ] },
+        "highlight": { "description": "Structures to outline.", "type": "array", "items": { "$ref": "#/$defs/structure_id" } },
+        "ttl_s": { "description": "Seconds the card stays up.", "type": "number", "exclusiveMinimum": 0 },
+        "pause": { "description": "True pauses physics while the card is up. Absent or false: the task keeps running.", "type": "boolean" }
+      },
+      "if": { "properties": { "kind": { "const": "quiz" } } },
+      "then": { "required": ["cmd", "id", "kind", "text", "options"] }
+    },
+    "overlay_clear": {
+      "type": "object",
+      "required": ["cmd", "id"],
+      "additionalProperties": false,
+      "properties": {
+        "cmd": { "const": "overlay_clear" },
+        "id": { "type": "string", "minLength": 1 }
+      }
+    },
+    "task_launch": {
+      "description": "Start a task from the web app. B loads the task and case and writes these four values into the session header.",
+      "type": "object",
+      "required": ["cmd", "task_id", "case_id", "mode", "user_id"],
+      "additionalProperties": false,
+      "properties": {
+        "cmd": { "const": "task_launch" },
+        "task_id": { "$ref": "#/$defs/task_id" },
+        "case_id": { "$ref": "#/$defs/case_id" },
+        "mode": { "$ref": "#/$defs/mode" },
+        "user_id": { "$ref": "#/$defs/user_id" }
+      }
+    },
+    "task_launch_reply": {
+      "description": "B's answer to one task_launch, sent at once, before the session header. B echoes the four values it received so C can match the reply to its request. Accepted: B is loading that task and case. Refused: B changed nothing.",
+      "type": "object",
+      "required": ["reply", "accepted"],
+      "additionalProperties": false,
+      "properties": {
+        "reply": { "const": "task_launch" },
+        "accepted": { "type": "boolean" },
+        "reason": {
+          "description": "Why B refused. task_running: a task is in progress. unknown_task: B cannot run this task_id. unknown_case: B cannot load this case_id. bad_request: a value is missing or malformed.",
+          "enum": ["task_running", "unknown_task", "unknown_case", "bad_request"]
+        },
+        "task_id": {},
+        "case_id": {},
+        "mode": {},
+        "user_id": {}
+      },
+      "if": { "properties": { "accepted": { "const": true } } },
+      "then": {
+        "required": ["reply", "accepted", "task_id", "case_id", "mode", "user_id"],
+        "properties": {
+          "reason": false,
+          "task_id": { "$ref": "#/$defs/task_id" },
+          "case_id": { "$ref": "#/$defs/case_id" },
+          "mode": { "$ref": "#/$defs/mode" },
+          "user_id": { "$ref": "#/$defs/user_id" }
+        }
+      },
+      "else": { "required": ["reply", "accepted", "reason"] }
+    }
+  }
+}
