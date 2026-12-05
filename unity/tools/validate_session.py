@@ -37,7 +37,8 @@ DEFAULT_CONTRACTS = Path(__file__).resolve().parents[2] / "contracts"
 
 # Fallback structure IDs for `contact` and <event>:<structure_id>, used only when there is no
 # --manifest and no <contracts>/ids.json. Keep equal to contracts/ids.json. Extend with --ids.
-STRUCTURE_IDS = {"liver", "gallbladder", "cystic_duct", "cystic_artery", "common_bile_duct"}
+STRUCTURE_IDS = {"liver", "gallbladder", "cystic_duct", "cystic_artery", "common_bile_duct",
+                 "stomach", "colon", "duodenum", "pancreas", "portal_vein_and_splenic_vein"}
 
 # AGENTS.md 2.3. <contracts>/ids.json may add more under an optional "tools" list.
 TOOL_IDS = {"grasper_L", "grasper_R", "scissors", "clip_applier", "hook"}

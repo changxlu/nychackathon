@@ -68,7 +68,7 @@ namespace SurgSim.Core
 
         /// <summary>
         /// Closed-list check. Fixed events must match exactly; parameterised events need a
-        /// known prefix followed by a non-empty identifier of [A-Za-z0-9_].
+        /// known prefix followed by an identifier shaped ^[a-z][a-z0-9_]*$ (contracts/telemetry.schema.json).
         /// </summary>
         public static bool IsValidEvent(string evt)
         {
@@ -93,10 +93,13 @@ namespace SurgSim.Core
         {
             if (!evt.StartsWith(prefix, System.StringComparison.Ordinal)) return false;
             if (evt.Length == prefix.Length) return false;
-            for (int i = prefix.Length; i < evt.Length; i++)
+            // Lowercase letter first, then lowercase letters, digits or underscores: the schema's ID shape.
+            char first = evt[prefix.Length];
+            if (first < 'a' || first > 'z') return false;
+            for (int i = prefix.Length + 1; i < evt.Length; i++)
             {
                 char c = evt[i];
-                bool ok = (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') || (c >= '0' && c <= '9') || c == '_';
+                bool ok = (c >= 'a' && c <= 'z') || (c >= '0' && c <= '9') || c == '_';
                 if (!ok) return false;
             }
             return true;
