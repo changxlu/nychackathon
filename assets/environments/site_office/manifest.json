@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "site_id": "site_office",
+  "mesh": "environment.glb",
+  "source": "Modeled from 4 team phone photos of the demo office; walls not photographed, ceiling and room size are inferred",
+  "license": "Team photos of the demo office; hackathon demo use only, do not redistribute",
+  "credit": null,
+  "kind": "modeled",
+  "scale_verified": false,
+  "size_m": [
+    9.0,
+    2.8,
+    8.0
+  ],
+  "triangles": 274
+}
