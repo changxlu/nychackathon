@@ -214,6 +214,7 @@ python pipeline/build_case.py MASK.nii.gz OUTPUT/case_901 --source "dataset and 
 ```
 
 - Public de-identified scans only (AGENTS.md 2.8). The script rebuilds the NIfTI header locally, so only voxels and the affine are uploaded.
-- The default is a T4 GPU, which needs a payment method on the Modal account. `SEGMENT_GPU= modal run ... --fast` runs the 3 mm model on CPU instead.
-- Checked on CPU with `--fast` on s0306 (case_001's scan): 48 s; Dice against the dataset mask 0.97 liver, 0.93 gallbladder, 0.92 stomach, 0.76 pancreas; `build_case.py` built a bundle from it. The GPU path and the full-resolution model are untested.
+- Runs on CPU (16 cores) by default, because Modal credits without a payment method do not allow GPUs. `--fast` uses the 3 mm model. `SEGMENT_GPU=T4 modal run ...` uses a GPU once the account has a payment method; that path is untested.
+- Checked on s0306 (case_001's scan), Dice against the dataset mask. Full resolution, 4 min 26 s: 0.99 liver, 0.97 gallbladder, 0.96 stomach, 0.86 pancreas. `--fast`, 48 s: 0.97, 0.93, 0.92, 0.76. s0306 is from TotalSegmentator's own dataset, so a new scan will likely score lower. `build_case.py` built a bundle from the `--fast` mask.
+- The scan must be in millimeters and the output must be named `*.nii.gz`.
 - Not wired to the upload viewer. A local service can call the deployed function with `modal.Function.from_name("surgsim-segment", "segment")` after `modal deploy pipeline/segment_modal.py`, which keeps the Modal token on the PC.

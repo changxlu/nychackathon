@@ -2,7 +2,8 @@
 
     modal run pipeline/segment_modal.py --ct CT.nii.gz --out MASK.nii.gz
 
-SEGMENT_GPU= (empty) runs on CPU, for a Modal account with no payment method; add --fast.
+Runs on CPU, which Modal credits cover without a payment method; --fast uses the 3 mm model.
+SEGMENT_GPU=T4 runs on that GPU instead, which needs a payment method on the Modal account.
 
 The mask uses TotalSegmentator's `total` label values, which build_case.py reads.
 Public de-identified scans only (AGENTS.md 2.8). Only voxels and the affine leave this
@@ -32,11 +33,15 @@ def bare_nifti(path):
     scan = nib.load(path)
     if len(scan.shape) != 3:
         raise ValueError("Expected a single 3D volume")
-    clean = nib.Nifti1Image(np.asanyarray(scan.dataobj).astype(np.int16), scan.affine)
+    units = scan.header.get_xyzt_units()[0]
+    if units not in ("mm", "unknown"):
+        raise ValueError(f"Expected affine distances in millimeters, got {units}")
+    voxels = np.clip(np.rint(np.asanyarray(scan.dataobj)), -32768, 32767).astype(np.int16)
+    clean = nib.Nifti1Image(voxels, scan.affine)
     return gzip.compress(clean.to_bytes(), compresslevel=1)
 
 
-@app.function(image=image, gpu=os.environ.get("SEGMENT_GPU", "T4") or None, cpu=8, memory=16384, timeout=1800)
+@app.function(image=image, gpu=os.environ.get("SEGMENT_GPU") or None, cpu=16, memory=32768, timeout=3600)
 def segment(ct_gz: bytes, fast: bool = False) -> bytes:
     import tempfile
 
@@ -54,6 +59,8 @@ def segment(ct_gz: bytes, fast: bool = False) -> bytes:
 
 @app.local_entrypoint()
 def main(ct: str, out: str, fast: bool = False):
+    if not out.endswith(".nii.gz"):
+        raise ValueError("The mask is gzip-compressed: name the output *.nii.gz")
     if Path(out).exists():
         raise FileExistsError(f"Choose a new output file: {out}")
     Path(out).write_bytes(segment.remote(bare_nifti(ct), fast))
