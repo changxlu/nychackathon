@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "id": "example_site_cholecystectomy",
+  "title": "Laparoscopic cholecystectomy (example site program)",
+  "extends": "laparoscopic_cholecystectomy",
+  "requirements": [
+    {
+      "task_id": "chole_cvs",
+      "mode": "assessed",
+      "consecutive_passes": 2,
+      "source": "Example site policy. Replace this text with the program's own written requirement."
+    }
+  ]
+}

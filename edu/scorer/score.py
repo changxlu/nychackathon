@@ -85,6 +85,87 @@ def load_task(path: Path) -> dict:
     return task
 
 
+RULE_KINDS = ("step_before_events", "events_only_on")
+
+
+def load_rubric(path, task=None) -> dict:
+    """A task's rubric: sourced rules beyond the numeric limits, plus coaching
+    tips. Rubrics are C's data (edu/data/rubrics/<task_id>.json), so a program
+    can adjust one without touching the Contract 3 task file. No file: no rules.
+
+    A rubric that is present but wrong stops the run instead of silently not
+    applying (AGENTS.md 4.9). With `task` given, the rubric must name that task
+    and its rule steps must be steps of that task.
+    """
+    path = Path(path)
+    if not path.exists():
+        return {"rules": [], "coaching": {}}
+    if not path.is_file():
+        raise ScoringError(f"rubric {path}: not a file")
+    rubric = _read_json(path, "rubric")
+    if not isinstance(rubric, dict) or not _is_version(rubric.get("schema_version")):
+        raise ScoringError(f"rubric {path}: expected an object with schema_version {SCHEMA_VERSION}")
+    if task is not None and rubric.get("task_id") != task.get("task_id"):
+        raise ScoringError(f"rubric {path}: is for task {rubric.get('task_id')!r}, not {task.get('task_id')!r}")
+    rules = rubric.get("rules", [])
+    if not isinstance(rules, list):
+        raise ScoringError(f"rubric {path}: 'rules' must be a list")
+    seen = set()
+    for rule in rules:
+        if not isinstance(rule, dict) or not isinstance(rule.get("id"), str) or rule.get("kind") not in RULE_KINDS:
+            raise ScoringError(f"rubric {path}: each rule needs a text 'id' and a 'kind' in {RULE_KINDS}")
+        if rule["id"] in seen:
+            raise ScoringError(f"rubric {path}: rule ID {rule['id']!r} is used twice")
+        seen.add(rule["id"])
+        events = rule.get("events")
+        if not isinstance(rule.get("text"), str) or not isinstance(events, list) or not events:
+            raise ScoringError(f"rubric {path}: rule {rule['id']} needs 'text' and a list of 'events'")
+        unknown = [e for e in events if not isinstance(e, str) or e not in STRUCTURE_EVENTS]
+        if unknown:
+            raise ScoringError(f"rubric {path}: rule {rule['id']} names events {unknown!r}; "
+                               f"expected names from {sorted(STRUCTURE_EVENTS)}")
+        if rule["kind"] == "step_before_events":
+            if not isinstance(rule.get("step"), str):
+                raise ScoringError(f"rubric {path}: rule {rule['id']} needs a 'step'")
+            if task is not None and rule["step"] not in task.get("steps", []):
+                raise ScoringError(f"rubric {path}: rule {rule['id']} names step {rule['step']!r}, "
+                                   f"which is not a step of {task.get('task_id')}")
+        if rule["kind"] == "events_only_on":
+            structures = rule.get("structures")
+            if (not isinstance(structures, list) or not structures
+                    or not all(isinstance(sid, str) and PLAIN_ID.fullmatch(sid) for sid in structures)):
+                raise ScoringError(f"rubric {path}: rule {rule['id']} needs 'structures', a list of structure IDs")
+    if not isinstance(rubric.get("coaching", {}), dict):
+        raise ScoringError(f"rubric {path}: 'coaching' must be an object")
+    return {"rules": rules, "coaching": rubric.get("coaching", {})}
+
+
+def rule_results(rubric: dict, events: list) -> list:
+    """Judge each sourced rubric rule against the events inside the task window.
+
+    `events` is a list of (t, name, arg). Returns one dict per rule with
+    `broken` True, False, or None when the rule names no source and is skipped.
+    """
+    results = []
+    for rule in rubric.get("rules", []):
+        result = {"id": rule["id"], "text": rule["text"], "source": rule.get("source"), "broken": None, "at": None,
+                  "tested": False}
+        if not _has_source(rule):
+            results.append(result)
+            continue
+        watched = [(t, name, arg) for t, name, arg in events if name in rule["events"]]
+        if rule["kind"] == "step_before_events":
+            done = [t for t, name, arg in events if name == STEP_EVENT and arg == rule["step"]]
+            early = [t for t, _, _ in watched if not done or t < done[0]]
+        else:
+            early = [t for t, _, arg in watched if arg not in rule["structures"]]
+        result["broken"] = bool(early)
+        result["tested"] = bool(watched)
+        result["at"] = min(early) if early else None
+        results.append(result)
+    return results
+
+
 def load_known_ids(case_id, assets_dir: Path, contracts_dir: Path):
     """Return (structure_ids, tool_ids) valid for a session on this case.
 
@@ -219,8 +300,9 @@ class SessionScorer:
     WebSocket, so the live path and the replay path cannot disagree.
     """
 
-    def __init__(self, task: dict, structure_ids=(), tool_ids=TOOL_IDS):
+    def __init__(self, task: dict, structure_ids=(), tool_ids=TOOL_IDS, rubric=None):
         self.task = task
+        self.rubric = rubric or {"rules": [], "coaching": {}}
         self.steps = list(task["steps"])
         self.structure_ids = set(structure_ids)
         self.tool_ids = set(tool_ids)
@@ -375,29 +457,40 @@ class SessionScorer:
             metrics[name] = round(raw[name], decimals) if decimals else int(raw[name])
 
         checks = []
-        for name, spec in self.task["metrics"].items():
-            label, unit, decimals = METRICS[name]
-            value = metrics[name]
-            limits = [(kind, spec[kind]) for kind in ("target", "max") if kind in spec]
-            if limits and not _has_source(spec):
+        for row in metric_rows(self.task, metrics):
+            name, label, unit, decimals = row["id"], row["label"], row["unit"], row["decimals"]
+            shown = row["display"]
+            if row["unsourced"]:
                 flags.append(f"unsourced_target:{name}")
-                limits = []
+            limits = [(kind, row[kind], row[f"{kind}_met"]) for kind in ("target", "max") if row[kind] is not None]
             if not limits:
-                feedback.append(f"{label}: {_fmt(value, decimals)}{unit} (no published target, so no pass line).")
+                feedback.append(f"{label}: {shown}{unit} (no published target, so no pass line).")
                 continue
-            for kind, limit in limits:
-                met = value <= limit
+            for kind, limit, met in limits:
                 checks.append(met)
                 if kind == "max" and not met:
                     flags.append(f"over_max:{name}")
                 if kind == "target" or len(limits) == 1 or not met:
-                    shown = _fmt(value, decimals)
                     bound = f"{limit:g}{unit} target" if kind == "target" else f"limit of {limit:g}{unit}"
                     if met:
                         feedback.append(f"{label}: {shown}{unit}, within the {bound}.")
                     else:
-                        over = _fmt(round(value - limit, decimals), decimals)
+                        over = _fmt(round(row["value"] - limit, decimals), decimals)
                         feedback.append(f"{label}: {shown}{unit}, {over}{unit} over the {bound}.")
+
+        # Sourced rubric rules count toward the verdict exactly like sourced limits.
+        for rule in rule_results(self.rubric, [(t, name, arg) for t, name, arg, _ in in_window]):
+            if rule["broken"] is None:
+                flags.append(f"unsourced_rule:{rule['id']}")
+                continue
+            checks.append(not rule["broken"])
+            if rule["broken"]:
+                flags.append(f"rule_broken:{rule['id']}")
+                feedback.append(f"Rule not followed at {_fmt(round(rule['at'], 2), 2)} s: {rule['text']}")
+            elif rule["tested"]:
+                feedback.append(f"Rule followed: {rule['text']}")
+            else:
+                feedback.append(f"Rule not put to the test (no clip or cut recorded): {rule['text']}")
 
         if not complete:
             passed = False
@@ -464,17 +557,12 @@ class SessionScorer:
             elif log_session != self.header["session_id"]:
                 raise ScoringError(f"overlay log is for session {log_session!r}, "
                                    f"not {self.header['session_id']!r}")
-            # Cards shown outside the task window are not part of the attempt.
-            commands = [cmd for cmd in commands if "t" not in cmd or t0 <= cmd["t"] <= t1]
+            commands = cards_in_window(commands, t0, t1)
             hints = sum(1 for cmd in commands if cmd["kind"] == "hint")
-            key = {cmd["id"]: cmd["answer"] for cmd in commands if cmd["kind"] == "quiz"}
-            first_choice = {}
-            for answer in answers:
-                if answer["id"] not in key:
-                    flags.append(f"overlay_answer_unknown_id:{answer['id']}")
-                else:
-                    first_choice.setdefault(answer["id"], answer["choice"])
-            quiz = {"asked": len(key), "correct": sum(1 for qid, choice in first_choice.items() if choice == key[qid])}
+            marks = quiz_marks(answers, commands)
+            flags.extend(f"overlay_answer_unknown_id:{mark['id']}" for mark in marks if not mark["known"])
+            quiz = {"asked": sum(1 for cmd in commands if cmd["kind"] == "quiz"),
+                    "correct": sum(1 for mark in marks if mark["counted"] and mark["correct"])}
 
         if mode == "assessed":
             # Contract 4: no hints and no quiz cards in assessed mode. Questions
@@ -489,6 +577,57 @@ class SessionScorer:
         if quiz["asked"] and quiz["correct"] is not None:
             feedback.append(f"Quiz: {quiz['correct']} of {quiz['asked']} correct.")
         return assists, quiz
+
+
+def cards_in_window(commands: list, t0: float, t1: float) -> list:
+    """Cards shown outside the task window are not part of the attempt."""
+    return [cmd for cmd in commands if "t" not in cmd or t0 <= cmd["t"] <= t1]
+
+
+def quiz_marks(answers: list, commands: list) -> list:
+    """Mark each recorded `overlay_answer` against the cards C showed.
+
+    The one place a quiz answer is marked. Only the first answer to a card
+    counts toward the score; later ones are marked but not counted.
+    """
+    cards = {cmd["id"]: cmd for cmd in commands if cmd["kind"] == "quiz"}
+    seen, marks = set(), []
+    for answer in answers:
+        card = cards.get(answer["id"])
+        if card is None:
+            marks.append({"id": answer["id"], "known": False, "counted": False, "correct": None})
+            continue
+        marks.append({"id": answer["id"], "known": True, "counted": answer["id"] not in seen,
+                      "correct": answer["choice"] == card["answer"], "choice": answer["choice"],
+                      "text": card.get("text"), "options": card.get("options"), "answer": card["answer"]})
+        seen.add(answer["id"])
+    return marks
+
+
+def metric_rows(task: dict, metrics: dict) -> list:
+    """Each metric of a task beside its sourced limits and whether it met them.
+
+    The one place a metric is compared with a target. The scorer's pass
+    decision and any screen that shows "met" or "not met" both read this, so
+    they cannot disagree. A limit without a source is dropped (AGENTS.md 2.6).
+    """
+    rows = []
+    for name, spec in task["metrics"].items():
+        if name not in metrics:
+            continue
+        label, unit, decimals = METRICS[name]
+        value = metrics[name]
+        sourced = _has_source(spec)
+        has_limit = "target" in spec or "max" in spec
+        row = {"id": name, "label": label, "unit": unit, "decimals": decimals, "value": value,
+               "display": _fmt(value, decimals), "source": spec.get("source") if sourced else None,
+               "unsourced": has_limit and not sourced}
+        for kind in ("target", "max"):
+            limit = spec.get(kind) if sourced else None
+            row[kind] = limit
+            row[f"{kind}_met"] = None if limit is None else value <= limit
+        rows.append(row)
+    return rows
 
 
 def entrustment_level(passes) -> int | None:
@@ -527,11 +666,14 @@ def read_header(session_path: Path) -> dict:
 
 
 def score_file(session_path, task=None, *, contracts_dir=None, assets_dir=None,
-               overlay_log_path=None, history_dir=None) -> dict:
+               overlay_log_path=None, history_dir=None, rubrics_dir=None) -> dict:
     """Score one recorded session. Paths default to the repo layout."""
     session_path = Path(session_path)
     contracts_dir = Path(contracts_dir) if contracts_dir else REPO / "contracts"
     assets_dir = Path(assets_dir) if assets_dir else REPO / "assets"
+    if rubrics_dir is not None and not Path(rubrics_dir).is_dir():
+        raise ScoringError(f"rubrics folder {rubrics_dir} does not exist")
+    rubrics_dir = Path(rubrics_dir) if rubrics_dir else REPO / "edu" / "data" / "rubrics"
     try:
         header = read_header(session_path)
     except json.JSONDecodeError as err:
@@ -546,7 +688,10 @@ def score_file(session_path, task=None, *, contracts_dir=None, assets_dir=None,
         task = load_task(task)
     structures, tools = load_known_ids(header.get("case_id"), assets_dir, contracts_dir)
 
-    scorer = SessionScorer(task, structures, tools)
+    # A session scored against another task's file is rejected by the scorer below; read no rubric for it.
+    rubric = (load_rubric(rubrics_dir / f"{header['task_id']}.json", task)
+              if task.get("task_id") == header["task_id"] else None)
+    scorer = SessionScorer(task, structures, tools, rubric)
     text = _read_text(session_path, "session")
     lines = [(n, line) for n, line in enumerate(text.splitlines(), 1) if line.strip()]
     for index, (lineno, line) in enumerate(lines):
@@ -572,13 +717,14 @@ def score_file(session_path, task=None, *, contracts_dir=None, assets_dir=None,
     overlay_log = load_overlay_log(overlay_log_path) if overlay_log_path else None
     if history_dir and not Path(history_dir).is_dir():
         raise ScoringError(f"history folder {history_dir} does not exist")
-    history, skipped = _history_passes(history_dir, header, task, contracts_dir, assets_dir) if history_dir else ([], [])
+    history, skipped = (_history_passes(history_dir, header, task, contracts_dir, assets_dir, rubrics_dir)
+                        if history_dir else ([], []))
     result = scorer.result(overlay_log, history)
     result["flags"].extend(f"history_skipped:{name}" for name in skipped)
     return result
 
 
-def _history_passes(history_dir, header, task, contracts_dir, assets_dir):
+def _history_passes(history_dir, header, task, contracts_dir, assets_dir, rubrics_dir=None):
     """Pass/fail of the same learner's other attempts at this task in this mode."""
     passes, skipped = [], []
     for path in sorted(Path(history_dir).glob("*.jsonl")):
@@ -590,7 +736,8 @@ def _history_passes(history_dir, header, task, contracts_dir, assets_dir):
                     and all(other.get(k) == header.get(k) for k in ("user_id", "task_id", "mode"))
                     and other.get("session_id") != header.get("session_id"))
             if same:
-                passes.append(score_file(path, task, contracts_dir=contracts_dir, assets_dir=assets_dir)["pass"])
+                passes.append(score_file(path, task, contracts_dir=contracts_dir, assets_dir=assets_dir,
+                                         rubrics_dir=rubrics_dir)["pass"])
         except Exception:  # one unreadable neighbour must never stop this score
             skipped.append(path.name)
     return passes, skipped
@@ -604,11 +751,12 @@ def main(argv=None) -> int:
     parser.add_argument("--assets", type=Path, default=REPO / "assets", help="assets folder holding <case_id>/manifest.json")
     parser.add_argument("--overlay-log", type=Path, help="C's log of overlay commands sent, for hints and quiz scoring")
     parser.add_argument("--history", type=Path, help="folder of the learner's other sessions, for the simulated entrustment level")
+    parser.add_argument("--rubrics", type=Path, help="folder of rubric files (default: edu/data/rubrics)")
     parser.add_argument("--out", type=Path, help="write the score here instead of printing it")
     args = parser.parse_args(argv)
     try:
         result = score_file(args.session, args.task, contracts_dir=args.contracts, assets_dir=args.assets,
-                            overlay_log_path=args.overlay_log, history_dir=args.history)
+                            overlay_log_path=args.overlay_log, history_dir=args.history, rubrics_dir=args.rubrics)
         text = json.dumps(result, indent=2, allow_nan=False) + "\n"
         if args.out:
             args.out.parent.mkdir(parents=True, exist_ok=True)

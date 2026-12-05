@@ -180,7 +180,7 @@ class FailLoudly(ScorerCase):
         self.assertIn("task file is 'fls_peg_transfer'", str(caught.exception))
 
     def test_session_for_a_task_with_no_task_file(self):
-        self.assertRejected(COMPLETE, "no task file", task_id="chole_cvs")
+        self.assertRejected(COMPLETE, "no task file", task_id="fls_pattern_cut")
 
     def test_wrong_schema_version(self):
         for bad in (2, "1", 1.0, True):
