@@ -16,6 +16,29 @@ namespace SurgSim.Core
         public const string FlsPatternCut = "fls_pattern_cut";
         public const string CholeCvs = "chole_cvs";
 
+        // Structure IDs: contracts/ids.json (schema_version 1). Keep this list in step with that file.
+        public const string Liver = "liver";
+        public const string Gallbladder = "gallbladder";
+        public const string CysticDuct = "cystic_duct";
+        public const string CysticArtery = "cystic_artery";
+        public const string CommonBileDuct = "common_bile_duct";
+        public const string Stomach = "stomach";
+        public const string Colon = "colon";
+        public const string Duodenum = "duodenum";
+        public const string Pancreas = "pancreas";
+        public const string PortalVeinAndSplenicVein = "portal_vein_and_splenic_vein";
+
+        public static readonly string[] Structures =
+        {
+            Liver, Gallbladder, CysticDuct, CysticArtery, CommonBileDuct,
+            Stomach, Colon, Duodenum, Pancreas, PortalVeinAndSplenicVein,
+        };
+
+        public static bool IsValidStructure(string id)
+        {
+            return !string.IsNullOrEmpty(id) && System.Array.IndexOf(Structures, id) >= 0;
+        }
+
         // Events (closed list)
         public const string TaskStart = "task_start";
         public const string TaskEnd = "task_end";
@@ -45,7 +68,7 @@ namespace SurgSim.Core
 
         /// <summary>
         /// Closed-list check. Fixed events must match exactly; parameterised events need a
-        /// known prefix followed by a non-empty identifier of [A-Za-z0-9_].
+        /// known prefix followed by an identifier shaped ^[a-z][a-z0-9_]*$ (contracts/telemetry.schema.json).
         /// </summary>
         public static bool IsValidEvent(string evt)
         {
@@ -70,10 +93,13 @@ namespace SurgSim.Core
         {
             if (!evt.StartsWith(prefix, System.StringComparison.Ordinal)) return false;
             if (evt.Length == prefix.Length) return false;
-            for (int i = prefix.Length; i < evt.Length; i++)
+            // Lowercase letter first, then lowercase letters, digits or underscores: the schema's ID shape.
+            char first = evt[prefix.Length];
+            if (first < 'a' || first > 'z') return false;
+            for (int i = prefix.Length + 1; i < evt.Length; i++)
             {
                 char c = evt[i];
-                bool ok = (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') || (c >= '0' && c <= '9') || c == '_';
+                bool ok = (c >= 'a' && c <= 'z') || (c >= '0' && c <= '9') || c == '_';
                 if (!ok) return false;
             }
             return true;

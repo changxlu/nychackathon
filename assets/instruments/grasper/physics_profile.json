@@ -1,0 +1,282 @@
+{
+  "schema_version": 1,
+  "profile_id": "grasper.physics_alignment.v1",
+  "scope": "Asset-side adapter values for B. Not auto-loaded, not a Unity component, not a change to Contract 2. Training only.",
+  "tool_ids": [
+    "grasper_L",
+    "grasper_R"
+  ],
+  "reference_code": {
+    "main_commit": "abc5cee72777a89f287eaa29eaac6747214c2062",
+    "asset_pr_head": "8fcb827f38f6fd930948f30734a6c4ea7c76ab54",
+    "unregistered_library_commit": "7aa5349235bfa138e48dbf0555d38b0d3a208cbf"
+  },
+  "assets": {
+    "default": "grasper_closed.glb",
+    "variants": [
+      {
+        "file": "grasper_closed.glb",
+        "sha256": "742323c70b0350ac61045e561854599f7ca0724a432688e70e6b00025bbc195e",
+        "authored_rest": "closed",
+        "default_controller": "manual_absolute_local_rotation",
+        "embedded_jaw_animation": null
+      },
+      {
+        "file": "grasper_animated.glb",
+        "sha256": "99b1452c74a25bff18eec8b6eb65b288510329f2a2f29beb26837f7b45fbdc5e",
+        "authored_rest": "closed",
+        "default_controller": "manual_absolute_local_rotation",
+        "embedded_jaw_animation": "grasper_open_close",
+        "manual_mode": "Load with AnimationMethod.None or disable the actual imported animation writer before binding. Baked review is an alternative, never additive."
+      }
+    ],
+    "loose_frames": "frames.json",
+    "loose_frames_sha256": "0cca64ee26d36833cc8a22cc3655ad99477ca766fbc732018c8cfb37a18ff4aa",
+    "companion_directory": "companion-v2",
+    "full_frames_member": "grasper_frames.json",
+    "contact_member": "grasper_contact_reference.json",
+    "proxy_spec_member": "proxy_spec.json",
+    "proxy_visual_member": "proxy_reference.glb",
+    "member_lookup": "Files named *_member are at the extracted companion root. Extract visual ZIPs separately; LFS pointers are not models."
+  },
+  "mount": {
+    "parent_space": "controller tip in Unity metres; local +Z from port to tip, local +Y projected world-up in current LookRotation",
+    "imported_semantic_root": "grasper_root",
+    "tracking_anchor": "fixed full-stroke tip plane, not moving jaws, contact, clip socket or hand",
+    "authored_root_to_closed_tip_m": [
+      0,
+      0,
+      0.3532
+    ],
+    "tip_from_imported_visual_root": {
+      "position_m": [
+        0,
+        0,
+        -0.3532
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "hinge_in_tip_m": [
+      0,
+      0,
+      -0.0232
+    ],
+    "raw_gltf_to_unity_position_diagonal": [
+      -1,
+      1,
+      1
+    ],
+    "raw_gltf_to_unity_quaternion_xyzw_component_factors": [
+      1,
+      -1,
+      -1,
+      1
+    ],
+    "raw_normals": "H*n; reverse winding once for raw indexed polygons; no conversion on glTFast-transformed nodes/meshes. For angular axes det(H)*H*a (local +X rotation stays +X).",
+    "rigid_composition": "column vectors; p_tip = t + R * H * p_authored. H is importer basis conversion, not a Transform scale. Wrapper is rigid: R=identity, t=-H*tip. T_world_visual=T_world_tip*T_tip_visual. Apply once, never add another hinge translation. Shaft behind tip is negative Z; do not yaw 180 degrees.",
+    "mount_roll_about_tip_forward_deg": 0,
+    "device_roll": "Current desktop ApplyPose overwrites tool roll with world-up LookRotation; a device roll override needs a B-owned pivot/roll driver. Mount calibration is NOT an extra flip.",
+    "local_hinge_rotation_axis": [
+      1,
+      0,
+      0
+    ]
+  },
+  "input": {
+    "telemetry": "j=0 fully closed; j=1 fully open",
+    "range": [
+      0,
+      1
+    ],
+    "reset_jaw": 1,
+    "drive": "absolute signed degrees about existing jaw-local +X from authored identity rest; no cumulative rotation",
+    "linear_deg_at_jaw_0_then_1": {
+      "grasper_jaw_left": [
+        0,
+        25
+      ],
+      "grasper_jaw_right": [
+        0,
+        -25
+      ]
+    },
+    "upper_node": "grasper_jaw_right",
+    "lower_node": "grasper_jaw_left",
+    "side_label": "Authored node names are not left/right hands. Do not rename or exchange after mirror-X.",
+    "desktop": "LMB outside UI or Space, one toggling edge; same peg grab/release semantics as current scene.",
+    "motion_response": {
+      "normalized_opening_units_per_unscaled_second": 8,
+      "provenance": "main peg visual; do not smooth the smoothed Jaw a second time"
+    },
+    "xr_example_not_shipped": {
+      "trigger_0_to_1_means": "released to fully squeezed",
+      "analog_opening_if_B_provides_continuous_driver": "1-trigger; do not feed raw squeeze to Jaw",
+      "strict_close_above": 0.6,
+      "strict_reopen_below": 0.4,
+      "at_boundaries_or_between": "retain previous Closed state",
+      "initial_closed": false,
+      "device_override": "Per controller/hand: calibrate in B; require 0 <= reopen < close <= 1. These are thresholds from an unshipped sample, not acceptance criteria for tissue or clip release."
+    },
+    "bounds_policy": "Reject non-finite input; saturate finite input to [0,1].",
+    "handedness_condition": "Signed rotations in this profile are about the AUTHORED local +X hinge. glTFast 6.21.0 mirrors positions in X; rotation around X retains its sign. For other basis conversions conjugate the full rotation and validate the three endpoint/midpoint poses, never guess from left/right labels."
+  },
+  "registration": {
+    "root_from_asset_grip": {
+      "position_m": [
+        0.0,
+        -0.051,
+        -0.076
+      ],
+      "rotation_xyzw": [
+        0.275637355817,
+        0.0,
+        0.0,
+        0.961261695938
+      ]
+    },
+    "asset_grip_from_closed_tip": {
+      "position_m": [
+        -0.0,
+        0.270691801113,
+        0.336956360394
+      ],
+      "rotation_xyzw": [
+        -0.275637355817,
+        -0.0,
+        -0.0,
+        0.961261695938
+      ]
+    },
+    "world_from_root": "world_from_device * device_from_asset_grip * inverse(root_from_asset_grip); apply this grip solve OR the desktop tip solve, never both. device_from_asset_grip is a measured per-device/per-hand rigid override; identity only if explicitly coincident. No universal 50 mm tip offset.",
+    "scene_port": {
+      "default_shaft_station_m": 0.16275,
+      "straight_interval_m": [
+        0,
+        0.3255
+      ],
+      "override": "Fixed scenario port is authoritative. Inverse-transform to root, test lateral residual against configured scene tolerance, reject out-of-span. Do not parent world port to tool. Inserting +d decreases station by d.",
+      "peg_scene_world_ports_m": {
+        "grasper_L": [
+          -0.1,
+          0.2,
+          -0.14
+        ],
+        "grasper_R": [
+          0.1,
+          0.2,
+          -0.14
+        ]
+      }
+    }
+  },
+  "contact": {
+    "peg_scene_shipped": {
+      "query_center_tip_m": [
+        0,
+        0,
+        0
+      ],
+      "overlap_radius_m": 0.01,
+      "trigger_radius_m": 0.01,
+      "target_component": "PegObject",
+      "order": "On transition to closed, before visual finishes closing. Nearest object origin among overlap hits; ignores triggers. Contact and force null. Keep working peg fallback independent of optional tissue binding."
+    },
+    "tissue_adapter_not_shipped": {
+      "candidate_sources": "Moving eligible regions on both jaws, not exclusively the fixed tip sphere (proximal patches can lie outside it).",
+      "finite_regions_by_jaw": {
+        "left": [
+          "inner_left_rail_xpos",
+          "inner_left_rail_xneg",
+          "inner_left_heel",
+          "inner_left_nose"
+        ],
+        "right": [
+          "inner_right_rail_xneg",
+          "inner_right_rail_xpos",
+          "inner_right_heel",
+          "inner_right_nose"
+        ]
+      },
+      "requires": [
+        "finite_inward_face_left",
+        "finite_inward_face_right",
+        "same_external_target_and_tool_instance",
+        "compatible_current_contact_normals"
+      ],
+      "participant_contact_offsets_m": {
+        "jaw": 0.0003,
+        "tissue": 0.0003,
+        "participating_shaft": 0.0003
+      },
+      "pair_prediction_window_m": 0.0006,
+      "same_instance_ignored_opposing_hull_pairs": 25,
+      "hold_between_tools_or_tissue_pairs_ignored": 0,
+      "nearby_only_is_grasp": false,
+      "minimum_open_angle_deg": 0,
+      "grip_gap_at_closed_m": 0
+    },
+    "global_bootstrap_contact_offset_m": 0.0005,
+    "global_setting_is_not_per_collider_override": true,
+    "unregistered_fenestrated_candidate": {
+      "center_tip_m": [
+        0,
+        0,
+        -0.006
+      ],
+      "center_authored_root_m": [
+        0,
+        0,
+        0.3472
+      ],
+      "radius_m": 0.0045,
+      "on_close": "Current draft chooses critical first then lowest ID among soft, duct, vessel (not bone/rigid); no finite bilateral confirmation. Keep peg mode independent. Never size hulls to this query."
+    },
+    "envelope_diagnostics_only": {
+      "sample_increment_per_jaw_deg": 0.25,
+      "first_clear_grid_angle_deg_at_each_offset_m": {
+        "0.0003": 6.25,
+        "0.0005": 18.5
+      },
+      "source_column": "geometry/contact_offset_margins.csv: whole_proxy_min_euclidean_gap_mm compared with 2*actual_per_collider_offset. Not grasp thresholds or lower jaw limits."
+    }
+  },
+  "binding_status": {
+    "main": "Grasper.Init creates primitive hinges; no SetVisual on Grasper. B must keep its kinematic tip/telemetry/peg behavior, bind these named nodes per instance and keep the initialization guard/tint refs valid if removing/hiding primitives. B owns tissue contact and feedback.",
+    "proxy_attachment": "Exactly 3 carriers, 11 bodies. Graft each carrier under its corresponding existing visual parent at identity as specified in grasper_contact_reference.json. Opposing 5-by-5 same-tool jaw hulls ignored; not a global layer mask.",
+    "release_gate": "Do not promote peg proximity, one patch, or tissue prediction envelope into bilateral grasp.",
+    "project_loader": "Use a dedicated instrument loader (not CaseLoader.Dress): resolve <assetsRoot>/instruments/grasper; explicitly load the unzipped visual, loose frames and profile; instantiate at unit scale. Verify active visual hash, retain named children, and skip binding/actions on missing or ambiguous data. CaseLoader only scans case manifests, applies anatomy material/collider policy, and has no instrument discovery. -assetsDir overrides the case assets root, not a device calibration.",
+    "unregistered_fenestrated": "25 degrees agrees, 20 mm procedural hinge distance does not. The base names its upper/negative-opening-X hinge <prefix>_jaw_left, but that role is grasper_jaw_right on BOTH actual grasper variants. Bind by the numeric signed upper/lower roles, not suffix. Set HandToolId before Init, one registered writer per hand. After SetVisual destroys the procedural children, its private _upper/_lower are dead; a wrapper alone cannot animate the model. B must bind/re-drive both imported jaw locals, not return early on _upper == null."
+  },
+  "sources": {
+    "binding_contract": "https://github.com/changxlu/nychackathon/blob/abc5cee72777a89f287eaa29eaac6747214c2062/COMMUNICATION.md#L20-L27",
+    "axes_and_ownership": "https://github.com/changxlu/nychackathon/blob/abc5cee72777a89f287eaa29eaac6747214c2062/AGENTS.md#L15-L36",
+    "runtime_telemetry": "https://github.com/changxlu/nychackathon/blob/abc5cee72777a89f287eaa29eaac6747214c2062/unity/Assets/Scripts/Runtime/ITelemetryTool.cs#L8-L13",
+    "shipped_grasper": "https://github.com/changxlu/nychackathon/blob/abc5cee72777a89f287eaa29eaac6747214c2062/unity/Assets/Scripts/Runtime/Grasper.cs#L163-L190",
+    "bootstrap_defaults": "https://github.com/changxlu/nychackathon/blob/abc5cee72777a89f287eaa29eaac6747214c2062/unity/Assets/Scripts/Runtime/Bootstrap.cs#L16-L45",
+    "project_loader_case_only": "https://github.com/changxlu/nychackathon/blob/abc5cee72777a89f287eaa29eaac6747214c2062/unity/Assets/Scripts/Runtime/CaseLoader.cs#L167-L184",
+    "gltfast_pin": "https://github.com/changxlu/nychackathon/blob/abc5cee72777a89f287eaa29eaac6747214c2062/unity/Packages/packages-lock.json#L13-L25",
+    "import_conversion": "https://github.com/needle-mirror/com.unity.cloud.gltfast/blob/049f834773768da9069e5b7a9148b4c3082fa14c/Runtime/Scripts/NodeExtension.cs#L33-L87",
+    "XR_sample_only": "https://github.com/changxlu/nychackathon/blob/abc5cee72777a89f287eaa29eaac6747214c2062/unity/docs/vr-input.md#L96-L106",
+    "frame_source": "https://github.com/changxlu/nychackathon/blob/8fcb827f38f6fd930948f30734a6c4ea7c76ab54/assets/instruments/grasper/companion-v2/grasper_frames.json#L1-L14",
+    "peg_query": "https://github.com/changxlu/nychackathon/blob/abc5cee72777a89f287eaa29eaac6747214c2062/unity/Assets/Scripts/Runtime/Grasper.cs#L125-L146",
+    "tissue_offset": "https://github.com/changxlu/nychackathon/blob/8fcb827f38f6fd930948f30734a6c4ea7c76ab54/assets/instruments/grasper/companion-v2/START_HERE_B-William.md#L11-L15",
+    "loose_frames": "https://github.com/changxlu/nychackathon/blob/80cb1f76f6e1b373ff907911be30b268953b1b83/assets/instruments/grasper/frames.json#L2-L34",
+    "disable_animation": "https://github.com/needle-mirror/com.unity.cloud.gltfast/blob/049f834773768da9069e5b7a9148b4c3082fa14c/Runtime/Scripts/GltfImport.cs#L2631-L2649",
+    "fenestrated_wip": "https://github.com/changxlu/nychackathon/blob/7aa5349235bfa138e48dbf0555d38b0d3a208cbf/unity/Assets/Scripts/InstrumentLibrary/FenestratedGrasper.cs#L53-L79",
+    "fenestrated_hold": "https://github.com/changxlu/nychackathon/blob/7aa5349235bfa138e48dbf0555d38b0d3a208cbf/unity/Assets/Scripts/InstrumentLibrary/FenestratedGrasper.cs#L113-L135",
+    "wip_hinge_names": "https://github.com/changxlu/nychackathon/blob/7aa5349235bfa138e48dbf0555d38b0d3a208cbf/unity/Assets/Scripts/InstrumentLibrary/Base/TwoJawInstrument.cs#L56-L95",
+    "wip_dead_drive": "https://github.com/changxlu/nychackathon/blob/7aa5349235bfa138e48dbf0555d38b0d3a208cbf/unity/Assets/Scripts/InstrumentLibrary/Base/TwoJawInstrument.cs#L123-L145",
+    "library_registry_status": "https://github.com/changxlu/nychackathon/blob/7aa5349235bfa138e48dbf0555d38b0d3a208cbf/unity/docs/instruments/id-map.md#L1-L14",
+    "closed_open_schema": "https://github.com/changxlu/nychackathon/blob/abc5cee72777a89f287eaa29eaac6747214c2062/contracts/telemetry.schema.json#L34-L43"
+  }
+}

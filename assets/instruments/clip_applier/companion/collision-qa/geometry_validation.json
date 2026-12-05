@@ -1,0 +1,289 @@
+{
+  "status": "PASS with quantified visual interpolation limitation; no Unity/clinical/physical fit validation",
+  "visual_sha256": "7fa6c49bf0c430ec24d50fabdc72cac9dbc2a776a47b82979679977ad011b9b5",
+  "proxy_sha256": "bb10c7caa2aa78fc79b0f1de7b97b3cf7ebf7dce03f0be047294387ea6f3baee",
+  "weld_policy": "Only equal POSITION vertices welded to recover closed geometric shells; exported indexed render topology is unchanged. All booleans/distances evaluated in millimetres.",
+  "parenting": {
+    "all_child_frames_verified": true,
+    "parenting_roundtrip_max_error_mm": 0.0,
+    "jaw_pivot_root_m": [
+      0,
+      0,
+      0.33
+    ],
+    "clip_mount_root_m": [
+      0,
+      0,
+      0.33665
+    ],
+    "clip_beneath_mount_local_m": [
+      0,
+      0,
+      0
+    ],
+    "nonidentity_root_contact_witness_roundtrip_max_m": 9.228438326014388e-13,
+    "negative_x_tang_is_left": true
+  },
+  "proxy": {
+    "pieces": [
+      {
+        "id": "ca.proxy.shaft_tube.v1",
+        "triangles": 92,
+        "volume_mm3": 6131.388315,
+        "outside_own_visual_mm3": 0.0
+      },
+      {
+        "id": "ca.proxy.housing.v1",
+        "triangles": 140,
+        "volume_mm3": 108.124082,
+        "outside_own_visual_mm3": 0.0
+      },
+      {
+        "id": "ca.proxy.fork_stub_neg.v1",
+        "triangles": 12,
+        "volume_mm3": 13.182888,
+        "outside_own_visual_mm3": 0.0
+      },
+      {
+        "id": "ca.proxy.pin_cap_neg.v1",
+        "triangles": 44,
+        "volume_mm3": 0.784146,
+        "outside_own_visual_mm3": 0.0
+      },
+      {
+        "id": "ca.proxy.fork_stub_pos.v1",
+        "triangles": 12,
+        "volume_mm3": 13.182888,
+        "outside_own_visual_mm3": 0.0
+      },
+      {
+        "id": "ca.proxy.pin_cap_pos.v1",
+        "triangles": 44,
+        "volume_mm3": 0.784146,
+        "outside_own_visual_mm3": 0.0
+      },
+      {
+        "id": "ca.proxy.handle_body.v1",
+        "triangles": 28,
+        "volume_mm3": 4298.670263,
+        "outside_own_visual_mm3": 0.0
+      },
+      {
+        "id": "ca.proxy.left_backing.v1",
+        "triangles": 24,
+        "volume_mm3": 11.799549,
+        "outside_own_visual_mm3": 0.0
+      },
+      {
+        "id": "ca.proxy.left_guide_tang_side.v1",
+        "triangles": 24,
+        "volume_mm3": 7.634107,
+        "outside_own_visual_mm3": 0.0
+      },
+      {
+        "id": "ca.proxy.left_guide_free_side.v1",
+        "triangles": 24,
+        "volume_mm3": 7.634107,
+        "outside_own_visual_mm3": 0.0
+      },
+      {
+        "id": "ca.proxy.left_tang_stub.v1",
+        "triangles": 12,
+        "volume_mm3": 7.24815,
+        "outside_own_visual_mm3": 0.0
+      },
+      {
+        "id": "ca.proxy.right_backing.v1",
+        "triangles": 24,
+        "volume_mm3": 11.799549,
+        "outside_own_visual_mm3": 0.0
+      },
+      {
+        "id": "ca.proxy.right_guide_tang_side.v1",
+        "triangles": 24,
+        "volume_mm3": 7.634107,
+        "outside_own_visual_mm3": 0.0
+      },
+      {
+        "id": "ca.proxy.right_guide_free_side.v1",
+        "triangles": 24,
+        "volume_mm3": 7.634107,
+        "outside_own_visual_mm3": 0.0
+      },
+      {
+        "id": "ca.proxy.right_tang_stub.v1",
+        "triangles": 12,
+        "volume_mm3": 7.24815,
+        "outside_own_visual_mm3": 0.0
+      }
+    ],
+    "convex_closed_wound_single_shell_verified": true,
+    "total_triangles": 540,
+    "max_piece_volume_outside_visual_mm3": 0.0,
+    "maximum_self_overlap_mm3": 0.0,
+    "max_self_overlap_witness": null,
+    "unique_pose_pair_tests": 713,
+    "two_jaw_independent_proxy_grid_per_side_deg": [
+      0.0,
+      1.875,
+      3.75,
+      5.625,
+      7.5
+    ],
+    "nonjaw_static_or_within_one_rigid_group_tested_once": true,
+    "min_backing_retreat_normal_to_bed_mm": 0.03936726799822924,
+    "min_abs_guide_x_mm": 0.4999999892245979,
+    "min_abs_tang_proxy_x_mm": 0.5149999987613411,
+    "max_abs_clip_x_mm": 0.39999998989515007,
+    "lateral_guide_proxy_clearance_per_side_mm": 0.09999999932944781,
+    "max_clip_to_any_proxy_overlap_mm3": 0.0,
+    "min_clip_to_any_proxy_gap_mm_sampled": 0.03895512917440038,
+    "clip_proxy_pair_tests": 1515,
+    "stations_checked_loaded": 101,
+    "max_fixed_proxy_z_root_mm": 331.0900000343099,
+    "max_fixed_visual_z_root_mm": 331.6200077533722,
+    "min_all_clip_z_root_mm_continuous_linear_morph": 336.61503000011214
+  },
+  "finite_contact": {
+    "accepted_matching_witnesses": 404,
+    "example_witness_records_in_contact_reference": 4,
+    "deployment_gate_test": {
+      "total_logical_fixtures": 128,
+      "accepted": 1,
+      "denied": 127,
+      "synthetic_only_no_tissue_validated": true
+    },
+    "rejections_tested": "Wrong side, reversed normal, tang-notch point in seat AABB, beyond distal edge, wrong X, wrong depth, housing, each excluded wall plus all other actual jaw triangle centroids.",
+    "arm_normal_most_positive_dot_to_corresponding_seat_sampled": -0.99999999935115,
+    "projected_arm_both_sides_ranges_mm": {
+      "x": [
+        -0.39999998989515007,
+        0.39999998989515007
+      ],
+      "z_local": [
+        7.902985744003692,
+        17.000003746550885
+      ]
+    },
+    "positive_air_gap_definition": "arm minus actual finite packed seat, along nominal outward unit normal. Each affine arm/seat triangle pair is clipped to its actual common projected footprint; extrema evaluated at those intersection corners. The continuous bound separately covers ALL clip vertices and each actual seat triangle deviation.",
+    "peak_into_seat_mm_grid": 0.0004124761166427182,
+    "peak_into_seat_witness": {
+      "closure": 0.175,
+      "parent": "clip_applier_jaw_left",
+      "point_on_paired_arm_parent_local_mm": [
+        -0.39999999,
+        3.21661695,
+        16.97887723
+      ]
+    },
+    "max_arm_air_gap_mm_grid": 0.0008571481468332975,
+    "max_arm_air_gap_witness": {
+      "closure": 0.756,
+      "parent": "clip_applier_jaw_left"
+    },
+    "grid_symmetric_closures": 1001,
+    "max_second_derivative_mm_per_c_squared": 0.8889851287720596,
+    "between_sample_error_bound_mm": 1.1112314109650744e-07,
+    "continuous_upper_bound_all_clip_points_into_bed_plane_mm": 0.0004154992598931949,
+    "continuous_upper_bound_paired_arm_air_gap_mm": 0.0008602733324353428,
+    "max_packed_seat_departure_from_nominal_plane_mm": 2.96227916493641e-06,
+    "nominal_plane_max_clip_penetration_mm_grid": 0.000412425857587162,
+    "continuous_lower_bound_backing_vs_clip_at_channel_mm": 0.03895473101750098
+  },
+  "actual_visual_solids": {
+    "independent_empty_grid_per_side_magnitude_deg": [
+      0.0,
+      0.9375,
+      1.875,
+      2.8125,
+      3.75,
+      4.6875,
+      5.625,
+      6.5625,
+      7.5
+    ],
+    "independent_empty_pose_count": 81,
+    "minimum_real_clearance_sampled": {
+      "jaw_to_jaw_mm": 0.06929733727422994,
+      "jaw_to_shaft_mm": 0.08000002708286047,
+      "jaw_to_hinge_mm": 0.07722796114275182
+    },
+    "continuous_empty_motion": {
+      "relative_angle_reduction": "jaw/jaw = one jaw rotated by sum of both closure magnitudes around the common axis; jaw/fixed = own angle",
+      "one_dimensional_step_deg": 0.09375,
+      "max_surface_radius_mm": 18.15209811522853,
+      "max_displacement_to_nearest_sample_mm": 0.014850650129077166,
+      "sampled_min_clearance_mm": {
+        "jaw_to_jaw_mm": 0.06929733727423022,
+        "jaw_to_shaft_mm": 0.08000002708286047,
+        "jaw_to_hinge_mm": 0.0772235549359125
+      },
+      "certified_lower_bound_clearance_mm": {
+        "jaw_to_jaw_mm": 0.05444668714515306,
+        "jaw_to_shaft_mm": 0.06514937695378331,
+        "jaw_to_hinge_mm": 0.062372904806835335
+      }
+    },
+    "loaded_symmetric_station_count": 101,
+    "peak_combined_clip_into_visual_jaws_mm3_sampled": 0.0037379544076907136,
+    "peak_combined_sample_closure": 0.16,
+    "endpoints_and_quarters": {
+      "0.0": {
+        "clip_vs_left_and_right_visual_overlap_mm3": [
+          8.253077239683159e-06,
+          8.253077238509038e-06
+        ],
+        "clip_vs_left_and_right_visual_gap_mm": [
+          0.0,
+          0.0
+        ],
+        "clip_vs_proxy_min_gap_mm": 0.03936726738836803
+      },
+      "0.25": {
+        "clip_vs_left_and_right_visual_overlap_mm3": [
+          0.0014243673680673246,
+          0.0014243673680661303
+        ],
+        "clip_vs_left_and_right_visual_gap_mm": [
+          0.0,
+          0.0
+        ],
+        "clip_vs_proxy_min_gap_mm": 0.039013447900859824
+      },
+      "0.5": {
+        "clip_vs_left_and_right_visual_overlap_mm3": [
+          0.0,
+          0.0
+        ],
+        "clip_vs_left_and_right_visual_gap_mm": [
+          0.00033377391073252264,
+          0.00033377391073252264
+        ],
+        "clip_vs_proxy_min_gap_mm": 0.03970317578225961
+      },
+      "0.75": {
+        "clip_vs_left_and_right_visual_overlap_mm3": [
+          0.0,
+          0.0
+        ],
+        "clip_vs_left_and_right_visual_gap_mm": [
+          0.0005316747483369095,
+          0.0005316747483369095
+        ],
+        "clip_vs_proxy_min_gap_mm": 0.039901375040533316
+      },
+      "1.0": {
+        "clip_vs_left_and_right_visual_overlap_mm3": [
+          2.6659870379195126e-05,
+          2.6659870379321245e-05
+        ],
+        "clip_vs_left_and_right_visual_gap_mm": [
+          0.0,
+          0.0
+        ],
+        "clip_vs_proxy_min_gap_mm": 0.03936456463502133
+      }
+    }
+  },
+  "limitations": "Closed-volume intersection is sampled, not continuously certified; finite-clip penetration upper bound uses a separate continuous bound, not Unity contact dynamics. Under-filled proxy shells are not passage envelopes."
+}
