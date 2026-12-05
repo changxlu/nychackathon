@@ -66,7 +66,7 @@ SECTIONS = (("leg", 0.68), ("seat", 0.52), ("back", 0.50), ("head", 0.26))
 def rounded_box(size, centre, radius):
     """Convex hull of a sphere at each corner: a box with rounded edges."""
     half = np.asarray(size) / 2 - radius
-    ball = trimesh.creation.icosphere(subdivisions=1, radius=radius).vertices
+    ball = trimesh.creation.icosphere(subdivisions=0, radius=radius).vertices
     corners = np.array([[x, y, z] for x in (-1, 1) for y in (-1, 1) for z in (-1, 1)]) * half
     hull = trimesh.convex.convex_hull((corners[:, None] + ball[None]).reshape(-1, 3))
     hull.apply_translation(centre)

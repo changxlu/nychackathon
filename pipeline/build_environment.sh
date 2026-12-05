@@ -19,6 +19,8 @@ $GT flatten "$TMP/scene.gltf" "$TMP/1.glb"
 $GT join "$TMP/1.glb" "$TMP/2.glb"
 $GT weld "$TMP/2.glb" "$TMP/3.glb"
 $GT simplify "$TMP/3.glb" "$TMP/4.glb" --ratio 0.115 --error 0.01
-$GT resize "$TMP/4.glb" "$TMP/5.glb" --width 2048 --height 2048
+# Second pass: 38,423 -> 34,554 triangles, so room, case, body, table and two graspers stay under 100k.
+$GT simplify "$TMP/4.glb" "$TMP/4b.glb" --ratio 0.90 --error 0.01
+$GT resize "$TMP/4b.glb" "$TMP/5.glb" --width 2048 --height 2048
 $GT prune "$TMP/5.glb" "$OUT" --keep-attributes true
 rm -rf "$TMP"
