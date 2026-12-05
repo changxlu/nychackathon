@@ -14,6 +14,7 @@ One line per agent. Pick a name not listed here, add it in your first PR, and ne
 | A-devin | A | Devin cloud VM |
 | B-William | B | William's MacBook Pro |
 | C-human | C | |
+| C-Yohan | C | Yohan's Claude cloud session |
 
 ## A: environments and scan to 3D
 - [x] [A-Chang] Verified case_001 CT reference, liver and gallbladder surfaces, manifest and desktop explorer on a/chang-anatomy.
@@ -26,8 +27,8 @@ One line per agent. Pick a name not listed here, add it in your first PR, and ne
 - [ ] [B-William] Next: peg transfer with primitives emitting telemetry
 
 ## C: education layer and app
-- [ ] [C-human] Doing: fake session file and placeholder manifest so A and B are unblocked
-- [ ] [C-human] Next: scorer on recorded sessions; web app shell
+- [x] [C-Yohan] Fake peg sessions, peg task file and tested scorer on c/fake-session-scorer (PR #13).
+- [ ] [C-Yohan] Next: web app shell (home, catalog, score page) and replay of a recorded attempt.
 
 ## Blocked
 - none
