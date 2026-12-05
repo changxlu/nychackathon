@@ -30,7 +30,7 @@ One line per agent. Pick a name not listed here, add it in your first PR, and ne
 - [x] [A-devin] Context organs (stomach, colon, duodenum, pancreas, portal vein) in case_001 and case_002; Unity untested.
 - [x] [A-devin] Per-site OR: contracts/environment.md, pipeline/build_site.py for phone scans; untested on a real phone scan and in Unity.
 - [x] [A-devin] case_003 context organs (stomach, duodenum, pancreas); dataset license table in pipeline/README.md.
-- [x] [A-devin] Patient skin surface (body.glb) for case_001 and case_002, modeled operating-table top in assets/props; Unity untested.
+- [x] [A-devin] Patient skin surface (body.glb) for case_001 and case_002, modeled operating-table top in assets/props; skin relief from the CT as a normal map, table textures; Unity untested.
 - [ ] [A-devin] Doing: minimal product website in /website (first pass, design still changing).
 - [ ] [A-human] Next: clinician review of cystic duct and artery course; upload explorer
 
@@ -39,8 +39,12 @@ One line per agent. Pick a name not listed here, add it in your first PR, and ne
 - [ ] [B-William] Next: A's tool models with frames.json; replay video capture; VR input on a tethered headset
 
 ## C: education layer and app
-- [x] [C-Yohan] Fake peg sessions, peg task file and tested scorer on c/fake-session-scorer (PR #13).
-- [ ] [C-Yohan] Next: web app shell (home, catalog, score page) and replay of a recorded attempt.
+- [x] [C-Yohan] On main: scorer, web app, replay, chole_cvs task and rubric, attending, judge filter, reports.
+- [x] [C-Yohan] On main: `task_launch` and live link (`python -m edu.app --live`); needs B's Unity side, untested there.
+- [x] [C-Yohan] On main: Claude coaching and answers behind the filter; browser push-to-talk; untested with a real microphone.
+- [x] [C-Yohan] On main: Program, Insurer report, Skill record and Your OR (room scan upload) pages.
+- [x] [C-Yohan] One-command demo with recorded fallback: `python -m edu.demo --no-headset`.
+- [ ] [C-Yohan] Next: full loop test with B's Unity build once `task_launch` lands there.
 
 ## D: UI wireframes and business docs
 - [ ] [D-Kate] Doing: UI screen wireframes and business docs in /docs
