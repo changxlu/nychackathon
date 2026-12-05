@@ -109,6 +109,23 @@ The cystic duct and artery are 8 mm apart at the gallbladder and 21 mm apart at 
 cd pipeline && python add_context.py /path/to/s0306/mask.nii.gz ../assets/case_001
 ```
 
+case_003 uses the AMOS22 labels (`--labels amos22`), which cover stomach, duodenum and pancreas but not the colon or the portal vein (3,100 triangles added).
+
+## Public datasets checked
+
+Only sources whose license allows commercial use with attribution are built into cases. Licenses were read from each dataset's DOI record or dataset card in December 2026.
+
+| Dataset | Scans | Labels useful here | License | Status |
+|---|---|---|---|---|
+| [TotalSegmentator CT v2.0.1](https://doi.org/10.5281/zenodo.10047292) | 1,228 CT | 117 structures, incl. portal vein, duodenum, pancreas | CC BY 4.0 | Used: case_001, case_002 |
+| [AMOS22](https://doi.org/10.5281/zenodo.7155725) | 300 CT and 60 MRI with public labels | 15 organs | CC BY 4.0 | Used: case_003 (MRI) |
+| Medical Segmentation Decathlon, Task08 hepatic vessel | 443 CT | Liver vessels, incompletely labeled | CC BY-SA 4.0 | Not used: share-alike would apply to derived meshes |
+| [PANORAMA](https://doi.org/10.5281/zenodo.13715870) | 2,238 CT | Common bile duct, arteries, veins (machine-generated) | CC BY-NC 4.0 | Not usable: non-commercial |
+| TotalSegmentator MRI | 298 MRI | 56 structures | CC BY-NC-SA 2.0 | Not usable: non-commercial |
+| CHAOS | 40 CT and MRI | Liver, kidneys, spleen | CC BY-NC-SA 4.0 | Not usable: non-commercial |
+
+Gaps no checked dataset fills under a usable license: cystic duct and cystic artery labels (none found anywhere), common bile duct labels (PANORAMA only), and MRI with a portal vein label. Those structures stay hand-modeled.
+
 ## Geometry and attribution
 
 The two surfaces share the gallbladder mask's centroid as their origin. The exporter applies the NIfTI affine to obtain RAS millimeters, subtracts the shared origin, then exports `(R, S, -A) * 0.001`. The liver centroid lies rightward of the independently labeled aorta and stomach in the original case. The origin alone cannot serve as a patient midline. The two-organ scene totals 36,000 triangles. The underlying masks contain no cystic duct or cystic artery labels. This bundle supports anatomy exploration and initial interaction integration. A CVS rehearsal requires additional structures and a reviewed teaching scene.

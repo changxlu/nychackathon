@@ -17,6 +17,27 @@
       "critical": false,
       "tissue": "soft",
       "origin": "auto"
+    },
+    {
+      "id": "stomach",
+      "mesh": "stomach.glb",
+      "critical": false,
+      "tissue": "soft",
+      "origin": "auto"
+    },
+    {
+      "id": "duodenum",
+      "mesh": "duodenum.glb",
+      "critical": false,
+      "tissue": "soft",
+      "origin": "auto"
+    },
+    {
+      "id": "pancreas",
+      "mesh": "pancreas.glb",
+      "critical": false,
+      "tissue": "soft",
+      "origin": "auto"
     }
   ]
 }
