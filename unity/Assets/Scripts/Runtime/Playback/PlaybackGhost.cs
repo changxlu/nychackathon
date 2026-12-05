@@ -6,11 +6,15 @@ namespace SurgSim
     /// <summary>
     /// Display-only instrument used during replay, built from primitives. It is NOT an ITelemetryTool,
     /// is never registered with TelemetryHub, has no collider and no Rigidbody, so it cannot grab,
-    /// push or record anything. The live Grasper objects are hidden while these are shown.
+    /// push or record anything. The live tools are hidden and unregistered while these are shown.
     ///
     /// Same convention as Grasper: the root origin is the tip, local +Z points from the port to the tip,
-    /// jaw 0 = closed, 1 = fully open. Any tool ID gets a ghost: graspers, scissors and clip_applier
-    /// get a two-blade jaw, hook gets an L-shaped tip, unknown IDs get the two-blade jaw in grey.
+    /// jaw 0 = closed, 1 = fully open. One ghost per tool ID in the recording: graspers, scissors and
+    /// clip_applier get a two-blade jaw, hook gets an L-shaped tip. (A recording with a tool ID
+    /// outside AGENTS.md 2.3 is refused before any ghost is built.)
+    ///
+    /// A ghost is hidden while the recording has no pose for its tool (ToolTrack.PresentAt): a
+    /// session where a hand swaps grasper for hook shows one of the two at a time, as it was.
     /// </summary>
     public sealed class PlaybackGhost
     {
@@ -21,6 +25,13 @@ namespace SurgSim
         public readonly string ToolId;
         public readonly ToolTrack Track;
         public readonly GameObject Root;
+
+        /// <summary>False while the recording has no pose for this tool at the applied time; the ghost is hidden then.</summary>
+        public bool Present { get; private set; }
+        /// <summary>Jaw of the pose applied last, 0 = closed, 1 = fully open (interpolated like the position).</summary>
+        public float Jaw { get; private set; }
+        /// <summary>Recorded "contact" of the sample at or before the time applied last, or null. Never interpolated.</summary>
+        public string Contact { get; private set; }
 
         readonly Transform _jawUpper, _jawLower, _disc;
 
@@ -57,6 +68,10 @@ namespace SurgSim
             GameObject disc = PegTransferSceneBuilder.MakePrimitive(PrimitiveType.Cylinder, "replay_" + ToolId + "_shadow", parent, new Color(0.05f, 0.05f, 0.05f), false);
             disc.transform.localScale = new Vector3(0.006f, 0.0001f, 0.006f);
             _disc = disc.transform;
+            _disc.gameObject.SetActive(false);
+
+            Present = true;
+            Jaw = 1f;
         }
 
         Transform MakeJaw(string jawName, Color color)
@@ -80,43 +95,53 @@ namespace SurgSim
             return new Color(0.6f, 0.6f, 0.6f);
         }
 
-        /// <summary>Pose at recording time t, interpolated between the two samples around it (clamped at both ends).</summary>
+        /// <summary>
+        /// Shows the recorded pose at recording time t: interpolated between the two samples around
+        /// t, held at the first or last sample outside them (never extrapolated), and hidden while
+        /// the recording has no pose for this tool (it was swapped out).
+        /// </summary>
         public void Apply(double t)
         {
+            bool present = Track.PresentAt(t);
+            Present = present;
+            if (Root.activeSelf != present) Root.SetActive(present);
+            if (!present)
+            {
+                Contact = null;
+                return;
+            }
+
             int i;
             double u;
-            if (!Track.FindSegment(t, out i, out u)) return;
-            int j = i + 1 < Track.Count ? i + 1 : i;
+            Track.FindSegment(t, out i, out u);
+            int j = u > 0.0 && i + 1 < Track.Count ? i + 1 : i;
             float f = (float)u;
 
             Vector3 a = new Vector3((float)Track.Px[i], (float)Track.Py[i], (float)Track.Pz[i]);
             Vector3 b = new Vector3((float)Track.Px[j], (float)Track.Py[j], (float)Track.Pz[j]);
+            // Unit length: SessionRecording normalises rot when it reads the file.
             Quaternion qa = new Quaternion((float)Track.Qx[i], (float)Track.Qy[i], (float)Track.Qz[i], (float)Track.Qw[i]);
             Quaternion qb = new Quaternion((float)Track.Qx[j], (float)Track.Qy[j], (float)Track.Qz[j], (float)Track.Qw[j]);
+            // q and -q are the same rotation; blend along the short arc whichever sign was recorded.
+            if (Quaternion.Dot(qa, qb) < 0f) qb = new Quaternion(-qb.x, -qb.y, -qb.z, -qb.w);
 
             Root.transform.SetPositionAndRotation(Vector3.LerpUnclamped(a, b, f), Quaternion.Slerp(qa, qb, f));
 
+            Jaw = Mathf.Lerp((float)Track.Jaw[i], (float)Track.Jaw[j], f);
+            Contact = Track.Contact[i];
             if (_jawUpper != null)
             {
-                float jaw = Mathf.Lerp((float)Track.Jaw[i], (float)Track.Jaw[j], f);
-                float angle = jaw * JawOpenAngle;
+                float angle = Jaw * JawOpenAngle;
                 _jawUpper.localRotation = Quaternion.Euler(-angle, 0f, 0f);
                 _jawLower.localRotation = Quaternion.Euler(angle, 0f, 0f);
             }
         }
 
-        /// <summary>Interpolation-free value of "contact" at t (the sample at or before t), or null.</summary>
-        public string ContactAt(double t)
-        {
-            int i;
-            double u;
-            return Track.FindSegment(t, out i, out u) ? Track.Contact[i] : null;
-        }
-
-        /// <summary>Shows the disc on the peg board surface under the tip, or hides it (no board in view).</summary>
+        /// <summary>Shows the disc on the peg board surface under the tip, or hides it (no board in view, or the tool is absent).</summary>
         public void SetDisc(bool show)
         {
             if (_disc == null) return;
+            show = show && Present;
             if (_disc.gameObject.activeSelf != show) _disc.gameObject.SetActive(show);
             if (!show) return;
             Vector3 p = Root.transform.position;
@@ -124,6 +149,27 @@ namespace SurgSim
                           && Mathf.Abs(p.z) <= PegTransferSceneBuilder.BoardDepth * 0.5f;
             float surfaceY = overBoard ? 0f : -PegTransferSceneBuilder.BoardThickness;
             _disc.position = new Vector3(p.x, surfaceY + 0.0004f, p.z);
+        }
+
+        /// <summary>Destroys the per-ghost material instances. The GameObjects go with the ghost root.</summary>
+        public void Release()
+        {
+            ReleaseMaterials(Root);
+            if (_disc != null) ReleaseMaterials(_disc.gameObject);
+        }
+
+        static void ReleaseMaterials(GameObject go)
+        {
+            if (go == null) return;
+            Renderer[] renderers = go.GetComponentsInChildren<Renderer>(true);
+            for (int i = 0; i < renderers.Length; i++)
+            {
+                // MakePrimitive tints through renderer.material, which makes a per-object instance that
+                // Unity does not destroy with the GameObject. Only such instances are destroyed here,
+                // never a shared or built-in material.
+                Material m = renderers[i] != null ? renderers[i].sharedMaterial : null;
+                if (m != null && m.name.EndsWith("(Instance)", System.StringComparison.Ordinal)) Object.Destroy(m);
+            }
         }
     }
 }

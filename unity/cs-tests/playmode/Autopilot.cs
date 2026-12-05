@@ -4,6 +4,16 @@ using SurgSim;
 using SurgSim.Overlay;
 using UnityEngine.UI;
 
+// Play mode autopilot for the peg transfer task, run by ../playtest.sh through `unity command script eval`.
+// A full run: 12 transfers with a hand-off each, plus
+//   - start: the task starts at the first successful grasp and by nothing else (owner B decision 4c);
+//   - one mid-air release over the board: the object lands inside the reachable field, no drop line
+//     is written, and it is picked up again and transferred (decision 4b);
+//   - one release beyond the reachable field: the object is put back and exactly one drop line is written;
+//   - push-to-talk and one quiz answer.
+// A check that does not hold writes a line containing "FAILED"; playtest.sh fails on that word.
+// The last line ("end: ...") is parsed by playtest.sh: keep its format.
+
 static async Task Hold(float secs)
 {
     float t0 = Time.unscaledTime;
@@ -24,12 +34,18 @@ static async Task Move(Grasper g, Vector3 to, float secs)
     }
 }
 
-static async Task<bool> Pick(Grasper g, PegObject obj, StringBuilder log)
+// Brings the open tip onto the object, ready to close.
+static async Task Approach(Grasper g, PegObject obj)
 {
     Vector3 p = obj.transform.position;
     await Move(g, new Vector3(p.x, 0.04f, p.z), 0.35f);
     p = obj.transform.position;
     await Move(g, p + Vector3.up * 0.001f, 0.25f);
+}
+
+static async Task<bool> Pick(Grasper g, PegObject obj, StringBuilder log)
+{
+    await Approach(g, obj);
     g.SetClosed(true);
     await Hold(0.15f);
     bool ok = g.Held == obj;
@@ -71,6 +87,7 @@ var log = new StringBuilder();
 var hub = TelemetryHub.Instance;
 var task = Object.FindAnyObjectByType<PegTransferTask>();
 var board = Object.FindAnyObjectByType<PegTransferSceneBuilder>();
+var input = Object.FindAnyObjectByType<DesktopInput>();
 var gs = Object.FindObjectsByType<Grasper>(FindObjectsSortMode.None);
 Grasper L = gs.First(g => g.ToolId == "grasper_L");
 Grasper R = gs.First(g => g.ToolId == "grasper_R");
@@ -83,17 +100,35 @@ int n = 0;
 // ---- transfer out: left pegs -> right pegs, picked by L, handed to R ----
 foreach (PegObject obj in board.Objects.ToArray())
 {
-    await Pick(L, obj, log);
-    if (n == 0) log.AppendLine("after first grasp phase=" + task.Current + " running=" + hub.TaskRunning + " session=" + hub.SessionId);
+    if (n == 0)
+    {
+        // Decision 4c: nothing but the first successful grasp starts the task. Checked in the same
+        // call that closes the jaw: idle before it; running, at t = 0, right after it.
+        await Approach(L, obj);
+        bool idleBefore = task.Current == PegTransferTask.Phase.Idle && !hub.TaskRunning;
+        L.SetClosed(true);
+        bool startedByGrasp = L.Held == obj && task.Current == PegTransferTask.Phase.TransferOut && hub.TaskRunning && hub.TaskTime <= 0.001;
+        log.AppendLine((idleBefore && startedByGrasp ? "" : "START FAILED ") + "after first grasp phase=" + task.Current + " running=" + hub.TaskRunning + " session=" + hub.SessionId
+            + " idleBefore=" + idleBefore + " held=" + (L.Held == obj) + " t=" + hub.TaskTime.ToString("F3"));
+        await Hold(0.15f);
+    }
+    else await Pick(L, obj, log);
     await HandOff(L, R, obj, meet, log);
 
     if (n == 2)
     {
-        // Deliberate drop: let go in mid-air between the peg groups.
+        // Decision 4b, not a drop: let go in mid-air between the peg groups. The object lands on the
+        // board inside the reachable field, nothing is written, and it is picked up again.
+        int dropsBefore = task.Drops, landingsBefore = task.Landings;
         await Move(R, new Vector3(0f, 0.05f, 0.01f), 0.3f);
         R.SetClosed(false);
-        await Hold(1.2f);
-        log.AppendLine("after drop: drops=" + task.Drops + " airborne=" + obj.Airborne + " pos=" + obj.transform.position.ToString("F4"));
+        // 1.2 s as before, longer only if the object has not come to rest by then.
+        float t0 = Time.unscaledTime;
+        while ((obj.Pending || Time.unscaledTime - t0 < 1.2f) && Time.unscaledTime - t0 < 5f) await Task.Yield();
+        bool landed = task.Drops == dropsBefore && task.Landings == landingsBefore + 1 && !obj.Pending && obj.Seat == null
+            && PegObject.InReach(obj.transform.position);
+        log.AppendLine((landed ? "" : "LANDING FAILED ") + "after mid-air release: drops=" + task.Drops + " landings=" + task.Landings
+            + " airborne=" + obj.Airborne + " pending=" + obj.Pending + " pos=" + obj.transform.position.ToString("F4"));
         await Pick(R, obj, log);
     }
     if (n == 3)
@@ -123,12 +158,36 @@ foreach (PegObject obj in board.Objects.ToArray())
             await Hold(0.3f);
         }
     }
+    if (n == 5)
+    {
+        // Decision 4b, the one drop of this run: let go beyond the field the tips can reach. The
+        // object comes to rest on the table outside the reach box, is put back at the front edge of
+        // the board, and one drop line is written. DesktopInput clamps the tip of the active tool
+        // to the reachable volume. R is not the active tool unless someone pressed Tab or E; only
+        // in that case DesktopInput is switched off for this one move.
+        int dropsBefore = task.Drops, landingsBefore = task.Landings;
+        bool unclamp = input != null && input.enabled && R.IsActive;
+        if (unclamp) input.enabled = false;
+        await Move(R, new Vector3(PegObject.ReachX + 0.03f, 0.03f, 0f), 0.4f);
+        Vector3 releasedAt = obj.transform.position;
+        R.SetClosed(false);
+        float t0 = Time.unscaledTime;
+        while (task.Drops == dropsBefore && Time.unscaledTime - t0 < 5f) await Task.Yield();
+        await Hold(0.2f);
+        if (unclamp) input.enabled = true;
+        bool dropped = !PegObject.InReach(releasedAt) && task.Drops == dropsBefore + 1 && task.Landings == landingsBefore
+            && !obj.Pending && obj.Seat == null && PegObject.InReach(obj.transform.position);
+        log.AppendLine((dropped ? "" : "DROP FAILED ") + "after out-of-reach release: drops=" + task.Drops + " landings=" + task.Landings
+            + " releasedAt=" + releasedAt.ToString("F4") + " waited=" + (Time.unscaledTime - t0).ToString("F1")
+            + " pending=" + obj.Pending + " pos=" + obj.transform.position.ToString("F4"));
+        await Pick(R, obj, log);
+    }
 
     Peg dest = board.Pegs.First(p => !p.Left && p.Occupant == null);
     await Place(R, obj, dest, log);
     n++;
 }
-log.AppendLine("after out: phase=" + task.Current + " onRight=" + board.CountOn(false) + " drops=" + task.Drops);
+log.AppendLine("after out: phase=" + task.Current + " onRight=" + board.CountOn(false) + " drops=" + task.Drops + " landings=" + task.Landings);
 
 // ---- transfer back: right pegs -> left pegs, picked by R, handed to L ----
 foreach (PegObject obj in board.Objects.ToArray())

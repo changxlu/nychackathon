@@ -21,6 +21,28 @@ namespace SurgSim
     /// clock than the frame that already wrote its pose lines).
     ///
     /// Events are only recorded while a task is running (t is undefined otherwise).
+    ///
+    /// Outside a running task (before the first task_start, between task_end or an abort and the
+    /// next task_start) NOTHING is written, to the session file or to the socket. That includes
+    /// Contract 4's B-to-C events:
+    ///   - talk_start and talk_end are dropped. A talk_start pressed before task_start is never
+    ///     sent, and neither is its talk_end, even if the button is released after task_start.
+    ///     Inside one session talk_start and talk_end are strictly paired and never nested; if the
+    ///     button is still held when the task ends or is aborted, the hub writes the talk_end
+    ///     itself, as the last line before task_end (or as the last line of an aborted session).
+    ///   - overlay_answer is dropped: an answer given to a card after the task ended does not
+    ///     reach C. C must not wait for one (AGENTS.md 4.18).
+    /// Commands from C (overlay_show, overlay_clear) are still received and raised through
+    /// CommandReceived at any time, task or no task.
+    ///
+    /// Late join. A socket client that connects while a task is running is sent that session's
+    /// header line (HeaderLine) as its first frame, then every line written from that moment on.
+    /// Earlier lines, task_start included, are not replayed: the session file is the full record.
+    /// So a late joiner sees t start above 0, misses the step_complete events already written,
+    /// and can receive a talk_end whose talk_start it never saw. A client that connects before
+    /// task_start receives nothing until the task begins, then the header exactly once. A client
+    /// that connects after task_end or an abort receives nothing until the next task's header.
+    /// The header-first guarantee and its locking argument are in Core/WsServer.cs.
     /// </summary>
     [DefaultExecutionOrder(-100)] // pose lines for a frame are written before that frame's events
     public class TelemetryHub : MonoBehaviour
@@ -45,7 +67,10 @@ namespace SurgSim
         public string SessionId { get; private set; }
         public string SessionPath { get; private set; }
 
-        /// <summary>Header line of the latest session, or null. A client that connects mid-session does not receive it.</summary>
+        /// <summary>
+        /// Header line of the latest session, or null before the first task. It keeps its value after the
+        /// task ends. While a task is running it is the first frame sent to a client that connects mid-session.
+        /// </summary>
         public string HeaderLine { get; private set; }
 
         public int ClientCount { get { try { return _ws != null ? _ws.ClientCount : 0; } catch { return 0; } } }
@@ -106,6 +131,7 @@ namespace SurgSim
 
         /// <summary>
         /// Opens a new session file, writes the header line and task_start at t = 0.
+        /// From here until EndTask or AbortTask, a socket client that connects gets the header first.
         /// mode must be "practice" or "assessed". Never throws.
         /// </summary>
         public void BeginTask(string taskId, string caseId, string mode)
@@ -139,7 +165,7 @@ namespace SurgSim
                 TaskRunning = true;
 
                 HeaderLine = TelemetryLines.Header(SessionId, UserId, taskId, caseId, mode);
-                Emit(HeaderLine);
+                EmitHeader(HeaderLine);
                 Emit(TelemetryLines.Event(0.0, Ids.TaskStart, null));
                 Debug.Log("[TelemetryHub] session " + SessionId + " -> " + (SessionPath ?? "(no file)"));
             }
@@ -149,14 +175,17 @@ namespace SurgSim
             }
         }
 
-        /// <summary>Normal completion: writes task_end, then closes the session file.</summary>
+        /// <summary>
+        /// Normal completion: writes task_end, then closes the session file. A socket client that
+        /// connects after this call receives nothing until the next BeginTask.
+        /// </summary>
         public void EndTask()
         {
             if (!TaskRunning) return;
             try
             {
                 CloseTalk();
-                Emit(TelemetryLines.Event(_clock, Ids.TaskEnd, null));
+                EmitLast(TelemetryLines.Event(_clock, Ids.TaskEnd, null));
             }
             catch (Exception e)
             {
@@ -165,11 +194,24 @@ namespace SurgSim
             CloseSession();
         }
 
-        /// <summary>Restart or quit mid-task: closes the session file WITHOUT task_end, so the record stays truthful.</summary>
+        /// <summary>
+        /// Restart or quit mid-task: closes the session file WITHOUT task_end, so the record stays truthful.
+        /// A socket client that connects after this call receives nothing until the next BeginTask.
+        /// </summary>
         public void AbortTask()
         {
             if (!TaskRunning) return;
-            try { CloseTalk(); } // a client that received talk_start must also get talk_end
+            try
+            {
+                // A client that received talk_start must also get talk_end.
+                string last = null;
+                if (_talkOpen)
+                {
+                    _talkOpen = false;
+                    last = TelemetryLines.Event(_clock, Ids.TalkEnd, null);
+                }
+                EmitLast(last);
+            }
             catch (Exception e) { Debug.LogError("[TelemetryHub] AbortTask failed: " + e); }
             CloseSession();
         }
@@ -177,7 +219,8 @@ namespace SurgSim
         /// <summary>
         /// Writes an event line now. The event must be in the closed vocabulary (AGENTS.md 2.3).
         /// task_start, task_end and overlay_answer have their own methods and are refused here.
-        /// Ignored while no task is running. Never throws.
+        /// While no task is running the event is dropped: nothing goes to the file or to the socket,
+        /// for talk_start and talk_end as for every other event. Never throws.
         /// </summary>
         public void LogEvent(string evt, string toolOrNull = null)
         {
@@ -226,13 +269,21 @@ namespace SurgSim
             }
         }
 
-        /// <summary>Push-to-talk button state from the overlay: true = talk_start, false = talk_end.</summary>
+        /// <summary>
+        /// Push-to-talk button state from the overlay: true = talk_start, false = talk_end.
+        /// Outside a running task nothing is written. A press that began before task_start is dropped
+        /// together with its release, so C never receives a talk_end without a talk_start in the same
+        /// session file. (A socket client that joined mid-session can: see the class comment.)
+        /// </summary>
         public void LogTalk(bool down)
         {
             LogEvent(down ? Ids.TalkStart : Ids.TalkEnd);
         }
 
-        /// <summary>Contract 4, B to C: {"t":..,"event":"overlay_answer","id":..,"choice":n}. Ignored while no task is running.</summary>
+        /// <summary>
+        /// Contract 4, B to C: {"t":..,"event":"overlay_answer","id":..,"choice":n}.
+        /// While no task is running the answer is dropped: nothing goes to the file or to the socket.
+        /// </summary>
         public void LogOverlayAnswer(string id, int choice)
         {
             try
@@ -337,16 +388,45 @@ namespace SurgSim
         void Emit(string line)
         {
             if (line == null) return;
-            if (_writer != null)
-            {
-                try { _writer.WriteLine(line); }
-                catch (Exception e) { Debug.LogWarning("[TelemetryHub] file write failed: " + e.Message); }
-            }
+            WriteToFile(line);
             if (_ws != null)
             {
                 try { _ws.Broadcast(line); }
                 catch (Exception e) { Debug.LogWarning("[TelemetryHub] broadcast failed: " + e.Message); }
             }
+        }
+
+        // First line of a session. The socket server sends it to the clients connected now and keeps it
+        // as the first frame for every client that connects before EmitLast (late join).
+        void EmitHeader(string line)
+        {
+            WriteToFile(line);
+            if (_ws != null)
+            {
+                try { _ws.BeginSession(line); }
+                catch (Exception e) { Debug.LogWarning("[TelemetryHub] broadcast failed: " + e.Message); }
+            }
+        }
+
+        // Last line of a session, or null when an aborted session has nothing more to say. Sending it
+        // and ending the late-join header are one step in the server. A client that connects around this
+        // moment is either in time (header, then this line) or too late (nothing): it can never be sent
+        // the header of a session whose last line is already out.
+        void EmitLast(string lineOrNull)
+        {
+            if (lineOrNull != null) WriteToFile(lineOrNull);
+            if (_ws != null)
+            {
+                try { _ws.EndSession(lineOrNull); }
+                catch (Exception e) { Debug.LogWarning("[TelemetryHub] broadcast failed: " + e.Message); }
+            }
+        }
+
+        void WriteToFile(string line)
+        {
+            if (_writer == null) return;
+            try { _writer.WriteLine(line); }
+            catch (Exception e) { Debug.LogWarning("[TelemetryHub] file write failed: " + e.Message); }
         }
 
         // "s_" + UTC yyyyMMdd_HHmmss. SessionWriter overwrites a file of the same name, so a second
@@ -386,6 +466,9 @@ namespace SurgSim
             _lastTaskTime = _clock;
             TaskRunning = false;
             _talkOpen = false;
+            // Normally already done by EmitLast. Repeated here so that a failure on the way out can
+            // never leave the server greeting late joiners with the header of a finished session.
+            if (_ws != null) { try { _ws.EndSession(); } catch { } }
             if (_writer != null)
             {
                 try { _writer.Dispose(); } catch { }

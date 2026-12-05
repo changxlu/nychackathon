@@ -29,8 +29,10 @@ import validate_session as vs  # noqa: E402
 
 from websockets.asyncio.client import connect  # noqa: E402
 
-SAMPLE = TOOLS / "samples" / "s_sample_peg.jsonl"
+SAMPLES = TOOLS / "samples"
+SAMPLE = SAMPLES / "s_sample_peg.jsonl"
 SCHEMA = REPO_ROOT / "contracts" / "telemetry.schema.json"
+REPO_IDS = REPO_ROOT / "contracts" / "ids.json"
 
 # Contract 3 and Contract 1 examples from AGENTS.md section 3.
 TASK_PEG = {
@@ -40,7 +42,12 @@ TASK_PEG = {
                 "drops": {"max": 0, "source": "same"},
                 "path_m": {}, "critical_contacts": {"max": 0}},
 }
-TASK_CHOLE = {"schema_version": 1, "task_id": "chole_cvs", "steps": ["expose_triangle", "clip_duct"], "metrics": {}}
+# B's proposed chole_cvs steps (unity/docs/chole-cvs-design.md); C owns the real task file.
+CHOLE_STEPS = ["retract_gallbladder", "clear_triangle", "expose_cystic_plate", "critical_view",
+               "clip_duct", "clip_artery", "divide_duct", "divide_artery"]
+TASK_CHOLE = {"schema_version": 1, "task_id": "chole_cvs", "steps": CHOLE_STEPS, "metrics": {}}
+# contracts/ids.json as it is today.
+IDS = {"schema_version": 1, "structures": ["liver", "gallbladder", "cystic_duct", "cystic_artery", "common_bile_duct"]}
 MANIFEST = {
     "schema_version": 1, "case_id": "case_001", "source": "TCIA <collection>", "modality": "CT",
     "structures": [
@@ -96,6 +103,32 @@ def chole_session():
     return good_session(steps=False, task_id="chole_cvs", case_id="case_001")
 
 
+def chole_full_session(steps=CHOLE_STEPS):
+    """chole_cvs on case_001 with every tool, structure and event kind the task writes: grasper_L
+    retracting throughout, then hook, clip_applier and scissors in turn (one second each at 30 Hz)."""
+    objs = [header(task_id="chole_cvs", case_id="case_001"), event(0.0, "task_start")]
+    script = {
+        5: [("step_complete:" + steps[0], None)],
+        20: [("critical_contact:common_bile_duct", "hook"), ("step_complete:" + steps[1], None)],
+        25: [("step_complete:" + steps[2], None), ("step_complete:" + steps[3], None)],
+        40: [("clip_placed:cystic_duct", "clip_applier"), ("clip_placed:cystic_duct", "clip_applier"),
+             ("step_complete:" + steps[4], None)],
+        50: [("clip_placed:cystic_artery", "clip_applier"), ("step_complete:" + steps[5], None)],
+        70: [("cut:cystic_duct", "scissors"), ("step_complete:" + steps[6], None)],
+        85: [("cut:cystic_artery", "scissors"), ("step_complete:" + steps[7], None)],
+    }
+    t = 0.0
+    for i in range(90):
+        t = round(i / 30.0, 4)
+        right, touching = (("hook", "liver"), ("clip_applier", "cystic_duct"), ("scissors", "cystic_artery"))[i // 30]
+        objs.append(pose(t, "grasper_L", contact="gallbladder", jaw=0.0))
+        objs.append(pose(t, right, contact=touching if i % 2 else None))
+        for name, tool in script.get(i, []):
+            objs.append(event(t, name, **({"tool": tool} if tool else {})))
+    objs.append(event(t, "task_end"))
+    return objs
+
+
 def dump(objs):
     return [o if isinstance(o, (str, bytes)) else json.dumps(o, separators=(",", ":")) for o in objs]
 
@@ -119,6 +152,12 @@ class TempFiles(unittest.TestCase):
         cls.task_peg = cls.write_json("fls_peg_transfer.json", TASK_PEG)
         cls.task_chole = cls.write_json("chole_cvs.json", TASK_CHOLE)
         cls.manifest = cls.write_json("manifest.json", MANIFEST)
+        # Stand-ins for the repo's /contracts folder, so the tests do not depend on what is merged there.
+        # contracts: ids.json only (no task file exists yet). contracts_tasks: ids.json and both task files.
+        # contracts_empty: nothing at all.
+        cls.contracts = cls.make_contracts("contracts", IDS)
+        cls.contracts_tasks = cls.make_contracts("contracts_tasks", IDS, fls_peg_transfer=TASK_PEG, chole_cvs=TASK_CHOLE)
+        cls.contracts_empty = cls.make_contracts("contracts_empty", None)
 
     @classmethod
     def tearDownClass(cls):
@@ -127,8 +166,19 @@ class TempFiles(unittest.TestCase):
     @classmethod
     def write_json(cls, name, obj):
         path = cls.dir / name
+        path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(json.dumps(obj), encoding="utf-8")
         return str(path)
+
+    @classmethod
+    def make_contracts(cls, name, ids, **tasks):
+        """A contracts folder: ids.json (unless `ids` is None) and tasks/<task_id>.json per keyword."""
+        (cls.dir / name).mkdir(parents=True, exist_ok=True)
+        if ids is not None:
+            cls.write_json(f"{name}/ids.json", ids)
+        for task_id, task in tasks.items():
+            cls.write_json(f"{name}/tasks/{task_id}.json", task)
+        return str(cls.dir / name)
 
     def write_session(self, name, objs):
         path = self.dir / name
@@ -136,12 +186,14 @@ class TempFiles(unittest.TestCase):
         return str(path)
 
     def assertValid(self, objs, **options):
+        options.setdefault("contracts", self.contracts)
         v = vs.validate_lines(dump(objs), **options)
         self.assertEqual(v.errors, [])
         return v
 
     def assertFails(self, objs, text, line=None, **options):
         """Validation must fail with an error containing `text` (on 1-based `line` if given)."""
+        options.setdefault("contracts", self.contracts)
         v = vs.validate_lines(dump(objs), **options)
         hits = [(ln, msg) for ln, msg in v.errors if text in msg]
         self.assertTrue(hits, f"no error containing {text!r}; errors: {v.errors}; warnings: {v.warnings}")
@@ -172,9 +224,10 @@ class SampleTests(TempFiles):
         self.assertEqual(out.read_text(encoding="utf-8").splitlines(), gen.generate_lines(3, "assessed", "s_cli", "u_77"))
 
     def test_sample_passes_validation(self):
-        v = vs.validate_file(str(SAMPLE), task_files=[self.task_peg], strict=True)
+        v = vs.validate_file(str(SAMPLE), task_files=[self.task_peg], strict=True, contracts=self.contracts)
         self.assertEqual(v.errors, [])
         self.assertEqual(v.warnings, [])
+        self.assertEqual(v.notes, [])
         self.assertEqual(v.header, {"schema_version": 1, "session_id": "s_sample_peg", "user_id": "u_01",
                                     "task_id": "fls_peg_transfer", "case_id": "case_000", "mode": "practice"})
         self.assertTrue(50.0 <= v.duration <= 65.0, v.duration)
@@ -183,11 +236,82 @@ class SampleTests(TempFiles):
         self.assertEqual(v.counts["event"], 8)
         self.assertGreater(v.counts["pose"], 3000)
 
+    def test_every_committed_sample_passes_validation(self):
+        # Includes the sessions recorded by the Unity build, whatever they are called.
+        files = sorted(SAMPLES.glob("*.jsonl"))
+        self.assertIn(SAMPLE, files)
+        for path in files:
+            with self.subTest(path.name):
+                v = vs.validate_file(str(path), strict=True, strict_rate=True, contracts=self.contracts)
+                self.assertEqual(v.errors, [])
+                self.assertEqual(v.header["task_id"], "fls_peg_transfer")
+                self.assertEqual(v.header["case_id"], "case_000")
+
     def test_assessed_sample_has_no_quiz_answer_and_passes(self):
         lines = gen.generate_lines(seed=5, mode="assessed")
         self.assertFalse(any("overlay_answer" in line for line in lines))
-        v = vs.validate_lines(lines, strict=True)
+        v = vs.validate_lines(lines, strict=True, contracts=self.contracts)
         self.assertEqual(v.errors, [])
+
+    def test_start_is_the_first_grasp(self):
+        # Owner B decision 4c: task_start is the first successful grasp. Nothing comes before it,
+        # and at t = 0 grasper_L is already on the first object and closes.
+        for seed, mode in ((1, "practice"), (2, "assessed"), (9, "practice")):
+            with self.subTest(seed=seed, mode=mode):
+                rows, marks = gen.build_marked(seed, mode)
+                self.assertEqual(rows[0], {"t": 0.0, "event": "task_start"})
+                self.assertEqual([r["t"] for r in rows[1:3]], [0.0, 0.0])
+                self.assertEqual([r["tool"] for r in rows[1:3]], ["grasper_L", "grasper_R"])
+                left = [r for r in rows if r.get("tool") == "grasper_L" and "pos" in r]
+                self.assertEqual(marks["start"]["tool"], "grasper_L")
+                self.assertEqual(left[0]["jaw"], 1.0)
+                self.assertLess(max(abs(a - b) for a, b in zip(left[0]["pos"], marks["start"]["pos"])), 0.001)
+                closed = next(r for r in left if r["jaw"] < 0.5)
+                self.assertLess(closed["t"], 0.2, "the jaw closes on the first object right at the start")
+                # still on the object while it closes: no approach inside the session
+                self.assertLess(max(abs(a - b) for a, b in zip(closed["pos"], marks["start"]["pos"])), 0.001)
+
+    def test_drop_only_when_the_object_leaves_the_reachable_field(self):
+        # Owner B decision 4b: a mid-air release that lands inside the field writes nothing;
+        # a release outside the field writes exactly one drop line.
+        def tip(rows, tool, t):
+            return min((r for r in rows if r.get("tool") == tool and "pos" in r), key=lambda r: abs(r["t"] - t))
+
+        for seed, mode in ((1, "practice"), (2, "assessed"), (9, "practice")):
+            with self.subTest(seed=seed, mode=mode):
+                rows, marks = gen.build_marked(seed, mode)
+                drops = [r for r in rows if r.get("event") == "drop"]
+                landing, drop = marks["landing"], marks["drop"]
+                self.assertNotEqual(landing["object"], drop["object"])
+
+                # the mid-air release: jaw closed, inside the field, then open; no event for it
+                held = tip(rows, landing["tool"], landing["t_release"])
+                self.assertLess(held["jaw"], 0.5)
+                self.assertTrue(gen.in_reach(held["pos"]), held)
+                self.assertGreater(held["pos"][1], 0.03, "released in mid-air, not on the board")
+                self.assertGreater(tip(rows, landing["tool"], landing["t_release"] + 0.3)["jaw"], 0.9)
+                regrip = next(r for r in rows if r.get("tool") == landing["tool"] and "pos" in r
+                              and r["t"] > landing["t_release"] + 0.3 and r["jaw"] < 0.5)
+                self.assertLess(regrip["pos"][1], 0.006, "picked up again from the board")
+
+                # the release out of reach: one drop line, by the tool that let go, shortly after
+                self.assertEqual(drops, [{"t": drop["t_event"], "event": "drop", "tool": drop["tool"]}])
+                held = tip(rows, drop["tool"], drop["t_release"])
+                self.assertLess(held["jaw"], 0.5)
+                self.assertFalse(gen.in_reach(held["pos"]), held)
+                self.assertTrue(0.3 <= drop["t_event"] - drop["t_release"] <= 0.7, drop)
+                regrip = next(r for r in rows if r.get("tool") == drop["tool"] and "pos" in r
+                              and r["t"] > drop["t_event"] and r["jaw"] < 0.5)
+                self.assertLess(max(abs(a - b) for a, b in zip(regrip["pos"], drop["recover"])), 0.002,
+                                "picked up again where Unity puts a lost object back")
+                self.assertTrue(gen.in_reach(drop["recover"]))
+
+    def test_task_ends_when_the_last_object_is_seated(self):
+        rows = gen.build(1, "practice")
+        back = next(r for r in rows if r.get("event") == "step_complete:transfer_back")
+        self.assertEqual(rows[-2:], [back, {"t": back["t"], "event": "task_end"}])
+        out = next(r for r in rows if r.get("event") == "step_complete:transfer_out")
+        self.assertLess(out["t"], back["t"])
 
     def test_sample_content(self):
         rows = [json.loads(line) for line in SAMPLE.read_text(encoding="utf-8").splitlines()]
@@ -213,7 +337,7 @@ class SampleTests(TempFiles):
         proc = subprocess.run([sys.executable, str(TOOLS / "validate_session.py"), str(SAMPLE), "--strict"],
                               capture_output=True, text=True, timeout=60)
         self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
-        self.assertRegex(proc.stdout, r"OK: .*s_sample_peg\.jsonl: \d+ pose lines, 8 events, last t=59\.049, 0 warning")
+        self.assertRegex(proc.stdout, r"OK: .*s_sample_peg\.jsonl: \d+ pose lines, 8 events, last t=57\.489, 0 warning")
         self.assertIn("task_end x1", proc.stdout)
 
 
@@ -237,8 +361,10 @@ class ValidSessionTests(TempFiles):
             '{"t":55.0,"event":"cut:cystic_duct","tool":"scissors"}',
             '{"t":60.0,"event":"task_end"}',
         ]
-        self.assertEqual(vs.validate_lines(lines).errors, [])                          # built-in ID list
-        self.assertEqual(vs.validate_lines(lines, manifest=self.manifest).errors, [])  # IDs from the manifest
+        self.assertEqual(vs.validate_lines(lines).errors, [])                              # the repo's /contracts
+        self.assertEqual(vs.validate_lines(lines, contracts=self.contracts).errors, [])    # IDs from ids.json
+        self.assertEqual(vs.validate_lines(lines, contracts=False).errors, [])             # built-in ID list
+        self.assertEqual(vs.validate_lines(lines, manifest=self.manifest).errors, [])      # IDs from the manifest
 
     def test_crlf_line_ends_are_accepted(self):
         path = self.dir / "crlf.jsonl"
@@ -248,17 +374,185 @@ class ValidSessionTests(TempFiles):
     def test_task_file_gives_steps_for_other_tasks(self):
         objs = chole_session()
         line = insert_before_end(objs, {"event": "step_complete:clip_duct"})
-        self.assertFails(objs, "cannot check step 'clip_duct'", line=line)
-        self.assertValid(objs, task_files=[self.task_chole])
-        self.assertFails(objs, "cannot check step", task_files=[self.task_peg])  # a file for another task
+        self.assertEqual(self.assertValid(objs, task_files=[self.task_chole]).notes, [])
+        objs[line - 1]["event"] = "step_complete:staple_duct"
+        self.assertFails(objs, "unknown step 'staple_duct' for task 'chole_cvs'", line=line, task_files=[self.task_chole])
+        # a file for another task does not give chole_cvs a step list: form check and a NOTE
+        v = self.assertValid(objs, task_files=[self.task_peg])
+        self.assertEqual(len(v.notes), 1, v.notes)
 
     def test_extra_ids(self):
         objs = chole_session()
-        objs[2]["contact"] = "common_bile_duct"
-        self.assertFails(objs, "unknown contact structure ID 'common_bile_duct'", line=3)
-        self.assertValid(objs, ids={"common_bile_duct"})
-        ids_file = self.write_json("ids.json", {"ids": ["common_bile_duct"]})
+        objs[2]["contact"] = "portal_vein"
+        self.assertFails(objs, "unknown contact structure ID 'portal_vein'", line=3)
+        self.assertValid(objs, ids={"portal_vein"})
+        ids_file = self.write_json("extra_ids.json", {"ids": ["portal_vein"]})
         self.assertValid(objs, ids=ids_file)
+
+
+# ---- chole_cvs sessions and the /contracts folder ------------------------------------------------
+
+class CholeAndContractsTests(TempFiles):
+    def test_chole_session_without_a_task_file_passes_with_one_note(self):
+        objs = chole_full_session()
+        v = self.assertValid(objs, strict=True, strict_rate=True)  # contracts: ids.json, no task file
+        self.assertEqual(v.warnings, [])
+        self.assertEqual(len(v.notes), 1, v.notes)
+        self.assertIn("chole_cvs.json", v.notes[0])
+        self.assertIn("checked for form only", v.notes[0])
+        for name in ["critical_contact:common_bile_duct", "clip_placed:cystic_duct", "clip_placed:cystic_artery",
+                     "cut:cystic_duct", "cut:cystic_artery"] + ["step_complete:" + step for step in CHOLE_STEPS]:
+            self.assertIn(name, v.events)
+        self.assertEqual(v.events["clip_placed:cystic_duct"], 2)
+        self.assertEqual(v.counts["pose"], 180)
+        # any lowercase_underscore step name passes the form check, with the same single NOTE
+        v = self.assertValid(chole_full_session(steps=["step_%d" % i for i in range(8)]), strict=True)
+        self.assertEqual(len(v.notes), 1, v.notes)
+
+    def test_chole_steps_come_from_the_contracts_task_file_when_it_exists(self):
+        v = self.assertValid(chole_full_session(), strict=True, contracts=self.contracts_tasks)
+        self.assertEqual(v.notes, [])
+        self.assertEqual(v.steps, CHOLE_STEPS)
+        renamed = chole_full_session(steps=["expose_triangle"] + CHOLE_STEPS[1:])
+        self.assertFails(renamed, "unknown step 'expose_triangle' for task 'chole_cvs'", contracts=self.contracts_tasks)
+        # --task-file wins over the contracts folder
+        other = self.write_json("chole_other.json", dict(TASK_CHOLE, steps=["expose_triangle"] + CHOLE_STEPS[1:]))
+        self.assertValid(renamed, contracts=self.contracts_tasks, task_files=[other])
+        self.assertFails(chole_full_session(), "unknown step 'retract_gallbladder'", contracts=self.contracts_tasks,
+                         task_files=[other])
+
+    def test_peg_steps_come_from_the_contracts_task_file_when_it_exists(self):
+        self.assertEqual(self.assertValid(good_session(), contracts=self.contracts_tasks).notes, [])
+        renamed = self.make_contracts("contracts_renamed", IDS, fls_peg_transfer=dict(TASK_PEG, steps=["there", "back"]))
+        self.assertFails(good_session(), "unknown step 'transfer_out' for task 'fls_peg_transfer' (allowed: ['there', 'back'])",
+                         contracts=renamed)
+        # no task file: the built-in steps (PegTransferTask.cs defaults), and a NOTE that says so
+        v = self.assertValid(good_session(), strict=True)
+        self.assertEqual(len(v.notes), 1, v.notes)
+        self.assertIn("fls_peg_transfer.json", v.notes[0])
+        self.assertIn("built-in list ['transfer_out', 'transfer_back']", v.notes[0])
+
+    def test_unknown_ids_in_a_chole_session_fail_loudly(self):
+        def with_event(name, **extra):
+            objs = chole_full_session()
+            return objs, insert_before_end(objs, dict({"event": name}, **extra))
+
+        for name, text in (("cut:hepatic_duct", "unknown structure ID 'hepatic_duct'"),
+                           ("clip_placed:Cystic_Duct", "unknown structure ID 'Cystic_Duct'"),
+                           ("critical_contact:cystic-duct", "unknown structure ID 'cystic-duct'"),
+                           ("critical_contact:", "needs ':<structure_id>'"),
+                           ("step_complete:Clip-Duct", "malformed step name 'Clip-Duct'"),
+                           ("step_complete:clip duct", "malformed step name 'clip duct'"),
+                           ("step_complete:", "needs ':<step>'"),
+                           ("clip:cystic_duct", "unknown event 'clip:cystic_duct'")):
+            with self.subTest(name):
+                objs, line = with_event(name)
+                self.assertFails(objs, text, line=line)
+        objs, line = with_event("cut:cystic_duct", tool="stapler")
+        self.assertFails(objs, "unknown tool 'stapler'", line=line)
+        objs = chole_full_session()
+        objs[3]["tool"] = "stapler"
+        self.assertFails(objs, "unknown tool 'stapler'", line=4)
+        objs = chole_full_session()
+        objs[5]["contact"] = "portal_vein"
+        self.assertFails(objs, "unknown contact structure ID 'portal_vein'", line=6)
+        objs, line = with_event("step_complete:" + CHOLE_STEPS[0])
+        self.assertFails(objs, "step 'retract_gallbladder' completed twice", line=line)
+        # the anatomy task on the box-trainer case
+        objs = chole_full_session()
+        objs[0]["case_id"] = "case_000"
+        self.assertFails(objs, "case_id 'case_000' is the box trainer", line=1)
+
+    def test_structure_ids_come_from_ids_json(self):
+        small = self.make_contracts("contracts_small", {"schema_version": 1, "structures": ["liver", {"id": "spleen"}],
+                                                        "tools": ["stapler"]})
+        objs = chole_session()
+        objs[2]["contact"] = "spleen"
+        self.assertFails(objs, "unknown contact structure ID 'spleen'", line=3)
+        self.assertValid(objs, contracts=small)
+        objs[2]["contact"] = "gallbladder"  # in the built-in list, not in this ids.json
+        self.assertFails(objs, "unknown contact structure ID 'gallbladder'", line=3, contracts=small)
+        # an optional "tools" list extends the tool IDs (the key C's scorer reads)
+        objs[2]["contact"] = None
+        objs[2]["tool"] = "stapler"
+        self.assertFails(objs, "unknown tool 'stapler'", line=3)
+        self.assertValid(objs, contracts=small)
+
+    def test_without_ids_json_the_built_in_list_is_used_and_noted(self):
+        for contracts in (self.contracts_empty, False):
+            with self.subTest(contracts=contracts):
+                objs = chole_session()
+                objs[2]["contact"] = "common_bile_duct"
+                v = self.assertValid(objs, contracts=contracts, strict=True)
+                notes = [n for n in v.notes if "structure IDs checked against the built-in list" in n]
+                self.assertEqual(len(notes), 1, v.notes)
+                objs[2]["contact"] = "spleen"
+                self.assertFails(objs, "unknown contact structure ID 'spleen'", line=3, contracts=contracts)
+        # with a manifest the IDs are the manifest's and there is nothing to note
+        self.assertEqual(self.assertValid(chole_session(), contracts=self.contracts_empty, manifest=self.manifest,
+                                          task_files=[self.task_chole]).notes, [])
+
+    def test_built_in_ids_are_in_the_repo_ids_json(self):
+        if not REPO_IDS.is_file():
+            self.skipTest(f"{REPO_IDS} not present")
+        structures, _tools = vs.load_contract_ids(REPO_IDS)
+        self.assertLessEqual(vs.STRUCTURE_IDS, structures, "validate_session.STRUCTURE_IDS has an ID that ids.json lacks")
+        self.assertLessEqual({"liver", "gallbladder", "cystic_duct", "cystic_artery", "common_bile_duct"}, structures)
+
+    def test_unusable_contract_files_are_errors_not_guesses(self):
+        lines = dump(chole_full_session())
+        wrong_task = self.make_contracts("contracts_wrong_task", IDS, chole_cvs=TASK_PEG)
+        with self.assertRaisesRegex(ValueError, "task_id is 'fls_peg_transfer', expected 'chole_cvs'"):
+            vs.validate_lines(lines, contracts=wrong_task)
+        no_steps = self.make_contracts("contracts_no_steps", IDS, chole_cvs={"schema_version": 1, "task_id": "chole_cvs"})
+        with self.assertRaisesRegex(ValueError, "'steps' must be a list"):
+            vs.validate_lines(lines, contracts=no_steps)
+        for name, ids, text in (("contracts_ids_v2", dict(IDS, schema_version=2), "schema_version must be 1"),
+                                ("contracts_ids_list", ["liver"], "must be a JSON object"),
+                                ("contracts_ids_none", {"schema_version": 1}, "'structures' must be a list"),
+                                ("contracts_ids_bad", {"schema_version": 1, "structures": ["liver", 3]}, "bad entry 3")):
+            with self.subTest(name):
+                with self.assertRaisesRegex(ValueError, text):
+                    vs.validate_lines(lines, contracts=self.make_contracts(name, ids))
+
+    def test_cli_note_line_and_contracts_options(self):
+        def cli(*args):
+            return subprocess.run([sys.executable, str(TOOLS / "validate_session.py"), *args],
+                                  capture_output=True, text=True, timeout=60)
+
+        chole = self.write_session("s_chole.jsonl", chole_full_session())
+        proc = cli(chole, "--contracts", self.contracts, "--strict", "--strict-rate")
+        self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
+        notes = [line for line in proc.stdout.splitlines() if line.startswith("NOTE: ")]
+        self.assertEqual(len(notes), 1, proc.stdout)
+        self.assertIn("chole_cvs.json", notes[0])
+        self.assertIn("OK: ", proc.stdout)
+        self.assertIn("cut:cystic_artery x1", proc.stdout)
+
+        proc = cli(chole, "--contracts", self.contracts_tasks, "--strict")
+        self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
+        self.assertNotIn("NOTE", proc.stdout)
+
+        proc = cli(chole, "--no-contracts")
+        self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
+        self.assertEqual(proc.stdout.count("NOTE: "), 2, proc.stdout)  # ids.json and the task file
+
+        renamed = self.write_session("s_chole_renamed.jsonl", chole_full_session(steps=["expose_triangle"] + CHOLE_STEPS[1:]))
+        proc = cli(renamed, "--contracts", self.contracts_tasks)
+        self.assertEqual(proc.returncode, 1)
+        self.assertRegex(proc.stdout, r"s_chole_renamed\.jsonl:\d+: error: unknown step 'expose_triangle' for task 'chole_cvs'")
+
+        unknown = chole_full_session()
+        line = insert_before_end(unknown, {"event": "cut:hepatic_duct", "tool": "scissors"})
+        proc = cli(self.write_session("s_chole_unknown.jsonl", unknown), "--contracts", self.contracts)
+        self.assertEqual(proc.returncode, 1)
+        self.assertIn(f"s_chole_unknown.jsonl:{line}: error: unknown structure ID 'hepatic_duct'", proc.stdout)
+
+        wrong_task = self.make_contracts("contracts_cli_wrong_task", IDS, chole_cvs=TASK_PEG)
+        proc = cli(chole, "--contracts", wrong_task)
+        self.assertEqual(proc.returncode, 2)
+        self.assertIn("task_id is 'fls_peg_transfer', expected 'chole_cvs'", proc.stderr)
+        self.assertEqual(cli(chole, "--contracts", self.contracts, "--no-contracts").returncode, 2)
 
 
 # ---- corrupted sessions: each must fail with the right message ----------------------------------
@@ -414,7 +708,7 @@ class CorruptedSessionTests(TempFiles):
         line = insert_before_end(objs, {"event": "cut:vertebrae_L1"})
         v = self.assertFails(objs, "malformed contact structure ID 'vertebrae_L1'", line=3, ids={"vertebrae_L1"})
         self.assertIn(line, [ln for ln, msg in v.errors if "malformed structure ID 'vertebrae_L1'" in msg])
-        task = self.write_json("odd_task.json", dict(TASK_CHOLE, steps=["Clip-Duct"]))
+        task = self.write_json("odd_task.json", dict(TASK_CHOLE, steps=["Clip-Duct"]))  # listed, still malformed
         objs = chole_session()
         line = insert_before_end(objs, {"event": "step_complete:Clip-Duct"})
         self.assertFails(objs, "malformed step name 'Clip-Duct'", line=line, task_files=[task])
@@ -473,7 +767,7 @@ class CorruptedSessionTests(TempFiles):
         objs.insert(6, event(objs[6]["t"], "explosion"))                # line 7
         objs[12]["t"] = 0.0                                             # line 13
         path = self.write_session("s_bad.jsonl", objs)
-        proc = cli(path)
+        proc = cli(path, "--contracts", self.contracts)
         self.assertEqual(proc.returncode, 1)
         self.assertRegex(proc.stdout, r"s_bad\.jsonl:3: error: unknown tool 'forceps'")
         self.assertRegex(proc.stdout, r"s_bad\.jsonl:7: error: unknown event 'explosion'")
