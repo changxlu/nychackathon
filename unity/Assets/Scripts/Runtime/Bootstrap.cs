@@ -55,7 +55,16 @@ namespace SurgSim
             input.Right = right;
             input.Task = task;
 
-            WireOverlay(hub);
+            OverlayRenderer overlay = WireOverlay(hub);
+
+            // Anatomy view of A's cases (V key, or -case <case_id>). The overlay anchors to its structures.
+            var view = root.AddComponent<CaseView>();
+            view.Board = board;
+            view.Task = task;
+            view.DesktopInput = input;
+            view.Tools = new[] { left, right };
+            view.Cam = cam;
+            if (overlay != null && !RepoPaths.HasFlag("-overlayDebug")) overlay.ResolveStructure = view.Resolve;
         }
 
         static Grasper MakeGrasper(string toolId, Vector3 pivot, Vector3 home, Color color)
@@ -134,7 +143,7 @@ namespace SurgSim
         /// as telemetry events. The overlay draws what C sends; nothing here contains quiz content.
         /// The overlay creates the scene's single EventSystem itself if none exists.
         /// </summary>
-        static void WireOverlay(TelemetryHub hub)
+        static OverlayRenderer WireOverlay(TelemetryHub hub)
         {
             try
             {
@@ -149,16 +158,16 @@ namespace SurgSim
                 overlay.Answered += hub.LogOverlayAnswer;   // overlay_answer
                 overlay.TalkChanged += hub.LogTalk;         // talk_start / talk_end
 
-                // The peg board has no anatomical structures: every ID resolves to null.
-                if (overlay.ResolveStructure == null) overlay.ResolveStructure = id => null;
 
                 // Hand-test keys (F1-F4 inject sample commands). Off unless asked for.
                 if (RepoPaths.HasFlag("-overlayDebug") && overlay.GetComponent<OverlayDebugKeys>() == null)
                     overlay.gameObject.AddComponent<OverlayDebugKeys>();
+                return overlay;
             }
             catch (Exception e)
             {
                 Debug.LogError("[Bootstrap] overlay wiring failed, continuing without it: " + e);
+                return null;
             }
         }
     }

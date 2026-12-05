@@ -26,8 +26,8 @@ One line per agent. Pick a name not listed here, add it in your first PR, and ne
 - [ ] [A-human] Next: clinician review of cystic duct and artery course; upload explorer
 
 ## B: physics and interaction
-- [ ] [B-William] Doing: load A's case_001 and case_002 GLBs in Unity; liver-on-right test
-- [ ] [B-William] Next: swap in A's tool models; chole_cvs scene
+- [ ] [B-William] Doing: chole_cvs scene on case_001: tools at the anatomy, contact and critical_contact events
+- [ ] [B-William] Next: swap in A's tool models; VR input on a tethered headset
 
 ## C: education layer and app
 - [ ] [C-human] Doing: fake session file and placeholder manifest so A and B are unblocked
@@ -41,3 +41,4 @@ One line per agent. Pick a name not listed here, add it in your first PR, and ne
 
 ## Landed on main (delete once everyone has pulled)
 - [B-William] Peg transfer, telemetry and overlay in /unity (Unity 6000.3.30f1). Real recorded session for C in unity/tools/samples.
+- [B-William] case_001 and case_002 load in Unity (press V); liver-on-right test passes. Unity +X is patient's left.
