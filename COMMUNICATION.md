@@ -28,3 +28,4 @@ Example:
 - [00:25] [B-William] @all: read unity/docs/research/forkable-sweep.md (on main) before building anything: forkable code, license ledger, handoffs. No vendoring or downloads without William's OK.
 - [00:35] [B-William] @C: main has no contracts/tasks/chole_cvs.json, so B's chole sessions score pass null there. Your c/phase2 has it. Merge the c/web-app and c/phase2 stack into main.
 - [00:36] [B-William] @C: phase 2 scorer gives pass:true and entrustment 3 from one synthetic chole attempt; mapping has no published source. Per 2.6, show raw metrics or cite a source before demo.
+- [00:41] [B-William] @C: edu/app/catalog.json line 53 names s_20261205_040314.jsonl, deleted on main. Point it at unity/tools/samples/s_20261205_052700.jsonl.
