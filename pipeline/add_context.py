@@ -1,4 +1,4 @@
-"""Add surrounding organs from the same TotalSegmentator mask to an existing case bundle.
+"""Add surrounding organs from the mask a case was built from to that case bundle.
 
 Context only: low triangle counts, never critical. Uses the case origin (gallbladder label
 centroid) and the same export path as build_case.py.
@@ -11,27 +11,36 @@ import nibabel as nib
 import numpy as np
 import trimesh
 
-from build_case import export_glb, organ_mesh
+from build_case import LABEL_SETS, export_glb, organ_mesh
 
-# id: (TotalSegmentator v2 label, tissue, triangle limit)
+# id: (tissue, triangle limit), then the label value of each id in each multilabel map.
 CONTEXT = {
-    "stomach": (6, "soft", 1500),
-    "colon": (20, "soft", 1500),
-    "duodenum": (19, "soft", 800),
-    "pancreas": (7, "soft", 800),
-    "portal_vein_and_splenic_vein": (64, "vessel", 800),
+    "stomach": ("soft", 1500),
+    "colon": ("soft", 1500),
+    "duodenum": ("soft", 800),
+    "pancreas": ("soft", 800),
+    "portal_vein_and_splenic_vein": ("vessel", 800),
+}
+CONTEXT_LABELS = {
+    "totalsegmentator": {"stomach": 6, "colon": 20, "duodenum": 19, "pancreas": 7,
+                         "portal_vein_and_splenic_vein": 64},
+    # AMOS22 labels neither the colon nor the portal vein.
+    "amos22": {"stomach": 7, "duodenum": 13, "pancreas": 10},
 }
 
 
-def add_context(mask_path, case_dir):
+def add_context(mask_path, case_dir, labels=None):
     image = nib.as_closest_canonical(nib.load(mask_path))
     data = np.asanyarray(image.dataobj)
-    origin = nib.affines.apply_affine(image.affine, np.argwhere(data == 4).mean(axis=0))
     manifest_path = case_dir / "manifest.json"
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    # Label values differ per dataset (6 is stomach in TotalSegmentator, liver in AMOS22).
+    labels = labels or ("amos22" if manifest["source"].startswith("AMOS22") else "totalsegmentator")
+    origin = nib.affines.apply_affine(image.affine, np.argwhere(data == LABEL_SETS[labels][1]).mean(axis=0))
     present = {s["id"] for s in manifest["structures"]}
-    for name, (label, tissue, limit) in CONTEXT.items():
-        if name in present:
+    for name, (tissue, limit) in CONTEXT.items():
+        label = CONTEXT_LABELS[labels].get(name)
+        if name in present or label is None:
             continue
         mask = data == label
         if not mask.any():
@@ -58,7 +67,9 @@ def add_context(mask_path, case_dir):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("mask", type=Path, help="TotalSegmentator multilabel NIfTI used to build the case")
+    parser.add_argument("mask", type=Path, help="Multilabel NIfTI used to build the case")
     parser.add_argument("case_dir", type=Path, help="Existing case folder, e.g. assets/case_001")
+    parser.add_argument("--labels", choices=CONTEXT_LABELS,
+                        help="Default: amos22 if the manifest source starts with AMOS22, else totalsegmentator")
     args = parser.parse_args()
-    add_context(args.mask, args.case_dir)
+    add_context(args.mask, args.case_dir, args.labels)
