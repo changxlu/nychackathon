@@ -1,0 +1,57 @@
+{
+  "method": "STEPControl_Reader / BRepAdaptor_Surface; analytic radius and +Z end-plane separation in kernel mm",
+  "OCP_version": "8.0.1.1",
+  "shaft_step_sha256": "308d7c7cee38dfd95e42364a1a0e9110c4199a60ef64f6d0fbdd64f4382e7733",
+  "archived_member_equal_to_input": "assets/instruments/grasper/parts/grasper_shaft.step",
+  "cylinders": [
+    {
+      "radius_mm": 2.5,
+      "axis_direction": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "axis_origin_mm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "trimmed_axial_params_mm": [
+        0.0,
+        325.5
+      ]
+    }
+  ],
+  "plane_end_caps": [
+    {
+      "location_mm": [
+        0.0,
+        0.0,
+        325.5
+      ],
+      "normal": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "location_mm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "normal": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  ],
+  "shaft_z_levels_mm": [
+    0.0,
+    325.5
+  ],
+  "native_cylinder_diameter_mm": 5.0,
+  "native_straight_shaft_z_length_mm": 325.5
+}

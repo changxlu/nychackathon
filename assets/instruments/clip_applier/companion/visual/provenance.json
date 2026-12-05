@@ -1,0 +1,16 @@
+{
+  "approved_historical_member": "assets/instruments/clip_applier/unity/clip_applier.glb",
+  "source_sha256": "46403cbd13c51ce09eeb8b4cb512ffd197aff350f2607424754a4333985b849b",
+  "source_bytes": 163340,
+  "final_sha256": "7fa6c49bf0c430ec24d50fabdc72cac9dbc2a776a47b82979679977ad011b9b5",
+  "final_bytes": 164144,
+  "sha256_binary_chunk_both": "5cf443a4b9ee26c1d4f692af4e66c8abb8b39e3b43cc67856024947607690b3c",
+  "binary_chunk_bytes": 156396,
+  "mesh_order_and_indices_unchanged": true,
+  "all_original_accessors_and_buffer_views_unchanged": true,
+  "source_and_final_hierarchy_and_transforms_match": true,
+  "all_six_original_PBR_factor_sets_unchanged": true,
+  "all_draw_primitive_bindings_and_morph_targets_unchanged": true,
+  "modifications": "JSON metadata only. Original upper/lower jaw \u2192 jaw_left/jaw_right in node, mesh and material names; all _finish materials \u2192 _surface, explicit OPAQUE and single-sided defaults. Root, joints and socket include motion/unit extras; generator string changed. No shape changes, normal fixes, remeshing, extra nodes, duplicate clip, reparenting or baked animation.",
+  "historical_reference": "Historical source archive and extracted original were separately compared during preparation; verify_provenance.py can repeat both using supplied optional paths. Normally the fully recovered original SHA and byte-identical forward replay need only the final GLB."
+}

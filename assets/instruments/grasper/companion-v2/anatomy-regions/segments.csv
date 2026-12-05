@@ -1,0 +1,7 @@
+case_id,region,sampled_stations,peak_station_percent,peak_min_feret_mm,marker_equivalent_deg_per_jaw,widest_eligible_equivalent_deg_per_jaw,peak_exceeds_operating_limit,ideal_at_peak,whole_gb_only_lowest_tested_deg,whole_gb_only_at_station_percent,whole_static_both_lowest_tested_deg,whole_static_both_at_station_percent,whole_entry_both_lowest_tested_deg,whole_entry_both_at_station_percent,local_gb_only_lowest_tested_deg,local_gb_only_at_station_percent,local_static_both_lowest_tested_deg,local_static_both_at_station_percent,local_entry_both_lowest_tested_deg,local_entry_both_at_station_percent
+case_001,fundus,S1-S33,33,27.636846818553014,38.08966385424256,37.37311476398428,True,impossible_any_angle_width_depth,21.25,1;2,21.25,1;2,21.25,1;2,20.0,10,20.0,10,20.0,10
+case_001,body,S34-S66,56,30.965233419199862,43.72424258448106,42.851939239095934,True,impossible_any_angle_width_depth,,,,,,,24.5,50,24.5,50,24.5,50
+case_001,neck-side,S67-S99,67,30.26269849228494,42.49350784556052,41.65747415532628,True,impossible_any_angle_width_depth,,,,,,,23.25,90,23.25,90,23.25,90
+case_002,fundus,S1-S33,31,25.71439249512584,35.0283704377287,34.38695313635913,True,impossible_any_angle_width_depth,,,,,,,20.5,10,20.5,10,20.5,10
+case_002,body,S34-S66,64,32.26749329025124,46.07566546716907,45.12992385051804,True,impossible_any_angle_width_depth,,,,,,,17.5,50,,,,
+case_002,neck-side,S67-S99,71,32.31117126019666,46.15624928563778,45.20788648733336,True,impossible_any_angle_width_depth,25.0,99,,,,,20.5,90,,,,
