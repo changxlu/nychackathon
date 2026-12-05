@@ -41,6 +41,8 @@ class Session:
             line = json.loads(text)
         except (TypeError, ValueError, RecursionError):
             return []
+        if isinstance(line, dict) and "reply" in line:
+            return []  # a task_launch reply is not telemetry (Contract 4)
         if is_header(line):
             try:
                 self.attending = attending_for(line, self.quiz_dir, self.assets_dir)
