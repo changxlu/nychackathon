@@ -37,7 +37,7 @@ namespace SurgSim
         const string Help3 = "F2: chole_cvs task on case_001 (while no task is running)";
 
         /// <summary>Peg-board reach box, world meters. PegObject.ReachX/ReachZ follow these.</summary>
-        public static readonly Vector3 DefaultMin = new Vector3(-0.09f, -0.004f, -0.06f);
+        public static readonly Vector3 DefaultMin = new Vector3(-0.09f, 0.001f, -0.06f);
         public static readonly Vector3 DefaultMax = new Vector3(0.09f, 0.10f, 0.06f);
         /// <summary>Peg-board mouse scale: tip travel for a mouse move of one screen height, meters.</summary>
         public const float DefaultMetersPerScreenHeight = 0.22f;

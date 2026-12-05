@@ -120,9 +120,9 @@ namespace SurgSim.Shell
             UiKit.Place(row, new Vector2(1f, 0f), new Vector2(-P, P), new Vector2(W - 2 * P, 56f));
             var stack = UiKit.Stack(row, false, 16f);
             stack.childAlignment = TextAnchor.MiddleRight;
-            _watch = Sized(UiKit.Button(row, "Watch replay", "F9", UiKit.Style.Ghost, WatchReplay), 200f);
+            _watch = Sized(UiKit.Button(row, "Watch replay", "F9", UiKit.Style.Ghost, WatchReplay), 230f);
             _report = Sized(UiKit.Button(row, "Full report", null, UiKit.Style.Ghost, () => Application.OpenURL(ScoreClient.ReportUrl)), 160f);
-            _home = Sized(UiKit.Button(row, "Home", "Esc", UiKit.Style.Ghost, GoHome), 130f);
+            _home = Sized(UiKit.Button(row, "Home", "Esc", UiKit.Style.Ghost, GoHome), 150f);
             _retry = Sized(UiKit.Button(row, "Retry", "R", UiKit.Style.Primary, Retry), 140f);
         }
 
@@ -148,14 +148,17 @@ namespace SurgSim.Shell
 
             BuildSteps();
             UiKit.SetDisabled(_report, false);
-            UiKit.SetDisabled(_watch, false);
-            StartFetch();
+            // SessionPlayback replays on the peg board only: with the chole scene loaded it always refuses.
+            CholeCvsTask choleNow = CholeCvsTask.Instance;
+            bool choleScene = choleNow != null && choleNow.Active;
+            UiKit.SetDisabled(_watch, choleScene, choleScene ? "Peg runs only" : null);
 
             if (_anim != null) StopCoroutine(_anim);
             IsOpen = true;
-            _root.gameObject.SetActive(true);
+            _root.gameObject.SetActive(true); // before StartFetch: a coroutine cannot start on an inactive object
             _root.SetAsLastSibling();
             _group.blocksRaycasts = true;
+            StartFetch();
             _anim = StartCoroutine(UiKit.Enter(_panel, _group));
             UiKit.EnableKeyboardNav(_watch, _report, _home, _retry);
             UiKit.Focus(_retry);
@@ -476,7 +479,7 @@ namespace SurgSim.Shell
             if (string.IsNullOrEmpty(value)) return;
             Text t = UiKit.Label(_score, value, DextraTheme.SizeSecondary, DextraTheme.Ink, TextAnchor.MiddleRight);
             t.horizontalOverflow = HorizontalWrapMode.Overflow;
-            UiKit.At(t.rectTransform, ColW * 0.6f, y, ColW * 0.4f, RowH);
+            UiKit.At(t.rectTransform, ColW * 0.6f, y, ColW * 0.4f - 8f, RowH); // 8 px inset: the last glyph drew cut at the column edge
         }
 
         /// <summary>m:ss, display formatting of C's time_s.</summary>

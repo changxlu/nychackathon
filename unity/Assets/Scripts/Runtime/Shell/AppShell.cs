@@ -4,6 +4,7 @@ using SurgSim.Core;
 using SurgSim.Overlay;
 using SurgSim.Room;
 using UnityEngine;
+using UnityEngine.UI;
 
 namespace SurgSim.Shell
 {
@@ -75,6 +76,11 @@ namespace SurgSim.Shell
         string _lastReply;
         int _blockUntilFrame = -1;
         bool _tipShown;
+        // Home "Browse anatomy": Home steps aside for CaseView's explore view; a top bar offers Next and Home.
+        bool _browsing, _browseExiting;
+        RectTransform _browseBar;
+        Text _browseLabel;
+        string _browseShown;
         readonly System.Collections.Generic.List<Rect> _reserved = new System.Collections.Generic.List<Rect>();
         int _reservedW, _reservedH;
         float _nextReserved;
@@ -136,6 +142,7 @@ namespace SurgSim.Shell
             _menu = EscMenu.Build(ModalCanvas.transform, this);
             _debrief = DebriefScreen.Build(ModalCanvas.transform);
             _debrief.FeedbackReady += OnFeedback;
+            BuildBrowseBar();
             _controls = ControlsSheet.Build(ModalCanvas.transform, CloseControls); // last: draws above the others
 
             if (Hub != null) Hub.TaskEnded += OnTaskEnded;
@@ -186,6 +193,7 @@ namespace SurgSim.Shell
         {
             if (!_started) return;
             WatchReplay();
+            WatchBrowse();
             WatchExternalStart();
             ReadKeys();
 
@@ -247,10 +255,12 @@ namespace SurgSim.Shell
                 if (Input.GetKeyDown(KeyCode.Escape)) CloseControls();
                 return;
             }
+            if (Replaying && Input.GetKeyDown(KeyCode.Escape)) { StopReplay(); return; } // the HUD's "Exit" button
             switch (Current)
             {
                 case ShellScreen.Home:
-                    _home.HandleKeys();
+                    if (_browsing) { if (Input.GetKeyDown(KeyCode.Escape)) ExitBrowse(); } // V is CaseView's own key
+                    else _home.HandleKeys();
                     break;
                 case ShellScreen.Task:
                     if (MenuOpen) _menu.HandleKeys();
@@ -384,6 +394,7 @@ namespace SurgSim.Shell
         void EnterTask()
         {
             CloseMenu();
+            HideBrowseBar();
             CloseHome();
             if (Notice != null) { Notice.ForceVisible = false; Notice.ModalityOverride = null; }
             ShowHud(true);
@@ -527,6 +538,8 @@ namespace SurgSim.Shell
 
         public void OpenMenu()
         {
+            // During a replay the HUD's Menu button reads "Exit": it ends the replay, from any screen.
+            if (Replaying) { StopReplay(); return; }
             if (Current != ShellScreen.Task || MenuOpen) return;
             CloseControls();
             _menu.Open();
@@ -552,10 +565,85 @@ namespace SurgSim.Shell
             _blockUntilFrame = Time.frameCount;
         }
 
-        /// <summary>Home "Browse anatomy": CaseView.Next() (a secondary aid).</summary>
+        bool Replaying { get { return _playback != null && _playback.IsReplaying; } }
+
+        /// <summary>Ends a replay; WatchReplay then puts back Home or the debrief it came from.</summary>
+        public void StopReplay()
+        {
+            if (Replaying) _playback.Stop(null);
+        }
+
+        // ------------------------------------------------------------------ browse anatomy
+
+        /// <summary>
+        /// Home "Browse anatomy" (a secondary aid): Home steps aside and CaseView shows the next case (orbit with the
+        /// mouse). A top bar shows the case with "Next" (V) and "Home" (Esc). Cycling past the last case, or Home,
+        /// puts the peg board and Home back.
+        /// </summary>
         public void BrowseAnatomy()
         {
-            if (View != null && !View.Busy) { var _ = View.Next(); }
+            if (View == null || View.Busy || Current != ShellScreen.Home || _starting) return;
+            _browsing = true;
+            _browseShown = null;
+            CloseHome();
+            if (_browseBar != null) { _browseBar.gameObject.SetActive(true); _browseBar.SetAsLastSibling(); }
+            if (_browseLabel != null) _browseLabel.text = "Loading…";
+            if (!View.Showing) { var _ = View.Next(); }
+        }
+
+        void BrowseNext()
+        {
+            if (_browsing && View != null && !View.Busy) { var _ = View.Next(); }
+        }
+
+        void WatchBrowse()
+        {
+            if (!_browsing || _browseExiting || View == null || View.Busy) return;
+            if (!View.Showing) { ExitBrowse(); return; } // V or Next went past the last case: the peg board is back
+            string id = View.Current != null ? View.Current.CaseId : null;
+            if (id == _browseShown || _browseLabel == null) return;
+            _browseShown = id;
+            string modality = View.Current != null ? View.Current.Modality : null;
+            _browseLabel.text = "Anatomy · " + id + " · " + (NoticePill.IsLowConfidence(modality) ? "MR" : "CT");
+        }
+
+        async void ExitBrowse()
+        {
+            if (!_browsing || _browseExiting) return;
+            _browseExiting = true;
+            try
+            {
+                if (View != null && View.Showing)
+                {
+                    while (View.Busy) { await Task.Yield(); if (this == null) return; }
+                    await View.Show(null);
+                    if (this == null) return;
+                }
+            }
+            catch (Exception e) { Debug.LogError("[AppShell] leaving the anatomy view failed: " + e); }
+            finally { _browseExiting = false; }
+            if (!_browsing) return; // a task started meanwhile
+            HideBrowseBar();
+            if (Current == ShellScreen.Home) OpenHome();
+        }
+
+        void HideBrowseBar()
+        {
+            _browsing = false;
+            if (_browseBar != null) _browseBar.gameObject.SetActive(false);
+        }
+
+        void BuildBrowseBar()
+        {
+            _browseBar = UiKit.Glass(ModalCanvas.transform, "BrowseBar", DextraTheme.RadiusCard, DextraTheme.FillBar, true);
+            UiKit.Place(_browseBar, new Vector2(0.5f, 1f), new Vector2(0f, -24f), new Vector2(720f, 72f));
+            _browseLabel = UiKit.Label(_browseBar, "", DextraTheme.SizeBody, DextraTheme.Ink);
+            UiKit.At(_browseLabel.rectTransform, 24f, 0f, 380f, 72f);
+            Button next = UiKit.Button(_browseBar, "Next", "V", UiKit.Style.Ghost, BrowseNext);
+            UiKit.Place((RectTransform)next.transform, new Vector2(1f, 0.5f), new Vector2(-176f, 0f), new Vector2(136f, 48f));
+            Button home = UiKit.Button(_browseBar, "Home", "Esc", UiKit.Style.Secondary, ExitBrowse);
+            UiKit.Place((RectTransform)home.transform, new Vector2(1f, 0.5f), new Vector2(-16f, 0f), new Vector2(148f, 48f));
+            _browseBar.gameObject.SetActive(false);
         }
 
         /// <summary>Replays the latest session. False when SessionPlayback refused (no runs yet, or none installed).</summary>

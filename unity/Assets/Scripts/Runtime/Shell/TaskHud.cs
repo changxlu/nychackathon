@@ -65,6 +65,7 @@ namespace SurgSim.Shell
         float _nextFind;
         Sprite _dotFill, _dotRing;
         string _lastLabel;
+        string _lastMenuLabel = "Menu";
 
         // ------------------------------------------------------------------ install
 
@@ -108,6 +109,9 @@ namespace SurgSim.Shell
 
         /// <summary>The dock in screen pixels, Unity convention (y from the bottom, like Input.mousePosition).</summary>
         public Rect DockScreenRect { get { return ScreenRect(_dock); } }
+
+        /// <summary>True while the dock is drawn (HUD shown and not replaying).</summary>
+        public bool DockShown { get { return _dock != null && _dock.gameObject.activeInHierarchy; } }
 
         /// <summary>The top bar in canvas reference pixels, y from the top.</summary>
         public Rect TopBarRect { get { return ReferenceRect(_bar); } }
@@ -307,7 +311,12 @@ namespace SurgSim.Shell
             InstrumentRack rack = InstrumentRack.Instance;
             Grasper active = _input != null ? _input.Active : null;
             if (rack == null || active == null) return;
-            rack.Equip(active, ToolIds[index]);
+            string id = ToolIds[index];
+            if (rack.Equip(active, id)) return;
+            // Refused. The rack's reason is drawn by its IMGUI, which the shell hides, so answer here.
+            Grasper other = active == _input.Left ? _input.Right : _input.Left;
+            if (id != null && other != null && HeldId(rack, other) == id) { _input.Select(other); return; } // that hand has it: switch to it
+            if (Toasts != null) Toasts.Show(active.Held != null || active.HeldStructure != null ? "Let go first, then change tool" : "Tool not available");
         }
 
         void PickHand(int i)
@@ -417,6 +426,14 @@ namespace SurgSim.Shell
             if (_modeChip.gameObject.activeSelf != !string.IsNullOrEmpty(mode)) _modeChip.gameObject.SetActive(!string.IsNullOrEmpty(mode));
 
             bool replay = _playback != null && _playback.IsReplaying;
+            if (replay)
+            {
+                // The live step line would say "Grasp a peg to begin" over a replay; say what is on screen instead.
+                SetText(_stepLine, "Replay");
+                SetText(_stepText, _playback.SceneNote != null ? "Last run · instruments only" : "Last run");
+            }
+            string menuLabel = replay ? "Exit" : "Menu"; // Esc and this button leave the replay (AppShell.OpenMenu)
+            if (_lastMenuLabel != menuLabel) { _lastMenuLabel = menuLabel; UiKit.SetLabel(_menu, menuLabel); }
             if (_replayChip.gameObject.activeSelf != replay) _replayChip.gameObject.SetActive(replay);
             if (_dock.gameObject.activeSelf == replay) _dock.gameObject.SetActive(!replay);
 

@@ -221,11 +221,9 @@ if (chole != null)
         await WaitFor(() => r.AngleDeg < 0.5f && r.NeckShift.magnitude < 1e-4f, 3f);
         Physics.SyncTransforms();
         var rest = new float[caps.Count, liver.Count];
-        float Depth(CapsuleCollider cap, Collider o)
-        {
-            Vector3 dir; float dist;
-            return Physics.ComputePenetration(cap, cap.transform.position, cap.transform.rotation, o, o.transform.position, o.transform.rotation, out dir, out dist) ? dist : 0f;
-        }
+        // Same volume depth the retraction uses: ComputePenetration against the non-convex liver mesh only
+        // sees crossed triangles, so a capsule resting in the liver bed reads noise and one wholly inside reads 0.
+        float Depth(CapsuleCollider cap, Collider o) { return GallbladderRetraction.LiverDepth(cap, o); }
         for (int i = 0; i < caps.Count; i++) for (int j = 0; j < liver.Count; j++) rest[i, j] = Depth(caps[i], liver[j]);
         float Excess()
         {

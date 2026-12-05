@@ -36,7 +36,7 @@ namespace SurgSim
     ///
     /// Solid against the liver and the free tools: before a held swing or neck-shift step is committed,
     /// the candidate pose is tried. If any gallbladder capsule would sink more than LiverSlackM deeper
-    /// into an enabled liver collider than it sat at rest, or would come within TipBlocker.TipRadius +
+    /// into an enabled liver collider than it sat at rest (LiverDepth, a ray-parity volume test), or would come within TipBlocker.TipRadius +
     /// 0.001 m of the tip of a tool that is not holding the gallbladder, the step is halved, up to
     /// MaxStepHalvings times, else the previous pose is kept. Returning to rest is not limited.
     ///
@@ -164,13 +164,65 @@ namespace SurgSim
                     _restDepth[i, j] = Depth(caps[i], _liver[j]);
         }
 
-        static float Depth(CapsuleCollider cap, Collider other)
+        static float Depth(CapsuleCollider cap, Collider other) { return LiverDepth(cap, other); }
+
+        static Vector3[] _rayDirs;
+        /// <summary>Samples along each capsule's axis used by LiverDepth.</summary>
+        public const int DepthSamples = 5;
+
+        /// <summary>
+        /// How deep a capsule sits inside a (possibly non-convex, closed) mesh collider, meters: over
+        /// DepthSamples points on the capsule axis, the largest (distance to the surface + radius) for a
+        /// point inside, or (radius - distance) for a point outside. A point is inside when most of 26
+        /// rays from it first hit a back face; the distance is the shortest of those first hits.
+        /// Physics.ComputePenetration is not used: against a non-convex mesh it only sees the triangles
+        /// the capsule crosses, so a gallbladder that already rests in the liver bed reads noisy depths
+        /// (every swing looked deeper) and a capsule wholly inside the liver reads 0.
+        /// </summary>
+        public static float LiverDepth(CapsuleCollider cap, Collider other)
         {
             if (cap == null || other == null) return 0f;
-            Vector3 dir; float dist;
-            return Physics.ComputePenetration(cap, cap.transform.position, cap.transform.rotation,
-                                              other, other.transform.position, other.transform.rotation,
-                                              out dir, out dist) ? dist : 0f;
+            if (_rayDirs == null)
+            {
+                var list = new System.Collections.Generic.List<Vector3>(26);
+                for (int x = -1; x <= 1; x++)
+                    for (int y = -1; y <= 1; y++)
+                        for (int z = -1; z <= 1; z++)
+                            if (x != 0 || y != 0 || z != 0) list.Add(new Vector3(x, y, z).normalized);
+                _rayDirs = list.ToArray();
+            }
+            Transform t = cap.transform;
+            Vector3 s = t.lossyScale;
+            Vector3 axisLocal = cap.direction == 0 ? Vector3.right : cap.direction == 1 ? Vector3.up : Vector3.forward;
+            float radScale = cap.direction == 0 ? Mathf.Max(Mathf.Abs(s.y), Mathf.Abs(s.z))
+                           : cap.direction == 1 ? Mathf.Max(Mathf.Abs(s.x), Mathf.Abs(s.z))
+                           : Mathf.Max(Mathf.Abs(s.x), Mathf.Abs(s.y));
+            float rad = cap.radius * radScale;
+            float half = Mathf.Max(0f, cap.height * Mathf.Abs(Vector3.Scale(s, axisLocal).magnitude) * 0.5f - rad);
+            Vector3 c = t.TransformPoint(cap.center);
+            Vector3 w = t.TransformDirection(axisLocal).normalized;
+            bool backfaces = Physics.queriesHitBackfaces;
+            Physics.queriesHitBackfaces = true;
+            float best = 0f;
+            for (int k = 0; k < DepthSamples; k++)
+            {
+                Vector3 p = c + w * (half * (2f * k / (DepthSamples - 1) - 1f));
+                float near = float.MaxValue;
+                int hits = 0, inside = 0;
+                for (int d = 0; d < _rayDirs.Length; d++)
+                {
+                    RaycastHit h;
+                    if (!other.Raycast(new Ray(p, _rayDirs[d]), out h, 1f)) continue;
+                    hits++;
+                    if (Vector3.Dot(h.normal, _rayDirs[d]) > 0f) inside++;
+                    if (h.distance < near) near = h.distance;
+                }
+                if (hits == 0) continue;
+                float depth = inside * 2 > hits ? near + rad : Mathf.Max(0f, rad - near);
+                if (depth > best) best = depth;
+            }
+            Physics.queriesHitBackfaces = backfaces;
+            return best;
         }
 
         // Tips of the tools that could be pushed into: each hand's grasper while it does not hold the

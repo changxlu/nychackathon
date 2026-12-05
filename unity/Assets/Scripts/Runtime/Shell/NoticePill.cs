@@ -14,7 +14,7 @@ namespace SurgSim.Shell
     {
         public const string Words = "Not for clinical use";
         public const string WordsMr = "Not for clinical use · MRI, low confidence";
-        const float Height = 40f, Width = 260f, WidthMr = 420f;
+        const float Height = 40f, Width = 260f, WidthMr = 420f, Margin = 24f;
 
         public CaseView View;
         public CholeCvsTask Chole;
@@ -72,6 +72,7 @@ namespace SurgSim.Shell
                 if (_pill != null) _pill.gameObject.SetActive(show);
             }
             if (!show || _pill == null) return;
+            KeepClearOfDock();
 
             string modality = caseShown && View.Current != null ? View.Current.Modality : ModalityOverride;
             bool mr = IsLowConfidence(modality);
@@ -79,6 +80,23 @@ namespace SurgSim.Shell
             _mr = mr;
             _label.text = mr ? WordsMr : Words;
             _pill.sizeDelta = new Vector2(mr ? WidthMr : Width, Height);
+        }
+
+        // On a window narrower than 16:9 the dock (x 704-1520) reaches under the pill and hid "End task":
+        // then the pill sits just above the dock instead (it is never covered, and covers nothing).
+        void KeepClearOfDock()
+        {
+            float bottom = Margin;
+            TaskHud hud = TaskHud.Instance;
+            if (hud != null && hud.Visible && hud.DockShown && _canvas != null)
+            {
+                Rect dock = hud.DockScreenRect; // screen pixels
+                float k = _canvas.scaleFactor > 0.01f ? _canvas.scaleFactor : 1f;
+                float pillLeft = Screen.width - (Margin + _pill.sizeDelta.x) * k;
+                if (dock.width > 0f && dock.xMax > pillLeft - 8f * k)
+                    bottom = TaskHud.DockBottom + TaskHud.DockHeight + 12f;
+            }
+            if (!Mathf.Approximately(_pill.anchoredPosition.y, bottom)) _pill.anchoredPosition = new Vector2(-Margin, bottom);
         }
 
         void OnDestroy()

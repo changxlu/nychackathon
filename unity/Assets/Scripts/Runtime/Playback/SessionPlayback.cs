@@ -653,6 +653,8 @@ namespace SurgSim
                     if (string.IsNullOrEmpty(dirs[d]) || !Directory.Exists(dirs[d])) continue;
                     foreach (string file in Directory.GetFiles(dirs[d], "*.jsonl"))
                     {
+                        // C's attending writes <session_id>.overlay.jsonl next to the session: not a session file.
+                        if (file.EndsWith(".overlay.jsonl", StringComparison.OrdinalIgnoreCase)) continue;
                         var info = new FileInfo(file);
                         if (info.Length == 0) continue;
                         DateTime time = info.LastWriteTimeUtc;

@@ -38,7 +38,7 @@ namespace SurgSim.Shell
         /// <summary>Builds the (hidden) card under parent. onClose runs when "Close" is clicked.</summary>
         public static ControlsSheet Build(Transform parent, Action onClose)
         {
-            RectTransform card = UiKit.Glass(parent, "ControlsSheet", DextraTheme.RadiusCard, DextraTheme.FillModal, true);
+            RectTransform card = UiKit.Glass(parent, "ControlsSheet", DextraTheme.RadiusCard, 0.92f, true); // no scrim: denser than 0.82 so Home or the Menu under it does not read through
             UiKit.At(card, 680f, 520f, 560f, 440f);
             var sheet = card.gameObject.AddComponent<ControlsSheet>();
             sheet._card = card;
