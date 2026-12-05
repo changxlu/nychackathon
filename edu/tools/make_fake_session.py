@@ -97,7 +97,7 @@ def build_tracks(seconds_per_transfer: float):
     return tracks, releases
 
 
-def make_session(session_id: str, mode: str, total_s: float, extra_events=()):
+def make_session(session_id: str, mode: str, total_s: float, extra_events=(), user_id: str = "u_01"):
     """Return the session as a list of JSON-ready dicts, header first."""
     T = (total_s - 0.1) / (2 * OBJECTS)
     tracks, releases = build_tracks(T)
@@ -141,7 +141,7 @@ def make_session(session_id: str, mode: str, total_s: float, extra_events=()):
     header = {
         "schema_version": 1,
         "session_id": session_id,
-        "user_id": "u_01",
+        "user_id": user_id,
         "task_id": "fls_peg_transfer",
         "case_id": "case_000",  # B's ID for the peg board: no anatomy, no manifest
         "mode": mode,
