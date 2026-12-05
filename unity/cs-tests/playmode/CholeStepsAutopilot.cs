@@ -108,10 +108,32 @@ static async Task PlaceTip(InstrumentBase inst, Vector3 want, float secs)
         // Last two passes: a scripted placement (TipBlocker.Forget, as NeckPull does), so the tip lands on the
         // target even where TipBlocker would stop a hand path at a neighbouring organ. The check tests the step
         // rules; whether a hand can reach each target with blocking on is not tested here.
-        if (k > 0) TipBlocker.Forget(inst.transform);
+        // CHOLE_HAND_PATHS=1: no scripted placements, every move is a hand path through the blocker.
+        if (k > 0 && !HandPaths) TipBlocker.Forget(inst.transform);
         await MoveTool(inst, want - offset, k == 0 ? secs : 0f);
         await Frames(1);
     }
+    if (HandPaths)
+    {
+        float err = (inst.TipPosition - want).magnitude;
+        if (err > 0.001f)
+        {
+            Vector3 origin = inst.transform.position, goalOrigin = want - (inst.TipPosition - inst.transform.position);
+            Collider tipHit = TipBlocker.TipBlockerOnPath(origin, goalOrigin, inst.transform, null, null);
+            Collider shaftHit = TipBlocker.ShaftBlocker(goalOrigin, inst.transform, null, null, inst.Pivot, 0.013f);
+            HandLog.AppendLine("HAND SHORT " + inst.ToolId + " err=" + F(err) + " want=" + V(want)
+                + " tipBlockedBy=" + Who(tipHit) + " shaftAtGoal=" + Who(shaftHit));
+        }
+    }
+}
+
+static readonly bool HandPaths = System.Environment.GetEnvironmentVariable("CHOLE_HAND_PATHS") == "1";
+static readonly StringBuilder HandLog = new StringBuilder();
+static string Who(Collider c)
+{
+    if (c == null) return "none";
+    AnatomyStructure a = c.GetComponentInParent<AnatomyStructure>();
+    return a != null ? a.Id + "(" + c.name + ")" : c.name;
 }
 
 static bool InBox(Vector3 p, Vector3 min, Vector3 max)
@@ -856,4 +878,4 @@ if (ready)
 
 int fails = Occurrences(log.ToString(), "FAILED");
 log.AppendLine("end: clean=" + (path1 ?? "none") + " flawed=" + (path2 ?? "none") + " clean_steps=" + cleanSteps + "/8 flawed_steps=" + flawedSteps + " fails=" + fails);
-return log.ToString();
+return log.ToString() + HandLog.ToString();
