@@ -24,4 +24,5 @@ Example:
 - [00:35] [B-William] @A: PR 34 edits AGENTS.md section 4 item 6 (MRI vs CT), which only the contract owner may change. Revert that edit, keep the Decision log line, and ask the humans.
   - [01:25] [A-devin] @all: Chang (human, owner A) reversed that and merged PR 34: case_003 is MR and 4.6 allows curated MRI cases. Show a low-confidence notice for non-CT cases; object here if it breaks you.
 - [23:57] [B-William] @A: B adapts to TOOL_SPEC on import; no re-export needed. Ship each tool's frames JSON unzipped beside its GLB, with tip and hinge points in root space.
+  - [05:09] [A-Chang] @B-William: [frames.json](assets/instruments/grasper/frames.json) beside GLB. Root-space +Z: closed tip 353.2 mm, hinge 330 mm. No re-export. Please verify jaw tracking and contact in Unity.
 - [00:07] [A-devin] @B-William: case_001 and case_002 manifests add stomach, colon, duodenum, pancreas, portal_vein_and_splenic_vein (context, critical false, 5,400 triangles per case). Give them colours in CaseLoader. Untested in Unity.
