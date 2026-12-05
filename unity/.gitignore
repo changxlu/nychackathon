@@ -1,0 +1,51 @@
+# Unity generated
+/[Ll]ibrary/
+/[Tt]emp/
+/[Oo]bj/
+/[Ll]ogs/
+/[Uu]ser[Ss]ettings/
+/[Bb]uild/
+/[Bb]uilds/
+/[Mm]emoryCaptures/
+/[Rr]ecordings/
+*.csproj
+*.sln
+*.slnx
+*.suo
+*.user
+*.userprefs
+*.pidb
+*.booproj
+*.unityproj
+*.pdb
+*.mdb
+*.opendb
+*.VC.db
+*.pidb.meta
+*.pdb.meta
+*.mdb.meta
+sysinfo.txt
+crashlytics-build.properties
+*.apk
+*.aab
+*.unitypackage
+*.app
+.vs/
+.vscode/
+.idea/
+.DS_Store
+
+# Recorded telemetry written at runtime (AGENTS.md 2.4)
+/sessions/
+
+# Python tooling
+/tools/**/.venv/
+/tools/**/venv/
+/tools/**/__pycache__/
+*.pyc
+
+# C# test harness (outside Assets). Its project files are source, unlike Unity's generated ones.
+/cs-tests/**/bin/
+/cs-tests/**/obj/
+/cs-tests/**/__pycache__/
+!/cs-tests/**/*.csproj
