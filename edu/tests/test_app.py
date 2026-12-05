@@ -101,7 +101,11 @@ class AppCase(unittest.TestCase):
         self.assertTrue(time_limit["source"])
         self.assertNotIn("attempt_notes", catalog)
         statuses = [t["status"] for track in catalog["tracks"] for t in track["tasks"]]
-        self.assertEqual(statuses.count("available"), 1)  # most tracks are marked coming soon
+        self.assertEqual(statuses.count("available"), 2)  # most tracks are marked coming soon
+        chole = next(t for track in catalog["tracks"] for t in track["tasks"] if t.get("task_id") == "chole_cvs")
+        # only cases that hold the cystic duct and artery; an unsourced task shows no limits
+        self.assertEqual([case["case_id"] for case in chole["cases"]], ["case_001", "case_004"])
+        self.assertEqual((chole["limits"], peg["cases"]), ([], []))
 
     def test_attempt_list_matches_the_scorer(self):
         status, body = self.get_json("/api/attempts")
