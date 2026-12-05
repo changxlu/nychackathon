@@ -1,4 +1,4 @@
-<!doctype html><html><body style="margin:0;background:#081223">
+<!doctype html><html><body style="margin:0;background:#0c0c0b">
 <div style="position:fixed;left:28px;top:22px;font:500 44px system-ui,sans-serif;color:rgba(238,242,248,.75)">Not for clinical use</div>
 <script type="importmap">{"imports":{"three":"./lib/build/three.module.js","three/addons/":"./lib/examples/jsm/"}}</script>
 <script type="module">
@@ -10,16 +10,16 @@ const r=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});
 r.setSize(W,H); r.setPixelRatio(1); r.toneMapping=THREE.ACESFilmicToneMapping; r.toneMappingExposure=1.05;
 r.shadowMap.enabled=true; r.shadowMap.type=THREE.PCFSoftShadowMap;
 document.body.appendChild(r.domElement);
-const scene=new THREE.Scene(); scene.background=new THREE.Color(0x091528);
-scene.fog=new THREE.Fog(0x091528,2.2,6);
+const scene=new THREE.Scene(); scene.background=new THREE.Color(0x0d0d0c);
+scene.fog=new THREE.Fog(0x0d0d0c,2.2,6);
 const pm=new THREE.PMREMGenerator(r); scene.environment=pm.fromScene(new RoomEnvironment(),0.04).texture; scene.environmentIntensity=0.35;
 const cam=new THREE.PerspectiveCamera(32,W/H,0.01,30);
-scene.add(new THREE.HemisphereLight(0xbcd4ff,0x0a1220,0.5));
+scene.add(new THREE.HemisphereLight(0xe9e5dd,0x0c0c0b,0.5));
 const key=new THREE.DirectionalLight(0xfff1e6,2.6); key.position.set(0.8,2.6,0.9); key.castShadow=true;
 key.shadow.mapSize.set(2048,2048); Object.assign(key.shadow.camera,{left:-1.3,right:1.3,top:1.3,bottom:-1.3,near:0.1,far:6}); key.shadow.bias=-0.0005; key.shadow.normalBias=0.01;
 scene.add(key);
-const rim=new THREE.DirectionalLight(0x7fb0ff,1.3); rim.position.set(-1.5,1.2,-1.5); scene.add(rim);
-const floor=new THREE.Mesh(new THREE.CircleGeometry(6,64),new THREE.MeshStandardMaterial({color:0x0c1b33,roughness:0.9,metalness:0}));
+const rim=new THREE.DirectionalLight(0xffdcc8,1.2); rim.position.set(-1.5,1.2,-1.5); scene.add(rim);
+const floor=new THREE.Mesh(new THREE.CircleGeometry(6,64),new THREE.MeshStandardMaterial({color:0x171615,roughness:0.9,metalness:0}));
 floor.rotation.x=-Math.PI/2; floor.receiveShadow=true; scene.add(floor);
 
 const colors={liver:[0x6e2a27,0.45],gallbladder:[0x4f9a5a,0.35],cystic_duct:[0x9bbf55,0.4],common_bile_duct:[0x7d9a45,0.4],cystic_artery:[0xc8342f,0.4],
