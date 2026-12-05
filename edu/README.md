@@ -170,6 +170,18 @@ Three pages in the web app, all built from `edu/reports` and the same recorded s
 
 The pages add no figures of their own. A requirement or task with no published source is listed without a met or passed line. The level is labeled simulated and appears only after three judged attempts.
 
+## Liability estimate per learner
+
+```bash
+python -m edu.reports liability --sessions DIR --format md
+```
+
+For each learner with an assessed `chole_cvs` attempt: the estimated complication and malpractice cost per operation and claims per 1,000 operations at their latest simulated performance index, and the change since their first attempt, each with its 90% range. The change is the estimated reduction. Every index point moves the figure; a learner's figure does not depend on the other learners.
+
+The index is read against a reference average and spread in `edu/data/liability_reference.json`. **Those two numbers are placeholders with no source**: replace them with the mean and standard deviation of a named reference group. The rest comes from `edu/research/chole_risk_model`.
+
+**It is an estimate, not a score.** It never feeds `pass`, the level or the index, and it is not an individual's risk or a basis for a premium; the report prints these limits. Code: `edu/reports/liability.py`.
+
 ## Your OR: room scan upload
 
 The "Your OR" page (`#/site`) lists the rooms the simulator can load and takes a phone scan of an empty operating room (`.glb`, `.obj` or `.ply` mesh).
