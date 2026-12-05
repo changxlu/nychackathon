@@ -23,6 +23,8 @@ import threading
 import time
 from pathlib import Path
 
+from edu.attending.engine import match_option
+from edu.attending.guide import settings_for
 from edu.attending.runner import DEFAULT_URL, Session
 
 MODES = ("practice", "assessed")
@@ -84,7 +86,8 @@ class LiveBridge:
         self._lock = threading.Lock()
         self._state = {"connected": False, "session_id": None, "task_id": None, "mode": None,
                        "user_id": None, "case_id": None, "session_from_launch": None,
-                       "phase": "idle", "launch_sent": None, "launch_reply": None, "talking": False, "talks": 0}
+                       "phase": "idle", "launch_sent": None, "launch_reply": None, "talking": False, "talks": 0,
+                       "settings": None}
         self._launch_at = None
         self._loop = None
         self._outbox = None
@@ -111,11 +114,17 @@ class LiveBridge:
             state["launch_reply"] = {"accepted": None, "reason": "no_reply"}
         return state
 
-    def launch(self, command: dict) -> bool:
-        """Queue a task_launch. False if the simulator is not connected."""
+    def launch(self, command: dict, level=None, overrides=None) -> bool:
+        """Queue a task_launch. False if the simulator is not connected.
+
+        `level` and `overrides` are the card switches for the session this
+        starts (edu/attending/guide.py). They stay on C's side: the command
+        sent to the simulator is unchanged."""
         if not self._send([command]):
             return False
         with self._lock:
+            self.session.level, self.session.overrides = level, overrides
+            self._state["settings"] = settings_for(command["mode"], level, overrides)
             self._state["launch_sent"] = {k: command[k] for k in LAUNCH_FIELDS}
             self._state["launch_reply"] = None
             self._state["session_from_launch"] = False  # until a header for this launch arrives
@@ -136,16 +145,23 @@ class LiveBridge:
             attending = self.session.attending
             context = attending.context() if attending and attending.mode == "practice" else None
             faq = attending.fixed.faq if attending else []
-        reply = None
+            keep_words = bool(attending and attending.settings.get("transcript"))
+            card = (attending.active or {}).get("card") if attending else None
+            # Spoken words that pick an option of the card on screen are an answer, not a question.
+            answers_card = bool(spoken and card and card.get("options")
+                                and match_option(question, card["options"]) is not None)
+        reply, tags = None, None
         if context is not None and question.strip():
             try:
-                from edu.judge.claude import responder
-                model = responder(faq)
+                from edu.judge.claude import responder, tag_words
+                if spoken and keep_words:
+                    tags = tag_words(question.strip())  # only tags from the closed list are kept
+                model = None if answers_card else responder(faq)
                 reply = model.answer(question.strip(), context) if model else None
             except Exception:
                 reply = None
         with self._lock:
-            commands = self.session.ask(question, spoken=spoken, model_reply=reply)
+            commands = self.session.ask(question, spoken=spoken, model_reply=reply, tags=tags)
         return commands if self._send(commands) else []
 
     def _send(self, commands) -> bool:

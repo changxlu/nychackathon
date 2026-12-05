@@ -561,6 +561,11 @@ class SessionScorer:
                 raise ScoringError(f"overlay log is for session {log_session!r}, "
                                    f"not {self.header['session_id']!r}")
             commands = cards_in_window(commands, t0, t1)
+            # Decision cards (a `role` in C's log) are drawn as quiz cards but are not quiz
+            # questions: they are read by the five-area assessment (areas.py), not marked here.
+            decisions = {cmd["id"] for cmd in commands if cmd.get("role")}
+            commands = [cmd for cmd in commands if cmd["id"] not in decisions]
+            answers = [answer for answer in answers if answer["id"] not in decisions]
             hints = sum(1 for cmd in commands if cmd["kind"] == "hint")
             marks = quiz_marks(answers, commands)
             flags.extend(f"overlay_answer_unknown_id:{mark['id']}" for mark in marks if not mark["known"])
