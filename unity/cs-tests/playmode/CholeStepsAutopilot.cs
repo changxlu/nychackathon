@@ -696,6 +696,9 @@ static async Task Phase3(CholeCvsTask task, StringBuilder log)
     {
         ICholePart p = task.Parts[i];
         if (p == null) continue;
+        // ContextOrganClearance's line is a layout disclosure (which organs were hidden), drawn in both
+        // modes on purpose (CholeHud); it is not a hint.
+        if (p is ContextOrganClearance) continue;
         string text = null;
         try { text = p.HudText; } catch (System.Exception) { text = "(threw)"; }
         if (text != null) talking.Add(p.GetType().Name);
