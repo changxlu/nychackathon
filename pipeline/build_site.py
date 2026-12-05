@@ -32,13 +32,15 @@ def world_mesh(path):
 
 
 def build_site(scan, site_dir, site_id, source, license_name, credit, up, scale, table, max_triangles):
+    if scan.resolve() == (site_dir / "environment.glb").resolve():
+        raise ValueError("The scan is this site's environment.glb; keep the original scan somewhere else")
     site_dir.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory() as tmp:
         tmp = Path(tmp)
         if scan.suffix.lower() in (".obj", ".ply"):
             trimesh.load(scan).export(tmp / "in.glb")
             scan = tmp / "in.glb"
-        gt("copy", scan, tmp / "0.gltf")
+        gt("dequantize", scan, tmp / "0.gltf")  # plain float positions, so the measurements below are in scan units
 
         mesh = world_mesh(tmp / "0.gltf")
         if len(mesh.faces) == 0:
@@ -64,11 +66,17 @@ def build_site(scan, site_dir, site_id, source, license_name, credit, up, scale,
         gt("flatten", path, tmp / "1.glb")
         gt("join", tmp / "1.glb", tmp / "2.glb")
         gt("weld", tmp / "2.glb", tmp / "3.glb")
-        ratio = min(1.0, max_triangles / len(mesh.faces))
-        if ratio < 1:
-            gt("simplify", tmp / "3.glb", tmp / "4.glb", "--ratio", f"{ratio:.4f}", "--error", "0.01")
+        shutil.copy(tmp / "3.glb", tmp / "4.glb")
+        for error in (0.01, 0.05, 0.2):  # the simplifier stops early when it hits its error limit
+            count = len(world_mesh(tmp / "4.glb").faces)
+            if count <= max_triangles:
+                break
+            gt("simplify", tmp / "4.glb", tmp / "4.glb", "--ratio", f"{0.97 * max_triangles / count:.4f}",
+               "--error", error)
         else:
-            shutil.copy(tmp / "3.glb", tmp / "4.glb")
+            count = len(world_mesh(tmp / "4.glb").faces)
+            if count > max_triangles:
+                raise ValueError(f"Could not reduce the scan below {max_triangles} triangles (got {count})")
         gt("resize", tmp / "4.glb", tmp / "5.glb", "--width", "2048", "--height", "2048")
         gt("prune", tmp / "5.glb", site_dir / "environment.glb", "--keep-attributes", "true")
 
