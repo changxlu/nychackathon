@@ -88,7 +88,7 @@ If you change an interface, the same PR updates `/contracts` and the matching pa
 Each owner fills in their line in their first PR and keeps it true.
 - A, pipeline: `python pipeline/build_case.py MASK.nii.gz OUTPUT/case_001 --source "dataset and case attribution"` ([setup](pipeline/README.md))
 - A, upload viewer: curated-case milestone via `cd pipeline/viewer && npm ci && npm run dev` ([setup](pipeline/viewer/README.md)).
-- B, Unity scene: `TBD` (Unity version, scene to open, how to start without a headset)
+- B, Unity scene: Unity 6000.3.30f1, open the `unity` folder from Unity Hub, open `Assets/Scenes/PegTransfer.unity`, press Play. Mouse and keyboard, no headset ([setup and controls](unity/README.md)). Without Unity: `python3 unity/tools/replay_server.py unity/tools/samples/s_sample_peg.jsonl`.
 - C, scorer on a recorded session: `TBD`
 - C, web app: `TBD`
 
@@ -243,3 +243,4 @@ Paste this at the start of each agent session:
 
 - [21:40] [team] Contracts at schema_version 1. Demo target is PC-tethered headset with desktop fallback.
 - [22:18] [B-William] B uses Unity built-in physics, not iMSTK (no macOS support). Telemetry `force` is null; C must not require it. Tissue is rigid or jointed.
+- [23:10] [B-William] Unity pinned to 6000.3.30f1. Peg-board sessions carry `case_id` `case_000`, no manifest. `jaw` is 0 closed, 1 open. Schema: `contracts/telemetry.schema.json`.
