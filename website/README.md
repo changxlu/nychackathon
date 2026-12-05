@@ -1,6 +1,6 @@
 # /website: public product site
 
-A deliberately minimal, static site for Rehearse (working name), written for the people who use the product. It says what the product is and does not run the simulation. Business-model detail (insurers, pricing, revenue) stays in `docs/business` and is left off the page on purpose. The simulator is the Unity project in `/unity`, and the trainee web app (scores, replay, attending) is C's app in `/edu`.
+A deliberately minimal, static site for Dextra, written for the people who use the product. It says what the product is and does not run the simulation. Business-model detail (insurers, pricing, revenue) stays in `docs/business` and is left off the page on purpose. The simulator is the Unity project in `/unity`, and the trainee web app (scores, replay, attending) is C's app in `/edu`.
 
 Plain HTML and CSS with no build step. The only script is `motion.js` (about 20 lines), which pauses the clips under reduced motion; the pages work without it.
 
@@ -21,7 +21,7 @@ python3 -m http.server 8080 --directory website   # then open http://localhost:8
 | `media/` | `operate.mp4` and `anatomy.mp4` (silent 8 s loops, with `.jpg` posters): case_001 meshes and the grasper model rendered offline, not recorded in Unity. `peg-transfer.jpg`: a crop of B's Unity screenshot `unity/docs/ui-review/shots/02_midtask_quiz.png`. |
 | `tools/broll/` | How the clips were rendered: a three.js page (`index.html`) and a Playwright frame grabber (`shoot.py`). Needs three.js 0.160 under `lib/`, a link to `/assets`, a local web server on port 8091, then `python shoot.py operate 192` and ffmpeg. |
 | `motion.js` | Pauses the clips while reduced motion is on. |
-| `styles.css` | All styling for both pages. Dark blue with one warm accent, serif headings, and a hand-drawn suture thread as the recurring motif. Colours, fonts, widths and easing are variables at the top of the file. Motion is CSS only and turns off under `prefers-reduced-motion`. |
+| `styles.css` | All styling for both pages. Near-black with a hint of blue, one warm accent, serif headings, and a hand-drawn suture thread as the recurring motif. Colours, fonts, widths and easing are variables at the top of the file. Motion is CSS only and turns off under `prefers-reduced-motion`. |
 
 ## Rules the copy follows
 
@@ -40,4 +40,4 @@ python3 -m http.server 8080 --directory website   # then open http://localhost:8
 ## Open items
 
 - The design is a first pass and will change with Chang's taste.
-- The name differs between the business docs ("Rehearse") and the `/edu` app ("Dextra"); the site uses "Rehearse" until the team picks one.
+- The product is called Dextra. `docs/business` still says "Rehearse"; that folder is D's to update.
