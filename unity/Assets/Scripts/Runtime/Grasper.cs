@@ -23,17 +23,20 @@ namespace SurgSim
     /// (CriticalContactLatch). What the jaw closes on is what the visible jaw parts pass through,
     /// from their opening when the press came down to closed (ContactProbe.InClosingJaws): owner A's
     /// model jaws while the model is shown, else the two blades. Every critical structure in that
-    /// sweep counts. A passive touch writes nothing. With no case loaded nothing matches, and a
-    /// closure costs a few box queries.
+    /// sweep counts. Each part is swept as the bounding box of its meshes, so the volume includes
+    /// the outside of the open jaws and box margin beyond the drawn jaw (model: up to 1.4 mm):
+    /// it over-reports, never under-reports. Holding a closed jaw against a structure writes
+    /// nothing. With no case loaded nothing matches, and a closure costs a few box queries.
     ///
     /// Visual. The primitives, or owner A's model through IToolModelHost (ToolModelLoader). Only
-    /// renderers swap: colliders, the grab and contact probes, TipPosition, the jaw value and
-    /// telemetry are the same either way.
+    /// renderers swap: colliders, the grab and contact probes, TipPosition and the jaw value are
+    /// the same either way. The bite is not: its swept volume is the visible jaws, so it differs
+    /// between the model and the blades, and the session does not record which was shown.
     /// </summary>
     public class Grasper : MonoBehaviour, ITelemetryTool, IToolModelHost
     {
         public const float GrabRadius = 0.010f;
-        /// <summary>Radius of the sphere at the tip that decides Contact and what a closing jaw bites, meters.</summary>
+        /// <summary>Radius of the sphere at the tip that decides the pose line's Contact, meters. The bite (critical_contact) is ContactProbe.InClosingJaws, not this sphere.</summary>
         public const float ContactRadius = 0.003f;
         const float ShaftLength = 0.30f;
         const float JawLength = 0.010f;

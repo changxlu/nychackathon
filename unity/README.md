@@ -21,7 +21,7 @@ VR surgical rehearsal trainer. **Training only. Not for clinical use.** De-ident
 ## Gallbladder task (chole_cvs), first slice
 - From the peg board, with no task running, press **F2**: case_001 opens as the task scene (`-task chole_cvs` on the editor command line does the same). F1 goes back to the peg board.
 - The first tool action (closing a jaw, or a hook, scissors or clip action) starts the session. Enter ends it (`task_end`), R restarts, M switches practice/assessed before the start.
-- Tools for the active hand: G grasper, H hook, X scissors, C clip applier. `critical_contact:<id>` comes from the energised hook (1.5 mm sphere at the bend) or a grasper jaw closing on a critical structure (anything the visible jaw parts pass through from open to closed); scissors write `cut:` for the structure under the tip.
+- Tools for the active hand: G grasper, H hook, X scissors, C clip applier. `critical_contact:<id>` comes from the energised hook (1.5 mm sphere at the bend) or a grasper jaw closing on a critical structure: anything the bounding boxes of the visible jaw parts pass through from their opening when the press came down to closed (owner A's model jaws while shown, else B's 10 mm blades), so one closure over both tubes writes both. Scissors write `cut:` for the structure under the tip; the clip applier writes `clip_placed:`.
 - **Only step 1 completes today:** `retract_gallbladder` (left grasper holds the gallbladder retracted at least 20 degrees for 1 s). Steps 2 to 8 have no logic yet, so a run never reaches all eight.
 - The step list comes from `contracts/tasks/chole_cvs.json` (C). Case_002 and case_003 have no cystic duct or artery, so the task refuses them.
 

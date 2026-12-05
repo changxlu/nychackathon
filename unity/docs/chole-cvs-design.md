@@ -82,7 +82,7 @@ All through `TelemetryHub.LogEvent(evt, tool)` with `Ids` helpers. No new event 
 |---|---|---|---|
 | `task_start` | `BeginTask(Ids.CholeCvs, "case_001", mode)` | none | once |
 | `step_complete:<step>` | section 3 condition first true | none | once per step per session |
-| `critical_contact:cystic_duct`, `critical_contact:cystic_artery` | energised hook tip overlaps the structure (1.5 mm sphere on the bend); or a grasper jaw closes on it: the visible jaw parts (owner A's model jaws while shown, 23.2 x 4.6 mm, else B's 10 x 3 mm blades) pass through the structure between their opening when the press came down and closed. Every critical structure in that sweep counts, so a jaw closing over two tubes writes two lines and a tube beside the blades writes none | `hook` or `grasper_L` | one per continuous contact per tool and structure; contact ends after 0.25 s without overlap or when the hook is de-energised; so minimum gap 0.25 s |
+| `critical_contact:cystic_duct`, `critical_contact:cystic_artery` | energised hook tip overlaps the structure (1.5 mm sphere on the bend); or a grasper jaw closes on it: the bounding box of each visible jaw part, in its hinge's frame, passes through the structure between the jaw's opening when the press came down and closed. Owner A's model jaws while shown: 24.7 x 4.6 x 3.3 mm, starting 1.5 mm behind the hinge, 25 degrees per jaw fully open. Else B's blades: 10 x 3 x 1.2 mm, 28 degrees. Every critical structure in that sweep counts, so a jaw closing over two tubes writes two lines. The box includes the outside of the open jaw and margin beyond the drawn jaw (model: up to 1.4 mm), so it over-reports, never under-reports; which visual was shown is not in the session | `hook` or `grasper_L` | one per continuous contact per tool and structure; contact ends after 0.25 s without overlap or when the hook is de-energised; so minimum gap 0.25 s |
 | `clip_placed:<structure_id>` | clip spawned (2.3) | `clip_applier` | one per clip; `MinClipSpacing` prevents doubles |
 | `cut:<structure_id>` | scissors act on a structure (2.4); ID is whatever was under the tip, including `liver` and `gallbladder` | `scissors` | tubes: once ever; liver and gallbladder: one per scissor closure, minimum gap 0.5 s |
 | `drop` | grasp on the gallbladder breaks by slip (2.1) after `task_start` | `grasper_L` | one per slip. Opening the jaw on purpose is not a drop |
@@ -108,7 +108,7 @@ All through `TelemetryHub.LogEvent(evt, tool)` with `Ids` helpers. No new event 
 | Wrong structure cut | `cut:<id>` with id not `cystic_duct` or `cystic_artery` |
 | Clip on wrong structure | cannot occur today: only tubes accept clips. Needs more modelled structures (question for A) |
 | Energised hook on a critical structure | `critical_contact:<id>` with `"tool":"hook"` |
-| Grasper crushing a critical structure | `critical_contact:<id>` with `"tool":"grasper_L"` |
+| Grasper jaw closing on a critical structure | `critical_contact:<id>` with `"tool":"grasper_L"` |
 | Retraction lost | `drop` with `"tool":"grasper_L"` |
 | Hook on liver | no event (`liver` is not critical); visible as `"contact":"liver"` on hook pose lines with `"jaw":0` |
 | Task abandoned or timed out | `task_end` with steps missing |
