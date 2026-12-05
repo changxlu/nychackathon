@@ -15,6 +15,7 @@ the case's own liver surface.
 """
 
 import argparse
+import itertools
 import json
 from pathlib import Path
 
@@ -48,6 +49,8 @@ SIDES, SEGMENTS = 12, 24
 MIN_WALL_GAP_M = 0.0045
 # Three clips and a cut need this much duct, no nearer the bile duct wall than the margin.
 MIN_CLIP_ROOM_M, BILE_DUCT_MARGIN_M = 0.0125, 0.004
+# The same for the cystic artery, clear of the right hepatic artery: three clips 4 mm apart.
+MIN_ARTERY_ROOM_M = 0.0115
 # Weight of 'in front of the portal vein' against 'toward the gallbladder neck', tried in order.
 BILE_DUCT_LEAN = (0.27, 0.6, 1.0, 1.7, 3.0, 6.0)
 # Fat hides the duct and artery under this much tissue, and half-buries the bile duct.
@@ -114,22 +117,27 @@ def wall_gap(paths):
     return apart.min() - TUBES[0][2] - TUBES[1][2]
 
 
-def clip_room(duct, bile, gallbladder):
-    """Length of cystic duct between the gallbladder wall and the bile duct's margin, meters."""
+def clip_room(duct, bile, gallbladder, bile_radius=TUBES[2][2]):
+    """Length of a cystic tube between the gallbladder wall and its parent's margin, meters."""
     fine = np.concatenate([np.linspace(a, b, 8, endpoint=False)
                            for a, b in zip(duct[:-1], duct[1:])])
     apart = np.linalg.norm(fine[:, None] - bile[None], axis=2).min(axis=1)
-    free = ~gallbladder.contains(fine) & (apart - TUBES[2][2] >= BILE_DUCT_MARGIN_M)
+    free = ~gallbladder.contains(fine) & (apart - bile_radius >= BILE_DUCT_MARGIN_M)
     return np.linalg.norm(np.diff(fine, axis=0), axis=1)[free[:-1] & free[1:]].sum()
 
 
 def hepatic_artery(paths, branch, beside, front, hilumward):
     """Right hepatic artery through the cystic artery's origin, clear of both ducts."""
     radius = TUBES[4][2]
-    onward = branch + (beside + hilumward) * HEPATIC_ARTERY_AFTER_M / 2 ** 0.5
+    # Run on toward the right lobe across the cystic artery, not back along it, so that
+    # artery keeps its clip room.
+    arrive = paths["cystic_artery"][-1] - paths["cystic_artery"][-2]
+    arrive /= np.linalg.norm(arrive)
+    across = beside + hilumward - ((beside + hilumward) @ arrive) * arrive
+    across /= np.linalg.norm(across)
     # Start as far below the branch and as far behind the hepatic duct as leaves room.
-    for before, round_back in ((before, round_back) for before in HEPATIC_ARTERY_BEFORE_M
-                               for round_back in (2, 1, 0.5, 0)):
+    onward = branch + HEPATIC_ARTERY_AFTER_M * across
+    for before, round_back in itertools.product(HEPATIC_ARTERY_BEFORE_M, (2, 1, 0.5, 0)):
         out = beside - round_back * front
         start = (branch - beside * 0.007 - hilumward * before
                  + out / np.linalg.norm(out) * (TUBES[3][2] + radius + 2 * HEPATIC_ARTERY_CLEAR_M))
@@ -220,9 +228,15 @@ def tube_paths(mask_path, case_dir):
                 paths["common_hepatic_duct"] = np.linspace(duct[-1], bile[-1], SEGMENTS + 1)
                 # The right hepatic artery comes out from behind the hepatic duct, gives off
                 # the cystic artery and runs on toward the right lobe.
-                paths["right_hepatic_artery"] = hepatic_artery(
-                    paths, artery_origin, beside / np.linalg.norm(beside), front, hilumward)
-                return paths
+                try:
+                    paths["right_hepatic_artery"] = hepatic_artery(
+                        paths, artery_origin, beside / np.linalg.norm(beside), front, hilumward)
+                except ValueError:
+                    continue
+                room = clip_room(paths["cystic_artery"], paths["right_hepatic_artery"],
+                                 gallbladder, TUBES[4][2])
+                if room >= MIN_ARTERY_ROOM_M:
+                    return paths
     raise ValueError("No artery course leaves a jaw-wide gap to the cystic duct outside the liver")
 
 

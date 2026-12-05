@@ -150,13 +150,17 @@ cd pipeline && python step_targets.py ../assets/case_001
 | Step | Fields |
 |---|---|
 | `retract_gallbladder` | `grasp` on the gallbladder wall a third of the way from the neck, clear of the liver; `pivot` at the neck; `pull_dir` to the patient's right and toward the feet; `fundus` |
-| `clear_triangle` | `sweep`: stations along the midline between duct and artery, each with the `front` and `back` face of the fat cover |
+| `clear_triangle` | `sweep`: stations along the midline between duct and artery, each with a `front` and `back` point on the face of the fat cover, moved outward where needed so each is at least 2.5 mm from every tube wall |
 | `expose_cystic_plate` | 5 `points` spread over `cystic_plate.glb`, neck end first, each with the `normal` toward the gallbladder |
 | `critical_view` | `look_at` and the two camera directions, `front` and `back` |
 | `clip_duct`, `clip_artery` | 3 `clips`: one on the gallbladder side, two on the side that stays. Each has `s` (centreline fraction, 0 at the gallbladder end), `pos`, `tangent`, and `approach` (unit vector from the tube toward the front, at right angles to it) |
 | `divide_duct`, `divide_artery` | `cut` between the first and second clip, same fields |
 
-In `case_001` neighbouring clips are 4.3 to 5.9 mm apart (B's `MinDivideGap` is 4 mm), every stop is outside the gallbladder, and the nearest stop is 5.6 mm from the common bile duct wall. The clip layout is a common teaching layout, an assumption with no cited source. Nothing here is scored, no clinician has reviewed it, and it is untested in Unity. Not for clinical use.
+**Loading in Unity.** Points and directions are in the case root's local space as glTF writes them. glTFast negates x on import, so negate the x of every `pos`, point and direction (`(-x, y, z)`), then apply the case root's transform; no scale or other flip. `s` matches `centerlines.json`. `tool` in each step is the tool ID from `edu/data/steps/chole_cvs.json`.
+
+The last clip on each tube keeps 4 mm from the wall of the tube it joins: the common bile or hepatic duct for the cystic duct, the right hepatic artery for the cystic artery. `model_cystic.py` requires 11.5 mm of cystic artery clear of the right hepatic artery, and runs the right hepatic artery on across the cystic artery's end instead of back along it. Before this the third artery clip sat on the right hepatic artery wall in both cases. The cystic artery moved up to 4.1 mm in `case_001` and 6.0 mm in `case_004`; the ducts did not move.
+
+In `case_001` neighbouring clips are 4.2 to 5.9 mm apart (`case_004`: 4.1 to 5.9) (B's `MinDivideGap` is 4 mm), every stop is outside the gallbladder, and the nearest stop is 5.6 mm from the common bile duct wall. The clip layout is a common teaching layout, an assumption with no cited source. Nothing here is scored, no clinician has reviewed it, and it is untested in Unity. Not for clinical use.
 
 `case_004` has a file since its tubes were moved. Its gallbladder neck lies so close to the portal vein that the default course left 5 mm of cystic duct between the gallbladder wall and a point 4 mm from the bile duct, too short for three clips and a cut. `model_cystic.py` now requires 12.5 mm there: it swings the bile duct round to the front of the portal vein (5.8 mm in `case_004`), and if that is not enough joins the cystic duct lower. It also moves the cystic artery's origin toward the back of the bile duct when the artery would pass through the liver. `case_001` already had the room and is unchanged. In `case_004` the duct and artery walls are now 5.0 mm apart, the clips sit 4.5 to 5.9 mm apart and the nearest is 4.5 mm from the bile duct wall. The bile duct wall overlaps the liver surface by up to 2.4 mm at its hilum end and about a quarter of its length lies in the pancreas. Checked offline only, not reviewed by a clinician, not loaded in Unity.
 
