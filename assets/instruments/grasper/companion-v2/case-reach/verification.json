@@ -1,0 +1,1596 @@
+{
+  "schema_version": 1,
+  "units": "metres, degrees, m3 unless explicit",
+  "source_commit": "005ee1f61af5ace7f665e88eb42f02e9efda2db1",
+  "ct_lite_revision": "6f14b84ecf8ad7592fd7ad06c57c26d34ee61067",
+  "versions": {
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "trimesh": "5.2.2",
+    "manifold3d": "3.5.5",
+    "nibabel": "5.5.0"
+  },
+  "python": "3.13.5",
+  "input_sha256_before": {
+    "case_001/common_bile_duct.glb": "2eac5a9ceca3a68d3a613d5c65971b6186b5d3e10bc531626ab78c8e491a1ecb",
+    "case_001/cystic_artery.glb": "3ab0668edcc57867328af6428d1f9271f8e2fcdd7e9fc163323cdd382251c9a7",
+    "case_001/cystic_duct.glb": "c614f336776329df20be966d65df89c8d5bd667ee85e250cfc9fd6b62fe01e55",
+    "case_001/gallbladder.glb": "97edde8ede73b9a4b3e42a755aae569d80650cbfdee5d9bea1a46955a3158c4f",
+    "case_001/liver.glb": "eeda4cdc9df26a3c485a22f612636fc2af199c11313464f3797034189ef010eb",
+    "case_001/manifest.json": "b96ed302e894fa5863e29c35c9ba0d017ec4e6d3d696602d547da9c51e2a41ba",
+    "s0306/mask.nii.gz": "2c24e0e39888c17e89f071a50cd5d45363a68296e1aff4421324a8375fd2053c",
+    "s0306/ct.nii.gz": "f06e67a867dbd799b57b7be676e0d8c364c15387975eeb3974ab1ef27c976a1c",
+    "case_002/gallbladder.glb": "96c7e74ffd1fbc4cee7889aea0df32f33252155667a4f9355fa46a447b1881cd",
+    "case_002/liver.glb": "179c62c6ce530d0b38457bb9ba6359b9092d0db328c8eea262a7b55f54ed80bd",
+    "case_002/manifest.json": "8151dbbcd9c0488c25a299500936fef38076cf371cadf0fc8b553cfc660f5cb1",
+    "s0325/mask.nii.gz": "4d68586ccc4f07ad6307dc400d90400798d2a38aebb40ec1a8704a52e021fb7a",
+    "s0325/ct.nii.gz": "95e04c341bcb7f4b860dee547635bd79e7e5c5c09072c8e1437d663c21cf20cf",
+    "grasper_closed.glb": "742323c70b0350ac61045e561854599f7ca0724a432688e70e6b00025bbc195e"
+  },
+  "input_sha256_after": {
+    "case_001/common_bile_duct.glb": "2eac5a9ceca3a68d3a613d5c65971b6186b5d3e10bc531626ab78c8e491a1ecb",
+    "case_001/cystic_artery.glb": "3ab0668edcc57867328af6428d1f9271f8e2fcdd7e9fc163323cdd382251c9a7",
+    "case_001/cystic_duct.glb": "c614f336776329df20be966d65df89c8d5bd667ee85e250cfc9fd6b62fe01e55",
+    "case_001/gallbladder.glb": "97edde8ede73b9a4b3e42a755aae569d80650cbfdee5d9bea1a46955a3158c4f",
+    "case_001/liver.glb": "eeda4cdc9df26a3c485a22f612636fc2af199c11313464f3797034189ef010eb",
+    "case_001/manifest.json": "b96ed302e894fa5863e29c35c9ba0d017ec4e6d3d696602d547da9c51e2a41ba",
+    "s0306/mask.nii.gz": "2c24e0e39888c17e89f071a50cd5d45363a68296e1aff4421324a8375fd2053c",
+    "s0306/ct.nii.gz": "f06e67a867dbd799b57b7be676e0d8c364c15387975eeb3974ab1ef27c976a1c",
+    "case_002/gallbladder.glb": "96c7e74ffd1fbc4cee7889aea0df32f33252155667a4f9355fa46a447b1881cd",
+    "case_002/liver.glb": "179c62c6ce530d0b38457bb9ba6359b9092d0db328c8eea262a7b55f54ed80bd",
+    "case_002/manifest.json": "8151dbbcd9c0488c25a299500936fef38076cf371cadf0fc8b553cfc660f5cb1",
+    "s0325/mask.nii.gz": "4d68586ccc4f07ad6307dc400d90400798d2a38aebb40ec1a8704a52e021fb7a",
+    "s0325/ct.nii.gz": "95e04c341bcb7f4b860dee547635bd79e7e5c5c09072c8e1437d663c21cf20cf",
+    "grasper_closed.glb": "742323c70b0350ac61045e561854599f7ca0724a432688e70e6b00025bbc195e"
+  },
+  "original_handoff_member_if_supplied": {
+    "member": "assets/instruments/grasper/grasper_closed.glb",
+    "sha256": "742323c70b0350ac61045e561854599f7ca0724a432688e70e6b00025bbc195e",
+    "bytes": 195484
+  },
+  "closed_tool": {
+    "triangles_by_part": {
+      "grasper_handle": 3600,
+      "grasper_jaw_right": 2230,
+      "grasper_jaw_left": 2230,
+      "grasper_hinge": 720,
+      "grasper_shaft": 228
+    },
+    "datums_root_m": {
+      "tip_ref_closed": [
+        0.0,
+        0.0,
+        0.3532
+      ],
+      "left_contact_ref": [
+        0.0,
+        0.0,
+        0.3524
+      ],
+      "right_contact_ref": [
+        0.0,
+        0.0,
+        0.3524
+      ],
+      "hinge_center": [
+        0.0,
+        0.0,
+        0.33
+      ],
+      "shaft_axis_origin": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "part_bounds_root_m": {
+      "grasper_handle": [
+        [
+          -0.00858140829950571,
+          -0.06938005238771439,
+          -0.09287326037883759
+        ],
+        [
+          0.008605782873928547,
+          0.008579681627452374,
+          0.0
+        ]
+      ],
+      "grasper_jaw_right": [
+        [
+          -0.002300000051036477,
+          -0.0013289916096255183,
+          0.3285050603281707
+        ],
+        [
+          0.002300000051036477,
+          0.0019528520060703158,
+          0.353199999704957
+        ]
+      ],
+      "grasper_jaw_left": [
+        [
+          -0.002300000051036477,
+          -0.0019528520060703158,
+          0.3285050603281707
+        ],
+        [
+          0.002300000051036477,
+          0.0013289916096255183,
+          0.353199999704957
+        ]
+      ],
+      "grasper_hinge": [
+        [
+          -0.0024999999441206455,
+          -0.002496333559975028,
+          0.3255000001937151
+        ],
+        [
+          0.0024999999441206455,
+          0.002496333559975028,
+          0.33144783675204964
+        ]
+      ],
+      "grasper_shaft": [
+        [
+          -0.0024999999441206455,
+          -0.002496333559975028,
+          0.0
+        ],
+        [
+          0.0024999999441206455,
+          0.002496333559975028,
+          0.3254999816417694
+        ]
+      ]
+    },
+    "max_radius_about_shaft_m": {
+      "grasper_handle": 0.06942347000997073,
+      "grasper_jaw_right": 0.002473150205404032,
+      "grasper_jaw_left": 0.002473150205404032,
+      "grasper_hinge": 0.0025000000977235567,
+      "grasper_shaft": 0.0025000000977235567
+    }
+  },
+  "case_registration": {
+    "case_001": {
+      "native_origin_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "origin_label": "all label-4 voxel barycenter before largest-component selection",
+      "origin_RAS_mm": [
+        66.66571717447704,
+        213.29799261336007,
+        365.6655070080502
+      ],
+      "canonical_origin_voxel_ijk": [
+        163.08136434678678,
+        134.65266157947963,
+        180.90916613036683
+      ],
+      "canonical_CT_shape": [
+        245,
+        202,
+        225
+      ],
+      "canonical_voxel_to_RAS_mm": [
+        [
+          1.5,
+          0.0,
+          0.0,
+          -177.95632934570312
+        ],
+        [
+          0.0,
+          1.5,
+          0.0,
+          11.319000244140625
+        ],
+        [
+          0.0,
+          0.0,
+          1.5,
+          94.3017578125
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "voxel_spacing_m": [
+        0.0015,
+        0.0015,
+        0.0015
+      ],
+      "aorta_label_52_center_m": [
+        -0.08247416056837138,
+        -0.00200799807520212,
+        0.05056521046365342
+      ],
+      "registration_checks": {
+        "gallbladder": {
+          "label": 4,
+          "components": 1,
+          "largest_component_voxels": 10877,
+          "label_cell_bounds_m": [
+            [
+              -0.020372046520180178,
+              -0.01861374919555024,
+              -0.02827100763078056
+            ],
+            [
+              0.020127953479819823,
+              0.01888625080444976,
+              0.02722899236921944
+            ]
+          ],
+          "mesh_bounds_m": [
+            [
+              -0.02033437415957451,
+              -0.018594402819871902,
+              -0.02689789980649948
+            ],
+            [
+              0.020103372633457184,
+              0.018918799236416817,
+              0.026126712560653687
+            ]
+          ],
+          "mesh_mass_center_m": [
+            -6.736172650971705e-06,
+            8.095601994724944e-06,
+            1.0027345998970256e-05
+          ],
+          "largest_label_center_m": [
+            2.0250827258033562e-17,
+            2.4496968457298665e-18,
+            -1.4044928582184568e-17
+          ],
+          "center_difference_m": 1.4541748912158857e-05,
+          "max_AABB_difference_m": 0.0013731078242810793,
+          "triangles": 6000,
+          "watertight": true
+        },
+        "liver": {
+          "label": 5,
+          "components": 1,
+          "largest_component_voxels": 338170,
+          "label_cell_bounds_m": [
+            [
+              -0.13737204652018017,
+              -0.06361374919555024,
+              -0.05977100763078056
+            ],
+            [
+              0.07412795347981982,
+              0.06538625080444976,
+              0.12922899236921945
+            ]
+          ],
+          "mesh_bounds_m": [
+            [
+              -0.1355770081281662,
+              -0.06217432767152786,
+              -0.05937976390123367
+            ],
+            [
+              0.07383684068918228,
+              0.06552442908287048,
+              0.12877972424030304
+            ]
+          ],
+          "mesh_mass_center_m": [
+            0.0026652570657654372,
+            0.02893753496038899,
+            0.02725611840553204
+          ],
+          "largest_label_center_m": [
+            0.002611127623002244,
+            0.028898636586748606,
+            0.027241301267111034
+          ],
+          "center_difference_m": 6.828343603472305e-05,
+          "max_AABB_difference_m": 0.0017950383920139756,
+          "triangles": 30000,
+          "watertight": true
+        }
+      }
+    },
+    "case_002": {
+      "native_origin_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "origin_label": "all label-4 voxel barycenter before largest-component selection",
+      "origin_RAS_mm": [
+        59.07307554407208,
+        216.71257654571116,
+        375.20119286104534
+      ],
+      "canonical_origin_voxel_ijk": [
+        201.07475869604806,
+        203.50109269714076,
+        210.13412857403023
+      ],
+      "canonical_CT_shape": [
+        315,
+        315,
+        293
+      ],
+      "canonical_voxel_to_RAS_mm": [
+        [
+          1.5,
+          0.0,
+          0.0,
+          -242.5390625
+        ],
+        [
+          0.0,
+          1.5,
+          0.0,
+          -88.5390625
+        ],
+        [
+          0.0,
+          0.0,
+          1.5,
+          60.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "voxel_spacing_m": [
+        0.0015,
+        0.0015,
+        0.0015
+      ],
+      "aorta_label_52_center_m": [
+        -0.07797494923362568,
+        0.032768710000040696,
+        0.05803501395945391
+      ],
+      "registration_checks": {
+        "gallbladder": {
+          "label": 4,
+          "components": 2,
+          "largest_component_voxels": 10981,
+          "label_cell_bounds_m": [
+            [
+              -0.018862138044072097,
+              -0.029451192861045344,
+              -0.022498360954288858
+            ],
+            [
+              0.017137861955927904,
+              0.02604880713895466,
+              0.018001639045711147
+            ]
+          ],
+          "mesh_bounds_m": [
+            [
+              -0.01841949112713337,
+              -0.02822347916662693,
+              -0.021832136437296867
+            ],
+            [
+              0.016815943643450737,
+              0.025938117876648903,
+              0.0180699173361063
+            ]
+          ],
+          "mesh_mass_center_m": [
+            2.2647810447861292e-05,
+            4.364798764554047e-05,
+            2.1152042071352648e-05
+          ],
+          "largest_label_center_m": [
+            2.3324048851927836e-06,
+            -3.9147683625402086e-07,
+            -3.416482147278847e-07
+          ],
+          "center_difference_m": 5.3048740391576625e-05,
+          "max_AABB_difference_m": 0.0012277136944184135,
+          "triangles": 6000,
+          "watertight": true
+        },
+        "liver": {
+          "label": 5,
+          "components": 1,
+          "largest_component_voxels": 372401,
+          "label_cell_bounds_m": [
+            [
+              -0.1298621380440721,
+              -0.06695119286104534,
+              -0.034498360954288855
+            ],
+            [
+              0.056137861955927904,
+              0.11004880713895467,
+              0.11850163904571115
+            ]
+          ],
+          "mesh_bounds_m": [
+            [
+              -0.1265379637479782,
+              -0.06541050970554352,
+              -0.033399179577827454
+            ],
+            [
+              0.056187670677900314,
+              0.11015156656503677,
+              0.1185598149895668
+            ]
+          ],
+          "mesh_mass_center_m": [
+            -0.006050832899399666,
+            0.047754013432186264,
+            0.034814766705106144
+          ],
+          "largest_label_center_m": [
+            -0.006102487156990696,
+            0.0477104467425003,
+            0.03478935913776245
+          ],
+          "center_difference_m": 7.21925429376031e-05,
+          "max_AABB_difference_m": 0.0033241742960938847,
+          "triangles": 30000,
+          "watertight": true
+        }
+      }
+    }
+  },
+  "checks": [
+    {
+      "pose_id": "001-layout-exposed",
+      "port_to_solid_target_euclidean_m": 0.10712263200883644,
+      "CT_wall_to_target_euclidean_m": 0.03902106388914674,
+      "tilt_from_native_posterior_deg": 41.45132720348022,
+      "port_plane": {
+        "station_from_root_m": 0.24522404653307012,
+        "axis_hit_m": [
+          0.088,
+          -0.031999999999999994,
+          -0.10099999999999998
+        ],
+        "rcm_error_m": 2.0816681711721685e-17,
+        "reach_datum_depth_on_axis_m": 0.1079759534669299,
+        "physical_shaft_inside_plane_m": 0.08027593510869929,
+        "physical_shaft_outside_plane_m": 0.24522404653307012,
+        "handle_min_outside_plane_over_sweep_m": 0.18109779363536682,
+        "all_tool_min_outside_plane_at_start_m": 0.014304072742300805,
+        "tilt_from_inward_plane_normal_deg": 41.45132720348022,
+        "shaft_plane_footprint_major_upper_m": 0.006670951042460368,
+        "footprint_minor_upper_m": 0.0050000001954471135,
+        "swept_shaft_first_engaged_after_start_m": 0.04770001835823062,
+        "feasible_depth_shaft_crosses_m": [
+          0.027700018358230605,
+          0.3532
+        ],
+        "fixture_reserve_depth_range_m": [
+          0.0327000183582306,
+          0.32320000000000004
+        ],
+        "shaft_cross_section_measured_xwidth_m": 0.004999999888241291
+      },
+      "CT_wall_plane": {
+        "station_from_root_m": 0.31335863907527034,
+        "axis_hit_m": [
+          0.045410445722911086,
+          -0.017150792712423243,
+          -0.04993187285301012
+        ],
+        "rcm_error_m": 1.5899003276961254e-17,
+        "reach_datum_depth_on_axis_m": 0.039841360924729674,
+        "physical_shaft_inside_plane_m": 0.01214134256649907,
+        "physical_shaft_outside_plane_m": 0.31335863907527034,
+        "handle_min_outside_plane_over_sweep_m": 0.2882908430988983,
+        "all_tool_min_outside_plane_at_start_m": 0.08264774829718208,
+        "tilt_from_inward_plane_normal_deg": 19.751305072169842,
+        "shaft_plane_footprint_major_upper_m": 0.005312546225541888,
+        "footprint_minor_upper_m": 0.0050000001954471135,
+        "swept_shaft_first_engaged_after_start_m": 0.11583461090043085,
+        "feasible_depth_shaft_crosses_m": [
+          0.027700018358230605,
+          0.3532
+        ],
+        "fixture_reserve_depth_range_m": [
+          0.0327000183582306,
+          0.32320000000000004
+        ],
+        "shaft_cross_section_measured_xwidth_m": 0.004999999888241291
+      },
+      "case001_design_to_CT_wall_on_axis_m": 0.06813459254220026,
+      "closed_reach_datum_to_target_m": 0.0021933504927854498,
+      "closed_reach_datum_to_nearest_physical_jaw_m": 0.00016820056628514467,
+      "closed_reach_datum_to_GB_surface_m": 0.0012311954789144923,
+      "jaw_local_axial_contact_short_of_tip_m": 0.000872226727008818,
+      "reach_datum_outside_jaws_ray_counts": {
+        "grasper_jaw_left": [
+          0,
+          0
+        ],
+        "grasper_jaw_right": [
+          2,
+          2
+        ]
+      },
+      "start_lower_gap_to_acquired_nonair_voxel_cells_by_part_m_capped_10mm": {
+        "grasper_handle": 0.01,
+        "grasper_jaw_right": 0.01,
+        "grasper_jaw_left": 0.01,
+        "grasper_hinge": 0.01,
+        "grasper_shaft": 0.01
+      },
+      "full_handle_min_anterior_to_acquired_CT_FOV_over_entry_m": 0.18182678600458624,
+      "CT_wall_patch": {
+        "ct_minus400_crossing_m": [
+          0.04541044572291107,
+          -0.017150792712423247,
+          -0.049931872853010116
+        ],
+        "tangent_inward_unit": [
+          -0.6423181500713832,
+          -0.1245821346470243,
+          0.7562451228376067
+        ],
+        "xy_patch_width_m": 0.006,
+        "tangent_max_z_residual_m": 0.00011733541129178848,
+        "threshold_minus600_minus200_z_m": [
+          -0.05075067302209652,
+          -0.04909177132680089
+        ],
+        "HU_at_axis_offsets_minus10_minus5_zero_plus5_mm": [
+          -1003.9983963337872,
+          -984.3548818658685,
+          -399.99999999898193,
+          -107.88719113941357
+        ],
+        "sampled_native_xyz_m": [
+          [
+            0.04241044572291107,
+            -0.020150792712423246,
+            -0.05296512389297945
+          ],
+          [
+            0.04241044572291107,
+            -0.017150792712423247,
+            -0.052534811282753203
+          ],
+          [
+            0.04241044572291107,
+            -0.014150792712423248,
+            -0.05208093313979821
+          ],
+          [
+            0.04541044572291107,
+            -0.020150792712423246,
+            -0.05051766871739155
+          ],
+          [
+            0.04541044572291107,
+            -0.017150792712423247,
+            -0.0499318728530144
+          ],
+          [
+            0.04541044572291107,
+            -0.014150792712423248,
+            -0.04961638060980234
+          ],
+          [
+            0.048410445722911075,
+            -0.020150792712423246,
+            -0.048034980700699684
+          ],
+          [
+            0.048410445722911075,
+            -0.017150792712423247,
+            -0.04740237565115771
+          ],
+          [
+            0.048410445722911075,
+            -0.014150792712423248,
+            -0.046855179712481404
+          ]
+        ]
+      },
+      "line_intersection_counts": {
+        "liver": {
+          "port_to_solid_target": 0,
+          "final_whole_shaft": 0,
+          "whole_swept_axis": 0
+        },
+        "cystic_duct": {
+          "port_to_solid_target": 0,
+          "final_whole_shaft": 0,
+          "whole_swept_axis": 0
+        },
+        "cystic_artery": {
+          "port_to_solid_target": 0,
+          "final_whole_shaft": 0,
+          "whole_swept_axis": 0
+        },
+        "common_bile_duct": {
+          "port_to_solid_target": 0,
+          "final_whole_shaft": 0,
+          "whole_swept_axis": 0
+        }
+      },
+      "full_part_full_travel": {
+        "grasper_handle": {
+          "liver": {
+            "endpoint_overlap_m3": 0.0,
+            "endpoint_gap_m_capped_15mm": 0.015,
+            "swept_enclosure_overlap_m3": 0.0,
+            "swept_enclosure_lower_gap_m_capped_15mm": 0.015
+          },
+          "gallbladder": {
+            "endpoint_overlap_m3": 0.0,
+            "endpoint_gap_m_capped_15mm": 0.015,
+            "gap_at_1mm_retraction_m": 0.015
+          },
+          "cystic_duct": {
+            "endpoint_overlap_m3": 0.0,
+            "endpoint_gap_m_capped_15mm": 0.015,
+            "swept_enclosure_overlap_m3": 0.0,
+            "swept_enclosure_lower_gap_m_capped_15mm": 0.015
+          },
+          "cystic_artery": {
+            "endpoint_overlap_m3": 0.0,
+            "endpoint_gap_m_capped_15mm": 0.015,
+            "swept_enclosure_overlap_m3": 0.0,
+            "swept_enclosure_lower_gap_m_capped_15mm": 0.015
+          },
+          "common_bile_duct": {
+            "endpoint_overlap_m3": 0.0,
+            "endpoint_gap_m_capped_15mm": 0.015,
+            "swept_enclosure_overlap_m3": 0.0,
+            "swept_enclosure_lower_gap_m_capped_15mm": 0.015
+          }
+        },
+        "grasper_jaw_right": {
+          "liver": {
+            "endpoint_overlap_m3": 0.0,
+            "endpoint_gap_m_capped_15mm": 0.003126887156960137,
+            "swept_enclosure_overlap_m3": 0.0,
+            "swept_enclosure_lower_gap_m_capped_15mm": 0.003126887156960137
+          },
+          "gallbladder": {
+            "endpoint_overlap_m3": 0.0,
+            "endpoint_gap_m_capped_15mm": 0.0003714932220086895,
+            "gap_at_1mm_retraction_m": 0.0010307536272814231
+          },
+          "cystic_duct": {
+            "endpoint_overlap_m3": 0.0,
+            "endpoint_gap_m_capped_15mm": 0.015,
+            "swept_enclosure_overlap_m3": 0.0,
+            "swept_enclosure_lower_gap_m_capped_15mm": 0.015
+          },
+          "cystic_artery": {
+            "endpoint_overlap_m3": 0.0,
+            "endpoint_gap_m_capped_15mm": 0.015,
+            "swept_enclosure_overlap_m3": 0.0,
+            "swept_enclosure_lower_gap_m_capped_15mm": 0.015
+          },
+          "common_bile_duct": {
+            "endpoint_overlap_m3": 0.0,
+            "endpoint_gap_m_capped_15mm": 0.015,
+            "swept_enclosure_overlap_m3": 0.0,
+            "swept_enclosure_lower_gap_m_capped_15mm": 0.015
+          }
+        },
+        "grasper_jaw_left": {
+          "liver": {
+            "endpoint_overlap_m3": 0.0,
+            "endpoint_gap_m_capped_15mm": 0.0043102461931585215,
+            "swept_enclosure_overlap_m3": 0.0,
+            "swept_enclosure_lower_gap_m_capped_15mm": 0.0043102461931585215
+          },
+          "gallbladder": {
+            "endpoint_overlap_m3": 0.0,
+            "endpoint_gap_m_capped_15mm": 1.3985787785349405e-17,
+            "gap_at_1mm_retraction_m": 0.0006678276034957413
+          },
+          "cystic_duct": {
+            "endpoint_overlap_m3": 0.0,
+            "endpoint_gap_m_capped_15mm": 0.015,
+            "swept_enclosure_overlap_m3": 0.0,
+            "swept_enclosure_lower_gap_m_capped_15mm": 0.015
+          },
+          "cystic_artery": {
+            "endpoint_overlap_m3": 0.0,
+            "endpoint_gap_m_capped_15mm": 0.015,
+            "swept_enclosure_overlap_m3": 0.0,
+            "swept_enclosure_lower_gap_m_capped_15mm": 0.015
+          },
+          "common_bile_duct": {
+            "endpoint_overlap_m3": 0.0,
+            "endpoint_gap_m_capped_15mm": 0.015,
+            "swept_enclosure_overlap_m3": 0.0,
+            "swept_enclosure_lower_gap_m_capped_15mm": 0.015
+          }
+        },
+        "grasper_hinge": {
+          "liver": {
+            "endpoint_overlap_m3": 0.0,
+            "endpoint_gap_m_capped_15mm": 0.015,
+            "swept_enclosure_overlap_m3": 0.0,
+            "swept_enclosure_lower_gap_m_capped_15mm": 0.015
+          },
+          "gallbladder": {
+            "endpoint_overlap_m3": 0.0,
+            "endpoint_gap_m_capped_15mm": 0.015,
+            "gap_at_1mm_retraction_m": 0.015
+          },
+          "cystic_duct": {
+            "endpoint_overlap_m3": 0.0,
+            "endpoint_gap_m_capped_15mm": 0.015,
+            "swept_enclosure_overlap_m3": 0.0,
+            "swept_enclosure_lower_gap_m_capped_15mm": 0.015
+          },
+          "cystic_artery": {
+            "endpoint_overlap_m3": 0.0,
+            "endpoint_gap_m_capped_15mm": 0.015,
+            "swept_enclosure_overlap_m3": 0.0,
+            "swept_enclosure_lower_gap_m_capped_15mm": 0.015
+          },
+          "common_bile_duct": {
+            "endpoint_overlap_m3": 0.0,
+            "endpoint_gap_m_capped_15mm": 0.015,
+            "swept_enclosure_overlap_m3": 0.0,
+            "swept_enclosure_lower_gap_m_capped_15mm": 0.015
+          }
+        },
+        "grasper_shaft": {
+          "liver": {
+            "endpoint_overlap_m3": 0.0,
+            "endpoint_gap_m_capped_15mm": 0.015,
+            "swept_enclosure_overlap_m3": 0.0,
+            "swept_enclosure_lower_gap_m_capped_15mm": 0.015
+          },
+          "gallbladder": {
+            "endpoint_overlap_m3": 0.0,
+            "endpoint_gap_m_capped_15mm": 0.015,
+            "gap_at_1mm_retraction_m": 0.015
+          },
+          "cystic_duct": {
+            "endpoint_overlap_m3": 0.0,
+            "endpoint_gap_m_capped_15mm": 0.015,
+            "swept_enclosure_overlap_m3": 0.0,
+            "swept_enclosure_lower_gap_m_capped_15mm": 0.015
+          },
+          "cystic_artery": {
+            "endpoint_overlap_m3": 0.0,
+            "endpoint_gap_m_capped_15mm": 0.015,
+            "swept_enclosure_overlap_m3": 0.0,
+            "swept_enclosure_lower_gap_m_capped_15mm": 0.015
+          },
+          "common_bile_duct": {
+            "endpoint_overlap_m3": 0.0,
+            "endpoint_gap_m_capped_15mm": 0.015,
+            "swept_enclosure_overlap_m3": 0.0,
+            "swept_enclosure_lower_gap_m_capped_15mm": 0.015
+          }
+        }
+      },
+      "original_mask_all_nontarget": {
+        "by_part": {
+          "grasper_handle": {
+            "groups": {
+              "raw_liver_5": {
+                "lower_gap_m_capped_025": 0.025,
+                "limiting_label_if_uncapped": null
+              },
+              "all_other_nonzero_except_GB_and_liver": {
+                "lower_gap_m_capped_025": 0.025,
+                "limiting_label_if_uncapped": null
+              }
+            },
+            "possible_overlap_labels": []
+          },
+          "grasper_jaw_right": {
+            "groups": {
+              "raw_liver_5": {
+                "lower_gap_m_capped_025": 0.0012301215143992645,
+                "limiting_label_if_uncapped": 5
+              },
+              "all_other_nonzero_except_GB_and_liver": {
+                "lower_gap_m_capped_025": 0.0014555644994345134,
+                "limiting_label_if_uncapped": 20
+              }
+            },
+            "possible_overlap_labels": []
+          },
+          "grasper_jaw_left": {
+            "groups": {
+              "raw_liver_5": {
+                "lower_gap_m_capped_025": 0.0012301215143992645,
+                "limiting_label_if_uncapped": 5
+              },
+              "all_other_nonzero_except_GB_and_liver": {
+                "lower_gap_m_capped_025": 0.0014555644994345134,
+                "limiting_label_if_uncapped": 20
+              }
+            },
+            "possible_overlap_labels": []
+          },
+          "grasper_hinge": {
+            "groups": {
+              "raw_liver_5": {
+                "lower_gap_m_capped_025": 0.016347565591070885,
+                "limiting_label_if_uncapped": 5
+              },
+              "all_other_nonzero_except_GB_and_liver": {
+                "lower_gap_m_capped_025": 0.009708903887979712,
+                "limiting_label_if_uncapped": 20
+              }
+            },
+            "possible_overlap_labels": []
+          },
+          "grasper_shaft": {
+            "groups": {
+              "raw_liver_5": {
+                "lower_gap_m_capped_025": 0.022136396964000802,
+                "limiting_label_if_uncapped": 5
+              },
+              "all_other_nonzero_except_GB_and_liver": {
+                "lower_gap_m_capped_025": 0.0138122174065604,
+                "limiting_label_if_uncapped": 20
+              }
+            },
+            "possible_overlap_labels": []
+          }
+        },
+        "all_nontarget_lower_gap_m_capped_025": 0.0012301215143992645,
+        "voxel_half_diagonal_m": 0.001299038105676658,
+        "status": "positive_clearance_to_all_present_nontarget_label_cells",
+        "positive_occupancy_witnesses": []
+      },
+      "paper_box_min_face_margin_both_tip_and_touch_m": 0.01928333638608455
+    },
+    {
+      "pose_id": "001-layout-nearest-blocked",
+      "port_to_solid_target_euclidean_m": 0.10546466228360682,
+      "CT_wall_to_target_euclidean_m": 0.037956998083531694,
+      "tilt_from_native_posterior_deg": 44.07728163982836,
+      "port_plane": {
+        "station_from_root_m": 0.2477386034946087,
+        "axis_hit_m": [
+          0.08800000000000002,
+          -0.03199999999999999,
+          -0.10099999999999998
+        ],
+        "rcm_error_m": 2.4037033579794548e-17,
+        "reach_datum_depth_on_axis_m": 0.10546139650539132,
+        "physical_shaft_inside_plane_m": 0.07776137814716072,
+        "physical_shaft_outside_plane_m": 0.2477386034946087,
+        "handle_min_outside_plane_over_sweep_m": 0.1751188391097948,
+        "all_tool_min_outside_plane_at_start_m": 0.013631589048492834,
+        "tilt_from_inward_plane_normal_deg": 44.07728163982836,
+        "shaft_plane_footprint_major_upper_m": 0.006959890086423148,
+        "footprint_minor_upper_m": 0.0050000001954471135,
+        "swept_shaft_first_engaged_after_start_m": 0.047700018358230595,
+        "feasible_depth_shaft_crosses_m": [
+          0.027700018358230605,
+          0.3532
+        ],
+        "fixture_reserve_depth_range_m": [
+          0.0327000183582306,
+          0.32320000000000004
+        ],
+        "shaft_cross_section_measured_xwidth_m": 0.004999999888241291
+      },
+      "CT_wall_plane": {
+        "station_from_root_m": 0.31525207744886935,
+        "axis_hit_m": [
+          0.042888521426813514,
+          -0.018938741596940346,
+          -0.05249817327932818
+        ],
+        "rcm_error_m": 4.443059973708341e-17,
+        "reach_datum_depth_on_axis_m": 0.037947922551130664,
+        "physical_shaft_inside_plane_m": 0.01024790419290006,
+        "physical_shaft_outside_plane_m": 0.31525207744886935,
+        "handle_min_outside_plane_over_sweep_m": 0.2939386873900534,
+        "all_tool_min_outside_plane_at_start_m": 0.0827131142002424,
+        "tilt_from_inward_plane_normal_deg": 18.504323145945193,
+        "shaft_plane_footprint_major_upper_m": 0.005272594874908342,
+        "footprint_minor_upper_m": 0.0050000001954471135,
+        "swept_shaft_first_engaged_after_start_m": 0.11521349231249126,
+        "feasible_depth_shaft_crosses_m": [
+          0.027700018358230605,
+          0.3532
+        ],
+        "fixture_reserve_depth_range_m": [
+          0.0327000183582306,
+          0.32320000000000004
+        ],
+        "shaft_cross_section_measured_xwidth_m": 0.004999999888241291
+      },
+      "case001_design_to_CT_wall_on_axis_m": 0.06751347395426072,
+      "closed_reach_datum_to_target_m": 0.0008299999753944964,
+      "closed_reach_datum_to_nearest_physical_jaw_m": 0.00016820056628514467,
+      "closed_reach_datum_to_GB_surface_m": 0.0001301802458104158,
+      "jaw_local_axial_contact_short_of_tip_m": 2.9504299003946244e-10,
+      "reach_datum_outside_jaws_ray_counts": {
+        "grasper_jaw_left": [
+          0,
+          0
+        ],
+        "grasper_jaw_right": [
+          2,
+          2
+        ]
+      },
+      "start_lower_gap_to_acquired_nonair_voxel_cells_by_part_m_capped_10mm": {
+        "grasper_handle": 0.01,
+        "grasper_jaw_right": 0.01,
+        "grasper_jaw_left": 0.01,
+        "grasper_hinge": 0.01,
+        "grasper_shaft": 0.01
+      },
+      "full_handle_min_anterior_to_acquired_CT_FOV_over_entry_m": 0.17584783147901423,
+      "CT_wall_patch": {
+        "ct_minus400_crossing_m": [
+          0.04288852142681347,
+          -0.018938741596940353,
+          -0.05249817327932817
+        ],
+        "tangent_inward_unit": [
+          -0.6266173157996114,
+          -0.12122363944336598,
+          0.7698412620665345
+        ],
+        "xy_patch_width_m": 0.006,
+        "tangent_max_z_residual_m": 0.00014762522066871786,
+        "threshold_minus600_minus200_z_m": [
+          -0.053278025064074606,
+          -0.05174577555239822
+        ],
+        "HU_at_axis_offsets_minus10_minus5_zero_plus5_mm": [
+          -983.9769106244814,
+          -997.8682159166437,
+          -400.00000000000074,
+          -94.87880725479458
+        ],
+        "sampled_native_xyz_m": [
+          [
+            0.03988852142681347,
+            -0.021938741596940353,
+            -0.055364997687632214
+          ],
+          [
+            0.03988852142681347,
+            -0.018938741596940353,
+            -0.05484764489528035
+          ],
+          [
+            0.03988852142681347,
+            -0.015938741596940354,
+            -0.05422975673775681
+          ],
+          [
+            0.04288852142681347,
+            -0.021938741596940353,
+            -0.052888833471040314
+          ],
+          [
+            0.04288852142681347,
+            -0.018938741596940353,
+            -0.05249817327932814
+          ],
+          [
+            0.04288852142681347,
+            -0.015938741596940354,
+            -0.05205059906152661
+          ],
+          [
+            0.045888521426813475,
+            -0.021938741596940353,
+            -0.05038149124776618
+          ],
+          [
+            0.045888521426813475,
+            -0.018938741596940353,
+            -0.04988910775902689
+          ],
+          [
+            0.045888521426813475,
+            -0.015938741596940354,
+            -0.049520582926390784
+          ]
+        ]
+      },
+      "line_intersection_counts": {
+        "liver": {
+          "port_to_solid_target": 0,
+          "final_whole_shaft": 0,
+          "whole_swept_axis": 0
+        },
+        "cystic_duct": {
+          "port_to_solid_target": 0,
+          "final_whole_shaft": 0,
+          "whole_swept_axis": 0
+        },
+        "cystic_artery": {
+          "port_to_solid_target": 0,
+          "final_whole_shaft": 0,
+          "whole_swept_axis": 0
+        },
+        "common_bile_duct": {
+          "port_to_solid_target": 0,
+          "final_whole_shaft": 0,
+          "whole_swept_axis": 0
+        }
+      },
+      "full_part_full_travel": {
+        "grasper_handle": {
+          "liver": {
+            "endpoint_overlap_m3": 0.0,
+            "endpoint_gap_m_capped_15mm": 0.015,
+            "swept_enclosure_overlap_m3": 0.0,
+            "swept_enclosure_lower_gap_m_capped_15mm": 0.015
+          },
+          "gallbladder": {
+            "endpoint_overlap_m3": 0.0,
+            "endpoint_gap_m_capped_15mm": 0.015,
+            "gap_at_1mm_retraction_m": 0.015
+          },
+          "cystic_duct": {
+            "endpoint_overlap_m3": 0.0,
+            "endpoint_gap_m_capped_15mm": 0.015,
+            "swept_enclosure_overlap_m3": 0.0,
+            "swept_enclosure_lower_gap_m_capped_15mm": 0.015
+          },
+          "cystic_artery": {
+            "endpoint_overlap_m3": 0.0,
+            "endpoint_gap_m_capped_15mm": 0.015,
+            "swept_enclosure_overlap_m3": 0.0,
+            "swept_enclosure_lower_gap_m_capped_15mm": 0.015
+          },
+          "common_bile_duct": {
+            "endpoint_overlap_m3": 0.0,
+            "endpoint_gap_m_capped_15mm": 0.015,
+            "swept_enclosure_overlap_m3": 0.0,
+            "swept_enclosure_lower_gap_m_capped_15mm": 0.015
+          }
+        },
+        "grasper_jaw_right": {
+          "liver": {
+            "endpoint_overlap_m3": 0.0,
+            "endpoint_gap_m_capped_15mm": 0.007688301513705956,
+            "swept_enclosure_overlap_m3": 0.0,
+            "swept_enclosure_lower_gap_m_capped_15mm": 0.007688301513705956
+          },
+          "gallbladder": {
+            "endpoint_overlap_m3": 0.0,
+            "endpoint_gap_m_capped_15mm": 0.0,
+            "gap_at_1mm_retraction_m": 0.0010000000000000378
+          },
+          "cystic_duct": {
+            "endpoint_overlap_m3": 0.0,
+            "endpoint_gap_m_capped_15mm": 0.015,
+            "swept_enclosure_overlap_m3": 0.0,
+            "swept_enclosure_lower_gap_m_capped_15mm": 0.015
+          },
+          "cystic_artery": {
+            "endpoint_overlap_m3": 0.0,
+            "endpoint_gap_m_capped_15mm": 0.015,
+            "swept_enclosure_overlap_m3": 0.0,
+            "swept_enclosure_lower_gap_m_capped_15mm": 0.015
+          },
+          "common_bile_duct": {
+            "endpoint_overlap_m3": 0.0,
+            "endpoint_gap_m_capped_15mm": 0.015,
+            "swept_enclosure_overlap_m3": 0.0,
+            "swept_enclosure_lower_gap_m_capped_15mm": 0.015
+          }
+        },
+        "grasper_jaw_left": {
+          "liver": {
+            "endpoint_overlap_m3": 0.0,
+            "endpoint_gap_m_capped_15mm": 0.008815314117184694,
+            "swept_enclosure_overlap_m3": 0.0,
+            "swept_enclosure_lower_gap_m_capped_15mm": 0.008815314117184694
+          },
+          "gallbladder": {
+            "endpoint_overlap_m3": 0.0,
+            "endpoint_gap_m_capped_15mm": 0.00018883319590856954,
+            "gap_at_1mm_retraction_m": 0.0011735765963241391
+          },
+          "cystic_duct": {
+            "endpoint_overlap_m3": 0.0,
+            "endpoint_gap_m_capped_15mm": 0.015,
+            "swept_enclosure_overlap_m3": 0.0,
+            "swept_enclosure_lower_gap_m_capped_15mm": 0.015
+          },
+          "cystic_artery": {
+            "endpoint_overlap_m3": 0.0,
+            "endpoint_gap_m_capped_15mm": 0.015,
+            "swept_enclosure_overlap_m3": 0.0,
+            "swept_enclosure_lower_gap_m_capped_15mm": 0.015
+          },
+          "common_bile_duct": {
+            "endpoint_overlap_m3": 0.0,
+            "endpoint_gap_m_capped_15mm": 0.015,
+            "swept_enclosure_overlap_m3": 0.0,
+            "swept_enclosure_lower_gap_m_capped_15mm": 0.015
+          }
+        },
+        "grasper_hinge": {
+          "liver": {
+            "endpoint_overlap_m3": 0.0,
+            "endpoint_gap_m_capped_15mm": 0.015,
+            "swept_enclosure_overlap_m3": 0.0,
+            "swept_enclosure_lower_gap_m_capped_15mm": 0.015
+          },
+          "gallbladder": {
+            "endpoint_overlap_m3": 0.0,
+            "endpoint_gap_m_capped_15mm": 0.015,
+            "gap_at_1mm_retraction_m": 0.015
+          },
+          "cystic_duct": {
+            "endpoint_overlap_m3": 0.0,
+            "endpoint_gap_m_capped_15mm": 0.015,
+            "swept_enclosure_overlap_m3": 0.0,
+            "swept_enclosure_lower_gap_m_capped_15mm": 0.015
+          },
+          "cystic_artery": {
+            "endpoint_overlap_m3": 0.0,
+            "endpoint_gap_m_capped_15mm": 0.015,
+            "swept_enclosure_overlap_m3": 0.0,
+            "swept_enclosure_lower_gap_m_capped_15mm": 0.015
+          },
+          "common_bile_duct": {
+            "endpoint_overlap_m3": 0.0,
+            "endpoint_gap_m_capped_15mm": 0.015,
+            "swept_enclosure_overlap_m3": 0.0,
+            "swept_enclosure_lower_gap_m_capped_15mm": 0.015
+          }
+        },
+        "grasper_shaft": {
+          "liver": {
+            "endpoint_overlap_m3": 0.0,
+            "endpoint_gap_m_capped_15mm": 0.015,
+            "swept_enclosure_overlap_m3": 0.0,
+            "swept_enclosure_lower_gap_m_capped_15mm": 0.015
+          },
+          "gallbladder": {
+            "endpoint_overlap_m3": 0.0,
+            "endpoint_gap_m_capped_15mm": 0.015,
+            "gap_at_1mm_retraction_m": 0.015
+          },
+          "cystic_duct": {
+            "endpoint_overlap_m3": 0.0,
+            "endpoint_gap_m_capped_15mm": 0.015,
+            "swept_enclosure_overlap_m3": 0.0,
+            "swept_enclosure_lower_gap_m_capped_15mm": 0.015
+          },
+          "cystic_artery": {
+            "endpoint_overlap_m3": 0.0,
+            "endpoint_gap_m_capped_15mm": 0.015,
+            "swept_enclosure_overlap_m3": 0.0,
+            "swept_enclosure_lower_gap_m_capped_15mm": 0.015
+          },
+          "common_bile_duct": {
+            "endpoint_overlap_m3": 0.0,
+            "endpoint_gap_m_capped_15mm": 0.015,
+            "swept_enclosure_overlap_m3": 0.0,
+            "swept_enclosure_lower_gap_m_capped_15mm": 0.015
+          }
+        }
+      },
+      "original_mask_all_nontarget": {
+        "by_part": {
+          "grasper_handle": {
+            "groups": {
+              "raw_liver_5": {
+                "lower_gap_m_capped_025": 0.025,
+                "limiting_label_if_uncapped": null
+              },
+              "all_other_nonzero_except_GB_and_liver": {
+                "lower_gap_m_capped_025": 0.025,
+                "limiting_label_if_uncapped": null
+              }
+            },
+            "possible_overlap_labels": []
+          },
+          "grasper_jaw_right": {
+            "groups": {
+              "raw_liver_5": {
+                "lower_gap_m_capped_025": 0.005607502301619015,
+                "limiting_label_if_uncapped": 5
+              },
+              "all_other_nonzero_except_GB_and_liver": {
+                "lower_gap_m_capped_025": 0.0,
+                "limiting_label_if_uncapped": 20
+              }
+            },
+            "possible_overlap_labels": [
+              20
+            ]
+          },
+          "grasper_jaw_left": {
+            "groups": {
+              "raw_liver_5": {
+                "lower_gap_m_capped_025": 0.005607502301619015,
+                "limiting_label_if_uncapped": 5
+              },
+              "all_other_nonzero_except_GB_and_liver": {
+                "lower_gap_m_capped_025": 0.0,
+                "limiting_label_if_uncapped": 20
+              }
+            },
+            "possible_overlap_labels": [
+              20
+            ]
+          },
+          "grasper_hinge": {
+            "groups": {
+              "raw_liver_5": {
+                "lower_gap_m_capped_025": 0.01945649807203391,
+                "limiting_label_if_uncapped": 5
+              },
+              "all_other_nonzero_except_GB_and_liver": {
+                "lower_gap_m_capped_025": 0.009977842816007824,
+                "limiting_label_if_uncapped": 20
+              }
+            },
+            "possible_overlap_labels": []
+          },
+          "grasper_shaft": {
+            "groups": {
+              "raw_liver_5": {
+                "lower_gap_m_capped_025": 0.024977130043402466,
+                "limiting_label_if_uncapped": 5
+              },
+              "all_other_nonzero_except_GB_and_liver": {
+                "lower_gap_m_capped_025": 0.015103714903671059,
+                "limiting_label_if_uncapped": 20
+              }
+            },
+            "possible_overlap_labels": []
+          }
+        },
+        "all_nontarget_lower_gap_m_capped_025": 0.0,
+        "voxel_half_diagonal_m": 0.001299038105676658,
+        "status": "actual_mesh_enters_labeled_voxel",
+        "positive_occupancy_witnesses": [
+          {
+            "label": 20,
+            "part": "grasper_jaw_left",
+            "vertex_index": 15,
+            "tool_root_local_m": [
+              -0.002300000051036477,
+              -0.0008299999753944576,
+              0.3508999998867512
+            ],
+            "case_position_m": [
+              0.0193714051717403,
+              -0.013463359081823846,
+              -0.03059076246998699
+            ],
+            "canonical_voxel_ijk": [
+              176,
+              155,
+              172
+            ],
+            "retraction_from_contact_m": 0.0031365349126347827,
+            "distance_to_voxel_boundary_m": 0.0006503901137264166
+          }
+        ]
+      },
+      "paper_box_min_face_margin_both_tip_and_touch_m": 0.015646119400858874
+    },
+    {
+      "pose_id": "002-CT-exposed",
+      "port_to_solid_target_euclidean_m": 0.054155296508259926,
+      "CT_wall_to_target_euclidean_m": 0.0541552965082599,
+      "tilt_from_native_posterior_deg": 46.34964469241294,
+      "port_plane": {
+        "station_from_root_m": 0.29905106398191267,
+        "axis_hit_m": [
+          0.006742520481348033,
+          -0.06541050970554346,
+          -0.050980305546449306
+        ],
+        "rcm_error_m": 4.228777655563046e-17,
+        "reach_datum_depth_on_axis_m": 0.054148936018087346,
+        "physical_shaft_inside_plane_m": 0.02644891765985674,
+        "physical_shaft_outside_plane_m": 0.29905106398191267,
+        "handle_min_outside_plane_over_sweep_m": 0.17181235360739686,
+        "all_tool_min_outside_plane_at_start_m": 0.012741537453409457,
+        "tilt_from_inward_plane_normal_deg": 47.277004759664074,
+        "shaft_plane_footprint_major_upper_m": 0.0073696905181524506,
+        "footprint_minor_upper_m": 0.0050000001954471135,
+        "swept_shaft_first_engaged_after_start_m": 0.047700018358230664,
+        "feasible_depth_shaft_crosses_m": [
+          0.027700018358230605,
+          0.3532
+        ],
+        "fixture_reserve_depth_range_m": [
+          0.0327000183582306,
+          0.32320000000000004
+        ],
+        "shaft_cross_section_measured_xwidth_m": 0.004999999888241291
+      },
+      "CT_wall_plane": {
+        "station_from_root_m": 0.29905106398191267,
+        "axis_hit_m": [
+          0.006742520481348033,
+          -0.06541050970554346,
+          -0.050980305546449306
+        ],
+        "rcm_error_m": 4.228777655563046e-17,
+        "reach_datum_depth_on_axis_m": 0.054148936018087346,
+        "physical_shaft_inside_plane_m": 0.02644891765985674,
+        "physical_shaft_outside_plane_m": 0.29905106398191267,
+        "handle_min_outside_plane_over_sweep_m": 0.17181235360739686,
+        "all_tool_min_outside_plane_at_start_m": 0.012741537453409457,
+        "tilt_from_inward_plane_normal_deg": 47.277004759664074,
+        "shaft_plane_footprint_major_upper_m": 0.0073696905181524506,
+        "footprint_minor_upper_m": 0.0050000001954471135,
+        "swept_shaft_first_engaged_after_start_m": 0.047700018358230664,
+        "feasible_depth_shaft_crosses_m": [
+          0.027700018358230605,
+          0.3532
+        ],
+        "fixture_reserve_depth_range_m": [
+          0.0327000183582306,
+          0.32320000000000004
+        ],
+        "shaft_cross_section_measured_xwidth_m": 0.004999999888241291
+      },
+      "case001_design_to_CT_wall_on_axis_m": 2.447965693318765e-17,
+      "closed_reach_datum_to_target_m": 0.0008299999753945019,
+      "closed_reach_datum_to_nearest_physical_jaw_m": 0.00016820056628514467,
+      "closed_reach_datum_to_GB_surface_m": 0.00013296531895620842,
+      "jaw_local_axial_contact_short_of_tip_m": 2.9504299003946244e-10,
+      "reach_datum_outside_jaws_ray_counts": {
+        "grasper_jaw_left": [
+          0,
+          0
+        ],
+        "grasper_jaw_right": [
+          2,
+          2
+        ]
+      },
+      "start_lower_gap_to_acquired_nonair_voxel_cells_by_part_m_capped_10mm": {
+        "grasper_handle": 0.01,
+        "grasper_jaw_right": 0.01,
+        "grasper_jaw_left": 0.01,
+        "grasper_hinge": 0.01,
+        "grasper_shaft": 0.01
+      },
+      "full_handle_min_anterior_to_acquired_CT_FOV_over_entry_m": 0.055877171440577855,
+      "CT_wall_patch": {
+        "ct_minus400_crossing_m": [
+          0.006742520481348035,
+          -0.0654105097055435,
+          -0.05098030554644931
+        ],
+        "tangent_inward_unit": [
+          -0.4351335247455295,
+          0.04400259668242838,
+          0.8992900461629358
+        ],
+        "xy_patch_width_m": 0.006,
+        "tangent_max_z_residual_m": 3.839624310654488e-05,
+        "threshold_minus600_minus200_z_m": [
+          -0.05137039681406791,
+          -0.05059021427883075
+        ],
+        "HU_at_axis_offsets_minus10_minus5_zero_plus5_mm": [
+          -964.5281067289557,
+          -963.8732293790149,
+          -399.99999999998465,
+          -85.1496443009982
+        ],
+        "sampled_native_xyz_m": [
+          [
+            0.0037425204813480353,
+            -0.0684105097055435,
+            -0.05227304362273009
+          ],
+          [
+            0.0037425204813480353,
+            -0.0654105097055435,
+            -0.052455241710176764
+          ],
+          [
+            0.0037425204813480353,
+            -0.0624105097055435,
+            -0.052634340420335365
+          ],
+          [
+            0.006742520481348035,
+            -0.0684105097055435,
+            -0.050896095572424895
+          ],
+          [
+            0.006742520481348035,
+            -0.0654105097055435,
+            -0.050980305546449334
+          ],
+          [
+            0.006742520481348035,
+            -0.0624105097055435,
+            -0.05114830229637352
+          ],
+          [
+            0.009742520481348035,
+            -0.0684105097055435,
+            -0.04942523663353617
+          ],
+          [
+            0.009742520481348035,
+            -0.0654105097055435,
+            -0.04953536839973589
+          ],
+          [
+            0.009742520481348035,
+            -0.0624105097055435,
+            -0.049692479811740825
+          ]
+        ]
+      },
+      "line_intersection_counts": {
+        "liver": {
+          "port_to_solid_target": 0,
+          "final_whole_shaft": 0,
+          "whole_swept_axis": 0
+        }
+      },
+      "full_part_full_travel": {
+        "grasper_handle": {
+          "liver": {
+            "endpoint_overlap_m3": 0.0,
+            "endpoint_gap_m_capped_15mm": 0.015,
+            "swept_enclosure_overlap_m3": 0.0,
+            "swept_enclosure_lower_gap_m_capped_15mm": 0.015
+          },
+          "gallbladder": {
+            "endpoint_overlap_m3": 0.0,
+            "endpoint_gap_m_capped_15mm": 0.015,
+            "gap_at_1mm_retraction_m": 0.015
+          }
+        },
+        "grasper_jaw_right": {
+          "liver": {
+            "endpoint_overlap_m3": 0.0,
+            "endpoint_gap_m_capped_15mm": 0.009484136164990688,
+            "swept_enclosure_overlap_m3": 0.0,
+            "swept_enclosure_lower_gap_m_capped_15mm": 0.009484136164990688
+          },
+          "gallbladder": {
+            "endpoint_overlap_m3": 0.0,
+            "endpoint_gap_m_capped_15mm": 0.0,
+            "gap_at_1mm_retraction_m": 0.000999999999999999
+          }
+        },
+        "grasper_jaw_left": {
+          "liver": {
+            "endpoint_overlap_m3": 0.0,
+            "endpoint_gap_m_capped_15mm": 0.009482643582586934,
+            "swept_enclosure_overlap_m3": 0.0,
+            "swept_enclosure_lower_gap_m_capped_15mm": 0.009482643582586934
+          },
+          "gallbladder": {
+            "endpoint_overlap_m3": 0.0,
+            "endpoint_gap_m_capped_15mm": 0.00019268337642755492,
+            "gap_at_1mm_retraction_m": 0.0011795777512745218
+          }
+        },
+        "grasper_hinge": {
+          "liver": {
+            "endpoint_overlap_m3": 0.0,
+            "endpoint_gap_m_capped_15mm": 0.015,
+            "swept_enclosure_overlap_m3": 0.0,
+            "swept_enclosure_lower_gap_m_capped_15mm": 0.015
+          },
+          "gallbladder": {
+            "endpoint_overlap_m3": 0.0,
+            "endpoint_gap_m_capped_15mm": 0.015,
+            "gap_at_1mm_retraction_m": 0.015
+          }
+        },
+        "grasper_shaft": {
+          "liver": {
+            "endpoint_overlap_m3": 0.0,
+            "endpoint_gap_m_capped_15mm": 0.015,
+            "swept_enclosure_overlap_m3": 0.0,
+            "swept_enclosure_lower_gap_m_capped_15mm": 0.015
+          },
+          "gallbladder": {
+            "endpoint_overlap_m3": 0.0,
+            "endpoint_gap_m_capped_15mm": 0.015,
+            "gap_at_1mm_retraction_m": 0.015
+          }
+        }
+      },
+      "original_mask_all_nontarget": {
+        "by_part": {
+          "grasper_handle": {
+            "groups": {
+              "raw_liver_5": {
+                "lower_gap_m_capped_025": 0.025,
+                "limiting_label_if_uncapped": null
+              },
+              "all_other_nonzero_except_GB_and_liver": {
+                "lower_gap_m_capped_025": 0.025,
+                "limiting_label_if_uncapped": null
+              }
+            },
+            "possible_overlap_labels": []
+          },
+          "grasper_jaw_right": {
+            "groups": {
+              "raw_liver_5": {
+                "lower_gap_m_capped_025": 0.005694356963147851,
+                "limiting_label_if_uncapped": 5
+              },
+              "all_other_nonzero_except_GB_and_liver": {
+                "lower_gap_m_capped_025": 0.0031048637108917468,
+                "limiting_label_if_uncapped": 20
+              }
+            },
+            "possible_overlap_labels": []
+          },
+          "grasper_jaw_left": {
+            "groups": {
+              "raw_liver_5": {
+                "lower_gap_m_capped_025": 0.005694356963147851,
+                "limiting_label_if_uncapped": 5
+              },
+              "all_other_nonzero_except_GB_and_liver": {
+                "lower_gap_m_capped_025": 0.0031048637108917468,
+                "limiting_label_if_uncapped": 20
+              }
+            },
+            "possible_overlap_labels": []
+          },
+          "grasper_hinge": {
+            "groups": {
+              "raw_liver_5": {
+                "lower_gap_m_capped_025": 0.021167088086387446,
+                "limiting_label_if_uncapped": 5
+              },
+              "all_other_nonzero_except_GB_and_liver": {
+                "lower_gap_m_capped_025": 0.004684977822452423,
+                "limiting_label_if_uncapped": 20
+              }
+            },
+            "possible_overlap_labels": []
+          },
+          "grasper_shaft": {
+            "groups": {
+              "raw_liver_5": {
+                "lower_gap_m_capped_025": 0.025,
+                "limiting_label_if_uncapped": null
+              },
+              "all_other_nonzero_except_GB_and_liver": {
+                "lower_gap_m_capped_025": 0.00762925623603426,
+                "limiting_label_if_uncapped": 20
+              }
+            },
+            "possible_overlap_labels": []
+          }
+        },
+        "all_nontarget_lower_gap_m_capped_025": 0.0031048637108917468,
+        "voxel_half_diagonal_m": 0.001299038105676658,
+        "status": "positive_clearance_to_all_present_nontarget_label_cells",
+        "positive_occupancy_witnesses": []
+      }
+    }
+  ]
+}

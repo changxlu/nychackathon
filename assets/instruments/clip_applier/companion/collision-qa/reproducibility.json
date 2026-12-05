@@ -1,0 +1,13 @@
+{
+  "method": "Fresh isolated directory populated ONLY with final visual and standalone Python generator. Run with python -I and --rebuild, then byte-compare each of the following 5 primary generated outputs to the delivered copy. No historical prototype, existing sidecars, Unity or CAD data used.",
+  "result": "all five byte-identical",
+  "visual_sha256": "7fa6c49bf0c430ec24d50fabdc72cac9dbc2a776a47b82979679977ad011b9b5",
+  "generator_sha256": "5bbbba575854c697d7c8366d6ff3b99052bc2a217f144088539c5f5ce6788ed0",
+  "reconstructed_sha256": {
+    "proxy_reference.glb": "bb10c7caa2aa78fc79b0f1de7b97b3cf7ebf7dce03f0be047294387ea6f3baee",
+    "proxy_spec.json": "1efcc2d1c67106d591018481dd5944b7d77de17cd229909f95d1661b24d3969f",
+    "clip_applier_contact_reference.json": "14bc973f297a08d7929827491d1477e2bb1d3aaa50b1326dc4e83b12d81c6b02",
+    "geometry/pose_gaps.csv": "1f5dca50b052c589f0dfb70a04340de3c04a529c1c942cef814b69f2d20aaeb1",
+    "collision-qa/geometry_validation.json": "a2cd2ba5c473d852adb439e6d685d4956d6c195298a089a3298e8303574b266c"
+  }
+}

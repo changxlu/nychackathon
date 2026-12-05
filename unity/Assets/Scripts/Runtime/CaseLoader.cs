@@ -279,6 +279,11 @@ namespace SurgSim
             {
                 case "liver": return new Color(0.52f, 0.20f, 0.17f);
                 case "gallbladder": return new Color(0.36f, 0.56f, 0.30f);
+                case "stomach": return new Color(0.82f, 0.60f, 0.56f);
+                case "colon": return new Color(0.70f, 0.50f, 0.40f);
+                case "duodenum": return new Color(0.80f, 0.64f, 0.48f);
+                case "pancreas": return new Color(0.88f, 0.76f, 0.44f);
+                case "portal_vein_and_splenic_vein": return new Color(0.30f, 0.34f, 0.66f);
             }
             switch (st.Tissue)
             {

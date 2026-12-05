@@ -1,0 +1,522 @@
+{
+  "schema_version": 1,
+  "purpose": "B-William / two-instance Unity Editor setup check; offline targets, not an observed Editor run. Equality gates use zero tolerance. All numeric thresholds below are absolute, inclusive except explicitly strict comparisons.",
+  "status": "EXPECTED_ONLY_UNTESTED_IN_UNITY",
+  "time_budget_seconds": 470,
+  "required_fixture": "Already-integrated semantic hierarchy at positive unit scale near world origin, two live independent instruments, one or more distinct participating tissue colliders, numeric symmetric per-jaw pose presets and an existing read-only evaluator or equivalent readout. Named collision-log controls must already be supported to mark check 8 passed. No new setup, import or code change belongs to this timed run. To verify label import separately from cooked geometry, the integrated patch records/directions must be readable. Canvas-only gizmos and flat-colored faces are not numeric evidence.",
+  "source_files": {
+    "import": "../readiness/import_expectations.json",
+    "contact": "../grasper_contact_reference.json",
+    "independent_gap_scan": "../geometry/pose_gaps.csv",
+    "per_collider_policy": "../START_HERE_B-William.md",
+    "pair_distance_record": "../geometry/contact_offset_margins.csv",
+    "setup_readme": "../readiness/README.md"
+  },
+  "source_urls": {
+    "gltfast_position_mirror_x": "https://github.com/Unity-Technologies/com.unity.cloud.gltfast/blob/7625689b3a88aead413063a3154d465273c629da/Packages/com.unity.cloud.gltfast/Runtime/Scripts/Jobs.cs#L756-L774",
+    "unitygltf_position_mirror_x": "https://github.com/KhronosGroup/UnityGLTF/blob/83f59f16035fc4c45343b16ca65088573a12f671/Runtime/Plugins/GLTFSerialization/Schema/Accessor.cs#L1058-L1085",
+    "transform_world_position": "https://docs.unity.com/en-us/engine/6000.0/script-reference/unityengine/transform/position",
+    "mesh_local_aabb": "https://docs.unity.com/en-us/engine/6000.0/script-reference/unityengine/mesh/bounds",
+    "target_collider_raycast": "https://docs.unity.com/en-us/engine/6000.0/script-reference/unityengine/collider/raycast",
+    "hit_normal": "https://docs.unity.com/en-us/engine/6000.0/script-reference/unityengine/raycasthit/normal",
+    "transform_direction": "https://docs.unity.com/en-us/engine/6000.0/script-reference/unityengine/transform/transformdirection",
+    "inverse_transform_point": "https://docs.unity.com/en-us/engine/6000.0/script-reference/unityengine/transform/inversetransformpoint",
+    "quaternion_angle": "https://docs.unity.com/en-us/engine/6000.0/script-reference/unityengine/quaternion/angle",
+    "pair_ignore_flag": "https://docs.unity.com/en-us/engine/6000.0/script-reference/unityengine/physics/getignorecollision",
+    "flag_not_persisted": "https://docs.unity.com/en-us/engine/6000.0/script-reference/unityengine/physics/ignorecollision",
+    "global_layer_ignore": "https://docs.unity.com/en-us/engine/6000.0/script-reference/unityengine/physics/getignorelayercollision",
+    "collider_layer_overrides": "https://docs.unity.com/en-us/engine/6000.0/script-reference/unityengine/collider/excludelayers",
+    "per_collider_offset_and_sum": "https://docs.unity.com/en-us/engine/6000.0/script-reference/unityengine/collider/contactoffset",
+    "contact_this_collider": "https://docs.unity.com/en-us/engine/6000.0/script-reference/unityengine/contactpoint/thiscollider",
+    "contact_other_collider": "https://docs.unity.com/en-us/engine/6000.0/script-reference/unityengine/contactpoint/othercollider",
+    "physics_debugger": "https://docs.unity.com/en-us/engine/6000.0/manual/physics-section/physics-overview/physics-debug-visualization",
+    "immediate_window_example": "https://docs.unity3d.com/Packages/com.unity.immediate-window@1.1/manual/index.html",
+    "collision_event_eligibility": "https://docs.unity.com/en-us/engine/6000.0/script-reference/unityengine/monobehaviour/oncollisionenter"
+  },
+  "reference_versions": {
+    "Unity_API": "6000.0",
+    "importers": [
+      {
+        "package": "com.unity.cloud.gltfast",
+        "reference_tag": "release/6.20.0",
+        "project_pin": false
+      },
+      {
+        "package": "org.khronos.unitygltf",
+        "reference_tag": "release/2.25.1",
+        "project_pin": false
+      }
+    ],
+    "project_pin": null,
+    "qualification": "Reference versions are not the installed project versions. Record the actual versions."
+  },
+  "authored_numeric_ideals": {
+    "basis": "Stock ordinary glTF geometry at supplied revisions: H = diag(-1,1,1) for points and normals. Apply no manual mirror to either imported GLB.",
+    "original_proxy_group_paths": [
+      "grasper_proxy_reference/attach_grasper_shaft",
+      "grasper_proxy_reference/attach_grasper_jaw_left",
+      "grasper_proxy_reference/attach_grasper_jaw_right"
+    ],
+    "attached_group_paths": [
+      "grasper_root/grasper_shaft/attach_grasper_shaft",
+      "grasper_root/grasper_jaw_left/attach_grasper_jaw_left",
+      "grasper_root/grasper_jaw_right/attach_grasper_jaw_right"
+    ],
+    "attached_body_paths": [
+      "grasper_root/grasper_shaft/attach_grasper_shaft/px_shaft_distal",
+      "grasper_root/grasper_jaw_left/attach_grasper_jaw_left/px_left_rail_xpos",
+      "grasper_root/grasper_jaw_left/attach_grasper_jaw_left/px_left_rail_xneg",
+      "grasper_root/grasper_jaw_left/attach_grasper_jaw_left/px_left_heel",
+      "grasper_root/grasper_jaw_left/attach_grasper_jaw_left/px_left_nose",
+      "grasper_root/grasper_jaw_left/attach_grasper_jaw_left/px_left_neck",
+      "grasper_root/grasper_jaw_right/attach_grasper_jaw_right/px_right_rail_xneg",
+      "grasper_root/grasper_jaw_right/attach_grasper_jaw_right/px_right_rail_xpos",
+      "grasper_root/grasper_jaw_right/attach_grasper_jaw_right/px_right_heel",
+      "grasper_root/grasper_jaw_right/attach_grasper_jaw_right/px_right_nose",
+      "grasper_root/grasper_jaw_right/attach_grasper_jaw_right/px_right_neck"
+    ],
+    "carrier_and_mesh_child_local_TRS_after_attachment": {
+      "position_m": [
+        0,
+        0,
+        0
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    "positive_unit_scale_per_axis": [
+      1,
+      1,
+      1
+    ],
+    "shaft_and_jaw_target_rest_position_root_m": {
+      "grasper_root/grasper_shaft": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "grasper_root/grasper_jaw_left": [
+        0.0,
+        0.0,
+        0.33
+      ],
+      "grasper_root/grasper_jaw_right": [
+        0.0,
+        0.0,
+        0.33
+      ]
+    },
+    "marker_local_m_by_path": {
+      "grasper_root/grasper_jaw_left/left_contact_ref": [
+        0.0,
+        0.0,
+        0.0224
+      ],
+      "grasper_root/grasper_jaw_right/right_contact_ref": [
+        0.0,
+        0.0,
+        0.0224
+      ]
+    },
+    "rail_xpos": {
+      "quantity_measured_by_snapshot": "X of MeshCollider.sharedMesh.bounds.center, transformed by body.TransformPoint then jaw.InverseTransformPoint; both jaws. Not a transform-origin X.",
+      "authored_hull_aabb_center_x_m": 0.001685,
+      "unity_jaw_local_hull_aabb_center_x_m": -0.001685,
+      "authored_gold_polygon_centroid_x_m": 0.001681383,
+      "unity_jaw_local_gold_polygon_centroid_x_m": -0.001681383,
+      "unity_jaw_local_mid_rail_witness_x_m": -0.00168
+    },
+    "gold_patches_in_unity_jaw_local": {
+      "inner_left_rail_xpos": {
+        "jaw": "grasper_jaw_left",
+        "centroid_m": [
+          -0.001681383,
+          0.0,
+          0.013334609
+        ],
+        "inward_unit_normal": [
+          0.0,
+          1.0,
+          0.0
+        ]
+      },
+      "inner_left_rail_xneg": {
+        "jaw": "grasper_jaw_left",
+        "centroid_m": [
+          0.001681383,
+          0.0,
+          0.013334609
+        ],
+        "inward_unit_normal": [
+          0.0,
+          1.0,
+          0.0
+        ]
+      },
+      "inner_left_heel": {
+        "jaw": "grasper_jaw_left",
+        "centroid_m": [
+          0.0,
+          0.0,
+          0.0041142245
+        ],
+        "inward_unit_normal": [
+          0.0,
+          1.0,
+          0.0
+        ]
+      },
+      "inner_left_nose": {
+        "jaw": "grasper_jaw_left",
+        "centroid_m": [
+          0.0,
+          0.0,
+          0.0220711064
+        ],
+        "inward_unit_normal": [
+          0.0,
+          1.0,
+          0.0
+        ]
+      },
+      "inner_right_rail_xneg": {
+        "jaw": "grasper_jaw_right",
+        "centroid_m": [
+          0.001681383,
+          0.0,
+          0.013334609
+        ],
+        "inward_unit_normal": [
+          0.0,
+          -1.0,
+          0.0
+        ]
+      },
+      "inner_right_rail_xpos": {
+        "jaw": "grasper_jaw_right",
+        "centroid_m": [
+          -0.001681383,
+          0.0,
+          0.013334609
+        ],
+        "inward_unit_normal": [
+          0.0,
+          -1.0,
+          0.0
+        ]
+      },
+      "inner_right_heel": {
+        "jaw": "grasper_jaw_right",
+        "centroid_m": [
+          0.0,
+          0.0,
+          0.0041142245
+        ],
+        "inward_unit_normal": [
+          0.0,
+          -1.0,
+          0.0
+        ]
+      },
+      "inner_right_nose": {
+        "jaw": "grasper_jaw_right",
+        "centroid_m": [
+          0.0,
+          0.0,
+          0.0220711064
+        ],
+        "inward_unit_normal": [
+          0.0,
+          -1.0,
+          0.0
+        ]
+      }
+    },
+    "gap_definition": "At settled symmetric theta, moving distal marker R minus L in world coordinates. d=22.4 mm along each jaw +Z. Compare 1000*length(delta) and 1000*dot(delta,grasper_root.up) to 2*d*sin(theta). These distances agree only for the symmetric fixture at positive unit scale. Not global clearance, a frame-origin distance, the fixed tip_ref_closed, or a contact envelope.",
+    "poses": [
+      {
+        "per_jaw_deg": 0,
+        "left_x_deg": 0,
+        "right_x_deg": 0,
+        "included_deg": 0,
+        "distal_gap_mm": 0.0,
+        "left_marker_in_visual_root_m": [
+          0.0,
+          0.0,
+          0.3524
+        ],
+        "right_marker_in_visual_root_m": [
+          0.0,
+          0.0,
+          0.3524
+        ],
+        "left_normal_in_visual_root": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "right_normal_in_visual_root": [
+          0.0,
+          -1.0,
+          0.0
+        ]
+      },
+      {
+        "per_jaw_deg": 12.5,
+        "left_x_deg": 12.5,
+        "right_x_deg": -12.5,
+        "included_deg": 25.0,
+        "distal_gap_mm": 9.6964947044,
+        "left_marker_in_visual_root_m": [
+          0.0,
+          -0.00484824735221,
+          0.35186903055949
+        ],
+        "right_marker_in_visual_root_m": [
+          0.0,
+          0.00484824735221,
+          0.35186903055949
+        ],
+        "left_normal_in_visual_root": [
+          0.0,
+          0.97629600711993,
+          0.2164396139381
+        ],
+        "right_normal_in_visual_root": [
+          0.0,
+          -0.97629600711993,
+          0.2164396139381
+        ]
+      },
+      {
+        "per_jaw_deg": 25,
+        "left_x_deg": 25,
+        "right_x_deg": -25,
+        "included_deg": 50,
+        "distal_gap_mm": 18.933298126,
+        "left_marker_in_visual_root_m": [
+          0.0,
+          -0.00946664906299,
+          0.35030129442962
+        ],
+        "right_marker_in_visual_root_m": [
+          0.0,
+          0.00946664906299,
+          0.35030129442962
+        ],
+        "left_normal_in_visual_root": [
+          0.0,
+          0.90630778703665,
+          0.4226182617407
+        ],
+        "right_normal_in_visual_root": [
+          0.0,
+          -0.90630778703665,
+          0.4226182617407
+        ]
+      }
+    ]
+  },
+  "accepted_integration_targets": {
+    "per_tool": {
+      "carrier_count": 3,
+      "mesh_body_nodes": 11,
+      "active_native_shaft_capsules_Z": 1,
+      "left_convex_non_trigger_hulls": 5,
+      "right_convex_non_trigger_hulls": 5,
+      "active_gold_patch_colliders": 0,
+      "gold_labels": 8,
+      "jaw_parts": [
+        "rail_xpos",
+        "rail_xneg",
+        "heel",
+        "nose",
+        "neck"
+      ]
+    },
+    "pair_flags": {
+      "tool_count": 2,
+      "ignored_of_25_left_by_right_per_tool": 25,
+      "ignored_of_100_cross_tool_jaw_pairs": 0,
+      "ignored_of_20_jaw_pairs_per_participating_tissue_collider": 0,
+      "global_layer_ignored_control_pairs": 0
+    },
+    "contact_offsets": {
+      "active_jaw_m": 0.0003,
+      "active_tissue_m": 0.0003,
+      "participating_shaft_m": 0.0003,
+      "jaw_tissue_pair_sum_m": 0.0006,
+      "description": "A pair prediction setting. No mesh inflation, rest gap, force or proof of contact."
+    },
+    "live_contact_controls": {
+      "minimum_identified_distinct_cross_tool_contact_pairs": 1,
+      "minimum_identified_distinct_jaw_tissue_contact_pairs": 1,
+      "requires": "In two isolated controlled encounters after simulation ticks, existing collision/contact records identify the exact two participant colliders. Triggers, broadphase overlap, rays, arrows, pair flags and silence are not proof of a contact."
+    },
+    "live_normal_evidence": {
+      "per_tool_bound_records": 8,
+      "per_tool_cooked_faces": 8,
+      "at_per_jaw_deg": 25,
+      "readout": "Obtain the actual 8 imported/bound label normals from B’s existing inspector/readout; convert to each jaw local (or transform the expected normal to world). Evaluate actual nonzero vector direction and its dot with the vector toward its matching opposite centroid. The independent snapshot queries the physical faces; a successful target raycast is not evidence that a separately stored label was converted.",
+      "ray_origin_distance_from_centroid_mm": 1,
+      "target_specific_ray_length_mm": 2
+    }
+  },
+  "proposed_editor_tolerances": {
+    "classification": "Proposed practical Editor readback bands for this prepared, near-origin fixture; not published Unity tolerances, authored clearances, runtime measurements, or clinical criteria.",
+    "exact": {
+      "extra_or_missing": 0,
+      "basis": "Categorical identity, counts, boolean flags and required paths are discrete."
+    },
+    "local_origin_or_marker_frame_position": {
+      "max_euclidean_error_mm": 0.01,
+      "basis": "Ten micrometres allows numeric readout rounding while exposing an accidental repeated hinge or body-center translation."
+    },
+    "local_identity_or_pose_angle": {
+      "max_quaternion_angle_error_deg": 0.1,
+      "basis": "Signed per-jaw numeric presets; permits small quaternion readback error. Compare Quaternion.Angle to each expected rotation, not Euler component wrap."
+    },
+    "scale_per_axis": {
+      "max_absolute_error": 0.0001,
+      "basis": "A relative 0.01% band near +1 preserves sub-0.002 mm length error per transform across a ~19 mm gap; catches sign flips and mm/m confusion."
+    },
+    "hull_rail_center_x": {
+      "max_abs_error_mm": 0.02,
+      "basis": "0.02 mm on an offset of 1.685 mm discriminates mirrored sign by >160 tolerance bands."
+    },
+    "normal": {
+      "max_angle_error_deg": 5.0,
+      "minimum_dot_to_matching_opposite_centroid_exclusive": 0,
+      "max_hit_to_expected_centroid_mm": 0.05,
+      "basis": "Cooked convex surface normals are approximate; 5 degrees still discriminates an outward or lateral face. 0.05 mm is below the half-width of the narrow rail patch. Require a real hit near the finite patch and a positive signed direction into the open gap.",
+      "equivalent_min_signed_unit_y_jaw_local": 0.9961946980917455,
+      "operator_shortcut": "At the validated symmetric 25-degree pose with unit scales, the opposing-centroid direction is 25 degrees from the ideal normal. A finite nonzero bound vector within 5 degrees of the ideal necessarily points into the gap (< 31 degrees even at the allowed pose error). Normalize the actual record; the smallest signed y among the 8 jaw-local records must be >= cos(5 degrees). Reject zero vectors. The cooked-face readback separately measures both its angular error and its dot toward the paired centroid."
+    },
+    "offset": {
+      "per_collider_abs_error_mm": 0.005,
+      "pair_sum_abs_error_mm": 0.01,
+      "basis": "Component property readback, not contact detection. Five micrometres is ~1.7% of the 0.30 mm setpoint; sum uses both component bands."
+    },
+    "marker_gap": {
+      "max_abs_error_mm": 0.1,
+      "basis": "Near zero, 2 * 22.4 mm * radians(0.10) = 0.0782 mm. Remainder covers near-origin transform precision and reporting; compare actual rotations too. The authored closed gap remains exactly zero."
+    }
+  },
+  "checks": [
+    {
+      "id": 1,
+      "name": "attachments",
+      "budget_s": 45,
+      "expected_refs": [
+        "authored_numeric_ideals.attached_group_paths",
+        "authored_numeric_ideals.attached_body_paths",
+        "accepted_integration_targets.per_tool"
+      ],
+      "tolerance_refs": [
+        "proposed_editor_tolerances.exact"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "identity_scale",
+      "budget_s": 35,
+      "expected_refs": [
+        "authored_numeric_ideals.carrier_and_mesh_child_local_TRS_after_attachment",
+        "authored_numeric_ideals.positive_unit_scale_per_axis",
+        "authored_numeric_ideals.marker_local_m_by_path"
+      ],
+      "tolerance_refs": [
+        "proposed_editor_tolerances.local_origin_or_marker_frame_position",
+        "proposed_editor_tolerances.local_identity_or_pose_angle",
+        "proposed_editor_tolerances.scale_per_axis"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "mirror_x",
+      "budget_s": 30,
+      "expected_refs": [
+        "authored_numeric_ideals.rail_xpos"
+      ],
+      "tolerance_refs": [
+        "proposed_editor_tolerances.hull_rail_center_x"
+      ]
+    },
+    {
+      "id": 4,
+      "name": "inward_faces",
+      "budget_s": 60,
+      "expected_refs": [
+        "authored_numeric_ideals.gold_patches_in_unity_jaw_local",
+        "authored_numeric_ideals.poses",
+        "accepted_integration_targets.live_normal_evidence"
+      ],
+      "tolerance_refs": [
+        "proposed_editor_tolerances.exact",
+        "proposed_editor_tolerances.normal"
+      ]
+    },
+    {
+      "id": 5,
+      "name": "live_ignore_matrix",
+      "budget_s": 60,
+      "expected_refs": [
+        "accepted_integration_targets.pair_flags"
+      ],
+      "tolerance_refs": [
+        "proposed_editor_tolerances.exact"
+      ]
+    },
+    {
+      "id": 6,
+      "name": "both_offsets",
+      "budget_s": 40,
+      "expected_refs": [
+        "accepted_integration_targets.contact_offsets"
+      ],
+      "tolerance_refs": [
+        "proposed_editor_tolerances.offset"
+      ]
+    },
+    {
+      "id": 7,
+      "name": "three_marker_gaps",
+      "budget_s": 115,
+      "expected_refs": [
+        "authored_numeric_ideals.poses"
+      ],
+      "tolerance_refs": [
+        "proposed_editor_tolerances.local_identity_or_pose_angle",
+        "proposed_editor_tolerances.marker_gap"
+      ]
+    },
+    {
+      "id": 8,
+      "name": "positive_controls",
+      "budget_s": 85,
+      "expected_refs": [
+        "accepted_integration_targets.live_contact_controls"
+      ],
+      "tolerance_refs": [
+        "proposed_editor_tolerances.exact"
+      ]
+    }
+  ],
+  "value_provenance": {
+    "attachment_paths_shape_counts": "source_files.contact: carriers, bodies, counts, gold_patches. source_files.import: stock_mirror_x.groups and authored_to_unity.group_mesh_children_local_after_attachment.",
+    "rail_xpos": "source_files.contact: bodies[id=px_{left,right}_rail_xpos].local_center_m[0] is AABB midpoint; use Hxx=-1 (source_files.import: reference_importers). Do not substitute the gold centroid or witness.",
+    "patch_centroids_and_normals": "source_files.import: stock_mirror_x.gold_local_unity and stock_mirror_x.poses[].jaws.*.inward_unit_normal_in_visual_root_all_four_patches; source_files.contact: gold_patches[].normal_into_gap_local.",
+    "poses_markers": "source_files.import: stock_mirror_x.jaw_markers_local_m and stock_mirror_x.poses[].jaws.*.distal_marker_in_visual_root_m; source_files.independent_gap_scan, columns per_jaw_deg and distal_visual_gap_mm/distal_proxy_gap_mm.",
+    "filter_offset": "Accepted project policy; source_files.per_collider_policy (Contact and PhysX pickup), source_files.pair_distance_record fields per_collider_offset_m/pair_distance_allowance_m. Cross/tissue counts computed combinatorially from the separate 10 jaw hulls per instrument.",
+    "tolerances": "Proposed by this kit. Each bound in proposed_editor_tolerances carries its rationale; not an output of the upstream geometry calculation."
+  }
+}

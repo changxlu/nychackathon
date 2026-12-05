@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "session_id": "s_chole_assessed_synthetic",
+  "task_id": "chole_cvs",
+  "metrics": {
+    "time_s": 299.06,
+    "critical_contacts": 0,
+    "path_m": 5.658
+  },
+  "mode": "assessed",
+  "assists": 0,
+  "quiz": {
+    "asked": 0,
+    "correct": 0
+  },
+  "pass": true,
+  "entrustment_level": 3,
+  "flags": [
+    "hints_uncounted_no_overlay_log"
+  ],
+  "feedback": [
+    "Time: 299.06 s (no published target, so no pass line).",
+    "Critical contacts: 0 (no published target, so no pass line).",
+    "Path length: 5.658 m (no published target, so no pass line).",
+    "Rule followed: Confirm the critical view of safety before clipping or cutting any structure.",
+    "Rule followed: Clip and cut only the cystic duct and the cystic artery.",
+    "Simulated entrustment level 3, from the pass rate over 1 attempt in assessed mode. Not an official assessment."
+  ]
+}

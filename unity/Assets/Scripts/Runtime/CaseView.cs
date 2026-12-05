@@ -172,6 +172,9 @@ namespace SurgSim
             GUILayout.Label("Not for clinical use. Training only. De-identified public scan.", _label);
             GUILayout.Label("Anatomy view: " + Current.CaseId + " (" + Current.Modality + ")   " + Current.Structures.Count + " structures, " + Current.Triangles + " triangles", _label);
             GUILayout.Label("Source: " + Current.Source, _label);
+            // AGENTS.md 4.6: every view of a case that is not CT shows a low-confidence notice.
+            if (!string.Equals(Current.Modality, "CT", StringComparison.OrdinalIgnoreCase))
+                GUILayout.Label("Low confidence: this case comes from " + Current.Modality + ", where automatic segmentation is less reliable than on CT.", _label);
             GUILayout.Label("Anterior view: the patient's right is on your left.   Drag: orbit   Scroll: zoom   V: next case / peg board", _label);
             GUILayout.EndArea();
         }

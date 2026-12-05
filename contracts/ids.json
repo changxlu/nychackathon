@@ -5,6 +5,11 @@
     "gallbladder",
     "cystic_duct",
     "cystic_artery",
-    "common_bile_duct"
+    "common_bile_duct",
+    "stomach",
+    "colon",
+    "duodenum",
+    "pancreas",
+    "portal_vein_and_splenic_vein"
   ]
 }

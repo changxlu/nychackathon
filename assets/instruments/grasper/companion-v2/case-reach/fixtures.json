@@ -1,0 +1,518 @@
+{
+  "schema_version": 1,
+  "units": "metres unless explicitly marked",
+  "native_to_Unity_point": "(-x,y,z); do not flip manually again on import",
+  "cases": {
+    "case_001": {
+      "source_subject": "s0306",
+      "native_origin_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scanner_RAS_origin_mm": [
+        66.66571717447704,
+        213.29799261336007,
+        365.6655070080502
+      ],
+      "native_basis_in_RAS_columns": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          -1
+        ],
+        [
+          0,
+          1,
+          0
+        ]
+      ],
+      "axes": [
+        "patient right",
+        "superior",
+        "posterior (minus anterior)"
+      ],
+      "port_construction": {
+        "Unity_design_target_m": [
+          0.012,
+          0.008,
+          0.019
+        ],
+        "Unity_left_hand_offset_m": [
+          -0.1,
+          -0.04,
+          -0.12
+        ],
+        "native_RCM_m": [
+          0.08800000000000001,
+          -0.032,
+          -0.10099999999999999
+        ],
+        "note": "paper/design layout; not skin. Plane orientation not supplied; use +posterior only for nominal pivot-plane diagnostics. Actual CT patch checked separately."
+      },
+      "paper_tip_workspace": {
+        "center_native_m": [
+          -0.012,
+          0.008,
+          0.019
+        ],
+        "half_extent_m": [
+          0.06,
+          0.05,
+          0.06
+        ],
+        "min_max_distance_from_paper_port_m": [
+          0.0721110255092798,
+          0.2570992026436488
+        ],
+        "meaning": "distances to nearest/farthest points of the paper tip box; not a clinical depth or angular constraint"
+      }
+    },
+    "case_002": {
+      "source_subject": "s0325",
+      "native_origin_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scanner_RAS_origin_mm": [
+        59.07307554407208,
+        216.71257654571116,
+        375.20119286104534
+      ],
+      "native_basis_in_RAS_columns": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          -1
+        ],
+        [
+          0,
+          1,
+          0
+        ]
+      ],
+      "axes": [
+        "patient right",
+        "superior",
+        "posterior (minus anterior)"
+      ],
+      "port_construction": {
+        "liver_bounds_m": [
+          [
+            -0.1265379637479782,
+            -0.06541050970554352,
+            -0.033399179577827454
+          ],
+          [
+            0.056187670677900314,
+            0.11015156656503677,
+            0.1185598149895668
+          ]
+        ],
+        "x_fraction_of_positive_liver_x_extent_from_GB_origin": 0.12,
+        "y": "inferior liver bound",
+        "z": "first sustained anterior air-to-body crossing at -400 HU",
+        "native_RCM_m": [
+          0.006742520481348037,
+          -0.06541050970554352,
+          -0.050980305546449334
+        ],
+        "anterior_distance_outside_global_liver_AABB_m": 0.01758112596862188
+      }
+    }
+  },
+  "fixtures": [
+    {
+      "id": "001-layout-exposed",
+      "case": "case_001",
+      "pose": "closed; fixed orientation; rigid translation only",
+      "port_m": [
+        0.08800000000000001,
+        -0.032,
+        -0.10099999999999999
+      ],
+      "port_type": "paper left-hand grasper pivot on patient right",
+      "port_plane_inward_unit": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "CT_wall_RCM_m": [
+        0.04541044572291107,
+        -0.017150792712423247,
+        -0.049931872853010116
+      ],
+      "ct_wall_plane_inward_unit": [
+        -0.6423181500713832,
+        -0.1245821346470243,
+        0.7562451228376067
+      ],
+      "target_actual_GB_surface_m": [
+        0.01954838198920091,
+        -0.009554803371429443,
+        -0.021716663613915443
+      ],
+      "root_at_contact_m": [
+        0.24128458643674905,
+        -0.08544396382223282,
+        -0.28479992189861236
+      ],
+      "tool_basis_columns_X_Y_Z_in_case": [
+        [
+          0.7679787748471456,
+          0.1395847548005563,
+          -0.6250797530008037
+        ],
+        [
+          -0.0,
+          0.9759623196970449,
+          0.21793932763859497
+        ],
+        [
+          0.6404752933441517,
+          -0.16737277783089882,
+          0.7495183465779149
+        ]
+      ],
+      "root_at_start_m": [
+        0.3212797638198999,
+        -0.11333495707472364,
+        -0.38072024694287787
+      ],
+      "travel_m": 0.12797595346692991,
+      "first_solid_contact": {
+        "source_triangle_index": 5998,
+        "barycentric": [
+          0.3333333333333334,
+          0.3333333333333331,
+          0.33333333333333354
+        ],
+        "triangle_vertices_m": [
+          [
+            0.01954581029713154,
+            -0.00918546225875616,
+            -0.021132027730345726
+          ],
+          [
+            0.01960606314241886,
+            -0.010136791504919529,
+            -0.021667705848813057
+          ],
+          [
+            0.01949327252805233,
+            -0.00934215635061264,
+            -0.022350257262587547
+          ]
+        ],
+        "part": "grasper_jaw_left",
+        "original_visual_vertex_local_m": [
+          -0.0017903716070577502,
+          -0.000919008394703269,
+          0.3523277732729912
+        ],
+        "inspection_vertex_index": 224,
+        "gb_outward_support_normal": [
+          0.9940641371422074,
+          0.09389989854043063,
+          -0.054948160131304824
+        ],
+        "max_GB_outside_plane_m": 1.1511140530058377e-18,
+        "min_tool_outside_plane_m": 1.0346558371963292e-17,
+        "precontact_gap_lower_bound_per_m_retracted": 0.6420895386876884,
+        "rcm_off_axis_m": 2.7755575615628914e-17
+      },
+      "marker_positions_at_contact_m": {
+        "tip_ref_closed": [
+          0.020506417676865202,
+          -0.008467793300281079,
+          -0.020070041887292778
+        ],
+        "left_contact_ref": [
+          0.021006481479265843,
+          -0.00864214476239196,
+          -0.02066965656455516
+        ],
+        "right_contact_ref": [
+          0.021006481479265843,
+          -0.00864214476239196,
+          -0.02066965656455516
+        ],
+        "hinge_center": [
+          0.035008267946483845,
+          -0.013523985701496474,
+          -0.037458867527900425
+        ],
+        "shaft_axis_origin": [
+          0.24128458643674905,
+          -0.08544396382223282,
+          -0.28479992189861236
+        ]
+      }
+    },
+    {
+      "id": "001-layout-nearest-blocked",
+      "case": "case_001",
+      "pose": "closed; fixed orientation; rigid translation only",
+      "port_m": [
+        0.08800000000000001,
+        -0.032,
+        -0.10099999999999999
+      ],
+      "port_type": "paper left-hand grasper pivot on patient right",
+      "port_plane_inward_unit": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "CT_wall_RCM_m": [
+        0.04288852142681347,
+        -0.018938741596940353,
+        -0.05249817327932817
+      ],
+      "ct_wall_plane_inward_unit": [
+        -0.6266173157996114,
+        -0.12122363944336598,
+        0.7698412620665345
+      ],
+      "target_actual_GB_surface_m": [
+        0.01764165423810482,
+        -0.010782959870994091,
+        -0.02535388059914112
+      ],
+      "root_at_contact_m": [
+        0.2535351746655735,
+        -0.07992788353400991,
+        -0.27897595227964755
+      ],
+      "tool_basis_columns_X_Y_Z_in_case": [
+        [
+          0.7322356720106571,
+          0.1317572174647604,
+          -0.6681848219475246
+        ],
+        [
+          -0.0,
+          0.9811078663286564,
+          0.1934615068380045
+        ],
+        [
+          0.6810513348016443,
+          -0.14165941646772057,
+          0.7184021778161057
+        ]
+      ],
+      "root_at_start_m": [
+        0.3373665755508162,
+        -0.10419983435194327,
+        -0.36910769276097066
+      ],
+      "travel_m": 0.12546139650539131,
+      "first_solid_contact": {
+        "source_triangle_index": 5580,
+        "barycentric": [
+          1.1102230246251565e-16,
+          0.0,
+          0.9999999999999999
+        ],
+        "triangle_vertices_m": [
+          [
+            0.016750268638134003,
+            -0.011159944348037243,
+            -0.026022600010037422
+          ],
+          [
+            0.01710480824112892,
+            -0.009939116425812244,
+            -0.026052583009004593
+          ],
+          [
+            0.01764165423810482,
+            -0.010782959870994091,
+            -0.02535388059914112
+          ]
+        ],
+        "part": "grasper_jaw_right",
+        "original_visual_vertex_local_m": [
+          1.6799313423940242e-18,
+          0.0008299999753944576,
+          0.353199999704957
+        ],
+        "inspection_vertex_index": 8,
+        "gb_outward_support_normal": [
+          0.6681848219475246,
+          -0.1934615068380045,
+          -0.7184021778161057
+        ],
+        "max_GB_outside_plane_m": 0.0,
+        "min_tool_outside_plane_m": 1.854585435078006e-17,
+        "precontact_gap_lower_bound_per_m_retracted": 1.0,
+        "rcm_off_axis_m": 2.8609792490763984e-17
+      },
+      "marker_positions_at_contact_m": {
+        "tip_ref_closed": [
+          0.017532295553707805,
+          -0.011597279318826717,
+          -0.025236303074999022
+        ],
+        "left_contact_ref": [
+          0.018066843411265854,
+          -0.01175204852429712,
+          -0.025811024817251893
+        ],
+        "right_contact_ref": [
+          0.018066843411265854,
+          -0.01175204852429712,
+          -0.025811024817251893
+        ],
+        "hinge_center": [
+          0.033034183422890384,
+          -0.016085586277468422,
+          -0.04190323360033266
+        ],
+        "shaft_axis_origin": [
+          0.2535351746655735,
+          -0.07992788353400991,
+          -0.27897595227964755
+        ]
+      }
+    },
+    {
+      "id": "002-CT-exposed",
+      "case": "case_002",
+      "pose": "closed; fixed orientation; rigid translation only",
+      "port_m": [
+        0.006742520481348037,
+        -0.06541050970554352,
+        -0.050980305546449334
+      ],
+      "port_type": "observed local anterior CT air/body boundary",
+      "port_plane_inward_unit": [
+        -0.4351335247455295,
+        0.04400259668242838,
+        0.8992900461629358
+      ],
+      "CT_wall_RCM_m": [
+        0.006742520481348035,
+        -0.0654105097055435,
+        -0.05098030554644931
+      ],
+      "ct_wall_plane_inward_unit": [
+        -0.4351335247455295,
+        0.04400259668242838,
+        0.8992900461629358
+      ],
+      "target_actual_GB_surface_m": [
+        0.0035605630837380886,
+        -0.025788815692067146,
+        -0.01419997587800026
+      ],
+      "root_at_contact_m": [
+        0.024600573740095662,
+        -0.28105537187900015,
+        -0.257402015210701
+      ],
+      "tool_basis_columns_X_Y_Z_in_case": [
+        [
+          0.9962786717009736,
+          0.062151746865354206,
+          -0.059715732226345554
+        ],
+        [
+          -0.0,
+          0.6928339900187968,
+          0.7210971240232719
+        ],
+        [
+          0.08619053494290235,
+          -0.7184136848892976,
+          0.6902557272852123
+        ]
+      ],
+      "root_at_start_m": [
+        0.029028431748220198,
+        -0.33452395639102855,
+        -0.3085837429692906
+      ],
+      "travel_m": 0.0741489360180874,
+      "first_solid_contact": {
+        "source_triangle_index": 2806,
+        "barycentric": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "triangle_vertices_m": [
+          [
+            0.0024537297431379557,
+            -0.026411637663841248,
+            -0.013355439528822899
+          ],
+          [
+            0.0031009369995445013,
+            -0.025506488978862762,
+            -0.014512433670461178
+          ],
+          [
+            0.0035605630837380886,
+            -0.025788815692067146,
+            -0.01419997587800026
+          ]
+        ],
+        "part": "grasper_jaw_right",
+        "original_visual_vertex_local_m": [
+          1.6799313423940242e-18,
+          0.0008299999753944576,
+          0.353199999704957
+        ],
+        "inspection_vertex_index": 8,
+        "gb_outward_support_normal": [
+          0.059715732226345554,
+          -0.7210971240232719,
+          -0.6902557272852123
+        ],
+        "max_GB_outside_plane_m": 0.0,
+        "min_tool_outside_plane_m": -3.006379269864414e-17,
+        "precontact_gap_lower_bound_per_m_retracted": 1.0,
+        "rcm_off_axis_m": 2.7755575615628914e-17
+      },
+      "marker_positions_at_contact_m": {
+        "tip_ref_closed": [
+          0.0035089771177504135,
+          -0.026363867673980523,
+          -0.013603692333563983
+        ],
+        "left_contact_ref": [
+          0.0035567497035314914,
+          -0.026940745373199126,
+          -0.01415589691539218
+        ],
+        "right_contact_ref": [
+          0.0035567497035314914,
+          -0.026940745373199126,
+          -0.01415589691539218
+        ],
+        "hinge_center": [
+          0.004894382105401628,
+          -0.04309332095132043,
+          -0.0296176252065809
+        ],
+        "shaft_axis_origin": [
+          0.024600573740095662,
+          -0.28105537187900015,
+          -0.257402015210701
+        ]
+      }
+    }
+  ]
+}

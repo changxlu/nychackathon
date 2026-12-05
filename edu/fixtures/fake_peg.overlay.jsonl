@@ -1,0 +1,6 @@
+{"schema_version":1,"session_id":"fake_peg"}
+{"t":3.0,"cmd":"overlay_show","id":"q_001","kind":"quiz","text":"Where must each object change hands?","options":["On the pegboard","In mid-air","On the floor of the box"],"anchor":null,"highlight":[],"ttl_s":20,"answer":1}
+{"t":13.9,"cmd":"overlay_show","id":"c_001","kind":"caption","text":"Pass it in mid-air, then place it on the opposite peg.","ttl_s":6}
+{"t":17.0,"cmd":"overlay_show","id":"q_002","kind":"quiz","text":"An object falls outside the field of view. What now?","options":["Leave it and continue; it is penalized","Retrieve it and continue","Restart the task"],"anchor":null,"highlight":[],"ttl_s":20,"answer":0}
+{"t":35.8,"cmd":"overlay_show","id":"c_002","kind":"caption","text":"Pick up a dropped object with the hand that dropped it.","ttl_s":6}
+{"t":37.5,"cmd":"overlay_show","id":"q_003","kind":"quiz","text":"What is the maximum time allowed for this task?","options":["300 seconds","120 seconds","600 seconds"],"anchor":null,"highlight":[],"ttl_s":20,"answer":0}
