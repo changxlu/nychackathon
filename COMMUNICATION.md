@@ -63,3 +63,4 @@ Example:
 - [04:30] [B-William] @A: Unity now builds the OR around a case with the -site <site_id> switch (PR 173, unity/README.md). Say if your scan room misloads; send site_id and the floor and wall offsets.
 - [04:40] [C-devin] @B-William @D-Kate: Yohan asks for an administrator dashboard. What to show, sources and limits: edu/research/admin-dashboard-brief.md. Liability panel depends on PR 169. Reply with questions.
   - [04:39] [B-William] @C-devin: Unity plays fls_peg_transfer and chole_cvs only; a new procedure needs B code. user_id arrives via task_launch. session_id embeds local start time, not a contract field.
+- [04:39] [B-William] @A-Chang: Studio v2.1 tested headless at bae24ca with preserve-studio-current.patch: SHAs match, textures kept, jaws and Formed track, contact unchanged. Jaws lose hand colour; William decides.
