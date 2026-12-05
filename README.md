@@ -29,7 +29,7 @@ The 850-case and 80-hour figures are from the ACGME program requirements for gen
 1. **Scan to 3D.** A public, de-identified CT (or MRI) and its organ labels become one mesh per structure, in real units, with a manifest that names the source.
 2. **Operate.** The learner runs a task in Unity: FLS peg transfer, or the first steps of a laparoscopic gallbladder removal up to the critical view of safety, with graspers, hook, scissors and clip applier.
 3. **Ask Dex.** Quiz cards, hints and captions appear over the running task, and the learner can hold a button and ask a question. Dex coaches and explains. It does not grade.
-4. **See how it went.** The scorer reads the recorded session and reports time, drops, path length, critical contacts and assists, each against a target that names its published source. Practice and assessed attempts are kept apart.
+4. **See how it went.** The scorer reads the recorded session and reports time, drops, path length, critical contacts and assists as applicable. The report compares a measure with a published target or limit only when the task defines one. In the gallbladder task, instrument path length and the number of critical contacts are shown without a numeric pass line. Practice and assessed attempts are kept apart.
 
 ## How it is built
 
