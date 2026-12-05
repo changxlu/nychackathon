@@ -1,0 +1,7 @@
+# Tested with CPython 3.13. Runtime of this OFFLINE analysis only.
+numpy==2.5.5
+scipy==1.18.1
+trimesh==5.2.2
+shapely==2.2.0
+vtk==9.7.2
+networkx==3.7

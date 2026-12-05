@@ -1,0 +1,702 @@
+{
+  "schema_version": 1,
+  "document_type": "offline_collision_audit",
+  "tool": "grasper",
+  "tool_ids": [
+    "grasper_L",
+    "grasper_R"
+  ],
+  "disabled": true,
+  "runtime_enabled": false,
+  "runtime_not_approved": true,
+  "eligible_for_scoring": false,
+  "can_stop_motion": false,
+  "unity_tested": false,
+  "replaces_runtime_descriptors": false,
+  "usage": {
+    "positive_proxy_hit_confirms_contact": false,
+    "jaw_box_miss_rules_out_contact": false,
+    "do_not_emit_events": true,
+    "do_not_apply_contact_offset": true,
+    "required_for_confirmed_contact": "Separate verified narrow phase on the actual moving parts and unchanged semantic eligibility; check continuous motion separately."
+  },
+  "model": {
+    "filename_relative_to_sidecar": "grasper_closed.glb",
+    "canonical_repo_path": "assets/instruments/grasper/grasper_closed.glb",
+    "sha256": "742323c70b0350ac61045e561854599f7ca0724a432688e70e6b00025bbc195e",
+    "bytes": 195484,
+    "selected_from": {
+      "commit": "759708f4aec2a2b7e97b97acbeb28f33fddf5df2",
+      "path": "assets/instruments/grasper/tool.json",
+      "git_blob_sha1": "fc3b1ff6ffad0effddcf05a0174cca18185a3d37",
+      "sha256": "5aa906e7d67c82e0dea004cc596151fb8d5fd796d34ebc494ca9a003429be809"
+    },
+    "frames_from": {
+      "commit": "759708f4aec2a2b7e97b97acbeb28f33fddf5df2",
+      "path": "assets/instruments/grasper/frames.json",
+      "git_blob_sha1": "f3631b8c4eb44545a4df8c9f1ad3c285a89cb55c",
+      "sha256": "2f8e22a87eb5a588f0903ed4d6cf51cef5408fb1bc81c458e2025694c42f1f86"
+    },
+    "main_geometry_pin": "30998c5f49e178a15769e6450f820dfae67d45d1",
+    "availability": "Canonical destination in hydrated instrument pickup; not a claim that this branch ships the full visual."
+  },
+  "frame": {
+    "space": "glTF right-handed; no import flip, scale, skin or root-to-tip offset",
+    "length_unit": "m",
+    "error_unit": "mm",
+    "area_unit": "mm^2",
+    "angle_unit": "deg",
+    "root_node_path": "grasper_root",
+    "distal_axis": [
+      0,
+      0,
+      1
+    ],
+    "up_axis": [
+      0,
+      1,
+      0
+    ],
+    "fixed_tip_reference_node_path_not_an_action": "grasper_root/tip_ref_closed",
+    "q": "normalized openness: 0 closed, 1 open",
+    "absolute_node_angle": "closed_absolute_local_x_deg + q * (open_absolute_local_x_deg - closed_absolute_local_x_deg)",
+    "capsule_binding": "Sphere centers, not poles. Either rotate closed ROOT centers about pivot by q*(open-closed) OR parent authored-node-local centers to the posed node. Never both; rigid groups follow root.",
+    "box_binding": "Five-box solid union per moving jaw. center_m in exact authored jaw node; size_m is FULL length along box XYZ axes; rotation_xyzw actively rotates those axes into jaw-local space. Apply named node transform once.",
+    "distance_scope": "Of closed solids; per rigid group throughout authored jaw travel. No certification of trajectories against tissues."
+  },
+  "cross_base_instrument_continuity": {
+    "instrument_only_main_pin": "30998c5f49e178a15769e6450f820dfae67d45d1",
+    "refreshed_case_main_pin_comparison_only": "69cc63df7d9c3062cb56e4356f3798248b5ec2ac",
+    "case_fit_report_directory_relative_to_sidecar": "../qa/current-case-contact/case_fit/",
+    "case_fit_evaluated_by_this_preflight": false,
+    "runtime_behavior_evaluated": false,
+    "main_blobs_identical_at_both_commits": {
+      "assets/instruments/grasper/companion-v2/proxy_spec.json": "de014314da721fef2bc9db47441d9dd56abf4995",
+      "assets/instruments/grasper/frames.json": "f1b9dfd900bb99755d5a3ab09852c466577adbb7",
+      "assets/instruments/grasper/grasper_closed.glb": "0f7cc4694d3f502554e2f76973dbe8128091428d"
+    },
+    "absent_at_both_main_commits": [
+      "assets/instruments/grasper/tool.json"
+    ],
+    "root_frame_motion_check": "identical_motion_fields_on_both_main_pins_and_loader_selector",
+    "extra_donor_inputs": {},
+    "scope": "Compared these instrument inputs only; missing main files are not equivalence evidence. Canonical overlays use the same pinned #147 selector/frames and verified full-payload hash for both bases. No carry-forward of anatomy or Unity behavior."
+  },
+  "source_fragments_relative_to_sidecar": {
+    "capsules": {
+      "path": "../qa/current-case-contact/capsules/grasper.json",
+      "sha256": "1cde5264f76fdefe45edab9973098d7a9fa84f69cf298f5501fa6542f37436f3"
+    },
+    "jaw_boxes": {
+      "path": "../qa/current-case-contact/jaw_boxes/grasper.json",
+      "sha256": "dfcff7c4b1d989818082fae3db9b4d9ace031b7257e19da50c1e514de4ca9e1f"
+    }
+  },
+  "capsule_envelopes": {
+    "offline_role": "conservative broad phase only; a candidate is not a blocker or contact",
+    "excluded_mesh_nodes": {
+      "grasper_root/grasper_handle": "external handle, outside shaft/working-end scope"
+    },
+    "shapes": [
+      {
+        "id": "shaft",
+        "disabled": true,
+        "runtime_enabled": false,
+        "runtime_not_approved": true,
+        "eligible_for_scoring": false,
+        "can_stop_motion": false,
+        "offline_role": "broad_phase_candidate_only",
+        "shape": "capsule",
+        "member_node_paths": [
+          "grasper_root/grasper_shaft",
+          "grasper_root/grasper_hinge"
+        ],
+        "binding": {
+          "node_path": "grasper_root",
+          "kind": "rigid_tool_root"
+        },
+        "cap_centers_tool_root_closed_m": [
+          [
+            0.0,
+            -4.118414197713037e-20,
+            0.0012749999715015291
+          ],
+          [
+            -1.2499999720603242e-05,
+            -2.0275609115010298e-21,
+            0.3294478367967531
+          ]
+        ],
+        "cap_a_to_b_unit_direction_tool_root_closed": [
+          -3.8089684181240465e-05,
+          1.193169471794984e-19,
+          0.999999999274588
+        ],
+        "radius_m": 0.002806354480829851,
+        "proxy_to_visual_excess": {
+          "lower_mm": 1.856442921083887,
+          "upper_mm": 1.9233708717031304,
+          "limit_mm": 0.3,
+          "verdict": "not_met"
+        },
+        "visual_to_proxy_underreach": {
+          "lower_mm": 0,
+          "upper_mm": 0,
+          "limit_mm": 0,
+          "verdict": "met"
+        },
+        "evidence_pointer": "/capsules/0"
+      },
+      {
+        "id": "left_jaw",
+        "disabled": true,
+        "runtime_enabled": false,
+        "runtime_not_approved": true,
+        "eligible_for_scoring": false,
+        "can_stop_motion": false,
+        "offline_role": "broad_phase_candidate_only",
+        "shape": "capsule",
+        "member_node_paths": [
+          "grasper_root/grasper_jaw_left"
+        ],
+        "binding": {
+          "node_path": "grasper_root/grasper_jaw_left",
+          "axis_node_local": [
+            1,
+            0,
+            0
+          ],
+          "pivot_tool_root_m": [
+            0.0,
+            0.0,
+            0.33
+          ],
+          "closed_absolute_local_x_deg": 0,
+          "open_absolute_local_x_deg": 25,
+          "authored_rest": "closed",
+          "kind": "rotate_about_existing_node",
+          "endpoints_in_authored_node_local_m": [
+            [
+              -0.0002673507874749789,
+              -0.0006242980498824644,
+              -0.0009774396603461355
+            ],
+            [
+              -5.750000127591193e-05,
+              -0.0006150000015736623,
+              0.02069299964932725
+            ]
+          ]
+        },
+        "cap_centers_tool_root_closed_m": [
+          [
+            -0.0002673507874749789,
+            -0.0006242980498824644,
+            0.3290225603396539
+          ],
+          [
+            -5.750000127591193e-05,
+            -0.0006150000015736623,
+            0.35069299964932726
+          ]
+        ],
+        "cap_a_to_b_unit_direction_tool_root_closed": [
+          0.009683279846308198,
+          0.00042904582550962856,
+          0.999953023902172
+        ],
+        "radius_m": 0.0025239675273299247,
+        "proxy_to_visual_excess": {
+          "lower_mm": 2.34312732884466,
+          "upper_mm": 2.417994920512439,
+          "limit_mm": 0.3,
+          "verdict": "not_met"
+        },
+        "visual_to_proxy_underreach": {
+          "lower_mm": 0,
+          "upper_mm": 0,
+          "limit_mm": 0,
+          "verdict": "met"
+        },
+        "evidence_pointer": "/capsules/1"
+      },
+      {
+        "id": "right_jaw",
+        "disabled": true,
+        "runtime_enabled": false,
+        "runtime_not_approved": true,
+        "eligible_for_scoring": false,
+        "can_stop_motion": false,
+        "offline_role": "broad_phase_candidate_only",
+        "shape": "capsule",
+        "member_node_paths": [
+          "grasper_root/grasper_jaw_right"
+        ],
+        "binding": {
+          "node_path": "grasper_root/grasper_jaw_right",
+          "axis_node_local": [
+            1,
+            0,
+            0
+          ],
+          "pivot_tool_root_m": [
+            0.0,
+            0.0,
+            0.33
+          ],
+          "closed_absolute_local_x_deg": 0,
+          "open_absolute_local_x_deg": -25,
+          "authored_rest": "closed",
+          "kind": "rotate_about_existing_node",
+          "endpoints_in_authored_node_local_m": [
+            [
+              0.0002673507874749789,
+              0.0006242980498824644,
+              -0.0009774396603461355
+            ],
+            [
+              5.750000127591193e-05,
+              0.0006150000015736623,
+              0.02069299964932725
+            ]
+          ]
+        },
+        "cap_centers_tool_root_closed_m": [
+          [
+            0.0002673507874749789,
+            0.0006242980498824644,
+            0.3290225603396539
+          ],
+          [
+            5.750000127591193e-05,
+            0.0006150000015736623,
+            0.35069299964932726
+          ]
+        ],
+        "cap_a_to_b_unit_direction_tool_root_closed": [
+          -0.009683279846308198,
+          -0.00042904582550962856,
+          0.999953023902172
+        ],
+        "radius_m": 0.0025239675273299247,
+        "proxy_to_visual_excess": {
+          "lower_mm": 2.34312732884466,
+          "upper_mm": 2.417994920512439,
+          "limit_mm": 0.3,
+          "verdict": "not_met"
+        },
+        "visual_to_proxy_underreach": {
+          "lower_mm": 0,
+          "upper_mm": 0,
+          "limit_mm": 0,
+          "verdict": "met"
+        },
+        "evidence_pointer": "/capsules/2"
+      }
+    ]
+  },
+  "jaw_box_unions": {
+    "applicability": "applicable_to_two_moving_nodes",
+    "error_scope": "Both directed distances apply to the union on a jaw, NOT to each of its boxes. Nonzero miss precludes using absence to exclude contact.",
+    "jaws": [
+      {
+        "node_path": "grasper_root/grasper_jaw_left",
+        "binding": {
+          "node_path": "grasper_root/grasper_jaw_left",
+          "axis_node_local": [
+            1,
+            0,
+            0
+          ],
+          "pivot_tool_root_m": [
+            0.0,
+            0.0,
+            0.33
+          ],
+          "closed_absolute_local_x_deg": 0,
+          "open_absolute_local_x_deg": 25,
+          "authored_rest": "closed"
+        },
+        "disabled": true,
+        "runtime_enabled": false,
+        "runtime_not_approved": true,
+        "eligible_for_scoring": false,
+        "can_stop_motion": false,
+        "evidence_pointer": "/jaws/0",
+        "boxes": [
+          {
+            "id": "grasper.left.xpos_rail",
+            "type": "oriented_box",
+            "center_m": [
+              0.0015979664102999658,
+              -0.0006243797582662358,
+              0.012653604463677014
+            ],
+            "size_m": [
+              0.0009777274843580685,
+              0.0008280158516790221,
+              0.018938473827935603
+            ],
+            "rotation_xyzw": [
+              -0.0008831134094449437,
+              0.0014839923681394186,
+              -1.3664201799610412e-06,
+              0.9999985089366336
+            ],
+            "node_path": "grasper_root/grasper_jaw_left",
+            "disabled": true,
+            "runtime_enabled": false,
+            "runtime_not_approved": true,
+            "eligible_for_scoring": false,
+            "can_stop_motion": false
+          },
+          {
+            "id": "grasper.left.xneg_rail",
+            "type": "oriented_box",
+            "center_m": [
+              -0.0016516195572095352,
+              -0.0005996920688412462,
+              0.012783106280494637
+            ],
+            "size_m": [
+              0.0011287102556341337,
+              0.0008768684389767387,
+              0.01824462115933928
+            ],
+            "rotation_xyzw": [
+              0.003144758328103833,
+              0.00033669105558959626,
+              0.0001310064294305892,
+              0.999994989973203
+            ],
+            "node_path": "grasper_root/grasper_jaw_left",
+            "disabled": true,
+            "runtime_enabled": false,
+            "runtime_not_approved": true,
+            "eligible_for_scoring": false,
+            "can_stop_motion": false
+          },
+          {
+            "id": "grasper.left.nose",
+            "type": "oriented_box",
+            "center_m": [
+              -5.110220334736451e-05,
+              -0.0006147559932722433,
+              0.022048120970813066
+            ],
+            "size_m": [
+              0.002939288250823219,
+              0.0006202092884001932,
+              0.0016916607924761168
+            ],
+            "rotation_xyzw": [
+              0.0003973140236520407,
+              -0.017526582562200136,
+              0.0010001152180774333,
+              0.9998458185214396
+            ],
+            "node_path": "grasper_root/grasper_jaw_left",
+            "disabled": true,
+            "runtime_enabled": false,
+            "runtime_not_approved": true,
+            "eligible_for_scoring": false,
+            "can_stop_motion": false
+          },
+          {
+            "id": "grasper.left.heel_and_tang",
+            "type": "oriented_box",
+            "center_m": [
+              -0.0004715462879492897,
+              -0.0008912780372462111,
+              0.002124291952641964
+            ],
+            "size_m": [
+              0.0012332408203891705,
+              0.0007428618802288943,
+              0.005754940974595697
+            ],
+            "rotation_xyzw": [
+              -0.003424581077631953,
+              0.04904186333099818,
+              -0.012376544544158572,
+              0.9987141678331257
+            ],
+            "node_path": "grasper_root/grasper_jaw_left",
+            "disabled": true,
+            "runtime_enabled": false,
+            "runtime_not_approved": true,
+            "eligible_for_scoring": false,
+            "can_stop_motion": false
+          },
+          {
+            "id": "grasper.left.pin_lug",
+            "type": "oriented_box",
+            "center_m": [
+              -0.0006509287895372286,
+              0.0007074510850900155,
+              0.0001351811900990138
+            ],
+            "size_m": [
+              0.0011804918321373702,
+              0.0003884787142665657,
+              0.0030080826366835098
+            ],
+            "rotation_xyzw": [
+              -0.001088807439786808,
+              0.0034370296261204995,
+              0.000799131212642008,
+              0.9999931813342594
+            ],
+            "node_path": "grasper_root/grasper_jaw_left",
+            "disabled": true,
+            "runtime_enabled": false,
+            "runtime_not_approved": true,
+            "eligible_for_scoring": false,
+            "can_stop_motion": false
+          }
+        ],
+        "directed_distances_for_union": {
+          "proxy_to_visual_excess": {
+            "lower_mm": 0.19748230970903208,
+            "upper_mm": 0.19788165170968766,
+            "limit_mm": 0.2,
+            "verdict": "met"
+          },
+          "visual_to_proxy_underreach": {
+            "lower_mm": 0.7797628164847651,
+            "upper_mm": 0.7801409257136308,
+            "limit_mm": 0.2,
+            "verdict": "not_met"
+          }
+        },
+        "nonzero_underreach_witnessed": true,
+        "grasper_window": {
+          "verdict": "met",
+          "projection": "XZ shadow; parallel through-rays along local Y, entire solid and all 5 boxes including overlaps",
+          "visual_open_area_mm2": 32.30261192069,
+          "blocked_area_mm2": 0.0,
+          "remaining_open_area_mm2": 32.30261192069,
+          "fraction_open": 1.0,
+          "visual_window_bounds_xz_mm": [
+            -1.075000036507845,
+            5.6500001810491085,
+            1.075000036507845,
+            21.150000393390656
+          ],
+          "connected_open_components": 1,
+          "clear_test_rectangle_bounds_xz_mm": [
+            -0.95,
+            7.0,
+            0.95,
+            19.8
+          ],
+          "clear_test_rectangle_area_mm2": 24.32,
+          "rectangle_to_visual_shadow_mm": 0.12500003650784497,
+          "rectangle_to_proxy_shadow_mm": 0.13241758176169566,
+          "projection_area_roundoff_mm2": 1e-08
+        },
+        "geometry_only_gate": "not_accepted",
+        "offline_role": "rejected_for_bite_geometry"
+      },
+      {
+        "node_path": "grasper_root/grasper_jaw_right",
+        "binding": {
+          "node_path": "grasper_root/grasper_jaw_right",
+          "axis_node_local": [
+            1,
+            0,
+            0
+          ],
+          "pivot_tool_root_m": [
+            0.0,
+            0.0,
+            0.33
+          ],
+          "closed_absolute_local_x_deg": 0,
+          "open_absolute_local_x_deg": -25,
+          "authored_rest": "closed"
+        },
+        "disabled": true,
+        "runtime_enabled": false,
+        "runtime_not_approved": true,
+        "eligible_for_scoring": false,
+        "can_stop_motion": false,
+        "evidence_pointer": "/jaws/1",
+        "boxes": [
+          {
+            "id": "grasper.right.xneg_rail",
+            "type": "oriented_box",
+            "center_m": [
+              -0.0015979664102999658,
+              0.0006243797582662358,
+              0.012653604463677014
+            ],
+            "size_m": [
+              0.0009777274843580685,
+              0.0008280158516790221,
+              0.018938473827935603
+            ],
+            "rotation_xyzw": [
+              -0.0014839923681394186,
+              -0.0008831134094449437,
+              0.9999985089366336,
+              1.3664201799610412e-06
+            ],
+            "node_path": "grasper_root/grasper_jaw_right",
+            "disabled": true,
+            "runtime_enabled": false,
+            "runtime_not_approved": true,
+            "eligible_for_scoring": false,
+            "can_stop_motion": false
+          },
+          {
+            "id": "grasper.right.xpos_rail",
+            "type": "oriented_box",
+            "center_m": [
+              0.0016516195572095352,
+              0.0005996920688412462,
+              0.012783106280494637
+            ],
+            "size_m": [
+              0.0011287102556341337,
+              0.0008768684389767387,
+              0.01824462115933928
+            ],
+            "rotation_xyzw": [
+              0.00033669105558959626,
+              -0.003144758328103833,
+              -0.999994989973203,
+              0.0001310064294305892
+            ],
+            "node_path": "grasper_root/grasper_jaw_right",
+            "disabled": true,
+            "runtime_enabled": false,
+            "runtime_not_approved": true,
+            "eligible_for_scoring": false,
+            "can_stop_motion": false
+          },
+          {
+            "id": "grasper.right.nose",
+            "type": "oriented_box",
+            "center_m": [
+              5.110220334736451e-05,
+              0.0006147559932722433,
+              0.022048120970813066
+            ],
+            "size_m": [
+              0.002939288250823219,
+              0.0006202092884001932,
+              0.0016916607924761168
+            ],
+            "rotation_xyzw": [
+              -0.017526582562200136,
+              -0.0003973140236520407,
+              -0.9998458185214397,
+              0.0010001152180774333
+            ],
+            "node_path": "grasper_root/grasper_jaw_right",
+            "disabled": true,
+            "runtime_enabled": false,
+            "runtime_not_approved": true,
+            "eligible_for_scoring": false,
+            "can_stop_motion": false
+          },
+          {
+            "id": "grasper.right.heel_and_tang",
+            "type": "oriented_box",
+            "center_m": [
+              0.0004715462879492897,
+              0.0008912780372462111,
+              0.002124291952641964
+            ],
+            "size_m": [
+              0.0012332408203891705,
+              0.0007428618802288943,
+              0.005754940974595697
+            ],
+            "rotation_xyzw": [
+              -0.04904186333099818,
+              -0.003424581077631953,
+              0.9987141678331257,
+              0.012376544544158572
+            ],
+            "node_path": "grasper_root/grasper_jaw_right",
+            "disabled": true,
+            "runtime_enabled": false,
+            "runtime_not_approved": true,
+            "eligible_for_scoring": false,
+            "can_stop_motion": false
+          },
+          {
+            "id": "grasper.right.pin_lug",
+            "type": "oriented_box",
+            "center_m": [
+              0.0006509287895372286,
+              -0.0007074510850900155,
+              0.0001351811900990138
+            ],
+            "size_m": [
+              0.0011804918321373702,
+              0.0003884787142665657,
+              0.0030080826366835098
+            ],
+            "rotation_xyzw": [
+              0.0034370296261204995,
+              0.001088807439786808,
+              -0.9999931813342594,
+              0.000799131212642008
+            ],
+            "node_path": "grasper_root/grasper_jaw_right",
+            "disabled": true,
+            "runtime_enabled": false,
+            "runtime_not_approved": true,
+            "eligible_for_scoring": false,
+            "can_stop_motion": false
+          }
+        ],
+        "directed_distances_for_union": {
+          "proxy_to_visual_excess": {
+            "lower_mm": 0.19748230970903208,
+            "upper_mm": 0.19788165170968766,
+            "limit_mm": 0.2,
+            "verdict": "met"
+          },
+          "visual_to_proxy_underreach": {
+            "lower_mm": 0.779762816484765,
+            "upper_mm": 0.7801409257136308,
+            "limit_mm": 0.2,
+            "verdict": "not_met"
+          }
+        },
+        "nonzero_underreach_witnessed": true,
+        "grasper_window": {
+          "verdict": "met",
+          "projection": "XZ shadow; parallel through-rays along local Y, entire solid and all 5 boxes including overlaps",
+          "visual_open_area_mm2": 32.30261192069001,
+          "blocked_area_mm2": 0.0,
+          "remaining_open_area_mm2": 32.30261192068999,
+          "fraction_open": 0.9999999999999993,
+          "visual_window_bounds_xz_mm": [
+            -1.075000036507845,
+            5.6500001810491085,
+            1.075000036507845,
+            21.150000393390656
+          ],
+          "connected_open_components": 1,
+          "clear_test_rectangle_bounds_xz_mm": [
+            -0.95,
+            7.0,
+            0.95,
+            19.8
+          ],
+          "clear_test_rectangle_area_mm2": 24.32,
+          "rectangle_to_visual_shadow_mm": 0.12500003650784497,
+          "rectangle_to_proxy_shadow_mm": 0.13241758176169566,
+          "projection_area_roundoff_mm2": 1e-08
+        },
+        "geometry_only_gate": "not_accepted",
+        "offline_role": "rejected_for_bite_geometry"
+      }
+    ]
+  }
+}

@@ -1,0 +1,650 @@
+{
+  "schema_version": 1,
+  "tool": "grasper",
+  "tool_ids": [
+    "grasper_L",
+    "grasper_R"
+  ],
+  "status": "REVIEW_ONLY_TARGET_NOT_MET",
+  "production_contact_data": false,
+  "runtime_enabled": false,
+  "coordinate_system": "Moving visual jaw node LOCAL; right-handed glTF, +Y up; meters unless suffixed _mm. Centers relative to hinge; no root/tip/Unity offset. size_m = full local box dimensions XYZ; rotation_xyzw rotates box-local axes into jaw-local space. Union all five closed boxes per jaw, overlapping solids allowed.",
+  "metric": "Directed Euclidean distance between two closed SOLIDS: excess=max(p in P) d(p,V), miss=max(v in V) d(v,P). Facial, edge, window, bore, interior and seam regions included. Values in mm. Numerical bounds guarded in float64; not exact arithmetic. No force, skin, tolerance inflation, activation rules or anatomy included.",
+  "motion": "For every authored travel angle the same rigid transform acts on both solid sets; distance to a closed set and both maxima are invariant. Conditions: parent to this exact node with no second hinge offset, no nonuniform scale, skin or tissue deformation. Five pose checks corroborate, not the basis of the continuum bound.",
+  "target_each_direction_mm": 0.2,
+  "comparison_tolerance_mm": 0.0004,
+  "visual_lock": {
+    "full_visual_sha256": "742323c70b0350ac61045e561854599f7ca0724a432688e70e6b00025bbc195e",
+    "full_visual_size_bytes": 195484,
+    "selected_visual": "assets/instruments/grasper/grasper_closed.glb",
+    "canonical_selector_commit": "759708f4aec2a2b7e97b97acbeb28f33fddf5df2",
+    "pinned_main_commit": "30998c5f49e178a15769e6450f820dfae67d45d1",
+    "input_blobs": {
+      "assets/instruments/grasper/grasper_closed.glb": {
+        "commit": "30998c5f49e178a15769e6450f820dfae67d45d1",
+        "git_blob": "0f7cc4694d3f502554e2f76973dbe8128091428d",
+        "sha256": "86d1228878ff891b5f5a78d4d7133765a4fdea765bf541cf377d9ac52c4ab796"
+      },
+      "assets/instruments/grasper/companion-v2/proxy_spec.json": {
+        "commit": "759708f4aec2a2b7e97b97acbeb28f33fddf5df2",
+        "git_blob": "de014314da721fef2bc9db47441d9dd56abf4995",
+        "sha256": "f7b817fd1e6a50afe4c1491ca745aa86903bd6cda23797a3f9ad4570fd984687"
+      },
+      "assets/instruments/grasper/frames.json": {
+        "commit": "759708f4aec2a2b7e97b97acbeb28f33fddf5df2",
+        "git_blob": "f3631b8c4eb44545a4df8c9f1ad3c285a89cb55c",
+        "sha256": "2f8e22a87eb5a588f0903ed4d6cf51cef5408fb1bc81c458e2025694c42f1f86"
+      },
+      "assets/instruments/grasper/tool.json": {
+        "commit": "759708f4aec2a2b7e97b97acbeb28f33fddf5df2",
+        "git_blob": "fc3b1ff6ffad0effddcf05a0174cca18185a3d37",
+        "sha256": "5aa906e7d67c82e0dea004cc596151fb8d5fd796d34ebc494ca9a003429be809"
+      }
+    },
+    "lfs_pointer_checked_against_actual_payload": true
+  },
+  "jaws": [
+    {
+      "node": "grasper_jaw_left",
+      "node_path": "grasper_root/grasper_jaw_left",
+      "root_from_node_rest_translation_m": [
+        0,
+        0,
+        0.33
+      ],
+      "motion_about_local_x_deg": [
+        0,
+        25.0
+      ],
+      "rest_pose": "closed",
+      "visual_welded_vertices": 1113,
+      "visual_triangles": 2230,
+      "visual_bounds_in_node_mm": [
+        [
+          -2.300000051036477,
+          -1.9528520060703158,
+          -1.4949396718293428
+        ],
+        [
+          2.300000051036477,
+          1.3289916096255183,
+          23.19999970495701
+        ]
+      ],
+      "visual_solid_volume_mm3": 77.00784579371712,
+      "watertight_positive_consistently_oriented_single_body": true,
+      "genus": 2,
+      "boxes": [
+        {
+          "id": "grasper.left.xpos_rail",
+          "type": "oriented_box",
+          "center_m": [
+            0.0015979664102999658,
+            -0.0006243797582662358,
+            0.012653604463677014
+          ],
+          "size_m": [
+            0.0009777274843580685,
+            0.0008280158516790221,
+            0.018938473827935603
+          ],
+          "rotation_xyzw": [
+            -0.0008831134094449437,
+            0.0014839923681394186,
+            -1.3664201799610412e-06,
+            0.9999985089366336
+          ]
+        },
+        {
+          "id": "grasper.left.xneg_rail",
+          "type": "oriented_box",
+          "center_m": [
+            -0.0016516195572095352,
+            -0.0005996920688412462,
+            0.012783106280494637
+          ],
+          "size_m": [
+            0.0011287102556341337,
+            0.0008768684389767387,
+            0.01824462115933928
+          ],
+          "rotation_xyzw": [
+            0.003144758328103833,
+            0.00033669105558959626,
+            0.0001310064294305892,
+            0.999994989973203
+          ]
+        },
+        {
+          "id": "grasper.left.nose",
+          "type": "oriented_box",
+          "center_m": [
+            -5.110220334736451e-05,
+            -0.0006147559932722433,
+            0.022048120970813066
+          ],
+          "size_m": [
+            0.002939288250823219,
+            0.0006202092884001932,
+            0.0016916607924761168
+          ],
+          "rotation_xyzw": [
+            0.0003973140236520407,
+            -0.017526582562200136,
+            0.0010001152180774333,
+            0.9998458185214396
+          ]
+        },
+        {
+          "id": "grasper.left.heel_and_tang",
+          "type": "oriented_box",
+          "center_m": [
+            -0.0004715462879492897,
+            -0.0008912780372462111,
+            0.002124291952641964
+          ],
+          "size_m": [
+            0.0012332408203891705,
+            0.0007428618802288943,
+            0.005754940974595697
+          ],
+          "rotation_xyzw": [
+            -0.003424581077631953,
+            0.04904186333099818,
+            -0.012376544544158572,
+            0.9987141678331257
+          ]
+        },
+        {
+          "id": "grasper.left.pin_lug",
+          "type": "oriented_box",
+          "center_m": [
+            -0.0006509287895372286,
+            0.0007074510850900155,
+            0.0001351811900990138
+          ],
+          "size_m": [
+            0.0011804918321373702,
+            0.0003884787142665657,
+            0.0030080826366835098
+          ],
+          "rotation_xyzw": [
+            -0.001088807439786808,
+            0.0034370296261204995,
+            0.000799131212642008,
+            0.9999931813342594
+          ]
+        }
+      ],
+      "validation": {
+        "proxy_to_visual_excess": {
+          "observed_lower_witness_mm": 0.19748250970903208,
+          "numerical_lower_bound_mm": 0.19748230970903208,
+          "numerical_upper_bound_mm": 0.19788165170968766,
+          "witness_jaw_local_mm": [
+            0.14748251097213833,
+            -1.276811340438629,
+            2.218317418499062
+          ],
+          "cells_checked": 4975,
+          "tolerance_mm": 0.0004,
+          "method": "signed-distance Lipschitz and convex triangle vertex upper bounds on a binary partition of all five solid OBBs"
+        },
+        "visual_to_proxy_underreach": {
+          "observed_lower_witness_mm": 0.7797630164847651,
+          "numerical_lower_bound_mm": 0.7797628164847651,
+          "numerical_upper_bound_mm": 0.7801409257136308,
+          "witness_jaw_local_mm": [
+            -1.2499999720603228,
+            -0.2678624738905455,
+            -1.4321839341379239
+          ],
+          "cells_checked": 1365,
+          "tolerance_mm": 0.0004,
+          "method": "convex bounds on clipped visual cells; witnesses from frozen boundary polygons AND contained cell corners; target is the whole union"
+        },
+        "both_directions_within_0p2_mm": false,
+        "excess_within_0p2_mm": true,
+        "underreach_within_0p2_mm": false,
+        "independent_witness_crosscheck": {
+          "excess_point_to_mesh_boundary_mm": 0.19748250970903208,
+          "excess_point_winding_number": 1.4135798584282297e-16,
+          "excess_point_to_proxy_mm": 0.0,
+          "miss_point_to_mesh_boundary_mm": 2.2887833992611187e-16,
+          "miss_point_winding_number": 0.0052334729804024245,
+          "miss_point_to_proxy_mm": 0.7797630164847651
+        },
+        "rigid_motion_spot_checks": [
+          {
+            "x_deg": 0.0,
+            "excess_witness_mm": 0.19748250970903208,
+            "underreach_witness_mm": 0.7797630164847568
+          },
+          {
+            "x_deg": 6.25,
+            "excess_witness_mm": 0.19748250970903208,
+            "underreach_witness_mm": 0.7797630164847772
+          },
+          {
+            "x_deg": 12.5,
+            "excess_witness_mm": 0.19748250970903208,
+            "underreach_witness_mm": 0.7797630164847563
+          },
+          {
+            "x_deg": 18.75,
+            "excess_witness_mm": 0.19748250970903208,
+            "underreach_witness_mm": 0.7797630164847659
+          },
+          {
+            "x_deg": 25.0,
+            "excess_witness_mm": 0.19748250970903208,
+            "underreach_witness_mm": 0.7797630164847473
+          }
+        ],
+        "fenestration": {
+          "projection": "XZ shadow; parallel through-rays along local Y, entire solid and all 5 boxes including overlaps",
+          "visual_open_area_mm2": 32.30261192069,
+          "blocked_area_mm2": 0.0,
+          "remaining_open_area_mm2": 32.30261192069,
+          "fraction_open": 1.0,
+          "visual_window_bounds_xz_mm": [
+            -1.075000036507845,
+            5.6500001810491085,
+            1.075000036507845,
+            21.150000393390656
+          ],
+          "connected_open_components": 1,
+          "clear_test_rectangle_bounds_xz_mm": [
+            -0.95,
+            7.0,
+            0.95,
+            19.8
+          ],
+          "clear_test_rectangle_area_mm2": 24.32,
+          "rectangle_to_visual_shadow_mm": 0.12500003650784497,
+          "rectangle_to_proxy_shadow_mm": 0.13241758176169566,
+          "projection_area_roundoff_mm2": 1e-08
+        }
+      },
+      "fit_seed_variant": 2,
+      "prior_convex_segment_seeds": [
+        {
+          "id": "px_left_rail_xpos",
+          "prior_hull_bounds_in_node_mm": [
+            [
+              1.17,
+              -1.2149999999999999,
+              5.2
+            ],
+            [
+              2.2,
+              0.0,
+              21.6
+            ]
+          ]
+        },
+        {
+          "id": "px_left_rail_xneg",
+          "prior_hull_bounds_in_node_mm": [
+            [
+              -2.2,
+              -1.2149999999999999,
+              5.2
+            ],
+            [
+              -1.17,
+              0.0,
+              21.6
+            ]
+          ]
+        },
+        {
+          "id": "px_left_heel",
+          "prior_hull_bounds_in_node_mm": [
+            [
+              -2.2,
+              -1.2149999999999999,
+              2.8
+            ],
+            [
+              2.2,
+              0.0,
+              5.2
+            ]
+          ]
+        },
+        {
+          "id": "px_left_nose",
+          "prior_hull_bounds_in_node_mm": [
+            [
+              -2.0607613000000002,
+              -1.2149999999999999,
+              21.6
+            ],
+            [
+              2.0607613000000002,
+              0.0,
+              23.099999999999998
+            ]
+          ]
+        },
+        {
+          "id": "px_left_neck",
+          "prior_hull_bounds_in_node_mm": [
+            [
+              -1.15,
+              -0.95,
+              1.0
+            ],
+            [
+              -0.15,
+              -0.17,
+              2.8
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "node": "grasper_jaw_right",
+      "node_path": "grasper_root/grasper_jaw_right",
+      "root_from_node_rest_translation_m": [
+        0,
+        0,
+        0.33
+      ],
+      "motion_about_local_x_deg": [
+        0,
+        -25.0
+      ],
+      "rest_pose": "closed",
+      "visual_welded_vertices": 1113,
+      "visual_triangles": 2230,
+      "visual_bounds_in_node_mm": [
+        [
+          -2.300000051036477,
+          -1.3289916096255183,
+          -1.4949396718293428
+        ],
+        [
+          2.300000051036477,
+          1.9528520060703158,
+          23.19999970495701
+        ]
+      ],
+      "visual_solid_volume_mm3": 77.00784579371712,
+      "watertight_positive_consistently_oriented_single_body": true,
+      "genus": 2,
+      "boxes": [
+        {
+          "id": "grasper.right.xneg_rail",
+          "type": "oriented_box",
+          "center_m": [
+            -0.0015979664102999658,
+            0.0006243797582662358,
+            0.012653604463677014
+          ],
+          "size_m": [
+            0.0009777274843580685,
+            0.0008280158516790221,
+            0.018938473827935603
+          ],
+          "rotation_xyzw": [
+            -0.0014839923681394186,
+            -0.0008831134094449437,
+            0.9999985089366336,
+            1.3664201799610412e-06
+          ]
+        },
+        {
+          "id": "grasper.right.xpos_rail",
+          "type": "oriented_box",
+          "center_m": [
+            0.0016516195572095352,
+            0.0005996920688412462,
+            0.012783106280494637
+          ],
+          "size_m": [
+            0.0011287102556341337,
+            0.0008768684389767387,
+            0.01824462115933928
+          ],
+          "rotation_xyzw": [
+            0.00033669105558959626,
+            -0.003144758328103833,
+            -0.999994989973203,
+            0.0001310064294305892
+          ]
+        },
+        {
+          "id": "grasper.right.nose",
+          "type": "oriented_box",
+          "center_m": [
+            5.110220334736451e-05,
+            0.0006147559932722433,
+            0.022048120970813066
+          ],
+          "size_m": [
+            0.002939288250823219,
+            0.0006202092884001932,
+            0.0016916607924761168
+          ],
+          "rotation_xyzw": [
+            -0.017526582562200136,
+            -0.0003973140236520407,
+            -0.9998458185214397,
+            0.0010001152180774333
+          ]
+        },
+        {
+          "id": "grasper.right.heel_and_tang",
+          "type": "oriented_box",
+          "center_m": [
+            0.0004715462879492897,
+            0.0008912780372462111,
+            0.002124291952641964
+          ],
+          "size_m": [
+            0.0012332408203891705,
+            0.0007428618802288943,
+            0.005754940974595697
+          ],
+          "rotation_xyzw": [
+            -0.04904186333099818,
+            -0.003424581077631953,
+            0.9987141678331257,
+            0.012376544544158572
+          ]
+        },
+        {
+          "id": "grasper.right.pin_lug",
+          "type": "oriented_box",
+          "center_m": [
+            0.0006509287895372286,
+            -0.0007074510850900155,
+            0.0001351811900990138
+          ],
+          "size_m": [
+            0.0011804918321373702,
+            0.0003884787142665657,
+            0.0030080826366835098
+          ],
+          "rotation_xyzw": [
+            0.0034370296261204995,
+            0.001088807439786808,
+            -0.9999931813342594,
+            0.000799131212642008
+          ]
+        }
+      ],
+      "validation": {
+        "proxy_to_visual_excess": {
+          "observed_lower_witness_mm": 0.19748250970903208,
+          "numerical_lower_bound_mm": 0.19748230970903208,
+          "numerical_upper_bound_mm": 0.19788165170968766,
+          "witness_jaw_local_mm": [
+            -0.14748251097213833,
+            1.2768113404386288,
+            2.218317418499062
+          ],
+          "cells_checked": 4975,
+          "tolerance_mm": 0.0004,
+          "method": "signed-distance Lipschitz and convex triangle vertex upper bounds on a binary partition of all five solid OBBs"
+        },
+        "visual_to_proxy_underreach": {
+          "observed_lower_witness_mm": 0.779763016484765,
+          "numerical_lower_bound_mm": 0.779762816484765,
+          "numerical_upper_bound_mm": 0.7801409257136308,
+          "witness_jaw_local_mm": [
+            1.2499999720603228,
+            0.2678624738905455,
+            -1.4321839341379239
+          ],
+          "cells_checked": 1365,
+          "tolerance_mm": 0.0004,
+          "method": "convex bounds on clipped visual cells; witnesses from frozen boundary polygons AND contained cell corners; target is the whole union"
+        },
+        "both_directions_within_0p2_mm": false,
+        "excess_within_0p2_mm": true,
+        "underreach_within_0p2_mm": false,
+        "independent_witness_crosscheck": {
+          "excess_point_to_mesh_boundary_mm": 0.19748250970903208,
+          "excess_point_winding_number": 0.0,
+          "excess_point_to_proxy_mm": 0.0,
+          "miss_point_to_mesh_boundary_mm": 2.2887833992611187e-16,
+          "miss_point_winding_number": 0.0052334729804024245,
+          "miss_point_to_proxy_mm": 0.7797630164847651
+        },
+        "rigid_motion_spot_checks": [
+          {
+            "x_deg": 0.0,
+            "excess_witness_mm": 0.19748250970903208,
+            "underreach_witness_mm": 0.7797630164847568
+          },
+          {
+            "x_deg": -6.25,
+            "excess_witness_mm": 0.19748250970903208,
+            "underreach_witness_mm": 0.7797630164847771
+          },
+          {
+            "x_deg": -12.5,
+            "excess_witness_mm": 0.19748250970903208,
+            "underreach_witness_mm": 0.7797630164847562
+          },
+          {
+            "x_deg": -18.75,
+            "excess_witness_mm": 0.19748250970903208,
+            "underreach_witness_mm": 0.7797630164847659
+          },
+          {
+            "x_deg": -25.0,
+            "excess_witness_mm": 0.19748250970903208,
+            "underreach_witness_mm": 0.7797630164847473
+          }
+        ],
+        "fenestration": {
+          "projection": "XZ shadow; parallel through-rays along local Y, entire solid and all 5 boxes including overlaps",
+          "visual_open_area_mm2": 32.30261192069001,
+          "blocked_area_mm2": 0.0,
+          "remaining_open_area_mm2": 32.30261192068999,
+          "fraction_open": 0.9999999999999993,
+          "visual_window_bounds_xz_mm": [
+            -1.075000036507845,
+            5.6500001810491085,
+            1.075000036507845,
+            21.150000393390656
+          ],
+          "connected_open_components": 1,
+          "clear_test_rectangle_bounds_xz_mm": [
+            -0.95,
+            7.0,
+            0.95,
+            19.8
+          ],
+          "clear_test_rectangle_area_mm2": 24.32,
+          "rectangle_to_visual_shadow_mm": 0.12500003650784497,
+          "rectangle_to_proxy_shadow_mm": 0.13241758176169566,
+          "projection_area_roundoff_mm2": 1e-08
+        }
+      },
+      "fit_seed_variant": 2,
+      "prior_convex_segment_seeds": [
+        {
+          "id": "px_right_rail_xneg",
+          "prior_hull_bounds_in_node_mm": [
+            [
+              -2.2,
+              0.0,
+              5.2
+            ],
+            [
+              -1.17,
+              1.2149999999999999,
+              21.6
+            ]
+          ]
+        },
+        {
+          "id": "px_right_rail_xpos",
+          "prior_hull_bounds_in_node_mm": [
+            [
+              1.17,
+              0.0,
+              5.2
+            ],
+            [
+              2.2,
+              1.2149999999999999,
+              21.6
+            ]
+          ]
+        },
+        {
+          "id": "px_right_heel",
+          "prior_hull_bounds_in_node_mm": [
+            [
+              -2.2,
+              0.0,
+              2.8
+            ],
+            [
+              2.2,
+              1.2149999999999999,
+              5.2
+            ]
+          ]
+        },
+        {
+          "id": "px_right_nose",
+          "prior_hull_bounds_in_node_mm": [
+            [
+              -2.0607613000000002,
+              0.0,
+              21.6
+            ],
+            [
+              2.0607613000000002,
+              1.2149999999999999,
+              23.099999999999998
+            ]
+          ]
+        },
+        {
+          "id": "px_right_neck",
+          "prior_hull_bounds_in_node_mm": [
+            [
+              0.15,
+              0.17,
+              1.0
+            ],
+            [
+              1.15,
+              0.95,
+              2.8
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

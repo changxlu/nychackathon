@@ -1,0 +1,19 @@
+{
+  "tools": 4,
+  "capsules": 11,
+  "vertices_at_poses": 60648,
+  "confirmed_exterior_witnesses": 24,
+  "random_volume_samples": 2640,
+  "largest_random_sample_mm": 2.3697772505914494,
+  "pass": true,
+  "note": "Tests reproduce failed geometric gates; true does NOT accept proxies for contact."
+}
+PASS: 45015 interior/exterior analytic solid-union distances; analytic cube/capsule true 1.4142135624 in [1.4142135624, 1.4380002942] mm; 432 cover cells.
+
+All four canonical visuals cold-produced from pinned Git sources/verified frozen LFS bytes, then hashed. A fresh full fit regenerated identical JSON on this environment with OPENBLAS_NUM_THREADS=1 and OMP_NUM_THREADS=1. Runtime disabled for all 11 candidates. Output SHA-256:
+a82d0ce6797201fece4e20eade42ade729121fad253dbb39a8fac0ffc4199f1d  clip_applier.json
+1cde5264f76fdefe45edab9973098d7a9fa84f69cf298f5501fa6542f37436f3  grasper.json
+29a8ba872e2babf61127d0e0ea6d5071aa4b971fc8682d61a62c7504f1d54970  hook.json
+3195f8c8c61ceebb90ef4aa3905bdd7820de797246a1c2fb11231fce0a2dbb6d  scissors.json
+
+Additional named-only shaft upper/lower bracket: see straight-shaft-check.txt (not additional runtime capsules).

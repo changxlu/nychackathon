@@ -1,0 +1,479 @@
+{
+  "schema_version": 1,
+  "tool": "scissors",
+  "tool_ids": [
+    "scissors"
+  ],
+  "status": "REVIEW_ONLY_TARGET_NOT_MET",
+  "production_contact_data": false,
+  "runtime_enabled": false,
+  "coordinate_system": "Moving visual jaw node LOCAL; right-handed glTF, +Y up; meters unless suffixed _mm. Centers relative to hinge; no root/tip/Unity offset. size_m = full local box dimensions XYZ; rotation_xyzw rotates box-local axes into jaw-local space. Union all five closed boxes per jaw, overlapping solids allowed.",
+  "metric": "Directed Euclidean distance between two closed SOLIDS: excess=max(p in P) d(p,V), miss=max(v in V) d(v,P). Facial, edge, window, bore, interior and seam regions included. Values in mm. Numerical bounds guarded in float64; not exact arithmetic. No force, skin, tolerance inflation, activation rules or anatomy included.",
+  "motion": "For every authored travel angle the same rigid transform acts on both solid sets; distance to a closed set and both maxima are invariant. Conditions: parent to this exact node with no second hinge offset, no nonuniform scale, skin or tissue deformation. Five pose checks corroborate, not the basis of the continuum bound.",
+  "target_each_direction_mm": 0.2,
+  "comparison_tolerance_mm": 0.0004,
+  "visual_lock": {
+    "full_visual_sha256": "cb07db253de5092560ab8da08990a166f0a64d0ca382c1f09224e939a725f6c1",
+    "full_visual_size_bytes": 168588,
+    "selected_visual": "assets/instruments/scissors/scissors.glb",
+    "canonical_selector_commit": "759708f4aec2a2b7e97b97acbeb28f33fddf5df2",
+    "pinned_main_commit": "30998c5f49e178a15769e6450f820dfae67d45d1",
+    "input_blobs": {
+      "assets/instruments/scissors/source/build.py": {
+        "commit": "759708f4aec2a2b7e97b97acbeb28f33fddf5df2",
+        "git_blob": "e915a296427bee116098ff0b63ca077299f5a994",
+        "sha256": "447be953c9cae600277e2c023258ff72a3ff0ba676303afa99d4c56ee64a77db"
+      },
+      "assets/instruments/scissors/source/meshlib.py": {
+        "commit": "759708f4aec2a2b7e97b97acbeb28f33fddf5df2",
+        "git_blob": "55f064e2f77d992527958c9d87b57020862c9597",
+        "sha256": "00e340e8be0cec2e285878aee174ec52cb62c75a188028bc7bcc5af3091c5b5b"
+      },
+      "assets/instruments/optional-visuals/laparoscopic-instrument-finishes-v1.zip": {
+        "commit": "30998c5f49e178a15769e6450f820dfae67d45d1",
+        "git_blob": "0a8df06cb071f553f00ab1e4fd06de2b64aa2583",
+        "sha256": "63baf56ec3fa0006cc2aeda3c01debf844698830dd73d28e3f08801ee4c17fc2"
+      },
+      "assets/instruments/scissors/companion/proxy_spec.json": {
+        "commit": "759708f4aec2a2b7e97b97acbeb28f33fddf5df2",
+        "git_blob": "a4f33df821298eb669e493119fc851bf9a9af946",
+        "sha256": "08e88006c6748df46c5316905353a3de3587159107c42da4f9be2e3b43d5de2a"
+      },
+      "assets/instruments/scissors/frames.json": {
+        "commit": "759708f4aec2a2b7e97b97acbeb28f33fddf5df2",
+        "git_blob": "7395a1c966ff9f8cbb42d5b849541b916a81f37c",
+        "sha256": "b3371c840fe62e5db7a861060daee015da34c8ada5f579b0c9d6d41bfaa82e74"
+      },
+      "assets/instruments/scissors/tool.json": {
+        "commit": "759708f4aec2a2b7e97b97acbeb28f33fddf5df2",
+        "git_blob": "9ba750d4897000c0a813786c642075f799069d66",
+        "sha256": "3b5c2badb79256bd04d1a1cbaaf940ae0dbf712c723fe3b363076d167cbae281"
+      }
+    },
+    "resolution": "Rebuilt pinned full visual, not original #139, not LOD. Visual and prior convex GLB digests verified."
+  },
+  "jaws": [
+    {
+      "node": "scissors_jaw_left",
+      "node_path": "scissors_root/scissors_jaw_left",
+      "root_from_node_rest_translation_m": [
+        0,
+        0,
+        0.33
+      ],
+      "motion_about_local_x_deg": [
+        0,
+        -22
+      ],
+      "rest_pose": "closed",
+      "visual_welded_vertices": 258,
+      "visual_triangles": 516,
+      "visual_bounds_in_node_mm": [
+        [
+          0.029999999242136255,
+          -2.1466000471264124,
+          -1.5385299921035767
+        ],
+        [
+          0.8699999889358878,
+          1.5379800461232662,
+          23.19999970495701
+        ]
+      ],
+      "visual_solid_volume_mm3": 26.964645593665935,
+      "watertight_positive_consistently_oriented_single_body": true,
+      "genus": 1,
+      "boxes": [
+        {
+          "id": "scissors.left.working_proximal",
+          "type": "oriented_box",
+          "center_m": [
+            0.000405151161741608,
+            0.0006072308660117312,
+            0.003847238798374439
+          ],
+          "size_m": [
+            0.0006696066840361788,
+            0.001505487015728934,
+            0.006602815888326618
+          ],
+          "rotation_xyzw": [
+            -0.018466096499119258,
+            -0.001645891377893386,
+            -0.018365748410721555,
+            0.9996594388125246
+          ]
+        },
+        {
+          "id": "scissors.left.working_middle",
+          "type": "oriented_box",
+          "center_m": [
+            0.0003570534838338107,
+            0.00023587202567336768,
+            0.011278421802450115
+          ],
+          "size_m": [
+            0.0006895631310521439,
+            0.0011995932192903147,
+            0.010195892663810163
+          ],
+          "rotation_xyzw": [
+            0.04392182707994175,
+            0.008962387888657036,
+            0.0005190088618274083,
+            0.9989946342894411
+          ]
+        },
+        {
+          "id": "scissors.left.working_distal",
+          "type": "oriented_box",
+          "center_m": [
+            0.0004504510460984602,
+            -0.0009790981009534568,
+            0.018866101268832567
+          ],
+          "size_m": [
+            0.0008359300868765343,
+            0.0007625734650584484,
+            0.008521689450979926
+          ],
+          "rotation_xyzw": [
+            0.11697756927652746,
+            0.0,
+            0.0,
+            0.9931345569892105
+          ]
+        },
+        {
+          "id": "scissors.left.upper_lug",
+          "type": "oriented_box",
+          "center_m": [
+            0.00045096659246791806,
+            0.0006037046999533863,
+            -0.00067516119653907
+          ],
+          "size_m": [
+            0.0008424672979701687,
+            0.0006822309430494391,
+            0.002335471947070739
+          ],
+          "rotation_xyzw": [
+            -0.4257756890300467,
+            -0.00036479196511273463,
+            0.0001685215411030008,
+            0.9048286584532463
+          ]
+        },
+        {
+          "id": "scissors.left.lower_lug",
+          "type": "oriented_box",
+          "center_m": [
+            0.0005025510862794279,
+            -0.0009056588974762652,
+            0.00014903141408510872
+          ],
+          "size_m": [
+            0.0007407331403601782,
+            0.0007049703175568809,
+            0.002327568028396582
+          ],
+          "rotation_xyzw": [
+            -0.07494364394272032,
+            0.0009982097653115894,
+            -2.6988875511765414e-05,
+            0.9971872708180002
+          ]
+        }
+      ],
+      "validation": {
+        "proxy_to_visual_excess": {
+          "observed_lower_witness_mm": 0.1962188722803392,
+          "numerical_lower_bound_mm": 0.1962186722803392,
+          "numerical_upper_bound_mm": 0.19661527835544082,
+          "witness_jaw_local_mm": [
+            0.7128377648806192,
+            -0.4148305974766144,
+            11.834189926574355
+          ],
+          "cells_checked": 5883,
+          "tolerance_mm": 0.0004,
+          "method": "signed-distance Lipschitz and convex triangle vertex upper bounds on a binary partition of all five solid OBBs"
+        },
+        "visual_to_proxy_underreach": {
+          "observed_lower_witness_mm": 0.3056898988587432,
+          "numerical_lower_bound_mm": 0.3056896988587432,
+          "numerical_upper_bound_mm": 0.30607748541385843,
+          "witness_jaw_local_mm": [
+            0.8699999889358878,
+            0.7142507603279913,
+            0.2560099581501163
+          ],
+          "cells_checked": 917,
+          "tolerance_mm": 0.0004,
+          "method": "convex bounds on clipped visual cells; witnesses from frozen boundary polygons AND contained cell corners; target is the whole union"
+        },
+        "both_directions_within_0p2_mm": false,
+        "excess_within_0p2_mm": true,
+        "underreach_within_0p2_mm": false,
+        "independent_witness_crosscheck": {
+          "excess_point_to_mesh_boundary_mm": 0.19621887228033924,
+          "excess_point_winding_number": -3.8873446106776316e-16,
+          "excess_point_to_proxy_mm": 3.1401849173675503e-16,
+          "miss_point_to_mesh_boundary_mm": 1.2412670766236366e-16,
+          "miss_point_winding_number": 0.003575913726457946,
+          "miss_point_to_proxy_mm": 0.3056898988587418
+        },
+        "rigid_motion_spot_checks": [
+          {
+            "x_deg": 0.0,
+            "excess_witness_mm": 0.19621887228034032,
+            "underreach_witness_mm": 0.3056898988587651
+          },
+          {
+            "x_deg": -5.5,
+            "excess_witness_mm": 0.19621887228033924,
+            "underreach_witness_mm": 0.3056898988587543
+          },
+          {
+            "x_deg": -11.0,
+            "excess_witness_mm": 0.19621887228033863,
+            "underreach_witness_mm": 0.30568989885875975
+          },
+          {
+            "x_deg": -16.5,
+            "excess_witness_mm": 0.19621887228034,
+            "underreach_witness_mm": 0.3056898988587736
+          },
+          {
+            "x_deg": -22.0,
+            "excess_witness_mm": 0.1962188722803482,
+            "underreach_witness_mm": 0.3056898988587403
+          }
+        ]
+      },
+      "fit_seed_variant": 1,
+      "prior_convex_segment_seeds": [
+        {
+          "id": "scissors_proxy_left_heel"
+        },
+        {
+          "id": "scissors_proxy_left_working"
+        },
+        {
+          "id": "scissors_proxy_left_end"
+        }
+      ]
+    },
+    {
+      "node": "scissors_jaw_right",
+      "node_path": "scissors_root/scissors_jaw_right",
+      "root_from_node_rest_translation_m": [
+        0,
+        0,
+        0.33
+      ],
+      "motion_about_local_x_deg": [
+        0,
+        22
+      ],
+      "rest_pose": "closed",
+      "visual_welded_vertices": 248,
+      "visual_triangles": 496,
+      "visual_bounds_in_node_mm": [
+        [
+          -0.8699999889358878,
+          -2.302230102941394,
+          -1.5390700427815318
+        ],
+        [
+          -0.029999999242136255,
+          1.5397099778056145,
+          23.134533315896988
+        ]
+      ],
+      "visual_solid_volume_mm3": 28.7872328611011,
+      "watertight_positive_consistently_oriented_single_body": true,
+      "genus": 1,
+      "boxes": [
+        {
+          "id": "scissors.right.working_proximal",
+          "type": "oriented_box",
+          "center_m": [
+            -0.000281774610357205,
+            -0.000392704383674794,
+            0.007439152399151811
+          ],
+          "size_m": [
+            0.0006693659993376793,
+            0.000881259382083055,
+            0.013459487584693633
+          ],
+          "rotation_xyzw": [
+            0.03268831774064767,
+            -2.4860241551045044e-05,
+            -8.130741567792904e-07,
+            0.9994655938373236
+          ]
+        },
+        {
+          "id": "scissors.right.working_distal",
+          "type": "oriented_box",
+          "center_m": [
+            -0.0003797370839912202,
+            -0.0014643765354174633,
+            0.018724307662572114
+          ],
+          "size_m": [
+            0.0008432798984495901,
+            0.0006155812586701591,
+            0.0088141493048255
+          ],
+          "rotation_xyzw": [
+            0.07872371801379148,
+            -0.013830908731481859,
+            -0.0008876330475496699,
+            0.9968001275548269
+          ]
+        },
+        {
+          "id": "scissors.right.upper_lug_and_spine",
+          "type": "oriented_box",
+          "center_m": [
+            -0.00039047538476294806,
+            0.0008313929458920043,
+            0.0005969669321173909
+          ],
+          "size_m": [
+            0.0007866224120505439,
+            0.000687104107803995,
+            0.0021109628441914937
+          ],
+          "rotation_xyzw": [
+            0.30263579158974324,
+            0.002100524779477751,
+            0.013025662575347749,
+            0.9530149513827018
+          ]
+        },
+        {
+          "id": "scissors.right.lower_lug_and_spine",
+          "type": "oriented_box",
+          "center_m": [
+            -0.00040946446158904277,
+            -0.001410533839617835,
+            0.010125479362560683
+          ],
+          "size_m": [
+            0.0008848108193833568,
+            0.0008799839979936259,
+            0.021923998373993604
+          ],
+          "rotation_xyzw": [
+            0.019921591268031304,
+            0.001793937929815192,
+            0.001100948762488576,
+            0.9997993298156765
+          ]
+        },
+        {
+          "id": "scissors.right.rear_lug",
+          "type": "oriented_box",
+          "center_m": [
+            -0.0004499361000151773,
+            0.00019145598462730833,
+            -0.0009300681371786967
+          ],
+          "size_m": [
+            0.0008390313341634443,
+            0.002209316419117278,
+            0.0007682638232672792
+          ],
+          "rotation_xyzw": [
+            0.10163930993768089,
+            0.00018998782831905231,
+            0.00034698578805807676,
+            0.9948212372988828
+          ]
+        }
+      ],
+      "validation": {
+        "proxy_to_visual_excess": {
+          "observed_lower_witness_mm": 0.1945240507630531,
+          "numerical_lower_bound_mm": 0.1945238507630531,
+          "numerical_upper_bound_mm": 0.19492293683966716,
+          "witness_jaw_local_mm": [
+            -0.6158422270857795,
+            0.4257659078651529,
+            1.6800942424035386
+          ],
+          "cells_checked": 6281,
+          "tolerance_mm": 0.0004,
+          "method": "signed-distance Lipschitz and convex triangle vertex upper bounds on a binary partition of all five solid OBBs"
+        },
+        "visual_to_proxy_underreach": {
+          "observed_lower_witness_mm": 0.25456282800769403,
+          "numerical_lower_bound_mm": 0.254562628007694,
+          "numerical_upper_bound_mm": 0.25489027258245794,
+          "witness_jaw_local_mm": [
+            -0.8699999889358878,
+            -0.8427430996107432,
+            14.180111589169542
+          ],
+          "cells_checked": 549,
+          "tolerance_mm": 0.0004,
+          "method": "convex bounds on clipped visual cells; witnesses from frozen boundary polygons AND contained cell corners; target is the whole union"
+        },
+        "both_directions_within_0p2_mm": false,
+        "excess_within_0p2_mm": true,
+        "underreach_within_0p2_mm": false,
+        "independent_witness_crosscheck": {
+          "excess_point_to_mesh_boundary_mm": 0.19452405076305304,
+          "excess_point_winding_number": 7.067899292141149e-17,
+          "excess_point_to_proxy_mm": 8.95090418262362e-16,
+          "miss_point_to_mesh_boundary_mm": 0.0,
+          "miss_point_winding_number": 0.9999999999999988,
+          "miss_point_to_proxy_mm": 0.25456282800769375
+        },
+        "rigid_motion_spot_checks": [
+          {
+            "x_deg": 0.0,
+            "excess_witness_mm": 0.19452405076305254,
+            "underreach_witness_mm": 0.2545628280076957
+          },
+          {
+            "x_deg": 5.5,
+            "excess_witness_mm": 0.194524050763053,
+            "underreach_witness_mm": 0.254562828007694
+          },
+          {
+            "x_deg": 11.0,
+            "excess_witness_mm": 0.19452405076304985,
+            "underreach_witness_mm": 0.25456282800769187
+          },
+          {
+            "x_deg": 16.5,
+            "excess_witness_mm": 0.19452405076304818,
+            "underreach_witness_mm": 0.25456282800769797
+          },
+          {
+            "x_deg": 22.0,
+            "excess_witness_mm": 0.19452405076305337,
+            "underreach_witness_mm": 0.25456282800769453
+          }
+        ]
+      },
+      "fit_seed_variant": 4,
+      "prior_convex_segment_seeds": [
+        {
+          "id": "scissors_proxy_right_heel"
+        },
+        {
+          "id": "scissors_proxy_right_working"
+        },
+        {
+          "id": "scissors_proxy_right_end"
+        }
+      ]
+    }
+  ]
+}

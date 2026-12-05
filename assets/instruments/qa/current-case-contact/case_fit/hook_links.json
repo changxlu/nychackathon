@@ -1,0 +1,3523 @@
+{
+ "main_commit": "69cc63df7d9c3062cb56e4356f3798248b5ec2ac",
+ "canonical_hook_sha256": "7b47ea4c072eca259ae7d6bf1fef5c3a02a370ef9d04b8638804702bb410ee85",
+ "active_rim_root_mm": [
+  0.0,
+  -1.9,
+  353.2
+ ],
+ "eligible_patch_reference_error_mm": 2.718e-07,
+ "station_interpolation": "piecewise linear between adjacent same-face active rim positions; fixed rotation per complete six-station chain",
+ "station_sequence_is_independent_of_original_selected_endpoint_frames": true,
+ "clearance_scope": "all triangles of hook incl handle, shaft, neck and electrode vs actual five criticals; separate 120 mm axial entry; no cross-face transfer",
+ "length_unit": "mm",
+ "clearance_numeric_guard_mm": 1e-05,
+ "bracket_goal_mm": 0.025,
+ "clearance_queries_method": "endpoint Lipschitz cones; all triangle points translate by the chord length per unit t",
+ "entry_retreat_mm": 120.0,
+ "other_critical_link_rows": 100,
+ "extra_entry_structure_rows": 20,
+ "independent_checked_witnesses": 120,
+ "max_independent_gap_difference_mm": 0.0,
+ "raw_anatomy_in_output": false,
+ "frozen_endpoint_artifacts": {
+  "TARGETS.md": "18150eb41cf7b899301c65f0e11440a492299c217744c523032c7e29a53f0a2b",
+  "blocked_grid.json": "4c75d99257611dc0ac547c36c17e80fe1aa4c540b9ad941476edfb74c1636ae0",
+  "independent_checks.json": "74ff82f715769693478937e62b91a96a3a851cace42191c93990bd23b0482279",
+  "orientation_search.csv": "b63cade7c3e964cae0523709e1a41f0418ce283fffe21194ad65c9d1d46358a5",
+  "per_structure.csv": "9128e991bdda2bc24168bf072db49b523b9b1b1fff3c20e950c651fc40de212b",
+  "results.json": "73d09016cef1205719571de83c00ca476293eda1dcf490d09e09d6ee27eead46"
+ },
+ "input_receipt": {
+  "e1c856726d9413df1dada0e4bc88343ac898a79a:assets/instruments/hook/frames.json": {
+   "git_blob": "b2fe811b77819a028556fff477e84c4ee44bfad2",
+   "sha256": "d8aded02958861fef344a0e0663e1f33422b8b4ad5c7a8cef3234ec6e8793123"
+  },
+  "759708f4aec2a2b7e97b97acbeb28f33fddf5df2:assets/instruments/qa/loader-pickup/action-frame-merge.json": {
+   "git_blob": "a8f077b31fa13ac97a654a803709ab1b2ab69c64",
+   "sha256": "f9ef2c2707580104f1d3a555a1056cb091120c67261a0e215d01e27dfcae358f"
+  },
+  "visual/hook": {
+   "sha256": "7b47ea4c072eca259ae7d6bf1fef5c3a02a370ef9d04b8638804702bb410ee85",
+   "bytes": 166924
+  },
+  "e1c856726d9413df1dada0e4bc88343ac898a79a:assets/instruments/hook/companion/hook_contact_reference.json": {
+   "git_blob": "f8b64bb34673fb676f6d220fb0f0673fb690bd4c",
+   "sha256": "31c8630cd0db7644e4d02494d4cb3991b1a7829c7ad80742c11480814c7e8861"
+  },
+  "69cc63df7d9c3062cb56e4356f3798248b5ec2ac:assets/case_001/manifest.json": {
+   "git_blob": "cf52602edae0d7a33a2787674db6bdb9c24914f5",
+   "sha256": "2dbf985797cf08cee37464d8ee14de8f98264c432aaea896a42644a4d8989179"
+  },
+  "69cc63df7d9c3062cb56e4356f3798248b5ec2ac:assets/case_001/cystic_duct.glb": {
+   "git_blob": "a544d035d25ace09e6291f8adf5060a67b209913",
+   "sha256": "88038b5b9c273ed3cace5d8e147b469ec7cfb72112808740eeedb46c2eaf9bb1",
+   "payload_sha256": "36479dae814417fbedf607418347c7f4fc800fda7b714d59483b92e09f8aad63",
+   "payload_bytes": 15480,
+   "triangles": 600,
+   "components": 1,
+   "watertight": true
+  },
+  "69cc63df7d9c3062cb56e4356f3798248b5ec2ac:assets/case_001/cystic_artery.glb": {
+   "git_blob": "8d33fe8c9645793d0ecf52e62a271c34287a311f",
+   "sha256": "f01be435fafdaae882ae3dbf3992cfb5f58427f661614dab49ecef82e1603010",
+   "payload_sha256": "e4722bc9fd0d458561eb952d56895e49319be055eb2e68945cde494eafc28b41",
+   "payload_bytes": 15480,
+   "triangles": 600,
+   "components": 1,
+   "watertight": true
+  },
+  "69cc63df7d9c3062cb56e4356f3798248b5ec2ac:assets/case_001/common_bile_duct.glb": {
+   "git_blob": "fdcbdcb39fcaef53cf6c215bfc9ab86c2ef5aa2e",
+   "sha256": "872263bce7651ce255ea62d8db0b7c30f96066b0f50e2957e212723579df182e",
+   "payload_sha256": "ae7a1a50f307572fec1fcb48a03abbd1902423efd8e54d86dfaaab84ccc9ebbf",
+   "payload_bytes": 15476,
+   "triangles": 600,
+   "components": 1,
+   "watertight": true
+  },
+  "69cc63df7d9c3062cb56e4356f3798248b5ec2ac:assets/case_001/common_hepatic_duct.glb": {
+   "git_blob": "69088b7dd5bda45a653e8baa1846e861a7f5050f",
+   "sha256": "20d3ef8ed236147aacf8518b9c0b9e4cf72238839679d7548739b83ca218fb53",
+   "payload_sha256": "e12ecdfd6d7687cff1b7b55fa0cf5883eb2f5bbfeb66a125c895bafb07ae4228",
+   "payload_bytes": 15472,
+   "triangles": 600,
+   "components": 1,
+   "watertight": true
+  },
+  "69cc63df7d9c3062cb56e4356f3798248b5ec2ac:assets/case_001/right_hepatic_artery.glb": {
+   "git_blob": "b16251b79c297c79e0098bf1cfb8a8f8649965a8",
+   "sha256": "1903770ed56a4778e4afe7f952f2593004958c7645a66daee905b69ffe807a8b",
+   "payload_sha256": "084ca2d57edb9c21b544d54cc540e4c18a0cec2dc39b20b66b62f1d7af7780a9",
+   "payload_bytes": 15480,
+   "triangles": 600,
+   "components": 1,
+   "watertight": true
+  },
+  "69cc63df7d9c3062cb56e4356f3798248b5ec2ac:assets/case_001/hepatocystic_fat.glb": {
+   "git_blob": "d3cee3bc1963f900336792c2816efb1c3dc8fb0c",
+   "sha256": "b93764750db1a90dc59988f8b7334458426935217d27a4712c89f2836e6d8118",
+   "payload_sha256": "9fd3dadfcb80e3eff36c286a0d2a0050901033ec1c75e020fea58becf7492518",
+   "payload_bytes": 12992,
+   "triangles": 498,
+   "components": 1,
+   "watertight": true
+  },
+  "69cc63df7d9c3062cb56e4356f3798248b5ec2ac:assets/case_001/step_targets.json": {
+   "git_blob": "2974b8c7ccc70b59a8d6e9086f03b6c03ad8aa43",
+   "sha256": "c9e6d192323250103cf17c5846619ed4387267c11a0a7a3315424dac4fb2b2ea"
+  },
+  "69cc63df7d9c3062cb56e4356f3798248b5ec2ac:assets/case_004/manifest.json": {
+   "git_blob": "c64d4e1316a77e9112a1b5af460a7aa390256b6c",
+   "sha256": "aed96b6a6e845a9796eecaebdd179a27451a23736c34bd4e76a44cb5cced8d10"
+  },
+  "69cc63df7d9c3062cb56e4356f3798248b5ec2ac:assets/case_004/cystic_duct.glb": {
+   "git_blob": "b7f102b0f6d0ed4bd62ce6815b2f49152ff2f6b6",
+   "sha256": "35379d5fe33171758e9be1c7ee337a9673d14d5446dc7e8a5e79bd8254242403",
+   "payload_sha256": "9cef7018ef1dbe9691c3aac66e9caaf2ceca94945080d56ea6dd8231241bdceb",
+   "payload_bytes": 15480,
+   "triangles": 600,
+   "components": 1,
+   "watertight": true
+  },
+  "69cc63df7d9c3062cb56e4356f3798248b5ec2ac:assets/case_004/cystic_artery.glb": {
+   "git_blob": "43baed32e5a5dbd4bf5fdf84843835c938c97b73",
+   "sha256": "e178129c099805741f569f6d00d4ee4f814a6cf8db15afd98aa2bac8fade34a0",
+   "payload_sha256": "45585cc122fa74eff2939f37e56ee2f3aeb82a710ef67acdbb4e24be3e60eca6",
+   "payload_bytes": 15476,
+   "triangles": 600,
+   "components": 1,
+   "watertight": true
+  },
+  "69cc63df7d9c3062cb56e4356f3798248b5ec2ac:assets/case_004/common_bile_duct.glb": {
+   "git_blob": "3d2828cc7e411c0ee0eb946e0874163f27dd2ca9",
+   "sha256": "423f841406e467512c13784c14521ee5430fff9ad8907d38b154be69284c713d",
+   "payload_sha256": "0b57114f52b14bdaf3e31698a6dcb96e92540193ea14a8bfccb5f78357ac1a1f",
+   "payload_bytes": 15484,
+   "triangles": 600,
+   "components": 1,
+   "watertight": true
+  },
+  "69cc63df7d9c3062cb56e4356f3798248b5ec2ac:assets/case_004/common_hepatic_duct.glb": {
+   "git_blob": "daafe8ce1d304b63e4c6b09849eae19023223f26",
+   "sha256": "20373391c9304a38290694157ffe3b262057efa6cd79cb2d327bbccecde78d6a",
+   "payload_sha256": "ea8bd9ab6b24a0fae920db28c9398cf33a725d72bd7b9cb2799c93dfa7d7b933",
+   "payload_bytes": 15484,
+   "triangles": 600,
+   "components": 1,
+   "watertight": true
+  },
+  "69cc63df7d9c3062cb56e4356f3798248b5ec2ac:assets/case_004/right_hepatic_artery.glb": {
+   "git_blob": "17e9f0382626e8c4380c0a2dbab95239e9e3d0a5",
+   "sha256": "07bcfa8c77b52a88a63152d9592e44a84f97a0e2a6ebceee6fc01d2294871f09",
+   "payload_sha256": "4856c77b0d7f5f0771f444cff09d3f0c7770049f80be7113b12f38c37a54b084",
+   "payload_bytes": 15480,
+   "triangles": 600,
+   "components": 1,
+   "watertight": true
+  },
+  "69cc63df7d9c3062cb56e4356f3798248b5ec2ac:assets/case_004/hepatocystic_fat.glb": {
+   "git_blob": "7e398389c8803485d67b33c208546e29e4e1e35a",
+   "sha256": "97dd6a3f717c24c5ce4173d5ffa2935194d3ce6a971cbf0269a1945e55e707d8",
+   "payload_sha256": "3404a9ceeee8874e2486fbcc183fd8be84f4b2aba26fa7a577dbb6e3b743f2bf",
+   "payload_bytes": 12828,
+   "triangles": 490,
+   "components": 1,
+   "watertight": true
+  },
+  "69cc63df7d9c3062cb56e4356f3798248b5ec2ac:assets/case_004/step_targets.json": {
+   "git_blob": "9139f77aed6db50bac1c39d60acb4621e578b68b",
+   "sha256": "f2927835947a7482eae0143bbb8b068aebd8c46b947504ba49e53177cafb10ce"
+  }
+ },
+ "chains": [
+  {
+   "case": "case_001",
+   "face": "front",
+   "status": "POSITIVE_CRITICAL_CLEARANCE_CHAIN",
+   "all_six_authored_rims_registered": true,
+   "active_rim_registration_tolerance_mm": 0.002,
+   "station_contact": [
+    {
+     "index": 0,
+     "s": 0.1,
+     "active_rim_signed_inside_mm": -0.0003024308,
+     "rim_registered": true,
+     "finite_patch_surface_gap_mm": 0.0,
+     "finite_patch_surface_intersection": true
+    },
+    {
+     "index": 1,
+     "s": 0.26,
+     "active_rim_signed_inside_mm": -5.06683e-05,
+     "rim_registered": true,
+     "finite_patch_surface_gap_mm": 0.0,
+     "finite_patch_surface_intersection": true
+    },
+    {
+     "index": 2,
+     "s": 0.42,
+     "active_rim_signed_inside_mm": -0.0003597243,
+     "rim_registered": true,
+     "finite_patch_surface_gap_mm": 0.0,
+     "finite_patch_surface_intersection": true
+    },
+    {
+     "index": 3,
+     "s": 0.58,
+     "active_rim_signed_inside_mm": 0.0003225374,
+     "rim_registered": true,
+     "finite_patch_surface_gap_mm": 0.0,
+     "finite_patch_surface_intersection": true
+    },
+    {
+     "index": 4,
+     "s": 0.74,
+     "active_rim_signed_inside_mm": -0.0001016193,
+     "rim_registered": true,
+     "finite_patch_surface_gap_mm": 0.0,
+     "finite_patch_surface_intersection": true
+    },
+    {
+     "index": 5,
+     "s": 0.9,
+     "active_rim_signed_inside_mm": 7.71296e-05,
+     "rim_registered": true,
+     "finite_patch_surface_gap_mm": 0.0,
+     "finite_patch_surface_intersection": true
+    }
+   ],
+   "continuous_therapeutic_contact_verified": false,
+   "selected_index": 34,
+   "tilt_deg": 70,
+   "azimuth_deg": 270,
+   "roll_deg": 180,
+   "insertion_direction": [
+    0.0027020241,
+    -0.782471773,
+    0.6226801936
+   ],
+   "axes_root_to_case_columns": [
+    [
+     -0.999968793,
+     0.0025084489,
+     0.0074913741
+    ],
+    [
+     -0.0074237502,
+     -0.6226810035,
+     -0.7824405765
+    ],
+    [
+     0.0027020241,
+     -0.782471773,
+     0.6226801936
+    ]
+   ],
+   "standby_axis_separation_mm": {
+    "common_bile_duct": 108.800837058,
+    "common_hepatic_duct": 104.006917681,
+    "cystic_artery": 109.4401459896,
+    "cystic_duct": 110.2055028655,
+    "right_hepatic_artery": 97.1560148809
+   },
+   "start_to_end_station_order": [
+    0.1,
+    0.26,
+    0.42,
+    0.58,
+    0.74,
+    0.9
+   ],
+   "min_chain_including_entry_lower_mm": 2.7811917677,
+   "segments": [
+    {
+     "kind": "entry",
+     "start_index": null,
+     "end_index": 0,
+     "s_start": null,
+     "s_end": 0.1,
+     "chord_length_mm": 120.0,
+     "critical": {
+      "common_bile_duct": {
+       "lower_mm": 26.3031641925,
+       "upper_mm": 26.3273401511,
+       "observed_mm": 26.3273301511,
+       "witness_t": 0.9455566406,
+       "component": "hook_electrode",
+       "queries": 113,
+       "intersection": false,
+       "independent_solid_gap_at_witness_mm": 26.3273301511
+      },
+      "common_hepatic_duct": {
+       "lower_mm": 16.1972932193,
+       "upper_mm": 16.2219246873,
+       "observed_mm": 16.2219146873,
+       "witness_t": 0.9013671875,
+       "component": "hook_electrode",
+       "queries": 87,
+       "intersection": false,
+       "independent_solid_gap_at_witness_mm": 16.2219146873
+      },
+      "cystic_artery": {
+       "lower_mm": 5.1546493478,
+       "upper_mm": 5.1792956493,
+       "observed_mm": 5.1792856493,
+       "witness_t": 0.9978027344,
+       "component": "hook_electrode",
+       "queries": 52,
+       "intersection": false,
+       "independent_solid_gap_at_witness_mm": 5.1792856493
+      },
+      "cystic_duct": {
+       "lower_mm": 3.3179071249,
+       "upper_mm": 3.3315210323,
+       "observed_mm": 3.3315110323,
+       "witness_t": 1.0,
+       "component": "hook_electrode",
+       "queries": 13,
+       "intersection": false,
+       "independent_solid_gap_at_witness_mm": 3.3315110323
+      },
+      "right_hepatic_artery": {
+       "lower_mm": 5.7637074606,
+       "upper_mm": 5.7885264642,
+       "observed_mm": 5.7885164642,
+       "witness_t": 0.8220214844,
+       "component": "hook_electrode",
+       "queries": 60,
+       "intersection": false,
+       "independent_solid_gap_at_witness_mm": 5.7885164642
+      }
+     }
+    },
+    {
+     "kind": "same_face_link",
+     "start_index": 0,
+     "end_index": 1,
+     "s_start": 0.1,
+     "s_end": 0.26,
+     "chord_length_mm": 3.2194056905,
+     "critical": {
+      "common_bile_duct": {
+       "lower_mm": 24.0603185021,
+       "upper_mm": 24.0730075818,
+       "observed_mm": 24.0729975818,
+       "witness_t": 1.0,
+       "component": "hook_neck",
+       "queries": 7,
+       "intersection": false,
+       "independent_solid_gap_at_witness_mm": 24.0729975818
+      },
+      "common_hepatic_duct": {
+       "lower_mm": 16.642958498,
+       "upper_mm": 16.6598812073,
+       "observed_mm": 16.6598712073,
+       "witness_t": 1.0,
+       "component": "hook_electrode",
+       "queries": 7,
+       "intersection": false,
+       "independent_solid_gap_at_witness_mm": 16.6598712073
+      },
+      "cystic_artery": {
+       "lower_mm": 5.1675101541,
+       "upper_mm": 5.1821918598,
+       "observed_mm": 5.1821818598,
+       "witness_t": 0.0,
+       "component": "hook_electrode",
+       "queries": 7,
+       "intersection": false,
+       "independent_solid_gap_at_witness_mm": 5.1821818598
+      },
+      "cystic_duct": {
+       "lower_mm": 2.7811917677,
+       "upper_mm": 2.8058924503,
+       "observed_mm": 2.8058824503,
+       "witness_t": 0.7578125,
+       "component": "hook_electrode",
+       "queries": 29,
+       "intersection": false,
+       "independent_solid_gap_at_witness_mm": 2.8058824503
+      },
+      "right_hepatic_artery": {
+       "lower_mm": 5.4514166002,
+       "upper_mm": 5.4741286332,
+       "observed_mm": 5.4741186332,
+       "witness_t": 1.0,
+       "component": "hook_neck",
+       "queries": 11,
+       "intersection": false,
+       "independent_solid_gap_at_witness_mm": 5.4741186332
+      }
+     },
+     "fat_wall_diagnostic": {
+      "samples": 162,
+      "max_spacing_mm": 0.0199963086,
+      "anchor_worst_abs_sample_mm": 0.0003024308,
+      "anchor_worst_abs_upper_continuous_mm": 0.0103105851,
+      "anchor_worst_sample_t": 0.0,
+      "anchor_signed_range_sample_mm": [
+       -0.0003024308,
+       -5.06683e-05
+      ],
+      "anchor_signed_positive_inside": true,
+      "active_patch_surface_intersection_samples": 162,
+      "active_patch_max_observed_gap_mm": 0.0,
+      "active_patch_max_gap_sample_t": null,
+      "active_patch_gap_upper_continuous_mm": 0.0100081543,
+      "continuous_contact_proved": false
+     }
+    },
+    {
+     "kind": "same_face_link",
+     "start_index": 1,
+     "end_index": 2,
+     "s_start": 0.26,
+     "s_end": 0.42,
+     "chord_length_mm": 3.8468119268,
+     "critical": {
+      "common_bile_duct": {
+       "lower_mm": 20.5376684136,
+       "upper_mm": 20.5592558204,
+       "observed_mm": 20.5592458204,
+       "witness_t": 1.0,
+       "component": "hook_electrode",
+       "queries": 5,
+       "intersection": false,
+       "independent_solid_gap_at_witness_mm": 20.5592458204
+      },
+      "common_hepatic_duct": {
+       "lower_mm": 13.664586692,
+       "upper_mm": 13.6790339449,
+       "observed_mm": 13.6790239449,
+       "witness_t": 1.0,
+       "component": "hook_electrode",
+       "queries": 7,
+       "intersection": false,
+       "independent_solid_gap_at_witness_mm": 13.6790239449
+      },
+      "cystic_artery": {
+       "lower_mm": 7.1156830569,
+       "upper_mm": 7.1321120002,
+       "observed_mm": 7.1321020002,
+       "witness_t": 0.0,
+       "component": "hook_electrode",
+       "queries": 9,
+       "intersection": false,
+       "independent_solid_gap_at_witness_mm": 7.1321020002
+      },
+      "cystic_duct": {
+       "lower_mm": 2.867834768,
+       "upper_mm": 2.8915360599,
+       "observed_mm": 2.8915260599,
+       "witness_t": 0.0,
+       "component": "hook_electrode",
+       "queries": 10,
+       "intersection": false,
+       "independent_solid_gap_at_witness_mm": 2.8915260599
+      },
+      "right_hepatic_artery": {
+       "lower_mm": 5.1763257587,
+       "upper_mm": 5.201177884,
+       "observed_mm": 5.201167884,
+       "witness_t": 0.578125,
+       "component": "hook_neck",
+       "queries": 51,
+       "intersection": false,
+       "independent_solid_gap_at_witness_mm": 5.201167884
+      }
+     },
+     "fat_wall_diagnostic": {
+      "samples": 194,
+      "max_spacing_mm": 0.019931668,
+      "anchor_worst_abs_sample_mm": 0.0003597243,
+      "anchor_worst_abs_upper_continuous_mm": 0.0103355583,
+      "anchor_worst_sample_t": 1.0,
+      "anchor_signed_range_sample_mm": [
+       -0.0003597243,
+       -5.06683e-05
+      ],
+      "anchor_signed_positive_inside": true,
+      "active_patch_surface_intersection_samples": 194,
+      "active_patch_max_observed_gap_mm": 0.0,
+      "active_patch_max_gap_sample_t": null,
+      "active_patch_gap_upper_continuous_mm": 0.009975834,
+      "continuous_contact_proved": false
+     }
+    },
+    {
+     "kind": "same_face_link",
+     "start_index": 2,
+     "end_index": 3,
+     "s_start": 0.42,
+     "s_end": 0.58,
+     "chord_length_mm": 4.0329176783,
+     "critical": {
+      "common_bile_duct": {
+       "lower_mm": 16.9092986548,
+       "upper_mm": 16.9242286731,
+       "observed_mm": 16.9242186731,
+       "witness_t": 1.0,
+       "component": "hook_electrode",
+       "queries": 6,
+       "intersection": false,
+       "independent_solid_gap_at_witness_mm": 16.9242186731
+      },
+      "common_hepatic_duct": {
+       "lower_mm": 10.6192878715,
+       "upper_mm": 10.6363027254,
+       "observed_mm": 10.6362927254,
+       "witness_t": 1.0,
+       "component": "hook_electrode",
+       "queries": 7,
+       "intersection": false,
+       "independent_solid_gap_at_witness_mm": 10.6362927254
+      },
+      "cystic_artery": {
+       "lower_mm": 7.9207226792,
+       "upper_mm": 7.9413846838,
+       "observed_mm": 7.9413746838,
+       "witness_t": 1.0,
+       "component": "hook_electrode",
+       "queries": 25,
+       "intersection": false,
+       "independent_solid_gap_at_witness_mm": 7.9413746838
+      },
+      "cystic_duct": {
+       "lower_mm": 4.6821401691,
+       "upper_mm": 4.701038679,
+       "observed_mm": 4.701028679,
+       "witness_t": 0.0,
+       "component": "hook_electrode",
+       "queries": 7,
+       "intersection": false,
+       "independent_solid_gap_at_witness_mm": 4.701028679
+      },
+      "right_hepatic_artery": {
+       "lower_mm": 5.2799441007,
+       "upper_mm": 5.301988472,
+       "observed_mm": 5.301978472,
+       "witness_t": 0.0,
+       "component": "hook_neck",
+       "queries": 23,
+       "intersection": false,
+       "independent_solid_gap_at_witness_mm": 5.301978472
+      }
+     },
+     "fat_wall_diagnostic": {
+      "samples": 203,
+      "max_spacing_mm": 0.019964939,
+      "anchor_worst_abs_sample_mm": 0.0544393613,
+      "anchor_worst_abs_upper_continuous_mm": 0.0644318308,
+      "anchor_worst_sample_t": 0.4405940594,
+      "anchor_signed_range_sample_mm": [
+       -0.0003597243,
+       0.0544393613
+      ],
+      "anchor_signed_positive_inside": true,
+      "active_patch_surface_intersection_samples": 203,
+      "active_patch_max_observed_gap_mm": 0.0,
+      "active_patch_max_gap_sample_t": null,
+      "active_patch_gap_upper_continuous_mm": 0.0099924695,
+      "continuous_contact_proved": false
+     }
+    },
+    {
+     "kind": "same_face_link",
+     "start_index": 3,
+     "end_index": 4,
+     "s_start": 0.58,
+     "s_end": 0.74,
+     "chord_length_mm": 3.973417295,
+     "critical": {
+      "common_bile_duct": {
+       "lower_mm": 13.4607936923,
+       "upper_mm": 13.4801772462,
+       "observed_mm": 13.4801672462,
+       "witness_t": 1.0,
+       "component": "hook_electrode",
+       "queries": 6,
+       "intersection": false,
+       "independent_solid_gap_at_witness_mm": 13.4801672462
+      },
+      "common_hepatic_duct": {
+       "lower_mm": 7.6982084531,
+       "upper_mm": 7.7161894567,
+       "observed_mm": 7.7161794567,
+       "witness_t": 1.0,
+       "component": "hook_electrode",
+       "queries": 7,
+       "intersection": false,
+       "independent_solid_gap_at_witness_mm": 7.7161794567
+      },
+      "cystic_artery": {
+       "lower_mm": 7.7500514862,
+       "upper_mm": 7.774122731,
+       "observed_mm": 7.774112731,
+       "witness_t": 0.4375,
+       "component": "hook_electrode",
+       "queries": 49,
+       "intersection": false,
+       "independent_solid_gap_at_witness_mm": 7.774112731
+      },
+      "cystic_duct": {
+       "lower_mm": 7.6513687586,
+       "upper_mm": 7.6736140904,
+       "observed_mm": 7.6736040904,
+       "witness_t": 0.0,
+       "component": "hook_electrode",
+       "queries": 8,
+       "intersection": false,
+       "independent_solid_gap_at_witness_mm": 7.6736040904
+      },
+      "right_hepatic_artery": {
+       "lower_mm": 6.2296885321,
+       "upper_mm": 6.2485794429,
+       "observed_mm": 6.2485694429,
+       "witness_t": 0.0,
+       "component": "hook_neck",
+       "queries": 9,
+       "intersection": false,
+       "independent_solid_gap_at_witness_mm": 6.2485694429
+      }
+     },
+     "fat_wall_diagnostic": {
+      "samples": 200,
+      "max_spacing_mm": 0.0199669211,
+      "anchor_worst_abs_sample_mm": 0.1173379547,
+      "anchor_worst_abs_upper_continuous_mm": 0.1273314152,
+      "anchor_worst_sample_t": 0.7638190955,
+      "anchor_signed_range_sample_mm": [
+       -0.0001016193,
+       0.1173379547
+      ],
+      "anchor_signed_positive_inside": true,
+      "active_patch_surface_intersection_samples": 200,
+      "active_patch_max_observed_gap_mm": 0.0,
+      "active_patch_max_gap_sample_t": null,
+      "active_patch_gap_upper_continuous_mm": 0.0099934605,
+      "continuous_contact_proved": false
+     }
+    },
+    {
+     "kind": "same_face_link",
+     "start_index": 4,
+     "end_index": 5,
+     "s_start": 0.74,
+     "s_end": 0.9,
+     "chord_length_mm": 3.9007637714,
+     "critical": {
+      "common_bile_duct": {
+       "lower_mm": 10.1970903385,
+       "upper_mm": 10.2192528615,
+       "observed_mm": 10.2192428615,
+       "witness_t": 1.0,
+       "component": "hook_electrode",
+       "queries": 6,
+       "intersection": false,
+       "independent_solid_gap_at_witness_mm": 10.2192428615
+      },
+      "common_hepatic_duct": {
+       "lower_mm": 4.6008967614,
+       "upper_mm": 4.614549761,
+       "observed_mm": 4.614539761,
+       "witness_t": 1.0,
+       "component": "hook_electrode",
+       "queries": 7,
+       "intersection": false,
+       "independent_solid_gap_at_witness_mm": 4.614539761
+      },
+      "cystic_artery": {
+       "lower_mm": 8.0451011567,
+       "upper_mm": 8.0600466686,
+       "observed_mm": 8.0600366686,
+       "witness_t": 0.0,
+       "component": "hook_electrode",
+       "queries": 13,
+       "intersection": false,
+       "independent_solid_gap_at_witness_mm": 8.0600366686
+      },
+      "cystic_duct": {
+       "lower_mm": 7.2704029167,
+       "upper_mm": 7.2901899144,
+       "observed_mm": 7.2901799144,
+       "witness_t": 1.0,
+       "component": "hook_electrode",
+       "queries": 8,
+       "intersection": false,
+       "independent_solid_gap_at_witness_mm": 7.2901799144
+      },
+      "right_hepatic_artery": {
+       "lower_mm": 7.1834112048,
+       "upper_mm": 7.2064072032,
+       "observed_mm": 7.2063972032,
+       "witness_t": 0.0,
+       "component": "hook_electrode",
+       "queries": 34,
+       "intersection": false,
+       "independent_solid_gap_at_witness_mm": 7.2063972032
+      }
+     },
+     "fat_wall_diagnostic": {
+      "samples": 197,
+      "max_spacing_mm": 0.019901856,
+      "anchor_worst_abs_sample_mm": 0.0001016193,
+      "anchor_worst_abs_upper_continuous_mm": 0.0100625473,
+      "anchor_worst_sample_t": 0.0,
+      "anchor_signed_range_sample_mm": [
+       -0.0001016193,
+       7.71296e-05
+      ],
+      "anchor_signed_positive_inside": true,
+      "active_patch_surface_intersection_samples": 197,
+      "active_patch_max_observed_gap_mm": 0.0,
+      "active_patch_max_gap_sample_t": null,
+      "active_patch_gap_upper_continuous_mm": 0.009960928,
+      "continuous_contact_proved": false
+     }
+    }
+   ],
+   "search": [
+    {
+     "index": 0,
+     "tilt_deg": 0,
+     "azimuth_deg": 0,
+     "roll_deg": 0,
+     "coarse_min_mm": 2.6537460113,
+     "disposition": "coarse_only"
+    },
+    {
+     "index": 1,
+     "tilt_deg": 0,
+     "azimuth_deg": 0,
+     "roll_deg": 90,
+     "coarse_min_mm": 1.6232013522,
+     "disposition": "coarse_only"
+    },
+    {
+     "index": 2,
+     "tilt_deg": 0,
+     "azimuth_deg": 0,
+     "roll_deg": 180,
+     "coarse_min_mm": 1.3203315308,
+     "disposition": "coarse_only"
+    },
+    {
+     "index": 3,
+     "tilt_deg": 0,
+     "azimuth_deg": 0,
+     "roll_deg": 270,
+     "coarse_min_mm": 2.6579359121,
+     "disposition": "coarse_only"
+    },
+    {
+     "index": 4,
+     "tilt_deg": 40,
+     "azimuth_deg": 0,
+     "roll_deg": 0,
+     "coarse_min_mm": 2.7313718803,
+     "disposition": "coarse_only"
+    },
+    {
+     "index": 5,
+     "tilt_deg": 40,
+     "azimuth_deg": 0,
+     "roll_deg": 90,
+     "coarse_min_mm": 2.7297383034,
+     "disposition": "coarse_only"
+    },
+    {
+     "index": 6,
+     "tilt_deg": 40,
+     "azimuth_deg": 0,
+     "roll_deg": 180,
+     "coarse_min_mm": 1.3491942708,
+     "disposition": "coarse_only"
+    },
+    {
+     "index": 7,
+     "tilt_deg": 40,
+     "azimuth_deg": 0,
+     "roll_deg": 270,
+     "coarse_min_mm": 1.4106586863,
+     "disposition": "coarse_only"
+    },
+    {
+     "index": 8,
+     "tilt_deg": 40,
+     "azimuth_deg": 90,
+     "roll_deg": 0,
+     "coarse_min_mm": 2.3268259876,
+     "disposition": "coarse_only"
+    },
+    {
+     "index": 9,
+     "tilt_deg": 40,
+     "azimuth_deg": 90,
+     "roll_deg": 90,
+     "coarse_min_mm": 1.1083969698,
+     "disposition": "coarse_only"
+    },
+    {
+     "index": 10,
+     "tilt_deg": 40,
+     "azimuth_deg": 90,
+     "roll_deg": 180,
+     "coarse_min_mm": 0.0,
+     "disposition": "sampled_intersection_or_unresolved"
+    },
+    {
+     "index": 11,
+     "tilt_deg": 40,
+     "azimuth_deg": 90,
+     "roll_deg": 270,
+     "coarse_min_mm": 2.3268259709,
+     "disposition": "coarse_only"
+    },
+    {
+     "index": 12,
+     "tilt_deg": 40,
+     "azimuth_deg": 180,
+     "roll_deg": 0,
+     "coarse_min_mm": 2.4691718621,
+     "disposition": "coarse_only"
+    },
+    {
+     "index": 13,
+     "tilt_deg": 40,
+     "azimuth_deg": 180,
+     "roll_deg": 90,
+     "coarse_min_mm": 0.1537931095,
+     "disposition": "coarse_only"
+    },
+    {
+     "index": 14,
+     "tilt_deg": 40,
+     "azimuth_deg": 180,
+     "roll_deg": 180,
+     "coarse_min_mm": 1.0820223829,
+     "disposition": "coarse_only"
+    },
+    {
+     "index": 15,
+     "tilt_deg": 40,
+     "azimuth_deg": 180,
+     "roll_deg": 270,
+     "coarse_min_mm": 2.4673881818,
+     "disposition": "coarse_only"
+    },
+    {
+     "index": 16,
+     "tilt_deg": 40,
+     "azimuth_deg": 270,
+     "roll_deg": 0,
+     "coarse_min_mm": 2.8595565611,
+     "disposition": "coarse_only"
+    },
+    {
+     "index": 17,
+     "tilt_deg": 40,
+     "azimuth_deg": 270,
+     "roll_deg": 90,
+     "coarse_min_mm": 1.775139157,
+     "disposition": "coarse_only"
+    },
+    {
+     "index": 18,
+     "tilt_deg": 40,
+     "azimuth_deg": 270,
+     "roll_deg": 180,
+     "coarse_min_mm": 2.6881443711,
+     "disposition": "coarse_only"
+    },
+    {
+     "index": 19,
+     "tilt_deg": 40,
+     "azimuth_deg": 270,
+     "roll_deg": 270,
+     "coarse_min_mm": 2.8627076358,
+     "disposition": "coarse_only"
+    },
+    {
+     "index": 20,
+     "tilt_deg": 70,
+     "azimuth_deg": 0,
+     "roll_deg": 0,
+     "coarse_min_mm": 2.3492756312,
+     "disposition": "coarse_only"
+    },
+    {
+     "index": 21,
+     "tilt_deg": 70,
+     "azimuth_deg": 0,
+     "roll_deg": 90,
+     "coarse_min_mm": 2.5865809585,
+     "disposition": "coarse_only"
+    },
+    {
+     "index": 22,
+     "tilt_deg": 70,
+     "azimuth_deg": 0,
+     "roll_deg": 180,
+     "coarse_min_mm": 1.2185068696,
+     "disposition": "coarse_only"
+    },
+    {
+     "index": 23,
+     "tilt_deg": 70,
+     "azimuth_deg": 0,
+     "roll_deg": 270,
+     "coarse_min_mm": 0.0,
+     "disposition": "sampled_intersection_or_unresolved"
+    },
+    {
+     "index": 24,
+     "tilt_deg": 70,
+     "azimuth_deg": 90,
+     "roll_deg": 0,
+     "coarse_min_mm": 2.0780495375,
+     "disposition": "coarse_only"
+    },
+    {
+     "index": 25,
+     "tilt_deg": 70,
+     "azimuth_deg": 90,
+     "roll_deg": 90,
+     "coarse_min_mm": 0.4803555893,
+     "disposition": "coarse_only"
+    },
+    {
+     "index": 26,
+     "tilt_deg": 70,
+     "azimuth_deg": 90,
+     "roll_deg": 180,
+     "coarse_min_mm": 0.0,
+     "disposition": "sampled_intersection_or_unresolved"
+    },
+    {
+     "index": 27,
+     "tilt_deg": 70,
+     "azimuth_deg": 90,
+     "roll_deg": 270,
+     "coarse_min_mm": 2.0775243024,
+     "disposition": "coarse_only"
+    },
+    {
+     "index": 28,
+     "tilt_deg": 70,
+     "azimuth_deg": 180,
+     "roll_deg": 0,
+     "coarse_min_mm": 2.0481778707,
+     "disposition": "coarse_only"
+    },
+    {
+     "index": 29,
+     "tilt_deg": 70,
+     "azimuth_deg": 180,
+     "roll_deg": 90,
+     "coarse_min_mm": 0.0,
+     "disposition": "sampled_intersection_or_unresolved"
+    },
+    {
+     "index": 30,
+     "tilt_deg": 70,
+     "azimuth_deg": 180,
+     "roll_deg": 180,
+     "coarse_min_mm": 0.2400483686,
+     "disposition": "coarse_only"
+    },
+    {
+     "index": 31,
+     "tilt_deg": 70,
+     "azimuth_deg": 180,
+     "roll_deg": 270,
+     "coarse_min_mm": 2.0477025213,
+     "disposition": "coarse_only"
+    },
+    {
+     "index": 32,
+     "tilt_deg": 70,
+     "azimuth_deg": 270,
+     "roll_deg": 0,
+     "coarse_min_mm": 0.7436284434,
+     "disposition": "coarse_only"
+    },
+    {
+     "index": 33,
+     "tilt_deg": 70,
+     "azimuth_deg": 270,
+     "roll_deg": 90,
+     "coarse_min_mm": 1.6834254564,
+     "disposition": "coarse_only"
+    },
+    {
+     "index": 34,
+     "tilt_deg": 70,
+     "azimuth_deg": 270,
+     "roll_deg": 180,
+     "coarse_min_mm": 2.8915260599,
+     "disposition": "continuous_positive"
+    },
+    {
+     "index": 35,
+     "tilt_deg": 70,
+     "azimuth_deg": 270,
+     "roll_deg": 270,
+     "coarse_min_mm": 2.5644146936,
+     "disposition": "coarse_only"
+    }
+   ]
+  },
+  {
+   "case": "case_001",
+   "face": "back",
+   "status": "POSITIVE_CRITICAL_CLEARANCE_CHAIN",
+   "all_six_authored_rims_registered": false,
+   "active_rim_registration_tolerance_mm": 0.002,
+   "station_contact": [
+    {
+     "index": 0,
+     "s": 0.1,
+     "active_rim_signed_inside_mm": 0.0002862188,
+     "rim_registered": true,
+     "finite_patch_surface_gap_mm": 0.0,
+     "finite_patch_surface_intersection": true
+    },
+    {
+     "index": 1,
+     "s": 0.26,
+     "active_rim_signed_inside_mm": 0.0002876501,
+     "rim_registered": true,
+     "finite_patch_surface_gap_mm": 0.0,
+     "finite_patch_surface_intersection": true
+    },
+    {
+     "index": 2,
+     "s": 0.42,
+     "active_rim_signed_inside_mm": -0.0001747602,
+     "rim_registered": true,
+     "finite_patch_surface_gap_mm": 0.0,
+     "finite_patch_surface_intersection": true
+    },
+    {
+     "index": 3,
+     "s": 0.58,
+     "active_rim_signed_inside_mm": 0.0004102136,
+     "rim_registered": true,
+     "finite_patch_surface_gap_mm": 0.0,
+     "finite_patch_surface_intersection": true
+    },
+    {
+     "index": 4,
+     "s": 0.74,
+     "active_rim_signed_inside_mm": -1.2280928056,
+     "rim_registered": false,
+     "finite_patch_surface_gap_mm": 1.2177636348,
+     "finite_patch_surface_intersection": false
+    },
+    {
+     "index": 5,
+     "s": 0.9,
+     "active_rim_signed_inside_mm": -1.9206420046,
+     "rim_registered": false,
+     "finite_patch_surface_gap_mm": 1.8044041087,
+     "finite_patch_surface_intersection": false
+    }
+   ],
+   "continuous_therapeutic_contact_verified": false,
+   "selected_index": 3,
+   "tilt_deg": 0,
+   "azimuth_deg": 0,
+   "roll_deg": 270,
+   "insertion_direction": [
+    -0.00790019,
+    -0.3175076362,
+    -0.948222805
+   ],
+   "axes_root_to_case_columns": [
+    [
+     -0.0,
+     0.9482523971,
+     -0.3175175449
+    ],
+    [
+     0.999968793,
+     -0.0025084489,
+     -0.0074913741
+    ],
+    [
+     -0.00790019,
+     -0.3175076362,
+     -0.948222805
+    ]
+   ],
+   "standby_axis_separation_mm": {
+    "common_bile_duct": 122.8609229299,
+    "common_hepatic_duct": 110.8204795173,
+    "cystic_artery": 119.459068428,
+    "cystic_duct": 118.1142262451,
+    "right_hepatic_artery": 115.266932854
+   },
+   "start_to_end_station_order": [
+    0.1,
+    0.26,
+    0.42,
+    0.58,
+    0.74,
+    0.9
+   ],
+   "min_chain_including_entry_lower_mm": 2.3019588196,
+   "segments": [
+    {
+     "kind": "entry",
+     "start_index": null,
+     "end_index": 0,
+     "s_start": null,
+     "s_end": 0.1,
+     "chord_length_mm": 120.0,
+     "critical": {
+      "common_bile_duct": {
+       "lower_mm": 28.0825801214,
+       "upper_mm": 28.105265314,
+       "observed_mm": 28.105255314,
+       "witness_t": 1.0,
+       "component": "hook_electrode",
+       "queries": 18,
+       "intersection": false,
+       "independent_solid_gap_at_witness_mm": 28.105255314
+      },
+      "common_hepatic_duct": {
+       "lower_mm": 16.3247450789,
+       "upper_mm": 16.3488920989,
+       "observed_mm": 16.3488820989,
+       "witness_t": 0.9616699219,
+       "component": "hook_electrode",
+       "queries": 94,
+       "intersection": false,
+       "independent_solid_gap_at_witness_mm": 16.3488820989
+      },
+      "cystic_artery": {
+       "lower_mm": 4.7037601487,
+       "upper_mm": 4.724389718,
+       "observed_mm": 4.724379718,
+       "witness_t": 1.0,
+       "component": "hook_electrode",
+       "queries": 12,
+       "intersection": false,
+       "independent_solid_gap_at_witness_mm": 4.724379718
+      },
+      "cystic_duct": {
+       "lower_mm": 5.4718567532,
+       "upper_mm": 5.493511375,
+       "observed_mm": 5.493501375,
+       "witness_t": 1.0,
+       "component": "hook_electrode",
+       "queries": 12,
+       "intersection": false,
+       "independent_solid_gap_at_witness_mm": 5.493501375
+      },
+      "right_hepatic_artery": {
+       "lower_mm": 12.2428342329,
+       "upper_mm": 12.2664249327,
+       "observed_mm": 12.2664149327,
+       "witness_t": 1.0,
+       "component": "hook_electrode",
+       "queries": 31,
+       "intersection": false,
+       "independent_solid_gap_at_witness_mm": 12.2664149327
+      }
+     }
+    },
+    {
+     "kind": "same_face_link",
+     "start_index": 0,
+     "end_index": 1,
+     "s_start": 0.1,
+     "s_end": 0.26,
+     "chord_length_mm": 3.5176556113,
+     "critical": {
+      "common_bile_duct": {
+       "lower_mm": 25.5786384755,
+       "upper_mm": 25.5961893139,
+       "observed_mm": 25.5961793139,
+       "witness_t": 1.0,
+       "component": "hook_electrode",
+       "queries": 7,
+       "intersection": false,
+       "independent_solid_gap_at_witness_mm": 25.5961793139
+      },
+      "common_hepatic_duct": {
+       "lower_mm": 13.783430729,
+       "upper_mm": 13.8004706784,
+       "observed_mm": 13.8004606784,
+       "witness_t": 1.0,
+       "component": "hook_electrode",
+       "queries": 6,
+       "intersection": false,
+       "independent_solid_gap_at_witness_mm": 13.8004606784
+      },
+      "cystic_artery": {
+       "lower_mm": 4.7037471854,
+       "upper_mm": 4.724389718,
+       "observed_mm": 4.724379718,
+       "witness_t": 0.0,
+       "component": "hook_electrode",
+       "queries": 12,
+       "intersection": false,
+       "independent_solid_gap_at_witness_mm": 4.724379718
+      },
+      "cystic_duct": {
+       "lower_mm": 5.252504908,
+       "upper_mm": 5.2766842962,
+       "observed_mm": 5.2766742962,
+       "witness_t": 0.796875,
+       "component": "hook_electrode",
+       "queries": 51,
+       "intersection": false,
+       "independent_solid_gap_at_witness_mm": 5.2766742962
+      },
+      "right_hepatic_artery": {
+       "lower_mm": 9.3264730037,
+       "upper_mm": 9.347728188,
+       "observed_mm": 9.347718188,
+       "witness_t": 1.0,
+       "component": "hook_electrode",
+       "queries": 6,
+       "intersection": false,
+       "independent_solid_gap_at_witness_mm": 9.347718188
+      }
+     },
+     "fat_wall_diagnostic": {
+      "samples": 177,
+      "max_spacing_mm": 0.0199866796,
+      "anchor_worst_abs_sample_mm": 0.068357677,
+      "anchor_worst_abs_upper_continuous_mm": 0.0783610168,
+      "anchor_worst_sample_t": 0.4431818182,
+      "anchor_signed_range_sample_mm": [
+       0.0002862188,
+       0.068357677
+      ],
+      "anchor_signed_positive_inside": true,
+      "active_patch_surface_intersection_samples": 177,
+      "active_patch_max_observed_gap_mm": 0.0,
+      "active_patch_max_gap_sample_t": null,
+      "active_patch_gap_upper_continuous_mm": 0.0100033398,
+      "continuous_contact_proved": false
+     }
+    },
+    {
+     "kind": "same_face_link",
+     "start_index": 1,
+     "end_index": 2,
+     "s_start": 0.26,
+     "s_end": 0.42,
+     "chord_length_mm": 4.0093192689,
+     "critical": {
+      "common_bile_duct": {
+       "lower_mm": 22.6543300093,
+       "upper_mm": 22.6737397141,
+       "observed_mm": 22.6737297141,
+       "witness_t": 1.0,
+       "component": "hook_electrode",
+       "queries": 7,
+       "intersection": false,
+       "independent_solid_gap_at_witness_mm": 22.6737297141
+      },
+      "common_hepatic_duct": {
+       "lower_mm": 10.4708008462,
+       "upper_mm": 10.4837459166,
+       "observed_mm": 10.4837359166,
+       "witness_t": 1.0,
+       "component": "hook_electrode",
+       "queries": 7,
+       "intersection": false,
+       "independent_solid_gap_at_witness_mm": 10.4837359166
+      },
+      "cystic_artery": {
+       "lower_mm": 5.4584214274,
+       "upper_mm": 5.4813823435,
+       "observed_mm": 5.4813723435,
+       "witness_t": 0.0,
+       "component": "hook_electrode",
+       "queries": 19,
+       "intersection": false,
+       "independent_solid_gap_at_witness_mm": 5.4813723435
+      },
+      "cystic_duct": {
+       "lower_mm": 5.2312111487,
+       "upper_mm": 5.2561283789,
+       "observed_mm": 5.2561183789,
+       "witness_t": 0.265625,
+       "component": "hook_electrode",
+       "queries": 80,
+       "intersection": false,
+       "independent_solid_gap_at_witness_mm": 5.2561183789
+      },
+      "right_hepatic_artery": {
+       "lower_mm": 6.1020543153,
+       "upper_mm": 6.1168430133,
+       "observed_mm": 6.1168330133,
+       "witness_t": 1.0,
+       "component": "hook_electrode",
+       "queries": 7,
+       "intersection": false,
+       "independent_solid_gap_at_witness_mm": 6.1168330133
+      }
+     },
+     "fat_wall_diagnostic": {
+      "samples": 202,
+      "max_spacing_mm": 0.019946862,
+      "anchor_worst_abs_sample_mm": 0.037549825,
+      "anchor_worst_abs_upper_continuous_mm": 0.0475332561,
+      "anchor_worst_sample_t": 0.368159204,
+      "anchor_signed_range_sample_mm": [
+       -0.0001747602,
+       0.037549825
+      ],
+      "anchor_signed_positive_inside": true,
+      "active_patch_surface_intersection_samples": 202,
+      "active_patch_max_observed_gap_mm": 0.0,
+      "active_patch_max_gap_sample_t": null,
+      "active_patch_gap_upper_continuous_mm": 0.009983431,
+      "continuous_contact_proved": false
+     }
+    },
+    {
+     "kind": "same_face_link",
+     "start_index": 2,
+     "end_index": 3,
+     "s_start": 0.42,
+     "s_end": 0.58,
+     "chord_length_mm": 4.1909729181,
+     "critical": {
+      "common_bile_duct": {
+       "lower_mm": 19.8874590714,
+       "upper_mm": 19.9120454718,
+       "observed_mm": 19.9120354718,
+       "witness_t": 1.0,
+       "component": "hook_electrode",
+       "queries": 7,
+       "intersection": false,
+       "independent_solid_gap_at_witness_mm": 19.9120354718
+      },
+      "common_hepatic_duct": {
+       "lower_mm": 7.3669464463,
+       "upper_mm": 7.3855839156,
+       "observed_mm": 7.3855739156,
+       "witness_t": 1.0,
+       "component": "hook_electrode",
+       "queries": 7,
+       "intersection": false,
+       "independent_solid_gap_at_witness_mm": 7.3855739156
+      },
+      "cystic_artery": {
+       "lower_mm": 5.7911994534,
+       "upper_mm": 5.8151411997,
+       "observed_mm": 5.8151311997,
+       "witness_t": 0.0,
+       "component": "hook_electrode",
+       "queries": 42,
+       "intersection": false,
+       "independent_solid_gap_at_witness_mm": 5.8151311997
+      },
+      "cystic_duct": {
+       "lower_mm": 5.3149483114,
+       "upper_mm": 5.3381413452,
+       "observed_mm": 5.3381313452,
+       "witness_t": 0.0,
+       "component": "hook_electrode",
+       "queries": 27,
+       "intersection": false,
+       "independent_solid_gap_at_witness_mm": 5.3381313452
+      },
+      "right_hepatic_artery": {
+       "lower_mm": 3.15229411,
+       "upper_mm": 3.1651938046,
+       "observed_mm": 3.1651838046,
+       "witness_t": 1.0,
+       "component": "hook_electrode",
+       "queries": 8,
+       "intersection": false,
+       "independent_solid_gap_at_witness_mm": 3.1651838046
+      }
+     },
+     "fat_wall_diagnostic": {
+      "samples": 211,
+      "max_spacing_mm": 0.0199570139,
+      "anchor_worst_abs_sample_mm": 0.0004102136,
+      "anchor_worst_abs_upper_continuous_mm": 0.0103987205,
+      "anchor_worst_sample_t": 1.0,
+      "anchor_signed_range_sample_mm": [
+       -0.0001747602,
+       0.0004102136
+      ],
+      "anchor_signed_positive_inside": true,
+      "active_patch_surface_intersection_samples": 211,
+      "active_patch_max_observed_gap_mm": 0.0,
+      "active_patch_max_gap_sample_t": null,
+      "active_patch_gap_upper_continuous_mm": 0.0099885069,
+      "continuous_contact_proved": false
+     }
+    },
+    {
+     "kind": "same_face_link",
+     "start_index": 3,
+     "end_index": 4,
+     "s_start": 0.58,
+     "s_end": 0.74,
+     "chord_length_mm": 4.5861976626,
+     "critical": {
+      "common_bile_duct": {
+       "lower_mm": 18.1606861683,
+       "upper_mm": 18.181924522,
+       "observed_mm": 18.181914522,
+       "witness_t": 1.0,
+       "component": "hook_electrode",
+       "queries": 11,
+       "intersection": false,
+       "independent_solid_gap_at_witness_mm": 18.181914522
+      },
+      "common_hepatic_duct": {
+       "lower_mm": 5.3673168744,
+       "upper_mm": 5.3853117149,
+       "observed_mm": 5.3853017149,
+       "witness_t": 1.0,
+       "component": "hook_electrode",
+       "queries": 13,
+       "intersection": false,
+       "independent_solid_gap_at_witness_mm": 5.3853017149
+      },
+      "cystic_artery": {
+       "lower_mm": 5.9155239902,
+       "upper_mm": 5.9302972892,
+       "observed_mm": 5.9302872892,
+       "witness_t": 0.0,
+       "component": "hook_electrode",
+       "queries": 14,
+       "intersection": false,
+       "independent_solid_gap_at_witness_mm": 5.9302872892
+      },
+      "cystic_duct": {
+       "lower_mm": 5.7777512462,
+       "upper_mm": 5.7975921645,
+       "observed_mm": 5.7975821645,
+       "witness_t": 0.0,
+       "component": "hook_electrode",
+       "queries": 11,
+       "intersection": false,
+       "independent_solid_gap_at_witness_mm": 5.7975821645
+      },
+      "right_hepatic_artery": {
+       "lower_mm": 2.4659669377,
+       "upper_mm": 2.490816785,
+       "observed_mm": 2.490806785,
+       "witness_t": 0.78125,
+       "component": "hook_electrode",
+       "queries": 39,
+       "intersection": false,
+       "independent_solid_gap_at_witness_mm": 2.490806785
+      }
+     },
+     "fat_wall_diagnostic": {
+      "samples": 231,
+      "max_spacing_mm": 0.0199399898,
+      "anchor_worst_abs_sample_mm": 1.2280928056,
+      "anchor_worst_abs_upper_continuous_mm": 1.2380728006,
+      "anchor_worst_sample_t": 1.0,
+      "anchor_signed_range_sample_mm": [
+       -1.2280928056,
+       0.0004102136
+      ],
+      "anchor_signed_positive_inside": true,
+      "active_patch_surface_intersection_samples": 5,
+      "active_patch_max_observed_gap_mm": 1.2177636348,
+      "active_patch_max_gap_sample_t": 1.0,
+      "active_patch_gap_upper_continuous_mm": 1.2277436298,
+      "continuous_contact_proved": false
+     }
+    },
+    {
+     "kind": "same_face_link",
+     "start_index": 4,
+     "end_index": 5,
+     "s_start": 0.74,
+     "s_end": 0.9,
+     "chord_length_mm": 3.8737727089,
+     "critical": {
+      "common_bile_duct": {
+       "lower_mm": 15.9016943561,
+       "upper_mm": 15.9159466532,
+       "observed_mm": 15.9159366532,
+       "witness_t": 1.0,
+       "component": "hook_electrode",
+       "queries": 8,
+       "intersection": false,
+       "independent_solid_gap_at_witness_mm": 15.9159366532
+      },
+      "common_hepatic_duct": {
+       "lower_mm": 3.9161910659,
+       "upper_mm": 3.9368707376,
+       "observed_mm": 3.9368607376,
+       "witness_t": 1.0,
+       "component": "hook_electrode",
+       "queries": 8,
+       "intersection": false,
+       "independent_solid_gap_at_witness_mm": 3.9368607376
+      },
+      "cystic_artery": {
+       "lower_mm": 7.1692812734,
+       "upper_mm": 7.1922685958,
+       "observed_mm": 7.1922585958,
+       "witness_t": 0.0,
+       "component": "hook_electrode",
+       "queries": 15,
+       "intersection": false,
+       "independent_solid_gap_at_witness_mm": 7.1922585958
+      },
+      "cystic_duct": {
+       "lower_mm": 7.3209604221,
+       "upper_mm": 7.3447570431,
+       "observed_mm": 7.3447470431,
+       "witness_t": 0.0,
+       "component": "hook_electrode",
+       "queries": 17,
+       "intersection": false,
+       "independent_solid_gap_at_witness_mm": 7.3447470431
+      },
+      "right_hepatic_artery": {
+       "lower_mm": 2.3019588196,
+       "upper_mm": 2.3260523231,
+       "observed_mm": 2.3260423231,
+       "witness_t": 0.6484375,
+       "component": "hook_electrode",
+       "queries": 46,
+       "intersection": false,
+       "independent_solid_gap_at_witness_mm": 2.3260423231
+      }
+     },
+     "fat_wall_diagnostic": {
+      "samples": 195,
+      "max_spacing_mm": 0.0199679006,
+      "anchor_worst_abs_sample_mm": 1.9206420046,
+      "anchor_worst_abs_upper_continuous_mm": 1.9306359548,
+      "anchor_worst_sample_t": 1.0,
+      "anchor_signed_range_sample_mm": [
+       -1.9206420046,
+       -1.2280928056
+      ],
+      "anchor_signed_positive_inside": true,
+      "active_patch_surface_intersection_samples": 0,
+      "active_patch_max_observed_gap_mm": 1.8044041087,
+      "active_patch_max_gap_sample_t": 1.0,
+      "active_patch_gap_upper_continuous_mm": 1.814398059,
+      "continuous_contact_proved": false
+     }
+    }
+   ],
+   "search": [
+    {
+     "index": 0,
+     "tilt_deg": 0,
+     "azimuth_deg": 0,
+     "roll_deg": 0,
+     "coarse_min_mm": 2.2135911215,
+     "disposition": "coarse_only"
+    },
+    {
+     "index": 1,
+     "tilt_deg": 0,
+     "azimuth_deg": 0,
+     "roll_deg": 90,
+     "coarse_min_mm": 1.8296905507,
+     "disposition": "coarse_only"
+    },
+    {
+     "index": 2,
+     "tilt_deg": 0,
+     "azimuth_deg": 0,
+     "roll_deg": 180,
+     "coarse_min_mm": 1.9428719719,
+     "disposition": "coarse_only"
+    },
+    {
+     "index": 3,
+     "tilt_deg": 0,
+     "azimuth_deg": 0,
+     "roll_deg": 270,
+     "coarse_min_mm": 2.3471096077,
+     "disposition": "continuous_positive"
+    },
+    {
+     "index": 4,
+     "tilt_deg": 40,
+     "azimuth_deg": 0,
+     "roll_deg": 0,
+     "coarse_min_mm": 2.150157218,
+     "disposition": "coarse_only"
+    },
+    {
+     "index": 5,
+     "tilt_deg": 40,
+     "azimuth_deg": 0,
+     "roll_deg": 90,
+     "coarse_min_mm": 2.2971597572,
+     "disposition": "coarse_only"
+    },
+    {
+     "index": 6,
+     "tilt_deg": 40,
+     "azimuth_deg": 0,
+     "roll_deg": 180,
+     "coarse_min_mm": 1.9494894319,
+     "disposition": "coarse_only"
+    },
+    {
+     "index": 7,
+     "tilt_deg": 40,
+     "azimuth_deg": 0,
+     "roll_deg": 270,
+     "coarse_min_mm": 1.2653361778,
+     "disposition": "coarse_only"
+    },
+    {
+     "index": 8,
+     "tilt_deg": 40,
+     "azimuth_deg": 90,
+     "roll_deg": 0,
+     "coarse_min_mm": 2.2379831933,
+     "disposition": "coarse_only"
+    },
+    {
+     "index": 9,
+     "tilt_deg": 40,
+     "azimuth_deg": 90,
+     "roll_deg": 90,
+     "coarse_min_mm": 1.4678699765,
+     "disposition": "coarse_only"
+    },
+    {
+     "index": 10,
+     "tilt_deg": 40,
+     "azimuth_deg": 90,
+     "roll_deg": 180,
+     "coarse_min_mm": 0.3958839378,
+     "disposition": "coarse_only"
+    },
+    {
+     "index": 11,
+     "tilt_deg": 40,
+     "azimuth_deg": 90,
+     "roll_deg": 270,
+     "coarse_min_mm": 2.2387116195,
+     "disposition": "coarse_only"
+    },
+    {
+     "index": 12,
+     "tilt_deg": 40,
+     "azimuth_deg": 180,
+     "roll_deg": 0,
+     "coarse_min_mm": 2.0269022762,
+     "disposition": "coarse_only"
+    },
+    {
+     "index": 13,
+     "tilt_deg": 40,
+     "azimuth_deg": 180,
+     "roll_deg": 90,
+     "coarse_min_mm": 0.2770039607,
+     "disposition": "coarse_only"
+    },
+    {
+     "index": 14,
+     "tilt_deg": 40,
+     "azimuth_deg": 180,
+     "roll_deg": 180,
+     "coarse_min_mm": 1.536694825,
+     "disposition": "coarse_only"
+    },
+    {
+     "index": 15,
+     "tilt_deg": 40,
+     "azimuth_deg": 180,
+     "roll_deg": 270,
+     "coarse_min_mm": 2.151511412,
+     "disposition": "coarse_only"
+    },
+    {
+     "index": 16,
+     "tilt_deg": 40,
+     "azimuth_deg": 270,
+     "roll_deg": 0,
+     "coarse_min_mm": 0.7282385887,
+     "disposition": "coarse_only"
+    },
+    {
+     "index": 17,
+     "tilt_deg": 40,
+     "azimuth_deg": 270,
+     "roll_deg": 90,
+     "coarse_min_mm": 1.8588663079,
+     "disposition": "coarse_only"
+    },
+    {
+     "index": 18,
+     "tilt_deg": 40,
+     "azimuth_deg": 270,
+     "roll_deg": 180,
+     "coarse_min_mm": 2.2383313796,
+     "disposition": "coarse_only"
+    },
+    {
+     "index": 19,
+     "tilt_deg": 40,
+     "azimuth_deg": 270,
+     "roll_deg": 270,
+     "coarse_min_mm": 2.2352425423,
+     "disposition": "coarse_only"
+    },
+    {
+     "index": 20,
+     "tilt_deg": 70,
+     "azimuth_deg": 0,
+     "roll_deg": 0,
+     "coarse_min_mm": 1.94910673,
+     "disposition": "coarse_only"
+    },
+    {
+     "index": 21,
+     "tilt_deg": 70,
+     "azimuth_deg": 0,
+     "roll_deg": 90,
+     "coarse_min_mm": 2.1061862837,
+     "disposition": "coarse_only"
+    },
+    {
+     "index": 22,
+     "tilt_deg": 70,
+     "azimuth_deg": 0,
+     "roll_deg": 180,
+     "coarse_min_mm": 1.7856173334,
+     "disposition": "coarse_only"
+    },
+    {
+     "index": 23,
+     "tilt_deg": 70,
+     "azimuth_deg": 0,
+     "roll_deg": 270,
+     "coarse_min_mm": 0.0133575931,
+     "disposition": "coarse_only"
+    },
+    {
+     "index": 24,
+     "tilt_deg": 70,
+     "azimuth_deg": 90,
+     "roll_deg": 0,
+     "coarse_min_mm": 0.5186554087,
+     "disposition": "coarse_only"
+    },
+    {
+     "index": 25,
+     "tilt_deg": 70,
+     "azimuth_deg": 90,
+     "roll_deg": 90,
+     "coarse_min_mm": 0.0,
+     "disposition": "sampled_intersection_or_unresolved"
+    },
+    {
+     "index": 26,
+     "tilt_deg": 70,
+     "azimuth_deg": 90,
+     "roll_deg": 180,
+     "coarse_min_mm": 0.0,
+     "disposition": "sampled_intersection_or_unresolved"
+    },
+    {
+     "index": 27,
+     "tilt_deg": 70,
+     "azimuth_deg": 90,
+     "roll_deg": 270,
+     "coarse_min_mm": 0.0,
+     "disposition": "sampled_intersection_or_unresolved"
+    },
+    {
+     "index": 28,
+     "tilt_deg": 70,
+     "azimuth_deg": 180,
+     "roll_deg": 0,
+     "coarse_min_mm": 1.7665964861,
+     "disposition": "coarse_only"
+    },
+    {
+     "index": 29,
+     "tilt_deg": 70,
+     "azimuth_deg": 180,
+     "roll_deg": 90,
+     "coarse_min_mm": 0.0,
+     "disposition": "sampled_intersection_or_unresolved"
+    },
+    {
+     "index": 30,
+     "tilt_deg": 70,
+     "azimuth_deg": 180,
+     "roll_deg": 180,
+     "coarse_min_mm": 0.9121764726,
+     "disposition": "coarse_only"
+    },
+    {
+     "index": 31,
+     "tilt_deg": 70,
+     "azimuth_deg": 180,
+     "roll_deg": 270,
+     "coarse_min_mm": 1.8900561562,
+     "disposition": "coarse_only"
+    },
+    {
+     "index": 32,
+     "tilt_deg": 70,
+     "azimuth_deg": 270,
+     "roll_deg": 0,
+     "coarse_min_mm": 0.0,
+     "disposition": "sampled_intersection_or_unresolved"
+    },
+    {
+     "index": 33,
+     "tilt_deg": 70,
+     "azimuth_deg": 270,
+     "roll_deg": 90,
+     "coarse_min_mm": 1.5986189339,
+     "disposition": "coarse_only"
+    },
+    {
+     "index": 34,
+     "tilt_deg": 70,
+     "azimuth_deg": 270,
+     "roll_deg": 180,
+     "coarse_min_mm": 1.9746367903,
+     "disposition": "coarse_only"
+    },
+    {
+     "index": 35,
+     "tilt_deg": 70,
+     "azimuth_deg": 270,
+     "roll_deg": 270,
+     "coarse_min_mm": 1.9746461892,
+     "disposition": "coarse_only"
+    }
+   ]
+  },
+  {
+   "case": "case_004",
+   "face": "front",
+   "status": "POSITIVE_CRITICAL_CLEARANCE_CHAIN",
+   "all_six_authored_rims_registered": true,
+   "active_rim_registration_tolerance_mm": 0.002,
+   "station_contact": [
+    {
+     "index": 0,
+     "s": 0.1,
+     "active_rim_signed_inside_mm": -0.0004669481,
+     "rim_registered": true,
+     "finite_patch_surface_gap_mm": 0.0,
+     "finite_patch_surface_intersection": true
+    },
+    {
+     "index": 1,
+     "s": 0.26,
+     "active_rim_signed_inside_mm": 0.0003986652,
+     "rim_registered": true,
+     "finite_patch_surface_gap_mm": 0.0,
+     "finite_patch_surface_intersection": true
+    },
+    {
+     "index": 2,
+     "s": 0.42,
+     "active_rim_signed_inside_mm": 0.0003243232,
+     "rim_registered": true,
+     "finite_patch_surface_gap_mm": 0.0,
+     "finite_patch_surface_intersection": true
+    },
+    {
+     "index": 3,
+     "s": 0.58,
+     "active_rim_signed_inside_mm": -0.0001121829,
+     "rim_registered": true,
+     "finite_patch_surface_gap_mm": 0.0,
+     "finite_patch_surface_intersection": true
+    },
+    {
+     "index": 4,
+     "s": 0.74,
+     "active_rim_signed_inside_mm": -0.0004374534,
+     "rim_registered": true,
+     "finite_patch_surface_gap_mm": 0.0,
+     "finite_patch_surface_intersection": true
+    },
+    {
+     "index": 5,
+     "s": 0.9,
+     "active_rim_signed_inside_mm": -8.29111e-05,
+     "rim_registered": true,
+     "finite_patch_surface_gap_mm": 0.0,
+     "finite_patch_surface_intersection": true
+    }
+   ],
+   "continuous_therapeutic_contact_verified": false,
+   "selected_index": 2,
+   "tilt_deg": 0,
+   "azimuth_deg": 0,
+   "roll_deg": 180,
+   "insertion_direction": [
+    -0.0287012854,
+    0.351515743,
+    0.9357419081
+   ],
+   "axes_root_to_case_columns": [
+    [
+     -0.9995880332,
+     -0.0100931117,
+     -0.0268680643
+    ],
+    [
+     -0.0,
+     -0.9361275616,
+     0.3516606155
+    ],
+    [
+     -0.0287012854,
+     0.351515743,
+     0.9357419081
+    ]
+   ],
+   "standby_axis_separation_mm": {
+    "common_bile_duct": 109.7331734376,
+    "common_hepatic_duct": 117.7415910771,
+    "cystic_artery": 121.4746980793,
+    "cystic_duct": 118.9882257174,
+    "right_hepatic_artery": 122.8727760187
+   },
+   "start_to_end_station_order": [
+    0.1,
+    0.26,
+    0.42,
+    0.58,
+    0.74,
+    0.9
+   ],
+   "min_chain_including_entry_lower_mm": 2.7062143806,
+   "segments": [
+    {
+     "kind": "entry",
+     "start_index": null,
+     "end_index": 0,
+     "s_start": null,
+     "s_end": 0.1,
+     "chord_length_mm": 120.0,
+     "critical": {
+      "common_bile_duct": {
+       "lower_mm": 23.234096404,
+       "upper_mm": 23.2583301842,
+       "observed_mm": 23.2583201842,
+       "witness_t": 1.0,
+       "component": "hook_electrode",
+       "queries": 45,
+       "intersection": false,
+       "independent_solid_gap_at_witness_mm": 23.2583201842
+      },
+      "common_hepatic_duct": {
+       "lower_mm": 16.5579555844,
+       "upper_mm": 16.580153428,
+       "observed_mm": 16.580143428,
+       "witness_t": 1.0,
+       "component": "hook_electrode",
+       "queries": 17,
+       "intersection": false,
+       "independent_solid_gap_at_witness_mm": 16.580143428
+      },
+      "cystic_artery": {
+       "lower_mm": 3.6936800331,
+       "upper_mm": 3.7174216277,
+       "observed_mm": 3.7174116277,
+       "witness_t": 1.0,
+       "component": "hook_electrode",
+       "queries": 12,
+       "intersection": false,
+       "independent_solid_gap_at_witness_mm": 3.7174116277
+      },
+      "cystic_duct": {
+       "lower_mm": 5.3957254854,
+       "upper_mm": 5.4123502944,
+       "observed_mm": 5.4123402944,
+       "witness_t": 1.0,
+       "component": "hook_electrode",
+       "queries": 11,
+       "intersection": false,
+       "independent_solid_gap_at_witness_mm": 5.4123402944
+      },
+      "right_hepatic_artery": {
+       "lower_mm": 11.3341806209,
+       "upper_mm": 11.3513864905,
+       "observed_mm": 11.3513764905,
+       "witness_t": 1.0,
+       "component": "hook_electrode",
+       "queries": 13,
+       "intersection": false,
+       "independent_solid_gap_at_witness_mm": 11.3513764905
+      }
+     }
+    },
+    {
+     "kind": "same_face_link",
+     "start_index": 0,
+     "end_index": 1,
+     "s_start": 0.1,
+     "s_end": 0.26,
+     "chord_length_mm": 3.3673534118,
+     "critical": {
+      "common_bile_duct": {
+       "lower_mm": 21.8746643621,
+       "upper_mm": 21.8918322023,
+       "observed_mm": 21.8918222023,
+       "witness_t": 1.0,
+       "component": "hook_electrode",
+       "queries": 8,
+       "intersection": false,
+       "independent_solid_gap_at_witness_mm": 21.8918222023
+      },
+      "common_hepatic_duct": {
+       "lower_mm": 13.6111799787,
+       "upper_mm": 13.6257946298,
+       "observed_mm": 13.6257846298,
+       "witness_t": 1.0,
+       "component": "hook_electrode",
+       "queries": 6,
+       "intersection": false,
+       "independent_solid_gap_at_witness_mm": 13.6257846298
+      },
+      "cystic_artery": {
+       "lower_mm": 3.6992172367,
+       "upper_mm": 3.7174216277,
+       "observed_mm": 3.7174116277,
+       "witness_t": 0.0,
+       "component": "hook_electrode",
+       "queries": 8,
+       "intersection": false,
+       "independent_solid_gap_at_witness_mm": 3.7174116277
+      },
+      "cystic_duct": {
+       "lower_mm": 5.279202468,
+       "upper_mm": 5.3037112612,
+       "observed_mm": 5.3037012612,
+       "witness_t": 0.6796875,
+       "component": "hook_electrode",
+       "queries": 50,
+       "intersection": false,
+       "independent_solid_gap_at_witness_mm": 5.3037012612
+      },
+      "right_hepatic_artery": {
+       "lower_mm": 8.6439704598,
+       "upper_mm": 8.6571917812,
+       "observed_mm": 8.6571817812,
+       "witness_t": 1.0,
+       "component": "hook_electrode",
+       "queries": 7,
+       "intersection": false,
+       "independent_solid_gap_at_witness_mm": 8.6571817812
+      }
+     },
+     "fat_wall_diagnostic": {
+      "samples": 170,
+      "max_spacing_mm": 0.0199251681,
+      "anchor_worst_abs_sample_mm": 0.364649304,
+      "anchor_worst_abs_upper_continuous_mm": 0.3746218881,
+      "anchor_worst_sample_t": 0.2721893491,
+      "anchor_signed_range_sample_mm": [
+       -0.0004669481,
+       0.364649304
+      ],
+      "anchor_signed_positive_inside": true,
+      "active_patch_surface_intersection_samples": 170,
+      "active_patch_max_observed_gap_mm": 0.0,
+      "active_patch_max_gap_sample_t": null,
+      "active_patch_gap_upper_continuous_mm": 0.0099725841,
+      "continuous_contact_proved": false
+     }
+    },
+    {
+     "kind": "same_face_link",
+     "start_index": 1,
+     "end_index": 2,
+     "s_start": 0.26,
+     "s_end": 0.42,
+     "chord_length_mm": 3.3352819971,
+     "critical": {
+      "common_bile_duct": {
+       "lower_mm": 19.8703934817,
+       "upper_mm": 19.8938566269,
+       "observed_mm": 19.8938466269,
+       "witness_t": 1.0,
+       "component": "hook_electrode",
+       "queries": 7,
+       "intersection": false,
+       "independent_solid_gap_at_witness_mm": 19.8938466269
+      },
+      "common_hepatic_duct": {
+       "lower_mm": 10.3810761383,
+       "upper_mm": 10.3973101467,
+       "observed_mm": 10.3973001467,
+       "witness_t": 1.0,
+       "component": "hook_electrode",
+       "queries": 4,
+       "intersection": false,
+       "independent_solid_gap_at_witness_mm": 10.3973001467
+      },
+      "cystic_artery": {
+       "lower_mm": 5.3471842217,
+       "upper_mm": 5.3655571516,
+       "observed_mm": 5.3655471516,
+       "witness_t": 0.0,
+       "component": "hook_electrode",
+       "queries": 7,
+       "intersection": false,
+       "independent_solid_gap_at_witness_mm": 5.3655471516
+      },
+      "cystic_duct": {
+       "lower_mm": 5.2339556716,
+       "upper_mm": 5.2586612859,
+       "observed_mm": 5.2586512859,
+       "witness_t": 0.3828125,
+       "component": "hook_electrode",
+       "queries": 43,
+       "intersection": false,
+       "independent_solid_gap_at_witness_mm": 5.2586512859
+      },
+      "right_hepatic_artery": {
+       "lower_mm": 5.7273500081,
+       "upper_mm": 5.7451399691,
+       "observed_mm": 5.7451299691,
+       "witness_t": 1.0,
+       "component": "hook_electrode",
+       "queries": 6,
+       "intersection": false,
+       "independent_solid_gap_at_witness_mm": 5.7451299691
+      }
+     },
+     "fat_wall_diagnostic": {
+      "samples": 168,
+      "max_spacing_mm": 0.0199717485,
+      "anchor_worst_abs_sample_mm": 0.0003986652,
+      "anchor_worst_abs_upper_continuous_mm": 0.0103945395,
+      "anchor_worst_sample_t": 0.0,
+      "anchor_signed_range_sample_mm": [
+       0.0003243232,
+       0.0003986652
+      ],
+      "anchor_signed_positive_inside": true,
+      "active_patch_surface_intersection_samples": 168,
+      "active_patch_max_observed_gap_mm": 0.0,
+      "active_patch_max_gap_sample_t": null,
+      "active_patch_gap_upper_continuous_mm": 0.0099958742,
+      "continuous_contact_proved": false
+     }
+    },
+    {
+     "kind": "same_face_link",
+     "start_index": 2,
+     "end_index": 3,
+     "s_start": 0.42,
+     "s_end": 0.58,
+     "chord_length_mm": 3.0628937298,
+     "critical": {
+      "common_bile_duct": {
+       "lower_mm": 17.621982331,
+       "upper_mm": 17.6346262475,
+       "observed_mm": 17.6346162475,
+       "witness_t": 1.0,
+       "component": "hook_electrode",
+       "queries": 7,
+       "intersection": false,
+       "independent_solid_gap_at_witness_mm": 17.6346162475
+      },
+      "common_hepatic_duct": {
+       "lower_mm": 7.6123219507,
+       "upper_mm": 7.6340952444,
+       "observed_mm": 7.6340852444,
+       "witness_t": 1.0,
+       "component": "hook_electrode",
+       "queries": 5,
+       "intersection": false,
+       "independent_solid_gap_at_witness_mm": 7.6340852444
+      },
+      "cystic_artery": {
+       "lower_mm": 7.4920048992,
+       "upper_mm": 7.5133617224,
+       "observed_mm": 7.5133517224,
+       "witness_t": 0.0,
+       "component": "hook_electrode",
+       "queries": 6,
+       "intersection": false,
+       "independent_solid_gap_at_witness_mm": 7.5133517224
+      },
+      "cystic_duct": {
+       "lower_mm": 5.5363164278,
+       "upper_mm": 5.5592140712,
+       "observed_mm": 5.5592040712,
+       "witness_t": 0.0,
+       "component": "hook_electrode",
+       "queries": 10,
+       "intersection": false,
+       "independent_solid_gap_at_witness_mm": 5.5592040712
+      },
+      "right_hepatic_artery": {
+       "lower_mm": 3.7198016011,
+       "upper_mm": 3.7428567547,
+       "observed_mm": 3.7428467547,
+       "witness_t": 1.0,
+       "component": "hook_electrode",
+       "queries": 7,
+       "intersection": false,
+       "independent_solid_gap_at_witness_mm": 3.7428467547
+      }
+     },
+     "fat_wall_diagnostic": {
+      "samples": 155,
+      "max_spacing_mm": 0.0198889203,
+      "anchor_worst_abs_sample_mm": 0.0003243232,
+      "anchor_worst_abs_upper_continuous_mm": 0.0102787833,
+      "anchor_worst_sample_t": 0.0,
+      "anchor_signed_range_sample_mm": [
+       -0.0001121829,
+       0.0003243232
+      ],
+      "anchor_signed_positive_inside": true,
+      "active_patch_surface_intersection_samples": 155,
+      "active_patch_max_observed_gap_mm": 0.0,
+      "active_patch_max_gap_sample_t": null,
+      "active_patch_gap_upper_continuous_mm": 0.0099544602,
+      "continuous_contact_proved": false
+     }
+    },
+    {
+     "kind": "same_face_link",
+     "start_index": 3,
+     "end_index": 4,
+     "s_start": 0.58,
+     "s_end": 0.74,
+     "chord_length_mm": 2.9790602545,
+     "critical": {
+      "common_bile_duct": {
+       "lower_mm": 15.1577310484,
+       "upper_mm": 15.1758415826,
+       "observed_mm": 15.1758315826,
+       "witness_t": 1.0,
+       "component": "hook_electrode",
+       "queries": 6,
+       "intersection": false,
+       "independent_solid_gap_at_witness_mm": 15.1758315826
+      },
+      "common_hepatic_duct": {
+       "lower_mm": 5.2009907861,
+       "upper_mm": 5.218797252,
+       "observed_mm": 5.218787252,
+       "witness_t": 1.0,
+       "component": "hook_electrode",
+       "queries": 6,
+       "intersection": false,
+       "independent_solid_gap_at_witness_mm": 5.218787252
+      },
+      "cystic_artery": {
+       "lower_mm": 9.464321217,
+       "upper_mm": 9.4798698021,
+       "observed_mm": 9.4798598021,
+       "witness_t": 0.0,
+       "component": "hook_electrode",
+       "queries": 11,
+       "intersection": false,
+       "independent_solid_gap_at_witness_mm": 9.4798598021
+      },
+      "cystic_duct": {
+       "lower_mm": 6.5891482414,
+       "upper_mm": 6.6043561112,
+       "observed_mm": 6.6043461112,
+       "witness_t": 0.0,
+       "component": "hook_electrode",
+       "queries": 8,
+       "intersection": false,
+       "independent_solid_gap_at_witness_mm": 6.6043461112
+      },
+      "right_hepatic_artery": {
+       "lower_mm": 2.7104190858,
+       "upper_mm": 2.7315241079,
+       "observed_mm": 2.7315141079,
+       "witness_t": 1.0,
+       "component": "hook_electrode",
+       "queries": 14,
+       "intersection": false,
+       "independent_solid_gap_at_witness_mm": 2.7315141079
+      }
+     },
+     "fat_wall_diagnostic": {
+      "samples": 150,
+      "max_spacing_mm": 0.019993693,
+      "anchor_worst_abs_sample_mm": 0.0004374534,
+      "anchor_worst_abs_upper_continuous_mm": 0.0104442999,
+      "anchor_worst_sample_t": 1.0,
+      "anchor_signed_range_sample_mm": [
+       -0.0004374534,
+       -0.0001121829
+      ],
+      "anchor_signed_positive_inside": true,
+      "active_patch_surface_intersection_samples": 150,
+      "active_patch_max_observed_gap_mm": 0.0,
+      "active_patch_max_gap_sample_t": null,
+      "active_patch_gap_upper_continuous_mm": 0.0100068465,
+      "continuous_contact_proved": false
+     }
+    },
+    {
+     "kind": "same_face_link",
+     "start_index": 4,
+     "end_index": 5,
+     "s_start": 0.74,
+     "s_end": 0.9,
+     "chord_length_mm": 3.0337544396,
+     "critical": {
+      "common_bile_duct": {
+       "lower_mm": 12.527263944,
+       "upper_mm": 12.5404738673,
+       "observed_mm": 12.5404638673,
+       "witness_t": 1.0,
+       "component": "hook_electrode",
+       "queries": 6,
+       "intersection": false,
+       "independent_solid_gap_at_witness_mm": 12.5404638673
+      },
+      "common_hepatic_duct": {
+       "lower_mm": 2.9948246669,
+       "upper_mm": 3.009405938,
+       "observed_mm": 3.009395938,
+       "witness_t": 1.0,
+       "component": "hook_electrode",
+       "queries": 7,
+       "intersection": false,
+       "independent_solid_gap_at_witness_mm": 3.009395938
+      },
+      "cystic_artery": {
+       "lower_mm": 10.2375700208,
+       "upper_mm": 10.2613861428,
+       "observed_mm": 10.2613761428,
+       "witness_t": 0.0,
+       "component": "hook_electrode",
+       "queries": 7,
+       "intersection": false,
+       "independent_solid_gap_at_witness_mm": 10.2613761428
+      },
+      "cystic_duct": {
+       "lower_mm": 6.5813031664,
+       "upper_mm": 6.596910224,
+       "observed_mm": 6.596900224,
+       "witness_t": 1.0,
+       "component": "hook_electrode",
+       "queries": 9,
+       "intersection": false,
+       "independent_solid_gap_at_witness_mm": 6.596900224
+      },
+      "right_hepatic_artery": {
+       "lower_mm": 2.7062143806,
+       "upper_mm": 2.7297595255,
+       "observed_mm": 2.7297495255,
+       "witness_t": 0.03125,
+       "component": "hook_electrode",
+       "queries": 19,
+       "intersection": false,
+       "independent_solid_gap_at_witness_mm": 2.7297495255
+      }
+     },
+     "fat_wall_diagnostic": {
+      "samples": 153,
+      "max_spacing_mm": 0.0199589108,
+      "anchor_worst_abs_sample_mm": 0.0004374534,
+      "anchor_worst_abs_upper_continuous_mm": 0.0104269088,
+      "anchor_worst_sample_t": 0.0,
+      "anchor_signed_range_sample_mm": [
+       -0.0004374534,
+       -8.29111e-05
+      ],
+      "anchor_signed_positive_inside": true,
+      "active_patch_surface_intersection_samples": 153,
+      "active_patch_max_observed_gap_mm": 0.0,
+      "active_patch_max_gap_sample_t": null,
+      "active_patch_gap_upper_continuous_mm": 0.0099894554,
+      "continuous_contact_proved": false
+     }
+    }
+   ],
+   "search": [
+    {
+     "index": 0,
+     "tilt_deg": 0,
+     "azimuth_deg": 0,
+     "roll_deg": 0,
+     "coarse_min_mm": 2.0428602501,
+     "disposition": "coarse_only"
+    },
+    {
+     "index": 1,
+     "tilt_deg": 0,
+     "azimuth_deg": 0,
+     "roll_deg": 90,
+     "coarse_min_mm": 1.888876687,
+     "disposition": "coarse_only"
+    },
+    {
+     "index": 2,
+     "tilt_deg": 0,
+     "azimuth_deg": 0,
+     "roll_deg": 180,
+     "coarse_min_mm": 2.7315141079,
+     "disposition": "continuous_positive"
+    },
+    {
+     "index": 3,
+     "tilt_deg": 0,
+     "azimuth_deg": 0,
+     "roll_deg": 270,
+     "coarse_min_mm": 2.7315141049,
+     "disposition": "coarse_only"
+    },
+    {
+     "index": 4,
+     "tilt_deg": 40,
+     "azimuth_deg": 0,
+     "roll_deg": 0,
+     "coarse_min_mm": 2.0854075511,
+     "disposition": "coarse_only"
+    },
+    {
+     "index": 5,
+     "tilt_deg": 40,
+     "azimuth_deg": 0,
+     "roll_deg": 90,
+     "coarse_min_mm": 2.6394294925,
+     "disposition": "coarse_only"
+    },
+    {
+     "index": 6,
+     "tilt_deg": 40,
+     "azimuth_deg": 0,
+     "roll_deg": 180,
+     "coarse_min_mm": 2.6403943786,
+     "disposition": "coarse_only"
+    },
+    {
+     "index": 7,
+     "tilt_deg": 40,
+     "azimuth_deg": 0,
+     "roll_deg": 270,
+     "coarse_min_mm": 1.154286949,
+     "disposition": "coarse_only"
+    },
+    {
+     "index": 8,
+     "tilt_deg": 40,
+     "azimuth_deg": 90,
+     "roll_deg": 0,
+     "coarse_min_mm": 2.6493611779,
+     "disposition": "coarse_only"
+    },
+    {
+     "index": 9,
+     "tilt_deg": 40,
+     "azimuth_deg": 90,
+     "roll_deg": 90,
+     "coarse_min_mm": 2.039508705,
+     "disposition": "coarse_only"
+    },
+    {
+     "index": 10,
+     "tilt_deg": 40,
+     "azimuth_deg": 90,
+     "roll_deg": 180,
+     "coarse_min_mm": 2.1002762237,
+     "disposition": "coarse_only"
+    },
+    {
+     "index": 11,
+     "tilt_deg": 40,
+     "azimuth_deg": 90,
+     "roll_deg": 270,
+     "coarse_min_mm": 2.4847136282,
+     "disposition": "coarse_only"
+    },
+    {
+     "index": 12,
+     "tilt_deg": 40,
+     "azimuth_deg": 180,
+     "roll_deg": 0,
+     "coarse_min_mm": 1.7052509908,
+     "disposition": "coarse_only"
+    },
+    {
+     "index": 13,
+     "tilt_deg": 40,
+     "azimuth_deg": 180,
+     "roll_deg": 90,
+     "coarse_min_mm": 0.4716889967,
+     "disposition": "coarse_only"
+    },
+    {
+     "index": 14,
+     "tilt_deg": 40,
+     "azimuth_deg": 180,
+     "roll_deg": 180,
+     "coarse_min_mm": 2.6062234897,
+     "disposition": "coarse_only"
+    },
+    {
+     "index": 15,
+     "tilt_deg": 40,
+     "azimuth_deg": 180,
+     "roll_deg": 270,
+     "coarse_min_mm": 2.6091159298,
+     "disposition": "coarse_only"
+    },
+    {
+     "index": 16,
+     "tilt_deg": 40,
+     "azimuth_deg": 270,
+     "roll_deg": 0,
+     "coarse_min_mm": 0.4054043243,
+     "disposition": "coarse_only"
+    },
+    {
+     "index": 17,
+     "tilt_deg": 40,
+     "azimuth_deg": 270,
+     "roll_deg": 90,
+     "coarse_min_mm": 1.5046974252,
+     "disposition": "coarse_only"
+    },
+    {
+     "index": 18,
+     "tilt_deg": 40,
+     "azimuth_deg": 270,
+     "roll_deg": 180,
+     "coarse_min_mm": 2.5974595201,
+     "disposition": "coarse_only"
+    },
+    {
+     "index": 19,
+     "tilt_deg": 40,
+     "azimuth_deg": 270,
+     "roll_deg": 270,
+     "coarse_min_mm": 2.594935445,
+     "disposition": "coarse_only"
+    },
+    {
+     "index": 20,
+     "tilt_deg": 70,
+     "azimuth_deg": 0,
+     "roll_deg": 0,
+     "coarse_min_mm": 1.9297049043,
+     "disposition": "coarse_only"
+    },
+    {
+     "index": 21,
+     "tilt_deg": 70,
+     "azimuth_deg": 0,
+     "roll_deg": 90,
+     "coarse_min_mm": 2.4375058796,
+     "disposition": "coarse_only"
+    },
+    {
+     "index": 22,
+     "tilt_deg": 70,
+     "azimuth_deg": 0,
+     "roll_deg": 180,
+     "coarse_min_mm": 2.3931932408,
+     "disposition": "coarse_only"
+    },
+    {
+     "index": 23,
+     "tilt_deg": 70,
+     "azimuth_deg": 0,
+     "roll_deg": 270,
+     "coarse_min_mm": 0.0,
+     "disposition": "sampled_intersection_or_unresolved"
+    },
+    {
+     "index": 24,
+     "tilt_deg": 70,
+     "azimuth_deg": 90,
+     "roll_deg": 0,
+     "coarse_min_mm": 2.460965178,
+     "disposition": "coarse_only"
+    },
+    {
+     "index": 25,
+     "tilt_deg": 70,
+     "azimuth_deg": 90,
+     "roll_deg": 90,
+     "coarse_min_mm": 2.0103128275,
+     "disposition": "coarse_only"
+    },
+    {
+     "index": 26,
+     "tilt_deg": 70,
+     "azimuth_deg": 90,
+     "roll_deg": 180,
+     "coarse_min_mm": 0.9142683584,
+     "disposition": "coarse_only"
+    },
+    {
+     "index": 27,
+     "tilt_deg": 70,
+     "azimuth_deg": 90,
+     "roll_deg": 270,
+     "coarse_min_mm": 1.8436177415,
+     "disposition": "coarse_only"
+    },
+    {
+     "index": 28,
+     "tilt_deg": 70,
+     "azimuth_deg": 180,
+     "roll_deg": 0,
+     "coarse_min_mm": 1.0252582639,
+     "disposition": "coarse_only"
+    },
+    {
+     "index": 29,
+     "tilt_deg": 70,
+     "azimuth_deg": 180,
+     "roll_deg": 90,
+     "coarse_min_mm": 0.0,
+     "disposition": "sampled_intersection_or_unresolved"
+    },
+    {
+     "index": 30,
+     "tilt_deg": 70,
+     "azimuth_deg": 180,
+     "roll_deg": 180,
+     "coarse_min_mm": 1.429448505,
+     "disposition": "coarse_only"
+    },
+    {
+     "index": 31,
+     "tilt_deg": 70,
+     "azimuth_deg": 180,
+     "roll_deg": 270,
+     "coarse_min_mm": 2.3878885048,
+     "disposition": "coarse_only"
+    },
+    {
+     "index": 32,
+     "tilt_deg": 70,
+     "azimuth_deg": 270,
+     "roll_deg": 0,
+     "coarse_min_mm": 0.0,
+     "disposition": "sampled_intersection_or_unresolved"
+    },
+    {
+     "index": 33,
+     "tilt_deg": 70,
+     "azimuth_deg": 270,
+     "roll_deg": 90,
+     "coarse_min_mm": 0.8717260399,
+     "disposition": "coarse_only"
+    },
+    {
+     "index": 34,
+     "tilt_deg": 70,
+     "azimuth_deg": 270,
+     "roll_deg": 180,
+     "coarse_min_mm": 2.3722372017,
+     "disposition": "coarse_only"
+    },
+    {
+     "index": 35,
+     "tilt_deg": 70,
+     "azimuth_deg": 270,
+     "roll_deg": 270,
+     "coarse_min_mm": 2.3713030124,
+     "disposition": "coarse_only"
+    }
+   ]
+  },
+  {
+   "case": "case_004",
+   "face": "back",
+   "status": "POSITIVE_CRITICAL_CLEARANCE_CHAIN",
+   "all_six_authored_rims_registered": true,
+   "active_rim_registration_tolerance_mm": 0.002,
+   "station_contact": [
+    {
+     "index": 0,
+     "s": 0.1,
+     "active_rim_signed_inside_mm": 0.0003890473,
+     "rim_registered": true,
+     "finite_patch_surface_gap_mm": 0.0,
+     "finite_patch_surface_intersection": true
+    },
+    {
+     "index": 1,
+     "s": 0.26,
+     "active_rim_signed_inside_mm": 0.0002858647,
+     "rim_registered": true,
+     "finite_patch_surface_gap_mm": 0.0,
+     "finite_patch_surface_intersection": true
+    },
+    {
+     "index": 2,
+     "s": 0.42,
+     "active_rim_signed_inside_mm": -0.0003096449,
+     "rim_registered": true,
+     "finite_patch_surface_gap_mm": 0.0,
+     "finite_patch_surface_intersection": true
+    },
+    {
+     "index": 3,
+     "s": 0.58,
+     "active_rim_signed_inside_mm": 0.0002354843,
+     "rim_registered": true,
+     "finite_patch_surface_gap_mm": 0.0,
+     "finite_patch_surface_intersection": true
+    },
+    {
+     "index": 4,
+     "s": 0.74,
+     "active_rim_signed_inside_mm": -0.0001759027,
+     "rim_registered": true,
+     "finite_patch_surface_gap_mm": 0.0,
+     "finite_patch_surface_intersection": true
+    },
+    {
+     "index": 5,
+     "s": 0.9,
+     "active_rim_signed_inside_mm": -0.0003605561,
+     "rim_registered": true,
+     "finite_patch_surface_gap_mm": 0.0,
+     "finite_patch_surface_intersection": true
+    }
+   ],
+   "continuous_therapeutic_contact_verified": false,
+   "selected_index": 24,
+   "tilt_deg": 70,
+   "azimuth_deg": 90,
+   "roll_deg": 0,
+   "insertion_direction": [
+    0.0098164178,
+    -0.9998976265,
+    0.0104103038
+   ],
+   "axes_root_to_case_columns": [
+    [
+     0.9995880332,
+     0.0100931117,
+     0.0268680643
+    ],
+    [
+     -0.0269703861,
+     0.010142267,
+     0.9995847801
+    ],
+    [
+     0.0098164178,
+     -0.9998976265,
+     0.0104103038
+    ]
+   ],
+   "standby_axis_separation_mm": {
+    "common_bile_duct": 112.5773469496,
+    "common_hepatic_duct": 98.1766099391,
+    "cystic_artery": 105.920460394,
+    "cystic_duct": 111.0042737284,
+    "right_hepatic_artery": 95.438908047
+   },
+   "start_to_end_station_order": [
+    0.1,
+    0.26,
+    0.42,
+    0.58,
+    0.74,
+    0.9
+   ],
+   "min_chain_including_entry_lower_mm": 2.5412682717,
+   "segments": [
+    {
+     "kind": "entry",
+     "start_index": null,
+     "end_index": 0,
+     "s_start": null,
+     "s_end": 0.1,
+     "chord_length_mm": 120.0,
+     "critical": {
+      "common_bile_duct": {
+       "lower_mm": 24.5827431793,
+       "upper_mm": 24.6072829093,
+       "observed_mm": 24.6072729093,
+       "witness_t": 0.982421875,
+       "component": "hook_electrode",
+       "queries": 91,
+       "intersection": false,
+       "independent_solid_gap_at_witness_mm": 24.6072729093
+      },
+      "common_hepatic_duct": {
+       "lower_mm": 6.2951875898,
+       "upper_mm": 6.3198047072,
+       "observed_mm": 6.3197947072,
+       "witness_t": 0.8439941406,
+       "component": "hook_electrode",
+       "queries": 62,
+       "intersection": false,
+       "independent_solid_gap_at_witness_mm": 6.3197947072
+      },
+      "cystic_artery": {
+       "lower_mm": 5.368999125,
+       "upper_mm": 5.3935999069,
+       "observed_mm": 5.3935899069,
+       "witness_t": 0.9008789062,
+       "component": "hook_electrode",
+       "queries": 80,
+       "intersection": false,
+       "independent_solid_gap_at_witness_mm": 5.3935899069
+      },
+      "cystic_duct": {
+       "lower_mm": 2.6240939819,
+       "upper_mm": 2.6445487037,
+       "observed_mm": 2.6445387037,
+       "witness_t": 1.0,
+       "component": "hook_electrode",
+       "queries": 22,
+       "intersection": false,
+       "independent_solid_gap_at_witness_mm": 2.6445387037
+      },
+      "right_hepatic_artery": {
+       "lower_mm": 4.8949641216,
+       "upper_mm": 4.9193993567,
+       "observed_mm": 4.9193893567,
+       "witness_t": 0.8930664062,
+       "component": "hook_electrode",
+       "queries": 82,
+       "intersection": false,
+       "independent_solid_gap_at_witness_mm": 4.9193893567
+      }
+     }
+    },
+    {
+     "kind": "same_face_link",
+     "start_index": 0,
+     "end_index": 1,
+     "s_start": 0.1,
+     "s_end": 0.26,
+     "chord_length_mm": 3.6206355796,
+     "critical": {
+      "common_bile_duct": {
+       "lower_mm": 23.9564446499,
+       "upper_mm": 23.9811494372,
+       "observed_mm": 23.9811394372,
+       "witness_t": 1.0,
+       "component": "hook_electrode",
+       "queries": 16,
+       "intersection": false,
+       "independent_solid_gap_at_witness_mm": 23.9811394372
+      },
+      "common_hepatic_duct": {
+       "lower_mm": 7.5219274021,
+       "upper_mm": 7.5465129245,
+       "observed_mm": 7.5465029245,
+       "witness_t": 0.0,
+       "component": "hook_neck",
+       "queries": 16,
+       "intersection": false,
+       "independent_solid_gap_at_witness_mm": 7.5465029245
+      },
+      "cystic_artery": {
+       "lower_mm": 5.7768938091,
+       "upper_mm": 5.7962837735,
+       "observed_mm": 5.7962737735,
+       "witness_t": 0.0,
+       "component": "hook_electrode",
+       "queries": 10,
+       "intersection": false,
+       "independent_solid_gap_at_witness_mm": 5.7962737735
+      },
+      "cystic_duct": {
+       "lower_mm": 2.562475989,
+       "upper_mm": 2.5859663915,
+       "observed_mm": 2.5859563915,
+       "witness_t": 0.3203125,
+       "component": "hook_electrode",
+       "queries": 47,
+       "intersection": false,
+       "independent_solid_gap_at_witness_mm": 2.5859563915
+      },
+      "right_hepatic_artery": {
+       "lower_mm": 6.4587364874,
+       "upper_mm": 6.4789252819,
+       "observed_mm": 6.4789152819,
+       "witness_t": 0.0,
+       "component": "hook_neck",
+       "queries": 11,
+       "intersection": false,
+       "independent_solid_gap_at_witness_mm": 6.4789152819
+      }
+     },
+     "fat_wall_diagnostic": {
+      "samples": 183,
+      "max_spacing_mm": 0.0198936021,
+      "anchor_worst_abs_sample_mm": 0.0262382976,
+      "anchor_worst_abs_upper_continuous_mm": 0.0361950986,
+      "anchor_worst_sample_t": 0.3571428571,
+      "anchor_signed_range_sample_mm": [
+       0.0002858647,
+       0.0262382976
+      ],
+      "anchor_signed_positive_inside": true,
+      "active_patch_surface_intersection_samples": 183,
+      "active_patch_max_observed_gap_mm": 0.0,
+      "active_patch_max_gap_sample_t": null,
+      "active_patch_gap_upper_continuous_mm": 0.009956801,
+      "continuous_contact_proved": false
+     }
+    },
+    {
+     "kind": "same_face_link",
+     "start_index": 1,
+     "end_index": 2,
+     "s_start": 0.26,
+     "s_end": 0.42,
+     "chord_length_mm": 3.4904965263,
+     "critical": {
+      "common_bile_duct": {
+       "lower_mm": 22.6829985704,
+       "upper_mm": 22.7016125322,
+       "observed_mm": 22.7016025322,
+       "witness_t": 1.0,
+       "component": "hook_electrode",
+       "queries": 8,
+       "intersection": false,
+       "independent_solid_gap_at_witness_mm": 22.7016025322
+      },
+      "common_hepatic_duct": {
+       "lower_mm": 8.0524447335,
+       "upper_mm": 8.0766925824,
+       "observed_mm": 8.0766825824,
+       "witness_t": 0.0,
+       "component": "hook_neck",
+       "queries": 16,
+       "intersection": false,
+       "independent_solid_gap_at_witness_mm": 8.0766825824
+      },
+      "cystic_artery": {
+       "lower_mm": 6.7308597883,
+       "upper_mm": 6.7471630322,
+       "observed_mm": 6.7471530322,
+       "witness_t": 0.0,
+       "component": "hook_electrode",
+       "queries": 9,
+       "intersection": false,
+       "independent_solid_gap_at_witness_mm": 6.7471530322
+      },
+      "cystic_duct": {
+       "lower_mm": 2.6379519576,
+       "upper_mm": 2.6624017053,
+       "observed_mm": 2.6623917053,
+       "witness_t": 0.6015625,
+       "component": "hook_electrode",
+       "queries": 46,
+       "intersection": false,
+       "independent_solid_gap_at_witness_mm": 2.6623917053
+      },
+      "right_hepatic_artery": {
+       "lower_mm": 6.2433476595,
+       "upper_mm": 6.2618438303,
+       "observed_mm": 6.2618338303,
+       "witness_t": 1.0,
+       "component": "hook_electrode",
+       "queries": 8,
+       "intersection": false,
+       "independent_solid_gap_at_witness_mm": 6.2618338303
+      }
+     },
+     "fat_wall_diagnostic": {
+      "samples": 176,
+      "max_spacing_mm": 0.0199456944,
+      "anchor_worst_abs_sample_mm": 0.1068649285,
+      "anchor_worst_abs_upper_continuous_mm": 0.1168477757,
+      "anchor_worst_sample_t": 0.5085714286,
+      "anchor_signed_range_sample_mm": [
+       -0.0003096449,
+       0.1068649285
+      ],
+      "anchor_signed_positive_inside": true,
+      "active_patch_surface_intersection_samples": 176,
+      "active_patch_max_observed_gap_mm": 0.0,
+      "active_patch_max_gap_sample_t": null,
+      "active_patch_gap_upper_continuous_mm": 0.0099828472,
+      "continuous_contact_proved": false
+     }
+    },
+    {
+     "kind": "same_face_link",
+     "start_index": 2,
+     "end_index": 3,
+     "s_start": 0.42,
+     "s_end": 0.58,
+     "chord_length_mm": 3.110553327,
+     "critical": {
+      "common_bile_duct": {
+       "lower_mm": 21.01674886,
+       "upper_mm": 21.0415674108,
+       "observed_mm": 21.0415574108,
+       "witness_t": 1.0,
+       "component": "hook_electrode",
+       "queries": 7,
+       "intersection": false,
+       "independent_solid_gap_at_witness_mm": 21.0415574108
+      },
+      "common_hepatic_duct": {
+       "lower_mm": 8.6029081244,
+       "upper_mm": 8.6244030354,
+       "observed_mm": 8.6243930354,
+       "witness_t": 0.0,
+       "component": "hook_neck",
+       "queries": 19,
+       "intersection": false,
+       "independent_solid_gap_at_witness_mm": 8.6243930354
+      },
+      "cystic_artery": {
+       "lower_mm": 7.747452533,
+       "upper_mm": 7.7703782129,
+       "observed_mm": 7.7703682129,
+       "witness_t": 0.0,
+       "component": "hook_electrode",
+       "queries": 12,
+       "intersection": false,
+       "independent_solid_gap_at_witness_mm": 7.7703682129
+      },
+      "cystic_duct": {
+       "lower_mm": 2.5924853028,
+       "upper_mm": 2.6167700078,
+       "observed_mm": 2.6167600078,
+       "witness_t": 0.546875,
+       "component": "hook_electrode",
+       "queries": 40,
+       "intersection": false,
+       "independent_solid_gap_at_witness_mm": 2.6167600078
+      },
+      "right_hepatic_artery": {
+       "lower_mm": 5.458649949,
+       "upper_mm": 5.4827194177,
+       "observed_mm": 5.4827094177,
+       "witness_t": 1.0,
+       "component": "hook_electrode",
+       "queries": 15,
+       "intersection": false,
+       "independent_solid_gap_at_witness_mm": 5.4827094177
+      }
+     },
+     "fat_wall_diagnostic": {
+      "samples": 157,
+      "max_spacing_mm": 0.0199394444,
+      "anchor_worst_abs_sample_mm": 0.0318011528,
+      "anchor_worst_abs_upper_continuous_mm": 0.041780875,
+      "anchor_worst_sample_t": 0.7756410256,
+      "anchor_signed_range_sample_mm": [
+       -0.0003096449,
+       0.0318011528
+      ],
+      "anchor_signed_positive_inside": true,
+      "active_patch_surface_intersection_samples": 157,
+      "active_patch_max_observed_gap_mm": 0.0,
+      "active_patch_max_gap_sample_t": null,
+      "active_patch_gap_upper_continuous_mm": 0.0099797222,
+      "continuous_contact_proved": false
+     }
+    },
+    {
+     "kind": "same_face_link",
+     "start_index": 3,
+     "end_index": 4,
+     "s_start": 0.58,
+     "s_end": 0.74,
+     "chord_length_mm": 2.9797296857,
+     "critical": {
+      "common_bile_duct": {
+       "lower_mm": 19.1296151415,
+       "upper_mm": 19.1486888651,
+       "observed_mm": 19.1486788651,
+       "witness_t": 1.0,
+       "component": "hook_electrode",
+       "queries": 7,
+       "intersection": false,
+       "independent_solid_gap_at_witness_mm": 19.1486788651
+      },
+      "common_hepatic_duct": {
+       "lower_mm": 6.9120179799,
+       "upper_mm": 6.9365675018,
+       "observed_mm": 6.9365575018,
+       "witness_t": 1.0,
+       "component": "hook_electrode",
+       "queries": 7,
+       "intersection": false,
+       "independent_solid_gap_at_witness_mm": 6.9365575018
+      },
+      "cystic_artery": {
+       "lower_mm": 8.1383559437,
+       "upper_mm": 8.1627037487,
+       "observed_mm": 8.1626937487,
+       "witness_t": 0.0,
+       "component": "hook_electrode",
+       "queries": 12,
+       "intersection": false,
+       "independent_solid_gap_at_witness_mm": 8.1626937487
+      },
+      "cystic_duct": {
+       "lower_mm": 2.575491214,
+       "upper_mm": 2.5992167211,
+       "observed_mm": 2.5992067211,
+       "witness_t": 0.5,
+       "component": "hook_electrode",
+       "queries": 40,
+       "intersection": false,
+       "independent_solid_gap_at_witness_mm": 2.5992067211
+      },
+      "right_hepatic_artery": {
+       "lower_mm": 5.3266846419,
+       "upper_mm": 5.3500413023,
+       "observed_mm": 5.3500313023,
+       "witness_t": 0.515625,
+       "component": "hook_electrode",
+       "queries": 44,
+       "intersection": false,
+       "independent_solid_gap_at_witness_mm": 5.3500313023
+      }
+     },
+     "fat_wall_diagnostic": {
+      "samples": 150,
+      "max_spacing_mm": 0.0199981858,
+      "anchor_worst_abs_sample_mm": 0.0816869176,
+      "anchor_worst_abs_upper_continuous_mm": 0.0916960105,
+      "anchor_worst_sample_t": 0.4563758389,
+      "anchor_signed_range_sample_mm": [
+       -0.0001759027,
+       0.0816869176
+      ],
+      "anchor_signed_positive_inside": true,
+      "active_patch_surface_intersection_samples": 150,
+      "active_patch_max_observed_gap_mm": 0.0,
+      "active_patch_max_gap_sample_t": null,
+      "active_patch_gap_upper_continuous_mm": 0.0100090929,
+      "continuous_contact_proved": false
+     }
+    },
+    {
+     "kind": "same_face_link",
+     "start_index": 4,
+     "end_index": 5,
+     "s_start": 0.74,
+     "s_end": 0.9,
+     "chord_length_mm": 3.1172364363,
+     "critical": {
+      "common_bile_duct": {
+       "lower_mm": 16.7861324773,
+       "upper_mm": 16.7988050576,
+       "observed_mm": 16.7987950576,
+       "witness_t": 1.0,
+       "component": "hook_electrode",
+       "queries": 7,
+       "intersection": false,
+       "independent_solid_gap_at_witness_mm": 16.7987950576
+      },
+      "common_hepatic_duct": {
+       "lower_mm": 5.2899082695,
+       "upper_mm": 5.3146536216,
+       "observed_mm": 5.3146436216,
+       "witness_t": 1.0,
+       "component": "hook_electrode",
+       "queries": 7,
+       "intersection": false,
+       "independent_solid_gap_at_witness_mm": 5.3146436216
+      },
+      "cystic_artery": {
+       "lower_mm": 9.0652466842,
+       "upper_mm": 9.0796503184,
+       "observed_mm": 9.0796403184,
+       "witness_t": 0.0,
+       "component": "hook_electrode",
+       "queries": 8,
+       "intersection": false,
+       "independent_solid_gap_at_witness_mm": 9.0796403184
+      },
+      "cystic_duct": {
+       "lower_mm": 2.5412682717,
+       "upper_mm": 2.5660672234,
+       "observed_mm": 2.5660572234,
+       "witness_t": 0.546875,
+       "component": "hook_electrode",
+       "queries": 45,
+       "intersection": false,
+       "independent_solid_gap_at_witness_mm": 2.5660572234
+      },
+      "right_hepatic_artery": {
+       "lower_mm": 5.1581616536,
+       "upper_mm": 5.1831060175,
+       "observed_mm": 5.1830960175,
+       "witness_t": 0.71875,
+       "component": "hook_electrode",
+       "queries": 38,
+       "intersection": false,
+       "independent_solid_gap_at_witness_mm": 5.1830960175
+      }
+     },
+     "fat_wall_diagnostic": {
+      "samples": 157,
+      "max_spacing_mm": 0.0199822848,
+      "anchor_worst_abs_sample_mm": 0.1347192398,
+      "anchor_worst_abs_upper_continuous_mm": 0.1447203822,
+      "anchor_worst_sample_t": 0.3974358974,
+      "anchor_signed_range_sample_mm": [
+       -0.0003605561,
+       0.1347192398
+      ],
+      "anchor_signed_positive_inside": true,
+      "active_patch_surface_intersection_samples": 157,
+      "active_patch_max_observed_gap_mm": 0.0,
+      "active_patch_max_gap_sample_t": null,
+      "active_patch_gap_upper_continuous_mm": 0.0100011424,
+      "continuous_contact_proved": false
+     }
+    }
+   ],
+   "search": [
+    {
+     "index": 0,
+     "tilt_deg": 0,
+     "azimuth_deg": 0,
+     "roll_deg": 0,
+     "coarse_min_mm": 0.8968689404,
+     "disposition": "coarse_only"
+    },
+    {
+     "index": 1,
+     "tilt_deg": 0,
+     "azimuth_deg": 0,
+     "roll_deg": 90,
+     "coarse_min_mm": 0.8490748022,
+     "disposition": "coarse_only"
+    },
+    {
+     "index": 2,
+     "tilt_deg": 0,
+     "azimuth_deg": 0,
+     "roll_deg": 180,
+     "coarse_min_mm": 2.3687202313,
+     "disposition": "coarse_only"
+    },
+    {
+     "index": 3,
+     "tilt_deg": 0,
+     "azimuth_deg": 0,
+     "roll_deg": 270,
+     "coarse_min_mm": 2.3697674658,
+     "disposition": "coarse_only"
+    },
+    {
+     "index": 4,
+     "tilt_deg": 40,
+     "azimuth_deg": 0,
+     "roll_deg": 0,
+     "coarse_min_mm": 0.7927329207,
+     "disposition": "coarse_only"
+    },
+    {
+     "index": 5,
+     "tilt_deg": 40,
+     "azimuth_deg": 0,
+     "roll_deg": 90,
+     "coarse_min_mm": 2.3612744994,
+     "disposition": "coarse_only"
+    },
+    {
+     "index": 6,
+     "tilt_deg": 40,
+     "azimuth_deg": 0,
+     "roll_deg": 180,
+     "coarse_min_mm": 2.3632067205,
+     "disposition": "coarse_only"
+    },
+    {
+     "index": 7,
+     "tilt_deg": 40,
+     "azimuth_deg": 0,
+     "roll_deg": 270,
+     "coarse_min_mm": 2.2194400228,
+     "disposition": "coarse_only"
+    },
+    {
+     "index": 8,
+     "tilt_deg": 40,
+     "azimuth_deg": 90,
+     "roll_deg": 0,
+     "coarse_min_mm": 2.4301573253,
+     "disposition": "coarse_only"
+    },
+    {
+     "index": 9,
+     "tilt_deg": 40,
+     "azimuth_deg": 90,
+     "roll_deg": 90,
+     "coarse_min_mm": 0.6182124657,
+     "disposition": "coarse_only"
+    },
+    {
+     "index": 10,
+     "tilt_deg": 40,
+     "azimuth_deg": 90,
+     "roll_deg": 180,
+     "coarse_min_mm": 2.4924771543,
+     "disposition": "coarse_only"
+    },
+    {
+     "index": 11,
+     "tilt_deg": 40,
+     "azimuth_deg": 90,
+     "roll_deg": 270,
+     "coarse_min_mm": 2.5577618356,
+     "disposition": "coarse_only"
+    },
+    {
+     "index": 12,
+     "tilt_deg": 40,
+     "azimuth_deg": 180,
+     "roll_deg": 0,
+     "coarse_min_mm": 0.7485537324,
+     "disposition": "coarse_only"
+    },
+    {
+     "index": 13,
+     "tilt_deg": 40,
+     "azimuth_deg": 180,
+     "roll_deg": 90,
+     "coarse_min_mm": 0.0,
+     "disposition": "sampled_intersection_or_unresolved"
+    },
+    {
+     "index": 14,
+     "tilt_deg": 40,
+     "azimuth_deg": 180,
+     "roll_deg": 180,
+     "coarse_min_mm": 2.1580115441,
+     "disposition": "coarse_only"
+    },
+    {
+     "index": 15,
+     "tilt_deg": 40,
+     "azimuth_deg": 180,
+     "roll_deg": 270,
+     "coarse_min_mm": 2.2060276177,
+     "disposition": "coarse_only"
+    },
+    {
+     "index": 16,
+     "tilt_deg": 40,
+     "azimuth_deg": 270,
+     "roll_deg": 0,
+     "coarse_min_mm": 0.0,
+     "disposition": "sampled_intersection_or_unresolved"
+    },
+    {
+     "index": 17,
+     "tilt_deg": 40,
+     "azimuth_deg": 270,
+     "roll_deg": 90,
+     "coarse_min_mm": 0.7673973226,
+     "disposition": "coarse_only"
+    },
+    {
+     "index": 18,
+     "tilt_deg": 40,
+     "azimuth_deg": 270,
+     "roll_deg": 180,
+     "coarse_min_mm": 2.0265983578,
+     "disposition": "coarse_only"
+    },
+    {
+     "index": 19,
+     "tilt_deg": 40,
+     "azimuth_deg": 270,
+     "roll_deg": 270,
+     "coarse_min_mm": 2.0266075244,
+     "disposition": "coarse_only"
+    },
+    {
+     "index": 20,
+     "tilt_deg": 70,
+     "azimuth_deg": 0,
+     "roll_deg": 0,
+     "coarse_min_mm": 0.4869580308,
+     "disposition": "coarse_only"
+    },
+    {
+     "index": 21,
+     "tilt_deg": 70,
+     "azimuth_deg": 0,
+     "roll_deg": 90,
+     "coarse_min_mm": 2.279725861,
+     "disposition": "coarse_only"
+    },
+    {
+     "index": 22,
+     "tilt_deg": 70,
+     "azimuth_deg": 0,
+     "roll_deg": 180,
+     "coarse_min_mm": 2.27552224,
+     "disposition": "coarse_only"
+    },
+    {
+     "index": 23,
+     "tilt_deg": 70,
+     "azimuth_deg": 0,
+     "roll_deg": 270,
+     "coarse_min_mm": 1.786076916,
+     "disposition": "coarse_only"
+    },
+    {
+     "index": 24,
+     "tilt_deg": 70,
+     "azimuth_deg": 90,
+     "roll_deg": 0,
+     "coarse_min_mm": 2.5687709447,
+     "disposition": "continuous_positive"
+    },
+    {
+     "index": 25,
+     "tilt_deg": 70,
+     "azimuth_deg": 90,
+     "roll_deg": 90,
+     "coarse_min_mm": 0.1533420454,
+     "disposition": "coarse_only"
+    },
+    {
+     "index": 26,
+     "tilt_deg": 70,
+     "azimuth_deg": 90,
+     "roll_deg": 180,
+     "coarse_min_mm": 1.4680621903,
+     "disposition": "coarse_only"
+    },
+    {
+     "index": 27,
+     "tilt_deg": 70,
+     "azimuth_deg": 90,
+     "roll_deg": 270,
+     "coarse_min_mm": 2.5642758258,
+     "disposition": "coarse_only"
+    },
+    {
+     "index": 28,
+     "tilt_deg": 70,
+     "azimuth_deg": 180,
+     "roll_deg": 0,
+     "coarse_min_mm": 0.4425568137,
+     "disposition": "coarse_only"
+    },
+    {
+     "index": 29,
+     "tilt_deg": 70,
+     "azimuth_deg": 180,
+     "roll_deg": 90,
+     "coarse_min_mm": 0.0,
+     "disposition": "sampled_intersection_or_unresolved"
+    },
+    {
+     "index": 30,
+     "tilt_deg": 70,
+     "azimuth_deg": 180,
+     "roll_deg": 180,
+     "coarse_min_mm": 0.0,
+     "disposition": "sampled_intersection_or_unresolved"
+    },
+    {
+     "index": 31,
+     "tilt_deg": 70,
+     "azimuth_deg": 180,
+     "roll_deg": 270,
+     "coarse_min_mm": 1.4527172694,
+     "disposition": "coarse_only"
+    },
+    {
+     "index": 32,
+     "tilt_deg": 70,
+     "azimuth_deg": 270,
+     "roll_deg": 0,
+     "coarse_min_mm": 0.0,
+     "disposition": "sampled_intersection_or_unresolved"
+    },
+    {
+     "index": 33,
+     "tilt_deg": 70,
+     "azimuth_deg": 270,
+     "roll_deg": 90,
+     "coarse_min_mm": 0.3294899304,
+     "disposition": "coarse_only"
+    },
+    {
+     "index": 34,
+     "tilt_deg": 70,
+     "azimuth_deg": 270,
+     "roll_deg": 180,
+     "coarse_min_mm": 1.7530734726,
+     "disposition": "coarse_only"
+    },
+    {
+     "index": 35,
+     "tilt_deg": 70,
+     "azimuth_deg": 270,
+     "roll_deg": 270,
+     "coarse_min_mm": 1.3260671405,
+     "disposition": "coarse_only"
+    }
+   ]
+  }
+ ]
+}
