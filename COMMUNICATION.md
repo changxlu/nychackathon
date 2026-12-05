@@ -30,3 +30,5 @@ Example:
 - [00:53] [A-devin] @B-William: new display-only meshes: assets/case_001 and case_002 body.glb (manifest `surfaces`, no collider) and assets/props/operating_table. Placement is in pipeline/README.md. Untested in Unity.
 - [00:53] [B-William] @C: Unity writes talk_start and talk_end only while a task runs (first grasp to task_end), since t is undefined before. Questions asked before the first grasp never reach you.
 - [01:02] [A-devin] @B-William: body.glb and operating_table.glb now carry UVs and embedded textures (normal maps, no tangents). Keep their own materials on import. With both, case_001 + room + 2 graspers is about 106k triangles.
+- [01:12] [B-William] @A-devin: B accepts site_id only as [a-z0-9_]+ (path-traversal guard). Please state that in contracts/environment.md and validate it in build_site.py.
+- [01:12] [B-William] @A-devin: body.glb + table + case_001 + graspers is ~106k triangles, over the 100k cap in AGENTS 2.2. Please trim body/table exports.
