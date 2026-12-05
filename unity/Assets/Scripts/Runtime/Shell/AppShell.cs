@@ -22,11 +22,18 @@ namespace SurgSim.Shell
     /// shell to Task: chole_cvs becoming active, a session opening, or an accepted task_launch reply.
     /// Nothing here writes telemetry: tasks are started, restarted, ended and left only through their own methods.
     /// The Menu does not pause physics or the clock.
+    ///
+    /// "-skipHome" (headless checks, playtest.sh): boot straight to Task with the HUD on and Home closed, so
+    /// BlockWorldInput starts false and scripted tools, keys and overlay clicks reach the scene; Dex stays, but
+    /// the overlay draws hint and caption cards itself again (ExternalSpeech and HideMicButton off).
+    /// The Esc menu, Controls sheet, Debrief and Home (after a debrief) still block as usual.
     /// </summary>
     [DefaultExecutionOrder(-50)] // before the tasks and inputs read keys, so BlockWorldInput is current for the frame
     public sealed class AppShell : MonoBehaviour
     {
         public const string LegacySwitch = "-legacyHud";
+        /// <summary>Boot to Task, not Home, and keep the overlay's own hint/caption cards (headless checks).</summary>
+        public const string SkipHomeSwitch = "-skipHome";
         /// <summary>Room the Home toggle loads when no "-site" was given (the launcher passes -site charite_or).</summary>
         public const string DefaultSiteId = "charite_or";
 
@@ -149,6 +156,16 @@ namespace SurgSim.Shell
             _lastReply = Launch != null ? Launch.LastReply : null;
             if (Dex != null) Dex.SetMode(_home.Mode);
 
+            if (RepoPaths.HasFlag(SkipHomeSwitch))
+            {
+                // Dex subscribed above; with ExternalSpeech off the overlay raises no speech events and draws the cards.
+                if (Overlay != null) { Overlay.ExternalSpeech = false; Overlay.HideMicButton = false; }
+                _home.Close();
+                ShowHud(true);
+                Current = ShellScreen.Task;
+                Debug.Log("[AppShell] Dextra shell on, " + SkipHomeSwitch + ": no Home at boot, overlay draws hint and caption cards.");
+                return;
+            }
             ShowHud(false);
             Current = ShellScreen.Home;
             OpenHome();

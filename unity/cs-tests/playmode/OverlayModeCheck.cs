@@ -65,8 +65,8 @@ static Button OptionButton(string marker)
 {
     foreach (Button b in UnityEngine.Object.FindObjectsByType<Button>(FindObjectsSortMode.None))
     {
-        Text t = b.GetComponentInChildren<Text>();
-        if (t != null && t.text != null && t.text.Contains(marker)) return b;
+        foreach (Text t in b.GetComponentsInChildren<Text>())
+            if (t != null && t.text != null && t.text.Contains(marker)) return b; // glass options: keycap Text comes first
     }
     return null;
 }

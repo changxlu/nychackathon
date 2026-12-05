@@ -12,7 +12,8 @@
 #   5. playmode/CaseImport.cs loads every case under <repo>/assets; check_case_import.py compares
 #      it with the raw GLBs (meters, no flip beyond glTFast's, liver on the patient's right).
 # Needs: Unity 6000.3.30f1, the `unity` CLI, python3 with `websockets`, `git lfs pull` done.
-# The project must not be open in another Unity editor.
+# The project must not be open in another Unity editor. The editor gets -skipHome: no shell Home at boot,
+# so the scripted grasps are not behind Home's input block.
 # usage: cs-tests/playtest.sh [OUTPUT_DIR]     exit 0 = all passed
 set -u
 HERE=$(cd "$(dirname "$0")" && pwd)
@@ -35,7 +36,7 @@ cmd() { unity command "$@" --project-path "$PROJECT"; }
 fail=0
 note() { echo "== $*"; }
 
-"$BIN" -batchmode -projectPath "$PROJECT" -logFile "$OUT/editor.log" -sessionsDir "$OUT/sessions" -wsPort "$WS_PORT" >/dev/null 2>&1 &
+"$BIN" -batchmode -projectPath "$PROJECT" -logFile "$OUT/editor.log" -sessionsDir "$OUT/sessions" -wsPort "$WS_PORT" -skipHome >/dev/null 2>&1 &
 EDITOR_PID=$!
 quit_editor() {
   cmd editor.playmode stop >/dev/null 2>&1

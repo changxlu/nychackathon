@@ -34,14 +34,20 @@ static async Task Move(Grasper g, Vector3 to, float secs)
     }
 }
 
-// Brings the open tip onto the object, ready to close.
+// Brings the open tip onto the object, ready to close. Pegs are solid for the tip (PR 201), so a
+// seated ring is taken at its rim on the side toward the tool's pivot, not at its centre over the peg.
 static async Task Approach(Grasper g, PegObject obj)
 {
     Vector3 p = obj.transform.position;
-    await Move(g, new Vector3(p.x, 0.04f, p.z), 0.35f);
+    Vector3 side = g.Pivot - p; side.y = 0f;
+    side = side.sqrMagnitude > 1e-8f ? side.normalized * RimOffset : Vector3.zero;
+    await Move(g, new Vector3(p.x, 0.04f, p.z) + side, 0.35f);
     p = obj.transform.position;
-    await Move(g, p + Vector3.up * 0.001f, 0.25f);
+    await Move(g, p + side + Vector3.up * 0.001f, 0.25f);
 }
+
+// Peg radius 2 mm + tip sphere 1 mm + skin, with margin; inside the ring's 6 mm outer radius.
+const float RimOffset = 0.0045f;
 
 static async Task<bool> Pick(Grasper g, PegObject obj, StringBuilder log)
 {
@@ -150,8 +156,8 @@ foreach (PegObject obj in board.Objects.ToArray())
             Button pick = null;
             foreach (Button b in Object.FindObjectsByType<Button>(FindObjectsSortMode.None))
             {
-                Text t = b.GetComponentInChildren<Text>();
-                if (t != null && t.text.Contains("common bile duct")) pick = b;
+                foreach (Text t in b.GetComponentsInChildren<Text>()) // glass options: keycap Text comes first
+                    if (t != null && t.text.Contains("common bile duct")) pick = b;
             }
             log.AppendLine("quiz button found=" + (pick != null));
             if (pick != null) pick.onClick.Invoke();

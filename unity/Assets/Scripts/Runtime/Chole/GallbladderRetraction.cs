@@ -34,11 +34,15 @@ namespace SurgSim
     /// line with the retractor's tool ID (same meaning as owner B decision 4b: the grasp was lost,
     /// not released). Opening the jaw on purpose writes nothing.
     ///
-    /// Solid against the liver and the free tools: before a held swing or neck-shift step is committed,
-    /// the candidate pose is tried. If any gallbladder capsule would sink more than LiverSlackM deeper
-    /// into an enabled liver collider than it sat at rest (LiverDepth, a ray-parity volume test), or would come within TipBlocker.TipRadius +
-    /// 0.001 m of the tip of a tool that is not holding the gallbladder, the step is halved, up to
-    /// MaxStepHalvings times, else the previous pose is kept. Returning to rest is not limited.
+    /// Solid against the free tools, and the neck against the liver: before a held swing or neck-shift step
+    /// is committed, the candidate pose is tried. If any gallbladder capsule would come within
+    /// TipBlocker.TipRadius + 0.001 m of the tip of a tool that is not holding the gallbladder, or (neck
+    /// shift only) would sink more than LiverSlackM deeper into an enabled liver collider than it sat at rest
+    /// (LiverDepth, a ray-parity volume test; a pose already past that, from the swing, may not get deeper), the step is halved, up to MaxStepHalvings times, else the
+    /// previous pose is kept. Returning to rest is not limited.
+    /// The fundus swing is not tested against the liver: in this rigid model every cephalad or lateral fundus
+    /// pull (the retract_gallbladder manoeuvre, fundus over the liver) passes through the liver mesh within
+    /// about 1 degree, because the real liver edge lifts and the rigid one cannot. Testing it froze the step.
     ///
     /// Every number is a tunable simulation parameter, not a clinical threshold.
     /// Built and ticked by CholeCvsTask before the registered parts, so parts read a current AngleDeg.
@@ -58,14 +62,14 @@ namespace SurgSim
         /// <summary>Retraction angle that counts as retracted (step retract_gallbladder, dissection gate), degrees.</summary>
         public float RetractMinDeg = 20f;
         /// <summary>Largest neck shift from rest under neck traction, meters.</summary>
-        public float MaxNeckShiftM = 0.004f;
+        public float MaxNeckShiftM = 0.012f;
         /// <summary>How fast the held neck follows the tip, meters per second.</summary>
         public float NeckShiftSpeedMPerS = 0.04f;
         /// <summary>How fast a released neck returns to rest, meters per second.</summary>
         public float NeckReturnSpeedMPerS = 0.02f;
         /// <summary>The neck can be taken only within this fraction of the long axis from the neck end.</summary>
         public float NeckGrabFraction = 1f / 3f;
-        /// <summary>A held step may push a capsule at most this much deeper into the liver than at rest, meters.</summary>
+        /// <summary>A held neck-shift step may push a capsule at most this much deeper into the liver than at rest, meters.</summary>
         public float LiverSlackM = 0.0005f;
         /// <summary>How many times a blocked step is halved before the previous pose is kept.</summary>
         public int MaxStepHalvings = 6;
@@ -264,16 +268,32 @@ namespace SurgSim
             return best;
         }
 
-        // The body is at the candidate pose. oldTip = MinTipDistance at the committed pose.
-        bool PoseAllowed(float oldTip)
+        // Largest amount any capsule sits deeper in an enabled liver collider than at rest + LiverSlackM,
+        // meters (0 = within the slack everywhere). For the body at its current pose.
+        float LiverExcess()
         {
             var caps = _scene.GallbladderCapsules;
+            float worst = 0f;
             for (int j = 0; j < _liver.Length; j++)
             {
                 Collider c = _liver[j];
                 if (c == null || !c.enabled || !c.gameObject.activeInHierarchy) continue;
                 for (int i = 0; i < caps.Count && i < _restDepth.GetLength(0); i++)
-                    if (Depth(caps[i], c) > _restDepth[i, j] + LiverSlackM) return false;
+                    worst = Mathf.Max(worst, Depth(caps[i], c) - _restDepth[i, j] - LiverSlackM);
+            }
+            return worst;
+        }
+
+        // The body is at the candidate pose. oldTip = MinTipDistance and oldExcess = LiverExcess at the
+        // committed pose. The excess is measured against rest, and a pose already past it (the swing is
+        // not liver-limited, so a retracted fundus lies in the rigid liver) may move, but not deeper.
+        bool PoseAllowed(float oldTip, bool checkLiver, float oldExcess)
+        {
+            if (checkLiver)
+            {
+                // No epsilon: a tolerance per step would let many small steps creep deeper.
+                float e = LiverExcess();
+                if (e > 0f && e > oldExcess) return false;
             }
             if (_freeTips.Count > 0)
             {
@@ -286,17 +306,18 @@ namespace SurgSim
 
         // Tries the step from (fromRot, fromShift) to (toRot, toShift), halving it up to MaxStepHalvings
         // times. Returns the fraction of the step taken (0 = keep the previous pose). Leaves the body at
-        // the chosen pose.
-        float LimitStep(Quaternion fromRot, Vector3 fromShift, Quaternion toRot, Vector3 toShift)
+        // the chosen pose. checkLiver: also test liver depth (neck shift only, see the class summary).
+        float LimitStep(Quaternion fromRot, Vector3 fromShift, Quaternion toRot, Vector3 toShift, bool checkLiver)
         {
             CollectFreeTips();
             SetPose(fromRot, fromShift);
             float oldTip = _freeTips.Count > 0 ? MinTipDistance() : float.MaxValue;
+            float oldExcess = checkLiver ? LiverExcess() : 0f;
             float f = 1f;
             for (int k = 0; k <= MaxStepHalvings; k++, f *= 0.5f)
             {
                 SetPose(Quaternion.Slerp(fromRot, toRot, f), Vector3.Lerp(fromShift, toShift, f));
-                if (PoseAllowed(oldTip))
+                if (PoseAllowed(oldTip, checkLiver, oldExcess))
                 {
                     if (k > 0) BlockedSteps++;
                     return f;
@@ -391,7 +412,7 @@ namespace SurgSim
             Quaternion next = Quaternion.RotateTowards(_current, goal, speed * Mathf.Max(0f, dt));
             if (_held && !next.Equals(_current))
             {
-                float f = LimitStep(_current, _shift, next, _shift);
+                float f = LimitStep(_current, _shift, next, _shift, false);
                 next = f <= 0f ? _current : Quaternion.Slerp(_current, next, f);
                 moved = true; // the body was posed for the test: always put it back with Apply
             }
@@ -449,7 +470,7 @@ namespace SurgSim
             if (next.Equals(_shift)) return false;
             if (_neckHeld)
             {
-                float f = LimitStep(_current, _shift, _current, next);
+                float f = LimitStep(_current, _shift, _current, next, true);
                 if (f <= 0f) return true; // the body was posed for the test: Apply puts it back
                 next = Vector3.Lerp(_shift, next, f);
             }

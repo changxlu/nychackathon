@@ -118,6 +118,7 @@ Every switch the code reads (`RepoPaths.Arg` / `RepoPaths.HasFlag`), as of this 
 | `-feedbackMute` | Cues without sound | sound on |
 | `-feedbackConfig <path>` | Another feedback cue file | built in |
 | `-legacyHud` | No Dextra shell; the old IMGUI text | Dextra shell |
+| `-skipHome` | Headless checks and `cs-tests/playtest.sh`: the shell boots straight to the task (no Home, so world input is not blocked at start) and the overlay draws hint and caption cards itself instead of Dex's bubble. Esc menu, Controls sheet and Debrief still block input | Home at boot |
 | **Replay and tests** | | |
 | `-replay [path or session_id]` | Replay at start; alone (or before another switch) the newest session | off |
 | `-replayLoop` | Loop the replay | off |

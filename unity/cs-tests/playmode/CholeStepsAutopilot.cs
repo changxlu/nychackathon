@@ -105,7 +105,11 @@ static async Task PlaceTip(InstrumentBase inst, Vector3 want, float secs)
     for (int k = 0; k < 3; k++)
     {
         Vector3 offset = inst.TipPosition - inst.transform.position;
-        await MoveTool(inst, want - offset, k == 0 ? secs : 0.05f);
+        // Last two passes: a scripted placement (TipBlocker.Forget, as NeckPull does), so the tip lands on the
+        // target even where TipBlocker would stop a hand path at a neighbouring organ. The check tests the step
+        // rules; whether a hand can reach each target with blocking on is not tested here.
+        if (k > 0) TipBlocker.Forget(inst.transform);
+        await MoveTool(inst, want - offset, k == 0 ? secs : 0f);
         await Frames(1);
     }
 }
