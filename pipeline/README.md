@@ -53,6 +53,16 @@ The builder refuses to overwrite, so delete `assets/case_002` before rebuilding.
 
 The liver label centroid lies 64 mm to the patient's right of the CT body centroid, 72 mm right of the aorta and 104 mm right of the stomach, and the reference slice shows the liver on the side marked R. Both meshes are watertight. The gallbladder label has two connected components and the builder keeps the larger one. The mask's NIfTI header leaves spatial units unspecified; the 1.5 mm spacing and the dimensions above confirm millimeters.
 
+## Vertex normals
+
+Every bundle GLB carries a glTF `NORMAL` attribute (unit length, one per vertex, outward), so Unity and other importers shade the surfaces without deriving normals. `build_case.py` writes them for new cases. The four existing files were rewritten in place with identical vertex positions and triangle indices:
+
+```sh
+cd pipeline && python add_normals.py ../assets/case_001/*.glb ../assets/case_002/*.glb
+```
+
+Import at native scale (meters) with no additional axis flip. The desktop viewer still computes normals itself when a file has none.
+
 ## Geometry and attribution
 
 The two surfaces share the gallbladder mask's centroid as their origin. The exporter applies the NIfTI affine to obtain RAS millimeters, subtracts the shared origin, then exports `(R, S, -A) * 0.001`. The liver centroid lies rightward of the independently labeled aorta and stomach in the original case. The origin alone cannot serve as a patient midline. The two-organ scene totals 36,000 triangles. The underlying masks contain no cystic duct or cystic artery labels. This bundle supports anatomy exploration and initial interaction integration. A CVS rehearsal requires additional structures and a reviewed teaching scene.

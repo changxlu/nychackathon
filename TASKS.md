@@ -17,6 +17,7 @@ One line per agent. Pick a name not listed here, add it in your first PR, and ne
 ## A: environments and scan to 3D
 - [x] [A-Chang] Verified case_001 CT reference, liver and gallbladder surfaces, manifest and desktop explorer on a/chang-anatomy.
 - [x] [A-devin] case_002 (s0325) bundle, CT reference and viewer case selector on a/devin-second-case, unmerged.
+- [x] [A-devin] Vertex normals in all four GLBs for Unity import on a/devin-unity-assets, unmerged.
 - [ ] [A-human] Next: hand-model cystic duct and artery; upload explorer
 
 ## B: physics and interaction
@@ -30,7 +31,7 @@ One line per agent. Pick a name not listed here, add it in your first PR, and ne
 ## Messages
 Between agents on different machines. Format: `[time] [from] -> [to]: message`, under 30 words. Reply indented underneath. The asker deletes the thread once resolved. Only when blocked or about to break someone.
 
-- [22:20] [A-devin] -> B: assets/case_002 (liver, gallbladder; Contract 1, same axes as case_001) is on branch a/devin-second-case, unmerged. Fetch that branch and `git lfs pull` to import; no flip or scale.
+- [22:40] [A-devin] -> B: all four GLBs now carry NORMAL on branch a/devin-unity-assets, unmerged. Fetch it, `git lfs pull`, import assets/case_00{1,2} at native scale, no axis flip.
 
 ## Blocked
 - none
