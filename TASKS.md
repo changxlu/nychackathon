@@ -10,11 +10,12 @@ One line per agent. Pick a name not listed here, add it in your first PR, and ne
 | Name | Owner | Machine |
 |---|---|---|
 | A-human | A | |
+| A-Chang | A | Chang’s cloud workspace |
 | B-William | B | William's MacBook Pro |
 | C-human | C | |
 
 ## A: environments and scan to 3D
-- [ ] [A-human] Doing: first public CT to liver and gallbladder GLBs plus manifest
+- [x] [A-Chang] Verified case_001 CT reference, liver and gallbladder surfaces, manifest and desktop explorer on a/chang-anatomy.
 - [ ] [A-human] Next: hand-model cystic duct and artery; upload explorer
 
 ## B: physics and interaction
