@@ -67,6 +67,7 @@ namespace SurgSim
         readonly List<Behaviour> _homeLocked = new List<Behaviour>();
         GUIStyle _title, _text, _small, _button;
         Coroutine _routine;
+        bool _tipBlock, _tipBlockSaved;
 
         /// <summary>False when a switch asks for something else; Bootstrap then installs the Dextra shell as on main.</summary>
         public static bool Wanted()
@@ -178,6 +179,10 @@ namespace SurgSim
 
             // From here nothing but this script moves the scene.
             Chole.PartsPaused = true;
+            // Scripted straight-line moves cross organs on the way in; the tip blocker would stop them short.
+            _tipBlock = TipBlocker.Enabled;
+            TipBlocker.Enabled = false;
+            _tipBlockSaved = true;
             Disable(DesktopInput);
             Disable(InstrumentRack.Instance);
             Disable(Chole.GetComponent<CholeHud>());
@@ -258,6 +263,7 @@ namespace SurgSim
             if (Cam != null && _taskFar > 0f) Cam.farClipPlane = _taskFar;
             _taskFar = 0f;
             if (Chole != null) Chole.PartsPaused = false;
+            if (_tipBlockSaved) { TipBlocker.Enabled = _tipBlock; _tipBlockSaved = false; }
             foreach (Behaviour b in _disabled) if (b != null) b.enabled = true;
             _disabled.Clear();
             PartsDone = 0;
