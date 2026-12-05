@@ -18,7 +18,8 @@ namespace SurgSim
     /// anatomy the first ShaftGiveM behind the working end may press in, as tissue gives). If the
     /// new tip would put it inside anything solid, the tip goes only as far along its move as keeps
     /// the shaft clear (bisection), then tries each axis of the rest of the move on its own (a slide).
-    /// Solid for the shaft: all of the above plus loose objects, except what this tool holds.
+    /// Solid for the shaft: all of the above plus loose objects, except what this tool holds and an organ
+    /// drawn see-through for the view (ContextOrganClearance; the tip still stops on it).
     ///
     /// The tool writes the result back to TargetPosition, so input pushing into a surface does not
     /// build up a hidden offset.
@@ -229,7 +230,7 @@ namespace SurgSim
         {
             if (Mine(col, tool, heldObject)) return false;
             AnatomyStructure s = col.GetComponentInParent<AnatomyStructure>();
-            if (s != null) return !s.IsTube && s != held; // tubes lie under the working end: jaws, clips and the hook work on them
+            if (s != null) return !s.IsTube && s != held && !ContextOrganClearance.IsSeeThrough(s); // tubes lie under the working end; a see-through teaching organ is left out like in the sight tests
             return col.attachedRigidbody == null || !col.attachedRigidbody.transform.IsChildOf(tool);
         }
     }

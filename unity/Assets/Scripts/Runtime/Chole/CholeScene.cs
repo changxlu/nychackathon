@@ -399,14 +399,7 @@ namespace SurgSim
             right.Normalize();
             Vector3 up = Vector3.Cross(fwd, right).normalized;
 
-            LeftPivot = Target + Config.LeftPivotOffset;
-            RightPivot = Target + Config.RightPivotOffset;
-            if (Config.PortsBesideCamera)
-            {
-                Vector3 p;
-                if (ClearPort(-1f, right, up, out p)) LeftPivot = p;
-                if (ClearPort(1f, right, up, out p)) RightPivot = p;
-            }
+            ChoosePorts();
             ReachMin = Target - Config.ReachHalfExtents;
             ReachMax = Target + Config.ReachHalfExtents;
 
@@ -416,6 +409,30 @@ namespace SurgSim
 
             LeftHome = Home(Config.LeftHomeInView, right, up, fwd);
             RightHome = Home(Config.RightHomeInView, right, up, fwd);
+        }
+
+        /// <summary>
+        /// Sets LeftPivot and RightPivot: the fixed offsets, or with PortsBesideCamera the widest clear port
+        /// beside the camera on each side. Run again after organs are hidden or drawn see-through (the
+        /// task does, once its parts are built). True when either port moved.
+        /// </summary>
+        public bool ChoosePorts()
+        {
+            Vector3 oldL = LeftPivot, oldR = RightPivot;
+            Vector3 fwd = (Target - CameraPosition).normalized;
+            Vector3 right = Vector3.Cross(Vector3.up, fwd);
+            if (right.sqrMagnitude < 1e-10f) right = Vector3.right;
+            right.Normalize();
+            Vector3 up = Vector3.Cross(fwd, right).normalized;
+            LeftPivot = Target + Config.LeftPivotOffset;
+            RightPivot = Target + Config.RightPivotOffset;
+            if (Config.PortsBesideCamera)
+            {
+                Vector3 p;
+                if (ClearPort(-1f, right, up, out p)) LeftPivot = p;
+                if (ClearPort(1f, right, up, out p)) RightPivot = p;
+            }
+            return (LeftPivot - oldL).sqrMagnitude > 1e-12f || (RightPivot - oldR).sqrMagnitude > 1e-12f;
         }
 
         // The widest port beside the camera (side -1 = screen left, +1 = right) whose straight lines to
@@ -428,10 +445,34 @@ namespace SurgSim
                 foreach (float lift in Config.PortLiftM)
                 {
                     Vector3 p = CameraPosition + right * (side * spread) + up * lift;
-                    if (LiverBlocks(p, Target) || BlockedSamples(p) > 0) continue;
+                    if (LiverBlocks(p, Target) || BlockedSamples(p) > 0 || OrganBlocksPort(p)) continue;
                     port = p;
                     return true;
                 }
+            return false;
+        }
+
+        static readonly RaycastHit[] PortHits = new RaycastHit[32];
+
+        // True when any solid organ other than the liver and gallbladder (both tested elsewhere or
+        // moved by retraction) lies on a line from port to Target or to a sample along either cystic tube.
+        bool OrganBlocksPort(Vector3 port)
+        {
+            int n = Mathf.Max(2, Config.SightSamplesPerTube);
+            for (int i = -1; i < 2 * n; i++)
+            {
+                Vector3 to = i < 0 ? Target : (i % 2 == 0 ? CysticDuct : CysticArtery).PointAt((i / 2) / (float)(n - 1));
+                Vector3 d = to - port;
+                float len = d.magnitude;
+                if (len < 1e-6f) continue;
+                int hits = Physics.RaycastNonAlloc(port, d / len, PortHits, len, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore);
+                for (int h = 0; h < hits; h++)
+                {
+                    AnatomyStructure s = PortHits[h].collider.GetComponentInParent<AnatomyStructure>();
+                    if (s != null && !s.IsTube && s.Id != CholeConfig.Liver && s.Id != CholeConfig.Gallbladder
+                        && !ContextOrganClearance.IsSeeThrough(s)) return true;
+                }
+            }
             return false;
         }
 
