@@ -1,4 +1,5 @@
 using System.Globalization;
+using SurgSim.Shell;
 using UnityEngine;
 using UnityEngine.EventSystems;
 
@@ -21,6 +22,11 @@ namespace SurgSim
     /// Keys owned by the overlay and deliberately not used here: number keys (quiz answers)
     /// and T (push-to-talk). While the right mouse button is held the mouse and scroll belong to
     /// the camera (ScopeCamera.Panning) and the tip stays where it is.
+    ///
+    /// Shell gate (demo-shell-spec section 1): while ShellState.BlockWorldInput (Home, menu, debrief,
+    /// controls sheet, an inline confirm) nothing here acts: no movement, jaw, hand switch, R or M. While
+    /// the pointer is over UI the mouse does not move the tip or close the jaw; keys still work. M is
+    /// ignored while a session is open. With the shell active (ShellState.Active) the IMGUI text is off.
     /// </summary>
     public class DesktopInput : MonoBehaviour
     {
@@ -31,7 +37,7 @@ namespace SurgSim
         const string Help3 = "F2: chole_cvs task on case_001 (while no task is running)";
 
         /// <summary>Peg-board reach box, world meters. PegObject.ReachX/ReachZ follow these.</summary>
-        public static readonly Vector3 DefaultMin = new Vector3(-0.09f, -0.004f, -0.06f);
+        public static readonly Vector3 DefaultMin = new Vector3(-0.09f, 0.001f, -0.06f);
         public static readonly Vector3 DefaultMax = new Vector3(0.09f, 0.10f, 0.06f);
         /// <summary>Peg-board mouse scale: tip travel for a mouse move of one screen height, meters.</summary>
         public const float DefaultMetersPerScreenHeight = 0.22f;
@@ -54,16 +60,44 @@ namespace SurgSim
         /// <summary>The grasper of the hand input is moving now (its hand may hold another instrument).</summary>
         public Grasper Active { get { return _active; } }
 
+        /// <summary>The scene's DesktopInput, or null.</summary>
+        public static DesktopInput Instance { get; private set; }
+
+        public const string LegacyHudSwitch = "-legacyHud";
+        static int _legacyHudFlag = -1; // -1 unread, 0 absent, 1 present
+
+        /// <summary>
+        /// True while the Dextra shell owns the screen: the older IMGUI text (DesktopInput, CaseView, CholeHud,
+        /// InstrumentRack, PlaybackHud, SiteRoomStage) returns early from OnGUI. "-legacyHud" keeps it on.
+        /// </summary>
+        public static bool LegacyGuiHidden
+        {
+            get
+            {
+                if (!ShellState.Active) return false;
+                if (_legacyHudFlag < 0) _legacyHudFlag = RepoPaths.HasFlag(LegacyHudSwitch) ? 1 : 0;
+                return _legacyHudFlag == 0;
+            }
+        }
+
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        static void ResetStatics() { _legacyHudFlag = -1; Instance = null; }
+
         Grasper _active;
         Vector3 _lastMouse;
         bool _hasLastMouse;
         GUIStyle _label;
 
-        void Start() { Select(Left != null ? Left : Right); }
+        void Awake() { if (Instance == null) Instance = this; }
+
+        void OnDestroy() { if (Instance == this) Instance = null; }
+
+        void Start() { if (_active == null) Select(Left != null ? Left : Right); }
 
         void OnEnable() { _hasLastMouse = false; } // no jump from where the mouse went while this was off
 
-        void Select(Grasper g)
+        /// <summary>Makes g the hand input moves (Left or Right). Same as Q, E or Tab. Null is ignored.</summary>
+        public void Select(Grasper g)
         {
             if (g == null) return;
             _active = g;
@@ -96,8 +130,8 @@ namespace SurgSim
             MetersPerScreenHeight = DefaultMetersPerScreenHeight;
         }
 
-        /// <summary>True while the mouse is over an overlay button (quiz option, mic).</summary>
-        static bool PointerOverUi()
+        /// <summary>True while the mouse is over a raycast-target UI element (shell glass, overlay card, button).</summary>
+        public static bool PointerOverUi()
         {
             EventSystem es = EventSystem.current;
             return es != null && es.IsPointerOverGameObject();
@@ -105,6 +139,16 @@ namespace SurgSim
 
         void Update()
         {
+            // Mouse delta from positions (no dependency on Input Manager axis names). Tracked every frame,
+            // also while blocked, so the tip does not jump when the gate opens again.
+            Vector3 mouse = Input.mousePosition;
+            Vector3 delta = _hasLastMouse ? mouse - _lastMouse : Vector3.zero;
+            _lastMouse = mouse;
+            _hasLastMouse = true;
+
+            // A shell screen has the keyboard and mouse: nothing reaches the scene.
+            if (ShellState.BlockWorldInput) return;
+
             // Number keys answer quiz cards in the overlay, so they do not select a grasper here.
             if (Input.GetKeyDown(KeyCode.Tab)) Select(_active == Left ? Right : Left);
             if (Input.GetKeyDown(KeyCode.Q)) Select(Left);
@@ -115,17 +159,17 @@ namespace SurgSim
             {
                 // No start key (owner B decision 4c): the task starts at the first successful grasp.
                 if (Input.GetKeyDown(KeyCode.R)) Task.Restart();
-                if (Input.GetKeyDown(KeyCode.M)) Task.ToggleMode();
+                // Mode only before the session opens (spec section 6).
+                TelemetryHub hubNow = TelemetryHub.Instance;
+                if (Input.GetKeyDown(KeyCode.M) && !(hubNow != null && hubNow.TaskRunning)) Task.ToggleMode();
             }
 
-            // Mouse delta from positions (no dependency on Input Manager axis names).
-            Vector3 mouse = Input.mousePosition;
-            Vector3 delta = _hasLastMouse ? mouse - _lastMouse : Vector3.zero;
-            _lastMouse = mouse;
-            _hasLastMouse = true;
             if (!Application.isFocused || delta.magnitude > 300f) delta = Vector3.zero; // focus regain jump
             bool panning = ScopeCamera.Panning; // right-drag moves the camera, not the tip
             if (panning) delta = Vector3.zero;
+            // The mouse over a panel, card or button belongs to the UI: it neither moves the tip nor scrolls depth.
+            bool overUi = PointerOverUi();
+            if (overUi) delta = Vector3.zero;
 
             if (_active == null) return;
 
@@ -135,7 +179,7 @@ namespace SurgSim
 
             float right = delta.x * metersPerPixel;
             float up = delta.y * metersPerPixel;
-            float away = panning ? 0f : Input.mouseScrollDelta.y * 0.004f; // scroll belongs to the camera while panning
+            float away = panning || overUi ? 0f : Input.mouseScrollDelta.y * 0.004f; // scroll belongs to the camera while panning
             if (Input.GetKey(KeyCode.LeftArrow)) right -= keySpeed * dt;
             if (Input.GetKey(KeyCode.RightArrow)) right += keySpeed * dt;
             if (Input.GetKey(KeyCode.UpArrow)) up += keySpeed * dt;
@@ -152,13 +196,13 @@ namespace SurgSim
             // A click on an overlay button (quiz option, mic) belongs to the overlay, not the jaw.
             // A hidden grasper is swapped out for an instrument (InstrumentRack): the action is the
             // instrument's, and the parked grasper must not bite at its park point.
-            bool click = Input.GetMouseButtonDown(0) && !PointerOverUi();
+            bool click = Input.GetMouseButtonDown(0) && !overUi;
             if ((click || Input.GetKeyDown(KeyCode.Space)) && _active.gameObject.activeSelf) _active.ToggleJaw();
         }
 
         void OnGUI()
         {
-            if (!ShowHud) return;
+            if (!ShowHud || LegacyGuiHidden) return;
             if (_label == null)
             {
                 _label = new GUIStyle(GUI.skin.label);

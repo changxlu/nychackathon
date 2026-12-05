@@ -2,6 +2,7 @@ using System.Linq;
 using System.Text;
 using SurgSim;
 using SurgSim.Overlay;
+using SurgSim.Shell;
 using UnityEngine.UI;
 
 // Play mode check of the hologram card switch (OverlayRenderer.hologramCards, command line -hologramCards;
@@ -12,13 +13,15 @@ using UnityEngine.UI;
 //
 // Through OverlayRenderer.HandleCommand (the socket's entry), once with the switch off and once on:
 //   - a quiz card is drawn, a click on an option raises Answered once and writes one overlay_answer line;
-//   - off: no fade or scale, overlay_clear removes the card at once (behaviour before the switch);
+//   - off (default Dextra glass card, OverlayRenderer.BuildGlassCard): enters from alpha 0 and scale 0.96
+//     (UiKit.Enter), overlay_clear removes the card at once;
 //   - on: the card enters from alpha 0 and scale 0.92 and is at alpha 1 and scale 1 after the entrance;
 //     a same-id replacement is at full alpha at once; overlay_clear takes the card out of IsShown at
 //     once, leaves it unclickable while it fades, then destroys it; an answered card fades after its hold;
 //     reduced motion keeps scale 1; an anchored card whose structure goes from behind the camera to in view
 //     makes a fresh entrance (alpha back near 0) instead of sliding;
-//   - surface (spec section 2): off draws none of it; on draws a rounded fill, a 2-wide rim in the accent at
+//   - surface: off draws the glass card (rounded Fill child at 0.72, no hologram glow, rim, scanlines or
+//     accent stripe, option floor DextraTheme.SizeTag, a Skip link); on (spec section 2) draws a rounded fill, a 2-wide rim in the accent at
 //     0.85, a glow from the edge to 12 outside with alpha 0.35 * (1 - d / 12)^2 and zero inside, static
 //     scanlines (not under reduced motion), the stripe inset 8, option floor 16; captions only fade;
 //     a fading card blocks clicks to the scene but answers nothing.
@@ -58,8 +61,8 @@ static Button OptionButton(string marker)
 {
     foreach (Button b in UnityEngine.Object.FindObjectsByType<Button>(FindObjectsSortMode.None))
     {
-        Text t = b.GetComponentInChildren<Text>();
-        if (t != null && t.text != null && t.text.Contains(marker)) return b;
+        foreach (Text t in b.GetComponentsInChildren<Text>())
+            if (t != null && t.text != null && t.text.Contains(marker)) return b; // glass options: keycap Text comes first
     }
     return null;
 }
@@ -164,20 +167,31 @@ try
         float a0 = Alpha(card), s0 = Scale(card);
         Check(log, overlay.IsShown(q) && card != null && overlay.QuizActive, tag + " quiz card is drawn (IsShown, object, QuizActive)");
         if (on) Check(log, a0 < 0.6f && s0 < 0.999f && s0 >= 0.919f, tag + " first frame is mid-entrance: alpha=" + F(a0) + " scale=" + F(s0));
-        else Check(log, a0 == 1f && s0 == 1f, tag + " first frame at full alpha and scale (no motion): alpha=" + F(a0) + " scale=" + F(s0));
+        else Check(log, a0 < 0.6f && s0 < 0.999f && s0 >= DextraTheme.EnterScaleFrom - 0.001f,
+            tag + " first frame is mid glass entrance (UiKit.Enter, scale from " + F(DextraTheme.EnterScaleFrom) + "): alpha=" + F(a0) + " scale=" + F(s0));
         await Hold(0.35f);
         await Frames(1);
         Check(log, Alpha(card) == 1f && Scale(card) == 1f && OnScreen("[" + q + "]"), tag + " after the entrance: alpha=" + F(Alpha(card)) + " scale=" + F(Scale(card)));
         // Surface look (spec section 2).
         Image fill = card != null ? card.GetComponent<Image>() : null;
-        Text optionText = OptionButton(q + "-1") != null ? OptionButton(q + "-1").GetComponentInChildren<Text>() : null;
+        Text optionText = null;
+        if (OptionButton(q + "-1") != null)
+            foreach (Text t in OptionButton(q + "-1").GetComponentsInChildren<Text>()) if (t.text.Contains(q + "-1")) optionText = t;
         Transform stripe = Child(card, "Accent");
         if (!on)
         {
+            // Default glass card (OverlayRenderer.BuildGlassCard, UiKit.Glass): the root has no Image; a "Fill" child
+            // carries the rounded sprite at DextraTheme.FillBar; no hologram surface, no accent stripe; a Skip link.
+            Transform fillT = Child(card, "Fill");
+            Image glassFill = fillT != null ? fillT.GetComponent<Image>() : null;
             Check(log, Child(card, "HoloGlow") == null && Child(card, "HoloRim") == null && Child(card, "HoloScan") == null
-                && fill != null && fill.sprite == null && optionText != null && optionText.resizeTextMinSize == 12
-                && stripe != null && ((RectTransform)stripe).sizeDelta.y == 0f,
-                tag + " surface: none of glow, rim, scanlines, rounded fill; option floor 12; stripe full height (look as before)");
+                && stripe == null && fill == null
+                && glassFill != null && glassFill.sprite != null && glassFill.type == Image.Type.Sliced
+                && Mathf.Abs(glassFill.color.a - DextraTheme.FillBar) < 0.001f && glassFill.raycastTarget,
+                tag + " surface: glass card, rounded Fill at " + (glassFill != null ? F(glassFill.color.a) : "none")
+                + " that takes raycasts, no glow, rim, scanlines or accent stripe");
+            Check(log, optionText != null && optionText.resizeTextMinSize == DextraTheme.SizeTag && OnScreen("Skip"),
+                tag + " surface: option best-fit floor " + DextraTheme.SizeTag + " (" + (optionText != null ? optionText.resizeTextMinSize.ToString() : "none") + "), Skip link shown");
         }
         else
         {

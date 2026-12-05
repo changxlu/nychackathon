@@ -72,8 +72,11 @@ namespace SurgSim
             bool taskIdle = (Task == null || Task.Current == PegTransferTask.Phase.Idle || Task.Current == PegTransferTask.Phase.Done)
                          && (hub == null || !hub.TaskRunning);
             // In TaskMode the task decides what V does (it has to take its own scene down first).
-            if (!TaskMode && Input.GetKeyDown(KeyCode.V) && !Busy && taskIdle) { var _ = Next(); }
+            // Under a shell screen (Home, menu, debrief) V and the mouse belong to that screen, not the view.
+            bool blocked = SurgSim.Shell.ShellState.BlockWorldInput;
+            if (!TaskMode && !blocked && Input.GetKeyDown(KeyCode.V) && !Busy && taskIdle) { var _ = Next(); }
             if (!Showing || Cam == null || TaskMode) return; // no orbit in a task: the left button is the tool action
+            if (blocked) { _hasLastMouse = false; return; }
 
             Vector3 mouse = Input.mousePosition;
             Vector3 delta = _hasLastMouse ? mouse - _lastMouse : Vector3.zero;
@@ -223,6 +226,7 @@ namespace SurgSim
         void OnGUI()
         {
             if (!Showing || TaskMode) return; // a task scene draws its own text, including the notice below
+            if (DesktopInput.LegacyGuiHidden) return; // the Dextra shell draws the notice and case line
             if (_label == null) { _label = new GUIStyle(GUI.skin.label); _label.wordWrap = true; }
             float w = Mathf.Max(380f, Screen.width * 0.5f - 230f);
             GUILayout.BeginArea(new Rect(10f, 8f, w, Mathf.Max(100f, Screen.height - 16f)));

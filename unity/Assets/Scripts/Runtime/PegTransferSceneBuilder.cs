@@ -79,9 +79,11 @@ namespace SurgSim
                     };
                     Pegs.Add(peg);
 
-                    // Visual only. No collider: seating is a zone test (see PegObject).
+                    // Solid: the primitive keeps its static CapsuleCollider (radius 2 mm, height 25 mm
+                    // after the scale below), so objects and tools cannot pass through a peg. Seating is
+                    // still a zone test (see PegObject), and grasping only picks PegObjects.
                     GameObject go = MakePrimitive(PrimitiveType.Cylinder, "Peg_" + peg.Index, transform,
-                        left ? new Color(0.35f, 0.35f, 0.40f) : new Color(0.20f, 0.20f, 0.24f), false);
+                        left ? new Color(0.35f, 0.35f, 0.40f) : new Color(0.20f, 0.20f, 0.24f), true);
                     go.transform.localScale = new Vector3(PegDiameter, PegHeight * 0.5f, PegDiameter); // cylinder mesh is 2 units tall
                     go.transform.position = peg.Base + Vector3.up * (PegHeight * 0.5f);
                 }

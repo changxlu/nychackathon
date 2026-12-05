@@ -2,6 +2,11 @@
 
 VR surgical rehearsal trainer. **Training only. Not for clinical use.** De-identified scans only; nothing here is used to plan a real patient's care.
 
+## Demo (one command)
+`unity/tools/demo.sh` (or double-click `unity/tools/demo.command` in Finder). It checks that port 8765 is free, the project is not open in another editor and the LFS meshes are pulled; starts C's web app in the background (`python -m edu.demo --no-open`); opens the small voice window in Chrome; then starts the Unity editor with `-autoPlay -taskLaunch -site charite_or -userId u_01`, which opens the scene and presses Play by itself. Closing Unity stops the web app.
+- First run: click "Allow microphone" once in the voice window. Speech needs Chrome and internet at the venue.
+- Env overrides: `UNITY_APP`, `WEB_PORT` (3000), `WS_PORT` (8765; another port switches to `python -m edu.app --live --sim-url`), `DEXTRA_WEB=app`, `DEXTRA_SITE` (`none` for no room), `DEXTRA_USER`, `DEXTRA_NO_VOICE=1`. Extra arguments go to Unity.
+
 ## Open
 0. In the repo: `git lfs install` then `git lfs pull`. Case meshes and tool models are stored in Git LFS; without this they are pointer files and the case viewer reports them.
 1. Install Unity **6000.3.30f1** (changeset `2fdaaa454674`) from Unity Hub.
@@ -35,7 +40,28 @@ VR surgical rehearsal trainer. **Training only. Not for clinical use.** De-ident
 - Each structure gets a root GameObject named by its ID, an `AnatomyStructure` component (critical, tissue, origin) and a mesh collider. Overlay `anchor` and `highlight` resolve to these.
 - A manifest problem (wrong `schema_version`, `case_id` not matching the folder, unknown tissue or origin, duplicate or invalid ID, missing mesh) fails the whole load with an error in the console.
 
-## Controls (desktop fallback)
+## Controls (Dextra shell)
+The shell (Home, top bar, tool dock, Dex, menu, debrief) is on by default; `-legacyHud` brings back the old on-screen text instead. Every key has a button.
+
+| Button | Key | Action |
+|---|---|---|
+| Home: Lap chole / Peg transfer tile | F2 / F1 | Pick the procedure (on Home it only selects; it does not load) |
+| Home: case chips | V | Next case (chole) |
+| Home: Practice / Assessed | M | Mode. Home only: M does nothing once a session is open |
+| Start | Enter | Start the picked task |
+| Watch last run / Watch replay | F9 | Replay the newest session |
+| Keys / Controls | F10 | Controls sheet |
+| Menu / Resume | Esc | Esc menu (the clock keeps running) |
+| Grasper / Hook / Scissors / Clip | G / H / X / C | Tool for the active hand (Hook, Scissors, Clip: chole only) |
+| Left / Right | Tab, Q / E | Active hand |
+| Restart | R | Restart (the button asks first while a task runs; the key does not) |
+| End task | Enter | End the chole task |
+| Hold to ask | hold T | Talk to Dex |
+| Quiz option | 1 to 9 | Answer |
+
+While Home, the menu, the debrief, the Controls sheet or a "Yes / No" confirm is open, the scene gets no input. While the pointer is over a panel or button the mouse does not move the tip or close the jaw; keys still work.
+
+## Controls (desktop fallback, legacy keys)
 | Input | Action |
 |---|---|
 | Tab (Q = left, E = right) | Switch the active grasper |
@@ -91,10 +117,12 @@ Every switch the code reads (`RepoPaths.Arg` / `RepoPaths.HasFlag`), as of this 
 | `-noFeedback` | No sound, rumble or edge flash cues | cues on |
 | `-feedbackMute` | Cues without sound | sound on |
 | `-feedbackConfig <path>` | Another feedback cue file | built in |
+| `-legacyHud` | No Dextra shell; the old IMGUI text | Dextra shell |
 | **Replay and tests** | | |
 | `-replay [path or session_id]` | Replay at start; alone (or before another switch) the newest session | off |
 | `-replayLoop` | Loop the replay | off |
 | `-noBootstrap` | Build nothing (tests) | off |
+| `-autoPlay` | Editor only: open `PegTransfer.unity` and press Play once at start (`tools/demo.sh` passes it) | off |
 | `-overlayDebug` | Hand test only: F1 quiz, F2 caption, F3 hint and label, F4 clear, Shift+F4 bad input. Ignores the mode, and turns off F1/F2 for chole: never in an assessed attempt or the demo | off |
 | `-hologramCards` | Hologram cards ([edu/hologram-card-spec.md](../edu/hologram-card-spec.md)): quiz, hint and label cards get rounded corners, an accent rim, an outer glow and scanlines, and fade and scale in and out (0.25 s / 0.15 s); an anchored card docks top-right while its structure is off screen. Captions only fade | off |
 | `-reducedMotion` | With `-hologramCards`: no scale, 0.1 s fades, no scanlines. Also stops the highlight pulse | off |

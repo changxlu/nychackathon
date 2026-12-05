@@ -49,6 +49,7 @@ namespace SurgSim
 
         void OnGUI()
         {
+            if (DesktopInput.LegacyGuiHidden) return; // the Dextra shell shows its Replay chip instead (spec section 6)
             if (_playback == null) _playback = GetComponent<SessionPlayback>();
             if (_playback == null) return;
             if (_label == null)
