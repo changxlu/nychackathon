@@ -1,0 +1,12 @@
+{
+  "name": "contract4_examples",
+  "description": "The three C-to-B example commands from AGENTS.md Contract 4, sent in order.",
+  "steps": [
+    {"send": {"cmd":"overlay_show","id":"q_014","kind":"quiz","text":"Which structure is this?",
+ "options":["cystic duct","common bile duct","cystic artery"],
+ "anchor":"cystic_duct","highlight":["cystic_duct"],"ttl_s":20}},
+    {"send": {"cmd":"overlay_show","id":"c_015","kind":"caption","text":"Retract the fundus up and to the right.","ttl_s":6}},
+    {"wait_s": 1.0},
+    {"send": {"cmd":"overlay_clear","id":"q_014"}}
+  ]
+}

@@ -147,3 +147,14 @@ Three pages in the web app, all built from `edu/reports` and the same recorded s
 - **Skill record** (`#/learner/<user_id>`, `GET /api/learners/<user_id>`): one learner's tasks, requirements and attempts. Each attempt links to its score page, which is the debrief: result, coaching and replay.
 
 The pages add no figures of their own. A requirement or task with no published source is listed without a met or passed line. The level is labeled simulated and appears only after three judged attempts.
+
+## Your OR: room scan upload
+
+The "Your OR" page (`#/site`) lists the rooms the simulator can load and takes a phone scan of an empty operating room (`.glb`, `.obj` or `.ply` mesh).
+
+- The upload goes to `POST /api/sites`. `edu/app/sites.py` removes free-text metadata in memory (glTF `extras`, copyright and generator; OBJ and PLY comments), then runs A's `pipeline/build_site.py`, which writes `sites/<site_id>/` in the format of `contracts/environment.md`.
+- `sites/` is git-ignored. The uploaded file's name is not stored and the temporary copy is deleted.
+- The uploader must tick that the scan shows an empty room with no people and no patient information. Nothing checks the picture itself.
+- Needs Node (`npx`) and `pip install -r pipeline/requirements.txt` on the computer running the app. Without them the page says what is missing.
+
+The score page shows "Not for clinical use" with the scan's source whenever the attempt used a scanned case, and a low-confidence line when the case comes from MRI (AGENTS.md 4.6).

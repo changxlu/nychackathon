@@ -1,0 +1,9 @@
+{
+  "name": "quiz_answer",
+  "description": "A quiz card that waits for an overlay_answer with its id. Met by --auto-answer on replay; on Unity a person must answer.",
+  "steps": [
+    {"send": {"cmd":"overlay_show","id":"q_401","kind":"quiz","text":"Which structure is this?","options":["cystic duct","common bile duct","cystic artery"],"anchor":"cystic_duct","highlight":["cystic_duct"],"ttl_s":20}},
+    {"expect": {"event":"overlay_answer","id":"q_401"}, "timeout_s": 30, "note": "Answer the card in Unity (click or key 1-3)."},
+    {"send": {"cmd":"overlay_clear","id":"q_401"}}
+  ]
+}

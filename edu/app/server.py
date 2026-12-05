@@ -19,6 +19,8 @@ Routes
     GET /api/program              program director grid and curriculum progress
     GET /api/insurer              insurer report (assessed attempts only); /api/insurer.md is the same as a document
     GET /api/learners/<id>        one learner's skill record
+    GET /api/sites                operating rooms available: shared ones and this site's private scans
+    POST /api/sites?site_id=&source=&up=&name=&empty_room=yes   room scan as the request body; runs pipeline/build_site.py
     GET /api/live                 live link status ({"enabled": false} without --live)
     POST /api/launch              send Contract 4 task_launch to the simulator (--live only)
     POST /api/ask                 typed or spoken question for the attending (--live only)
@@ -118,6 +120,19 @@ class Library:
         return score_file(path, contracts_dir=self.contracts_dir, assets_dir=self.assets_dir,
                           overlay_log_path=self.overlay_for(session_id, path), history_dir=path.parent)
 
+    def case_info(self, case_id):
+        """Where a case's anatomy comes from, or None for a case with no scan
+        (the box trainer). MR scans are flagged low confidence (AGENTS.md 4.6)."""
+        if not isinstance(case_id, str) or not re.fullmatch(r"case_[0-9]{3,}", case_id):
+            return None
+        try:
+            manifest = json.loads((self.assets_dir / case_id / "manifest.json").read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            return None
+        modality = manifest.get("modality") if isinstance(manifest, dict) else None
+        return {"case_id": case_id, "modality": modality, "source": manifest.get("source"),
+                "low_confidence": str(modality).upper() in ("MR", "MRI")}
+
     def summary(self, session_id: str, path: Path) -> dict:
         """One row of the attempts list. A session that cannot be scored is
         still listed, with the reason, instead of being hidden."""
@@ -128,6 +143,7 @@ class Library:
             entry.update(user_id=header.get("user_id"), task_id=header.get("task_id"),
                          case_id=header.get("case_id"), mode=header.get("mode"),
                          task_title=self.task_title(header.get("task_id")))
+            entry["case"] = self.case_info(header.get("case_id"))
             score = self.score(session_id, path)
         except Exception as err:  # one bad recording must never take the list down
             entry["error"] = self._clean(str(err) or type(err).__name__)
@@ -290,6 +306,7 @@ def _replay(path: Path):
 class Handler(BaseHTTPRequestHandler):
     library: Library = None
     live = None  # a LiveBridge when the app runs with --live
+    sites_root = REPO  # the folder that holds pipeline/ and the git-ignored sites/
     server_version = "edu-app"
 
     def do_GET(self):  # noqa: N802 (http.server naming)
@@ -313,6 +330,9 @@ class Handler(BaseHTTPRequestHandler):
             if match:
                 record = self.library.learner(match.group(1))
                 return self._json(record or {"error": "No scored attempts for that learner."}, 200 if record else 404)
+            if route == "/api/sites":
+                from .sites import list_sites
+                return self._json({"sites": list_sites(REPO)})
             if route == "/api/live":
                 return self._json(self.live.status() if self.live else {"enabled": False})
             match = re.fullmatch(r"/api/attempts/([^/]+)(/score|/raw|/coaching)?", route)
@@ -327,12 +347,14 @@ class Handler(BaseHTTPRequestHandler):
     def do_POST(self):  # noqa: N802
         route = self.path.split("?", 1)[0]
         try:
-            if route not in ("/api/launch", "/api/ask"):
+            if route not in ("/api/launch", "/api/ask", "/api/sites"):
                 return self._json({"error": "No such page."}, 404)
-            if self.live is None:
-                return self._json({"error": "The live link is off. Start the app with --live."}, 409)
             if self.headers.get("Origin") and self.headers.get("Origin").split("//")[-1] != self.headers.get("Host"):
                 return self._json({"error": "Requests from another site are refused."}, 403)
+            if route == "/api/sites":
+                return self._site_upload()
+            if self.live is None:
+                return self._json({"error": "The live link is off. Start the app with --live."}, 409)
             try:
                 length = int(self.headers.get("Content-Length") or 0)
                 body = json.loads(self.rfile.read(min(length, 4096)) or b"{}")
@@ -357,6 +379,27 @@ class Handler(BaseHTTPRequestHandler):
             pass
         except Exception as err:
             self._json({"error": Library._clean(f"{type(err).__name__}: {err}")}, 500)
+
+    def _site_upload(self):
+        from urllib.parse import parse_qs
+        from . import sites
+        query = {key: values[0] for key, values in parse_qs(self.path.partition("?")[2]).items()}
+        try:
+            length = int(self.headers.get("Content-Length") or 0)
+        except ValueError:
+            length = 0
+        if length <= 0 or length > sites.MAX_BYTES:
+            self.close_connection = True  # the body is not read
+            return self._json({"error": "Choose a scan file of at most 200 MB."}, 413 if length > 0 else 400)
+        data = self.rfile.read(length)
+        if query.get("empty_room") != "yes":
+            return self._json({"error": "Confirm that the scan shows an empty room: no people and no patient information."}, 400)
+        try:
+            site = sites.build(self.sites_root, query.get("site_id"), query.get("name", ""), data,
+                               query.get("source"), query.get("up", "y"))
+        except sites.SiteError as err:
+            return self._json({"error": str(err)}, 422)
+        self._json({"site": site}, 201)
 
     def _attempt(self, session_id, part):
         if not SESSION_ID.fullmatch(session_id):
