@@ -39,6 +39,21 @@
       </svg>
     </section>
 
+    <section class="film">
+      <figure class="clip">
+        <video autoplay muted loop playsinline preload="metadata" poster="media/operate.jpg" aria-label="Two graspers working beside a gallbladder under the liver">
+          <source src="media/operate.mp4" type="video/mp4">
+        </video>
+        <img class="still" src="media/operate.jpg" alt="Two graspers working beside a gallbladder under the liver" loading="lazy">
+        <figcaption>One of our cases: liver, gallbladder, ducts and artery, with two graspers. Rendered from the case files, not recorded in the headset. The duct and artery are modelled by hand for teaching.</figcaption>
+      </figure>
+      <div class="context">
+        <p class="hello">The first operation</p>
+        <h2>Taking out a gallbladder</h2>
+        <p>It&rsquo;s one of the first operations a surgical resident learns, done through small cuts with long instruments and a camera. Before anything is clipped or cut, you have to find and clear two things: the cystic duct and the cystic artery. That&rsquo;s the step you rehearse here.</p>
+      </div>
+    </section>
+
     <svg class="stitch" viewBox="0 0 600 24" preserveAspectRatio="none" aria-hidden="true">
       <path pathLength="1" d="M2 13 C 90 7, 170 18, 260 12 S 430 8, 598 13"/>
       <path class="ticks" d="M70 5 l8 14 M150 7 l8 13 M235 5 l8 14 M320 4 l8 14 M410 4 l8 13 M500 5 l8 14"/>
@@ -67,6 +82,7 @@
 
   <footer class="foot">
     <p>Simulated training only. Not for clinical use.</p>
+    <p>Anatomy from the <a href="https://doi.org/10.5281/zenodo.10047292">TotalSegmentator CT dataset</a> (Wasserthal et al., CC BY 4.0).</p>
   </footer>
 </body>
 </html>
