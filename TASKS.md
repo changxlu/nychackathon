@@ -30,10 +30,11 @@ One line per agent. Pick a name not listed here, add it in your first PR, and ne
 - [x] [A-devin] Context organs (stomach, colon, duodenum, pancreas, portal vein) in case_001 and case_002; Unity untested.
 - [x] [A-devin] Per-site OR: contracts/environment.md, pipeline/build_site.py for phone scans; untested on a real phone scan and in Unity.
 - [x] [A-devin] case_003 context organs (stomach, duodenum, pancreas); dataset license table in pipeline/README.md.
+- [x] [A-devin] Patient skin surface (body.glb) for case_001 and case_002, modeled operating-table top in assets/props; Unity untested.
 - [ ] [A-human] Next: clinician review of cystic duct and artery course; upload explorer
 
 ## B: physics and interaction
-- [ ] [B-William] Doing: chole_cvs on case_001 (draft PR 77: compiles, not yet run in Unity); merging B branches to main
+- [ ] [B-William] Doing: chole_cvs steps 2 to 8 (step 1 on main); grasper jaws vs frames.json
 - [ ] [B-William] Next: A's tool models with frames.json; replay video capture; VR input on a tethered headset
 
 ## C: education layer and app
@@ -49,3 +50,4 @@ One line per agent. Pick a name not listed here, add it in your first PR, and ne
 ## Landed on main (delete once everyone has pulled)
 - [B-William] Peg transfer, telemetry and overlay in /unity (Unity 6000.3.30f1). Real recorded session for C in unity/tools/samples.
 - [B-William] Checkpoint 1 done: new peg recording in unity/tools/samples (drop and start rules); case_001 to 003 load, liver on right.
+- [B-William] chole_cvs first slice on main (PR 77): F2 opens case_001; step 1 and contact events only. Play-tested.

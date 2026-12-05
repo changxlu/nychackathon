@@ -1,9 +1,11 @@
 """Live link: task_launch command, the app's launch route, and a round trip over a real socket."""
 import asyncio
 import json
+import os
 import threading
 import time
 import unittest
+from unittest import mock
 import urllib.error
 import urllib.request
 
@@ -107,6 +109,27 @@ class RoundTrip(unittest.TestCase):
                 bridge.stop()
                 loop.call_soon_threadsafe(stop.set)
                 thread.join(5)
+
+    def test_talk_button_is_tracked_and_a_spoken_answer_is_a_caption(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as folder:
+            bridge = LiveBridge(log_dir=folder)
+            bridge._state["connected"] = True
+            sent = []
+            bridge._send = lambda commands: sent.extend(commands) or True
+            for frame in ('{"schema_version":1,"session_id":"s_talk","user_id":"u_01","task_id":"fls_peg_transfer",'
+                          '"case_id":"case_000","mode":"practice"}', '{"t":0,"event":"task_start"}',
+                          '{"t":2,"event":"talk_end"}', '{"t":3,"event":"talk_start"}'):
+                bridge._handle(frame)
+            self.assertEqual((bridge.status()["talking"], bridge.status()["talks"]), (True, 0))  # a stray talk_end is not a question
+            bridge._handle('{"t":5,"event":"talk_end"}')
+            self.assertEqual((bridge.status()["talking"], bridge.status()["talks"]), (False, 1))
+            with mock.patch.dict(os.environ, {}, clear=True):  # no key: the fixed answer
+                spoken = bridge.ask("how do I use the controls?", spoken=True)
+                typed = bridge.ask("how do I use the controls?")
+            self.assertEqual(spoken[-1]["kind"], "caption")  # counted already by talk_start
+            self.assertIn(typed[-1]["kind"], ("hint", "caption"))
+            self.assertEqual(sent, spoken + typed)
 
     def wait(self, condition, timeout=5):
         end = time.time() + timeout

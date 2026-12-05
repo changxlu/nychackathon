@@ -15,7 +15,7 @@
     "correct": null
   },
   "pass": false,
-  "entrustment_level": 1,
+  "entrustment_level": null,
   "flags": [
     "over_max:drops",
     "hints_uncounted_no_overlay_log",
@@ -26,7 +26,6 @@
     "Drops: 1, 1 over the limit of 0.",
     "Path length: 2.773 m (no published target, so no pass line).",
     "Critical contacts: 0 (no published target, so no pass line).",
-    "Assists used: 1.",
-    "Simulated entrustment level 1, from the pass rate over 1 attempt in practice mode. Not an official assessment."
+    "Assists used: 1."
   ]
 }

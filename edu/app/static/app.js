@@ -118,7 +118,7 @@ function launchPanel(task, live) {
       localStorage.setItem('user_id', user.value);
       await postJSON('/api/launch', { task_id: task.task_id, case_id: defaultCase(task), mode: mode.value, user_id: user.value });
       status.textContent = 'Sent to the simulator. This page opens the score when the task ends.';
-      watchLive();
+      launchedHere = true;
     } catch (error) {
       status.textContent = error.message;
     }
@@ -128,16 +128,103 @@ function launchPanel(task, live) {
   return el('div', { class: 'launch' }, el('label', {}, 'Learner ', user), ' ', mode, ' ', button, status);
 }
 
-function watchLive() {
+// The attending panel: typed questions, and push-to-talk driven by the simulator's
+// talk_start / talk_end (Contract 4). The microphone and speech live here, never in Unity.
+const Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+let launchedHere = false;
+
+function attendingPanel() {
+  const status = el('p', { class: 'small quiet', role: 'status' });
+  const caption = el('p', { class: 'caption', 'aria-live': 'polite' });
+  const input = el('input', { type: 'text', size: 40, maxlength: 500, 'aria-label': 'Question for the attending', placeholder: 'Type a question for the attending' });
+  const send = el('button', { type: 'submit' }, 'Ask');
+  const mic = el('button', { type: 'button' }, 'Allow microphone');
+
+  const say = (text) => {
+    caption.textContent = text;
+    if (!window.speechSynthesis) return;
+    speechSynthesis.cancel();
+    speechSynthesis.speak(new SpeechSynthesisUtterance(text));
+  };
+  // The task never waits for this: the answer arrives whenever it arrives.
+  const ask = async (question, spoken) => {
+    if (!question.trim()) return;
+    caption.textContent = 'Thinking…';
+    try {
+      const reply = await postJSON('/api/ask', { question, spoken });
+      if (reply.text.length) say(reply.text.join(' '));
+      else caption.textContent = 'No answer was sent. Start a task first.';
+    } catch (error) {
+      caption.textContent = error.message;
+    }
+  };
+  const form = el('form', {}, input, ' ', send);
+  form.onsubmit = (event) => { event.preventDefault(); ask(input.value, false); input.value = ''; };
+
+  let hearing = null;
+  const listen = () => {
+    if (!Recognition || hearing) return;
+    const heard = [];
+    const rec = new Recognition();
+    rec.lang = 'en-US'; rec.continuous = true; rec.interimResults = true;
+    rec.onresult = (event) => {
+      let interim = '';
+      for (let i = event.resultIndex; i < event.results.length; i += 1) {
+        if (event.results[i].isFinal) heard.push(event.results[i][0].transcript); else interim += event.results[i][0].transcript;
+      }
+      caption.textContent = `Heard: ${heard.join(' ')} ${interim}`;
+      hearing.interim = interim;
+    };
+    rec.onerror = (event) => { status.textContent = `Voice is not available (${event.error}). Type the question instead.`; };
+    hearing = { rec, heard, interim: '', done: new Promise((resolve) => { rec.onend = resolve; }) };
+    try { rec.start(); caption.textContent = 'Listening…'; } catch (error) { hearing = null; }
+  };
+  const finish = async () => {
+    if (!hearing) return;
+    const mine = hearing;
+    mine.rec.stop();
+    await Promise.race([mine.done, new Promise((resolve) => setTimeout(resolve, 1500))]);
+    hearing = null;
+    const question = (mine.heard.join(' ') || mine.interim).trim();
+    if (question) ask(question, true);
+    else caption.textContent = 'Nothing was heard. Hold the talk button while you speak, or type the question.';
+  };
+
+  if (!Recognition) {
+    status.textContent = 'This browser cannot turn speech into text. Typed questions work. For voice, use Chrome or Edge.';
+    mic.hidden = true;
+  } else {
+    status.textContent = 'Voice: hold the talk button in the simulator, speak, then let go. The answer is spoken and shown here and in the headset.';
+    mic.onclick = async () => {
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        stream.getTracks().forEach((track) => track.stop());
+        mic.hidden = true;
+      } catch (error) {
+        status.textContent = 'The microphone is blocked. Typed questions still work.';
+      }
+    };
+  }
+
+  let talking = false;
   stopLive();
   const timer = setInterval(async () => {
     const live = await getJSON('/api/live').catch(() => null);
-    if (live && live.phase === 'finished' && live.session_id) {
+    if (!live) return;
+    if (live.talking && !talking) listen();
+    if (!live.talking && talking) finish();
+    talking = live.talking;
+    if (launchedHere && live.phase === 'finished' && live.session_id) {
+      launchedHere = false;
       stopLive();
       location.hash = `#/attempt/${live.session_id}`;
     }
-  }, 1000);
-  stopLive = () => { clearInterval(timer); stopLive = () => {}; };
+  }, 300);
+  stopLive = () => { clearInterval(timer); if (hearing) hearing.rec.abort(); stopLive = () => {}; };
+
+  return el('section', { class: 'attending', 'aria-label': 'Attending' },
+    el('h2', {}, 'Ask the attending'), form, mic, caption, status,
+    el('p', { class: 'small quiet' }, 'In practice, each answer that helps is counted as an assist next to the score. In an assessed attempt the attending answers only about controls and safety.'));
 }
 
 async function homePage() {
@@ -154,7 +241,7 @@ async function homePage() {
     return el('tr', { class: 'link', onclick: open },
       el('td', {}, el('a', { href: `#/attempt/${a.session_id}` }, a.task_title), el('div', { class: 'small quiet' }, a.session_id)),
       el('td', {}, modeName(a.mode)),
-      el('td', { class: 'hide-narrow' }, a.user_id ?? '—'),
+      el('td', { class: 'hide-narrow' }, a.user_id ? el('a', { href: `#/learner/${a.user_id}`, onclick: (event) => event.stopPropagation() }, a.user_id) : '—'),
       el('td', { class: 'num' }, a.metrics.time_s === undefined ? '—' : `${a.metrics.time_s} s`),
       el('td', { class: 'num hide-narrow' }, a.assists),
       el('td', {}, verdict(a.passed)));
@@ -171,6 +258,7 @@ async function homePage() {
           limitsText(task) ? el('p', { class: 'small quiet' }, `${limitsText(task)}. Each comes from a published source, shown on the score page.`) : null,
           live.enabled ? launchPanel(task, live) : null))
       : el('p', {}, 'No task is ready to practice yet.'),
+    live.enabled ? attendingPanel() : null,
     el('h2', {}, attempts.length ? `Attempts (${attempts.length})` : 'Attempts'),
     attempts.length
       ? el('div', { class: 'table-wrap' }, el('table', { class: 'attempts' },
@@ -475,18 +563,144 @@ function replayStage(attempt) {
 
 // ---------- router ----------
 
+// ---------- report pages: program director, insurer, skill record ----------
+// Every figure below is counted by the server from scorer output. Practice and
+// assessed attempts are always shown apart, and the level is labeled simulated.
+
+const dash = (value, unit = '') => (value === null || value === undefined ? '—' : `${value}${unit}`);
+const plural = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
+
+function cellSummary(cell, mode) {
+  if (!cell.attempts) return el('span', { class: 'quiet' }, '—');
+  const judged = cell.attempts - cell.no_verdict;
+  return el('div', {},
+    el('div', {}, plural(cell.attempts, 'attempt'), judged ? `, ${cell.passes} of ${judged} passed` : ', no verdict'),
+    el('div', { class: 'small quiet' },
+      `Best ${dash(cell.best_time_s, ' s')}`,
+      cell.simulated_level === null ? '' : ` · simulated level ${cell.simulated_level}`,
+      mode === 'practice' || cell.assists ? ` · ${plural(cell.assists, 'assist')}` : '',
+      cell.attempts_with_help_flag ? ` · ${cell.attempts_with_help_flag} flagged for help` : ''));
+}
+
+function notScored(items) {
+  if (!items || !items.length) return null;
+  return el('details', {}, el('summary', {}, `${plural(items.length, 'recording')} could not be scored and ${items.length === 1 ? 'is' : 'are'} not counted`),
+    el('ul', {}, items.map((item) => el('li', {}, `${item.file}: ${item.reason}`))));
+}
+
+function requirementRows(rows, titles) {
+  return rows.map((row) => el('tr', {},
+    el('td', {}, titles[row.task_id] || words(row.task_id)),
+    el('td', {}, modeName(row.mode)),
+    el('td', { class: 'num' }, row.attempts),
+    el('td', { class: 'num' }, row.longest_run_of_passes),
+    el('td', { class: 'num' }, dash(row.required_consecutive_passes)),
+    el('td', {}, row.met === null ? el('span', { class: 'verdict none' }, 'No sourced requirement') : row.met ? el('span', { class: 'verdict pass' }, 'Met') : el('span', { class: 'verdict fail' }, 'Not yet')),
+    el('td', { class: 'small' }, row.source || 'No published source, so no line is drawn.')));
+}
+
+const requirementHead = () => el('thead', {}, el('tr', {},
+  el('th', {}, 'Task'), el('th', {}, 'Mode'), el('th', { class: 'num' }, 'Attempts'), el('th', { class: 'num' }, 'Longest run of passes'),
+  el('th', { class: 'num' }, 'Required in a row'), el('th', {}, 'Status'), el('th', {}, 'Source')));
+
+async function programPage() {
+  const { grid, curricula, task_titles: titles } = await getJSON('/api/program');
+  const title = (task) => titles[task] || words(task);
+  show(
+    el('h1', {}, 'Program'),
+    el('p', { class: 'lede' }, 'Each resident by task. Assessed and practice attempts are counted apart.'),
+    el('p', { class: 'small quiet' }, grid.notice),
+    grid.learners.length
+      ? el('div', { class: 'table-wrap' }, el('table', { class: 'attempts grid' },
+          el('thead', {}, el('tr', {}, el('th', {}, 'Learner'), grid.tasks.map((task) => [el('th', {}, `${title(task)}: assessed`), el('th', {}, `${title(task)}: practice`)]))),
+          el('tbody', {}, grid.learners.map((learner) => el('tr', {},
+            el('td', {}, el('a', { href: `#/learner/${learner}` }, learner)),
+            grid.tasks.map((task) => ['assessed', 'practice'].map((mode) => el('td', {}, cellSummary(grid.cells[learner][task][mode], mode)))))))))
+      : el('p', {}, 'No scored attempts yet.'),
+    el('p', { class: 'small quiet' }, `${grid.level_label}. Shown only after three judged attempts. The cut points are this simulator's own and have no published source.`),
+    notScored(grid.attempts_not_scored),
+    curricula.map((c) => el('section', {},
+      el('h2', {}, c.title || words(c.curriculum)),
+      c.error ? el('p', {}, c.error) : [
+        c.framework_reference ? el('p', { class: 'small quiet' }, `Framework reference: ${typeof c.framework_reference === 'string' ? c.framework_reference : JSON.stringify(c.framework_reference)}`) : null,
+        Object.entries(c.learners).map(([learner, rows]) => el('details', {},
+          el('summary', {}, `${learner}: ${rows.filter((r) => r.met).length} of ${rows.filter((r) => r.met !== null).length} sourced requirements met`),
+          el('div', { class: 'table-wrap' }, el('table', { class: 'attempts' }, requirementHead(), el('tbody', {}, requirementRows(rows, titles)))))),
+      ])));
+}
+
+async function insurerPage() {
+  const r = await getJSON('/api/insurer');
+  show(
+    el('h1', {}, 'Insurer report'),
+    el('p', { class: 'lede' }, r.notice),
+    el('p', {}, r.scope),
+    el('p', {}, `${plural(r.learners, 'learner')}, ${plural(r.assessed_attempts, 'assessed attempt')}. `,
+      el('a', { href: '/api/insurer.md', download: 'simulated-training-record.md' }, 'Download as a document'), ' · ',
+      el('a', { href: '/api/insurer', download: 'simulated-training-record.json' }, 'Download the data (JSON)')),
+    r.rows.length
+      ? el('div', { class: 'table-wrap' }, el('table', { class: 'attempts' },
+          el('thead', {}, el('tr', {}, el('th', {}, 'Learner'), el('th', {}, 'Task'), el('th', { class: 'num' }, 'Attempts'), el('th', { class: 'num' }, 'Completed'),
+            el('th', { class: 'num' }, 'Passed'), el('th', { class: 'num' }, 'No verdict'), el('th', { class: 'num' }, 'Simulated level'),
+            el('th', { class: 'num' }, 'Best time'), el('th', { class: 'num' }, 'Median time'), el('th', { class: 'num' }, 'Assists recorded'), el('th', { class: 'num' }, 'Flagged for help'))),
+          el('tbody', {}, r.rows.map((row) => el('tr', {},
+            el('td', {}, el('a', { href: `#/learner/${row.learner}` }, row.learner)), el('td', {}, words(row.task_id)),
+            el('td', { class: 'num' }, row.attempts), el('td', { class: 'num' }, row.completed), el('td', { class: 'num' }, row.passes),
+            el('td', { class: 'num' }, row.no_verdict), el('td', { class: 'num' }, dash(row.simulated_level)),
+            el('td', { class: 'num' }, dash(row.best_time_s, ' s')), el('td', { class: 'num' }, dash(row.median_time_s, ' s')),
+            el('td', { class: 'num' }, row.assists), el('td', { class: 'num' }, row.attempts_with_help_flag))))))
+      : el('p', {}, 'No assessed attempts have been recorded yet.'),
+    el('h2', {}, 'What was measured, and where each limit comes from'),
+    Object.entries(r.tasks).map(([task, t]) => el('section', {},
+      el('h3', {}, words(task)),
+      el('ul', {},
+        t.limits.map((l) => el('li', {}, `${words(l.measure)}: ${['target', 'max'].filter((k) => l[k] !== null && l[k] !== undefined).map((k) => `${k} ${l[k]}`).join(', ')}. `, el('span', { class: 'small quiet' }, `Source: ${l.source}`))),
+        t.rules.map((rule) => el('li', {}, `Rule: ${rule.rule} `, el('span', { class: 'small quiet' }, `Source: ${rule.source}`))),
+        !t.limits.length ? el('li', {}, 'No sourced numeric limit yet, so attempts that follow the rules have no verdict.') : null))),
+    el('h2', {}, 'Limits of this record'),
+    el('ul', {}, r.limits_of_this_record.map((text) => el('li', {}, text))),
+    notScored(r.attempts_not_scored));
+}
+
+async function learnerPage(id) {
+  const r = await getJSON(`/api/learners/${encodeURIComponent(id)}`);
+  const title = (task) => r.task_titles[task] || words(task);
+  show(
+    el('p', { class: 'crumb' }, el('a', { href: '#/program' }, 'Program'), ' / Skill record'),
+    el('h1', {}, `Skill record: ${r.learner}`),
+    el('p', { class: 'small quiet' }, r.notice),
+    el('div', { class: 'table-wrap' }, el('table', { class: 'attempts' },
+      el('thead', {}, el('tr', {}, el('th', {}, 'Task'), el('th', {}, 'Assessed'), el('th', {}, 'Practice'))),
+      el('tbody', {}, Object.entries(r.tasks).map(([task, cell]) => el('tr', {},
+        el('td', {}, title(task)), el('td', {}, cellSummary(cell.assessed, 'assessed')), el('td', {}, cellSummary(cell.practice, 'practice'))))))),
+    el('p', { class: 'small quiet' }, `${r.level_label}. Shown only after three judged attempts. The cut points are this simulator's own and have no published source.`),
+    r.curricula.filter((c) => !c.error).map((c) => el('section', {},
+      el('h2', {}, c.title || words(c.curriculum)),
+      el('div', { class: 'table-wrap' }, el('table', { class: 'attempts' }, requirementHead(), el('tbody', {}, requirementRows(c.rows, r.task_titles)))))),
+    el('h2', {}, `Attempts (${r.attempts.length})`),
+    el('div', { class: 'table-wrap' }, el('table', { class: 'attempts' },
+      el('thead', {}, el('tr', {}, el('th', {}, 'Debrief'), el('th', {}, 'Mode'), el('th', { class: 'num' }, 'Time'), el('th', { class: 'num' }, 'Assists'), el('th', {}, 'Result'))),
+      el('tbody', {}, r.attempts.map((a) => el('tr', {},
+        el('td', {}, el('a', { href: `#/attempt/${a.session_id}` }, title(a.task_id)), el('div', { class: 'small quiet' }, a.session_id)),
+        el('td', {}, modeName(a.mode)), el('td', { class: 'num' }, dash(a.metrics.time_s, ' s')), el('td', { class: 'num' }, a.assists), el('td', {}, verdict(a.pass))))))));
+}
+
 async function route() {
   stopReplay(); stopReplay = () => {};
   stopLive();
   const hash = location.hash.replace(/^#/, '') || '/';
   const attempt = hash.match(/^\/attempt\/([A-Za-z0-9_-]+)$/);
-  const page = attempt ? 'home' : hash === '/courses' ? 'courses' : 'home';
+  const learner = hash.match(/^\/learner\/([A-Za-z0-9_-]+)$/);
+  const page = learner ? 'program' : hash === '/courses' ? 'courses' : hash === '/program' ? 'program' : hash === '/insurer' ? 'insurer' : 'home';
   document.querySelectorAll('[data-nav]').forEach((link) => {
     if (link.dataset.nav === page && !attempt) link.setAttribute('aria-current', 'page'); else link.removeAttribute('aria-current');
   });
   try {
     if (attempt) await attemptPage(attempt[1]);
+    else if (learner) await learnerPage(learner[1]);
     else if (hash === '/courses') await coursesPage();
+    else if (hash === '/program') await programPage();
+    else if (hash === '/insurer') await insurerPage();
     else if (hash === '/') await homePage();
     else show(el('h1', {}, 'Page not found'), el('p', {}, 'That address does not match a page. ', el('a', { href: '#/' }, 'Go to Practice'), '.'));
   } catch (error) {

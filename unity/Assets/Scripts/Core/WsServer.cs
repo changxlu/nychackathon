@@ -2,6 +2,39 @@
 // Hand-written RFC 6455 WebSocket server on TcpListener, because HttpListener WebSockets are not
 // implemented in Unity's Mono. Text frames only (binary frames are ignored), no extensions, no TLS.
 // AGENTS.md 2.4 / Contract 4: ws://localhost:8765, B is the server, two-way.
+//
+// Late join (BeginSession / EndSession). While a session is open, a client that connects is sent the
+// session's header line as its first text frame and then every line broadcast from that moment on.
+// Lines broadcast before it connected are not replayed. Why this cannot go wrong, with a connection
+// thread registering a client while another thread broadcasts:
+//
+//   - Every text frame is put into a client's outgoing queue inside lock (_lock), and nowhere else:
+//     in Register (the header for a late joiner), Broadcast, BeginSession and EndSession. The client list
+//     and the current session header are read and written only inside the same lock. So these four
+//     operations happen one after another in a single order, and none sees another half done.
+//   - A client's queue is first-in first-out and is drained by exactly one writer thread, which starts
+//     only after Register returned. Wire order is queue order, and the HTTP 101 reply (written directly
+//     by the connection thread before Register) is always ahead of the first frame.
+//
+//   Take a client whose Register ran at point R of that order.
+//   Header first:   if a session is open at R, Register queues the header in the same locked step that
+//                   adds the client to the list. The queue was empty until then (no broadcast could see
+//                   the client, its read loop has not started), so the header is frame one and every
+//                   later line is queued behind it.
+//   Nothing lost:   Broadcast queues a line to every client in the list at that moment. The client is in
+//                   the list for every broadcast after R, so it gets each of those lines.
+//   Nothing early:  a broadcast before R did not see the client, so no line older than its header arrives.
+//   Nothing twice:  each locked step queues its frame once per listed client. The header comes from
+//                   Register (session already open at R, so BeginSession ran before R and did not see the
+//                   client) or from BeginSession (client already listed, so its Register ran before and
+//                   found no open session), never from both.
+//   Before a task:  a client registered while no session is open is queued nothing; the next BeginSession
+//                   queues the header to it once, like to every other listed client.
+//   After the end:  EndSession queues the final line and forgets the header in one locked step. A client
+//                   registered after it finds no header and receives nothing until the next BeginSession.
+//
+// A client that cannot keep up (outgoing queue full) is sealed in the same locked step in which a frame
+// did not fit, so nothing can be queued behind the gap: it sees a clean prefix and then a closed socket.
 using System;
 using System.Collections.Concurrent;
 using System.Collections.Generic;
@@ -35,6 +68,8 @@ namespace SurgSim.Core
         private readonly List<TcpListener> _listeners = new List<TcpListener>();
         private readonly ConcurrentQueue<string> _incoming = new ConcurrentQueue<string>();
         private int _incomingCount;
+        private string _sessionHeader;        // guarded by _lock; null while no session is open
+        private byte[] _sessionHeaderFrame;   // guarded by _lock; the same line as a ready text frame
         private volatile bool _started;
         private volatile bool _disposed;
 
@@ -51,6 +86,12 @@ namespace SurgSim.Core
         public int ClientCount
         {
             get { lock (_lock) { return _clients.Count; } }
+        }
+
+        /// <summary>Header line of the open session (the first frame a client connecting now would get), or null.</summary>
+        public string SessionHeader
+        {
+            get { lock (_lock) { return _sessionHeader; } }
         }
 
         /// <summary>Starts listening. Throws SocketException if the port cannot be bound. Second call is a no-op.</summary>
@@ -91,25 +132,88 @@ namespace SurgSim.Core
             }
         }
 
-        /// <summary>Sends one text frame to every connected client. Thread-safe, non-blocking, never throws.</summary>
+        /// <summary>
+        /// Sends one text frame to every connected client. Thread-safe, non-blocking, never throws.
+        /// Works with or without an open session; a client that connects later does not get this line.
+        /// </summary>
         public void Broadcast(string textLine)
         {
+            if (textLine == null) return;
+            SendToAll(textLine, SessionChange.None);
+        }
+
+        /// <summary>
+        /// Opens a session: headerLine goes to every connected client now, and until EndSession it is also
+        /// the first frame of every client that connects, ahead of any line broadcast after it joined.
+        /// Each client receives it exactly once (see the argument at the top of this file).
+        /// A session that is still open is replaced. Thread-safe, non-blocking, never throws.
+        /// </summary>
+        public void BeginSession(string headerLine)
+        {
+            if (headerLine == null) return;
+            SendToAll(headerLine, SessionChange.Begin);
+        }
+
+        /// <summary>
+        /// Closes the session: finalLineOrNull (task_end, or nothing for an aborted task) goes to every
+        /// connected client and, in the same step, late joiners stop being sent the header. A client that
+        /// connects afterwards receives nothing until the next BeginSession. No-op when no session is open
+        /// and there is no final line. Thread-safe, non-blocking, never throws.
+        /// </summary>
+        public void EndSession(string finalLineOrNull = null)
+        {
+            SendToAll(finalLineOrNull, SessionChange.End);
+        }
+
+        private enum SessionChange { None, Begin, End }
+
+        // The one place lines are queued to clients. Everything that decides who gets a frame happens
+        // inside the lock; only closing the sockets of clients that could not take it happens outside.
+        private void SendToAll(string textLineOrNull, SessionChange change)
+        {
+            List<Client> tooSlow = null;
             try
             {
-                if (textLine == null || _disposed) return;
-                Client[] snapshot;
                 lock (_lock)
                 {
-                    if (_clients.Count == 0) return;
-                    snapshot = _clients.ToArray();
-                }
-                byte[] frame = BuildFrame(0x1, Utf8.GetBytes(textLine));
-                for (int i = 0; i < snapshot.Length; i++)
-                {
-                    if (!snapshot[i].Enqueue(frame)) snapshot[i].Abort(); // too slow or already closing
+                    if (_disposed) return;
+                    byte[] frame = null;
+                    if (textLineOrNull != null && (_clients.Count > 0 || change == SessionChange.Begin))
+                        frame = BuildFrame(0x1, Utf8.GetBytes(textLineOrNull));
+
+                    if (change == SessionChange.Begin)
+                    {
+                        _sessionHeader = textLineOrNull;
+                        _sessionHeaderFrame = frame;
+                    }
+                    else if (change == SessionChange.End)
+                    {
+                        _sessionHeader = null;
+                        _sessionHeaderFrame = null;
+                    }
+
+                    if (frame != null)
+                    {
+                        for (int i = _clients.Count - 1; i >= 0; i--)
+                        {
+                            Client c = _clients[i];
+                            if (c.Enqueue(frame)) continue;
+                            // Queue full or already closing. Seal it here, under the lock, so that no later
+                            // frame can be queued behind the one that did not fit.
+                            c.Seal();
+                            _clients.RemoveAt(i);
+                            if (tooSlow == null) tooSlow = new List<Client>();
+                            tooSlow.Add(c);
+                        }
+                    }
                 }
             }
             catch (Exception) { }
+            if (tooSlow == null) return;
+            for (int i = 0; i < tooSlow.Count; i++)
+            {
+                try { tooSlow[i].Abort(); } catch (Exception) { }
+            }
         }
 
         /// <summary>Next incoming text message from any client, in arrival order.</summary>
@@ -135,6 +239,8 @@ namespace SurgSim.Core
                 _listeners.Clear();
                 snapshot = _clients.ToArray();
                 _clients.Clear();
+                _sessionHeader = null;
+                _sessionHeaderFrame = null;
             }
             for (int i = 0; i < snapshot.Length; i++) snapshot[i].CloseGracefully(1001);
         }
@@ -168,11 +274,14 @@ namespace SurgSim.Core
             }
         }
 
+        // Adds the client and, if a session is open, queues its header as the client's first frame.
+        // Both in one locked step: this is what puts the header ahead of every later line (top of file).
         private bool Register(Client c)
         {
             lock (_lock)
             {
                 if (_disposed) return false;
+                if (_sessionHeaderFrame != null && !c.Enqueue(_sessionHeaderFrame)) return false; // already closing
                 _clients.Add(c);
                 return true;
             }
@@ -260,6 +369,12 @@ namespace SurgSim.Core
             {
                 try { return _outgoing.TryAdd(frame); }
                 catch (Exception) { return false; } // completed or disposed
+            }
+
+            /// <summary>Refuses every later Enqueue. Frames already queued may still be written.</summary>
+            public void Seal()
+            {
+                try { _outgoing.CompleteAdding(); } catch (Exception) { }
             }
 
             public void Abort()

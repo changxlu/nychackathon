@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 
 namespace SurgSim
@@ -13,10 +14,20 @@ namespace SurgSim
     /// which is how a mid-air hand-off works; the first grasper then holds nothing and opens.
     ///
     /// The tool itself has no solid collider, so it cannot knock objects off their pegs.
+    ///
+    /// Anatomy (a loaded case). Contact on pose lines is the structure under the tip (ContactProbe,
+    /// sphere of ContactRadius), or the structure this grasper holds for as long as it holds it.
+    /// Holding tissue is decided by the scene (GallbladderRetraction calls HoldStructure); the
+    /// grasper only remembers it and lets go when the jaw opens. A jaw CLOSING on a structure the
+    /// manifest marks critical writes critical_contact:&lt;id&gt;, once per continuous contact
+    /// (CriticalContactLatch). A passive touch writes nothing. With no case loaded nothing matches
+    /// and none of this costs more than one overlap query per jaw closure.
     /// </summary>
     public class Grasper : MonoBehaviour, ITelemetryTool
     {
         public const float GrabRadius = 0.010f;
+        /// <summary>Radius of the sphere at the tip that decides Contact and what a closing jaw bites, meters.</summary>
+        public const float ContactRadius = 0.003f;
         const float ShaftLength = 0.30f;
         const float JawLength = 0.010f;
         const float JawOpenAngle = 28f;
@@ -26,24 +37,62 @@ namespace SurgSim
 
         /// <summary>Where input wants the tip, world meters. Applied every Update.</summary>
         public Vector3 TargetPosition;
+        /// <summary>The port the shaft passes through, world meters. A scene may move it at runtime.</summary>
         public Vector3 Pivot;
-        public Vector3 Home { get; private set; }
+        /// <summary>Where ResetTool puts the tip, world meters. A scene may move it at runtime (peg-board value by default).</summary>
+        public Vector3 Home { get; set; }
         public bool Closed { get; private set; }
         public PegObject Held { get; private set; }
+        /// <summary>The anatomy structure this grasper holds, or null. Set by the scene's grasp logic, cleared when the jaw opens.</summary>
+        public AnatomyStructure HeldStructure { get; private set; }
         public bool IsActive; // set by input, only affects tint
+        /// <summary>Set each frame by a scene: closing now would take hold of tissue. Only affects tint.</summary>
+        public bool GrabHint;
+
+        /// <summary>Draw the depth-cue disc on the peg board under the tip. Off in a case scene, where there is no board.</summary>
+        public bool ShadowOnBoard
+        {
+            get { return _shadowOnBoard; }
+            set
+            {
+                _shadowOnBoard = value;
+                if (_shadow != null) _shadow.gameObject.SetActive(value && gameObject.activeSelf);
+            }
+        }
+
+        /// <summary>Centre of the contact probe: the jaw tip, world meters.</summary>
+        public Vector3 TipPosition { get { return transform.position; } }
+        /// <summary>Radius of the contact probe, meters.</summary>
+        public float TipRadius { get { return ContactRadius; } }
 
         string _toolId;
         float _jaw = 1f;
         Transform _jawUpper, _jawLower, _shadow;
         Renderer _jawUpperR, _jawLowerR;
         Color _baseColor;
+        bool _shadowOnBoard = true;
+        readonly CriticalContactLatch _bite = new CriticalContactLatch(); // critical structures the jaw closed on
+        readonly List<AnatomyStructure> _under = new List<AnatomyStructure>();
 
         // ITelemetryTool
         public string ToolId { get { return _toolId; } }
         public Vector3 Position { get { return transform.position; } }
         public Quaternion Rotation { get { return transform.rotation; } }
         public float Jaw { get { return _jaw; } }
-        public string Contact { get { return null; } } // peg objects are not anatomy
+        /// <summary>
+        /// Structure ID for the pose line: the held structure while holding, else the structure
+        /// nearest the tip inside ContactRadius, else null. Peg objects are not anatomy.
+        /// Runs one overlap query per call (the hub samples it at 30 Hz while a task is running).
+        /// </summary>
+        public string Contact
+        {
+            get
+            {
+                if (HeldStructure != null) return HeldStructure.Id;
+                AnatomyStructure s = ContactProbe.Nearest(transform.position, ContactRadius, null);
+                return s != null ? s.Id : null;
+            }
+        }
         public float? Force { get { return null; } }   // built-in physics reports no usable force
 
         public void Init(string toolId, Vector3 pivot, Vector3 home, Color color)
@@ -98,7 +147,7 @@ namespace SurgSim
         public void SetVisible(bool visible)
         {
             gameObject.SetActive(visible);
-            if (_shadow != null) _shadow.gameObject.SetActive(visible);
+            if (_shadow != null) _shadow.gameObject.SetActive(visible && _shadowOnBoard);
         }
 
         public void ToggleJaw() { SetClosed(!Closed); }
@@ -106,20 +155,84 @@ namespace SurgSim
         public void SetClosed(bool closed)
         {
             if (closed == Closed) return;
+            if (closed)
+            {
+                // A hidden grasper (swapped out for an instrument, or the explore view) cannot bite.
+                if (!gameObject.activeInHierarchy) return;
+                // A jaw closing is a tool action. A task that starts on the first action starts here,
+                // before the grab and the bite below, so their events land in the new session.
+                InstrumentBase.RaiseActionStarted(this);
+            }
             Closed = closed;
             ApplyPose(); // grab or release where input put the tip this frame, not one frame behind
-            if (closed) TryGrab();
-            else ReleaseHeld();
+            if (closed)
+            {
+                TryGrab();
+                Bite();
+            }
+            else
+            {
+                ReleaseHeld();
+                HeldStructure = null; // opened on purpose: the scene sees it and writes nothing
+                _bite.Clear();
+            }
+        }
+
+        /// <summary>
+        /// The scene's grasp logic decided this closed jaw has hold of the structure. Contact reports
+        /// its ID until the jaw opens, ResetTool runs, or LoseStructure is called. Ignored while open.
+        /// </summary>
+        public void HoldStructure(AnatomyStructure structure)
+        {
+            if (Closed) HeldStructure = structure;
+        }
+
+        /// <summary>
+        /// The held structure slipped out of the jaw (not released on purpose). The jaw opens by
+        /// itself, as after a hand-off, so the next press grabs again instead of opening.
+        /// </summary>
+        public void LoseStructure()
+        {
+            if (HeldStructure == null) return;
+            HeldStructure = null;
+            Closed = false;
+            _bite.Clear();
         }
 
         /// <summary>Back to the start pose with an open jaw, letting go without raising events.</summary>
         public void ResetTool()
         {
             Held = null;
+            HeldStructure = null;
+            GrabHint = false;
+            _bite.Clear();
             Closed = false;
             _jaw = 1f;
             TargetPosition = Home;
             ApplyPose();
+        }
+
+        // Design section 4: a jaw closing on a critical structure is a critical contact. Runs once per
+        // closure, right after TryGrab (which synced the physics transforms).
+        void Bite()
+        {
+            ContactProbe.Nearest(transform.position, ContactRadius, _under);
+            float now = Time.unscaledTime;
+            for (int i = 0; i < _under.Count; i++)
+                if (_under[i] != null && _under[i].Critical) _bite.Touch(_under[i], _toolId, now);
+            _under.Clear();
+        }
+
+        // While the jaw stays closed on what it bit, the contact continues (no second event). It ends
+        // when the jaw opens, or 0.25 s after the structure left the probe.
+        void KeepBite()
+        {
+            ContactProbe.Nearest(transform.position, ContactRadius, _under);
+            float now = Time.unscaledTime;
+            for (int i = 0; i < _under.Count; i++)
+                if (_bite.Contains(_under[i])) _bite.Touch(_under[i], _toolId, now);
+            _under.Clear();
+            _bite.Expire(now);
         }
 
         PegObject FindCandidate()
@@ -169,6 +282,7 @@ namespace SurgSim
             }
 
             ApplyPose();
+            if (_bite.Count > 0) KeepBite(); // empty unless the jaw closed on a critical structure
 
             _jaw = Mathf.MoveTowards(_jaw, Closed ? 0f : 1f, Time.unscaledDeltaTime * 8f);
             float angle = _jaw * JawOpenAngle;
@@ -177,7 +291,7 @@ namespace SurgSim
 
             // Tint: yellow when closing now would pick something up, brighter when this is the active tool.
             Color c = IsActive ? _baseColor : Color.Lerp(_baseColor, Color.gray, 0.6f);
-            if (Held == null && !Closed && FindCandidate() != null) c = Color.yellow;
+            if (Held == null && !Closed && (GrabHint || FindCandidate() != null)) c = Color.yellow;
             _jawUpperR.material.color = c;
             _jawLowerR.material.color = c;
         }
@@ -187,7 +301,7 @@ namespace SurgSim
             transform.position = TargetPosition;
             Vector3 dir = TargetPosition - Pivot;
             if (dir.sqrMagnitude > 1e-8f) transform.rotation = Quaternion.LookRotation(dir.normalized, Vector3.up);
-            if (_shadow != null)
+            if (_shadow != null && _shadowOnBoard)
             {
                 // The disc lies on the board, or on the table when the tip is beyond the board edge.
                 bool overBoard = Mathf.Abs(TargetPosition.x) <= PegTransferSceneBuilder.BoardWidth * 0.5f

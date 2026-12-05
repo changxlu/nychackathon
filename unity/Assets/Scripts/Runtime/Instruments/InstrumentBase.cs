@@ -9,28 +9,55 @@ namespace SurgSim
     /// Shared behaviour of every instrument that is not the grasper. Same pose rule as Grasper:
     /// the GameObject origin is the tip, local +Z points from the port pivot to the tip.
     ///
-    /// Contact: an overlap sphere at the tip against colliders that belong to an AnatomyStructure
-    /// (CaseLoader adds one MeshCollider per structure mesh). With no case loaded nothing matches,
-    /// so Contact stays null and no cut or critical_contact event can fire.
+    /// Contact (design section 5): an overlap sphere at the tip (TipPosition, TipRadius) against
+    /// colliders that belong to an AnatomyStructure; triggers are ignored. Contact on pose lines is
+    /// the structure whose surface is nearest the tip (ContactProbe), or null. With no case loaded
+    /// nothing matches, so Contact stays null and no cut or critical_contact event can fire.
     ///
-    /// critical_contact:&lt;id&gt; is written here once per contact entry, for every instrument.
-    /// If the entry happens before task_start it is written as soon as the task runs, while the
-    /// tip is still on the structure.
+    /// A passive touch writes no event. critical_contact:&lt;id&gt; is written only by the tools the
+    /// design names: an energised Hook (see Hook) and a Grasper jaw closing on the structure.
     ///
     /// A new instrument is one subclass (ToolId, BuildTip, and what Press / ActionHeld do) plus
-    /// one line in InstrumentRack.Registry.
+    /// one InstrumentRack.Register call, which may live in the subclass's own file.
     /// </summary>
     public abstract class InstrumentBase : MonoBehaviour, ITelemetryTool
     {
         protected const float ShaftLength = 0.30f;
         protected const float ShaftRadiusScale = 0.004f;
 
-        /// <summary>Raised after a cut:&lt;id&gt; event was written for the structure.</summary>
+        /// <summary>Raised after a cut:&lt;id&gt; event was written for the structure. The cut is at the instrument's TipPosition.</summary>
         public static event Action<InstrumentBase, AnatomyStructure> CutMade;
+
+        /// <summary>
+        /// Asked before a cut is written: (instrument, structure) returns false to refuse it (no event,
+        /// no CutMade). For scene rules such as "this tube is already divided". Add in a part's Build
+        /// and remove in its Dispose, so nothing is left behind when domain reload is off.
+        /// </summary>
+        public static readonly List<Func<InstrumentBase, AnatomyStructure, bool>> CutGuards =
+            new List<Func<InstrumentBase, AnatomyStructure, bool>>();
+
+        /// <summary>
+        /// A tool action input began: a grasper jaw is about to close, or an instrument's action was
+        /// pressed. Raised BEFORE the action takes effect, so a task that starts on the first action
+        /// (chole_cvs) has its session open when the action writes its events.
+        /// </summary>
+        public static event Action<ITelemetryTool> ActionStarted;
+
+        /// <summary>Raises ActionStarted. Called by Grasper and by Act; VR input calls Act as well.</summary>
+        public static void RaiseActionStarted(ITelemetryTool tool)
+        {
+            Action<ITelemetryTool> handler = ActionStarted;
+            if (handler == null || tool == null) return;
+            try { handler(tool); }
+            catch (Exception e) { Debug.LogError("[InstrumentBase] ActionStarted handler threw: " + e); }
+        }
 
         /// <summary>Where input wants the tip, world meters.</summary>
         public Vector3 TargetPosition;
+        /// <summary>The port the shaft passes through, world meters. The rack copies it from the hand's grasper.</summary>
         public Vector3 Pivot;
+        /// <summary>Where ResetTool puts the tip, world meters. The rack copies it from the hand's grasper.</summary>
+        public Vector3 Home { get; set; }
         public bool IsActive;       // tint only
         /// <summary>The action input is held down this frame (set by InstrumentRack or VR input).</summary>
         public bool ActionHeld;
@@ -50,7 +77,7 @@ namespace SurgSim
         /// <summary>Contact probe: sphere centre in local space and radius, meters.</summary>
         protected virtual Vector3 ProbeCenter { get { return Vector3.zero; } }
         protected virtual float ProbeRadius { get { return 0.003f; } }
-        /// <summary>Action input went down (one call per press).</summary>
+        /// <summary>Action input went down (one call per press). Input code calls Act, not this.</summary>
         public virtual void Press() { }
         /// <summary>Runs every frame after pose and contacts are current.</summary>
         protected virtual void Tick() { }
@@ -65,20 +92,23 @@ namespace SurgSim
         public string Contact { get { return _contact != null ? _contact.Id : null; } }
         public float? Force { get { return null; } } // built-in physics reports no usable force
 
-        /// <summary>Structures under the tip right now. Destroyed ones are dropped on the next frame.</summary>
-        protected IEnumerable<AnatomyStructure> Touching { get { return _touching.Keys; } }
+        /// <summary>The structure Contact names (nearest surface to the tip), or null.</summary>
+        public AnatomyStructure ContactStructure { get { return _contact; } }
+        /// <summary>Centre of the contact probe, world meters. Events of this tool happen here.</summary>
+        public Vector3 TipPosition { get { return transform.TransformPoint(ProbeCenter); } }
+        /// <summary>Radius of the contact probe, meters.</summary>
+        public float TipRadius { get { return ProbeRadius; } }
+
+        /// <summary>Every structure inside the probe right now (recomputed each LateUpdate and by RefreshNow). No order.</summary>
+        protected IReadOnlyList<AnatomyStructure> Touching { get { return _touching; } }
         protected bool Built { get { return _built; } }
 
-        // structure under the tip -> critical_contact already written for this contact entry
-        readonly Dictionary<AnatomyStructure, bool> _touching = new Dictionary<AnatomyStructure, bool>();
-        readonly List<AnatomyStructure> _scratch = new List<AnatomyStructure>();
-        readonly Collider[] _hits = new Collider[32];
+        readonly List<AnatomyStructure> _touching = new List<AnatomyStructure>();
         readonly List<Renderer> _tintRenderers = new List<Renderer>();
         AnatomyStructure _contact;
         GameObject _visualRoot;   // primitives, or A's model after SetVisual
         Transform _shadow;
         Color _baseColor;
-        Vector3 _home;
         bool _built;
         bool _visible = true;
 
@@ -86,7 +116,7 @@ namespace SurgSim
         {
             if (_built) return;
             Pivot = pivot;
-            _home = home;
+            Home = home;
             TargetPosition = home;
             _baseColor = color;
             name = ToolId;
@@ -144,10 +174,21 @@ namespace SurgSim
             }
         }
 
+        /// <summary>
+        /// The action input went down: announces it (ActionStarted), then runs the instrument's Press.
+        /// Desktop and VR input call this once per press.
+        /// </summary>
+        public void Act()
+        {
+            if (!_built || !_visible) return;
+            RaiseActionStarted(this);
+            Press();
+        }
+
         /// <summary>Back to the start pose, idle.</summary>
         public void ResetTool()
         {
-            TargetPosition = _home;
+            TargetPosition = Home;
             ActionHeld = false;
             _touching.Clear();
             _contact = null;
@@ -164,11 +205,18 @@ namespace SurgSim
             UpdateContacts();
         }
 
-        /// <summary>Writes cut:&lt;id&gt;. False when no task is running (nothing was written).</summary>
+        /// <summary>Writes cut:&lt;id&gt;. False when nothing was written: no task is running, or a CutGuard refused.</summary>
         protected bool LogCut(AnatomyStructure s)
         {
             TelemetryHub hub = TelemetryHub.Instance;
             if (s == null || hub == null || !hub.TaskRunning) return false;
+            for (int i = 0; i < CutGuards.Count; i++)
+            {
+                Func<InstrumentBase, AnatomyStructure, bool> guard = CutGuards[i];
+                if (guard == null) continue;
+                try { if (!guard(this, s)) return false; }
+                catch (Exception e) { Debug.LogError("[" + ToolId + "] cut guard threw, ignored: " + e); }
+            }
             string evt = Ids.Cut(s.Id);
             if (!Ids.IsValidEvent(evt))
             {
@@ -230,58 +278,11 @@ namespace SurgSim
             }
         }
 
+        // Everything inside the probe goes to Touching; the nearest surface is the pose line's contact.
+        // No event is written here: a passive touch is only visible as contact (design sections 4 and 5).
         void UpdateContacts()
         {
-            Vector3 centre = transform.TransformPoint(ProbeCenter);
-            int n = Physics.OverlapSphereNonAlloc(centre, ProbeRadius, _hits, ~0, QueryTriggerInteraction.Ignore);
-
-            _scratch.Clear();
-            for (int i = 0; i < n; i++)
-            {
-                Collider col = _hits[i];
-                _hits[i] = null;
-                if (col == null) continue;
-                AnatomyStructure s = col.GetComponentInParent<AnatomyStructure>();
-                if (s == null || string.IsNullOrEmpty(s.Id) || _scratch.Contains(s)) continue;
-                _scratch.Add(s);
-            }
-
-            // Left structures: forget them, so coming back is a new contact entry.
-            if (_touching.Count > 0)
-            {
-                List<AnatomyStructure> gone = null;
-                foreach (KeyValuePair<AnatomyStructure, bool> kv in _touching)
-                {
-                    if (kv.Key != null && _scratch.Contains(kv.Key)) continue;
-                    if (gone == null) gone = new List<AnatomyStructure>();
-                    gone.Add(kv.Key);
-                }
-                if (gone != null) for (int i = 0; i < gone.Count; i++) _touching.Remove(gone[i]);
-            }
-
-            // Pose lines carry one contact: a critical structure first, then the lowest ID, so the
-            // value does not depend on the order PhysX returns colliders in.
-            TelemetryHub hub = TelemetryHub.Instance;
-            bool running = hub != null && hub.TaskRunning;
-            AnatomyStructure best = null;
-            for (int i = 0; i < _scratch.Count; i++)
-            {
-                AnatomyStructure s = _scratch[i];
-                bool logged;
-                if (!_touching.TryGetValue(s, out logged)) { logged = false; _touching[s] = false; }
-                if (s.Critical && !logged && running)
-                {
-                    string evt = Ids.CriticalContact(s.Id);
-                    if (Ids.IsValidEvent(evt)) hub.LogEvent(evt, ToolId);
-                    else Debug.LogError("[" + ToolId + "] structure ID cannot be used in an event: " + s.Id);
-                    _touching[s] = true;
-                }
-                if (best == null
-                    || (s.Critical && !best.Critical)
-                    || (s.Critical == best.Critical && string.CompareOrdinal(s.Id, best.Id) < 0))
-                    best = s;
-            }
-            _contact = best;
+            _contact = ContactProbe.Nearest(transform.TransformPoint(ProbeCenter), ProbeRadius, _touching);
         }
 
         void OnDestroy()
