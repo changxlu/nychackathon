@@ -16,6 +16,8 @@ import numpy as np
 import trimesh
 from scipy.spatial import cKDTree
 
+from sight import find_view
+
 # Arc length along the exposed tube, measured from where it leaves the gallbladder.
 # Stops as fractions of the usable length, which starts where the tube leaves the
 # gallbladder: clip on the gallbladder side, cut, two clips on the side that stays.
@@ -146,6 +148,16 @@ def step_targets(case_dir):
     def points(mesh_points):
         return np.round(mesh_points, 6).tolist()
 
+    # Critical view: one camera, with the gallbladder pulled, that sees every clip and cut
+    # stop on both cystic tubes, or as many as any camera can. Blockers are the structures B keeps in the scene.
+    sight_points = [(name, stop) for name, stops in (("cystic_duct", duct_stops),
+                                                     ("cystic_artery", artery_stops))
+                    for stop in stops]
+    view = find_view([stop["pos"] for _, stop in sight_points],
+                     [name for name, _ in sight_points],
+                     {name: load(case_dir, name) for name in ("liver", *tubes)},
+                     gallbladder, neck, fundus, middle)
+
     targets = {
         "schema_version": 1, "case_id": manifest["case_id"], "task_id": "chole_cvs",
         "units": "m",
@@ -155,6 +167,14 @@ def step_targets(case_dir):
                  "and centerlines.json. Reference only, not scored. Clip layout is an "
                  "assumption. No clinician review. Not for clinical use.",
         "triangle": {"center": points(middle), "normal_front": np.round(normal, 4).tolist()},
+        # Offline straight-line check with the gallbladder turned rigidly about `pivot`;
+        # a starting point for B's camera and retraction, not a Unity result.
+        "sight": {
+            "camera": points(view["camera"]),
+            "pull_dir": np.round(view["pull_dir"], 4).tolist(), "pull_deg": view["pull_deg"],
+            "sees_all": bool(view["seen"].all()),
+            "points": [{"structure": name, "s": stop["s"], "pos": stop["pos"], "seen": bool(seen)}
+                       for (name, stop), seen in zip(sight_points, view["seen"])]},
         "steps": {
             "retract_gallbladder": {
                 "tool": "grasper_L", "grasp": points(grasp), "pivot": points(neck),
@@ -167,8 +187,7 @@ def step_targets(case_dir):
                             "normal": np.round(normals[index], 4).tolist()} for index in picked]},
             "critical_view": {
                 "tool": "grasper_L", "look_at": points(middle),
-                "view_dirs": {"front": np.round(-normal, 4).tolist(),
-                              "back": np.round(normal, 4).tolist()}},
+                "view_dirs": {"front": np.round(unit(middle - view["camera"]), 4).tolist()}},
             "clip_duct": {"tool": "clip_applier", "structure": "cystic_duct",
                           "clips": [stop for stop in duct_stops if stop["kind"] == "clip"]},
             "clip_artery": {"tool": "clip_applier", "structure": "cystic_artery",

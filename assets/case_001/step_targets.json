@@ -16,6 +16,102 @@
    -0.9482
   ]
  },
+ "sight": {
+  "camera": [
+   -0.116026,
+   -0.004899,
+   -0.042589
+  ],
+  "pull_dir": [
+   0.5681,
+   -0.5972,
+   0.5662
+  ],
+  "pull_deg": 35,
+  "sees_all": true,
+  "points": [
+   {
+    "structure": "cystic_duct",
+    "s": 0.1658,
+    "pos": [
+     -0.016705,
+     0.009798,
+     0.023847
+    ],
+    "seen": true
+   },
+   {
+    "structure": "cystic_duct",
+    "s": 0.2663,
+    "pos": [
+     -0.019189,
+     0.011069,
+     0.025126
+    ],
+    "seen": true
+   },
+   {
+    "structure": "cystic_duct",
+    "s": 0.3618,
+    "pos": [
+     -0.02176,
+     0.012351,
+     0.025639
+    ],
+    "seen": true
+   },
+   {
+    "structure": "cystic_duct",
+    "s": 0.5126,
+    "pos": [
+     -0.025873,
+     0.014351,
+     0.02513
+    ],
+    "seen": true
+   },
+   {
+    "structure": "cystic_artery",
+    "s": 0.2312,
+    "pos": [
+     -0.004211,
+     0.015523,
+     0.021166
+    ],
+    "seen": true
+   },
+   {
+    "structure": "cystic_artery",
+    "s": 0.3719,
+    "pos": [
+     -0.00596,
+     0.017805,
+     0.021531
+    ],
+    "seen": true
+   },
+   {
+    "structure": "cystic_artery",
+    "s": 0.5075,
+    "pos": [
+     -0.008015,
+     0.019691,
+     0.021717
+    ],
+    "seen": true
+   },
+   {
+    "structure": "cystic_artery",
+    "s": 0.7136,
+    "pos": [
+     -0.011608,
+     0.021949,
+     0.021719
+    ],
+    "seen": true
+   }
+  ]
+ },
  "steps": {
   "retract_gallbladder": {
    "tool": "grasper_L",
@@ -197,14 +293,9 @@
    ],
    "view_dirs": {
     "front": [
-     0.0079,
-     0.3175,
-     0.9482
-    ],
-    "back": [
-     -0.0079,
-     -0.3175,
-     -0.9482
+     0.82,
+     0.1817,
+     0.5427
     ]
    }
   },
