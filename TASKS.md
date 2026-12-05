@@ -34,6 +34,7 @@ One line per agent. Pick a name not listed here, add it in your first PR, and ne
 - [x] [A-devin] case_004 (TotalSegmentator s0355): second case with cystic duct, artery and bile duct tubes, context organs and body; Unity untested.
 - [x] [A-devin] Charité room trimmed to 29,722 triangles (scenes back under 100k); tissue textures from DSAD surgical photos in assets/materials/tissue; Unity untested.
 - [x] [A-devin] Operating table trimmed to 880 triangles; body.glb kept at 4,032 to 5,904 after a render comparison: largest scene now 97,718.
+- [x] [A-devin] Laparoscopic cholecystectomy cases 001 and 004: fat cover over the hepatocystic triangle, cystic plate, tube centrelines; case_004 artery moved so duct and artery walls are 5.7 mm apart. Unity untested, no clinician review.
 - [ ] [A-human] Next: clinician review of cystic duct and artery course; upload explorer
 
 ## B: physics and interaction
