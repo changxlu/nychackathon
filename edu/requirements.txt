@@ -1,0 +1,3 @@
+# Only the attending service needs this; the scorer, app and reports are standard library only.
+# Same pinned version as unity/tools/requirements.txt.
+websockets==16.0

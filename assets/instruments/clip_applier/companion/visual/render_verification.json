@@ -1,0 +1,103 @@
+{
+  "source_sha256": "7fa6c49bf0c430ec24d50fabdc72cac9dbc2a776a47b82979679977ad011b9b5",
+  "blender": "4.3.2",
+  "engine": "Cycles CPU / 64 samples / orthographic",
+  "views": {
+    "instrument": {
+      "target_root_m": [
+        0,
+        -0.03,
+        0.138
+      ],
+      "camera_from_target_root_direction": [
+        -1,
+        0.24,
+        0.14
+      ],
+      "ortho_width_m": 0.454,
+      "resolution_xy": [
+        1720,
+        480
+      ],
+      "closure": 0,
+      "actual_blender_scene_max_z_distal_m": {
+        "jaw_left": 0.347720027,
+        "jaw_right": 0.347720027,
+        "clip": 0.3470000029
+      },
+      "morph_weight": 0.0
+    },
+    "grip": {
+      "target_root_m": [
+        0,
+        -0.036,
+        -0.033
+      ],
+      "camera_from_target_root_direction": [
+        -1,
+        0.16,
+        0.13
+      ],
+      "ortho_width_m": 0.123,
+      "resolution_xy": [
+        720,
+        600
+      ],
+      "closure": 0,
+      "actual_blender_scene_max_z_distal_m": {
+        "jaw_left": 0.347720027,
+        "jaw_right": 0.347720027,
+        "clip": 0.3470000029
+      },
+      "morph_weight": 0.0
+    },
+    "loaded": {
+      "target_root_m": [
+        0,
+        0,
+        0.33975
+      ],
+      "camera_from_target_root_direction": [
+        -1,
+        0.44,
+        1.03
+      ],
+      "ortho_width_m": 0.027,
+      "resolution_xy": [
+        990,
+        580
+      ],
+      "closure": 0,
+      "actual_blender_scene_max_z_distal_m": {
+        "jaw_left": 0.347720027,
+        "jaw_right": 0.347720027,
+        "clip": 0.3470000029
+      },
+      "morph_weight": 0.0
+    },
+    "formed": {
+      "target_root_m": [
+        0,
+        0,
+        0.33975
+      ],
+      "camera_from_target_root_direction": [
+        -1,
+        0.44,
+        1.03
+      ],
+      "ortho_width_m": 0.027,
+      "resolution_xy": [
+        990,
+        580
+      ],
+      "closure": 1,
+      "actual_blender_scene_max_z_distal_m": {
+        "jaw_left": 0.3480740786,
+        "jaw_right": 0.3480740786,
+        "clip": 0.3472748697
+      },
+      "morph_weight": 1.0
+    }
+  }
+}

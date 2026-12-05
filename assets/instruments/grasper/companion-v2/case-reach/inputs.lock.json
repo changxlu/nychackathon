@@ -1,0 +1,106 @@
+{
+  "schema_version": 1,
+  "repository": "https://github.com/changxlu/nychackathon",
+  "commit": "005ee1f61af5ace7f665e88eb42f02e9efda2db1",
+  "ct_lite_revision": "6f14b84ecf8ad7592fd7ad06c57c26d34ee61067",
+  "frame_source": "https://github.com/changxlu/nychackathon/blob/005ee1f61af5ace7f665e88eb42f02e9efda2db1/pipeline/build_case.py",
+  "case_001_design": "https://github.com/changxlu/nychackathon/blob/005ee1f61af5ace7f665e88eb42f02e9efda2db1/unity/docs/chole-cvs-design.md",
+  "import_source": "https://github.com/changxlu/nychackathon/blob/005ee1f61af5ace7f665e88eb42f02e9efda2db1/unity/Assets/Scripts/Runtime/CaseLoader.cs",
+  "licence": "https://creativecommons.org/licenses/by/4.0/",
+  "inputs": {
+    "case_001/common_bile_duct.glb": {
+      "git_blob_sha1": "49cb7e792e0dca3fa35fed47818db45a1edf5253",
+      "repo_path": "assets/case_001/common_bile_duct.glb",
+      "sha256": "2eac5a9ceca3a68d3a613d5c65971b6186b5d3e10bc531626ab78c8e491a1ecb",
+      "bytes": 15508,
+      "url": "https://media.githubusercontent.com/media/changxlu/nychackathon/005ee1f61af5ace7f665e88eb42f02e9efda2db1/assets/case_001/common_bile_duct.glb"
+    },
+    "case_001/cystic_artery.glb": {
+      "git_blob_sha1": "f252a6962ac34b82eb870b9372e10639f87ac2fa",
+      "repo_path": "assets/case_001/cystic_artery.glb",
+      "sha256": "3ab0668edcc57867328af6428d1f9271f8e2fcdd7e9fc163323cdd382251c9a7",
+      "bytes": 15508,
+      "url": "https://media.githubusercontent.com/media/changxlu/nychackathon/005ee1f61af5ace7f665e88eb42f02e9efda2db1/assets/case_001/cystic_artery.glb"
+    },
+    "case_001/cystic_duct.glb": {
+      "git_blob_sha1": "c282227a166cef36fef4c0fca6bdc5e2b0be9b0b",
+      "repo_path": "assets/case_001/cystic_duct.glb",
+      "sha256": "c614f336776329df20be966d65df89c8d5bd667ee85e250cfc9fd6b62fe01e55",
+      "bytes": 15512,
+      "url": "https://media.githubusercontent.com/media/changxlu/nychackathon/005ee1f61af5ace7f665e88eb42f02e9efda2db1/assets/case_001/cystic_duct.glb"
+    },
+    "case_001/gallbladder.glb": {
+      "git_blob_sha1": "f0c3e87764a78cd6d235ca1d2b7eb3d7db7f14cf",
+      "repo_path": "assets/case_001/gallbladder.glb",
+      "sha256": "97edde8ede73b9a4b3e42a755aae569d80650cbfdee5d9bea1a46955a3158c4f",
+      "bytes": 145224,
+      "url": "https://media.githubusercontent.com/media/changxlu/nychackathon/005ee1f61af5ace7f665e88eb42f02e9efda2db1/assets/case_001/gallbladder.glb"
+    },
+    "case_001/liver.glb": {
+      "git_blob_sha1": "e7b837e12ad16b8312da0d3cb86f6b439618353a",
+      "repo_path": "assets/case_001/liver.glb",
+      "sha256": "eeda4cdc9df26a3c485a22f612636fc2af199c11313464f3797034189ef010eb",
+      "bytes": 721164,
+      "url": "https://media.githubusercontent.com/media/changxlu/nychackathon/005ee1f61af5ace7f665e88eb42f02e9efda2db1/assets/case_001/liver.glb"
+    },
+    "case_001/manifest.json": {
+      "git_blob_sha1": "546c6670d5e954ffc15f1c429b1ceca2b7f7403b",
+      "repo_path": "assets/case_001/manifest.json",
+      "sha256": "b96ed302e894fa5863e29c35c9ba0d017ec4e6d3d696602d547da9c51e2a41ba",
+      "bytes": 944,
+      "url": "https://raw.githubusercontent.com/changxlu/nychackathon/005ee1f61af5ace7f665e88eb42f02e9efda2db1/assets/case_001/manifest.json"
+    },
+    "s0306/mask.nii.gz": {
+      "archive_url": "https://huggingface.co/datasets/YongchengYAO/TotalSegmentator-CT-Lite/resolve/6f14b84ecf8ad7592fd7ad06c57c26d34ee61067/Masks.zip",
+      "member": "Masks/s0306.nii.gz",
+      "sha256": "2c24e0e39888c17e89f071a50cd5d45363a68296e1aff4421324a8375fd2053c",
+      "bytes": 773049
+    },
+    "s0306/ct.nii.gz": {
+      "archive_url": "https://huggingface.co/datasets/YongchengYAO/TotalSegmentator-CT-Lite/resolve/6f14b84ecf8ad7592fd7ad06c57c26d34ee61067/Images.zip",
+      "member": "Images/s0306.nii.gz",
+      "sha256": "f06e67a867dbd799b57b7be676e0d8c364c15387975eeb3974ab1ef27c976a1c",
+      "bytes": 13981836
+    },
+    "case_002/gallbladder.glb": {
+      "git_blob_sha1": "3e95f3dc60dc363790193de06ac2bc90f488e089",
+      "repo_path": "assets/case_002/gallbladder.glb",
+      "sha256": "96c7e74ffd1fbc4cee7889aea0df32f33252155667a4f9355fa46a447b1881cd",
+      "bytes": 145224,
+      "url": "https://media.githubusercontent.com/media/changxlu/nychackathon/005ee1f61af5ace7f665e88eb42f02e9efda2db1/assets/case_002/gallbladder.glb"
+    },
+    "case_002/liver.glb": {
+      "git_blob_sha1": "3bd59372bb175ce8a451eff9a4c793368d95232a",
+      "repo_path": "assets/case_002/liver.glb",
+      "sha256": "179c62c6ce530d0b38457bb9ba6359b9092d0db328c8eea262a7b55f54ed80bd",
+      "bytes": 721276,
+      "url": "https://media.githubusercontent.com/media/changxlu/nychackathon/005ee1f61af5ace7f665e88eb42f02e9efda2db1/assets/case_002/liver.glb"
+    },
+    "case_002/manifest.json": {
+      "git_blob_sha1": "bed48e853cf976aa896a9e0e554b1d375ecb8907",
+      "repo_path": "assets/case_002/manifest.json",
+      "sha256": "8151dbbcd9c0488c25a299500936fef38076cf371cadf0fc8b553cfc660f5cb1",
+      "bytes": 472,
+      "url": "https://raw.githubusercontent.com/changxlu/nychackathon/005ee1f61af5ace7f665e88eb42f02e9efda2db1/assets/case_002/manifest.json"
+    },
+    "s0325/mask.nii.gz": {
+      "archive_url": "https://huggingface.co/datasets/YongchengYAO/TotalSegmentator-CT-Lite/resolve/6f14b84ecf8ad7592fd7ad06c57c26d34ee61067/Masks.zip",
+      "member": "Masks/s0325.nii.gz",
+      "sha256": "4d68586ccc4f07ad6307dc400d90400798d2a38aebb40ec1a8704a52e021fb7a",
+      "bytes": 1035279
+    },
+    "s0325/ct.nii.gz": {
+      "archive_url": "https://huggingface.co/datasets/YongchengYAO/TotalSegmentator-CT-Lite/resolve/6f14b84ecf8ad7592fd7ad06c57c26d34ee61067/Images.zip",
+      "member": "Images/s0325.nii.gz",
+      "sha256": "95e04c341bcb7f4b860dee547635bd79e7e5c5c09072c8e1437d663c21cf20cf",
+      "bytes": 35080392
+    },
+    "grasper_closed.glb": {
+      "git_blob_sha1": "0f7cc4694d3f502554e2f76973dbe8128091428d",
+      "repo_path": "assets/instruments/grasper/grasper_closed.glb",
+      "sha256": "742323c70b0350ac61045e561854599f7ca0724a432688e70e6b00025bbc195e",
+      "bytes": 195484,
+      "url": "https://media.githubusercontent.com/media/changxlu/nychackathon/005ee1f61af5ace7f665e88eb42f02e9efda2db1/assets/instruments/grasper/grasper_closed.glb"
+    }
+  }
+}

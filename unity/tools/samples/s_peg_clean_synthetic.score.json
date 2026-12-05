@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "session_id": "s_peg_clean_synthetic",
+  "task_id": "fls_peg_transfer",
+  "metrics": {
+    "time_s": 56.18,
+    "drops": 0,
+    "path_m": 3.118,
+    "critical_contacts": 0
+  },
+  "mode": "practice",
+  "assists": 1,
+  "quiz": {
+    "asked": 1,
+    "correct": null
+  },
+  "pass": false,
+  "entrustment_level": 1,
+  "flags": [
+    "hints_uncounted_no_overlay_log",
+    "quiz_unscored_no_overlay_log"
+  ],
+  "feedback": [
+    "Time: 56.18 s, 8.18 s over the 48 s target.",
+    "Drops: 0, within the limit of 0.",
+    "Path length: 3.118 m (no published target, so no pass line).",
+    "Critical contacts: 0 (no published target, so no pass line).",
+    "Assists used: 1.",
+    "Simulated entrustment level 1, from the pass rate over 1 attempt in practice mode. Not an official assessment."
+  ]
+}
