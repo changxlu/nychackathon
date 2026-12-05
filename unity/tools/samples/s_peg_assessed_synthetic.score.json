@@ -5,7 +5,7 @@
   "metrics": {
     "time_s": 56.18,
     "drops": 0,
-    "path_m": 5.502,
+    "path_m": 3.118,
     "critical_contacts": 0
   },
   "mode": "assessed",
@@ -22,7 +22,7 @@
   "feedback": [
     "Time: 56.18 s, 8.18 s over the 48 s target.",
     "Drops: 0, within the limit of 0.",
-    "Path length: 5.502 m (no published target, so no pass line).",
+    "Path length: 3.118 m (no published target, so no pass line).",
     "Critical contacts: 0 (no published target, so no pass line).",
     "Simulated entrustment level 1, from the pass rate over 1 attempt in assessed mode. Not an official assessment."
   ]

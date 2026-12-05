@@ -23,14 +23,14 @@ Validator: `validate_session.py FILE --task-file tasks/<task>_fixture_stub.json 
 
 | sample | scenario | validator | scorer | time_s | drops | path_m | critical_contacts | pass |
 |---|---|---|---|---|---|---|---|---|
-| s_chole_clean_synthetic | all 8 steps, 2 clips + 1 cut per structure | 0 | 0 | 299.06 | n/a | 5.658 | 0 | null |
-| s_chole_critical_contacts_synthetic | critical_contact on cystic_duct (hook) and common_bile_duct (scissors) | 0 | 0 | 312.45 | n/a | 5.856 | 2 | null |
+| s_chole_clean_synthetic | all 8 steps, 2 clips + 1 cut per structure | 0 | 0 | 299.06 | n/a | 5.658 | 0 | true (rubric rules) |
+| s_chole_critical_contacts_synthetic | critical_contact on cystic_duct (hook) and common_bile_duct (scissors) | 0 | 0 | 312.45 | n/a | 5.856 | 2 | true (rubric rules) |
 | s_chole_clip_then_cut_synthetic | clip_placed then cut on cystic_duct only | 0 | 0 | 21.6 | n/a | 0.651 | 0 | false (6 steps missing, expected) |
-| s_chole_assessed_synthetic | clean, assessed mode, no quiz | 0 | 0 | 299.06 | n/a | 5.658 | 0 | null |
+| s_chole_assessed_synthetic | clean, assessed mode, no quiz | 0 | 0 | 299.06 | n/a | 5.658 | 0 | true (rubric rules) |
 | s_chole_late_client_no_header_synthetic | clean with header line removed (client joined mid-session) | 1 (no header, expected) | 2 (no score, expected) | n/a | n/a | n/a | n/a | n/a |
-| s_peg_clean_synthetic | no drops | 0 | 0 | 56.18 | 0 | 5.502 | 0 | false (over 48 s target) |
-| s_peg_unretrievable_drop_synthetic | one object lost for good | 0 | 0 | 50.61 | 1 | 4.964 | 0 | false (drop, time) |
-| s_peg_slip_recovered_synthetic | slip and re-grasp, no drop | 0 | 0 | 57.63 | 0 | 5.6 | 0 | false (time) |
-| s_peg_assessed_synthetic | clean, assessed mode | 0 | 0 | 56.18 | 0 | 5.502 | 0 | false (time) |
+| s_peg_clean_synthetic | no drops | 0 | 0 | 56.18 | 0 | 3.118 | 0 | false (over 48 s target) |
+| s_peg_unretrievable_drop_synthetic | one object lost for good | 0 | 0 | 50.61 | 1 | 2.773 | 0 | false (drop, time) |
+| s_peg_slip_recovered_synthetic | slip and re-grasp, no drop | 0 | 0 | 57.63 | 0 | 3.19 | 0 | false (time) |
+| s_peg_assessed_synthetic | clean, assessed mode | 0 | 0 | 56.18 | 0 | 3.118 | 0 | false (time) |
 
-Each sample was also checked by a separate verifier that did not write it (validator and scorer re-run, generator rerun byte-identical, scenario contents). Validated against `validate_session.py` as of `origin/main` at branch time; re-run after the chole_cvs validator change lands.
+Each sample was also checked by a separate verifier that did not write it (validator and scorer re-run, generator rerun byte-identical, scenario contents). Re-run on 5 Dec at 00:40 against `validate_session.py` from PR 65 (main at f9bb44c), scored with C's scorer from `c/phase2` at 82320a8 (PR 48, not merged). Every validator and scorer result above is unchanged except: chole `pass` is now `true` because that scorer applies C's rubric rules (the clean sessions follow both rules) and adds a simulated entrustment level; time, path and contacts still have no published target. Peg poses now follow the board layout PR 65 introduced in `gen_peg_session.py`, so `path_m` changed; events, `time_s` and `drops` did not. Re-run this when C's scorer lands on main.
