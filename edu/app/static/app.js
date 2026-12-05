@@ -790,5 +790,8 @@ async function route() {
 getJSON('/api/catalog').then((catalog) => {
   if (catalog.product) document.querySelector('#wordmark').textContent = catalog.product;
 }).catch(() => {});
-window.addEventListener('hashchange', route);
-route();
+// One page at a time: a slow page that finishes late must not draw over the page opened after it.
+let routing = Promise.resolve();
+const go = () => { routing = routing.then(route, route); };
+window.addEventListener('hashchange', go);
+go();
