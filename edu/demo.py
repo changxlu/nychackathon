@@ -18,6 +18,7 @@ from __future__ import annotations
 
 import argparse
 import os
+import signal
 import subprocess
 import sys
 import tempfile
@@ -75,6 +76,7 @@ def main(argv=None) -> int:
         print(f"Open {url}  (Ctrl-C to stop)")
         if not args.no_open:
             webbrowser.open(url)
+        signal.signal(signal.SIGTERM, lambda *_: (_ for _ in ()).throw(KeyboardInterrupt()))  # stop the replay too
         try:
             server.serve_forever()
         except KeyboardInterrupt:
