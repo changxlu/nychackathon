@@ -40,7 +40,9 @@ from edu.judge.feedback import coaching
 from edu.reports.history import assess_with_history
 from edu.reports import collect, curriculum_progress, insurer_report, load_curriculum, program_grid, to_markdown
 from edu.scorer.smoothness import motion
-from edu.scorer import cards_in_window, load_overlay_log, load_rubric, load_task, metric_rows, quiz_marks, score_file
+from edu.scorer import (cards_in_window, load_overlay_log, load_rubric, load_task, metric_rows, quiz_marks,
+                        rule_results, score_file)
+from . import review as case_review
 
 APP = Path(__file__).resolve().parent
 REPO = APP.parents[1]
@@ -225,7 +227,48 @@ class Library:
         detail.update(score=score, steps=task["steps"], rows=metric_rows(task, score["metrics"]),
                       events=events, paths=paths, start=start, end=end, motion=motion(paths, start, end),
                       has_overlay_log=overlay_path is not None)
+        detail["review"] = self.review(score, task, events, paths, start, end, self.run_scope(detail.get("user_id"), score["task_id"]))
         return detail
+
+    def run_scope(self, user_id, task_id):
+        """A kind of run that leaves steps out by design (catalog run_scopes, keyed by session user_id), or None."""
+        scope = self.catalog.get("run_scopes", {}).get(user_id) if isinstance(user_id, str) else None
+        return scope if isinstance(scope, dict) and scope.get("task_id") == task_id else None
+
+    def review(self, score, task, events, paths, start, end, scope=None) -> dict:
+        """The case-review figures the debrief draws (edu/app/review.py), with this procedure's history."""
+        rubric_path = REPO / "edu" / "data" / "rubrics" / f"{score['task_id']}.json"
+        rubric = load_rubric(rubric_path, task) if rubric_path.is_file() else None
+        not_in_run = tuple((scope or {}).get("not_in_run", ()))
+        return {"scope": {k: scope.get(k) for k in ("label", "not_in_run", "basis")} if scope else None,
+                "steps": case_review.steps(task["steps"], events, start, end, not_in_run),
+                "tools": case_review.tools(paths, start, end),
+                **case_review.marks(events, start, end),
+                "rules": case_review.rules(rubric, events, start, end, rule_results),
+                "history": self.history(score["task_id"], len(task["steps"]))}
+
+    def history(self, task_id: str, steps_total: int) -> dict:
+        """Every scored recording of this procedure on this computer, in recorded order (edu/app/review.py)."""
+        rows = []
+        for sid, path in sorted(self.session_files().items()):
+            try:
+                header = _first_json_line(path)
+                if header.get("task_id") != task_id:
+                    continue
+                score = self.score(sid, path)
+            except Exception:  # an unscorable recording is listed on the attempts page, not charted
+                continue
+            not_in_run = (self.run_scope(header.get("user_id"), task_id) or {}).get("not_in_run", [])
+            missing = sum(1 for f in score["flags"] if f.startswith("missing_step:") and f.split(":", 1)[1] not in not_in_run)
+            steps_in_run = steps_total - len(not_in_run)
+            rows.append({"session_id": sid, "at": case_review.recorded_at(sid), "mode": score["mode"],
+                         "user_id": header.get("user_id"), "note": self.catalog.get("attempt_notes", {}).get(sid),
+                         "time_s": score["metrics"].get("time_s"),
+                         "critical_contacts": score["metrics"].get("critical_contacts"),
+                         "path_m": score["metrics"].get("path_m"), "assists": score["assists"],
+                         "steps_done": steps_in_run - missing, "steps_total": steps_in_run,
+                         "complete": missing == 0 and "no_task_end" not in score["flags"]})
+        return case_review.history(rows)
 
     def areas(self, session_id: str):
         """Five-area assessment with the learner's attempt history. Kept until a file changes."""
