@@ -300,16 +300,9 @@ namespace SurgSim.InstrumentLibrary
 
         bool StillTouching(AnatomyStructure held)
         {
-            // Touching is the base's dictionary key collection; iterating it as that type uses the
-            // struct enumerator, so holding allocates nothing per frame. The fallback covers a change
-            // in the base.
-            var keys = Touching as Dictionary<AnatomyStructure, bool>.KeyCollection;
-            if (keys != null)
-            {
-                foreach (AnatomyStructure s in keys) if (ReferenceEquals(s, held)) return true;
-                return false;
-            }
-            foreach (AnatomyStructure s in Touching) if (ReferenceEquals(s, held)) return true;
+            // Touching is the base's read-only list: an index loop allocates nothing per frame.
+            IReadOnlyList<AnatomyStructure> touching = Touching;
+            for (int i = 0; i < touching.Count; i++) if (ReferenceEquals(touching[i], held)) return true;
             return false;
         }
     }

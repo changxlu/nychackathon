@@ -6,7 +6,8 @@ using UnityEngine;
 namespace SurgSim
 {
     /// <summary>
-    /// Builds the whole peg transfer scene from code after any scene loads (an empty scene is enough).
+    /// Builds the whole peg transfer scene from code after any scene loads (an empty scene is enough),
+    /// and the task that can replace it with a case scene (CholeCvsTask).
     /// Skips itself if a TelemetryHub already exists, so a hand-built scene can take over later,
     /// or when the command line contains -noBootstrap.
     /// </summary>
@@ -65,6 +66,15 @@ namespace SurgSim
             view.Tools = new[] { left, right };
             view.Cam = cam;
             if (overlay != null && !RepoPaths.HasFlag("-overlayDebug")) overlay.ResolveStructure = view.Resolve;
+
+            // chole_cvs on one of A's cases (F2, or "-task chole_cvs"). Idle while the peg board is shown.
+            var chole = root.AddComponent<CholeCvsTask>();
+            chole.View = view;
+            chole.PegTask = task;
+            chole.DesktopInput = input;
+            chole.Left = left;
+            chole.Right = right;
+            chole.Cam = cam;
         }
 
         static Grasper MakeGrasper(string toolId, Vector3 pivot, Vector3 home, Color color)
