@@ -60,6 +60,20 @@ namespace SurgSim.Room
                       + ", " + (room.Manifest != null ? room.Manifest.triangles : 0) + " triangles");
         }
 
+        /// <summary>Turns the room on without the command-line switch (DemoFlow). False when the site cannot be loaded.</summary>
+        public bool Open(string siteId)
+        {
+            if (Room != null) return true;
+            string reason;
+            SiteRoom room;
+            RoomFileStatus st = RoomFiles.Load(siteId, out room, out reason);
+            if (st != RoomFileStatus.Ok) { Fail("site '" + siteId + "': " + st + ": " + reason); return false; }
+            SiteId = siteId;
+            Room = room;
+            enabled = true;
+            return true;
+        }
+
         void Update()
         {
             if (Room == null || Time.unscaledTime < _nextScan) return;

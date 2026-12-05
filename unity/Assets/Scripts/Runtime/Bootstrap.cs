@@ -86,6 +86,14 @@ namespace SurgSim
 
             // Operating room around any loaded case ("-site <site_id>", contracts/environment.md). Display only.
             root.AddComponent<SurgSim.Room.SiteRoomStage>();
+
+            // Home screen and the spacebar-stepped scripted demonstration ("-noHome" skips it). Writes no session.
+            var demo = root.AddComponent<DemoFlow>();
+            demo.Chole = chole;
+            demo.DesktopInput = input;
+            demo.Left = left;
+            demo.Right = right;
+            demo.Cam = cam;
         }
 
         static Grasper MakeGrasper(string toolId, Vector3 pivot, Vector3 home, Color color)
