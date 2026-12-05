@@ -8,6 +8,7 @@ Scan an empty room only: no people, no patient information on screens or boards.
 """
 import argparse
 import json
+import re
 import shutil
 import subprocess
 import tempfile
@@ -32,6 +33,8 @@ def world_mesh(path):
 
 
 def build_site(scan, site_dir, site_id, source, license_name, credit, up, scale, table, max_triangles):
+    if not re.fullmatch(r"[a-z0-9_]+", site_id):
+        raise ValueError(f"site_id {site_id!r} must use only a-z, 0-9 and _ (contracts/environment.md)")
     if scan.resolve() == (site_dir / "environment.glb").resolve():
         raise ValueError("The scan is this site's environment.glb; keep the original scan somewhere else")
     site_dir.mkdir(parents=True, exist_ok=True)
@@ -112,7 +115,7 @@ if __name__ == "__main__":
     parser.add_argument("--scale", type=float, default=1.0, help="Multiply to get meters (default 1; LiDAR scans are metric)")
     parser.add_argument("--table", type=float, nargs=2, metavar=("X", "Z"),
                         help="Floor position of the operating table in scaled, +Y-up scan coordinates")
-    parser.add_argument("--max-triangles", type=int, default=40000)
+    parser.add_argument("--max-triangles", type=int, default=30000)
     args = parser.parse_args()
     build_site(args.scan, args.site_dir, args.site_id or args.site_dir.name, args.source, args.license,
                args.credit, args.up, args.scale, args.table, args.max_triangles)
