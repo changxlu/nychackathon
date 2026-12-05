@@ -118,7 +118,7 @@ function launchPanel(task, live) {
       localStorage.setItem('user_id', user.value);
       await postJSON('/api/launch', { task_id: task.task_id, case_id: defaultCase(task), mode: mode.value, user_id: user.value });
       status.textContent = 'Sent to the simulator. This page opens the score when the task ends.';
-      watchLive();
+      launchedHere = true;
     } catch (error) {
       status.textContent = error.message;
     }
@@ -128,16 +128,103 @@ function launchPanel(task, live) {
   return el('div', { class: 'launch' }, el('label', {}, 'Learner ', user), ' ', mode, ' ', button, status);
 }
 
-function watchLive() {
+// The attending panel: typed questions, and push-to-talk driven by the simulator's
+// talk_start / talk_end (Contract 4). The microphone and speech live here, never in Unity.
+const Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+let launchedHere = false;
+
+function attendingPanel() {
+  const status = el('p', { class: 'small quiet', role: 'status' });
+  const caption = el('p', { class: 'caption', 'aria-live': 'polite' });
+  const input = el('input', { type: 'text', size: 40, maxlength: 500, 'aria-label': 'Question for the attending', placeholder: 'Type a question for the attending' });
+  const send = el('button', { type: 'submit' }, 'Ask');
+  const mic = el('button', { type: 'button' }, 'Allow microphone');
+
+  const say = (text) => {
+    caption.textContent = text;
+    if (!window.speechSynthesis) return;
+    speechSynthesis.cancel();
+    speechSynthesis.speak(new SpeechSynthesisUtterance(text));
+  };
+  // The task never waits for this: the answer arrives whenever it arrives.
+  const ask = async (question, spoken) => {
+    if (!question.trim()) return;
+    caption.textContent = 'Thinking…';
+    try {
+      const reply = await postJSON('/api/ask', { question, spoken });
+      if (reply.text.length) say(reply.text.join(' '));
+      else caption.textContent = 'No answer was sent. Start a task first.';
+    } catch (error) {
+      caption.textContent = error.message;
+    }
+  };
+  const form = el('form', {}, input, ' ', send);
+  form.onsubmit = (event) => { event.preventDefault(); ask(input.value, false); input.value = ''; };
+
+  let hearing = null;
+  const listen = () => {
+    if (!Recognition || hearing) return;
+    const heard = [];
+    const rec = new Recognition();
+    rec.lang = 'en-US'; rec.continuous = true; rec.interimResults = true;
+    rec.onresult = (event) => {
+      let interim = '';
+      for (let i = event.resultIndex; i < event.results.length; i += 1) {
+        if (event.results[i].isFinal) heard.push(event.results[i][0].transcript); else interim += event.results[i][0].transcript;
+      }
+      caption.textContent = `Heard: ${heard.join(' ')} ${interim}`;
+      hearing.interim = interim;
+    };
+    rec.onerror = (event) => { status.textContent = `Voice is not available (${event.error}). Type the question instead.`; };
+    hearing = { rec, heard, interim: '', done: new Promise((resolve) => { rec.onend = resolve; }) };
+    try { rec.start(); caption.textContent = 'Listening…'; } catch (error) { hearing = null; }
+  };
+  const finish = async () => {
+    if (!hearing) return;
+    const mine = hearing;
+    mine.rec.stop();
+    await Promise.race([mine.done, new Promise((resolve) => setTimeout(resolve, 1500))]);
+    hearing = null;
+    const question = (mine.heard.join(' ') || mine.interim).trim();
+    if (question) ask(question, true);
+    else caption.textContent = 'Nothing was heard. Hold the talk button while you speak, or type the question.';
+  };
+
+  if (!Recognition) {
+    status.textContent = 'This browser cannot turn speech into text. Typed questions work. For voice, use Chrome or Edge.';
+    mic.hidden = true;
+  } else {
+    status.textContent = 'Voice: hold the talk button in the simulator, speak, then let go. The answer is spoken and shown here and in the headset.';
+    mic.onclick = async () => {
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        stream.getTracks().forEach((track) => track.stop());
+        mic.hidden = true;
+      } catch (error) {
+        status.textContent = 'The microphone is blocked. Typed questions still work.';
+      }
+    };
+  }
+
+  let talking = false;
   stopLive();
   const timer = setInterval(async () => {
     const live = await getJSON('/api/live').catch(() => null);
-    if (live && live.phase === 'finished' && live.session_id) {
+    if (!live) return;
+    if (live.talking && !talking) listen();
+    if (!live.talking && talking) finish();
+    talking = live.talking;
+    if (launchedHere && live.phase === 'finished' && live.session_id) {
+      launchedHere = false;
       stopLive();
       location.hash = `#/attempt/${live.session_id}`;
     }
-  }, 1000);
-  stopLive = () => { clearInterval(timer); stopLive = () => {}; };
+  }, 300);
+  stopLive = () => { clearInterval(timer); if (hearing) hearing.rec.abort(); stopLive = () => {}; };
+
+  return el('section', { class: 'attending', 'aria-label': 'Attending' },
+    el('h2', {}, 'Ask the attending'), form, mic, caption, status,
+    el('p', { class: 'small quiet' }, 'In practice, each answer that helps is counted as an assist next to the score. In an assessed attempt the attending answers only about controls and safety.'));
 }
 
 async function homePage() {
@@ -171,6 +258,7 @@ async function homePage() {
           limitsText(task) ? el('p', { class: 'small quiet' }, `${limitsText(task)}. Each comes from a published source, shown on the score page.`) : null,
           live.enabled ? launchPanel(task, live) : null))
       : el('p', {}, 'No task is ready to practice yet.'),
+    live.enabled ? attendingPanel() : null,
     el('h2', {}, attempts.length ? `Attempts (${attempts.length})` : 'Attempts'),
     attempts.length
       ? el('div', { class: 'table-wrap' }, el('table', { class: 'attempts' },

@@ -18,7 +18,7 @@ Routes
     GET /api/attempts/<id>/coaching  coaching text for the attempt (model if a key is set, else fixed tips)
     GET /api/live                 live link status ({"enabled": false} without --live)
     POST /api/launch              send Contract 4 task_launch to the simulator (--live only)
-    POST /api/ask                 typed question for the attending (--live only)
+    POST /api/ask                 typed or spoken question for the attending (--live only)
 """
 from __future__ import annotations
 
@@ -282,7 +282,8 @@ class Handler(BaseHTTPRequestHandler):
             except ValueError:
                 return self._json({"error": "The request body must be a JSON object."}, 400)
             if route == "/api/ask":
-                sent = self.live.ask(body.get("question", ""))
+                # "spoken" is for a question B already reported with talk_start (counted there).
+                sent = self.live.ask(body.get("question", ""), spoken=body.get("spoken") is True)
                 return self._json({"sent": len(sent), "text": [c.get("text") for c in sent if c.get("text")]})
             from .live import LaunchError, launch_command
             try:
