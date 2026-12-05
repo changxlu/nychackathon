@@ -90,6 +90,7 @@ namespace SurgSim.Overlay
         public void ClearAll()
         {
             for (int i = cards.Count - 1; i >= 0; i--) RemoveAt(i);
+            DropExiting();
         }
 
         // ---- Settings ----
@@ -114,6 +115,10 @@ namespace SurgSim.Overlay
         [Tooltip("Seconds an answered quiz card stays, showing the chosen option, before it removes itself. 0: remove at once. Negative: stay until overlay_clear or ttl_s.")]
         public float answeredHoldSeconds = 1f;
         public KeyCode talkKey = KeyCode.T;
+        [Tooltip("Hologram card motion (edu/hologram-card-spec.md): quiz, hint and label cards fade and scale in and out, and an anchored card docks top-right while its structure is off screen. Command line: -hologramCards. Off by default.")]
+        public bool hologramCards;
+        [Tooltip("Reduced motion: hologram cards keep scale 1 and fade in 0.1 s, highlights stop pulsing. Command line: -reducedMotion. Off by default.")]
+        public bool reducedMotion;
 
         // ---- Look (our own palette; see unity/docs/ui-reference.md) ----
         static readonly Color PanelColor = new Color(0.07f, 0.09f, 0.12f, 0.72f);
@@ -159,11 +164,17 @@ namespace SurgSim.Overlay
             public int optionCount;
             public bool answered;
             public readonly List<Button> buttons = new List<Button>();
-            public CanvasGroup group; // captions: faded while an instrument tip is under them
+            public CanvasGroup group; // captions: faded while an instrument tip is under them; hologram cards: motion alpha
+            public CardMotion motion; // hologram cards only (quiz, hint, label with hologramCards on); null otherwise
+            public bool docked, dockKnown; // hologram cards with an anchor: current dock state (CardDock)
         }
 
         readonly ConcurrentQueue<string> inbox = new ConcurrentQueue<string>();
         readonly List<Card> cards = new List<Card>();
+        // Hologram cards that were cleared, expired or answered and are fading out. Already out of
+        // cards: not shown (IsShown false), not clickable, no highlight, no pause. Destroyed when Gone.
+        readonly List<Card> exiting = new List<Card>();
+        const float HologramKeepClearGrow = 12f; // the card glow reaches this far outside the panel
         readonly OverlayHighlighter highlighter = new OverlayHighlighter();
 
         // Rebuilt every LateUpdate, canvas units. The first hardBlockers entries are the keep-out
@@ -231,6 +242,8 @@ namespace SurgSim.Overlay
                 try { font = Font.CreateDynamicFontFromOSFont("Arial", 16); }
                 catch (Exception) { font = null; }
             }
+            if (RepoPaths.HasFlag("-hologramCards")) hologramCards = true;
+            if (RepoPaths.HasFlag("-reducedMotion")) reducedMotion = true;
             BuildCanvas();
             BuildChrome();
             ApplyCanvasMode();
@@ -267,10 +280,11 @@ namespace SurgSim.Overlay
 
             float now = Time.unscaledTime;
             for (int i = cards.Count - 1; i >= 0; i--)
-                if (cards[i].expiry > 0f && now >= cards[i].expiry) RemoveAt(i);
+                if (cards[i].expiry > 0f && now >= cards[i].expiry) RetireAt(i);
 
             ReadKeys();
 
+            highlighter.reducedMotion = reducedMotion;
             try { highlighter.Tick(); }
             catch (Exception e) { WarnOnce("tick", "Highlight update failed: " + e.Message); }
 
@@ -287,6 +301,8 @@ namespace SurgSim.Overlay
             RemoveRefusedCards(); // an assessed task that started during this frame: gone before it is drawn
             try { LayoutCards(); }
             catch (Exception e) { WarnOnce("layout", "Card layout failed: " + e); }
+            try { AnimateCards(Time.unscaledTime); }
+            catch (Exception e) { WarnOnce("animate", "Card animation failed: " + e); }
         }
 
         void OnDisable()
@@ -450,7 +466,7 @@ namespace SurgSim.Overlay
                     case "overlay_show": Show(c); break;
                     case "overlay_clear":
                         // Extension beyond Contract 4: a clear without id clears every card.
-                        if (string.IsNullOrEmpty(c.id)) ClearAll(); else Remove(c.id);
+                        if (string.IsNullOrEmpty(c.id)) RetireAll(); else Retire(c.id);
                         break;
                     default:
                         WarnOnce("cmd:" + Clip(c.cmd, 40), "Ignored unknown cmd '" + Clip(c.cmd, 40) + "'.");
@@ -485,7 +501,8 @@ namespace SurgSim.Overlay
                 return;
             }
 
-            Remove(c.id); // same id replaces the card
+            bool replacing = IsShown(c.id);
+            Remove(c.id); // same id replaces the card, at once (hologram: at full alpha, no fade)
 
             var card = new Card { id = c.id, kind = c.kind };
             card.expiry = c.ttl_s > 0f ? Time.unscaledTime + c.ttl_s : 0f;
@@ -504,6 +521,7 @@ namespace SurgSim.Overlay
                 DestroyObjects(card); // no half-built card may stay on screen
                 throw;
             }
+            if (hologramCards && card.kind != "caption") StartMotion(card, replacing);
             cards.Add(card);
 
             if (c.highlight != null)
@@ -585,6 +603,81 @@ namespace SurgSim.Overlay
             if (card.dot != null) { if (hide) card.dot.gameObject.SetActive(false); Destroy(card.dot.gameObject); }
         }
 
+        // ------------------------------------------------------------------ hologram motion
+        // edu/hologram-card-spec.md, motion and dock only. Off unless hologramCards. The surface look
+        // (rim, glow, corner radius, scanlines) is not drawn here yet.
+
+        void StartMotion(Card card, bool replacing)
+        {
+            if (card.group == null) card.group = card.rt.gameObject.AddComponent<CanvasGroup>(); // stays clickable
+            card.motion = replacing ? CardMotion.StartShown() : CardMotion.StartEntering(Time.unscaledTime, reducedMotion);
+            ApplyMotion(card, Time.unscaledTime); // the first drawn frame already has the start alpha
+        }
+
+        static void ApplyMotion(Card card, float now)
+        {
+            float alpha, scale;
+            card.motion.Evaluate(now, out alpha, out scale);
+            if (card.group != null && card.group.alpha != alpha) card.group.alpha = alpha; // exact: the end values are exactly 1 and 0
+            if (card.rt != null)
+            {
+                Vector3 current = card.rt.localScale; // exact compare: Vector3 != is approximate
+                if (current.x != scale || current.y != scale || current.z != 1f) card.rt.localScale = new Vector3(scale, scale, 1f);
+            }
+        }
+
+        void AnimateCards(float now)
+        {
+            for (int i = 0; i < cards.Count; i++)
+                if (cards[i].motion != null) ApplyMotion(cards[i], now);
+            for (int i = exiting.Count - 1; i >= 0; i--)
+            {
+                Card card = exiting[i];
+                ApplyMotion(card, now);
+                if (card.motion.Phase != CardPhase.Gone) continue;
+                exiting.RemoveAt(i);
+                DestroyObjects(card);
+            }
+        }
+
+        void DropExiting()
+        {
+            for (int i = 0; i < exiting.Count; i++) DestroyObjects(exiting[i]);
+            exiting.Clear();
+        }
+
+        void Retire(string id)
+        {
+            for (int i = cards.Count - 1; i >= 0; i--)
+                if (cards[i].id == id) RetireAt(i);
+        }
+
+        void RetireAll()
+        {
+            for (int i = cards.Count - 1; i >= 0; i--) RetireAt(i);
+        }
+
+        /// <summary>
+        /// overlay_clear, ttl_s and the end of an answered card's hold. A hologram card leaves the
+        /// card list now (highlight, pause and clicks end at once, as with RemoveAt) and fades out;
+        /// any other card, or any card while the overlay is being disabled, goes at once.
+        /// </summary>
+        void RetireAt(int index)
+        {
+            Card card = cards[index];
+            if (card.motion == null || disabled || card.rt == null) { RemoveAt(index); return; }
+            cards.RemoveAt(index);
+            highlighter.Remove(card.id);
+            ReleasePause(card);
+            card.group.interactable = false;
+            card.group.blocksRaycasts = false;
+            // Leader and marker are not part of the card's group: they go now, the panel fades.
+            if (card.leader != null) { card.leader.gameObject.SetActive(false); Destroy(card.leader.gameObject); card.leader = null; }
+            if (card.dot != null) { card.dot.gameObject.SetActive(false); Destroy(card.dot.gameObject); card.dot = null; }
+            card.motion.Exit(Time.unscaledTime, reducedMotion);
+            exiting.Add(card);
+        }
+
         void Choose(Card card, int choice)
         {
             if (card.answered) return; // one answer per quiz card
@@ -605,7 +698,7 @@ namespace SurgSim.Overlay
             ReleasePause(card); // answering ends this card's pause
             if (answeredHoldSeconds == 0f)
             {
-                RemoveAt(index);
+                RetireAt(index);
             }
             else
             {
@@ -960,6 +1053,13 @@ namespace SurgSim.Overlay
             blockers.Add(new Rect(-halfW * kx, -halfH * ky, area.width * kx, area.height * ky));
             CollectTips(cam);
             hardBlockers = blockers.Count;
+            if (hologramCards)
+                for (int i = 0; i < hardBlockers; i++)
+                {
+                    Rect r = blockers[i];
+                    blockers[i] = new Rect(r.x - HologramKeepClearGrow, r.y - HologramKeepClearGrow,
+                        r.width + 2f * HologramKeepClearGrow, r.height + 2f * HologramKeepClearGrow);
+                }
 
             // Soft blockers: this overlay's own furniture, then captions and cards as they are placed.
             float chromeY = -halfH + inset + ChromeY;
@@ -998,6 +1098,21 @@ namespace SurgSim.Overlay
                 Rect rect;
                 Vector2 a;
                 bool anchored = TryAnchorPoint(card, cam, out a);
+                if (card.motion != null && card.anchorId != null)
+                {
+                    // Hologram dock rule: top-right once the structure is more than 40 outside the
+                    // canvas, beside it again once more than 40 inside. A change is a fresh entrance
+                    // at the new place, never a slide.
+                    bool docked;
+                    if (!card.dockKnown) { docked = !anchored || !area.Contains(a); card.dockKnown = true; }
+                    else
+                    {
+                        docked = CardDock.Docked(card.docked, anchored, a, area);
+                        if (docked != card.docked) card.motion.Enter(Time.unscaledTime, reducedMotion);
+                    }
+                    card.docked = docked;
+                    anchored = !docked;
+                }
                 if (anchored)
                 {
                     // Beside the structure, on the side away from the middle of the view.
