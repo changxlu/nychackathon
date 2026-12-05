@@ -46,7 +46,8 @@ note "waiting for the editor (log: $OUT/editor.log)"
 unity status --until-ready --project-path "$PROJECT" --timeout 600 >/dev/null 2>&1 || { echo "FAIL: editor did not become ready (compile errors? see the log)"; exit 1; }
 cmd editor set_auto_tick >/dev/null 2>&1
 cmd editor.playmode start >/dev/null 2>&1 || { echo "FAIL: could not enter Play mode"; exit 1; }
-unity status --until-ready --project-path "$PROJECT" --timeout 120 >/dev/null 2>&1
+# Entering Play mode takes seconds on an idle machine and minutes on a busy one (first shader compile).
+unity status --until-ready --project-path "$PROJECT" --timeout 900 >/dev/null 2>&1 || { echo "FAIL: Play mode did not become ready within 15 minutes (machine too busy? see the log)"; exit 1; }
 
 note "peg transfer autopilot"
 python3 "$PROJECT/tools/ws_client.py" --events-only --send-quiz --send-after 8 --duration 75 --out "$OUT/ws-capture.jsonl" >"$OUT/ws-client.log" 2>&1 &

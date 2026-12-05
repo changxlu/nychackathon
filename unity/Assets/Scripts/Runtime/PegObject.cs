@@ -45,13 +45,14 @@ namespace SurgSim
         public const float HalfHeight = 0.003f;
 
         /// <summary>
-        /// Half-size of the reachable field in world x and z, meters, centred on the board. The tips
-        /// cannot reach beyond this box (DesktopInput.Min/Max plus the grab radius), so a loose object
-        /// that comes to rest outside it is lost: the release is a drop and the object is put back.
+        /// Half-size of the reachable field in world x and z, meters, centred on the board: the travel
+        /// of the tips (DesktopInput.Min/Max, 0.09 and 0.06) plus the grab radius (Grasper, 0.010).
+        /// An object whose centre rests inside this box can always be gripped again. One that comes
+        /// to rest outside it is lost: the release is a drop and the object is put back.
         /// </summary>
-        public const float ReachX = 0.095f;
+        public const float ReachX = 0.100f;
         /// <summary>See ReachX.</summary>
-        public const float ReachZ = 0.065f;
+        public const float ReachZ = 0.070f;
         /// <summary>A loose object below this height (world y, meters) has fallen past the table.</summary>
         public const float FallenY = -0.3f;
 
@@ -162,7 +163,10 @@ namespace SurgSim
 
         void OnCollisionEnter(Collision collision)
         {
-            if (Airborne) Touchdown();
+            // Only a surface under the object is a touchdown. Brushing a held or falling object in
+            // mid-air is not; if no such contact ever arrives, Update decides once the object lies still.
+            if (!Airborne || collision.contactCount == 0) return;
+            if (collision.GetContact(0).normal.y > 0.5f) Touchdown();
         }
 
         // First contact after a release, once per release. Released high above a free peg, the
