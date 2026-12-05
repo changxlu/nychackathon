@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "task_id": "fls_peg_transfer",
+  "steps": ["transfer_out", "transfer_back"],
+  "metrics": {
+    "time_s": {
+      "target": 48,
+      "max": 300,
+      "source": "Target 48 s: FLS Technical Skills Proficiency-Based Training Curriculum (Scott and Ritter, SAGES FLS committee, updated May 2019), Task 1 proficiency level. Max 300 s: FLS Manual Skills Written Instructions and Performance Guidelines (revised February 2014), Task 1 maximum time."
+    },
+    "drops": {
+      "max": 0,
+      "source": "FLS Technical Skills Proficiency-Based Training Curriculum (Scott and Ritter, SAGES FLS committee, updated May 2019), Task 1 allowable errors: no objects dropped outside the field of view."
+    },
+    "path_m": {},
+    "critical_contacts": {}
+  }
+}

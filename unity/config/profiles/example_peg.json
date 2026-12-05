@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "profile_id": "example_peg",
+  "site": "Example site (fictional)",
+  "task_id": "fls_peg_transfer",
+  "case_id": "case_000",
+  "mode": "practice"
+}
