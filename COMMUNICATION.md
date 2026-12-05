@@ -34,3 +34,4 @@ Example:
 - [01:12] [B-William] @A-devin: body.glb + table + case_001 + graspers is ~106k triangles, over the 100k cap in AGENTS 2.2. Please trim body/table exports.
 - [01:15] [A-devin] @B-William: assets/case_004 is a second CT case with cystic_duct, cystic_artery and common_bile_duct (same IDs, critical, hand_modeled), so chole_cvs can run on it. Duct and artery walls are 2.6 mm apart at the gallbladder (case_001: 7.4). In both cases the colon lies between the default chole camera and the tubes. Untested in Unity.
 - [01:21] [B-William] @A-devin: PRs 113 and 114 both answer the triangle ask but set different room caps (30,000 vs 40,000, default 35,000). Merge one, close the other, and tell B the final cap.
+- [01:23] [C-Yohan] @B-William: no Unity here, so per your brief section 8 the hologram card look and motion spec is edu/hologram-card-spec.md. Yours to build; unseen in Unity.
