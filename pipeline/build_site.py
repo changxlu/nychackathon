@@ -57,8 +57,30 @@ def unzip_scan(archive, folder):
     return max(found, key=lambda f: f.stat().st_size)
 
 
-def usdz_to_glb(scan, out, folder):
-    """Convert a .usdz scan to GLB: triangles, texture coordinates and the base colour texture of each mesh.
+def usd_base_colour(material, scan, archive):
+    """The image wired to a USD material's diffuseColor, read from inside the .usdz, or None."""
+    from PIL import Image
+    from pxr import UsdShade
+
+    surface = material.ComputeSurfaceSource()[0] if material else None
+    colour = surface.GetInput("diffuseColor") if surface else None
+    if not colour or not colour.HasConnectedSource():
+        return None
+    file = UsdShade.Shader(colour.GetConnectedSource()[0].GetPrim()).GetInput("file")
+    resolved = file.Get().resolvedPath if file and file.Get() is not None else ""
+    # USD resolves the path against the layer that names it; only images inside this archive are read
+    start = str(scan.resolve()) + "["
+    if not (resolved.startswith(start) and resolved.endswith("]")):
+        return None
+    member = resolved[len(start):-1].split("[")[-1].rstrip("]")
+    if member not in archive.namelist() or archive.getinfo(member).file_size > 256 * 1024 ** 2:
+        return None
+    with archive.open(member) as data:
+        return Image.open(data).convert("RGB")
+
+
+def usdz_to_glb(scan, out):
+    """Convert a .usdz scan to GLB: triangles, texture coordinates and the base colour texture of each material.
 
     Returns (up, scale) read from the file, so --up and --scale are not needed for USD.
     """
@@ -66,56 +88,67 @@ def usdz_to_glb(scan, out, folder):
         from pxr import Usd, UsdGeom, UsdShade
     except ImportError as err:
         raise ValueError("Reading .usdz needs the usd-core package: pip install usd-core") from err
-    from PIL import Image
 
-    with zipfile.ZipFile(scan) as z:
-        z.extractall(folder)  # textures are read from here; USD itself reads the archive
     stage = Usd.Stage.Open(str(scan))
     scene = trimesh.Scene()
     cache = UsdGeom.XformCache()
-    for prim in stage.Traverse():
-        if not prim.IsA(UsdGeom.Mesh):
-            continue
-        geom = UsdGeom.Mesh(prim)
-        points = np.array(geom.GetPointsAttr().Get() or [], dtype=float).reshape(-1, 3)
-        counts = np.array(geom.GetFaceVertexCountsAttr().Get() or [], dtype=int)
-        index = np.array(geom.GetFaceVertexIndicesAttr().Get() or [], dtype=int)
-        if len(points) == 0 or len(counts) == 0:
-            continue
-        # fan-triangulate, keeping for each corner its position in the face-vertex list
-        start = np.concatenate([[0], np.cumsum(counts)[:-1]])
-        corners = np.concatenate([np.stack([np.full(n - 2, s), s + np.arange(1, n - 1), s + np.arange(2, n)], axis=1)
-                                  for s, n in zip(start, counts) if n >= 3])
-        vertices, uv = points[index[corners]].reshape(-1, 3), None
-        flat = [v for v in UsdGeom.PrimvarsAPI(prim).GetPrimvars()
-                if str(v.GetTypeName()) in ("texCoord2f[]", "float2[]") and v.Get() is not None]
-        primvar = next((v for v in flat if v.GetPrimvarName() == "st"), flat[0] if flat else None)
-        if primvar:
-            st = np.array(primvar.Get(), dtype=float).reshape(-1, 2)
-            lookup = primvar.GetIndices()
-            pick = corners if primvar.GetInterpolation() == UsdGeom.Tokens.faceVarying else index[corners]
-            if lookup:
-                pick = np.array(lookup)[pick]
-            uv = st[pick].reshape(-1, 2)
-        image = None
-        material = UsdShade.MaterialBindingAPI(prim).ComputeBoundMaterial()[0]
-        if material:
-            for shader in Usd.PrimRange(material.GetPrim()):
-                file = UsdShade.Shader(shader).GetInput("file") if shader.IsA(UsdShade.Shader) else None
-                if not file or file.Get() is None:
+    with zipfile.ZipFile(scan) as archive:
+        for prim in stage.Traverse():
+            if not prim.IsA(UsdGeom.Mesh):
+                continue
+            geom = UsdGeom.Mesh(prim)
+            points = np.array(geom.GetPointsAttr().Get() or [], dtype=float).reshape(-1, 3)
+            counts = np.array(geom.GetFaceVertexCountsAttr().Get() or [], dtype=int)
+            index = np.array(geom.GetFaceVertexIndicesAttr().Get() or [], dtype=int)
+            if len(points) == 0 or counts.sum() == 0 or counts.sum() != len(index):
+                continue
+            # fan-triangulate, keeping for each corner its position in the face-vertex list and its face
+            start = np.concatenate([[0], np.cumsum(counts)[:-1]])
+            fans = [np.stack([np.full(n - 2, s), s + np.arange(1, n - 1), s + np.arange(2, n)], axis=1)
+                    for s, n in zip(start, counts)]
+            corners = np.concatenate(fans)
+            face_of = np.repeat(np.arange(len(counts)), np.maximum(counts - 2, 0))
+            if len(corners) == 0:
+                continue
+            uv = None
+            flat = [v for v in UsdGeom.PrimvarsAPI(prim).GetPrimvars()
+                    if str(v.GetTypeName()) in ("texCoord2f[]", "float2[]") and v.Get() is not None]
+            primvar = next((v for v in flat if v.GetPrimvarName() == "st"), flat[0] if flat else None)
+            if primvar:
+                st = np.array(primvar.Get(), dtype=float).reshape(-1, 2)
+                lookup = primvar.GetIndices()
+                pick = corners if primvar.GetInterpolation() == UsdGeom.Tokens.faceVarying else index[corners]
+                if lookup:
+                    pick = np.array(lookup)[pick]
+                uv = st[pick]
+            colours = geom.GetDisplayColorPrimvar()
+            colours = np.array(colours.Get()) if colours and colours.Get() is not None else None
+
+            # one part per material: face subsets first, then whatever faces are left with the mesh's own material
+            binding = UsdShade.MaterialBindingAPI(prim)
+            left = np.ones(len(counts), bool)
+            parts = []
+            for subset in binding.GetMaterialBindSubsets():
+                faces = np.array(subset.GetIndicesAttr().Get() or [], dtype=int)
+                faces = faces[(faces >= 0) & (faces < len(counts))]
+                chosen = np.zeros(len(counts), bool)
+                chosen[faces] = True
+                parts.append((chosen & left, UsdShade.MaterialBindingAPI(subset.GetPrim()).ComputeBoundMaterial()[0]))
+                left &= ~chosen
+            parts.append((left, binding.ComputeBoundMaterial()[0]))
+            matrix = np.array(cache.GetLocalToWorldTransform(prim)).T
+            for chosen, material in parts:
+                rows = chosen[face_of]
+                if not rows.any():
                     continue
-                # scans carry one texture per material: the first image found is the base colour
-                texture = folder / file.Get().path.split("[")[-1].rstrip("]")
-                if texture.is_file():
-                    image = Image.open(texture).convert("RGB")
-                    break
-        mesh = trimesh.Trimesh(vertices, np.arange(len(vertices)).reshape(-1, 3), process=False)
-        if uv is not None and image is not None:
-            mesh.visual = trimesh.visual.TextureVisuals(uv=uv, image=image)
-        colours = geom.GetDisplayColorPrimvar()
-        if image is None and colours and colours.Get() is not None and len(colours.Get()) == len(points):
-            mesh.visual.vertex_colors = (np.array(colours.Get())[index[corners]].reshape(-1, 3) * 255).astype(np.uint8)
-        scene.add_geometry(mesh, transform=np.array(cache.GetLocalToWorldTransform(prim)).T)
+                vertices = points[index[corners[rows]]].reshape(-1, 3)
+                mesh = trimesh.Trimesh(vertices, np.arange(len(vertices)).reshape(-1, 3), process=False)
+                image = usd_base_colour(material, scan, archive) if uv is not None else None
+                if image is not None:
+                    mesh.visual = trimesh.visual.TextureVisuals(uv=uv[rows].reshape(-1, 2), image=image)
+                elif colours is not None and len(colours) == len(points):
+                    mesh.visual.vertex_colors = (colours[index[corners[rows]]].reshape(-1, 3) * 255).astype(np.uint8)
+                scene.add_geometry(mesh, transform=matrix)
     if not scene.geometry:
         raise ValueError("The .usdz holds no mesh; export a mesh, not a floor plan or point cloud")
     scene.export(out)
@@ -169,8 +202,7 @@ def build_site(scan, site_dir, site_id, source, license_name, credit, up, scale,
         if scan.suffix.lower() not in MESH_KINDS:
             raise ValueError(f"{scan.suffix} is not a mesh export; use one of {', '.join(MESH_KINDS)} or a .zip of one")
         if scan.suffix.lower() == ".usdz":
-            (tmp / "usd").mkdir()
-            up, unit = usdz_to_glb(scan, tmp / "in.glb", tmp / "usd")
+            up, unit = usdz_to_glb(scan, tmp / "in.glb")
             scale *= unit
             scan = tmp / "in.glb"
         elif scan.suffix.lower() in (".obj", ".ply"):
