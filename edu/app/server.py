@@ -1,0 +1,299 @@
+"""Web app server: learner home, course catalog, score page and replay.
+
+    python -m edu.app                 # http://localhost:3000
+    python -m edu.app --port 3001 --sessions sessions --sessions unity/tools/samples
+
+Standard library only. Every number it serves comes from edu.scorer run on the
+raw session file at request time (AGENTS.md 2.6): nothing is cached in a
+summary, and the pages never compute a score themselves.
+
+Routes
+    GET /                         the app (static/index.html)
+    GET /static/<file>            app assets
+    GET /api/catalog              course catalog (catalog.json)
+    GET /api/attempts             every recorded session found, scored
+    GET /api/attempts/<id>        one attempt: score, metric rows, events, tool paths
+    GET /api/attempts/<id>/score  the score output object alone (AGENTS.md section 3)
+    GET /api/attempts/<id>/raw    the session .jsonl exactly as recorded
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import re
+import sys
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+
+from edu.scorer import ScoringError, load_overlay_log, load_task, metric_rows, score_file
+
+APP = Path(__file__).resolve().parent
+REPO = APP.parents[1]
+STATIC = APP / "static"
+DEFAULT_PORT = 3000  # AGENTS.md section 4, point 11
+SESSION_ID = re.compile(r"[A-Za-z0-9_\-]{1,80}")
+MIME = {".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8",
+        ".css": "text/css; charset=utf-8", ".json": "application/json; charset=utf-8",
+        ".svg": "image/svg+xml"}
+
+
+class Library:
+    """Finds recorded sessions on disk and scores them with edu.scorer."""
+
+    def __init__(self, session_dirs, overlay_dirs, contracts_dir, assets_dir):
+        self.session_dirs = [Path(d) for d in session_dirs]
+        self.overlay_dirs = [Path(d) for d in overlay_dirs]
+        self.contracts_dir = Path(contracts_dir)
+        self.assets_dir = Path(assets_dir)
+        self.catalog = json.loads((APP / "catalog.json").read_text(encoding="utf-8"))
+
+    # -- lookup -------------------------------------------------------------
+
+    def session_files(self) -> dict:
+        """session id (file stem) -> path. Earlier folders win on a clash."""
+        found = {}
+        for folder in self.session_dirs:
+            if not folder.is_dir():
+                continue
+            for path in sorted(folder.glob("*.jsonl")):
+                if path.name.endswith(".overlay.jsonl"):
+                    continue
+                if SESSION_ID.fullmatch(path.stem):
+                    found.setdefault(path.stem, path)
+        return found
+
+    def overlay_for(self, session_id: str, session_path: Path):
+        for folder in [session_path.parent, *self.overlay_dirs]:
+            candidate = folder / f"{session_id}.overlay.jsonl"
+            if candidate.is_file():
+                return candidate
+        return None
+
+    def catalog_view(self) -> dict:
+        """The catalog, with each available task's sourced limits read from its
+        task file, so no target is ever typed into a page by hand."""
+        view = json.loads(json.dumps(self.catalog))
+        view.pop("attempt_notes", None)
+        for track in view["tracks"]:
+            for task in track["tasks"]:
+                path = self.contracts_dir / "tasks" / f"{task.get('task_id')}.json"
+                if task.get("status") != "available" or not path.is_file():
+                    continue
+                spec = load_task(path)
+                zero = {name: 0 for name in spec["metrics"]}
+                task["limits"] = [
+                    {key: row[key] for key in ("id", "label", "unit", "target", "max", "source")}
+                    for row in metric_rows(spec, zero) if row["target"] is not None or row["max"] is not None
+                ]
+        return view
+
+    def task_title(self, task_id: str) -> str:
+        for track in self.catalog["tracks"]:
+            for task in track["tasks"]:
+                if task.get("task_id") == task_id:
+                    return task["title"]
+        return task_id
+
+    # -- scoring ------------------------------------------------------------
+
+    def score(self, session_id: str, path: Path) -> dict:
+        return score_file(path, contracts_dir=self.contracts_dir, assets_dir=self.assets_dir,
+                          overlay_log_path=self.overlay_for(session_id, path), history_dir=path.parent)
+
+    def summary(self, session_id: str, path: Path) -> dict:
+        """One row of the attempts list. A session that cannot be scored is
+        still listed, with the reason, instead of being hidden."""
+        entry = {"session_id": session_id, "folder": self._shown(path.parent),
+                 "note": self.catalog.get("attempt_notes", {}).get(session_id)}
+        try:
+            header = _first_json_line(path)
+            entry.update(user_id=header.get("user_id"), task_id=header.get("task_id"),
+                         case_id=header.get("case_id"), mode=header.get("mode"),
+                         task_title=self.task_title(header.get("task_id")))
+            score = self.score(session_id, path)
+        except (ScoringError, OSError, ValueError) as err:
+            entry["error"] = str(err)
+            return entry
+        entry.update(metrics=score["metrics"], passed=score["pass"], assists=score["assists"],
+                     entrustment_level=score["entrustment_level"], flags=score["flags"])
+        return entry
+
+    def attempts(self) -> list:
+        return [self.summary(sid, path) for sid, path in sorted(self.session_files().items())]
+
+    def attempt(self, session_id: str):
+        path = self.session_files().get(session_id)
+        if path is None:
+            return None
+        detail = self.summary(session_id, path)
+        if "error" in detail:
+            return detail
+        score = self.score(session_id, path)
+        task = load_task(self.contracts_dir / "tasks" / f"{score['task_id']}.json")
+        overlay_path = self.overlay_for(session_id, path)
+        cards = {}
+        if overlay_path:
+            _, commands = load_overlay_log(overlay_path)
+            cards = {cmd["id"]: {key: cmd.get(key) for key in ("kind", "text", "options", "answer", "t")}
+                     for cmd in commands}
+        events, paths, start, end = _replay(path)
+        detail.update(score=score, steps=task["steps"], rows=metric_rows(task, score["metrics"]),
+                      events=events, paths=paths, start=start, end=end, cards=cards,
+                      has_overlay_log=overlay_path is not None)
+        return detail
+
+    def raw(self, session_id: str):
+        path = self.session_files().get(session_id)
+        return path.read_bytes() if path else None
+
+    def _shown(self, folder: Path) -> str:
+        try:
+            return str(folder.resolve().relative_to(REPO))
+        except ValueError:
+            return folder.name
+
+
+def _first_json_line(path: Path) -> dict:
+    with open(path, encoding="utf-8") as fh:
+        for line in fh:
+            if line.strip():
+                obj = json.loads(line)
+                if not isinstance(obj, dict):
+                    raise ValueError("first line is not a session header")
+                return obj
+    raise ValueError("empty file")
+
+
+def _replay(path: Path):
+    """Events and tool-tip samples for the replay view, straight from the file.
+
+    Positions are passed through untouched (Unity world space, meters). The
+    scorer has already validated the file by the time this runs.
+    """
+    events, paths, start, end, last = [], {}, None, None, 0.0
+    with open(path, encoding="utf-8") as fh:
+        next(fh, None)  # header
+        for line in fh:
+            line = line.strip()
+            if not line:
+                continue
+            try:
+                obj = json.loads(line)
+            except json.JSONDecodeError:
+                break  # a cut-off last line; the scorer has flagged it
+            t = obj.get("t", 0.0)
+            last = max(last, t)
+            if "event" in obj:
+                events.append(obj)
+                if obj["event"] == "task_start" and start is None:
+                    start = t
+                elif obj["event"] == "task_end" and end is None:
+                    end = t
+            elif "tool" in obj and "pos" in obj:
+                x, y, z = obj["pos"]
+                paths.setdefault(obj["tool"], []).append([t, x, y, z, obj.get("jaw"), obj.get("contact")])
+    start = 0.0 if start is None else start
+    return events, paths, start, last if end is None else end
+
+
+class Handler(BaseHTTPRequestHandler):
+    library: Library = None
+    server_version = "edu-app"
+
+    def do_GET(self):  # noqa: N802 (http.server naming)
+        route = self.path.split("?", 1)[0]
+        try:
+            if route in ("/", "/index.html"):
+                return self._file(STATIC / "index.html")
+            if route.startswith("/static/"):
+                return self._static(route[len("/static/"):])
+            if route == "/api/catalog":
+                return self._json(self.library.catalog_view())
+            if route == "/api/attempts":
+                return self._json({"attempts": self.library.attempts()})
+            match = re.fullmatch(r"/api/attempts/([^/]+)(/score|/raw)?", route)
+            if match:
+                return self._attempt(match.group(1), match.group(2))
+            self._json({"error": "No such page."}, 404)
+        except BrokenPipeError:
+            pass
+        except Exception as err:  # keep the demo server up whatever one request does
+            self._json({"error": f"{type(err).__name__}: {err}"}, 500)
+
+    def _attempt(self, session_id, part):
+        if not SESSION_ID.fullmatch(session_id):
+            return self._json({"error": "That is not a session ID."}, 400)
+        if part == "/raw":
+            data = self.library.raw(session_id)
+            if data is None:
+                return self._json({"error": f"No recorded session named {session_id}."}, 404)
+            return self._send(200, "application/x-ndjson; charset=utf-8", data)
+        detail = self.library.attempt(session_id)
+        if detail is None:
+            return self._json({"error": f"No recorded session named {session_id}."}, 404)
+        if part == "/score":
+            if "error" in detail:
+                return self._json({"error": detail["error"]}, 422)
+            return self._json(detail["score"])
+        return self._json(detail)
+
+    def _static(self, name):
+        path = (STATIC / name).resolve()
+        if STATIC.resolve() not in path.parents or not path.is_file():
+            return self._json({"error": "No such file."}, 404)
+        self._file(path)
+
+    def _file(self, path: Path):
+        self._send(200, MIME.get(path.suffix, "application/octet-stream"), path.read_bytes())
+
+    def _json(self, obj, status=200):
+        self._send(status, MIME[".json"], json.dumps(obj).encode("utf-8"))
+
+    def _send(self, status, content_type, body: bytes):
+        self.send_response(status)
+        self.send_header("Content-Type", content_type)
+        self.send_header("Content-Length", str(len(body)))
+        self.send_header("Cache-Control", "no-store")
+        self.end_headers()
+        self.wfile.write(body)
+
+    def log_message(self, fmt, *args):
+        if not getattr(self.server, "quiet", False):
+            super().log_message(fmt, *args)
+
+
+def make_server(port=DEFAULT_PORT, host="127.0.0.1", session_dirs=None, overlay_dirs=None,
+                contracts_dir=None, assets_dir=None, quiet=False) -> ThreadingHTTPServer:
+    library = Library(
+        session_dirs or [REPO / "sessions", REPO / "unity" / "tools" / "samples"],
+        overlay_dirs or [REPO / "edu" / "fixtures"],
+        contracts_dir or REPO / "contracts",
+        assets_dir or REPO / "assets",
+    )
+    handler = type("BoundHandler", (Handler,), {"library": library})
+    server = ThreadingHTTPServer((host, port), handler)
+    server.quiet = quiet
+    return server
+
+
+def main(argv=None) -> int:
+    parser = argparse.ArgumentParser(prog="python -m edu.app", description="Serve the training web app.")
+    parser.add_argument("--port", type=int, default=DEFAULT_PORT)
+    parser.add_argument("--host", default="127.0.0.1", help="use 0.0.0.0 to reach it from another device")
+    parser.add_argument("--sessions", action="append", type=Path,
+                        help="folder of recorded sessions; repeat for more (default: sessions and unity/tools/samples)")
+    args = parser.parse_args(argv)
+    server = make_server(args.port, args.host, args.sessions)
+    print(f"Serving on http://{'localhost' if args.host == '127.0.0.1' else args.host}:{server.server_address[1]}"
+          "  (Ctrl-C to stop)")
+    try:
+        server.serve_forever()
+    except KeyboardInterrupt:
+        print()
+    finally:
+        server.server_close()
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
