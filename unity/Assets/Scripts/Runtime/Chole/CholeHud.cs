@@ -63,6 +63,12 @@ namespace SurgSim
             GUILayout.Label(Keys2, _label);
             GUILayout.Label(ScopeCamera.HelpText, _label);
 
+            // Layout disclosure, not a hint: shown in both modes so an assessed trainee and a reviewer know which
+            // context organs were taken out of the view (and out of reach).
+            IReadOnlyList<ICholePart> all = Task.Parts;
+            for (int i = 0; i < all.Count; i++)
+                if (all[i] is ContextOrganClearance) Line(all[i].HudText);
+
             if (Task.Mode == Ids.ModePractice)
             {
                 _sb.Length = 0;
@@ -78,7 +84,7 @@ namespace SurgSim
                 for (int i = 0; i < parts.Count; i++)
                 {
                     ICholePart p = parts[i];
-                    if (p == null) continue;
+                    if (p == null || p is ContextOrganClearance) continue; // drawn above, in both modes
                     string text = null;
                     try { text = p.HudText; } catch (System.Exception) { text = null; }
                     Line(text);
