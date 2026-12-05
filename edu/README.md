@@ -132,6 +132,14 @@ Off by default. With `--live` the Practice page shows "Start in the simulator" f
 - **Follow-ups:** a bank card may fire on `wrong:<card id>` or `tag:<tag>`, so the next card depends on what the learner just answered or said.
 - Not yet shown in an assessed attempt: Contract 4 allows no quiz cards there, and decision cards are drawn as quiz cards.
 
+## Five-area assessment, attempt history and the generated recording
+
+- **Five areas** (`edu/scorer/areas.py`, `GET /api/attempts/<id>/areas`, `python -m edu.scorer.areas SESSION --overlay-log LOG`): technical skill 30, errors and safety 30, decisions 20, communication 10, learning 10. The weights are a product decision, stated in the output.
+- **Benchmark file** (`edu/data/benchmarks/<task_id>.json`): the published reference values, each with its source. Scored today: time to dissect the triangle (240 s, SAGES 2026 abstract, real operations), time to clip and cut (168 s, Cholec80, real operations), the sourced safety rules, the pause and bail-out decisions, and the 30 and 90 day re-tests. Everything else (path, smoothness, force, error counts, spoken tags, decision time) is shown with `points: null` and the reason.
+- **Index:** `index` is the weighted mean over the areas that could be scored, and `scored_weight` says how much of the hundred that is. It is labeled simulated, is not a pass line, and never changes `pass` or the level in the score output.
+- **Attempt history** (`edu/reports/history.py`): attempts needed to first meet the benchmark, and whether it is still met at the first attempt 30 and 90 days later. Dates come from the start time the attending saves in the overlay log (`at`), never from file dates. Practice and assessed histories are separate.
+- **Generated recording:** `python edu/tools/make_chole_session.py` rewrites `sessions/generated_chole.jsonl`, a complete eight-step run labeled as generated. `--series DIR` writes a made-up learner's five attempts for trying the history. The step timings are C's, not measurements.
+
 ## Claude for coaching and questions
 
     export ANTHROPIC_API_KEY=...        # never commit it
