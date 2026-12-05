@@ -1,0 +1,180 @@
+{
+  "schema_version": 1,
+  "asset": "scissors.glb",
+  "asset_sha256": "f862a747ae9c7b9088bdabc75c95bc7f2d3b3e8f38e4eb8e4832119ad7f0270f",
+  "lod": "scissors_lod.glb",
+  "lod_sha256": "430acce59dd99e6daf6a0a13dde8230a7ea5096be84a09291c721a2f71907d31",
+  "reference_root": "scissors_root",
+  "coordinate_system": "right-handed glTF; metres; root +X transverse, +Y up, +Z distal. Quaternion XYZW frame-local to root; neutral scale 1.",
+  "rest_pose": "closed, absolute local identity on all nodes",
+  "frame_count": 7,
+  "frames": [
+    {
+      "name": "scissors_tip_ref_closed",
+      "role": "closed_tip_point",
+      "position_root_m": [
+        0.0,
+        0.0,
+        0.3485900293290615
+      ],
+      "rotation_local_to_root_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "source_node_path": null,
+      "mount_instructions": "Fixed on the shaft axis in the farthest CLOSED blade vertex plane; not a physical edge or tissue point."
+    },
+    {
+      "name": "scissors_shaft_axis_origin",
+      "role": "shaft_axis",
+      "position_root_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_local_to_root_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "source_node_path": null,
+      "mount_instructions": "+Z along shaft. Center of handle junction, root identity.",
+      "attachment_visual_path": "scissors_root/scissors_shaft",
+      "position_in_attachment_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_local_to_attachment_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "name": "scissors_hinge_center",
+      "role": "hinge_pivot",
+      "position_root_m": [
+        0.0,
+        0.0,
+        0.33
+      ],
+      "rotation_local_to_root_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "source_node_path": null,
+      "mount_instructions": "Fixed pin, axis +X. Both jaw sibling origins coincide; never add this translation to them.",
+      "attachment_visual_path": "scissors_root/scissors_hinge",
+      "position_in_attachment_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_local_to_attachment_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "name": "scissors_grip_reference",
+      "role": "controller_grip",
+      "position_root_m": [
+        0.0,
+        -0.032,
+        -0.05
+      ],
+      "rotation_local_to_root_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "source_node_path": null,
+      "mount_instructions": "Authored registration reference midway between nominal ring centers [0,-15,-67] and [0,-49,-33] mm. Orientation shaft-aligned; not measured hand calibration."
+    },
+    {
+      "name": "scissors_trocar_reference",
+      "role": "trocar_pivot_reference",
+      "position_root_m": [
+        0.0,
+        0.0,
+        0.16325
+      ],
+      "rotation_local_to_root_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "source_node_path": null,
+      "mount_instructions": "Sidecar-only nominal center of straight 0..326.5 mm shaft interval. Not a case port or insertion recommendation."
+    },
+    {
+      "name": "scissors_edge_left_ref",
+      "role": "moving_active_land_witness",
+      "position_root_m": [
+        0.00012,
+        -0.0009228277761363313,
+        0.3425
+      ],
+      "rotation_local_to_root_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "source_node_path": null,
+      "mount_instructions": "Closed-pose witness on finite cutting land, not a whole-jaw contact point. Rotate local position about its own moving jaw. Axes align with jaw; use triangle winding for actual land normal.",
+      "attachment_visual_path": "scissors_root/scissors_jaw_left",
+      "position_in_attachment_m": [
+        0.00012,
+        -0.0009228277761363313,
+        0.0125
+      ],
+      "rotation_local_to_attachment_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "name": "scissors_edge_right_ref",
+      "role": "moving_active_land_witness",
+      "position_root_m": [
+        -0.00012,
+        -0.0004930902486171791,
+        0.3425
+      ],
+      "rotation_local_to_root_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "source_node_path": null,
+      "mount_instructions": "Closed-pose witness on finite cutting land, not a whole-jaw contact point. Rotate local position about its own moving jaw. Axes align with jaw; use triangle winding for actual land normal.",
+      "attachment_visual_path": "scissors_root/scissors_jaw_right",
+      "position_in_attachment_m": [
+        -0.00012,
+        -0.0004930902486171791,
+        0.0125
+      ],
+      "rotation_local_to_attachment_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ]
+    }
+  ]
+}

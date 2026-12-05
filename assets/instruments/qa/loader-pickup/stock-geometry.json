@@ -1,0 +1,506 @@
+{
+  "grasper": {
+    "visual_sha256": "742323c70b0350ac61045e561854599f7ca0724a432688e70e6b00025bbc195e",
+    "models_in_metre_frame": true,
+    "file_pose_note": "raw base POSITIONs at file rest; in other samples only actual C# jaw rotation applied. No clip Formed blend driven.",
+    "pose": {
+      "file": {
+        "all_vertex_aabb_min_m": [
+          -0.00858140829950571,
+          -0.06938005238771439,
+          -0.09287326037883759
+        ],
+        "all_vertex_aabb_max_m": [
+          0.008605782873928547,
+          0.008579681627452374,
+          0.353199999704957
+        ],
+        "all_vertex_extent_m": [
+          0.017187191173434258,
+          0.07795973401516676,
+          0.4460732600837946
+        ],
+        "signed_max_z_minus_fixed_tip_m": -2.9504299003946244e-10,
+        "nearest_mesh_vertex_distance_m_not_surface_distance": 0.0001740607208766223,
+        "mount_root_m": [
+          0.0,
+          0.0,
+          0.3532
+        ],
+        "full_raw_triangles": 9008,
+        "stock_meshfilter_triangles": 9008
+      },
+      "0": {
+        "all_vertex_aabb_min_m": [
+          -0.00858140829950571,
+          -0.06938005238771439,
+          -0.09287326037883759
+        ],
+        "all_vertex_aabb_max_m": [
+          0.008605782873928547,
+          0.008579681627452374,
+          0.353199999704957
+        ],
+        "all_vertex_extent_m": [
+          0.017187191173434258,
+          0.07795973401516676,
+          0.4460732600837946
+        ],
+        "signed_max_z_minus_fixed_tip_m": -2.9504299003946244e-10,
+        "nearest_mesh_vertex_distance_m_not_surface_distance": 0.0001740607208766223,
+        "mount_root_m": [
+          0.0,
+          0.0,
+          0.3532
+        ],
+        "full_raw_triangles": 9008,
+        "stock_meshfilter_triangles": 9008
+      },
+      "0.5": {
+        "all_vertex_aabb_min_m": [
+          -0.00858140829950571,
+          -0.06938005238771439,
+          -0.09287326037883759
+        ],
+        "all_vertex_aabb_max_m": [
+          0.008605782873928547,
+          0.008579681627452374,
+          0.3525729654026292
+        ],
+        "all_vertex_extent_m": [
+          0.017187191173434258,
+          0.07795973401516676,
+          0.4454462257814668
+        ],
+        "signed_max_z_minus_fixed_tip_m": -0.0006270345973707903,
+        "nearest_mesh_vertex_distance_m_not_surface_distance": 0.005023636955728731,
+        "mount_root_m": [
+          0.0,
+          0.0,
+          0.3532
+        ],
+        "full_raw_triangles": 9008,
+        "stock_meshfilter_triangles": 9008
+      },
+      "1": {
+        "all_vertex_aabb_min_m": [
+          -0.00858140829950571,
+          -0.06938005238771439,
+          -0.09287326037883759
+        ],
+        "all_vertex_aabb_max_m": [
+          0.008605782873928547,
+          0.01078790103148718,
+          0.3508947385090484
+        ],
+        "all_vertex_extent_m": [
+          0.017187191173434258,
+          0.08016795341920156,
+          0.443767998887886
+        ],
+        "signed_max_z_minus_fixed_tip_m": -0.0023052614909516156,
+        "nearest_mesh_vertex_distance_m_not_surface_distance": 0.009818717700732242,
+        "mount_root_m": [
+          0.0,
+          0.0,
+          0.3532
+        ],
+        "full_raw_triangles": 9008,
+        "stock_meshfilter_triangles": 9008
+      }
+    }
+  },
+  "clip_applier": {
+    "visual_sha256": "6ed9b86e047492de38d3901625a9043c4a4ba42d2048b1a3837dc920f155acfa",
+    "models_in_metre_frame": true,
+    "file_pose_note": "raw base POSITIONs at file rest; in other samples only actual C# jaw rotation applied. No clip Formed blend driven.",
+    "pose": {
+      "file": {
+        "all_vertex_aabb_min_m": [
+          -0.007005330175161362,
+          -0.07477440685033798,
+          -0.06979081779718399
+        ],
+        "all_vertex_aabb_max_m": [
+          0.007025519851595163,
+          0.00800000037997961,
+          0.3477200008183718
+        ],
+        "all_vertex_extent_m": [
+          0.014030850026756525,
+          0.08277440723031759,
+          0.4175108186155558
+        ],
+        "signed_max_z_minus_fixed_tip_m": -0.00035407140462823117,
+        "nearest_mesh_vertex_distance_m_not_surface_distance": 0.0030254967079423396,
+        "mount_root_m": [
+          0.0,
+          0.0,
+          0.348074072223
+        ],
+        "full_raw_triangles": 5586,
+        "stock_meshfilter_triangles": 5434
+      },
+      "0": {
+        "all_vertex_aabb_min_m": [
+          -0.007005330175161362,
+          -0.07477440685033798,
+          -0.06979081779718399
+        ],
+        "all_vertex_aabb_max_m": [
+          0.007025519851595163,
+          0.00800000037997961,
+          0.3480740722230817
+        ],
+        "all_vertex_extent_m": [
+          0.014030850026756525,
+          0.08277440723031759,
+          0.41786489002026567
+        ],
+        "signed_max_z_minus_fixed_tip_m": 8.165690346118026e-14,
+        "nearest_mesh_vertex_distance_m_not_surface_distance": 0.0010904893087058181,
+        "mount_root_m": [
+          0.0,
+          0.0,
+          0.348074072223
+        ],
+        "full_raw_triangles": 5586,
+        "stock_meshfilter_triangles": 5434
+      },
+      "0.5": {
+        "all_vertex_aabb_min_m": [
+          -0.007005330175161362,
+          -0.07477440685033798,
+          -0.06979081779718399
+        ],
+        "all_vertex_aabb_max_m": [
+          0.007025519851595163,
+          0.00800000037997961,
+          0.34792541566984964
+        ],
+        "all_vertex_extent_m": [
+          0.014030850026756525,
+          0.08277440723031759,
+          0.4177162334670336
+        ],
+        "signed_max_z_minus_fixed_tip_m": -0.00014865655315038362,
+        "nearest_mesh_vertex_distance_m_not_surface_distance": 0.0020739177486873215,
+        "mount_root_m": [
+          0.0,
+          0.0,
+          0.348074072223
+        ],
+        "full_raw_triangles": 5586,
+        "stock_meshfilter_triangles": 5434
+      },
+      "1": {
+        "all_vertex_aabb_min_m": [
+          -0.007005330175161362,
+          -0.07477440685033798,
+          -0.06979081779718399
+        ],
+        "all_vertex_aabb_max_m": [
+          0.007025519851595163,
+          0.00800000037997961,
+          0.3477200008183718
+        ],
+        "all_vertex_extent_m": [
+          0.014030850026756525,
+          0.08277440723031759,
+          0.4175108186155558
+        ],
+        "signed_max_z_minus_fixed_tip_m": -0.00035407140462823117,
+        "nearest_mesh_vertex_distance_m_not_surface_distance": 0.0030254967079423396,
+        "mount_root_m": [
+          0.0,
+          0.0,
+          0.348074072223
+        ],
+        "full_raw_triangles": 5586,
+        "stock_meshfilter_triangles": 5434
+      }
+    }
+  },
+  "scissors": {
+    "visual_sha256": "cb07db253de5092560ab8da08990a166f0a64d0ca382c1f09224e939a725f6c1",
+    "models_in_metre_frame": true,
+    "file_pose_note": "raw base POSITIONs at file rest; in other samples only actual C# jaw rotation applied. No clip Formed blend driven.",
+    "pose": {
+      "file": {
+        "all_vertex_aabb_min_m": [
+          -0.007763789966702461,
+          -0.06538423895835876,
+          -0.0848354920744896
+        ],
+        "all_vertex_aabb_max_m": [
+          0.0077657499350607395,
+          0.007351180072873831,
+          0.353199999704957
+        ],
+        "all_vertex_extent_m": [
+          0.0155295399017632,
+          0.0727354190312326,
+          0.4380354917794466
+        ],
+        "signed_max_z_minus_fixed_tip_m": -2.9504299003946244e-10,
+        "nearest_mesh_vertex_distance_m_not_surface_distance": 0.0016442083123465552,
+        "mount_root_m": [
+          0.0,
+          0.0,
+          0.3532
+        ],
+        "full_raw_triangles": 6276,
+        "stock_meshfilter_triangles": 6276,
+        "scissors_distal_tip_root_m": [
+          2.9999999242136255e-05,
+          -0.002020440064370632,
+          0.353199999704957
+        ],
+        "scissors_cutting_point_root_m": [
+          0.00011999999999999999,
+          -0.0006454535604429668,
+          0.3425
+        ]
+      },
+      "0": {
+        "all_vertex_aabb_min_m": [
+          -0.007763789966702461,
+          -0.06538423895835876,
+          -0.0848354920744896
+        ],
+        "all_vertex_aabb_max_m": [
+          0.0077657499350607395,
+          0.007351180072873831,
+          0.353199999704957
+        ],
+        "all_vertex_extent_m": [
+          0.0155295399017632,
+          0.0727354190312326,
+          0.4380354917794466
+        ],
+        "signed_max_z_minus_fixed_tip_m": -2.9504299003946244e-10,
+        "nearest_mesh_vertex_distance_m_not_surface_distance": 0.0016442083123465552,
+        "mount_root_m": [
+          0.0,
+          0.0,
+          0.3532
+        ],
+        "full_raw_triangles": 6276,
+        "stock_meshfilter_triangles": 6276,
+        "scissors_distal_tip_root_m": [
+          2.9999999242136255e-05,
+          -0.002020440064370632,
+          0.353199999704957
+        ],
+        "scissors_cutting_point_root_m": [
+          0.00011999999999999999,
+          -0.0006454535604429668,
+          0.3425
+        ]
+      },
+      "0.5": {
+        "all_vertex_aabb_min_m": [
+          -0.007763789966702461,
+          -0.06538423895835876,
+          -0.0848354920744896
+        ],
+        "all_vertex_aabb_max_m": [
+          0.0077657499350607395,
+          0.007351180072873831,
+          0.3531608997338571
+        ],
+        "all_vertex_extent_m": [
+          0.0155295399017632,
+          0.0727354190312326,
+          0.4379963918083467
+        ],
+        "signed_max_z_minus_fixed_tip_m": -3.910026614289963e-05,
+        "nearest_mesh_vertex_distance_m_not_surface_distance": 0.0022864519451346226,
+        "mount_root_m": [
+          0.0,
+          0.0,
+          0.3532
+        ],
+        "full_raw_triangles": 6276,
+        "stock_meshfilter_triangles": 6276,
+        "scissors_distal_tip_root_m": [
+          2.9999999242136255e-05,
+          0.002443449746726022,
+          0.3531592685052647
+        ],
+        "scissors_cutting_point_root_m": [
+          0.00011999999999999999,
+          0.001751517681622914,
+          0.34239349813852615
+        ]
+      },
+      "1": {
+        "all_vertex_aabb_min_m": [
+          -0.007763789966702461,
+          -0.06538423895835876,
+          -0.0848354920744896
+        ],
+        "all_vertex_aabb_max_m": [
+          0.0077657499350607395,
+          0.007351180072873831,
+          0.3522741301938661
+        ],
+        "all_vertex_extent_m": [
+          0.0155295399017632,
+          0.0727354190312326,
+          0.4371096222683557
+        ],
+        "signed_max_z_minus_fixed_tip_m": -0.0009258698061339055,
+        "nearest_mesh_vertex_distance_m_not_surface_distance": 0.006684708046719685,
+        "mount_root_m": [
+          0.0,
+          0.0,
+          0.3532
+        ],
+        "full_raw_triangles": 6276,
+        "stock_meshfilter_triangles": 6276,
+        "scissors_distal_tip_root_m": [
+          2.9999999242136255e-05,
+          0.006817553449919778,
+          0.3522675353221053
+        ],
+        "scissors_cutting_point_root_m": [
+          0.00011999999999999999,
+          0.004084128297583534,
+          0.3418315893415706
+        ]
+      }
+    }
+  },
+  "hook": {
+    "visual_sha256": "7b47ea4c072eca259ae7d6bf1fef5c3a02a370ef9d04b8638804702bb410ee85",
+    "models_in_metre_frame": true,
+    "file_pose_note": "raw base POSITIONs at file rest; in other samples only actual C# jaw rotation applied. No clip Formed blend driven.",
+    "pose": {
+      "file": {
+        "all_vertex_aabb_min_m": [
+          -0.010937691666185856,
+          -0.012799999676644802,
+          -0.12600000202655792
+        ],
+        "all_vertex_aabb_max_m": [
+          0.010937691666185856,
+          0.010400000028312206,
+          0.3532000002861023
+        ],
+        "all_vertex_extent_m": [
+          0.02187538333237171,
+          0.02319999970495701,
+          0.47920000231266024
+        ],
+        "signed_max_z_minus_fixed_tip_m": 2.861023085110048e-10,
+        "nearest_mesh_vertex_distance_m_not_surface_distance": 2.973036199340379e-10,
+        "mount_root_m": [
+          0.0,
+          -0.0019,
+          0.3532
+        ],
+        "full_raw_triangles": 7968,
+        "stock_meshfilter_triangles": 7968,
+        "hook_active_tip_root_m": [
+          0.0,
+          -0.0019,
+          0.3532
+        ]
+      },
+      "0": {
+        "all_vertex_aabb_min_m": [
+          -0.010937691666185856,
+          -0.012799999676644802,
+          -0.12600000202655792
+        ],
+        "all_vertex_aabb_max_m": [
+          0.010937691666185856,
+          0.010400000028312206,
+          0.3532000002861023
+        ],
+        "all_vertex_extent_m": [
+          0.02187538333237171,
+          0.02319999970495701,
+          0.47920000231266024
+        ],
+        "signed_max_z_minus_fixed_tip_m": 2.861023085110048e-10,
+        "nearest_mesh_vertex_distance_m_not_surface_distance": 2.973036199340379e-10,
+        "mount_root_m": [
+          0.0,
+          -0.0019,
+          0.3532
+        ],
+        "full_raw_triangles": 7968,
+        "stock_meshfilter_triangles": 7968,
+        "hook_active_tip_root_m": [
+          0.0,
+          -0.0019,
+          0.3532
+        ]
+      },
+      "0.5": {
+        "all_vertex_aabb_min_m": [
+          -0.010937691666185856,
+          -0.012799999676644802,
+          -0.12600000202655792
+        ],
+        "all_vertex_aabb_max_m": [
+          0.010937691666185856,
+          0.010400000028312206,
+          0.3532000002861023
+        ],
+        "all_vertex_extent_m": [
+          0.02187538333237171,
+          0.02319999970495701,
+          0.47920000231266024
+        ],
+        "signed_max_z_minus_fixed_tip_m": 2.861023085110048e-10,
+        "nearest_mesh_vertex_distance_m_not_surface_distance": 2.973036199340379e-10,
+        "mount_root_m": [
+          0.0,
+          -0.0019,
+          0.3532
+        ],
+        "full_raw_triangles": 7968,
+        "stock_meshfilter_triangles": 7968,
+        "hook_active_tip_root_m": [
+          0.0,
+          -0.0019,
+          0.3532
+        ]
+      },
+      "1": {
+        "all_vertex_aabb_min_m": [
+          -0.010937691666185856,
+          -0.012799999676644802,
+          -0.12600000202655792
+        ],
+        "all_vertex_aabb_max_m": [
+          0.010937691666185856,
+          0.010400000028312206,
+          0.3532000002861023
+        ],
+        "all_vertex_extent_m": [
+          0.02187538333237171,
+          0.02319999970495701,
+          0.47920000231266024
+        ],
+        "signed_max_z_minus_fixed_tip_m": 2.861023085110048e-10,
+        "nearest_mesh_vertex_distance_m_not_surface_distance": 2.973036199340379e-10,
+        "mount_root_m": [
+          0.0,
+          -0.0019,
+          0.3532
+        ],
+        "full_raw_triangles": 7968,
+        "stock_meshfilter_triangles": 7968,
+        "hook_active_tip_root_m": [
+          0.0,
+          -0.0019,
+          0.3532
+        ]
+      }
+    }
+  }
+}

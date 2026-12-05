@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "tool_ids": [
+    "scissors"
+  ],
+  "visual": "scissors.glb",
+  "tip_node": "scissors_closed_tip_ref",
+  "distal_axis": [
+    0,
+    0,
+    1
+  ],
+  "jaws": [
+    {
+      "node": "scissors_jaw_left",
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "open_deg": -22,
+      "closed_deg": 0
+    },
+    {
+      "node": "scissors_jaw_right",
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "open_deg": 22,
+      "closed_deg": 0
+    }
+  ],
+  "tint_nodes": [
+    "scissors_jaw_left",
+    "scissors_jaw_right"
+  ],
+  "proxies": "loader-v2/contact_reference.json",
+  "proxy_contact_offset_m": 0.0003
+}

@@ -1,0 +1,99 @@
+{
+  "repository": "https://github.com/changxlu/nychackathon",
+  "commit": "ffee2b904f1d0d367354ca3eb38b1cf09a3a2db8",
+  "commit_url": "https://github.com/changxlu/nychackathon/commit/ffee2b904f1d0d367354ca3eb38b1cf09a3a2db8",
+  "pinned_tree_sha": "9afc62b00bdace4f57cc0d99720674d4dfdec8b2",
+  "repo_files": [
+    {
+      "path": "AGENTS.md",
+      "url": "https://raw.githubusercontent.com/changxlu/nychackathon/ffee2b904f1d0d367354ca3eb38b1cf09a3a2db8/AGENTS.md",
+      "git_blob": "b25c72260f137921b7a26e4585913f3efca13d93",
+      "sha256": "a146779cc44613ce182cb61e918e63beb07e747d0ada9479ee52cb148e85de73",
+      "size": 26343
+    },
+    {
+      "path": "assets/instruments/TOOL_SPEC.md",
+      "url": "https://raw.githubusercontent.com/changxlu/nychackathon/ffee2b904f1d0d367354ca3eb38b1cf09a3a2db8/assets/instruments/TOOL_SPEC.md",
+      "git_blob": "0c039f3424450d34595222737ee788c03b2746a9",
+      "sha256": "e72703f44796777f38c830264d718caf0167f83bd5bee9c4c575634c4e21389f",
+      "size": 4297
+    },
+    {
+      "path": "assets/instruments/TOOL_REVIEW.md",
+      "url": "https://raw.githubusercontent.com/changxlu/nychackathon/ffee2b904f1d0d367354ca3eb38b1cf09a3a2db8/assets/instruments/TOOL_REVIEW.md",
+      "git_blob": "9b1b8cc3de6f09af4aef2ff70651d18e48ce31ab",
+      "sha256": "67c5976d394b1139884fc4ab49a2d2fb8ad50fb5b7d987f952dd8281ffae0378",
+      "size": 6033
+    },
+    {
+      "path": "assets/instruments/grasper/grasper_closed.glb",
+      "url": "https://raw.githubusercontent.com/changxlu/nychackathon/ffee2b904f1d0d367354ca3eb38b1cf09a3a2db8/assets/instruments/grasper/grasper_closed.glb",
+      "git_blob": "0f7cc4694d3f502554e2f76973dbe8128091428d",
+      "sha256": "86d1228878ff891b5f5a78d4d7133765a4fdea765bf541cf377d9ac52c4ab796",
+      "size": 131
+    },
+    {
+      "path": "assets/instruments/clip_applier/clip_applier.glb.zip",
+      "url": "https://raw.githubusercontent.com/changxlu/nychackathon/ffee2b904f1d0d367354ca3eb38b1cf09a3a2db8/assets/instruments/clip_applier/clip_applier.glb.zip",
+      "git_blob": "fb138513ca2f98f6fa772dd036e5cc7fbe51c215",
+      "sha256": "ff952e654ee1b347a74820fa38a3ea013ee167baa0bd6dd3dd79673137a14996",
+      "size": 84274
+    },
+    {
+      "path": "assets/instruments/grasper/companion-v2/grasper_contact_reference.json",
+      "url": "https://raw.githubusercontent.com/changxlu/nychackathon/ffee2b904f1d0d367354ca3eb38b1cf09a3a2db8/assets/instruments/grasper/companion-v2/grasper_contact_reference.json",
+      "git_blob": "357d53888f0d3f8a2e94a59ef366eb805840b108",
+      "sha256": "b3796907859d0dd52921fc3cf91206f06666372d0570c625d446e39e67888a14",
+      "size": 61620
+    },
+    {
+      "path": "assets/instruments/clip_applier/companion/clip_applier_contact_reference.json",
+      "url": "https://raw.githubusercontent.com/changxlu/nychackathon/ffee2b904f1d0d367354ca3eb38b1cf09a3a2db8/assets/instruments/clip_applier/companion/clip_applier_contact_reference.json",
+      "git_blob": "bc0480b4d25bea88dadb31c9b7c631068257ce85",
+      "sha256": "14bc973f297a08d7929827491d1477e2bb1d3aaa50b1326dc4e83b12d81c6b02",
+      "size": 21394
+    },
+    {
+      "path": "assets/instruments/grasper/frames.json",
+      "url": "https://raw.githubusercontent.com/changxlu/nychackathon/ffee2b904f1d0d367354ca3eb38b1cf09a3a2db8/assets/instruments/grasper/frames.json",
+      "git_blob": "f1b9dfd900bb99755d5a3ab09852c466577adbb7",
+      "sha256": "0cca64ee26d36833cc8a22cc3655ad99477ca766fbc732018c8cfb37a18ff4aa",
+      "size": 2829
+    },
+    {
+      "path": "assets/instruments/grasper/physics_profile.json",
+      "url": "https://raw.githubusercontent.com/changxlu/nychackathon/ffee2b904f1d0d367354ca3eb38b1cf09a3a2db8/assets/instruments/grasper/physics_profile.json",
+      "git_blob": "e55a2afeecc309d18e47e7b6cdfd6309c7aa23e9",
+      "sha256": "3be59dd88aa1741ba94c72213604604c4bfd5c202e6f71cf6fe0cdab7d6be56c",
+      "size": 14282
+    },
+    {
+      "path": "assets/instruments/clip_applier/frames.json",
+      "url": "https://raw.githubusercontent.com/changxlu/nychackathon/ffee2b904f1d0d367354ca3eb38b1cf09a3a2db8/assets/instruments/clip_applier/frames.json",
+      "git_blob": "08589554a99b1eb55552de4cb040111368901e75",
+      "sha256": "51562cbc568421a050106398038cc4a2f42683b56feee0385b926b00d0d05e6e",
+      "size": 785
+    },
+    {
+      "path": "assets/instruments/clip_applier/physics_profile.json",
+      "url": "https://raw.githubusercontent.com/changxlu/nychackathon/ffee2b904f1d0d367354ca3eb38b1cf09a3a2db8/assets/instruments/clip_applier/physics_profile.json",
+      "git_blob": "5cbf182c2078c94bf33eb440009e48560674089b",
+      "sha256": "eb741628c1926eb6c9326e3bf5cec52f29f632285e76026d9541b5dba10124a0",
+      "size": 15668
+    }
+  ],
+  "binary_inputs": {
+    "grasper_closed.glb": {
+      "media": "https://media.githubusercontent.com/media/changxlu/nychackathon/ffee2b904f1d0d367354ca3eb38b1cf09a3a2db8/assets/instruments/grasper/grasper_closed.glb",
+      "pointer_path": "assets/instruments/grasper/grasper_closed.glb",
+      "size": 195484,
+      "sha256": "742323c70b0350ac61045e561854599f7ca0724a432688e70e6b00025bbc195e"
+    },
+    "clip_applier.glb": {
+      "archive_path": "assets/instruments/clip_applier/clip_applier.glb.zip",
+      "single_member": "clip_applier.glb",
+      "size": 164144,
+      "sha256": "7fa6c49bf0c430ec24d50fabdc72cac9dbc2a776a47b82979679977ad011b9b5"
+    }
+  }
+}

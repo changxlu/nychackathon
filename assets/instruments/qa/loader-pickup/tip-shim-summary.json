@@ -1,0 +1,11 @@
+{
+  "alternative_source_snapshot": "1a3191f2f9a827593aa061f896d4e989dba5c05e",
+  "pinned_acceptance": "e21b5d95a5b56d4ba3bc5237fa20c300ad6312ea",
+  "changed_vendored_stock_source": [
+    "ToolModel.cs"
+  ],
+  "full_reports_equal_to_acceptance": true,
+  "low_reports_equal_to_acceptance": true,
+  "scope": "Five explicit full and five alternate slots; no Unity/grasping/changed bite or scoring replay.",
+  "all_11_stock_files_byte_identical_to_6638616": true
+}

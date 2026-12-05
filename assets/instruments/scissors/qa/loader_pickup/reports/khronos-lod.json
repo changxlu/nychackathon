@@ -1,0 +1,38 @@
+{
+  "uri": "scissors_lod.glb",
+  "mimeType": "model/gltf-binary",
+  "validatorVersion": "2.0.0-dev.3.10",
+  "issues": {
+    "numErrors": 0,
+    "numWarnings": 0,
+    "numInfos": 0,
+    "numHints": 0,
+    "messages": [],
+    "truncated": false
+  },
+  "info": {
+    "version": "2.0",
+    "generator": "NYC Surgical Rehearsal | #147 rig-preserving scissors render LOD",
+    "resources": [
+      {
+        "pointer": "/buffers/0",
+        "mimeType": "application/gltf-buffer",
+        "storage": "glb",
+        "byteLength": 87996
+      }
+    ],
+    "animationCount": 0,
+    "materialCount": 6,
+    "hasMorphTargets": false,
+    "hasSkins": false,
+    "hasTextures": false,
+    "hasDefaultScene": true,
+    "drawCallCount": 6,
+    "totalVertexCount": 3042,
+    "totalTriangleCount": 2498,
+    "maxUVs": 0,
+    "maxInfluences": 0,
+    "maxAttributes": 2
+  },
+  "inputSha256": "c73c1f54d28f44d52c1797bbc3f5875ed60cd9b6ba3fe9d35f566085bd2efcb7"
+}

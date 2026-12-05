@@ -1,0 +1,200 @@
+{
+  "schema_version": 1,
+  "model": "scissors",
+  "asset_sha256": "cb07db253de5092560ab8da08990a166f0a64d0ca382c1f09224e939a725f6c1",
+  "cad_unit": "mm",
+  "glb_unit": "m",
+  "frame": "right-handed XYZ; +Z distal, +Y up, +X transverse; origin shaft center at handle junction. All translations named *_m in metres; numeric *_mm in millimetres. Authored identity scale.",
+  "hinge_center_mm": [
+    0,
+    0,
+    330
+  ],
+  "hinge_axis": [
+    1,
+    0,
+    0
+  ],
+  "closed_tip_ref_mm": [
+    0,
+    0,
+    353.2
+  ],
+  "closed_physical_tip_root_m": [
+    2.9999999242136255e-05,
+    -0.002020440064370632,
+    0.353199999704957
+  ],
+  "cutting_point_root_m_closed": [
+    0.00011999999999999999,
+    -0.0006454535604429668,
+    0.3425
+  ],
+  "cutting_point_node": "scissors_root/scissors_jaw_left/scissors_cutting_point",
+  "opposing_point_node": "scissors_root/scissors_jaw_right/scissors_opposing_edge_point",
+  "tip_note": "Closed axial reference is a fixed station, not on the curved blade. Actual physical tip follows a blade; the separate marked cutting point lies within a finite working edge and is not a tip proxy.",
+  "hinge_node": "scissors_root/scissors_hinge_center",
+  "rest_pose": "closed",
+  "left_range_x_deg": [
+    0,
+    -22
+  ],
+  "right_range_x_deg": [
+    0,
+    22
+  ],
+  "joint_drivers": {
+    "scissors_jaw_left": {
+      "parent": "scissors_root",
+      "axis_local": [
+        1,
+        0,
+        0
+      ],
+      "pivot_root_m": [
+        0,
+        0,
+        0.33
+      ]
+    },
+    "scissors_jaw_right": {
+      "parent": "scissors_root",
+      "axis_local": [
+        1,
+        0,
+        0
+      ],
+      "pivot_root_m": [
+        0,
+        0,
+        0.33
+      ]
+    }
+  },
+  "pose_reference_root_m": {
+    "0": {
+      "scissors_cutting_point": [
+        0.00011999999999999999,
+        -0.0006454535604429668,
+        0.3425
+      ],
+      "scissors_opposing_edge_point": [
+        -0.00012,
+        -0.00014702112275216211,
+        0.3425
+      ],
+      "scissors_distal_tip": [
+        2.9999999242136255e-05,
+        -0.002020440064370632,
+        0.353199999704957
+      ],
+      "scissors_hinge_center": [
+        0.0,
+        0.0,
+        0.33
+      ],
+      "scissors_closed_tip_ref": [
+        0.0,
+        0.0,
+        0.3532
+      ]
+    },
+    "11": {
+      "scissors_cutting_point": [
+        0.00012000000000000002,
+        0.001751517681622914,
+        0.34239349813852615
+      ],
+      "scissors_opposing_edge_point": [
+        -0.00012000000000000003,
+        -0.0025294323728413284,
+        0.34224228684036434
+      ],
+      "scissors_distal_tip": [
+        2.999999924213626e-05,
+        0.0024434497467260216,
+        0.3531592685052647
+      ],
+      "scissors_hinge_center": [
+        0.0,
+        0.0,
+        0.33
+      ],
+      "scissors_closed_tip_ref": [
+        0.0,
+        0.0,
+        0.3532
+      ]
+    },
+    "22": {
+      "scissors_cutting_point": [
+        0.00011999999999999999,
+        0.004084128297583534,
+        0.3418315893415706
+      ],
+      "scissors_opposing_edge_point": [
+        -0.00012,
+        -0.004818898028994987,
+        0.3415347231001305
+      ],
+      "scissors_distal_tip": [
+        2.9999999242136255e-05,
+        0.006817553449919778,
+        0.3522675353221053
+      ],
+      "scissors_hinge_center": [
+        0.0,
+        0.0,
+        0.33
+      ],
+      "scissors_closed_tip_ref": [
+        0.0,
+        0.0,
+        0.3532
+      ]
+    }
+  },
+  "pose_reference_keys": "degrees per blade; 0 closed, 11 half, 22 open",
+  "actual_moving_datum_locals": {
+    "scissors_cutting_point": {
+      "node": "scissors_cutting_point",
+      "parent_path": "scissors_root/scissors_jaw_left",
+      "parent_local_m": [
+        0.00011999999999999999,
+        -0.0006454535604429668,
+        0.0125
+      ],
+      "source_triangle": 191,
+      "barycentric": [
+        0.28602094449056903,
+        0.21397906224535082,
+        0.49999999326408034
+      ]
+    },
+    "scissors_opposing_edge_point": {
+      "node": "scissors_opposing_edge_point",
+      "parent_path": "scissors_root/scissors_jaw_right",
+      "parent_local_m": [
+        -0.00012,
+        -0.00014702112275216211,
+        0.0125
+      ],
+      "source_triangle": 191,
+      "barycentric": [
+        0.3594299948017755,
+        0.14056999846230456,
+        0.5000000067359199
+      ]
+    }
+  },
+  "straight_shaft_interval_m": [
+    0,
+    0.3255
+  ],
+  "quaternion_order": "XYZW",
+  "unit_scale": [
+    1,
+    1,
+    1
+  ]
+}

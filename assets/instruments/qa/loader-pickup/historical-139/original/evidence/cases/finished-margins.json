@@ -1,0 +1,527 @@
+{
+  "status": "finished-mesh measurement (not Unity runtime)",
+  "case_inputs_sha256": "186fce48e38d6470539214accce90d39fbe435e0bdfa4d9584d4b7507b853b26",
+  "blade_interface_sha256": "f5977b9ec15c04e31cf91ce73bad040d85e9e04faa51d8b1ce89f8b4ad6bbc2d",
+  "contact_reference_sha256": "4a72e19e6933d1a19e74cef62a41c6285ed99fb8e7a0c5f03385c533fa6d7071",
+  "full_scissors": {
+    "sha256": "f862a747ae9c7b9088bdabc75c95bc7f2d3b3e8f38e4eb8e4832119ad7f0270f",
+    "per_blade_open_deg": 22.0,
+    "interior_station_root_z_mm": 342.5,
+    "hinge_root_z_mm": 330.0,
+    "gaps": {
+      "primary_band": {
+        "z_root_mm": [
+          340.5,
+          344.5
+        ],
+        "upper_inner_floor_y_mm": 3.4687517936066126,
+        "lower_inner_ceiling_y_mm": -4.604104523968398,
+        "signed_edge_gap_y_mm": 8.07285631757501,
+        "mid_y_mm": -0.5676763651808927
+      },
+      "wide_band": {
+        "z_root_mm": [
+          339.0,
+          345.0
+        ],
+        "upper_inner_floor_y_mm": 3.0104971261957707,
+        "lower_inner_ceiling_y_mm": -3.7163466838811483,
+        "signed_edge_gap_y_mm": 6.726843810076919,
+        "mid_y_mm": -0.3529247788426888
+      },
+      "central_station": {
+        "z_root_mm": [
+          342.5,
+          342.5
+        ],
+        "upper_inner_floor_y_mm": 3.928351845508773,
+        "lower_inner_ceiling_y_mm": -5.843523241660555,
+        "signed_edge_gap_y_mm": 9.771875087169327,
+        "mid_y_mm": -0.957585698075891
+      }
+    },
+    "finite_disk_center_root_zy_mm": [
+      342.5,
+      -0.957585698075891
+    ],
+    "per_blade_active_root_z_mm": {
+      "left": [
+        332.9281451048409,
+        347.164393331998
+      ],
+      "right": [
+        332.9478490598861,
+        345.7504807638353
+      ]
+    },
+    "overlapping_active_z_mm": [
+      332.9478490598861,
+      345.7504807638353
+    ],
+    "finite_disk_radius_limits_mm": {
+      "to_left_solid": 4.808970380749134,
+      "to_right_solid": 4.156750678890752,
+      "to_other_tool_geometry_solid": 10.686644964746579,
+      "to_near_active_Z_limit": 9.552150940113904,
+      "to_far_active_Z_limit": 3.2504807638352986
+    },
+    "finite_disk_limiting_term": "to_far_active_Z_limit",
+    "projected_witnesses_root_zy_mm": {
+      "left": [
+        341.6497849772541,
+        3.7756299676232423
+      ],
+      "right": [
+        340.38287519260257,
+        -4.534785546611211
+      ],
+      "other_tool_geometry": [
+        331.84361457824707,
+        -0.15394999354612082
+      ]
+    },
+    "max_usable_centered_disk_radius_mm": 3.2504807638352986,
+    "glb_inventory": {
+      "sha256": "f862a747ae9c7b9088bdabc75c95bc7f2d3b3e8f38e4eb8e4832119ad7f0270f",
+      "scene_index": 0,
+      "instances": [
+        {
+          "node_path": "/scissors_root/scissors_shaft",
+          "node_index": 1,
+          "mesh_index": 0,
+          "primitive_index": 0,
+          "triangles": 764,
+          "alpha_mode": "OPAQUE"
+        },
+        {
+          "node_path": "/scissors_root/scissors_jaw_left",
+          "node_index": 2,
+          "mesh_index": 1,
+          "primitive_index": 0,
+          "triangles": 516,
+          "alpha_mode": "OPAQUE"
+        },
+        {
+          "node_path": "/scissors_root/scissors_jaw_right",
+          "node_index": 3,
+          "mesh_index": 2,
+          "primitive_index": 0,
+          "triangles": 496,
+          "alpha_mode": "OPAQUE"
+        },
+        {
+          "node_path": "/scissors_root/scissors_hinge",
+          "node_index": 4,
+          "mesh_index": 3,
+          "primitive_index": 0,
+          "triangles": 176,
+          "alpha_mode": "OPAQUE"
+        },
+        {
+          "node_path": "/scissors_root/scissors_handle",
+          "node_index": 5,
+          "mesh_index": 4,
+          "primitive_index": 0,
+          "triangles": 3800,
+          "alpha_mode": "OPAQUE"
+        }
+      ],
+      "triangles": 5752
+    }
+  },
+  "lod_scissors": {
+    "sha256": "430acce59dd99e6daf6a0a13dde8230a7ea5096be84a09291c721a2f71907d31",
+    "per_blade_open_deg": 22.0,
+    "interior_station_root_z_mm": 342.5,
+    "hinge_root_z_mm": 330.0,
+    "gaps": {
+      "primary_band": {
+        "z_root_mm": [
+          340.5,
+          344.5
+        ],
+        "upper_inner_floor_y_mm": 3.4687517936066126,
+        "lower_inner_ceiling_y_mm": -4.604104523968398,
+        "signed_edge_gap_y_mm": 8.07285631757501,
+        "mid_y_mm": -0.5676763651808927
+      },
+      "wide_band": {
+        "z_root_mm": [
+          339.0,
+          345.0
+        ],
+        "upper_inner_floor_y_mm": 3.0104971261957707,
+        "lower_inner_ceiling_y_mm": -3.7163466838811483,
+        "signed_edge_gap_y_mm": 6.726843810076919,
+        "mid_y_mm": -0.3529247788426888
+      },
+      "central_station": {
+        "z_root_mm": [
+          342.5,
+          342.5
+        ],
+        "upper_inner_floor_y_mm": 3.928351845508773,
+        "lower_inner_ceiling_y_mm": -5.843523241660555,
+        "signed_edge_gap_y_mm": 9.771875087169327,
+        "mid_y_mm": -0.957585698075891
+      }
+    },
+    "finite_disk_center_root_zy_mm": [
+      342.5,
+      -0.957585698075891
+    ],
+    "per_blade_active_root_z_mm": {
+      "left": [
+        332.9281451048409,
+        347.164393331998
+      ],
+      "right": [
+        332.9478490598861,
+        345.7504807638353
+      ]
+    },
+    "overlapping_active_z_mm": [
+      332.9478490598861,
+      345.7504807638353
+    ],
+    "finite_disk_radius_limits_mm": {
+      "to_left_solid": 4.808970380749134,
+      "to_right_solid": 4.156750678890752,
+      "to_other_tool_geometry_solid": 10.686644964746579,
+      "to_near_active_Z_limit": 9.552150940113904,
+      "to_far_active_Z_limit": 3.2504807638352986
+    },
+    "finite_disk_limiting_term": "to_far_active_Z_limit",
+    "projected_witnesses_root_zy_mm": {
+      "left": [
+        341.6497849772541,
+        3.7756299676232423
+      ],
+      "right": [
+        340.38287519260257,
+        -4.534785546611211
+      ],
+      "other_tool_geometry": [
+        331.84361457824707,
+        -0.15394999354612082
+      ]
+    },
+    "max_usable_centered_disk_radius_mm": 3.2504807638352986,
+    "glb_inventory": {
+      "sha256": "430acce59dd99e6daf6a0a13dde8230a7ea5096be84a09291c721a2f71907d31",
+      "scene_index": 0,
+      "instances": [
+        {
+          "node_path": "/scissors_root/scissors_shaft",
+          "node_index": 1,
+          "mesh_index": 0,
+          "primitive_index": 0,
+          "triangles": 542,
+          "alpha_mode": "OPAQUE"
+        },
+        {
+          "node_path": "/scissors_root/scissors_jaw_left",
+          "node_index": 2,
+          "mesh_index": 1,
+          "primitive_index": 0,
+          "triangles": 516,
+          "alpha_mode": "OPAQUE"
+        },
+        {
+          "node_path": "/scissors_root/scissors_jaw_right",
+          "node_index": 3,
+          "mesh_index": 2,
+          "primitive_index": 0,
+          "triangles": 496,
+          "alpha_mode": "OPAQUE"
+        },
+        {
+          "node_path": "/scissors_root/scissors_hinge",
+          "node_index": 4,
+          "mesh_index": 3,
+          "primitive_index": 0,
+          "triangles": 76,
+          "alpha_mode": "OPAQUE"
+        },
+        {
+          "node_path": "/scissors_root/scissors_handle",
+          "node_index": 5,
+          "mesh_index": 4,
+          "primitive_index": 0,
+          "triangles": 860,
+          "alpha_mode": "OPAQUE"
+        }
+      ],
+      "triangles": 2490
+    }
+  },
+  "orientation": "Tube plane normal aligned to tool X. Any roll in the YZ plane; +Y is blade opening, +Z is blade length. No world approach or case pose.",
+  "interpretation": "Station/primary_band total Y margin = free +Y gap minus worst directional section caliper. At center Z only, this is not finite fit. Finite radial/per-side margin = min(distance from precisely specified YZ center to either full projected blade/other solid or either common active-Z boundary) minus maximum distance of any section point from its own tested centerline point. 2x radial is its total diametral margin. Conservative disk failure is not proof that a particular oriented polygon cannot fit. No arc-length/circumference or 3D tissue-volume/collider claim.",
+  "case_margins": {
+    "case_001/cystic_duct": {
+      "authored_transverse": {
+        "upper_bounded_breadth_mm": 4.004,
+        "upper_bounded_centered_disk_radius_mm": 2.006,
+        "station_total_diametral_margin_mm": 5.767875087169328,
+        "primary_band_total_Y_margin_mm": 4.06885631757501,
+        "centered_finite_radial_margin_mm": 1.2444807638352988,
+        "centered_finite_diametral_margin_mm": 2.4889615276705976,
+        "finite_disk_guaranteed": true,
+        "straight_station_pass": true,
+        "primary_band_breadth_pass": true
+      },
+      "including_runtime_fitted_normals": {
+        "upper_bounded_breadth_mm": 4.051,
+        "upper_bounded_centered_disk_radius_mm": 2.15,
+        "station_total_diametral_margin_mm": 5.720875087169327,
+        "primary_band_total_Y_margin_mm": 4.0218563175750095,
+        "centered_finite_radial_margin_mm": 1.1004807638352987,
+        "centered_finite_diametral_margin_mm": 2.2009615276705974,
+        "finite_disk_guaranteed": true,
+        "straight_station_pass": true,
+        "primary_band_breadth_pass": true
+      }
+    },
+    "case_001/cystic_artery": {
+      "authored_transverse": {
+        "upper_bounded_breadth_mm": 2.501,
+        "upper_bounded_centered_disk_radius_mm": 1.252,
+        "station_total_diametral_margin_mm": 7.270875087169328,
+        "primary_band_total_Y_margin_mm": 5.57185631757501,
+        "centered_finite_radial_margin_mm": 1.9984807638352986,
+        "centered_finite_diametral_margin_mm": 3.996961527670597,
+        "finite_disk_guaranteed": true,
+        "straight_station_pass": true,
+        "primary_band_breadth_pass": true
+      },
+      "including_runtime_fitted_normals": {
+        "upper_bounded_breadth_mm": 2.51,
+        "upper_bounded_centered_disk_radius_mm": 1.307,
+        "station_total_diametral_margin_mm": 7.261875087169328,
+        "primary_band_total_Y_margin_mm": 5.56285631757501,
+        "centered_finite_radial_margin_mm": 1.9434807638352987,
+        "centered_finite_diametral_margin_mm": 3.8869615276705973,
+        "finite_disk_guaranteed": true,
+        "straight_station_pass": true,
+        "primary_band_breadth_pass": true
+      }
+    },
+    "case_004/cystic_duct": {
+      "authored_transverse": {
+        "upper_bounded_breadth_mm": 4.012,
+        "upper_bounded_centered_disk_radius_mm": 2.017,
+        "station_total_diametral_margin_mm": 5.759875087169328,
+        "primary_band_total_Y_margin_mm": 4.06085631757501,
+        "centered_finite_radial_margin_mm": 1.2334807638352987,
+        "centered_finite_diametral_margin_mm": 2.4669615276705974,
+        "finite_disk_guaranteed": true,
+        "straight_station_pass": true,
+        "primary_band_breadth_pass": true
+      },
+      "including_runtime_fitted_normals": {
+        "upper_bounded_breadth_mm": 5.803,
+        "upper_bounded_centered_disk_radius_mm": 4.01,
+        "station_total_diametral_margin_mm": 3.9688750871693275,
+        "primary_band_total_Y_margin_mm": 2.2698563175750097,
+        "centered_finite_radial_margin_mm": -0.7595192361647012,
+        "centered_finite_diametral_margin_mm": -1.5190384723294024,
+        "finite_disk_guaranteed": false,
+        "straight_station_pass": true,
+        "primary_band_breadth_pass": true
+      }
+    },
+    "case_004/cystic_artery": {
+      "authored_transverse": {
+        "upper_bounded_breadth_mm": 2.503,
+        "upper_bounded_centered_disk_radius_mm": 1.254,
+        "station_total_diametral_margin_mm": 7.268875087169327,
+        "primary_band_total_Y_margin_mm": 5.5698563175750095,
+        "centered_finite_radial_margin_mm": 1.9964807638352986,
+        "centered_finite_diametral_margin_mm": 3.992961527670597,
+        "finite_disk_guaranteed": true,
+        "straight_station_pass": true,
+        "primary_band_breadth_pass": true
+      },
+      "including_runtime_fitted_normals": {
+        "upper_bounded_breadth_mm": 12.091,
+        "upper_bounded_centered_disk_radius_mm": 10.243,
+        "station_total_diametral_margin_mm": -2.319124912830672,
+        "primary_band_total_Y_margin_mm": -4.01814368242499,
+        "centered_finite_radial_margin_mm": -6.992519236164702,
+        "centered_finite_diametral_margin_mm": -13.985038472329403,
+        "finite_disk_guaranteed": false,
+        "straight_station_pass": false,
+        "primary_band_breadth_pass": false
+      }
+    }
+  },
+  "scene": {
+    "tools": {
+      "grasper_L_and_R": {
+        "sha256": "17f9238e82a254c88e41e828e2489c08c5f0f86e6d36e7af2a4001b491a6f6f5",
+        "scene_index": 0,
+        "instances": [
+          {
+            "node_path": "/grasper_root/grasper_shaft",
+            "node_index": 1,
+            "mesh_index": 0,
+            "primitive_index": 0,
+            "triangles": 80,
+            "alpha_mode": "OPAQUE"
+          },
+          {
+            "node_path": "/grasper_root/grasper_hinge",
+            "node_index": 2,
+            "mesh_index": 1,
+            "primitive_index": 0,
+            "triangles": 168,
+            "alpha_mode": "OPAQUE"
+          },
+          {
+            "node_path": "/grasper_root/grasper_jaw_left",
+            "node_index": 3,
+            "mesh_index": 2,
+            "primitive_index": 0,
+            "triangles": 740,
+            "alpha_mode": "OPAQUE"
+          },
+          {
+            "node_path": "/grasper_root/grasper_jaw_right",
+            "node_index": 4,
+            "mesh_index": 3,
+            "primitive_index": 0,
+            "triangles": 740,
+            "alpha_mode": "OPAQUE"
+          },
+          {
+            "node_path": "/grasper_root/grasper_handle",
+            "node_index": 5,
+            "mesh_index": 4,
+            "primitive_index": 0,
+            "triangles": 770,
+            "alpha_mode": "OPAQUE"
+          }
+        ],
+        "triangles": 2498
+      },
+      "clip_applier": {
+        "sha256": "3bfdf3215ce00dba778900b590578387c81b8b8872149a1f80cf1b5bacb986f8",
+        "scene_index": 0,
+        "instances": [
+          {
+            "node_path": "/clip_applier_root/clip_applier_shaft",
+            "node_index": 1,
+            "mesh_index": 0,
+            "primitive_index": 0,
+            "triangles": 280,
+            "alpha_mode": "OPAQUE"
+          },
+          {
+            "node_path": "/clip_applier_root/clip_applier_jaw_left",
+            "node_index": 2,
+            "mesh_index": 1,
+            "primitive_index": 0,
+            "triangles": 334,
+            "alpha_mode": "OPAQUE"
+          },
+          {
+            "node_path": "/clip_applier_root/clip_applier_jaw_right",
+            "node_index": 3,
+            "mesh_index": 2,
+            "primitive_index": 0,
+            "triangles": 334,
+            "alpha_mode": "OPAQUE"
+          },
+          {
+            "node_path": "/clip_applier_root/clip_applier_hinge",
+            "node_index": 4,
+            "mesh_index": 3,
+            "primitive_index": 0,
+            "triangles": 180,
+            "alpha_mode": "OPAQUE"
+          },
+          {
+            "node_path": "/clip_applier_root/clip_applier_handle",
+            "node_index": 5,
+            "mesh_index": 4,
+            "primitive_index": 0,
+            "triangles": 1218,
+            "alpha_mode": "OPAQUE"
+          },
+          {
+            "node_path": "/clip_applier_root/clip_applier_clip_mount/clip_applier_clip",
+            "node_index": 6,
+            "mesh_index": 5,
+            "primitive_index": 0,
+            "triangles": 152,
+            "alpha_mode": "OPAQUE"
+          }
+        ],
+        "triangles": 2498
+      },
+      "scissors": {
+        "sha256": "430acce59dd99e6daf6a0a13dde8230a7ea5096be84a09291c721a2f71907d31",
+        "scene_index": 0,
+        "instances": [
+          {
+            "node_path": "/scissors_root/scissors_shaft",
+            "node_index": 1,
+            "mesh_index": 0,
+            "primitive_index": 0,
+            "triangles": 542,
+            "alpha_mode": "OPAQUE"
+          },
+          {
+            "node_path": "/scissors_root/scissors_jaw_left",
+            "node_index": 2,
+            "mesh_index": 1,
+            "primitive_index": 0,
+            "triangles": 516,
+            "alpha_mode": "OPAQUE"
+          },
+          {
+            "node_path": "/scissors_root/scissors_jaw_right",
+            "node_index": 3,
+            "mesh_index": 2,
+            "primitive_index": 0,
+            "triangles": 496,
+            "alpha_mode": "OPAQUE"
+          },
+          {
+            "node_path": "/scissors_root/scissors_hinge",
+            "node_index": 4,
+            "mesh_index": 3,
+            "primitive_index": 0,
+            "triangles": 76,
+            "alpha_mode": "OPAQUE"
+          },
+          {
+            "node_path": "/scissors_root/scissors_handle",
+            "node_index": 5,
+            "mesh_index": 4,
+            "primitive_index": 0,
+            "triangles": 860,
+            "alpha_mode": "OPAQUE"
+          }
+        ],
+        "triangles": 2490
+      }
+    },
+    "all_at_most_2500": true,
+    "two_graspers_plus_clip_plus_scissors": 9984,
+    "cases": {
+      "case_001": {
+        "base": 77832,
+        "total": 87816,
+        "limit_minus_total": 12184,
+        "strictly_under_100000": true
+      },
+      "case_004": {
+        "base": 79702,
+        "total": 89686,
+        "limit_minus_total": 10314,
+        "strictly_under_100000": true
+      }
+    }
+  }
+}

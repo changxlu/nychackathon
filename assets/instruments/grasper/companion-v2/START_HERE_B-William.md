@@ -1,5 +1,7 @@
 # @B-William | Grasper collision & contact reference v2
 
+**Current integration:** use the [four-tool pickup](../../PICKUP_STATUS.md); its root `tool.json`, `frames.json`, and `physics_profile.json` supersede the original authoring copies. Paths and unzip instructions below are historical; the physical SHA-qualified fixture remains available in the original ZIP. Never overwrite current loose files by expanding it over the pickup.
+
 ## @B-William / Devin — bind this asset, not the procedural stand-in
 
 Keep `grasper_closed.glb` or the extracted `grasper_animated.glb` (never select both), **`frames.json` and `physics_profile.json` side by side** under `assets/instruments/grasper/`. Extract this companion ZIP to `companion-v2/`; for standalone downloads copy its two JSON files up one level. The [loose frames](frames.json) are the project layout with **mm** tip/hinge fields; use the [profile](physics_profile.json) for **metre** transforms and signed actuation. The [accepted layout](https://github.com/changxlu/nychackathon/blob/abc5cee72777a89f287eaa29eaac6747214c2062/COMMUNICATION.md#L23-L27) calls for a B-side importer, not a re-export. Existing [case import](https://github.com/changxlu/nychackathon/blob/abc5cee72777a89f287eaa29eaac6747214c2062/unity/Assets/Scripts/Runtime/CaseLoader.cs#L221-L249) is for anatomy and must not add its material/collider policy to these tools.

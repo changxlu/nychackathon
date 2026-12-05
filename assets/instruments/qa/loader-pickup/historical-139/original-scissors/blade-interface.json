@@ -1,0 +1,351 @@
+{
+  "schema_version": 1,
+  "status": "VERIFIED against final full- and LOD-GLB accessor bytes",
+  "asset_sha256": "f862a747ae9c7b9088bdabc75c95bc7f2d3b3e8f38e4eb8e4832119ad7f0270f",
+  "full_sha256": "f862a747ae9c7b9088bdabc75c95bc7f2d3b3e8f38e4eb8e4832119ad7f0270f",
+  "lod_sha256": "430acce59dd99e6daf6a0a13dde8230a7ea5096be84a09291c721a2f71907d31",
+  "model": "scissors",
+  "units": "GLB metres; lengths below mm unless marked",
+  "reference": "right-handed glTF: +Z distal, +Y opening, +X transverse. Root at handle-shaft junction; hinge center root [0,0,330] mm. Use +Y in this frame for case breadth. yaw/port/clinical approach not specified.",
+  "pose": "j=0 closed, j=1 open; left = upper -22*j deg, right = lower +22*j deg absolute local +X. Prototype rest is 10\u00b0 each; production rest is closed.",
+  "surface_definition": {
+    "authored_jaw_local_active_z_mm": [
+      3.0,
+      17.7
+    ],
+    "active_x_mm": {
+      "left": [
+        0.03,
+        0.21
+      ],
+      "right": [
+        -0.21,
+        -0.03
+      ]
+    },
+    "full_thickness_x_mm": {
+      "left": [
+        0.03,
+        0.87
+      ],
+      "right": [
+        -0.87,
+        -0.03
+      ]
+    },
+    "passive": "All blade surfaces other than the finite bevel lands are NOT active. At closed the two blades bypass across 0.06 mm in X; it is not an open Y slot."
+  },
+  "measurement": "Over the whole root Z band (coordinates below relative to the 330 mm pivot), project the ENTIRE transformed solids across all X. Upper floor = global minimum +Y of upper blade in slab; lower ceiling = global maximum +Y of lower blade in slab; signed gap is floor minus ceiling. Clear width=max(0,gap). Exact piecewise-planar slab clipping; independently confirm both limits lie on finite active strips. This is a rectangular free-Y slot, stricter than a tip distance or minimum paired point separation. X-offset between bypass faces is not capacity.",
+  "primary_band_hinge_relative_z_mm": [
+    10.5,
+    14.5
+  ],
+  "primary_band_root_z_mm": [
+    340.5,
+    344.5
+  ],
+  "primary_open": {
+    "jaw": 1.0,
+    "per_blade_opening_deg": 22.0,
+    "angle_between_blades_deg": 44.0,
+    "hinge_relative_z_band_mm": [
+      10.5,
+      14.5
+    ],
+    "upper_floor_y_mm": 3.4687517936066103,
+    "lower_ceiling_y_mm": -4.604104523968401,
+    "signed_y_gap_mm": 8.072856317575011,
+    "clear_opening_mm": 8.072856317575011,
+    "upper_edge_witness_hinge_mm": [
+      0.05593355097256336,
+      3.4687517936066103,
+      10.5
+    ],
+    "lower_edge_witness_hinge_mm": [
+      -0.029999999242136255,
+      -4.604104523968401,
+      10.5
+    ]
+  },
+  "wide_band_open": {
+    "jaw": 1.0,
+    "per_blade_opening_deg": 22.0,
+    "angle_between_blades_deg": 44.0,
+    "hinge_relative_z_band_mm": [
+      9,
+      15
+    ],
+    "upper_floor_y_mm": 3.0104971261957667,
+    "lower_ceiling_y_mm": -3.716346683881156,
+    "signed_y_gap_mm": 6.726843810076923,
+    "clear_opening_mm": 6.726843810076923,
+    "upper_edge_witness_hinge_mm": [
+      0.10473111571495271,
+      3.0104971261957667,
+      9.0
+    ],
+    "lower_edge_witness_hinge_mm": [
+      -0.029999999242136255,
+      -3.716346683881156,
+      9.0
+    ]
+  },
+  "stations_and_bands_open": [
+    {
+      "jaw": 1.0,
+      "per_blade_opening_deg": 22.0,
+      "angle_between_blades_deg": 44.0,
+      "hinge_relative_z_band_mm": [
+        8,
+        8
+      ],
+      "upper_floor_y_mm": 2.7049940145885376,
+      "lower_ceiling_y_mm": -3.124508123822993,
+      "signed_y_gap_mm": 5.829502138411531,
+      "clear_opening_mm": 5.829502138411531,
+      "upper_edge_witness_hinge_mm": [
+        0.13726282554321229,
+        2.7049940145885376,
+        8.0
+      ],
+      "lower_edge_witness_hinge_mm": [
+        -0.029999999242136255,
+        -3.124508123822993,
+        8.0
+      ]
+    },
+    {
+      "jaw": 1.0,
+      "per_blade_opening_deg": 22.0,
+      "angle_between_blades_deg": 44.0,
+      "hinge_relative_z_band_mm": [
+        10,
+        10
+      ],
+      "upper_floor_y_mm": 3.316000237802996,
+      "lower_ceiling_y_mm": -4.3081852439393185,
+      "signed_y_gap_mm": 7.624185481742314,
+      "clear_opening_mm": 7.624185481742314,
+      "upper_edge_witness_hinge_mm": [
+        0.07219940588669316,
+        3.316000237802996,
+        10.0
+      ],
+      "lower_edge_witness_hinge_mm": [
+        -0.029999999242136255,
+        -4.3081852439393185,
+        10.0
+      ]
+    },
+    {
+      "jaw": 1.0,
+      "per_blade_opening_deg": 22.0,
+      "angle_between_blades_deg": 44.0,
+      "hinge_relative_z_band_mm": [
+        12.5,
+        12.5
+      ],
+      "upper_floor_y_mm": 3.9283518455087716,
+      "lower_ceiling_y_mm": -5.843523241660552,
+      "signed_y_gap_mm": 9.771875087169324,
+      "clear_opening_mm": 9.771875087169324,
+      "upper_edge_witness_hinge_mm": [
+        0.2099999983329326,
+        3.9283518455087716,
+        12.5
+      ],
+      "lower_edge_witness_hinge_mm": [
+        -0.029999999242136255,
+        -5.843523241660552,
+        12.5
+      ]
+    },
+    {
+      "jaw": 1.0,
+      "per_blade_opening_deg": 22.0,
+      "angle_between_blades_deg": 44.0,
+      "hinge_relative_z_band_mm": [
+        14,
+        14
+      ],
+      "upper_floor_y_mm": 4.197792881834431,
+      "lower_ceiling_y_mm": -6.961313733888707,
+      "signed_y_gap_mm": 11.159106615723138,
+      "clear_opening_mm": 11.159106615723138,
+      "upper_edge_witness_hinge_mm": [
+        0.2099999983329326,
+        4.197792881834431,
+        14.0
+      ],
+      "lower_edge_witness_hinge_mm": [
+        -0.029999999242136255,
+        -6.961313733888707,
+        14.0
+      ]
+    },
+    {
+      "jaw": 1.0,
+      "per_blade_opening_deg": 22.0,
+      "angle_between_blades_deg": 44.0,
+      "hinge_relative_z_band_mm": [
+        10.5,
+        14.5
+      ],
+      "upper_floor_y_mm": 3.4687517936066103,
+      "lower_ceiling_y_mm": -4.604104523968401,
+      "signed_y_gap_mm": 8.072856317575011,
+      "clear_opening_mm": 8.072856317575011,
+      "upper_edge_witness_hinge_mm": [
+        0.05593355097256336,
+        3.4687517936066103,
+        10.5
+      ],
+      "lower_edge_witness_hinge_mm": [
+        -0.029999999242136255,
+        -4.604104523968401,
+        10.5
+      ]
+    },
+    {
+      "jaw": 1.0,
+      "per_blade_opening_deg": 22.0,
+      "angle_between_blades_deg": 44.0,
+      "hinge_relative_z_band_mm": [
+        9,
+        15
+      ],
+      "upper_floor_y_mm": 3.0104971261957667,
+      "lower_ceiling_y_mm": -3.716346683881156,
+      "signed_y_gap_mm": 6.726843810076923,
+      "clear_opening_mm": 6.726843810076923,
+      "upper_edge_witness_hinge_mm": [
+        0.10473111571495271,
+        3.0104971261957667,
+        9.0
+      ],
+      "lower_edge_witness_hinge_mm": [
+        -0.029999999242136255,
+        -3.716346683881156,
+        9.0
+      ]
+    }
+  ],
+  "primary_pose_samples": [
+    {
+      "jaw": 0.0,
+      "per_blade_opening_deg": 0.0,
+      "angle_between_blades_deg": 0.0,
+      "hinge_relative_z_band_mm": [
+        10.5,
+        14.5
+      ],
+      "upper_floor_y_mm": -1.3412582697228648,
+      "lower_ceiling_y_mm": -0.18995158257562766,
+      "signed_y_gap_mm": -1.151306687147237,
+      "clear_opening_mm": 0.0,
+      "upper_edge_witness_hinge_mm": [
+        0.2099999983329326,
+        -1.3412582697228648,
+        14.5
+      ],
+      "lower_edge_witness_hinge_mm": [
+        -0.029999999242136255,
+        -0.18995158257562766,
+        10.5
+      ]
+    },
+    {
+      "jaw": 0.25,
+      "per_blade_opening_deg": 5.5,
+      "angle_between_blades_deg": 11.0,
+      "hinge_relative_z_band_mm": [
+        10.5,
+        14.5
+      ],
+      "upper_floor_y_mm": 0.0615209199563122,
+      "lower_ceiling_y_mm": -1.2121957469271067,
+      "signed_y_gap_mm": 1.273716666883419,
+      "clear_opening_mm": 1.273716666883419,
+      "upper_edge_witness_hinge_mm": [
+        0.2099999983329326,
+        0.0615209199563122,
+        14.5
+      ],
+      "lower_edge_witness_hinge_mm": [
+        -0.029999999242136255,
+        -1.2121957469271067,
+        10.5
+      ]
+    },
+    {
+      "jaw": 0.5,
+      "per_blade_opening_deg": 11.0,
+      "angle_between_blades_deg": 22.0,
+      "hinge_relative_z_band_mm": [
+        10.5,
+        14.5
+      ],
+      "upper_floor_y_mm": 1.3523361803400917,
+      "lower_ceiling_y_mm": -2.2716401616993522,
+      "signed_y_gap_mm": 3.6239763420394437,
+      "clear_opening_mm": 3.6239763420394437,
+      "upper_edge_witness_hinge_mm": [
+        0.029999999242136255,
+        1.3523361803400917,
+        10.5
+      ],
+      "lower_edge_witness_hinge_mm": [
+        -0.029999999242136255,
+        -2.2716401616993522,
+        10.5
+      ]
+    },
+    {
+      "jaw": 0.75,
+      "per_blade_opening_deg": 16.5,
+      "angle_between_blades_deg": 33.0,
+      "hinge_relative_z_band_mm": [
+        10.5,
+        14.5
+      ],
+      "upper_floor_y_mm": 2.388657600094755,
+      "lower_ceiling_y_mm": -3.392303074379984,
+      "signed_y_gap_mm": 5.7809606744747395,
+      "clear_opening_mm": 5.7809606744747395,
+      "upper_edge_witness_hinge_mm": [
+        0.029999999242136255,
+        2.388657600094755,
+        10.5
+      ],
+      "lower_edge_witness_hinge_mm": [
+        -0.029999999242136255,
+        -3.392303074379984,
+        10.5
+      ]
+    },
+    {
+      "jaw": 1.0,
+      "per_blade_opening_deg": 22.0,
+      "angle_between_blades_deg": 44.0,
+      "hinge_relative_z_band_mm": [
+        10.5,
+        14.5
+      ],
+      "upper_floor_y_mm": 3.4687517936066103,
+      "lower_ceiling_y_mm": -4.604104523968401,
+      "signed_y_gap_mm": 8.072856317575011,
+      "clear_opening_mm": 8.072856317575011,
+      "upper_edge_witness_hinge_mm": [
+        0.05593355097256336,
+        3.4687517936066103,
+        10.5
+      ],
+      "lower_edge_witness_hinge_mm": [
+        -0.029999999242136255,
+        -4.604104523968401,
+        10.5
+      ]
+    }
+  ],
+  "scope": "Offline geometry evidence only. Report total margin = clear opening minus measured case breadth along the opening direction; half this only for centered targets. Width is not proof of cut, insertion, full surrounding anatomy clearance, Unity behavior, or clinical validity."
+}

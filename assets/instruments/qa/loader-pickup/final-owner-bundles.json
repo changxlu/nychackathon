@@ -1,0 +1,34 @@
+{
+  "actions": {
+    "file": "owner-bundles/action-handoff.zip",
+    "sha256": "029cb7cba26c007c28fcf78ed4dfe08ef7c6d36814647fcff054059bad62b394",
+    "bytes": 2490248,
+    "members": 170,
+    "inner_hash_entries_verified": 169,
+    "scope": "reference archive only, never a materialization source for superseding an integrated sidecar"
+  },
+  "blades": {
+    "file": "owner-bundles/scissors_147_verified_pickup.zip",
+    "sha256": "75feae35edf5876c445fecdadcda7ef5e2f2b029e37c1870f889ff73b7c2c6df",
+    "bytes": 479477,
+    "members": 46,
+    "inner_hash_entries_verified": 45,
+    "scope": "reference archive only, never a materialization source for superseding an integrated sidecar"
+  },
+  "specs-overlay": {
+    "file": "owner-bundles/loader-spec-overlay.zip",
+    "sha256": "52e3c108b8a119bc6bd13b2429b8dac8672f590bd561020651d8f883f6dea4de",
+    "bytes": 113480,
+    "members": 9,
+    "inner_hash_entries_verified": 0,
+    "scope": "reference archive only, never a materialization source for superseding an integrated sidecar"
+  },
+  "specs-tests": {
+    "file": "owner-bundles/loader-verification.zip",
+    "sha256": "19433bcd2ca9a0ccd78a46152aecb8379a1cd8d16a32b24ee8ed2d7f2e98701e",
+    "bytes": 93991,
+    "members": 33,
+    "inner_hash_entries_verified": 0,
+    "scope": "reference archive only, never a materialization source for superseding an integrated sidecar"
+  }
+}

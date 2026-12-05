@@ -1,0 +1,96 @@
+{
+  "acceptance_pin": "e21b5d95a5b56d4ba3bc5237fa20c300ad6312ea",
+  "case_001_centerlines_sha256": "129b58b118dd46869a7ce8fc4344215f12e442052ebae3de174d856fb96801ae",
+  "case_004_centerlines_sha256": "22709c6a748491c0a2eb875fd04d60d6eadafe4e36ec58110b42d36bca45beed",
+  "frozen_exposure": "Original fat entirely absent; rest of manifest retained. No full-envelope intervals with intact fat. These are separate static case and probe tests, not dynamic or clinical results.",
+  "shared_seed_exactly_verified_on_all_four": true,
+  "guarded_physical_clip_cases": 3,
+  "target_results": {
+    "case_001/cystic_artery": {
+      "file_clip_cut_clip_arcs_mm_seed_not_automatically_publishable": [
+        10.729354717117843,
+        13.722300028646302,
+        16.71524534017476
+      ],
+      "geometric_scissors_crossings_left_right_mm": [
+        2.419078682725335,
+        2.318124428449917
+      ],
+      "conservative_opposite_tube_clearance_during_closure_mm": 4.161384438558767,
+      "stock_scissors_probe_to_intended_capsules_gap_mm": 1.6991210750125205,
+      "scissors_geometric_fixture": true,
+      "physical_two_clips_and_cut_after_all_guards": true,
+      "stock_gameplay_scissors_activation_at_fixture": false,
+      "margin_guarded_interval_minus_required_4p8_mm": 5.9435624922276595,
+      "guarded_accepted_clip_cut_clip_authored_arcs_mm": [
+        10.729354717117843,
+        13.722300028646302,
+        16.71524534017476
+      ]
+    },
+    "case_001/cystic_duct": {
+      "file_clip_cut_clip_arcs_mm_seed_not_automatically_publishable": [
+        6.836414144678871,
+        9.250357186551737,
+        11.664300228424603
+      ],
+      "geometric_scissors_crossings_left_right_mm": [
+        3.8891454030658568,
+        3.856436227205344
+      ],
+      "conservative_opposite_tube_clearance_during_closure_mm": 1.6273259656108134,
+      "stock_scissors_probe_to_intended_capsules_gap_mm": 1.0272306396119948,
+      "scissors_geometric_fixture": true,
+      "physical_two_clips_and_cut_after_all_guards": true,
+      "stock_gameplay_scissors_activation_at_fixture": false,
+      "margin_guarded_interval_minus_required_4p8_mm": 3.31154433498293,
+      "guarded_accepted_clip_cut_clip_authored_arcs_mm": [
+        6.836414144678871,
+        9.250357186551737,
+        11.664300228424603
+      ]
+    },
+    "case_004/cystic_artery": {
+      "file_clip_cut_clip_arcs_mm_seed_not_automatically_publishable": [
+        6.501894282716883,
+        9.350408408328112,
+        12.198922533939342
+      ],
+      "geometric_scissors_crossings_left_right_mm": [
+        2.4678998672570356,
+        2.2720432599284233
+      ],
+      "conservative_opposite_tube_clearance_during_closure_mm": 1.8639969203086928,
+      "stock_scissors_probe_to_intended_capsules_gap_mm": 1.6979288509777284,
+      "scissors_geometric_fixture": true,
+      "physical_two_clips_and_cut_after_all_guards": true,
+      "stock_gameplay_scissors_activation_at_fixture": false,
+      "margin_guarded_interval_minus_required_4p8_mm": 4.788113004889844,
+      "guarded_accepted_clip_cut_clip_authored_arcs_mm": [
+        6.501894282716883,
+        9.350408408328112,
+        12.198922533939342
+      ]
+    },
+    "case_004/cystic_duct": {
+      "file_clip_cut_clip_arcs_mm_seed_not_automatically_publishable": [
+        5.96470339441024,
+        8.12863534251698,
+        10.292567290623719
+      ],
+      "geometric_scissors_crossings_left_right_mm": [
+        3.8926502710694426,
+        3.8139089096704515
+      ],
+      "conservative_opposite_tube_clearance_during_closure_mm": 3.220426791654246,
+      "stock_scissors_probe_to_intended_capsules_gap_mm": 1.1775781418146734,
+      "scissors_geometric_fixture": true,
+      "physical_two_clips_and_cut_after_all_guards": false,
+      "stock_gameplay_scissors_activation_at_fixture": false,
+      "margin_guarded_interval_minus_required_4p8_mm": -2.003909198580528,
+      "guarded_accepted_clip_cut_clip_authored_arcs_mm": null
+    }
+  },
+  "blades": "e85a309d77d75a406223fb6481c1ceccbb28ce7fefa5cd199ee2ab12c73357ac",
+  "actions": "291474dca943f1bf79d7a338d8880ea1a478fdf62e8c27b24c17979a266c421e"
+}

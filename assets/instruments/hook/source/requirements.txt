@@ -1,0 +1,8 @@
+# Tested CPython 3.13.5; no downloaded model or data dependencies.
+numpy==2.5.5
+scipy==1.18.1
+trimesh==5.2.2
+shapely==2.2.0
+rtree==1.4.1
+python-fcl==0.7.0.11
+pillow==13.0.0

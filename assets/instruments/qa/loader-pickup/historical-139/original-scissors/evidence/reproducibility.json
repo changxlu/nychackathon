@@ -1,0 +1,129 @@
+{
+  "schema_version": 1,
+  "clean_scratch_directories": true,
+  "independently_downloaded_pinned_blob": true,
+  "procedure": "Fresh empty model/evidence/companion paths; copied only scripts; fresh immutable raw ZIP retrieval with checks; exported the full, LOD, proxy and regenerated/compared numerical evidence, mandatory sidecars and official Khronos. Optional graphics and historical local-baseline receipt not part of this equality test.",
+  "byte_identical_outputs": 20,
+  "outputs": [
+    {
+      "relative_path": "models/scissors.glb",
+      "sha256": "f862a747ae9c7b9088bdabc75c95bc7f2d3b3e8f38e4eb8e4832119ad7f0270f",
+      "bytes": 151012,
+      "equal": true
+    },
+    {
+      "relative_path": "models/scissors_lod.glb",
+      "sha256": "430acce59dd99e6daf6a0a13dde8230a7ea5096be84a09291c721a2f71907d31",
+      "bytes": 92432,
+      "equal": true
+    },
+    {
+      "relative_path": "companion/proxy_reference.glb",
+      "sha256": "fdd1f62d65ed0c1877b85cf6f424b32c8bb27eff9fb37b0a5cd99f7913ed35ee",
+      "bytes": 82388,
+      "equal": true
+    },
+    {
+      "relative_path": "blade-interface.json",
+      "sha256": "f5977b9ec15c04e31cf91ce73bad040d85e9e04faa51d8b1ce89f8b4ad6bbc2d",
+      "bytes": 10107,
+      "equal": true
+    },
+    {
+      "relative_path": "companion/proxy_spec.json",
+      "sha256": "92ee22b79599891a6c90d1bdd737e09a9f9d445b635f790d36f97a96a51680ff",
+      "bytes": 26082,
+      "equal": true
+    },
+    {
+      "relative_path": "companion/scissors_contact_reference.json",
+      "sha256": "4a72e19e6933d1a19e74cef62a41c6285ed99fb8e7a0c5f03385c533fa6d7071",
+      "bytes": 28083,
+      "equal": true
+    },
+    {
+      "relative_path": "frames.json",
+      "sha256": "c6c82ccaf3b793cbd14daa436e6eb2752604c8296af91e1b17b64169ec6603b1",
+      "bytes": 949,
+      "equal": true
+    },
+    {
+      "relative_path": "physics_profile.json",
+      "sha256": "5052a8aa516bbb7676815e11d2712dd108a3e510d01954b53879db2f4cc91593",
+      "bytes": 5189,
+      "equal": true
+    },
+    {
+      "relative_path": "companion/frames.json",
+      "sha256": "c6c82ccaf3b793cbd14daa436e6eb2752604c8296af91e1b17b64169ec6603b1",
+      "bytes": 949,
+      "equal": true
+    },
+    {
+      "relative_path": "companion/physics_profile.json",
+      "sha256": "5052a8aa516bbb7676815e11d2712dd108a3e510d01954b53879db2f4cc91593",
+      "bytes": 5189,
+      "equal": true
+    },
+    {
+      "relative_path": "companion/scissors_frames.json",
+      "sha256": "fd777650d6baf7d6aaf354f3040c6a3e6fde151b3122715ff5685f86deb14484",
+      "bytes": 4772,
+      "equal": true
+    },
+    {
+      "relative_path": "companion/geometry/pose_gaps.csv",
+      "sha256": "5be7f5176bdd9c72d66ec83dd985461d46f46ae39ff1048c6eb8800a52746844",
+      "bytes": 46893,
+      "equal": true
+    },
+    {
+      "relative_path": "companion/collision-qa/closing_sweep.csv",
+      "sha256": "fd454418ce01918b74e5f2248059a51a965b4499ae2716623f96761fcd819215",
+      "bytes": 200816,
+      "equal": true
+    },
+    {
+      "relative_path": "companion/collision-qa/geometry_validation.json",
+      "sha256": "7b2852292f919fb360f7ca4f7add046500e2c33ad70dac2712da7f16dfd923a0",
+      "bytes": 11946,
+      "equal": true
+    },
+    {
+      "relative_path": "companion/collision-qa/transform_checks.json",
+      "sha256": "98b676c7c719e89e69919e0725f133a100f854516dd3f350fa985f9517bba488",
+      "bytes": 4564,
+      "equal": true
+    },
+    {
+      "relative_path": "companion/collision-qa/khronos_proxy_reference.json",
+      "sha256": "791271a45f3e991a41910f49d965ebab426aa81d3cf49d4a7cc898362d2e0892",
+      "bytes": 839,
+      "equal": true
+    },
+    {
+      "relative_path": "companion/collision-qa/khronos_scissors.json",
+      "sha256": "bdd239976aa8f48c31f7bfc9520620bbeb408e974b50170a3b1c250efbee6a4f",
+      "bytes": 833,
+      "equal": true
+    },
+    {
+      "relative_path": "companion/collision-qa/khronos_scissors_lod.json",
+      "sha256": "27e0f2ce41909d9e22f44f95a59dd94b175390593f091fa1623036e285cb9bb0",
+      "bytes": 836,
+      "equal": true
+    },
+    {
+      "relative_path": "evidence/khronos.json",
+      "sha256": "c6f773e8fa5b28cc5d38d183fba574b1f4f642fc860a2d2a9729ee2a99a949d4",
+      "bytes": 1018,
+      "equal": true
+    },
+    {
+      "relative_path": "evidence/silhouette-results.json",
+      "sha256": "1ce7548848b1921f1f7e7be05de30d816c2460e43f54b4481390c32cfa04f9af",
+      "bytes": 14820,
+      "equal": true
+    }
+  ]
+}

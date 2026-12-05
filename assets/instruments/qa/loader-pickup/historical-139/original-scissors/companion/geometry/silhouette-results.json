@@ -1,0 +1,661 @@
+{
+  "schema_version": 1,
+  "full_sha256": "f862a747ae9c7b9088bdabc75c95bc7f2d3b3e8f38e4eb8e4832119ad7f0270f",
+  "lod_sha256": "430acce59dd99e6daf6a0a13dde8230a7ea5096be84a09291c721a2f71907d31",
+  "projection": "Orthographic in millimetres. Exact-position-weld each triangle solid; rotate, positive-fill its projected winding with Manifold/Clipper, union all five world-posed visual parts; include interior hole boundaries. See per-view directions and U/V basis. Different poses use identical camera directions.",
+  "metric": "Both directed boundary distances; all segment endpoints plus uniform samples <= 0.040 mm apart on every exterior and hole. Nearest point to any opposing continuous boundary segment via STRtree. 1-Lipschitz nearest-set distance gives per-view upper bound = max samples + 0.020 mm on snapped polygon boundaries. 1e-7 mm XY grid (~7.1e-8 mm vertex half-diagonal); no claim of all-view, material, shading or runtime error.",
+  "outline_sample_pitch_mm": 0.04,
+  "coordinate_snap_grid_mm": 1e-07,
+  "acceptance_projected_bound_mm": 1.0,
+  "full_to_lod_blade_geometry_mm": 0.0,
+  "shaft_hinge_node_origins_delta_mm": 0.0,
+  "per_view": [
+    {
+      "jaw": 0,
+      "view": "side_X",
+      "camera_normal_root_xyz": [
+        1,
+        0,
+        0
+      ],
+      "basis_columns": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0
+        ],
+        [
+          1.0,
+          0.0
+        ]
+      ],
+      "full_to_lod_sample_mm": 0.41013956350702546,
+      "lod_to_full_sample_mm": 0.4074260780028966,
+      "max_observed_mm": 0.41013956350702546,
+      "conservative_sampled_view_bound_mm": 0.4301395635070255,
+      "full_witness_uv_mm": [
+        -45.7033105,
+        -47.0999293
+      ],
+      "lod_witness_uv_mm": [
+        -45.29999245384615,
+        -47.01732661692308
+      ]
+    },
+    {
+      "jaw": 0,
+      "view": "top_Y",
+      "camera_normal_root_xyz": [
+        0,
+        1,
+        0
+      ],
+      "basis_columns": [
+        [
+          0.0,
+          -1.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0
+        ]
+      ],
+      "full_to_lod_sample_mm": 0.31105898715405855,
+      "lod_to_full_sample_mm": 0.28502857071544774,
+      "max_observed_mm": 0.31105898715405855,
+      "conservative_sampled_view_bound_mm": 0.33105898715405857,
+      "full_witness_uv_mm": [
+        -21.2626904,
+        -7.7456301
+      ],
+      "lod_witness_uv_mm": [
+        -21.118345720833336,
+        -7.4658409500000005
+      ]
+    },
+    {
+      "jaw": 0,
+      "view": "end_Z",
+      "camera_normal_root_xyz": [
+        0,
+        0,
+        1
+      ],
+      "basis_columns": [
+        [
+          1.0,
+          -0.0
+        ],
+        [
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          -0.0
+        ]
+      ],
+      "full_to_lod_sample_mm": 0.38306537113605227,
+      "lod_to_full_sample_mm": 0.3739023153793473,
+      "max_observed_mm": 0.38306537113605227,
+      "conservative_sampled_view_bound_mm": 0.4030653711360523,
+      "full_witness_uv_mm": [
+        3.4564568,
+        -37.7827013
+      ],
+      "lod_witness_uv_mm": [
+        3.8299336784313724,
+        -37.95193423202614
+      ]
+    },
+    {
+      "jaw": 0,
+      "view": "oblique_111",
+      "camera_normal_root_xyz": [
+        1,
+        1,
+        1
+      ],
+      "basis_columns": [
+        [
+          -0.40824829046386313,
+          -0.7071067811865476
+        ],
+        [
+          -0.40824829046386313,
+          0.7071067811865476
+        ],
+        [
+          0.8164965809277258,
+          0.0
+        ]
+      ],
+      "full_to_lod_sample_mm": 0.5231425968539034,
+      "lod_to_full_sample_mm": 0.5152195939758526,
+      "max_observed_mm": 0.5231425968539034,
+      "conservative_sampled_view_bound_mm": 0.5431425968539034,
+      "full_witness_uv_mm": [
+        -56.0538855,
+        -11.2609438
+      ],
+      "lod_witness_uv_mm": [
+        -55.65264318161765,
+        -10.924826011029412
+      ]
+    },
+    {
+      "jaw": 0,
+      "view": "oblique_m112",
+      "camera_normal_root_xyz": [
+        -1,
+        1,
+        2
+      ],
+      "basis_columns": [
+        [
+          0.5773502691896258,
+          0.7071067811865476
+        ],
+        [
+          -0.5773502691896258,
+          0.7071067811865476
+        ],
+        [
+          0.5773502691896254,
+          -0.0
+        ]
+      ],
+      "full_to_lod_sample_mm": 0.4114495574371527,
+      "lod_to_full_sample_mm": 0.41040043723391256,
+      "max_observed_mm": 0.4114495574371527,
+      "conservative_sampled_view_bound_mm": 0.43144955743715274,
+      "full_witness_uv_mm": [
+        15.1766497,
+        -36.7529911
+      ],
+      "lod_witness_uv_mm": [
+        14.888155136842105,
+        -37.048398161403505
+      ]
+    },
+    {
+      "jaw": 0,
+      "view": "oblique_21m1",
+      "camera_normal_root_xyz": [
+        2,
+        1,
+        -1
+      ],
+      "basis_columns": [
+        [
+          0.3651483716701109,
+          -0.447213595499958
+        ],
+        [
+          0.18257418583505544,
+          0.894427190999916
+        ],
+        [
+          0.9128709291752768,
+          0.0
+        ]
+      ],
+      "full_to_lod_sample_mm": 0.4052167135155088,
+      "lod_to_full_sample_mm": 0.4031455242881221,
+      "max_observed_mm": 0.4052167135155088,
+      "conservative_sampled_view_bound_mm": 0.4252167135155088,
+      "full_witness_uv_mm": [
+        -34.6753147,
+        -51.882391
+      ],
+      "lod_witness_uv_mm": [
+        -34.80440766666667,
+        -51.495966800000005
+      ]
+    },
+    {
+      "jaw": 0.5,
+      "view": "side_X",
+      "camera_normal_root_xyz": [
+        1,
+        0,
+        0
+      ],
+      "basis_columns": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0
+        ],
+        [
+          1.0,
+          0.0
+        ]
+      ],
+      "full_to_lod_sample_mm": 0.41013956350702546,
+      "lod_to_full_sample_mm": 0.4074260780028966,
+      "max_observed_mm": 0.41013956350702546,
+      "conservative_sampled_view_bound_mm": 0.4301395635070255,
+      "full_witness_uv_mm": [
+        -45.7033105,
+        -47.0999293
+      ],
+      "lod_witness_uv_mm": [
+        -45.29999245384615,
+        -47.01732661692308
+      ]
+    },
+    {
+      "jaw": 0.5,
+      "view": "top_Y",
+      "camera_normal_root_xyz": [
+        0,
+        1,
+        0
+      ],
+      "basis_columns": [
+        [
+          0.0,
+          -1.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0
+        ]
+      ],
+      "full_to_lod_sample_mm": 0.31105898715405855,
+      "lod_to_full_sample_mm": 0.28502857071544774,
+      "max_observed_mm": 0.31105898715405855,
+      "conservative_sampled_view_bound_mm": 0.33105898715405857,
+      "full_witness_uv_mm": [
+        -21.2626904,
+        -7.7456301
+      ],
+      "lod_witness_uv_mm": [
+        -21.118345720833336,
+        -7.4658409500000005
+      ]
+    },
+    {
+      "jaw": 0.5,
+      "view": "end_Z",
+      "camera_normal_root_xyz": [
+        0,
+        0,
+        1
+      ],
+      "basis_columns": [
+        [
+          1.0,
+          -0.0
+        ],
+        [
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          -0.0
+        ]
+      ],
+      "full_to_lod_sample_mm": 0.38306537113605227,
+      "lod_to_full_sample_mm": 0.3739023153793473,
+      "max_observed_mm": 0.38306537113605227,
+      "conservative_sampled_view_bound_mm": 0.4030653711360523,
+      "full_witness_uv_mm": [
+        3.4564568,
+        -37.7827013
+      ],
+      "lod_witness_uv_mm": [
+        3.8299336784313724,
+        -37.95193423202614
+      ]
+    },
+    {
+      "jaw": 0.5,
+      "view": "oblique_111",
+      "camera_normal_root_xyz": [
+        1,
+        1,
+        1
+      ],
+      "basis_columns": [
+        [
+          -0.40824829046386313,
+          -0.7071067811865476
+        ],
+        [
+          -0.40824829046386313,
+          0.7071067811865476
+        ],
+        [
+          0.8164965809277258,
+          0.0
+        ]
+      ],
+      "full_to_lod_sample_mm": 0.5231425968539034,
+      "lod_to_full_sample_mm": 0.5152195939758526,
+      "max_observed_mm": 0.5231425968539034,
+      "conservative_sampled_view_bound_mm": 0.5431425968539034,
+      "full_witness_uv_mm": [
+        -56.0538855,
+        -11.2609438
+      ],
+      "lod_witness_uv_mm": [
+        -55.65264318161765,
+        -10.924826011029412
+      ]
+    },
+    {
+      "jaw": 0.5,
+      "view": "oblique_m112",
+      "camera_normal_root_xyz": [
+        -1,
+        1,
+        2
+      ],
+      "basis_columns": [
+        [
+          0.5773502691896258,
+          0.7071067811865476
+        ],
+        [
+          -0.5773502691896258,
+          0.7071067811865476
+        ],
+        [
+          0.5773502691896254,
+          -0.0
+        ]
+      ],
+      "full_to_lod_sample_mm": 0.4114495574371527,
+      "lod_to_full_sample_mm": 0.41040043723391256,
+      "max_observed_mm": 0.4114495574371527,
+      "conservative_sampled_view_bound_mm": 0.43144955743715274,
+      "full_witness_uv_mm": [
+        15.1766497,
+        -36.7529911
+      ],
+      "lod_witness_uv_mm": [
+        14.888155136842105,
+        -37.048398161403505
+      ]
+    },
+    {
+      "jaw": 0.5,
+      "view": "oblique_21m1",
+      "camera_normal_root_xyz": [
+        2,
+        1,
+        -1
+      ],
+      "basis_columns": [
+        [
+          0.3651483716701109,
+          -0.447213595499958
+        ],
+        [
+          0.18257418583505544,
+          0.894427190999916
+        ],
+        [
+          0.9128709291752768,
+          0.0
+        ]
+      ],
+      "full_to_lod_sample_mm": 0.4052167135155088,
+      "lod_to_full_sample_mm": 0.4031455242881221,
+      "max_observed_mm": 0.4052167135155088,
+      "conservative_sampled_view_bound_mm": 0.4252167135155088,
+      "full_witness_uv_mm": [
+        -34.6753147,
+        -51.882391
+      ],
+      "lod_witness_uv_mm": [
+        -34.80440766666667,
+        -51.495966800000005
+      ]
+    },
+    {
+      "jaw": 1,
+      "view": "side_X",
+      "camera_normal_root_xyz": [
+        1,
+        0,
+        0
+      ],
+      "basis_columns": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0
+        ],
+        [
+          1.0,
+          0.0
+        ]
+      ],
+      "full_to_lod_sample_mm": 0.41013956350702546,
+      "lod_to_full_sample_mm": 0.4074260780028966,
+      "max_observed_mm": 0.41013956350702546,
+      "conservative_sampled_view_bound_mm": 0.4301395635070255,
+      "full_witness_uv_mm": [
+        -45.7033105,
+        -47.0999293
+      ],
+      "lod_witness_uv_mm": [
+        -45.29999245384615,
+        -47.01732661692308
+      ]
+    },
+    {
+      "jaw": 1,
+      "view": "top_Y",
+      "camera_normal_root_xyz": [
+        0,
+        1,
+        0
+      ],
+      "basis_columns": [
+        [
+          0.0,
+          -1.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0
+        ]
+      ],
+      "full_to_lod_sample_mm": 0.31105898715405855,
+      "lod_to_full_sample_mm": 0.28502857071544774,
+      "max_observed_mm": 0.31105898715405855,
+      "conservative_sampled_view_bound_mm": 0.33105898715405857,
+      "full_witness_uv_mm": [
+        -21.2626904,
+        -7.7456301
+      ],
+      "lod_witness_uv_mm": [
+        -21.118345720833336,
+        -7.4658409500000005
+      ]
+    },
+    {
+      "jaw": 1,
+      "view": "end_Z",
+      "camera_normal_root_xyz": [
+        0,
+        0,
+        1
+      ],
+      "basis_columns": [
+        [
+          1.0,
+          -0.0
+        ],
+        [
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          -0.0
+        ]
+      ],
+      "full_to_lod_sample_mm": 0.38306537113605227,
+      "lod_to_full_sample_mm": 0.3739023153793473,
+      "max_observed_mm": 0.38306537113605227,
+      "conservative_sampled_view_bound_mm": 0.4030653711360523,
+      "full_witness_uv_mm": [
+        3.4564568,
+        -37.7827013
+      ],
+      "lod_witness_uv_mm": [
+        3.8299336784313724,
+        -37.95193423202614
+      ]
+    },
+    {
+      "jaw": 1,
+      "view": "oblique_111",
+      "camera_normal_root_xyz": [
+        1,
+        1,
+        1
+      ],
+      "basis_columns": [
+        [
+          -0.40824829046386313,
+          -0.7071067811865476
+        ],
+        [
+          -0.40824829046386313,
+          0.7071067811865476
+        ],
+        [
+          0.8164965809277258,
+          0.0
+        ]
+      ],
+      "full_to_lod_sample_mm": 0.5231425968539034,
+      "lod_to_full_sample_mm": 0.5152195939758526,
+      "max_observed_mm": 0.5231425968539034,
+      "conservative_sampled_view_bound_mm": 0.5431425968539034,
+      "full_witness_uv_mm": [
+        -56.0538855,
+        -11.2609438
+      ],
+      "lod_witness_uv_mm": [
+        -55.65264318161765,
+        -10.924826011029412
+      ]
+    },
+    {
+      "jaw": 1,
+      "view": "oblique_m112",
+      "camera_normal_root_xyz": [
+        -1,
+        1,
+        2
+      ],
+      "basis_columns": [
+        [
+          0.5773502691896258,
+          0.7071067811865476
+        ],
+        [
+          -0.5773502691896258,
+          0.7071067811865476
+        ],
+        [
+          0.5773502691896254,
+          -0.0
+        ]
+      ],
+      "full_to_lod_sample_mm": 0.4114495574371527,
+      "lod_to_full_sample_mm": 0.41040043723391256,
+      "max_observed_mm": 0.4114495574371527,
+      "conservative_sampled_view_bound_mm": 0.43144955743715274,
+      "full_witness_uv_mm": [
+        15.1766497,
+        -36.7529911
+      ],
+      "lod_witness_uv_mm": [
+        14.888155136842105,
+        -37.048398161403505
+      ]
+    },
+    {
+      "jaw": 1,
+      "view": "oblique_21m1",
+      "camera_normal_root_xyz": [
+        2,
+        1,
+        -1
+      ],
+      "basis_columns": [
+        [
+          0.3651483716701109,
+          -0.447213595499958
+        ],
+        [
+          0.18257418583505544,
+          0.894427190999916
+        ],
+        [
+          0.9128709291752768,
+          0.0
+        ]
+      ],
+      "full_to_lod_sample_mm": 0.4052167135155088,
+      "lod_to_full_sample_mm": 0.4031455242881221,
+      "max_observed_mm": 0.4052167135155088,
+      "conservative_sampled_view_bound_mm": 0.4252167135155088,
+      "full_witness_uv_mm": [
+        -34.6753147,
+        -51.882391
+      ],
+      "lod_witness_uv_mm": [
+        -34.80440766666667,
+        -51.495966800000005
+      ]
+    }
+  ],
+  "per_pose": [
+    {
+      "jaw": 0,
+      "max_observed_mm": 0.5231425968539034,
+      "max_bound_mm": 0.5431425968539034
+    },
+    {
+      "jaw": 0.5,
+      "max_observed_mm": 0.5231425968539034,
+      "max_bound_mm": 0.5431425968539034
+    },
+    {
+      "jaw": 1,
+      "max_observed_mm": 0.5231425968539034,
+      "max_bound_mm": 0.5431425968539034
+    }
+  ]
+}

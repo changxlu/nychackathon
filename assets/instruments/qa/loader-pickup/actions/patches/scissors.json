@@ -1,0 +1,76 @@
+{
+  "accepted_base_frames_sha256": [
+    "10889fa484fd5637e83dd156f0b3abd735ac56363624e980e8e88f81d6faf0c2",
+    "7f8f9af515c09eaf47adfdbc4311b2496e9cc54315b281b679882fbe45c8af5c"
+  ],
+  "canonical_repo_path": "assets/instruments/scissors/frames.json",
+  "canonical_source_url": "https://github.com/changxlu/nychackathon/blob/b27de44ca0d016393e5ab42699399162446a753b/assets/instruments/scissors/frames.json",
+  "ops": [
+    {
+      "op": "test",
+      "path": "/model",
+      "value": "scissors"
+    },
+    {
+      "op": "test",
+      "path": "/schema_version",
+      "value": 1
+    },
+    {
+      "op": "test",
+      "path": "/asset_sha256",
+      "value": "cb07db253de5092560ab8da08990a166f0a64d0ca382c1f09224e939a725f6c1"
+    },
+    {
+      "op": "add",
+      "path": "/action_geometry",
+      "value": {
+        "audience": "@B-William, @A-devin; offline simulation recommendations. Additive sidecar only; not tool.json or a change to stock behavior.",
+        "cutting_reference": {
+          "action_role": "Keep blades/ additive cutting_frames, finite blade-local segments, and moving datum bindings. Do not infer a cut from the virtual fixed tip. This patch provides shaft facts, not an alternative scissors solution.",
+          "existing_left": "scissors_root/scissors_jaw_left/scissors_cutting_point",
+          "existing_right": "scissors_root/scissors_jaw_right/scissors_opposing_edge_point",
+          "fixed_virtual_tip": "scissors_closed_tip_ref",
+          "measured_root_closed_mm": [
+            0.12,
+            -0.6454535604429669,
+            342.5
+          ]
+        },
+        "full_visual_source_sha256": "cb07db253de5092560ab8da08990a166f0a64d0ca382c1f09224e939a725f6c1",
+        "physical_shaft": {
+          "class_field": "ShaftLengthAdultM",
+          "class_length_mm": 360,
+          "class_point_delta_mm": -34.4999885559082,
+          "comparison": "inside sourced adult family interval, not at 360 mm class point; 450 mm is separate bariatric variant",
+          "diameter_across_x_mm": 4.999999888241291,
+          "diameter_delta_mm": -1.1175870895385742e-07,
+          "entire_shaft_named_node_max_x_span_mm_not_used": 4.999999888241291,
+          "family_310_to_370_low_high_margins_mm": [
+            15.500011444091797,
+            44.4999885559082
+          ],
+          "gltf_root_z_mm": [
+            0.0,
+            325.5000114440918
+          ],
+          "length_mm": 325.5000114440918,
+          "node": "scissors_shaft",
+          "nominal_diameter_mm": 5,
+          "side_triangles": 116
+        },
+        "schema_version": 1,
+        "source_frames_url": "https://github.com/changxlu/nychackathon/blob/b27de44ca0d016393e5ab42699399162446a753b/assets/instruments/scissors/frames.json",
+        "space": "right-handed glTF root; mm unless explicitly named _m; root +Z distal"
+      }
+    }
+  ],
+  "primary_visual_source_local": "/home/adam/workspace/loader-pickup/actions/inputs/models/scissors.glb",
+  "primary_visual_source_relative": "inputs/models/scissors.glb",
+  "primary_visual_source_repo": "assets/instruments/scissors/scissors.glb",
+  "schema": "loader-pickup/add-only-sidecar-envelope/1",
+  "tool": "scissors",
+  "verified_visual_sha256": [
+    "cb07db253de5092560ab8da08990a166f0a64d0ca382c1f09224e939a725f6c1"
+  ]
+}

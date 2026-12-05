@@ -1,0 +1,60 @@
+{
+  "active_lands_count": 2,
+  "both_blades_same_posed_geometry_101_poses": true,
+  "count_source_reports": 21,
+  "exact_duplicate_blade_streams_per_jaw": [
+    "POSITION",
+    "NORMAL",
+    "indices"
+  ],
+  "full_sha256": "f862a747ae9c7b9088bdabc75c95bc7f2d3b3e8f38e4eb8e4832119ad7f0270f",
+  "lod_sha256": "430acce59dd99e6daf6a0a13dde8230a7ea5096be84a09291c721a2f71907d31",
+  "max_gap_table_disagreement_mm": 4.999503033786823e-10,
+  "negative_and_positive_land_witnesses": 96,
+  "parented_passive_solids": 41,
+  "pose_gap_rows_rechecked": 606,
+  "pose_max_over_six_projected_directions": [
+    {
+      "jaw": 0,
+      "max_bound_mm": 0.5431425968539034,
+      "max_observed_mm": 0.5231425968539034
+    },
+    {
+      "jaw": 0.5,
+      "max_bound_mm": 0.5431425968539034,
+      "max_observed_mm": 0.5231425968539034
+    },
+    {
+      "jaw": 1,
+      "max_bound_mm": 0.5431425968539034,
+      "max_observed_mm": 0.5231425968539034
+    }
+  ],
+  "precision": "Both directed boundary distances; all segment endpoints plus uniform samples <= 0.040 mm apart on every exterior and hole. Nearest point to any opposing continuous boundary segment via STRtree. 1-Lipschitz nearest-set distance gives per-view upper bound = max samples + 0.020 mm on snapped polygon boundaries. 1e-7 mm XY grid (~7.1e-8 mm vertex half-diagonal); no claim of all-view, material, shading or runtime error.",
+  "proof": "assets/instruments/scissors/companion/geometry/silhouette-results.json",
+  "proxy_sha256": "fdd1f62d65ed0c1877b85cf6f424b32c8bb27eff9fb37b0a5cd99f7913ed35ee",
+  "query_only_labels": 4,
+  "signed_off_source_replays_byte_identical": {
+    "blade-interface.json": "f5977b9ec15c04e31cf91ce73bad040d85e9e04faa51d8b1ce89f8b4ad6bbc2d",
+    "companion/collision-qa/closing_sweep.csv": "fd454418ce01918b74e5f2248059a51a965b4499ae2716623f96761fcd819215",
+    "companion/collision-qa/geometry_validation.json": "7b2852292f919fb360f7ca4f7add046500e2c33ad70dac2712da7f16dfd923a0",
+    "companion/collision-qa/khronos_proxy_reference.json": "791271a45f3e991a41910f49d965ebab426aa81d3cf49d4a7cc898362d2e0892",
+    "companion/collision-qa/khronos_scissors.json": "bdd239976aa8f48c31f7bfc9520620bbeb408e974b50170a3b1c250efbee6a4f",
+    "companion/collision-qa/khronos_scissors_lod.json": "27e0f2ce41909d9e22f44f95a59dd94b175390593f091fa1623036e285cb9bb0",
+    "companion/collision-qa/label_witnesses.json": "e55cb3b8187b7d44dd0a513c6d0763a36cdb6b579ce62aec30219d1604d39ea1",
+    "companion/collision-qa/transform_checks.json": "98b676c7c719e89e69919e0725f133a100f854516dd3f350fa985f9517bba488",
+    "companion/frames.json": "c6c82ccaf3b793cbd14daa436e6eb2752604c8296af91e1b17b64169ec6603b1",
+    "companion/geometry/pose_gaps.csv": "5be7f5176bdd9c72d66ec83dd985461d46f46ae39ff1048c6eb8800a52746844",
+    "companion/physics_profile.json": "5052a8aa516bbb7676815e11d2712dd108a3e510d01954b53879db2f4cc91593",
+    "companion/proxy_reference.glb": "fdd1f62d65ed0c1877b85cf6f424b32c8bb27eff9fb37b0a5cd99f7913ed35ee",
+    "companion/proxy_spec.json": "92ee22b79599891a6c90d1bdd737e09a9f9d445b635f790d36f97a96a51680ff",
+    "companion/scissors_contact_reference.json": "4a72e19e6933d1a19e74cef62a41c6285ed99fb8e7a0c5f03385c533fa6d7071",
+    "companion/scissors_frames.json": "fd777650d6baf7d6aaf354f3040c6a3e6fde151b3122715ff5685f86deb14484",
+    "evidence/khronos.json": "c6f773e8fa5b28cc5d38d183fba574b1f4f642fc860a2d2a9729ee2a99a949d4",
+    "evidence/silhouette-results.json": "1ce7548848b1921f1f7e7be05de30d816c2460e43f54b4481390c32cfa04f9af",
+    "frames.json": "c6c82ccaf3b793cbd14daa436e6eb2752604c8296af91e1b17b64169ec6603b1",
+    "models/scissors.glb": "f862a747ae9c7b9088bdabc75c95bc7f2d3b3e8f38e4eb8e4832119ad7f0270f",
+    "models/scissors_lod.glb": "430acce59dd99e6daf6a0a13dde8230a7ea5096be84a09291c721a2f71907d31",
+    "physics_profile.json": "5052a8aa516bbb7676815e11d2712dd108a3e510d01954b53879db2f4cc91593"
+  }
+}

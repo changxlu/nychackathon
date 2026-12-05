@@ -1,0 +1,2671 @@
+{
+  "case_001": {
+    "cystic_artery": {
+      "authored_arc_length_mm": 20.094081264655284,
+      "authored_conditional_fat_removed_static_full_envelope_intervals_mm": [
+        [
+          7.350518792637319,
+          20.094081264655284
+        ]
+      ],
+      "authored_initial_with_fat_static_full_envelope_intervals_mm": [],
+      "axial_lower_bound_procedure": "Conservative entire ring/swept capsule clearance from every other manifest structure surface, plus plate; closed solids signed, open sheets unsigned. Certify whole \u22640.040 mm bins using distance(midpoint) \u2212 half-bin > actual per-ring enclosing radius (centerline rounding included). Boundaries inset; this is not camera visibility, a license to include embedded endpoints, or clip/jaw approach clearance.",
+      "capture": {
+        "authored_open_mouth_minus_tube_mm": 3.09999980032444,
+        "authored_whole_disk_capacity_minus_tube_mm": 2.1819961319604477,
+        "balanced_example_root_z_mm": 342.1252460536455,
+        "formed_mouth_minus_uncompressed_tube_mm": -0.8069403097033501,
+        "formed_rigid_fit": false,
+        "nominal_diameter_mm": 2.5,
+        "open_radial_clearance_at_balanced_z_mm": 0.6421359939926541,
+        "stock_draft_cube_1mm_longitudinal_budget": {
+          "arc_width_mm": 12.743562472017963,
+          "cut_clearance_center_each_side_mm": 1,
+          "design_center_spacing_mm": 4.0,
+          "end_allowance_beyond_clip_outer_edges_defined": false,
+          "footprint_each_mm": 1,
+          "interval_margin_mm": 7.743562472017963,
+          "minimum_contiguous_interval_mm": 5.0,
+          "visual_kerf_half_mm": 1.5
+        },
+        "stock_draft_cube_compared": "1 mm along tube, visual only; has no real aperture or tissue deformation test.",
+        "stock_titanium_5mm_3p6_aperture_minus_tube_mm": 1.1,
+        "stock_titanium_aperture_screen": "nominal mouth size passes; no stock profile to verify seated fit"
+      },
+      "compiled_centerline_max_difference_to_independent_fit_mm": 1.3724478616248387e-05,
+      "conservative_actual_surface_enclosing_radius_mm": 1.250640937938673,
+      "covered_mm_by_single_patch_on_author_line": [
+        [
+          [
+            0.0,
+            12.037104241017232
+          ]
+        ],
+        [
+          [
+            3.999408458268272,
+            16.080829278555186
+          ]
+        ],
+        [
+          [
+            8.055091135035937,
+            20.094081264655284
+          ]
+        ]
+      ],
+      "covered_mm_by_single_patch_on_fitted": [
+        [
+          [
+            0.04880334340166659,
+            12.114411258390316
+          ]
+        ],
+        [
+          [
+            4.082165536418097,
+            16.148318254423423
+          ]
+        ],
+        [
+          [
+            8.128134128258548,
+            20.181996816044023
+          ]
+        ]
+      ],
+      "draft_all_session_patch_states": {
+        "000": {
+          "draft_stock_fit_uncovered_mm": [
+            [
+              0,
+              20.23886003832113
+            ]
+          ],
+          "full_envelope_on_authored_after_file_fat_removed_and_outside_live_spheres_mm": [
+            [
+              7.350518792637319,
+              20.094081264655284
+            ]
+          ],
+          "same_world_patch_spheres_on_authored_line_uncovered_mm": [
+            [
+              0,
+              20.094081264655284
+            ]
+          ]
+        },
+        "001": {
+          "draft_stock_fit_uncovered_mm": [
+            [
+              0,
+              8.128134128258548
+            ],
+            [
+              20.181996816044023,
+              20.23886003832113
+            ]
+          ],
+          "full_envelope_on_authored_after_file_fat_removed_and_outside_live_spheres_mm": [
+            [
+              7.350518792637319,
+              8.055091135035937
+            ]
+          ],
+          "same_world_patch_spheres_on_authored_line_uncovered_mm": [
+            [
+              0,
+              8.055091135035937
+            ]
+          ]
+        },
+        "010": {
+          "draft_stock_fit_uncovered_mm": [
+            [
+              0,
+              4.082165536418097
+            ],
+            [
+              16.148318254423423,
+              20.23886003832113
+            ]
+          ],
+          "full_envelope_on_authored_after_file_fat_removed_and_outside_live_spheres_mm": [
+            [
+              16.080829278555186,
+              20.094081264655284
+            ]
+          ],
+          "same_world_patch_spheres_on_authored_line_uncovered_mm": [
+            [
+              0,
+              3.999408458268272
+            ],
+            [
+              16.080829278555186,
+              20.094081264655284
+            ]
+          ]
+        },
+        "011": {
+          "draft_stock_fit_uncovered_mm": [
+            [
+              0,
+              4.082165536418097
+            ],
+            [
+              20.181996816044023,
+              20.23886003832113
+            ]
+          ],
+          "full_envelope_on_authored_after_file_fat_removed_and_outside_live_spheres_mm": [],
+          "same_world_patch_spheres_on_authored_line_uncovered_mm": [
+            [
+              0,
+              3.999408458268272
+            ]
+          ]
+        },
+        "100": {
+          "draft_stock_fit_uncovered_mm": [
+            [
+              0,
+              0.04880334340166659
+            ],
+            [
+              12.114411258390316,
+              20.23886003832113
+            ]
+          ],
+          "full_envelope_on_authored_after_file_fat_removed_and_outside_live_spheres_mm": [
+            [
+              12.037104241017232,
+              20.094081264655284
+            ]
+          ],
+          "same_world_patch_spheres_on_authored_line_uncovered_mm": [
+            [
+              12.037104241017232,
+              20.094081264655284
+            ]
+          ]
+        },
+        "101": {
+          "draft_stock_fit_uncovered_mm": [
+            [
+              0,
+              0.04880334340166659
+            ],
+            [
+              20.181996816044023,
+              20.23886003832113
+            ]
+          ],
+          "full_envelope_on_authored_after_file_fat_removed_and_outside_live_spheres_mm": [],
+          "same_world_patch_spheres_on_authored_line_uncovered_mm": []
+        },
+        "110": {
+          "draft_stock_fit_uncovered_mm": [
+            [
+              0,
+              0.04880334340166659
+            ],
+            [
+              16.148318254423423,
+              20.23886003832113
+            ]
+          ],
+          "full_envelope_on_authored_after_file_fat_removed_and_outside_live_spheres_mm": [
+            [
+              16.080829278555186,
+              20.094081264655284
+            ]
+          ],
+          "same_world_patch_spheres_on_authored_line_uncovered_mm": [
+            [
+              16.080829278555186,
+              20.094081264655284
+            ]
+          ]
+        },
+        "111": {
+          "draft_stock_fit_uncovered_mm": [
+            [
+              0,
+              0.04880334340166659
+            ],
+            [
+              20.181996816044023,
+              20.23886003832113
+            ]
+          ],
+          "full_envelope_on_authored_after_file_fat_removed_and_outside_live_spheres_mm": [],
+          "same_world_patch_spheres_on_authored_line_uncovered_mm": []
+        }
+      },
+      "draft_fit_nearest_line_mean_radius_mm": 1.2419137616591465,
+      "draft_fitted_arc_length_mm": 20.23886003832113,
+      "draft_mask_order": "live mask bits in 0.30 / 0.50 / 0.70 order. Closed sphere boundary counts as covered; printed uncovered intervals exclude shared covered endpoints. 000 is only this local predicate; it does not itself establish CVS or a full tube surface view.",
+      "draft_patch_centers_case_gltf_mm": [
+        [
+          -6.986227465367106,
+          14.905320921552542,
+          20.06886344414272
+        ],
+        [
+          -9.039686879929915,
+          18.294018195130658,
+          20.830146842029347
+        ],
+        [
+          -11.926510963232843,
+          21.085837904792143,
+          21.243570846570357
+        ]
+      ],
+      "draft_patch_centers_stock_arcs_mm": [
+        6.071658011496338,
+        10.119430019160564,
+        14.16720202682479
+      ],
+      "example_conditional": {
+        "case_xyz_authored_gltf_mm": [
+          [
+            -9.45994029327677,
+            18.824917384696107,
+            20.931937908338373
+          ],
+          [
+            -11.614240665653853,
+            20.8748128540509,
+            21.229711232287915
+          ],
+          [
+            -14.080530990440462,
+            22.56037869524208,
+            21.349897462299023
+          ]
+        ],
+        "center_to_cut_score_margin_mm_each": 1.9929453115284579,
+        "centerline_projection_distance_mm": [
+          0.02735524769967469,
+          0.02970262087694588,
+          0.01088423194103059
+        ],
+        "clip_1_cut_clip_2_arc_mm": [
+          10.729354717117843,
+          13.722300028646302,
+          16.71524534017476
+        ],
+        "draft_fitted_center_to_cut_margins_after_1mm": [
+          1.9876373416781021,
+          1.990923823384442
+        ],
+        "draft_fitted_clip_center_spacing_mm": 5.978561165062544,
+        "draft_fitted_retained_margins_mm": [
+          1.087637351782952,
+          1.090923833489292
+        ],
+        "interval_mm": [
+          7.350518792637319,
+          20.094081264655284
+        ],
+        "margin_above_4_mm": 1.9858906230569158,
+        "outer_end_free_mm_each": 2.9788359345853728,
+        "projected_draft_fitted_arcs_mm": [
+          10.80359373678563,
+          13.791231078463731,
+          16.782154901848173
+        ],
+        "retained_edge_to_kerf_mm_each": 1.0929453216333078,
+        "spacing_mm": 5.985890623056916
+      },
+      "geometry_only_entire_line_upper_bound_slack_mm": 15.294081284864983,
+      "intact_fat_inside_centerline_certified_mm": [
+        [
+          3.2358262076283855,
+          20.094081264655284
+        ]
+      ],
+      "intact_fat_outside_centerline_certified_mm": [
+        [
+          0.0,
+          3.1958777359292694
+        ]
+      ],
+      "longest_conditional_physical_budget": {
+        "arc_width_mm": 12.743562472017963,
+        "cut_clearance_center_each_side_mm": 1,
+        "design_center_spacing_mm": 4.0,
+        "end_allowance_beyond_clip_outer_edges_defined": false,
+        "footprint_each_mm": 0.7999999797903001,
+        "interval_margin_mm": 7.943562492227663,
+        "minimum_contiguous_interval_mm": 4.7999999797903,
+        "visual_kerf_half_mm": 1.5
+      },
+      "mesh_max_center_offset_from_file_mm": 0.0007257671611983666,
+      "mesh_raw_ring_diameter_min_max_mm": [
+        2.499997620420003,
+        2.50000246479326
+      ],
+      "open_surface_ids_treated_as_sheets": [
+        "colon",
+        "cystic_plate"
+      ],
+      "per_obstacle_full_envelope_outside_mm": {
+        "colon": [
+          [
+            0.0,
+            20.094081264655284
+          ]
+        ],
+        "common_bile_duct": [
+          [
+            0.0,
+            20.094081264655284
+          ]
+        ],
+        "cystic_duct": [
+          [
+            0.0,
+            20.094081264655284
+          ]
+        ],
+        "cystic_plate": [
+          [
+            0.0,
+            20.094081264655284
+          ]
+        ],
+        "duodenum": [
+          [
+            0.0,
+            20.094081264655284
+          ]
+        ],
+        "gallbladder": [
+          [
+            7.350518792637319,
+            20.094081264655284
+          ]
+        ],
+        "hepatocystic_fat": [
+          [
+            0.0,
+            1.8775781698584457
+          ]
+        ],
+        "liver": [
+          [
+            0.0,
+            20.094081264655284
+          ]
+        ],
+        "pancreas": [
+          [
+            0.0,
+            20.094081264655284
+          ]
+        ],
+        "portal_vein_and_splenic_vein": [
+          [
+            0.0,
+            20.094081264655284
+          ]
+        ],
+        "stomach": [
+          [
+            0.0,
+            20.094081264655284
+          ]
+        ]
+      },
+      "physical_mesh_pair": {
+        "clips": [
+          {
+            "R_case_from_tool_columns": [
+              [
+                -0.6674009713372637,
+                0.7340153809057698,
+                0.1256875652235918
+              ],
+              [
+                -0.29671499996275885,
+                -0.4169031444304252,
+                0.8591577136714331
+              ],
+              [
+                0.6830345176161869,
+                0.5361093067255798,
+                0.49603493726454523
+              ]
+            ],
+            "arc_mm": 10.729354717117843,
+            "center_file_case_mm": [
+              -9.45994029327677,
+              18.824917384696107,
+              20.931937908338373
+            ],
+            "formed_rigid_intersection_mm3": 0.43996087210781076,
+            "min_adjacent_closed_wall_clearance_both_poses_mm_capped_at_8": 0.41975996924549763,
+            "open_clearance_to_actual_target_mm": 0.6501112313238728,
+            "open_sheet_clearance_lower_bounds_mm": {
+              "colon": 30.704237580857782,
+              "cystic_plate": 0.14925034231393663
+            },
+            "roll_deg_about_local_tangent": -30,
+            "translation_case_from_root_mm": [
+              -243.1432926958478,
+              -164.5916110904422,
+              -148.7741370544988
+            ],
+            "tube_center_in_tool_root_mm": [
+              0,
+              0,
+              342.1252460536455
+            ]
+          },
+          {
+            "R_case_from_tool_columns": [
+              [
+                -0.8653349172899503,
+                0.5010423679127073,
+                0.012329901671228997
+              ],
+              [
+                -0.2412994733746683,
+                -0.43805089202685604,
+                0.8659595718875007
+              ],
+              [
+                0.4392835588408729,
+                0.7463698557356822,
+                0.49996199193658153
+              ]
+            ],
+            "arc_mm": 16.71524534017476,
+            "center_file_case_mm": [
+              -14.080530990440462,
+              22.56037869524208,
+              21.349897462299023
+            ],
+            "formed_rigid_intersection_mm3": 0.5083409365765212,
+            "min_adjacent_closed_wall_clearance_both_poses_mm_capped_at_8": 0.03791721699432191,
+            "open_clearance_to_actual_target_mm": 0.03287921392739465,
+            "open_sheet_clearance_lower_bounds_mm": {
+              "colon": 37.7128639506099,
+              "cystic_plate": 3.3292571331859904
+            },
+            "roll_deg_about_local_tangent": -30,
+            "translation_case_from_root_mm": [
+              -162.83094581003067,
+              -230.175749063497,
+              -147.94747822558762
+            ],
+            "tube_center_in_tool_root_mm": [
+              0,
+              0,
+              338.6204919940423
+            ]
+          }
+        ],
+        "min_pair_distance_over_endpoints_mm": 4.46711335398148,
+        "retained_actual_cut_mesh": {
+          "all_retained": true,
+          "centroid_gap_mm": 3,
+          "formed_vs_removed": [
+            {
+              "clearance_to_removed_triangles_lower_bound_mm": 0.6957502083961581,
+              "intersects_deleted_surface": false,
+              "removed_target_face_ids_that_touch_formed_clip": []
+            },
+            {
+              "clearance_to_removed_triangles_lower_bound_mm": 0.6677979732856356,
+              "intersects_deleted_surface": false,
+              "removed_target_face_ids_that_touch_formed_clip": []
+            }
+          ],
+          "method": "Exact slab clipping vs the canonical Formed=1 closed YZ-extrusion profile. For disjoint sets bound minimum 3D distance from below by adaptive triangle subdivision of signed distance. Disabled physics capsule may be wider; projected kerf and centroid-selected remeshing are different. This is an offline float64 replay, not Unity.",
+          "nearest_centroid_distance_to_filter_threshold_mm": 0.015058884828533792,
+          "removed_triangle_count": 84
+        },
+        "scope": "Only the actual clip solids, not applier/jaws/shaft. Open clip clears target; Formed interpenetrates the undeformed target as expected. For non-targets both endpoints tested; retained clip solid + subsequent open/formed solid also disjoint. Isolated w=0/1 only, no intermediate roll/path claim. No unmodeled end allowance.",
+        "status": "pair verified at the two endpoint morph poses (not an insertion or dynamic deployment)"
+      },
+      "playback_reference": {
+        "arc_step_mm": 0.1009752827369612,
+        "distal_limit_kind": "tube end \u2212 2 mm along arc",
+        "entire_circumference_exposure_impossible_by_GB_edge_witness_intervals_mm": [
+          [
+            0.0,
+            6.391755471858539
+          ]
+        ],
+        "existing_physical_pair_meets_script_and_actual_CBD_centerline_guards": true,
+        "file_target_points_match_replay": true,
+        "first_gallbladder_outside_sample_s0_mm": 6.058516964217673,
+        "guarded_physical_status": "verified static post-fat clip-pair endpoints; still conditional on CVS, pose, tissue deformation and actual path",
+        "longest_full_envelope_with_guards_budget": {
+          "arc_width_mm": 10.74356247201796,
+          "cut_clearance_center_each_side_mm": 1,
+          "design_center_spacing_mm": 4.0,
+          "end_allowance_beyond_clip_outer_edges_defined": false,
+          "footprint_each_mm": 0.7999999797903001,
+          "interval_margin_mm": 5.9435624922276595,
+          "minimum_contiguous_interval_mm": 4.7999999797903,
+          "visual_kerf_half_mm": 1.5
+        },
+        "ordered_3clip_file_note": "Replay matched all clip and cut records, including front-normal approach perpendicular to tangent; orientation is a scripted frame, not a gameplay angle threshold.",
+        "prev_good_bile_sample_mm": null,
+        "provenance": "8d395440d6b365c4296e0d8cda53d9e1fd1ba5e0; optional step_targets, not a gameplay gate; absent from main acceptance e21b5d9.",
+        "raw_distal_limit_mm": 18.09408126465528,
+        "simulated_two_clip_1d_window_margin_mm": 7.23556432064731,
+        "static_full_envelope_plus_script_keepaway_intervals_mm": [
+          [
+            7.350518792637319,
+            18.09408126465528
+          ]
+        ],
+        "stock_3clip_1cut_accepts_target_alone": true,
+        "stock_3clip_1cut_arcs_in_order_clip_cut_clip_clip_mm": [
+          8.078022618956897,
+          10.90533053559181,
+          13.833613734963686,
+          18.175550892653018
+        ],
+        "stock_adjacent_center_spacing_mm": [
+          5.755591116006789,
+          4.3419371576893315
+        ],
+        "stock_error": null,
+        "stock_resample_count": 200,
+        "three_clip_preflight_gap_mm": 4.332803148157539,
+        "three_clip_preflight_margin_to_4mm": 0.33280314815753886,
+        "two_clip_arc_example_within_script_window_only": {
+          "center_to_cut_score_margin_mm_each": 1.9044455400809133,
+          "clip_1_cut_clip_2_arc_mm": [
+            9.171853574355563,
+            12.076299114436477,
+            14.980744654517391
+          ],
+          "interval_mm": [
+            6.058516964217673,
+            18.09408126465528
+          ],
+          "margin_above_4_mm": 1.8088910801618265,
+          "outer_end_free_mm_each": 2.713336620242739,
+          "retained_edge_to_kerf_mm_each": 1.0044455501857632,
+          "spacing_mm": 5.8088910801618265
+        },
+        "upper_bound_margin_within_script_vs_4p8_mm": 6.902325813006442,
+        "upper_bound_unexcluded_in_script_interval_mm": [
+          [
+            6.391755471858539,
+            18.09408126465528
+          ]
+        ],
+        "usable_length_mm": 12.03556430043761,
+        "usable_scripted_zone_mm": [
+          6.058516964217673,
+          18.09408126465528
+        ]
+      },
+      "ring_count": 25,
+      "stock_host_at_physical_fixture": {
+        "basis": "Physical example poses; actual mounted canonical geometry paired with integration derivative closed reference. Host root tip aligns root Z=348.074072223; InstrumentBase.TipPosition is TransformPoint(ProbeCenter), and ClipApplier has 10 mm primitive JawLength/\u22120.3\u00d7jaw offset; thus stock effective tip/probe is root Z=345.074072223, radius 3 mm. Derived capsule overlap on eight fitted chords; does not resolve other colliders/disabled parts/retraction/intersection order, count caps, mixed-suture events, or a firing session. Reference cut assumed at specified fixture midpoint, not a scissors-host action.",
+        "center_spacing_margin_over_4mm": 1.928551059323457,
+        "clip_sites": [
+          {
+            "signed_probe_to_each_eight_capsule_chain_mm_negative_overlaps": {
+              "common_bile_duct": 8.906274785016766,
+              "cystic_artery": -1.2324632588617301,
+              "cystic_duct": 8.750931503122398
+            },
+            "source_center_case_mm": [
+              -7.445790233157766,
+              20.405810538002953,
+              22.39465871225815
+            ],
+            "stock_event_arc_minus_seated_clip_center_fitted_arc_mm": 0.09121864279183711,
+            "stock_event_arc_mm": 10.894812379577466,
+            "unique_target_tube_overlap": true
+          },
+          {
+            "signed_probe_to_each_eight_capsule_chain_mm_negative_overlaps": {
+              "common_bile_duct": 0.725045588579674,
+              "cystic_artery": 2.2782033874031837,
+              "cystic_duct": 13.162839200545804
+            },
+            "source_center_case_mm": [
+              -11.245579300198841,
+              27.37713643970784,
+              24.576442288691254
+            ],
+            "stock_event_arc_minus_seated_clip_center_fitted_arc_mm": 0.04120853705274996,
+            "stock_event_arc_mm": 16.823363438900923,
+            "unique_target_tube_overlap": false
+          }
+        ],
+        "cut_clearance_margins_beyond_1mm": [
+          1.896418698886265,
+          2.032132360437192
+        ],
+        "effective_tip_root_mm": [
+          0,
+          0,
+          345.074072223
+        ],
+        "not_equivalent_to": "clip ring placement or satisfying the chronological CVS/tube-ID scoring rules; no Unity run",
+        "probe_radius_mm": 3,
+        "score_center_spacing_mm": 5.928551059323457,
+        "two_unique_tube_overlaps_and_clip_cut_centers_pass_conditionally": false
+      }
+    },
+    "cystic_duct": {
+      "authored_arc_length_mm": 30.648051672074217,
+      "authored_conditional_fat_removed_static_full_envelope_intervals_mm": [
+        [
+          5.194585029165122,
+          13.306129343938352
+        ]
+      ],
+      "authored_initial_with_fat_static_full_envelope_intervals_mm": [],
+      "axial_lower_bound_procedure": "Conservative entire ring/swept capsule clearance from every other manifest structure surface, plus plate; closed solids signed, open sheets unsigned. Certify whole \u22640.040 mm bins using distance(midpoint) \u2212 half-bin > actual per-ring enclosing radius (centerline rounding included). Boundaries inset; this is not camera visibility, a license to include embedded endpoints, or clip/jaw approach clearance.",
+      "capture": {
+        "authored_open_mouth_minus_tube_mm": 1.59999980032444,
+        "authored_whole_disk_capacity_minus_tube_mm": 0.6819961319604477,
+        "balanced_example_root_z_mm": 343.8670605369756,
+        "formed_mouth_minus_uncompressed_tube_mm": -2.30694030970335,
+        "formed_rigid_fit": false,
+        "nominal_diameter_mm": 4.0,
+        "open_radial_clearance_at_balanced_z_mm": 0.20070362539945696,
+        "stock_draft_cube_1mm_longitudinal_budget": {
+          "arc_width_mm": 8.11154431477323,
+          "cut_clearance_center_each_side_mm": 1,
+          "design_center_spacing_mm": 4.0,
+          "end_allowance_beyond_clip_outer_edges_defined": false,
+          "footprint_each_mm": 1,
+          "interval_margin_mm": 3.11154431477323,
+          "minimum_contiguous_interval_mm": 5.0,
+          "visual_kerf_half_mm": 1.5
+        },
+        "stock_draft_cube_compared": "1 mm along tube, visual only; has no real aperture or tissue deformation test.",
+        "stock_titanium_5mm_3p6_aperture_minus_tube_mm": -0.3999999999999999,
+        "stock_titanium_aperture_screen": "too small for nominal rigid tube"
+      },
+      "compiled_centerline_max_difference_to_independent_fit_mm": 2.1290355841369938e-05,
+      "conservative_actual_surface_enclosing_radius_mm": 2.000665923565419,
+      "covered_mm_by_single_patch_on_author_line": [
+        [
+          [
+            2.9228718652734944,
+            15.073699498820972
+          ]
+        ],
+        [
+          [
+            9.174942974546695,
+            21.248875728366308
+          ]
+        ],
+        [
+          [
+            15.412628928087136,
+            27.438341601391265
+          ]
+        ]
+      ],
+      "covered_mm_by_single_patch_on_fitted": [
+        [
+          [
+            3.187457620425299,
+            15.326373778448268
+          ]
+        ],
+        [
+          [
+            9.437235228392918,
+            21.49021160347404
+          ]
+        ],
+        [
+          [
+            15.657372442046075,
+            27.677498965555166
+          ]
+        ]
+      ],
+      "draft_all_session_patch_states": {
+        "000": {
+          "draft_stock_fit_uncovered_mm": [
+            [
+              0,
+              30.95627480922306
+            ]
+          ],
+          "full_envelope_on_authored_after_file_fat_removed_and_outside_live_spheres_mm": [
+            [
+              5.194585029165122,
+              13.306129343938352
+            ]
+          ],
+          "same_world_patch_spheres_on_authored_line_uncovered_mm": [
+            [
+              0,
+              30.648051672074217
+            ]
+          ]
+        },
+        "001": {
+          "draft_stock_fit_uncovered_mm": [
+            [
+              0,
+              15.657372442046075
+            ],
+            [
+              27.677498965555166,
+              30.95627480922306
+            ]
+          ],
+          "full_envelope_on_authored_after_file_fat_removed_and_outside_live_spheres_mm": [
+            [
+              5.194585029165122,
+              13.306129343938352
+            ]
+          ],
+          "same_world_patch_spheres_on_authored_line_uncovered_mm": [
+            [
+              0,
+              15.412628928087136
+            ],
+            [
+              27.438341601391265,
+              30.648051672074217
+            ]
+          ]
+        },
+        "010": {
+          "draft_stock_fit_uncovered_mm": [
+            [
+              0,
+              9.437235228392918
+            ],
+            [
+              21.49021160347404,
+              30.95627480922306
+            ]
+          ],
+          "full_envelope_on_authored_after_file_fat_removed_and_outside_live_spheres_mm": [
+            [
+              5.194585029165122,
+              9.174942974546695
+            ]
+          ],
+          "same_world_patch_spheres_on_authored_line_uncovered_mm": [
+            [
+              0,
+              9.174942974546695
+            ],
+            [
+              21.248875728366308,
+              30.648051672074217
+            ]
+          ]
+        },
+        "011": {
+          "draft_stock_fit_uncovered_mm": [
+            [
+              0,
+              9.437235228392918
+            ],
+            [
+              27.677498965555166,
+              30.95627480922306
+            ]
+          ],
+          "full_envelope_on_authored_after_file_fat_removed_and_outside_live_spheres_mm": [
+            [
+              5.194585029165122,
+              9.174942974546695
+            ]
+          ],
+          "same_world_patch_spheres_on_authored_line_uncovered_mm": [
+            [
+              0,
+              9.174942974546695
+            ],
+            [
+              27.438341601391265,
+              30.648051672074217
+            ]
+          ]
+        },
+        "100": {
+          "draft_stock_fit_uncovered_mm": [
+            [
+              0,
+              3.187457620425299
+            ],
+            [
+              15.326373778448268,
+              30.95627480922306
+            ]
+          ],
+          "full_envelope_on_authored_after_file_fat_removed_and_outside_live_spheres_mm": [],
+          "same_world_patch_spheres_on_authored_line_uncovered_mm": [
+            [
+              0,
+              2.9228718652734944
+            ],
+            [
+              15.073699498820972,
+              30.648051672074217
+            ]
+          ]
+        },
+        "101": {
+          "draft_stock_fit_uncovered_mm": [
+            [
+              0,
+              3.187457620425299
+            ],
+            [
+              15.326373778448268,
+              15.657372442046075
+            ],
+            [
+              27.677498965555166,
+              30.95627480922306
+            ]
+          ],
+          "full_envelope_on_authored_after_file_fat_removed_and_outside_live_spheres_mm": [],
+          "same_world_patch_spheres_on_authored_line_uncovered_mm": [
+            [
+              0,
+              2.9228718652734944
+            ],
+            [
+              15.073699498820972,
+              15.412628928087136
+            ],
+            [
+              27.438341601391265,
+              30.648051672074217
+            ]
+          ]
+        },
+        "110": {
+          "draft_stock_fit_uncovered_mm": [
+            [
+              0,
+              3.187457620425299
+            ],
+            [
+              21.49021160347404,
+              30.95627480922306
+            ]
+          ],
+          "full_envelope_on_authored_after_file_fat_removed_and_outside_live_spheres_mm": [],
+          "same_world_patch_spheres_on_authored_line_uncovered_mm": [
+            [
+              0,
+              2.9228718652734944
+            ],
+            [
+              21.248875728366308,
+              30.648051672074217
+            ]
+          ]
+        },
+        "111": {
+          "draft_stock_fit_uncovered_mm": [
+            [
+              0,
+              3.187457620425299
+            ],
+            [
+              27.677498965555166,
+              30.95627480922306
+            ]
+          ],
+          "full_envelope_on_authored_after_file_fat_removed_and_outside_live_spheres_mm": [],
+          "same_world_patch_spheres_on_authored_line_uncovered_mm": [
+            [
+              0,
+              2.9228718652734944
+            ],
+            [
+              27.438341601391265,
+              30.648051672074217
+            ]
+          ]
+        }
+      },
+      "draft_fit_nearest_line_mean_radius_mm": 1.986487050120634,
+      "draft_fitted_arc_length_mm": 30.95627480922306,
+      "draft_mask_order": "live mask bits in 0.30 / 0.50 / 0.70 order. Closed sphere boundary counts as covered; printed uncovered intervals exclude shared covered endpoints. 000 is only this local predicate; it does not itself establish CVS or a full tube surface view.",
+      "draft_patch_centers_case_gltf_mm": [
+        [
+          -19.929968989367996,
+          11.438284185726898,
+          25.276268711281823
+        ],
+        [
+          -25.449855492692834,
+          14.147146015974446,
+          25.228452366579653
+        ],
+        [
+          -30.649115635443966,
+          16.612285771989054,
+          22.978105173241527
+        ]
+      ],
+      "draft_patch_centers_stock_arcs_mm": [
+        9.286882442766919,
+        15.47813740461153,
+        21.66939236645614
+      ],
+      "example_conditional": {
+        "case_xyz_authored_gltf_mm": [
+          [
+            -18.079559377962013,
+            10.505225704361301,
+            24.671657581318946
+          ],
+          [
+            -20.129862358115638,
+            11.541057690650284,
+            25.397444658321742
+          ],
+          [
+            -22.276170005940088,
+            12.604904219415898,
+            25.65089475271817
+          ]
+        ],
+        "center_to_cut_score_margin_mm_each": 1.4139430418728662,
+        "centerline_projection_distance_mm": [
+          0.003210784297168091,
+          0.09154152601820319,
+          0.11812635483945567
+        ],
+        "clip_1_cut_clip_2_arc_mm": [
+          6.836414144678871,
+          9.250357186551737,
+          11.664300228424603
+        ],
+        "draft_fitted_center_to_cut_margins_after_1mm": [
+          1.407038420044021,
+          1.400080897461672
+        ],
+        "draft_fitted_clip_center_spacing_mm": 4.807119317505693,
+        "draft_fitted_retained_margins_mm": [
+          0.5070384301488708,
+          0.500080907566522
+        ],
+        "interval_mm": [
+          5.194585029165122,
+          13.306129343938352
+        ],
+        "margin_above_4_mm": 0.8278860837457325,
+        "outer_end_free_mm_each": 1.2418291256185992,
+        "projected_draft_fitted_arcs_mm": [
+          7.11822084906891,
+          9.525259269112931,
+          11.925340166574603
+        ],
+        "retained_edge_to_kerf_mm_each": 0.5139430519777162,
+        "spacing_mm": 4.8278860837457325
+      },
+      "geometry_only_entire_line_upper_bound_slack_mm": 25.848051692283917,
+      "intact_fat_inside_centerline_certified_mm": [
+        [
+          0.0,
+          30.648051672074217
+        ]
+      ],
+      "intact_fat_outside_centerline_certified_mm": [],
+      "longest_conditional_physical_budget": {
+        "arc_width_mm": 8.11154431477323,
+        "cut_clearance_center_each_side_mm": 1,
+        "design_center_spacing_mm": 4.0,
+        "end_allowance_beyond_clip_outer_edges_defined": false,
+        "footprint_each_mm": 0.7999999797903001,
+        "interval_margin_mm": 3.31154433498293,
+        "minimum_contiguous_interval_mm": 4.7999999797903,
+        "visual_kerf_half_mm": 1.5
+      },
+      "mesh_max_center_offset_from_file_mm": 0.0006839484942356761,
+      "mesh_raw_ring_diameter_min_max_mm": [
+        3.999997238958404,
+        4.000003548660793
+      ],
+      "open_surface_ids_treated_as_sheets": [
+        "colon",
+        "cystic_plate"
+      ],
+      "per_obstacle_full_envelope_outside_mm": {
+        "colon": [
+          [
+            0.0,
+            30.648051672074217
+          ]
+        ],
+        "common_bile_duct": [
+          [
+            0.0,
+            24.254716251563302
+          ]
+        ],
+        "cystic_artery": [
+          [
+            0.0,
+            30.648051672074217
+          ]
+        ],
+        "cystic_plate": [
+          [
+            0.0,
+            30.648051672074217
+          ]
+        ],
+        "duodenum": [
+          [
+            0.0,
+            13.306129343938352
+          ],
+          [
+            26.85200876614586,
+            30.648051672074217
+          ]
+        ],
+        "gallbladder": [
+          [
+            5.194585029165122,
+            30.648051672074217
+          ]
+        ],
+        "hepatocystic_fat": [],
+        "liver": [
+          [
+            0.0,
+            30.648051672074217
+          ]
+        ],
+        "pancreas": [
+          [
+            0.0,
+            30.648051672074217
+          ]
+        ],
+        "portal_vein_and_splenic_vein": [
+          [
+            0.0,
+            30.648051672074217
+          ]
+        ],
+        "stomach": [
+          [
+            0.0,
+            30.648051672074217
+          ]
+        ]
+      },
+      "physical_mesh_pair": {
+        "clips": [
+          {
+            "R_case_from_tool_columns": [
+              [
+                -0.8299288304512913,
+                0.4221437303679564,
+                0.36470920922946004
+              ],
+              [
+                0.5551676711324594,
+                0.6892329495559218,
+                0.4655607352170129
+              ],
+              [
+                -0.05483605853007034,
+                0.588857038811179,
+                -0.8063748474049872
+              ]
+            ],
+            "arc_mm": 6.836414144678871,
+            "center_file_case_mm": [
+              -18.079559377962013,
+              10.505225704361301,
+              24.671657581318946
+            ],
+            "formed_rigid_intersection_mm3": 0.7522348153125106,
+            "min_adjacent_closed_wall_clearance_both_poses_mm_capped_at_8": 0.7622146154900167,
+            "open_clearance_to_actual_target_mm": 0.20212737762772487,
+            "open_sheet_clearance_lower_bounds_mm": {
+              "colon": 26.453290332011186,
+              "cystic_plate": 5.675888679129636
+            },
+            "roll_deg_about_local_tangent": 60,
+            "translation_case_from_root_mm": [
+              0.7767548802068234,
+              -191.9833133081466,
+              301.95740604942415
+            ],
+            "tube_center_in_tool_root_mm": [
+              0,
+              0,
+              343.8670605369756
+            ]
+          },
+          {
+            "R_case_from_tool_columns": [
+              [
+                -0.897164912989376,
+                0.44118315824323,
+                0.021272982472946986
+              ],
+              [
+                0.1329892372665872,
+                0.31573920234356556,
+                -0.9394799725777555
+              ],
+              [
+                -0.42119945592559427,
+                -0.8400393901395208,
+                -0.34194274570753125
+              ]
+            ],
+            "arc_mm": 11.664300228424603,
+            "center_file_case_mm": [
+              -22.276170005940088,
+              12.604904219415898,
+              25.65089475271817
+            ],
+            "formed_rigid_intersection_mm3": 0.7300074878687463,
+            "min_adjacent_closed_wall_clearance_both_poses_mm_capped_at_8": 0.3024305794919459,
+            "open_clearance_to_actual_target_mm": 0.3825115847101572,
+            "open_sheet_clearance_lower_bounds_mm": {
+              "colon": 31.23290015300612,
+              "cystic_plate": 8.103825299379098
+            },
+            "roll_deg_about_local_tangent": 160,
+            "translation_case_from_root_mm": [
+              122.9870984013792,
+              302.31768918586727,
+              143.58010893105615
+            ],
+            "tube_center_in_tool_root_mm": [
+              0,
+              0,
+              344.8800001132488
+            ]
+          }
+        ],
+        "min_pair_distance_over_endpoints_mm": 2.646494772329162,
+        "retained_actual_cut_mesh": {
+          "all_retained": true,
+          "centroid_gap_mm": 3,
+          "formed_vs_removed": [
+            {
+              "clearance_to_removed_triangles_lower_bound_mm": 0.04612217935745033,
+              "intersects_deleted_surface": false,
+              "removed_target_face_ids_that_touch_formed_clip": []
+            },
+            {
+              "clearance_to_removed_triangles_lower_bound_mm": 0.04468051712669713,
+              "intersects_deleted_surface": false,
+              "removed_target_face_ids_that_touch_formed_clip": []
+            }
+          ],
+          "method": "Exact slab clipping vs the canonical Formed=1 closed YZ-extrusion profile. For disjoint sets bound minimum 3D distance from below by adaptive triangle subdivision of signed distance. Disabled physics capsule may be wider; projected kerf and centroid-selected remeshing are different. This is an offline float64 replay, not Unity.",
+          "nearest_centroid_distance_to_filter_threshold_mm": 0.058940706897719686,
+          "removed_triangle_count": 72
+        },
+        "scope": "Only the actual clip solids, not applier/jaws/shaft. Open clip clears target; Formed interpenetrates the undeformed target as expected. For non-targets both endpoints tested; retained clip solid + subsequent open/formed solid also disjoint. Isolated w=0/1 only, no intermediate roll/path claim. No unmodeled end allowance.",
+        "status": "pair verified at the two endpoint morph poses (not an insertion or dynamic deployment)"
+      },
+      "playback_reference": {
+        "arc_step_mm": 0.15401030990992065,
+        "distal_limit_kind": "first centerline sample AFTER exit whose Euclidean distance to nearest CBD sample vertex minus its 3 mm radius is <4 mm; note this endpoint is itself failing, not the exact safe boundary",
+        "entire_circumference_exposure_impossible_by_GB_edge_witness_intervals_mm": [
+          [
+            0.0,
+            3.596251174037392
+          ]
+        ],
+        "existing_physical_pair_meets_script_and_actual_CBD_centerline_guards": true,
+        "file_target_points_match_replay": true,
+        "first_gallbladder_outside_sample_s0_mm": 3.0802061981984132,
+        "full_ring_and_CBD_guard_upper_bound_intervals_mm": [
+          [
+            3.6162061981984133,
+            15.580206198198413
+          ]
+        ],
+        "guarded_physical_status": "verified static post-fat clip-pair endpoints; still conditional on CVS, pose, tissue deformation and actual path",
+        "guarded_upper_bound_proof_bin_max_mm": 0.002,
+        "longest_full_envelope_with_guards_budget": {
+          "arc_width_mm": 8.11154431477323,
+          "cut_clearance_center_each_side_mm": 1,
+          "design_center_spacing_mm": 4.0,
+          "end_allowance_beyond_clip_outer_edges_defined": false,
+          "footprint_each_mm": 0.7999999797903001,
+          "interval_margin_mm": 3.31154433498293,
+          "minimum_contiguous_interval_mm": 4.7999999797903,
+          "visual_kerf_half_mm": 1.5
+        },
+        "ordered_3clip_file_note": "Replay matched all clip and cut records, including front-normal approach perpendicular to tangent; orientation is a scripted frame, not a gameplay angle threshold.",
+        "prev_good_bile_sample_mm": 21.561443387388895,
+        "proved_GB_tube_edge_inside_intervals": [
+          [
+            3.0802061981984132,
+            3.6162061981984133
+          ]
+        ],
+        "proved_cbd_centerline_inside_4mm_intervals": [],
+        "provenance": "8d395440d6b365c4296e0d8cda53d9e1fd1ba5e0; optional step_targets, not a gameplay gate; absent from main acceptance e21b5d9.",
+        "raw_distal_limit_mm": 21.715453697298816,
+        "rigorous_guarded_upper_bound_margin_mm": 7.1640000202096985,
+        "simulated_two_clip_1d_window_margin_mm": 7.7000000202097,
+        "static_full_envelope_plus_script_keepaway_intervals_mm": [
+          [
+            5.194585029165122,
+            13.306129343938352
+          ]
+        ],
+        "stock_3clip_1cut_accepts_target_alone": true,
+        "stock_3clip_1cut_arcs_in_order_clip_cut_clip_clip_mm": [
+          5.082340227027382,
+          8.162546425225795,
+          11.088742313514288,
+          15.70905161081191
+        ],
+        "stock_adjacent_center_spacing_mm": [
+          6.006402086486906,
+          4.620309297297622
+        ],
+        "stock_error": null,
+        "stock_resample_count": 200,
+        "three_clip_preflight_gap_mm": 4.5,
+        "three_clip_preflight_margin_to_4mm": 0.5,
+        "two_clip_arc_example_within_script_window_only": {
+          "center_to_cut_score_margin_mm_each": 1.9625000025262125,
+          "clip_1_cut_clip_2_arc_mm": [
+            6.3677061956722,
+            9.330206198198413,
+            12.292706200724625
+          ],
+          "interval_mm": [
+            3.0802061981984132,
+            15.580206198198413
+          ],
+          "margin_above_4_mm": 1.925000005052425,
+          "outer_end_free_mm_each": 2.887500007578637,
+          "retained_edge_to_kerf_mm_each": 1.0625000126310624,
+          "spacing_mm": 5.925000005052425
+        },
+        "upper_bound_margin_within_script_vs_4p8_mm": 7.18395504437072,
+        "upper_bound_unexcluded_in_script_interval_mm": [
+          [
+            3.596251174037392,
+            15.580206198198413
+          ]
+        ],
+        "usable_length_mm": 12.5,
+        "usable_scripted_zone_mm": [
+          3.0802061981984132,
+          15.580206198198413
+        ]
+      },
+      "ring_count": 25,
+      "stock_host_at_physical_fixture": {
+        "basis": "Physical example poses; actual mounted canonical geometry paired with integration derivative closed reference. Host root tip aligns root Z=348.074072223; InstrumentBase.TipPosition is TransformPoint(ProbeCenter), and ClipApplier has 10 mm primitive JawLength/\u22120.3\u00d7jaw offset; thus stock effective tip/probe is root Z=345.074072223, radius 3 mm. Derived capsule overlap on eight fitted chords; does not resolve other colliders/disabled parts/retraction/intersection order, count caps, mixed-suture events, or a firing session. Reference cut assumed at specified fixture midpoint, not a scissors-host action.",
+        "center_spacing_margin_over_4mm": 0.8614048340964189,
+        "clip_sites": [
+          {
+            "signed_probe_to_each_eight_capsule_chain_mm_negative_overlaps": {
+              "common_bile_duct": 11.198622830272733,
+              "cystic_artery": 7.556232400879491,
+              "cystic_duct": -3.867258868683648
+            },
+            "source_center_case_mm": [
+              -18.145747141423325,
+              11.215983031604082,
+              23.698353717185
+            ],
+            "stock_event_arc_minus_seated_clip_center_fitted_arc_mm": -0.05563900011678058,
+            "stock_event_arc_mm": 7.06258184895213,
+            "unique_target_tube_overlap": true
+          },
+          {
+            "signed_probe_to_each_eight_capsule_chain_mm_negative_overlaps": {
+              "common_bile_duct": 8.659764474145657,
+              "cystic_artery": 9.235117989394075,
+              "cystic_duct": -4.78903220636076
+            },
+            "source_center_case_mm": [
+              -22.357913072977624,
+              12.441876002697427,
+              25.584533202644593
+            ],
+            "stock_event_arc_minus_seated_clip_center_fitted_arc_mm": -0.0013534835260546885,
+            "stock_event_arc_mm": 11.923986683048549,
+            "unique_target_tube_overlap": true
+          }
+        ],
+        "cut_clearance_margins_beyond_1mm": [
+          1.4626774201608015,
+          1.3987274139356174
+        ],
+        "effective_tip_root_mm": [
+          0,
+          0,
+          345.074072223
+        ],
+        "not_equivalent_to": "clip ring placement or satisfying the chronological CVS/tube-ID scoring rules; no Unity run",
+        "probe_radius_mm": 3,
+        "score_center_spacing_mm": 4.861404834096419,
+        "two_unique_tube_overlaps_and_clip_cut_centers_pass_conditionally": true
+      }
+    }
+  },
+  "case_004": {
+    "cystic_artery": {
+      "authored_arc_length_mm": 15.144464900668183,
+      "authored_conditional_fat_removed_static_full_envelope_intervals_mm": [
+        [
+          3.556351915988043,
+          15.144464900668183
+        ]
+      ],
+      "authored_initial_with_fat_static_full_envelope_intervals_mm": [],
+      "axial_lower_bound_procedure": "Conservative entire ring/swept capsule clearance from every other manifest structure surface, plus plate; closed solids signed, open sheets unsigned. Certify whole \u22640.040 mm bins using distance(midpoint) \u2212 half-bin > actual per-ring enclosing radius (centerline rounding included). Boundaries inset; this is not camera visibility, a license to include embedded endpoints, or clip/jaw approach clearance.",
+      "capture": {
+        "authored_open_mouth_minus_tube_mm": 3.09999980032444,
+        "authored_whole_disk_capacity_minus_tube_mm": 2.1819961319604477,
+        "balanced_example_root_z_mm": 342.1252460536455,
+        "formed_mouth_minus_uncompressed_tube_mm": -0.8069403097033501,
+        "formed_rigid_fit": false,
+        "nominal_diameter_mm": 2.5,
+        "open_radial_clearance_at_balanced_z_mm": 0.6421359939926541,
+        "stock_draft_cube_1mm_longitudinal_budget": {
+          "arc_width_mm": 11.58811298468014,
+          "cut_clearance_center_each_side_mm": 1,
+          "design_center_spacing_mm": 4.0,
+          "end_allowance_beyond_clip_outer_edges_defined": false,
+          "footprint_each_mm": 1,
+          "interval_margin_mm": 6.588112984680141,
+          "minimum_contiguous_interval_mm": 5.0,
+          "visual_kerf_half_mm": 1.5
+        },
+        "stock_draft_cube_compared": "1 mm along tube, visual only; has no real aperture or tissue deformation test.",
+        "stock_titanium_5mm_3p6_aperture_minus_tube_mm": 1.1,
+        "stock_titanium_aperture_screen": "nominal mouth size passes; no stock profile to verify seated fit"
+      },
+      "compiled_centerline_max_difference_to_independent_fit_mm": 6.0111455474710066e-05,
+      "conservative_actual_surface_enclosing_radius_mm": 1.2506845659258432,
+      "covered_mm_by_single_patch_on_author_line": [
+        [
+          [
+            0.0,
+            10.793493712795978
+          ]
+        ],
+        [
+          [
+            1.7582239524268921,
+            13.993085004245927
+          ]
+        ],
+        [
+          [
+            4.926458891337518,
+            15.144464900668183
+          ]
+        ]
+      ],
+      "covered_mm_by_single_patch_on_fitted": [
+        [
+          [
+            0.0,
+            10.97444653372526
+          ]
+        ],
+        [
+          [
+            1.815666934020885,
+            14.457902109787675
+          ]
+        ],
+        [
+          [
+            5.100644789966116,
+            16.07091626190786
+          ]
+        ]
+      ],
+      "draft_all_session_patch_states": {
+        "000": {
+          "draft_stock_fit_uncovered_mm": [
+            [
+              0,
+              16.07091626190786
+            ]
+          ],
+          "full_envelope_on_authored_after_file_fat_removed_and_outside_live_spheres_mm": [
+            [
+              3.556351915988043,
+              15.144464900668183
+            ]
+          ],
+          "same_world_patch_spheres_on_authored_line_uncovered_mm": [
+            [
+              0,
+              15.144464900668183
+            ]
+          ]
+        },
+        "001": {
+          "draft_stock_fit_uncovered_mm": [
+            [
+              0,
+              5.100644789966116
+            ]
+          ],
+          "full_envelope_on_authored_after_file_fat_removed_and_outside_live_spheres_mm": [
+            [
+              3.556351915988043,
+              4.926458891337518
+            ]
+          ],
+          "same_world_patch_spheres_on_authored_line_uncovered_mm": [
+            [
+              0,
+              4.926458891337518
+            ]
+          ]
+        },
+        "010": {
+          "draft_stock_fit_uncovered_mm": [
+            [
+              0,
+              1.815666934020885
+            ],
+            [
+              14.457902109787675,
+              16.07091626190786
+            ]
+          ],
+          "full_envelope_on_authored_after_file_fat_removed_and_outside_live_spheres_mm": [
+            [
+              13.993085004245927,
+              15.144464900668183
+            ]
+          ],
+          "same_world_patch_spheres_on_authored_line_uncovered_mm": [
+            [
+              0,
+              1.7582239524268921
+            ],
+            [
+              13.993085004245927,
+              15.144464900668183
+            ]
+          ]
+        },
+        "011": {
+          "draft_stock_fit_uncovered_mm": [
+            [
+              0,
+              1.815666934020885
+            ]
+          ],
+          "full_envelope_on_authored_after_file_fat_removed_and_outside_live_spheres_mm": [],
+          "same_world_patch_spheres_on_authored_line_uncovered_mm": [
+            [
+              0,
+              1.7582239524268921
+            ]
+          ]
+        },
+        "100": {
+          "draft_stock_fit_uncovered_mm": [
+            [
+              10.97444653372526,
+              16.07091626190786
+            ]
+          ],
+          "full_envelope_on_authored_after_file_fat_removed_and_outside_live_spheres_mm": [
+            [
+              10.793493712795978,
+              15.144464900668183
+            ]
+          ],
+          "same_world_patch_spheres_on_authored_line_uncovered_mm": [
+            [
+              10.793493712795978,
+              15.144464900668183
+            ]
+          ]
+        },
+        "101": {
+          "draft_stock_fit_uncovered_mm": [],
+          "full_envelope_on_authored_after_file_fat_removed_and_outside_live_spheres_mm": [],
+          "same_world_patch_spheres_on_authored_line_uncovered_mm": []
+        },
+        "110": {
+          "draft_stock_fit_uncovered_mm": [
+            [
+              14.457902109787675,
+              16.07091626190786
+            ]
+          ],
+          "full_envelope_on_authored_after_file_fat_removed_and_outside_live_spheres_mm": [
+            [
+              13.993085004245927,
+              15.144464900668183
+            ]
+          ],
+          "same_world_patch_spheres_on_authored_line_uncovered_mm": [
+            [
+              13.993085004245927,
+              15.144464900668183
+            ]
+          ]
+        },
+        "111": {
+          "draft_stock_fit_uncovered_mm": [],
+          "full_envelope_on_authored_after_file_fat_removed_and_outside_live_spheres_mm": [],
+          "same_world_patch_spheres_on_authored_line_uncovered_mm": []
+        }
+      },
+      "draft_fit_nearest_line_mean_radius_mm": 1.2214062035698021,
+      "draft_fitted_arc_length_mm": 16.07091626190786,
+      "draft_mask_order": "live mask bits in 0.30 / 0.50 / 0.70 order. Closed sphere boundary counts as covered; printed uncovered intervals exclude shared covered endpoints. 000 is only this local predicate; it does not itself establish CVS or a full tube surface view.",
+      "draft_patch_centers_case_gltf_mm": [
+        [
+          8.198713717200679,
+          35.702787535058874,
+          10.000824261908669
+        ],
+        [
+          7.676809961475512,
+          38.82467740577752,
+          9.687332651227823
+        ],
+        [
+          5.976525045518906,
+          41.50390158394221,
+          9.256050368929895
+        ]
+      ],
+      "draft_patch_centers_stock_arcs_mm": [
+        4.821274878572358,
+        8.03545813095393,
+        11.249641383335502
+      ],
+      "example_conditional": {
+        "case_xyz_authored_gltf_mm": [
+          [
+            8.066266967541017,
+            37.558103677830665,
+            9.836682280160016
+          ],
+          [
+            7.030971502136926,
+            40.17226731503534,
+            9.497742875534232
+          ],
+          [
+            5.1213503504281785,
+            42.223588664556345,
+            9.089394897021325
+          ]
+        ],
+        "center_to_cut_score_margin_mm_each": 1.84851412561123,
+        "centerline_projection_distance_mm": [
+          0.013140959981682581,
+          0.09231806430023748,
+          0.10872476724209852
+        ],
+        "clip_1_cut_clip_2_arc_mm": [
+          6.501894282716883,
+          9.350408408328112,
+          12.198922533939342
+        ],
+        "draft_fitted_center_to_cut_margins_after_1mm": [
+          1.8470301642848854,
+          1.8635897609126584
+        ],
+        "draft_fitted_clip_center_spacing_mm": 5.710619925197544,
+        "draft_fitted_retained_margins_mm": [
+          0.9470301743897354,
+          0.9635897710175083
+        ],
+        "interval_mm": [
+          3.556351915988043,
+          15.144464900668183
+        ],
+        "margin_above_4_mm": 1.6970282512224601,
+        "outer_end_free_mm_each": 2.54554237683369,
+        "projected_draft_fitted_arcs_mm": [
+          6.693691553088516,
+          9.540721717373401,
+          12.40431147828606
+        ],
+        "retained_edge_to_kerf_mm_each": 0.94851413571608,
+        "spacing_mm": 5.69702825122246
+      },
+      "geometry_only_entire_line_upper_bound_slack_mm": 10.344464920877883,
+      "intact_fat_inside_centerline_certified_mm": [
+        [
+          0.0,
+          15.144464900668183
+        ]
+      ],
+      "intact_fat_outside_centerline_certified_mm": [],
+      "longest_conditional_physical_budget": {
+        "arc_width_mm": 11.58811298468014,
+        "cut_clearance_center_each_side_mm": 1,
+        "design_center_spacing_mm": 4.0,
+        "end_allowance_beyond_clip_outer_edges_defined": false,
+        "footprint_each_mm": 0.7999999797903001,
+        "interval_margin_mm": 6.788113004889841,
+        "minimum_contiguous_interval_mm": 4.7999999797903,
+        "visual_kerf_half_mm": 1.5
+      },
+      "mesh_max_center_offset_from_file_mm": 0.0007785723096005056,
+      "mesh_raw_ring_diameter_min_max_mm": [
+        2.4999971995859567,
+        2.5000029722603765
+      ],
+      "open_surface_ids_treated_as_sheets": [
+        "cystic_plate"
+      ],
+      "per_obstacle_full_envelope_outside_mm": {
+        "colon": [
+          [
+            0.0,
+            15.144464900668183
+          ]
+        ],
+        "common_bile_duct": [
+          [
+            0.0,
+            15.144464900668183
+          ]
+        ],
+        "cystic_duct": [
+          [
+            0.0,
+            15.144464900668183
+          ]
+        ],
+        "cystic_plate": [
+          [
+            0.0,
+            15.144464900668183
+          ]
+        ],
+        "duodenum": [
+          [
+            0.0,
+            15.144464900668183
+          ]
+        ],
+        "gallbladder": [
+          [
+            3.556351915988043,
+            15.144464900668183
+          ]
+        ],
+        "hepatocystic_fat": [],
+        "liver": [
+          [
+            0.0,
+            15.144464900668183
+          ]
+        ],
+        "pancreas": [
+          [
+            0.0,
+            15.144464900668183
+          ]
+        ],
+        "portal_vein_and_splenic_vein": [
+          [
+            0.0,
+            15.144464900668183
+          ]
+        ],
+        "stomach": [
+          [
+            0.0,
+            15.144464900668183
+          ]
+        ]
+      },
+      "physical_mesh_pair": {
+        "clips": [
+          {
+            "R_case_from_tool_columns": [
+              [
+                -0.2106052054230254,
+                0.9721536282326754,
+                -0.10277534024643557
+              ],
+              [
+                0.977328981932294,
+                0.21172638256765686,
+                5.743864290847318e-17
+              ],
+              [
+                0.021760251007537975,
+                -0.100445318650794,
+                -0.9947045940565618
+              ]
+            ],
+            "arc_mm": 6.501894282716883,
+            "center_file_case_mm": [
+              8.066266967541017,
+              37.558103677830665,
+              9.836682280160016
+            ],
+            "formed_rigid_intersection_mm3": 0.4313935637438545,
+            "min_adjacent_closed_wall_clearance_both_poses_mm_capped_at_8": 0.41468849935548985,
+            "open_clearance_to_actual_target_mm": 0.6285072570928923,
+            "open_sheet_clearance_lower_bounds_mm": {
+              "cystic_plate": 0.048547293793472335
+            },
+            "roll_deg_about_local_tangent": 90,
+            "translation_case_from_root_mm": [
+              0.6215357373979993,
+              71.9229830361704,
+              350.1502362724528
+            ],
+            "tube_center_in_tool_root_mm": [
+              0,
+              0,
+              342.1252460536455
+            ]
+          },
+          {
+            "R_case_from_tool_columns": [
+              [
+                -0.7946512857471908,
+                0.5884443065343105,
+                -0.14920667601582338
+              ],
+              [
+                -0.11990954056393127,
+                0.08879377370873366,
+                0.9888060314502076
+              ],
+              [
+                0.5951059032996423,
+                0.8036472882166134,
+                0.0
+              ]
+            ],
+            "arc_mm": 12.198922533939342,
+            "center_file_case_mm": [
+              5.1213503504281785,
+              42.223588664556345,
+              9.089394897021325
+            ],
+            "formed_rigid_intersection_mm3": 0.4312761345767935,
+            "min_adjacent_closed_wall_clearance_both_poses_mm_capped_at_8": 0.6487719042308028,
+            "open_clearance_to_actual_target_mm": 0.6415223169553952,
+            "open_sheet_clearance_lower_bounds_mm": {
+              "cystic_plate": 0.5742580245498097
+            },
+            "roll_deg_about_local_tangent": 0,
+            "translation_case_from_root_mm": [
+              -198.47940324393892,
+              -232.72443755689744,
+              9.089394897021325
+            ],
+            "tube_center_in_tool_root_mm": [
+              0,
+              0,
+              342.1252460536455
+            ]
+          }
+        ],
+        "min_pair_distance_over_endpoints_mm": 2.563455735377191,
+        "retained_actual_cut_mesh": {
+          "all_retained": true,
+          "centroid_gap_mm": 3,
+          "formed_vs_removed": [
+            {
+              "clearance_to_removed_triangles_lower_bound_mm": 0.35425343182764374,
+              "intersects_deleted_surface": false,
+              "removed_target_face_ids_that_touch_formed_clip": []
+            },
+            {
+              "clearance_to_removed_triangles_lower_bound_mm": 0.4677023549067173,
+              "intersects_deleted_surface": false,
+              "removed_target_face_ids_that_touch_formed_clip": []
+            }
+          ],
+          "method": "Exact slab clipping vs the canonical Formed=1 closed YZ-extrusion profile. For disjoint sets bound minimum 3D distance from below by adaptive triangle subdivision of signed distance. Disabled physics capsule may be wider; projected kerf and centroid-selected remeshing are different. This is an offline float64 replay, not Unity.",
+          "nearest_centroid_distance_to_filter_threshold_mm": 0.02275541618728738,
+          "removed_triangle_count": 126
+        },
+        "scope": "Only the actual clip solids, not applier/jaws/shaft. Open clip clears target; Formed interpenetrates the undeformed target as expected. For non-targets both endpoints tested; retained clip solid + subsequent open/formed solid also disjoint. Isolated w=0/1 only, no intermediate roll/path claim. No unmodeled end allowance.",
+        "status": "pair verified at the two endpoint morph poses (not an insertion or dynamic deployment)"
+      },
+      "playback_reference": {
+        "arc_step_mm": 0.07610283869682506,
+        "distal_limit_kind": "tube end \u2212 2 mm along arc",
+        "entire_circumference_exposure_impossible_by_GB_edge_witness_intervals_mm": [
+          [
+            0.0,
+            2.7172126998560326
+          ]
+        ],
+        "existing_physical_pair_meets_script_and_actual_CBD_centerline_guards": true,
+        "file_target_points_match_replay": null,
+        "first_gallbladder_outside_sample_s0_mm": 2.1308794835111016,
+        "guarded_physical_status": "verified static post-fat clip-pair endpoints; still conditional on CVS, pose, tissue deformation and actual path",
+        "longest_full_envelope_with_guards_budget": {
+          "arc_width_mm": 9.588112984680144,
+          "cut_clearance_center_each_side_mm": 1,
+          "design_center_spacing_mm": 4.0,
+          "end_allowance_beyond_clip_outer_edges_defined": false,
+          "footprint_each_mm": 0.7999999797903001,
+          "interval_margin_mm": 4.788113004889844,
+          "minimum_contiguous_interval_mm": 4.7999999797903,
+          "visual_kerf_half_mm": 1.5
+        },
+        "ordered_3clip_file_note": "case_004 has no shipped step_targets.json; the full generator aborts on duct before artery. Standalone artery result evaluated explicitly. Footprint and kerf are not in the stock generator.",
+        "prev_good_bile_sample_mm": null,
+        "provenance": "8d395440d6b365c4296e0d8cda53d9e1fd1ba5e0; optional step_targets, not a gameplay gate; absent from main acceptance e21b5d9.",
+        "raw_distal_limit_mm": 13.144464900668186,
+        "simulated_two_clip_1d_window_margin_mm": 6.213585437366785,
+        "static_full_envelope_plus_script_keepaway_intervals_mm": [
+          [
+            3.556351915988043,
+            13.144464900668186
+          ]
+        ],
+        "stock_3clip_1cut_accepts_target_alone": false,
+        "stock_3clip_1cut_arcs_in_order_clip_cut_clip_clip_mm": null,
+        "stock_adjacent_center_spacing_mm": null,
+        "stock_error": "only 11.0 mm of tube for three clips and a cut",
+        "stock_resample_count": 200,
+        "three_clip_preflight_gap_mm": 3.96489075017655,
+        "three_clip_preflight_margin_to_4mm": -0.035109249823450206,
+        "two_clip_arc_example_within_script_window_only": {
+          "center_to_cut_score_margin_mm_each": 1.776698179670848,
+          "clip_1_cut_clip_2_arc_mm": [
+            4.8609740124187955,
+            7.637672192089644,
+            10.414370371760493
+          ],
+          "interval_mm": [
+            2.1308794835111016,
+            13.144464900668186
+          ],
+          "margin_above_4_mm": 1.5533963593416962,
+          "outer_end_free_mm_each": 2.330094539012544,
+          "retained_edge_to_kerf_mm_each": 0.876698189775698,
+          "spacing_mm": 5.553396359341696
+        },
+        "upper_bound_margin_within_script_vs_4p8_mm": 5.627252221021854,
+        "upper_bound_unexcluded_in_script_interval_mm": [
+          [
+            2.7172126998560326,
+            13.144464900668186
+          ]
+        ],
+        "usable_length_mm": 11.013585417157085,
+        "usable_scripted_zone_mm": [
+          2.1308794835111016,
+          13.144464900668186
+        ]
+      },
+      "ring_count": 25,
+      "stock_host_at_physical_fixture": {
+        "basis": "Physical example poses; actual mounted canonical geometry paired with integration derivative closed reference. Host root tip aligns root Z=348.074072223; InstrumentBase.TipPosition is TransformPoint(ProbeCenter), and ClipApplier has 10 mm primitive JawLength/\u22120.3\u00d7jaw offset; thus stock effective tip/probe is root Z=345.074072223, radius 3 mm. Derived capsule overlap on eight fitted chords; does not resolve other colliders/disabled parts/retraction/intersection order, count caps, mixed-suture events, or a firing session. Reference cut assumed at specified fixture midpoint, not a scissors-host action.",
+        "center_spacing_margin_over_4mm": 1.6096540858401038,
+        "clip_sites": [
+          {
+            "signed_probe_to_each_eight_capsule_chain_mm_negative_overlaps": {
+              "common_bile_duct": 9.549843982752357,
+              "cystic_artery": -1.2793468550965856,
+              "cystic_duct": 6.269807062598186
+            },
+            "source_center_case_mm": [
+              8.130434165163766,
+              37.26190789360406,
+              6.903471342428929
+            ],
+            "stock_event_arc_minus_seated_clip_center_fitted_arc_mm": -0.0035653298193141225,
+            "stock_event_arc_mm": 6.690126223269202,
+            "unique_target_tube_overlap": true
+          },
+          {
+            "signed_probe_to_each_eight_capsule_chain_mm_negative_overlaps": {
+              "common_bile_duct": 2.433859998120763,
+              "cystic_artery": -1.3699836730423731,
+              "cystic_duct": 7.3922886118976585
+            },
+            "source_center_case_mm": [
+              6.8762142116154905,
+              44.593404818980275,
+              9.089394897021325
+            ],
+            "stock_event_arc_minus_seated_clip_center_fitted_arc_mm": -0.10453116917675409,
+            "stock_event_arc_mm": 12.299780309109305,
+            "unique_target_tube_overlap": true
+          }
+        ],
+        "cut_clearance_margins_beyond_1mm": [
+          1.8505954941041995,
+          1.7590585917359043
+        ],
+        "effective_tip_root_mm": [
+          0,
+          0,
+          345.074072223
+        ],
+        "not_equivalent_to": "clip ring placement or satisfying the chronological CVS/tube-ID scoring rules; no Unity run",
+        "probe_radius_mm": 3,
+        "score_center_spacing_mm": 5.609654085840104,
+        "two_unique_tube_overlaps_and_clip_cut_centers_pass_conditionally": true
+      }
+    },
+    "cystic_duct": {
+      "authored_arc_length_mm": 25.444426109008923,
+      "authored_conditional_fat_removed_static_full_envelope_intervals_mm": [
+        [
+          5.072907560194872,
+          11.184363124839088
+        ]
+      ],
+      "authored_initial_with_fat_static_full_envelope_intervals_mm": [],
+      "axial_lower_bound_procedure": "Conservative entire ring/swept capsule clearance from every other manifest structure surface, plus plate; closed solids signed, open sheets unsigned. Certify whole \u22640.040 mm bins using distance(midpoint) \u2212 half-bin > actual per-ring enclosing radius (centerline rounding included). Boundaries inset; this is not camera visibility, a license to include embedded endpoints, or clip/jaw approach clearance.",
+      "capture": {
+        "authored_open_mouth_minus_tube_mm": 1.59999980032444,
+        "authored_whole_disk_capacity_minus_tube_mm": 0.6819961319604477,
+        "balanced_example_root_z_mm": 343.8670605369756,
+        "formed_mouth_minus_uncompressed_tube_mm": -2.30694030970335,
+        "formed_rigid_fit": false,
+        "nominal_diameter_mm": 4.0,
+        "open_radial_clearance_at_balanced_z_mm": 0.20070362539945696,
+        "stock_draft_cube_1mm_longitudinal_budget": {
+          "arc_width_mm": 6.111455564644216,
+          "cut_clearance_center_each_side_mm": 1,
+          "design_center_spacing_mm": 4.0,
+          "end_allowance_beyond_clip_outer_edges_defined": false,
+          "footprint_each_mm": 1,
+          "interval_margin_mm": 1.1114555646442161,
+          "minimum_contiguous_interval_mm": 5.0,
+          "visual_kerf_half_mm": 1.5
+        },
+        "stock_draft_cube_compared": "1 mm along tube, visual only; has no real aperture or tissue deformation test.",
+        "stock_titanium_5mm_3p6_aperture_minus_tube_mm": -0.3999999999999999,
+        "stock_titanium_aperture_screen": "too small for nominal rigid tube"
+      },
+      "compiled_centerline_max_difference_to_independent_fit_mm": 4.461886653776541e-05,
+      "conservative_actual_surface_enclosing_radius_mm": 2.0006389396113216,
+      "covered_mm_by_single_patch_on_author_line": [
+        [
+          [
+            1.6551662767790791,
+            14.040386710998783
+          ]
+        ],
+        [
+          [
+            6.939988281159253,
+            19.26552200330393
+          ]
+        ],
+        [
+          [
+            12.569266898201736,
+            24.61862592420144
+          ]
+        ]
+      ],
+      "covered_mm_by_single_patch_on_fitted": [
+        [
+          [
+            1.9356927182862982,
+            14.21559508880252
+          ]
+        ],
+        [
+          [
+            7.089570405971125,
+            19.421449821750777
+          ]
+        ],
+        [
+          [
+            12.722190576602287,
+            25.40178457066343
+          ]
+        ]
+      ],
+      "draft_all_session_patch_states": {
+        "000": {
+          "draft_stock_fit_uncovered_mm": [
+            [
+              0,
+              26.801606085147295
+            ]
+          ],
+          "full_envelope_on_authored_after_file_fat_removed_and_outside_live_spheres_mm": [
+            [
+              5.072907560194872,
+              11.184363124839088
+            ]
+          ],
+          "same_world_patch_spheres_on_authored_line_uncovered_mm": [
+            [
+              0,
+              25.444426109008923
+            ]
+          ]
+        },
+        "001": {
+          "draft_stock_fit_uncovered_mm": [
+            [
+              0,
+              12.722190576602287
+            ],
+            [
+              25.40178457066343,
+              26.801606085147295
+            ]
+          ],
+          "full_envelope_on_authored_after_file_fat_removed_and_outside_live_spheres_mm": [
+            [
+              5.072907560194872,
+              11.184363124839088
+            ]
+          ],
+          "same_world_patch_spheres_on_authored_line_uncovered_mm": [
+            [
+              0,
+              12.569266898201736
+            ],
+            [
+              24.61862592420144,
+              25.444426109008923
+            ]
+          ]
+        },
+        "010": {
+          "draft_stock_fit_uncovered_mm": [
+            [
+              0,
+              7.089570405971125
+            ],
+            [
+              19.421449821750777,
+              26.801606085147295
+            ]
+          ],
+          "full_envelope_on_authored_after_file_fat_removed_and_outside_live_spheres_mm": [
+            [
+              5.072907560194872,
+              6.939988281159253
+            ]
+          ],
+          "same_world_patch_spheres_on_authored_line_uncovered_mm": [
+            [
+              0,
+              6.939988281159253
+            ],
+            [
+              19.26552200330393,
+              25.444426109008923
+            ]
+          ]
+        },
+        "011": {
+          "draft_stock_fit_uncovered_mm": [
+            [
+              0,
+              7.089570405971125
+            ],
+            [
+              25.40178457066343,
+              26.801606085147295
+            ]
+          ],
+          "full_envelope_on_authored_after_file_fat_removed_and_outside_live_spheres_mm": [
+            [
+              5.072907560194872,
+              6.939988281159253
+            ]
+          ],
+          "same_world_patch_spheres_on_authored_line_uncovered_mm": [
+            [
+              0,
+              6.939988281159253
+            ],
+            [
+              24.61862592420144,
+              25.444426109008923
+            ]
+          ]
+        },
+        "100": {
+          "draft_stock_fit_uncovered_mm": [
+            [
+              0,
+              1.9356927182862982
+            ],
+            [
+              14.21559508880252,
+              26.801606085147295
+            ]
+          ],
+          "full_envelope_on_authored_after_file_fat_removed_and_outside_live_spheres_mm": [],
+          "same_world_patch_spheres_on_authored_line_uncovered_mm": [
+            [
+              0,
+              1.6551662767790791
+            ],
+            [
+              14.040386710998783,
+              25.444426109008923
+            ]
+          ]
+        },
+        "101": {
+          "draft_stock_fit_uncovered_mm": [
+            [
+              0,
+              1.9356927182862982
+            ],
+            [
+              25.40178457066343,
+              26.801606085147295
+            ]
+          ],
+          "full_envelope_on_authored_after_file_fat_removed_and_outside_live_spheres_mm": [],
+          "same_world_patch_spheres_on_authored_line_uncovered_mm": [
+            [
+              0,
+              1.6551662767790791
+            ],
+            [
+              24.61862592420144,
+              25.444426109008923
+            ]
+          ]
+        },
+        "110": {
+          "draft_stock_fit_uncovered_mm": [
+            [
+              0,
+              1.9356927182862982
+            ],
+            [
+              19.421449821750777,
+              26.801606085147295
+            ]
+          ],
+          "full_envelope_on_authored_after_file_fat_removed_and_outside_live_spheres_mm": [],
+          "same_world_patch_spheres_on_authored_line_uncovered_mm": [
+            [
+              0,
+              1.6551662767790791
+            ],
+            [
+              19.26552200330393,
+              25.444426109008923
+            ]
+          ]
+        },
+        "111": {
+          "draft_stock_fit_uncovered_mm": [
+            [
+              0,
+              1.9356927182862982
+            ],
+            [
+              25.40178457066343,
+              26.801606085147295
+            ]
+          ],
+          "full_envelope_on_authored_after_file_fat_removed_and_outside_live_spheres_mm": [],
+          "same_world_patch_spheres_on_authored_line_uncovered_mm": [
+            [
+              0,
+              1.6551662767790791
+            ],
+            [
+              24.61862592420144,
+              25.444426109008923
+            ]
+          ]
+        }
+      },
+      "draft_fit_nearest_line_mean_radius_mm": 1.9701904832060693,
+      "draft_fitted_arc_length_mm": 26.801606085147295,
+      "draft_mask_order": "live mask bits in 0.30 / 0.50 / 0.70 order. Closed sphere boundary counts as covered; printed uncovered intervals exclude shared covered endpoints. 000 is only this local predicate; it does not itself establish CVS or a full tube surface view.",
+      "draft_patch_centers_case_gltf_mm": [
+        [
+          -3.9857518878879095,
+          40.2182282866582,
+          14.241067299908194
+        ],
+        [
+          -9.037114247256149,
+          41.479063202363086,
+          13.550530256056087
+        ],
+        [
+          -13.901976812152594,
+          40.063043198210735,
+          11.861050628778354
+        ]
+      ],
+      "draft_patch_centers_stock_arcs_mm": [
+        8.040481825544187,
+        13.400803042573648,
+        18.761124259603104
+      ],
+      "example_conditional": {
+        "case_xyz_authored_gltf_mm": [
+          [
+            -2.772499519869184,
+            38.88354066935553,
+            13.996104065158711
+          ],
+          [
+            -4.2349102112285175,
+            40.43507321585181,
+            14.262712535933346
+          ],
+          [
+            -6.178968036837668,
+            41.334642117231425,
+            14.161358962988688
+          ]
+        ],
+        "center_to_cut_score_margin_mm_each": 1.1639319481067396,
+        "centerline_projection_distance_mm": [
+          0.23777557392218046,
+          0.05491657791958278,
+          0.18901258922508365
+        ],
+        "clip_1_cut_clip_2_arc_mm": [
+          5.96470339441024,
+          8.12863534251698,
+          10.292567290623719
+        ],
+        "draft_fitted_center_to_cut_margins_after_1mm": [
+          1.1207090365927392,
+          1.1201601157768604
+        ],
+        "draft_fitted_clip_center_spacing_mm": 4.2408691523696,
+        "draft_fitted_retained_margins_mm": [
+          0.22070904669758917,
+          0.2201601258817103
+        ],
+        "interval_mm": [
+          5.072907560194872,
+          11.184363124839088
+        ],
+        "margin_above_4_mm": 0.3278638962134792,
+        "outer_end_free_mm_each": 0.49179584432021795,
+        "projected_draft_fitted_arcs_mm": [
+          6.246199318386589,
+          8.366908354979328,
+          10.487068470756189
+        ],
+        "retained_edge_to_kerf_mm_each": 0.26393195821158955,
+        "spacing_mm": 4.327863896213479
+      },
+      "geometry_only_entire_line_upper_bound_slack_mm": 20.644426129218623,
+      "intact_fat_inside_centerline_certified_mm": [
+        [
+          0.0,
+          25.444426109008923
+        ]
+      ],
+      "intact_fat_outside_centerline_certified_mm": [],
+      "longest_conditional_physical_budget": {
+        "arc_width_mm": 6.111455564644216,
+        "cut_clearance_center_each_side_mm": 1,
+        "design_center_spacing_mm": 4.0,
+        "end_allowance_beyond_clip_outer_edges_defined": false,
+        "footprint_each_mm": 0.7999999797903001,
+        "interval_margin_mm": 1.311455584853916,
+        "minimum_contiguous_interval_mm": 4.7999999797903,
+        "visual_kerf_half_mm": 1.5
+      },
+      "mesh_max_center_offset_from_file_mm": 0.0006946628760172556,
+      "mesh_raw_ring_diameter_min_max_mm": [
+        3.9999959575846664,
+        4.000003843564278
+      ],
+      "open_surface_ids_treated_as_sheets": [
+        "cystic_plate"
+      ],
+      "per_obstacle_full_envelope_outside_mm": {
+        "colon": [
+          [
+            0.0,
+            25.444426109008923
+          ]
+        ],
+        "common_bile_duct": [
+          [
+            0.0,
+            11.184363124839088
+          ]
+        ],
+        "cystic_artery": [
+          [
+            0.0,
+            25.444426109008923
+          ]
+        ],
+        "cystic_plate": [
+          [
+            0.0,
+            25.444426109008923
+          ]
+        ],
+        "duodenum": [
+          [
+            0.0,
+            25.444426109008923
+          ]
+        ],
+        "gallbladder": [
+          [
+            5.072907560194872,
+            25.444426109008923
+          ]
+        ],
+        "hepatocystic_fat": [],
+        "liver": [
+          [
+            0.0,
+            25.444426109008923
+          ]
+        ],
+        "pancreas": [
+          [
+            0.0,
+            25.444426109008923
+          ]
+        ],
+        "portal_vein_and_splenic_vein": [
+          [
+            0.0,
+            25.444426109008923
+          ]
+        ],
+        "stomach": [
+          [
+            0.0,
+            25.444426109008923
+          ]
+        ]
+      },
+      "physical_mesh_pair": {
+        "clips": [
+          {
+            "R_case_from_tool_columns": [
+              [
+                -0.5032128397791757,
+                0.8382905838027457,
+                0.20987075782259282
+              ],
+              [
+                0.10801525294895782,
+                -0.17994010147658043,
+                0.9777291368323696
+              ],
+              [
+                0.857385294375726,
+                0.5146750984730558,
+                -1.3877787807814457e-17
+              ]
+            ],
+            "arc_mm": 5.96470339441024,
+            "center_file_case_mm": [
+              -2.772499519869184,
+              38.88354066935553,
+              13.996104065158711
+            ],
+            "formed_rigid_intersection_mm3": 0.7502533191413365,
+            "min_adjacent_closed_wall_clearance_both_poses_mm_capped_at_8": 0.5595447274664914,
+            "open_clearance_to_actual_target_mm": 0.20496765796228555,
+            "open_sheet_clearance_lower_bounds_mm": {
+              "cystic_plate": 0.2848188869005055
+            },
+            "roll_deg_about_local_tangent": 0,
+            "translation_case_from_root_mm": [
+              -297.5990604444796,
+              -138.09627257415264,
+              13.996104065158717
+            ],
+            "tube_center_in_tool_root_mm": [
+              0,
+              0,
+              343.8670605369756
+            ]
+          },
+          {
+            "R_case_from_tool_columns": [
+              [
+                -0.95956634604333,
+                0.25278898363506824,
+                -0.1238150123926879
+              ],
+              [
+                -0.2804842786700419,
+                -0.8216818780661993,
+                0.4961526586410172
+              ],
+              [
+                0.023685374390086153,
+                0.5108195581713298,
+                0.8593616130766191
+              ]
+            ],
+            "arc_mm": 10.292567290623719,
+            "center_file_case_mm": [
+              -6.178968036837668,
+              41.334642117231425,
+              14.161358962988688
+            ],
+            "formed_rigid_intersection_mm3": 0.7489694253069561,
+            "min_adjacent_closed_wall_clearance_both_poses_mm_capped_at_8": 0.06345266830384903,
+            "open_clearance_to_actual_target_mm": 0.2107064000489198,
+            "open_sheet_clearance_lower_bounds_mm": {
+              "cystic_plate": 1.3203273000517655
+            },
+            "roll_deg_about_local_tangent": -60,
+            "translation_case_from_root_mm": [
+              -14.323588106074356,
+              -134.31937781594038,
+              -281.3447928639821
+            ],
+            "tube_center_in_tool_root_mm": [
+              0,
+              0,
+              343.8670605369756
+            ]
+          }
+        ],
+        "min_pair_distance_over_endpoints_mm": 0.1081015442455799,
+        "retained_actual_cut_mesh": {
+          "all_retained": false,
+          "centroid_gap_mm": 3,
+          "formed_vs_removed": [
+            {
+              "clearance_to_removed_triangles_lower_bound_mm": 0,
+              "intersects_deleted_surface": true,
+              "removed_target_face_ids_that_touch_formed_clip": [
+                159
+              ]
+            },
+            {
+              "clearance_to_removed_triangles_lower_bound_mm": 0.04819290937232473,
+              "intersects_deleted_surface": false,
+              "removed_target_face_ids_that_touch_formed_clip": []
+            }
+          ],
+          "method": "Exact slab clipping vs the canonical Formed=1 closed YZ-extrusion profile. For disjoint sets bound minimum 3D distance from below by adaptive triangle subdivision of signed distance. Disabled physics capsule may be wider; projected kerf and centroid-selected remeshing are different. This is an offline float64 replay, not Unity.",
+          "nearest_centroid_distance_to_filter_threshold_mm": 0.0020988675335438245,
+          "removed_triangle_count": 99
+        },
+        "scope": "Only the actual clip solids, not applier/jaws/shaft. Open clip clears target; Formed interpenetrates the undeformed target as expected. For non-targets both endpoints tested; retained clip solid + subsequent open/formed solid also disjoint. Isolated w=0/1 only, no intermediate roll/path claim. No unmodeled end allowance.",
+        "status": "pair verified at the two endpoint morph poses (not an insertion or dynamic deployment)"
+      },
+      "playback_reference": {
+        "arc_step_mm": 0.1278614377337131,
+        "distal_limit_kind": "first centerline sample AFTER exit whose Euclidean distance to nearest CBD sample vertex minus its 3 mm radius is <4 mm; note this endpoint is itself failing, not the exact safe boundary",
+        "entire_circumference_exposure_impossible_by_GB_edge_witness_intervals_mm": [
+          [
+            0.0,
+            3.155588167365314
+          ]
+        ],
+        "existing_physical_pair_meets_script_and_actual_CBD_centerline_guards": false,
+        "file_target_points_match_replay": null,
+        "first_gallbladder_outside_sample_s0_mm": 3.0686745056091147,
+        "full_ring_and_CBD_guard_upper_bound_intervals_mm": [
+          [
+            3.1806429819565203,
+            7.8793201143922875
+          ]
+        ],
+        "guarded_physical_status": "NO for full circumference + current playback keepaways in this frozen pose: certified upper bound shorter than minimum; retraction, partial-circumference capture, actual session remain untested.",
+        "guarded_upper_bound_proof_bin_max_mm": 0.002,
+        "longest_full_envelope_with_guards_budget": {
+          "arc_width_mm": 2.796090781209772,
+          "cut_clearance_center_each_side_mm": 1,
+          "design_center_spacing_mm": 4.0,
+          "end_allowance_beyond_clip_outer_edges_defined": false,
+          "footprint_each_mm": 0.7999999797903001,
+          "interval_margin_mm": -2.003909198580528,
+          "minimum_contiguous_interval_mm": 4.7999999797903,
+          "visual_kerf_half_mm": 1.5
+        },
+        "ordered_3clip_file_note": "case_004 has no shipped step_targets.json; the full generator aborts on duct before artery. Standalone artery result evaluated explicitly. Footprint and kerf are not in the stock generator.",
+        "prev_good_bile_sample_mm": 7.927409139490214,
+        "proved_GB_tube_edge_inside_intervals": [
+          [
+            3.0686745056091147,
+            3.1806429819565203
+          ]
+        ],
+        "proved_cbd_centerline_inside_4mm_intervals": [
+          [
+            7.8793201143922875,
+            8.055270577223926
+          ]
+        ],
+        "provenance": "8d395440d6b365c4296e0d8cda53d9e1fd1ba5e0; optional step_targets, not a gameplay gate; absent from main acceptance e21b5d9.",
+        "raw_distal_limit_mm": 8.055270577223926,
+        "rigorous_guarded_upper_bound_margin_mm": -0.1013228473545329,
+        "simulated_two_clip_1d_window_margin_mm": 0.1865960918245113,
+        "static_full_envelope_plus_script_keepaway_intervals_mm": [
+          [
+            5.072907560194872,
+            7.868998341404644
+          ]
+        ],
+        "stock_3clip_1cut_accepts_target_alone": false,
+        "stock_3clip_1cut_arcs_in_order_clip_cut_clip_clip_mm": null,
+        "stock_adjacent_center_spacing_mm": null,
+        "stock_error": "only 5.0 mm of tube for three clips and a cut",
+        "stock_resample_count": 200,
+        "three_clip_preflight_gap_mm": 1.7951745857813322,
+        "three_clip_preflight_margin_to_4mm": -2.204825414218668,
+        "two_clip_arc_example_within_script_window_only": {
+          "center_to_cut_score_margin_mm_each": 1.023324511478064,
+          "clip_1_cut_clip_2_arc_mm": [
+            3.5386480299384564,
+            5.56197254141652,
+            7.5852970528945844
+          ],
+          "interval_mm": [
+            3.0686745056091147,
+            8.055270577223926
+          ],
+          "margin_above_4_mm": 0.04664902295612805,
+          "outer_end_free_mm_each": 0.06997353443419119,
+          "retained_edge_to_kerf_mm_each": 0.12332452158291396,
+          "spacing_mm": 4.046649022956128
+        },
+        "upper_bound_margin_within_script_vs_4p8_mm": 0.09968243006831123,
+        "upper_bound_unexcluded_in_script_interval_mm": [
+          [
+            3.155588167365314,
+            8.055270577223926
+          ]
+        ],
+        "usable_length_mm": 4.986596071614811,
+        "usable_scripted_zone_mm": [
+          3.0686745056091147,
+          8.055270577223926
+        ]
+      },
+      "ring_count": 25,
+      "stock_host_at_physical_fixture": {
+        "basis": "Physical example poses; actual mounted canonical geometry paired with integration derivative closed reference. Host root tip aligns root Z=348.074072223; InstrumentBase.TipPosition is TransformPoint(ProbeCenter), and ClipApplier has 10 mm primitive JawLength/\u22120.3\u00d7jaw offset; thus stock effective tip/probe is root Z=345.074072223, radius 3 mm. Derived capsule overlap on eight fitted chords; does not resolve other colliders/disabled parts/retraction/intersection order, count caps, mixed-suture events, or a firing session. Reference cut assumed at specified fixture midpoint, not a scissors-host action.",
+        "center_spacing_margin_over_4mm": 0.16494584560772285,
+        "clip_sites": [
+          {
+            "signed_probe_to_each_eight_capsule_chain_mm_negative_overlaps": {
+              "common_bile_duct": 2.520343720345563,
+              "cystic_artery": 3.7910626957321165,
+              "cystic_duct": -3.5562470250402756
+            },
+            "source_center_case_mm": [
+              -1.7376254501322705,
+              39.50475952771825,
+              13.996104065158711
+            ],
+            "stock_event_arc_minus_seated_clip_center_fitted_arc_mm": 0.06418515309009099,
+            "stock_event_arc_mm": 6.31038447147668,
+            "unique_target_tube_overlap": true
+          },
+          {
+            "signed_probe_to_each_eight_capsule_chain_mm_negative_overlaps": {
+              "common_bile_duct": -0.11125629516982416,
+              "cystic_artery": 6.956768504489952,
+              "cystic_duct": -3.5652820256904487
+            },
+            "source_center_case_mm": [
+              -6.150379513160972,
+              41.95120729339402,
+              15.19861847249291
+            ],
+            "stock_event_arc_minus_seated_clip_center_fitted_arc_mm": -0.011738153671785767,
+            "stock_event_arc_mm": 10.475330317084403,
+            "unique_target_tube_overlap": false
+          }
+        ],
+        "cut_clearance_margins_beyond_1mm": [
+          1.0565238835026483,
+          1.1084219621050746
+        ],
+        "effective_tip_root_mm": [
+          0,
+          0,
+          345.074072223
+        ],
+        "not_equivalent_to": "clip ring placement or satisfying the chronological CVS/tube-ID scoring rules; no Unity run",
+        "probe_radius_mm": 3,
+        "score_center_spacing_mm": 4.164945845607723,
+        "two_unique_tube_overlaps_and_clip_cut_centers_pass_conditionally": false
+      }
+    }
+  }
+}

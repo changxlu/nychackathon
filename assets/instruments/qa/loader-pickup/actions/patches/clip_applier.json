@@ -1,0 +1,182 @@
+{
+  "accepted_base_frames_sha256": [
+    "51562cbc568421a050106398038cc4a2f42683b56feee0385b926b00d0d05e6e"
+  ],
+  "canonical_repo_path": "assets/instruments/clip_applier/frames.json",
+  "canonical_source_url": "https://github.com/changxlu/nychackathon/blob/e21b5d95a5b56d4ba3bc5237fa20c300ad6312ea/assets/instruments/clip_applier/frames.json",
+  "ops": [
+    {
+      "op": "test",
+      "path": "/model",
+      "value": "clip_applier"
+    },
+    {
+      "op": "test",
+      "path": "/schema_version",
+      "value": 1
+    },
+    {
+      "op": "test",
+      "path": "/asset_sha256",
+      "value": "7fa6c49bf0c430ec24d50fabdc72cac9dbc2a776a47b82979679977ad011b9b5"
+    },
+    {
+      "op": "add",
+      "path": "/action_geometry",
+      "value": {
+        "audience": "@B-William, @A-devin; offline simulation recommendations. Additive sidecar only; not tool.json or a change to stock behavior.",
+        "clip": {
+          "action_station_role": "virtual center of maximum rigid circular open envelope; capture candidate, not the loader closed tip nor the socket. Do not author another GLB node.",
+          "action_station_root_mm": [
+            0,
+            0,
+            344.65900001364776
+          ],
+          "allowed_capture_ranges_mm": {
+            "2.5": {
+              "balanced_example_z_mm": 342.1252460536455,
+              "balanced_radial_clearance_to_metal_or_mouth_mm": 0.6421359939926541,
+              "diametric_margin_at_mouth_mm": 3.09999980032444,
+              "tube_center_root_z_mm_interval": [
+                338.5004919940423,
+                345.75000011324875
+              ]
+            },
+            "3.6": {
+              "balanced_example_z_mm": 343.40257667475436,
+              "balanced_radial_clearance_to_metal_or_mouth_mm": 0.31841892369099534,
+              "diametric_margin_at_mouth_mm": 1.99999980032444,
+              "tube_center_root_z_mm_interval": [
+                341.6051532362599,
+                345.2000001132488
+              ]
+            },
+            "4.0": {
+              "balanced_example_z_mm": 343.8670605369756,
+              "balanced_radial_clearance_to_metal_or_mouth_mm": 0.20070362539945696,
+              "diametric_margin_at_mouth_mm": 1.59999980032444,
+              "tube_center_root_z_mm_interval": [
+                342.73412096070246,
+                345.0000001132488
+              ]
+            },
+            "4.2": {
+              "balanced_example_z_mm": 344.0993024680863,
+              "balanced_radial_clearance_to_metal_or_mouth_mm": 0.14184597625370277,
+              "diametric_margin_at_mouth_mm": 1.3999998003244398,
+              "tube_center_root_z_mm_interval": [
+                343.29860482292383,
+                344.9000001132488
+              ]
+            }
+          },
+          "authoring_reference_sha256": "14bc973f297a08d7929827491d1477e2bb1d3aaa50b1326dc4e83b12d81c6b02",
+          "authoring_release_all_of": [
+            "loaded_and_owned_clip",
+            "symmetric_terminal_closure_and_Formed_one",
+            "left_matching_finite_pair",
+            "right_matching_finite_pair",
+            "current_external_allowlisted_tissue_hit",
+            "deliberate_placement_request",
+            "not_already_dispensed"
+          ],
+          "axis_across_tube_tangent": [
+            1,
+            0,
+            0
+          ],
+          "binding": "Use existing mounted clip once, morph Formed 0\u21921; detached visual must retain world pose. Finite seat engagement and closed state alone do not authorize release. Do not replace stock scoring/telemetry; future integration needs authorized hit/request.",
+          "canonical_detailed_frames_sha256": "57718038ee346dc6956c5440a1cbe0b8f526ba7c5f0a8af71b139062bca9e26e",
+          "existing_socket": "clip_applier_root/clip_applier_clip_mount",
+          "immutable_reference_visual_sha256": "7fa6c49bf0c430ec24d50fabdc72cac9dbc2a776a47b82979679977ad011b9b5",
+          "loaded_instance": "clip_applier_root/clip_applier_clip_mount/clip_applier_clip",
+          "metal_along_tube_width_mm": 0.7999999797903001,
+          "mount_position_root_mm": [
+            0.0,
+            0.0,
+            336.65
+          ],
+          "mount_rotation_local_to_root_xyzw": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "open_aperture_and_formed": {
+            "formed_distal_inner_gap_mm": 1.69305969029665,
+            "formed_overall_length_mm": 10.659830122222047,
+            "open_inner_gap_at_prox_mid_mouth_mm": [
+              2.3312000557780266,
+              3.9655999280512333,
+              5.59999980032444
+            ],
+            "open_inner_gap_linear_slope_mm_per_mm": 0.35999996769090226,
+            "pose_formed": {
+              "Formed": 1,
+              "jaw_angles_deg": [
+                7.5,
+                -7.5
+              ]
+            },
+            "pose_open": {
+              "Formed": 0,
+              "jaw_angles_deg": [
+                0,
+                0
+              ]
+            },
+            "straight_inner_arms_root_z_mm": [
+              337.92000000793485,
+              347.0000001132488
+            ]
+          },
+          "opening_direction": [
+            0,
+            1,
+            0
+          ],
+          "rigid_open_circular_capacity_mm": 4.681996131960448,
+          "shaft_or_long_clip_axis": [
+            0,
+            0,
+            1
+          ]
+        },
+        "full_visual_source_sha256": "7fa6c49bf0c430ec24d50fabdc72cac9dbc2a776a47b82979679977ad011b9b5",
+        "physical_shaft": {
+          "class_field": "TitaniumClipApplierShaftLengthM",
+          "class_length_mm": 337,
+          "class_point_delta_mm": -15.999990224838257,
+          "comparison": "clip-specific 337 mm is explicitly UNCONFIRMED, inferred from different 33.7 cm MCL20; no sourced interval for this specific class",
+          "diameter_across_x_mm": 4.999999888241291,
+          "diameter_delta_mm": -1.1175870895385742e-07,
+          "entire_shaft_named_node_max_x_span_mm_not_used": 6.6999997943639755,
+          "family_310_to_370_low_high_margins_mm": [
+            11.000009775161743,
+            48.99999022483826
+          ],
+          "gltf_root_z_mm": [
+            0.0,
+            321.00000977516174
+          ],
+          "length_mm": 321.00000977516174,
+          "node": "clip_applier_shaft",
+          "nominal_diameter_mm": 5,
+          "side_triangles": 80
+        },
+        "schema_version": 1,
+        "source_frames_url": "https://github.com/changxlu/nychackathon/blob/e21b5d95a5b56d4ba3bc5237fa20c300ad6312ea/assets/instruments/clip_applier/frames.json",
+        "space": "right-handed glTF root; mm unless explicitly named _m; root +Z distal"
+      }
+    }
+  ],
+  "primary_visual_source_local": "/home/adam/workspace/loader-pickup/actions/inputs/models/clip_applier.glb",
+  "primary_visual_source_relative": "inputs/models/clip_applier.glb",
+  "primary_visual_source_repo": "assets/instruments/clip_applier/clip_applier.glb.zip::clip_applier.glb",
+  "schema": "loader-pickup/add-only-sidecar-envelope/1",
+  "tool": "clip_applier",
+  "verified_visual_sha256": [
+    "7fa6c49bf0c430ec24d50fabdc72cac9dbc2a776a47b82979679977ad011b9b5",
+    "6ed9b86e047492de38d3901625a9043c4a4ba42d2048b1a3837dc920f155acfa"
+  ]
+}

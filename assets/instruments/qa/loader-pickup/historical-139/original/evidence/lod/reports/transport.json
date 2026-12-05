@@ -1,0 +1,22 @@
+{
+  "grasper": {
+    "tracked_zip": "assets/instruments/lod-scissors-checkpoint/grasper_closed_lod.glb.zip",
+    "zip_sha256": "540a899faa5afb894345803ba7cefeae55d31c41f8907a464839f02d4f717cb5",
+    "zip_bytes": 26154,
+    "member": "grasper_closed_lod.glb",
+    "glb_sha256": "17f9238e82a254c88e41e828e2489c08c5f0f86e6d36e7af2a4001b491a6f6f5",
+    "glb_bytes": 50452,
+    "unpacked_promotion_path": "assets/instruments/grasper/grasper_closed_lod.glb",
+    "ordinary_one_member_zip": true
+  },
+  "clip_applier": {
+    "tracked_zip": "assets/instruments/lod-scissors-checkpoint/clip_applier_lod.glb.zip",
+    "zip_sha256": "eb09f824d045d1937b1a9bc36803f75cba038aa26be2d2adad9bd53b85bfc868",
+    "zip_bytes": 39667,
+    "member": "clip_applier_lod.glb",
+    "glb_sha256": "3bfdf3215ce00dba778900b590578387c81b8b8872149a1f80cf1b5bacb986f8",
+    "glb_bytes": 81848,
+    "unpacked_promotion_path": "assets/instruments/clip_applier/clip_applier_lod.glb",
+    "ordinary_one_member_zip": true
+  }
+}

@@ -1,0 +1,2 @@
+const fs=require('fs'),crypto=require('crypto'),path=require('path'),v=require('gltf-validator');
+(async()=>{const [file,out]=process.argv.slice(2);const b=fs.readFileSync(file);const r=await v.validateBytes(new Uint8Array(b),{uri:path.basename(file),writeTimestamp:false,maxIssues:1000});r.inputSha256=crypto.createHash('sha256').update(b).digest('hex');fs.writeFileSync(out,JSON.stringify(r,null,2)+'\n');console.log(path.basename(file),r.issues);if(r.issues.numErrors||r.issues.numWarnings||r.issues.numHints)process.exitCode=1;})().catch(e=>{console.error(e);process.exit(1)});

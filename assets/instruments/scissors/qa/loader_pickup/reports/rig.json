@@ -1,0 +1,567 @@
+{
+  "full": {
+    "sha256": "cb07db253de5092560ab8da08990a166f0a64d0ca382c1f09224e939a725f6c1",
+    "parts": {
+      "scissors_shaft": {
+        "triangles": 232,
+        "euler_number": 2,
+        "components": 1,
+        "mm3": 6378.684357419338,
+        "min_area_mm2": 0.33787177011831315,
+        "raw_accessor_sha256": {
+          "position": "8b6f19128beb7a649253f8e051319d6aeeb23f8bf136a900e0f76a6e0ba9b4dc",
+          "normal": "6ac6298f6c26ea5340b2d30dcc34abfcf3530e665f64fc3763f256d450398fb3",
+          "indices": "f4ce388e7b52f08c2b7b2544b749d918a1201fc16d75046027f59f6ebb9e3bee"
+        }
+      },
+      "scissors_clevis": {
+        "triangles": 1056,
+        "euler_number": 0,
+        "components": 2,
+        "mm3": 27.011051668984138,
+        "min_area_mm2": 0.00727271151933822,
+        "raw_accessor_sha256": {
+          "position": "b40b81d441ee9f5f67795f15c61c9c389095992937ee35f0b736fd5cacecc5bb",
+          "normal": "abfa650e575643c86fbaf3381f85f4260ac4cd79f452a830f103283362b3b810",
+          "indices": "ae248fbb195c8749b2b4ac937949c4aa14ac6b067a65586b8b22ba08f0fe695b"
+        }
+      },
+      "scissors_hinge": {
+        "triangles": 176,
+        "euler_number": 2,
+        "components": 1,
+        "mm3": 7.270305761056235,
+        "min_area_mm2": 0.0006598963433287648,
+        "raw_accessor_sha256": {
+          "position": "dcd5e3c1242b5dca05c0529a35624538905ec2fa2c7e8947f0d5da18ea7e4de3",
+          "normal": "a105308103f3b5423053c9a04873265dc881c6999df2f10e86e20c9249fb95fe",
+          "indices": "cc888ca3c6e1c9eb2ed5a234f4b7802cb96581948a9e5a9b432daadd11af62e4"
+        }
+      },
+      "scissors_jaw_left": {
+        "triangles": 516,
+        "euler_number": 0,
+        "components": 1,
+        "mm3": 26.964645593665935,
+        "min_area_mm2": 1.7188175362170544e-05,
+        "raw_accessor_sha256": {
+          "position": "c674949cf72001981970d01c6be9aaeca2ea292a157006c5d123e7b25c984aaf",
+          "normal": "8d44b516c69639e856114aec37d962e0165f7c1ec5fc47ac96d66e4c4b5bc765",
+          "indices": "40f3b7a7fa209c26f60f436f203ddfb821b4917e61802ec88f34ea14f428efa6"
+        }
+      },
+      "scissors_jaw_right": {
+        "triangles": 496,
+        "euler_number": 0,
+        "components": 1,
+        "mm3": 28.7872328611011,
+        "min_area_mm2": 1.9811470172714785e-05,
+        "raw_accessor_sha256": {
+          "position": "018cd89458daa8388db9a492864eeec1070da260ec5a7a150bd85f4ca1b23323",
+          "normal": "20bf9909fbaa1a7b21a691baca264c19664c1019024e1ac26d966b7ec16ce3ee",
+          "indices": "2bfc1a3c1a781a59374565b593ed86cf0d78b8892cec3a2a1084dbf125577fcb"
+        }
+      },
+      "scissors_handle": {
+        "triangles": 3800,
+        "euler_number": -2,
+        "components": 1,
+        "mm3": 13750.760272859261,
+        "min_area_mm2": 0.0005278162814416301,
+        "raw_accessor_sha256": {
+          "position": "79b62f49d70a1a82c074c6f8a344907ffe076cad9cdfd3a82b63532c355c1a43",
+          "normal": "8d37ff4aed0fe360a24e4fb592b1d37da2ab43cca221ebbc1f61bb61b2a03b66",
+          "indices": "f24ea003fbb7ed000a16dde0c5aa491cbcfbf96aede452b49ee890e11a3cb73f"
+        }
+      }
+    },
+    "marker_parent": {
+      "scissors_shaft": "scissors_root",
+      "scissors_clevis": "scissors_root",
+      "scissors_hinge": "scissors_root",
+      "scissors_jaw_left": "scissors_root",
+      "scissors_jaw_right": "scissors_root",
+      "scissors_handle": "scissors_root",
+      "scissors_hinge_center": "scissors_root",
+      "scissors_closed_tip_ref": "scissors_root",
+      "scissors_cutting_point": "scissors_jaw_left",
+      "scissors_distal_tip": "scissors_jaw_left",
+      "scissors_opposing_edge_point": "scissors_jaw_right"
+    },
+    "all_pair_solid_check": {
+      "0": {
+        "scissors_shaft/scissors_clevis": {
+          "gap_mm": 0.0,
+          "intersection_volume_mm3": 6.336212635393703e-05
+        },
+        "scissors_shaft/scissors_hinge": {
+          "gap_mm": 3.803286044858396,
+          "intersection_volume_mm3": 0.0
+        },
+        "scissors_shaft/scissors_jaw_left": {
+          "gap_mm": 2.9614585638046265,
+          "intersection_volume_mm3": 0.0
+        },
+        "scissors_shaft/scissors_jaw_right": {
+          "gap_mm": 2.9609185131266713,
+          "intersection_volume_mm3": 0.0
+        },
+        "scissors_shaft/scissors_handle": {
+          "gap_mm": 0.0,
+          "intersection_volume_mm3": 0.0
+        },
+        "scissors_clevis/scissors_hinge": {
+          "gap_mm": 0.06068862907205753,
+          "intersection_volume_mm3": 0.0
+        },
+        "scissors_clevis/scissors_jaw_left": {
+          "gap_mm": 0.08999998681247234,
+          "intersection_volume_mm3": 0.0
+        },
+        "scissors_clevis/scissors_jaw_right": {
+          "gap_mm": 0.08999998681247234,
+          "intersection_volume_mm3": 0.0
+        },
+        "scissors_clevis/scissors_handle": {
+          "gap_mm": 325.50000019371504,
+          "intersection_volume_mm3": 0.0
+        },
+        "scissors_hinge/scissors_jaw_left": {
+          "gap_mm": 0.06144296319731162,
+          "intersection_volume_mm3": 0.0
+        },
+        "scissors_hinge/scissors_jaw_right": {
+          "gap_mm": 0.06144296319731162,
+          "intersection_volume_mm3": 0.0
+        },
+        "scissors_hinge/scissors_handle": {
+          "gap_mm": 329.3032974889502,
+          "intersection_volume_mm3": 0.0
+        },
+        "scissors_jaw_left/scissors_jaw_right": {
+          "gap_mm": 0.0599999984842725,
+          "intersection_volume_mm3": 0.0
+        },
+        "scissors_jaw_left/scissors_handle": {
+          "gap_mm": 328.4614700078964,
+          "intersection_volume_mm3": 0.0
+        },
+        "scissors_jaw_right/scissors_handle": {
+          "gap_mm": 328.46092995721847,
+          "intersection_volume_mm3": 0.0
+        }
+      },
+      "11": {
+        "scissors_shaft/scissors_clevis": {
+          "gap_mm": 0.0,
+          "intersection_volume_mm3": 6.336212635393703e-05
+        },
+        "scissors_shaft/scissors_hinge": {
+          "gap_mm": 3.803286044858396,
+          "intersection_volume_mm3": 0.0
+        },
+        "scissors_shaft/scissors_jaw_left": {
+          "gap_mm": 2.9608113777961194,
+          "intersection_volume_mm3": 0.0
+        },
+        "scissors_shaft/scissors_jaw_right": {
+          "gap_mm": 2.961177933153749,
+          "intersection_volume_mm3": 0.0
+        },
+        "scissors_shaft/scissors_handle": {
+          "gap_mm": 0.0,
+          "intersection_volume_mm3": 0.0
+        },
+        "scissors_clevis/scissors_hinge": {
+          "gap_mm": 0.06068862907205753,
+          "intersection_volume_mm3": 0.0
+        },
+        "scissors_clevis/scissors_jaw_left": {
+          "gap_mm": 0.08999998681247234,
+          "intersection_volume_mm3": 0.0
+        },
+        "scissors_clevis/scissors_jaw_right": {
+          "gap_mm": 0.08999998681247234,
+          "intersection_volume_mm3": 0.0
+        },
+        "scissors_clevis/scissors_handle": {
+          "gap_mm": 325.50000019371504,
+          "intersection_volume_mm3": 0.0
+        },
+        "scissors_hinge/scissors_jaw_left": {
+          "gap_mm": 0.05984810436621538,
+          "intersection_volume_mm3": 0.0
+        },
+        "scissors_hinge/scissors_jaw_right": {
+          "gap_mm": 0.05984810436621538,
+          "intersection_volume_mm3": 0.0
+        },
+        "scissors_hinge/scissors_handle": {
+          "gap_mm": 329.3032974889502,
+          "intersection_volume_mm3": 0.0
+        },
+        "scissors_jaw_left/scissors_jaw_right": {
+          "gap_mm": 0.0599999984842725,
+          "intersection_volume_mm3": 0.0
+        },
+        "scissors_jaw_left/scissors_handle": {
+          "gap_mm": 328.4608228218879,
+          "intersection_volume_mm3": 0.0
+        },
+        "scissors_jaw_right/scissors_handle": {
+          "gap_mm": 328.46118937724555,
+          "intersection_volume_mm3": 0.0
+        }
+      },
+      "22": {
+        "scissors_shaft/scissors_clevis": {
+          "gap_mm": 0.0,
+          "intersection_volume_mm3": 6.336212635393703e-05
+        },
+        "scissors_shaft/scissors_hinge": {
+          "gap_mm": 3.803286044858396,
+          "intersection_volume_mm3": 0.0
+        },
+        "scissors_shaft/scissors_jaw_left": {
+          "gap_mm": 2.960075966723309,
+          "intersection_volume_mm3": 0.0
+        },
+        "scissors_shaft/scissors_jaw_right": {
+          "gap_mm": 2.9600479035510148,
+          "intersection_volume_mm3": 0.0
+        },
+        "scissors_shaft/scissors_handle": {
+          "gap_mm": 0.0,
+          "intersection_volume_mm3": 0.0
+        },
+        "scissors_clevis/scissors_hinge": {
+          "gap_mm": 0.06068862907205753,
+          "intersection_volume_mm3": 0.0
+        },
+        "scissors_clevis/scissors_jaw_left": {
+          "gap_mm": 0.08999998681247234,
+          "intersection_volume_mm3": 0.0
+        },
+        "scissors_clevis/scissors_jaw_right": {
+          "gap_mm": 0.08999998681247234,
+          "intersection_volume_mm3": 0.0
+        },
+        "scissors_clevis/scissors_handle": {
+          "gap_mm": 325.50000019371504,
+          "intersection_volume_mm3": 0.0
+        },
+        "scissors_hinge/scissors_jaw_left": {
+          "gap_mm": 0.06016634117377093,
+          "intersection_volume_mm3": 0.0
+        },
+        "scissors_hinge/scissors_jaw_right": {
+          "gap_mm": 0.06016634117377093,
+          "intersection_volume_mm3": 0.0
+        },
+        "scissors_hinge/scissors_handle": {
+          "gap_mm": 329.3032974889502,
+          "intersection_volume_mm3": 0.0
+        },
+        "scissors_jaw_left/scissors_jaw_right": {
+          "gap_mm": 0.0599999984842725,
+          "intersection_volume_mm3": 0.0
+        },
+        "scissors_jaw_left/scissors_handle": {
+          "gap_mm": 328.4600874108151,
+          "intersection_volume_mm3": 0.0
+        },
+        "scissors_jaw_right/scissors_handle": {
+          "gap_mm": 328.4600593476428,
+          "intersection_volume_mm3": 0.0
+        }
+      }
+    },
+    "triangles": 6276,
+    "max_land_center_trace_surface_residual_mm": 5.531265288716712e-13,
+    "max_cut_marker_pose_error_mm": 5.685035733124713e-14,
+    "sampled_steps_per_trace_segment": 257
+  },
+  "LOD": {
+    "sha256": "c73c1f54d28f44d52c1797bbc3f5875ed60cd9b6ba3fe9d35f566085bd2efcb7",
+    "parts": {
+      "scissors_shaft": {
+        "triangles": 232,
+        "euler_number": 2,
+        "components": 1,
+        "mm3": 6378.684357419338,
+        "min_area_mm2": 0.33787177011831315,
+        "raw_accessor_sha256": {
+          "position": "8b6f19128beb7a649253f8e051319d6aeeb23f8bf136a900e0f76a6e0ba9b4dc",
+          "normal": "6ac6298f6c26ea5340b2d30dcc34abfcf3530e665f64fc3763f256d450398fb3",
+          "indices": "f4ce388e7b52f08c2b7b2544b749d918a1201fc16d75046027f59f6ebb9e3bee"
+        }
+      },
+      "scissors_clevis": {
+        "triangles": 280,
+        "euler_number": 0,
+        "components": 2,
+        "mm3": 26.802098583985284,
+        "min_area_mm2": 0.02259776806523589,
+        "raw_accessor_sha256": {
+          "position": "f2d5c452d15b7f3a119fb7e6bfebdc08a866287fdb1f1a44917cf7406fead138",
+          "normal": "3fccae9c386c73d7a0a1ab865d1fd308ccad8d52565596c04e8bc8ec80fee3d8",
+          "indices": "e1c09cc978d8f207706f311ad5a3c254bd94a689c5c939355588946703c23b3b"
+        }
+      },
+      "scissors_hinge": {
+        "triangles": 176,
+        "euler_number": 2,
+        "components": 1,
+        "mm3": 7.270305761056235,
+        "min_area_mm2": 0.0006598963433287648,
+        "raw_accessor_sha256": {
+          "position": "dcd5e3c1242b5dca05c0529a35624538905ec2fa2c7e8947f0d5da18ea7e4de3",
+          "normal": "a105308103f3b5423053c9a04873265dc881c6999df2f10e86e20c9249fb95fe",
+          "indices": "cc888ca3c6e1c9eb2ed5a234f4b7802cb96581948a9e5a9b432daadd11af62e4"
+        }
+      },
+      "scissors_jaw_left": {
+        "triangles": 516,
+        "euler_number": 0,
+        "components": 1,
+        "mm3": 26.964645593665935,
+        "min_area_mm2": 1.7188175362170544e-05,
+        "raw_accessor_sha256": {
+          "position": "c674949cf72001981970d01c6be9aaeca2ea292a157006c5d123e7b25c984aaf",
+          "normal": "8d44b516c69639e856114aec37d962e0165f7c1ec5fc47ac96d66e4c4b5bc765",
+          "indices": "40f3b7a7fa209c26f60f436f203ddfb821b4917e61802ec88f34ea14f428efa6"
+        }
+      },
+      "scissors_jaw_right": {
+        "triangles": 496,
+        "euler_number": 0,
+        "components": 1,
+        "mm3": 28.7872328611011,
+        "min_area_mm2": 1.9811470172714785e-05,
+        "raw_accessor_sha256": {
+          "position": "018cd89458daa8388db9a492864eeec1070da260ec5a7a150bd85f4ca1b23323",
+          "normal": "20bf9909fbaa1a7b21a691baca264c19664c1019024e1ac26d966b7ec16ce3ee",
+          "indices": "2bfc1a3c1a781a59374565b593ed86cf0d78b8892cec3a2a1084dbf125577fcb"
+        }
+      },
+      "scissors_handle": {
+        "triangles": 798,
+        "euler_number": -2,
+        "components": 1,
+        "mm3": 13490.476154858276,
+        "min_area_mm2": 0.6884886629448688,
+        "raw_accessor_sha256": {
+          "position": "f1088a6ad959612f447e8e1378bf26a6c3be879bdd147ba8749d028fa031f578",
+          "normal": "0be506d7c96fb2c446043df3fa99f9862e818a006e7c6bee89b071ddaa123338",
+          "indices": "cc639f3859a60fdfb0c79158acf9ba705588d892967233edf5a0e54098c8ee6a"
+        }
+      }
+    },
+    "marker_parent": {
+      "scissors_shaft": "scissors_root",
+      "scissors_clevis": "scissors_root",
+      "scissors_hinge": "scissors_root",
+      "scissors_jaw_left": "scissors_root",
+      "scissors_jaw_right": "scissors_root",
+      "scissors_handle": "scissors_root",
+      "scissors_hinge_center": "scissors_root",
+      "scissors_closed_tip_ref": "scissors_root",
+      "scissors_cutting_point": "scissors_jaw_left",
+      "scissors_distal_tip": "scissors_jaw_left",
+      "scissors_opposing_edge_point": "scissors_jaw_right"
+    },
+    "all_pair_solid_check": {
+      "0": {
+        "scissors_shaft/scissors_clevis": {
+          "gap_mm": 0.0,
+          "intersection_volume_mm3": 6.336212489312624e-05
+        },
+        "scissors_shaft/scissors_hinge": {
+          "gap_mm": 3.803286044858396,
+          "intersection_volume_mm3": 0.0
+        },
+        "scissors_shaft/scissors_jaw_left": {
+          "gap_mm": 2.9614585638046265,
+          "intersection_volume_mm3": 0.0
+        },
+        "scissors_shaft/scissors_jaw_right": {
+          "gap_mm": 2.9609185131266713,
+          "intersection_volume_mm3": 0.0
+        },
+        "scissors_shaft/scissors_handle": {
+          "gap_mm": 0.0,
+          "intersection_volume_mm3": 0.0
+        },
+        "scissors_clevis/scissors_hinge": {
+          "gap_mm": 0.03885647096825431,
+          "intersection_volume_mm3": 0.0
+        },
+        "scissors_clevis/scissors_jaw_left": {
+          "gap_mm": 0.08999998681247234,
+          "intersection_volume_mm3": 0.0
+        },
+        "scissors_clevis/scissors_jaw_right": {
+          "gap_mm": 0.08999998681247234,
+          "intersection_volume_mm3": 0.0
+        },
+        "scissors_clevis/scissors_handle": {
+          "gap_mm": 325.5000001937151,
+          "intersection_volume_mm3": 0.0
+        },
+        "scissors_hinge/scissors_jaw_left": {
+          "gap_mm": 0.06144296319731162,
+          "intersection_volume_mm3": 0.0
+        },
+        "scissors_hinge/scissors_jaw_right": {
+          "gap_mm": 0.06144296319731162,
+          "intersection_volume_mm3": 0.0
+        },
+        "scissors_hinge/scissors_handle": {
+          "gap_mm": 329.3032974889502,
+          "intersection_volume_mm3": 0.0
+        },
+        "scissors_jaw_left/scissors_jaw_right": {
+          "gap_mm": 0.0599999984842725,
+          "intersection_volume_mm3": 0.0
+        },
+        "scissors_jaw_left/scissors_handle": {
+          "gap_mm": 328.4614700078964,
+          "intersection_volume_mm3": 0.0
+        },
+        "scissors_jaw_right/scissors_handle": {
+          "gap_mm": 328.46092995721847,
+          "intersection_volume_mm3": 0.0
+        }
+      },
+      "11": {
+        "scissors_shaft/scissors_clevis": {
+          "gap_mm": 0.0,
+          "intersection_volume_mm3": 6.336212489312624e-05
+        },
+        "scissors_shaft/scissors_hinge": {
+          "gap_mm": 3.803286044858396,
+          "intersection_volume_mm3": 0.0
+        },
+        "scissors_shaft/scissors_jaw_left": {
+          "gap_mm": 2.9608113777961194,
+          "intersection_volume_mm3": 0.0
+        },
+        "scissors_shaft/scissors_jaw_right": {
+          "gap_mm": 2.961177933153749,
+          "intersection_volume_mm3": 0.0
+        },
+        "scissors_shaft/scissors_handle": {
+          "gap_mm": 0.0,
+          "intersection_volume_mm3": 0.0
+        },
+        "scissors_clevis/scissors_hinge": {
+          "gap_mm": 0.03885647096825431,
+          "intersection_volume_mm3": 0.0
+        },
+        "scissors_clevis/scissors_jaw_left": {
+          "gap_mm": 0.08999998681247234,
+          "intersection_volume_mm3": 0.0
+        },
+        "scissors_clevis/scissors_jaw_right": {
+          "gap_mm": 0.08999998681247234,
+          "intersection_volume_mm3": 0.0
+        },
+        "scissors_clevis/scissors_handle": {
+          "gap_mm": 325.5000001937151,
+          "intersection_volume_mm3": 0.0
+        },
+        "scissors_hinge/scissors_jaw_left": {
+          "gap_mm": 0.05984810436621538,
+          "intersection_volume_mm3": 0.0
+        },
+        "scissors_hinge/scissors_jaw_right": {
+          "gap_mm": 0.05984810436621538,
+          "intersection_volume_mm3": 0.0
+        },
+        "scissors_hinge/scissors_handle": {
+          "gap_mm": 329.3032974889502,
+          "intersection_volume_mm3": 0.0
+        },
+        "scissors_jaw_left/scissors_jaw_right": {
+          "gap_mm": 0.0599999984842725,
+          "intersection_volume_mm3": 0.0
+        },
+        "scissors_jaw_left/scissors_handle": {
+          "gap_mm": 328.4608228218879,
+          "intersection_volume_mm3": 0.0
+        },
+        "scissors_jaw_right/scissors_handle": {
+          "gap_mm": 328.46118937724555,
+          "intersection_volume_mm3": 0.0
+        }
+      },
+      "22": {
+        "scissors_shaft/scissors_clevis": {
+          "gap_mm": 0.0,
+          "intersection_volume_mm3": 6.336212489312624e-05
+        },
+        "scissors_shaft/scissors_hinge": {
+          "gap_mm": 3.803286044858396,
+          "intersection_volume_mm3": 0.0
+        },
+        "scissors_shaft/scissors_jaw_left": {
+          "gap_mm": 2.960075966723309,
+          "intersection_volume_mm3": 0.0
+        },
+        "scissors_shaft/scissors_jaw_right": {
+          "gap_mm": 2.9600479035510148,
+          "intersection_volume_mm3": 0.0
+        },
+        "scissors_shaft/scissors_handle": {
+          "gap_mm": 0.0,
+          "intersection_volume_mm3": 0.0
+        },
+        "scissors_clevis/scissors_hinge": {
+          "gap_mm": 0.03885647096825431,
+          "intersection_volume_mm3": 0.0
+        },
+        "scissors_clevis/scissors_jaw_left": {
+          "gap_mm": 0.08999998681247234,
+          "intersection_volume_mm3": 0.0
+        },
+        "scissors_clevis/scissors_jaw_right": {
+          "gap_mm": 0.08999998681247234,
+          "intersection_volume_mm3": 0.0
+        },
+        "scissors_clevis/scissors_handle": {
+          "gap_mm": 325.5000001937151,
+          "intersection_volume_mm3": 0.0
+        },
+        "scissors_hinge/scissors_jaw_left": {
+          "gap_mm": 0.06016634117377093,
+          "intersection_volume_mm3": 0.0
+        },
+        "scissors_hinge/scissors_jaw_right": {
+          "gap_mm": 0.06016634117377093,
+          "intersection_volume_mm3": 0.0
+        },
+        "scissors_hinge/scissors_handle": {
+          "gap_mm": 329.3032974889502,
+          "intersection_volume_mm3": 0.0
+        },
+        "scissors_jaw_left/scissors_jaw_right": {
+          "gap_mm": 0.0599999984842725,
+          "intersection_volume_mm3": 0.0
+        },
+        "scissors_jaw_left/scissors_handle": {
+          "gap_mm": 328.4600874108151,
+          "intersection_volume_mm3": 0.0
+        },
+        "scissors_jaw_right/scissors_handle": {
+          "gap_mm": 328.4600593476428,
+          "intersection_volume_mm3": 0.0
+        }
+      }
+    },
+    "triangles": 2498,
+    "max_land_center_trace_surface_residual_mm": 5.531265288716712e-13,
+    "max_cut_marker_pose_error_mm": 5.685035733124713e-14,
+    "sampled_steps_per_trace_segment": 257
+  },
+  "fixed_reference_note": "scissors_closed_tip_ref is a fixed VIRTUAL axial anchor. scissors_distal_tip is an actual moving left-blade vertex. The left cutting / right opposing finite markers are separate children. Both visuals have exact same semantic nodes, parents, matrices, child order, materials, scenes and working-blade accessor payloads (including triangle index/order). No marker invention, no #139 scissors GLB used."
+}

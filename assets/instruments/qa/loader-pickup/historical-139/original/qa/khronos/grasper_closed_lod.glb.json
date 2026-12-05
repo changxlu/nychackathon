@@ -1,0 +1,68 @@
+{
+  "info": {
+    "animationCount": 0,
+    "drawCallCount": 5,
+    "generator": "Canonical render LOD; meshoptimizer 1.0.1; original named rig",
+    "hasDefaultScene": true,
+    "hasMorphTargets": false,
+    "hasSkins": false,
+    "hasTextures": false,
+    "materialCount": 5,
+    "maxAttributes": 2,
+    "maxInfluences": 0,
+    "maxUVs": 0,
+    "resources": [
+      {
+        "byteLength": 44868,
+        "mimeType": "application/gltf-buffer",
+        "pointer": "/buffers/0",
+        "storage": "glb"
+      }
+    ],
+    "totalTriangleCount": 2498,
+    "totalVertexCount": 1245,
+    "version": "2.0"
+  },
+  "issues": {
+    "messages": [
+      {
+        "code": "NODE_EMPTY",
+        "message": "Empty node encountered.",
+        "pointer": "/nodes/6",
+        "severity": 2
+      },
+      {
+        "code": "NODE_EMPTY",
+        "message": "Empty node encountered.",
+        "pointer": "/nodes/7",
+        "severity": 2
+      },
+      {
+        "code": "NODE_EMPTY",
+        "message": "Empty node encountered.",
+        "pointer": "/nodes/8",
+        "severity": 2
+      },
+      {
+        "code": "NODE_EMPTY",
+        "message": "Empty node encountered.",
+        "pointer": "/nodes/9",
+        "severity": 2
+      },
+      {
+        "code": "NODE_EMPTY",
+        "message": "Empty node encountered.",
+        "pointer": "/nodes/10",
+        "severity": 2
+      }
+    ],
+    "numErrors": 0,
+    "numHints": 0,
+    "numInfos": 5,
+    "numWarnings": 0,
+    "truncated": false
+  },
+  "mimeType": "model/gltf-binary",
+  "uri": "grasper_closed_lod.glb",
+  "validatorVersion": "2.0.0-dev.3.10"
+}

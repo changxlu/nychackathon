@@ -1,0 +1,138 @@
+{
+  "schema_version": 1,
+  "profile_id": "scissors.rehearsal_rigid.v1",
+  "scope": "Optional asset-side bindings only. Not auto-loaded, no Unity component, no change to existing behavior or Contract 2. Training only.",
+  "tool_ids": [
+    "scissors"
+  ],
+  "reference_commit": "ffee2b904f1d0d367354ca3eb38b1cf09a3a2db8",
+  "assets": {
+    "default": "scissors.glb",
+    "variants": [
+      {
+        "file": "scissors.glb",
+        "sha256": "f862a747ae9c7b9088bdabc75c95bc7f2d3b3e8f38e4eb8e4832119ad7f0270f",
+        "rest_pose": "closed",
+        "default_controller": "manual_absolute_local_rotation",
+        "embedded_jaw_animation": null
+      },
+      {
+        "file": "scissors_lod.glb",
+        "sha256": "430acce59dd99e6daf6a0a13dde8230a7ea5096be84a09291c721a2f71907d31",
+        "rest_pose": "closed",
+        "default_controller": "manual_absolute_local_rotation",
+        "embedded_jaw_animation": null
+      }
+    ],
+    "loose_frames": "frames.json",
+    "loose_frames_sha256": "c6c82ccaf3b793cbd14daa436e6eb2752604c8296af91e1b17b64169ec6603b1",
+    "companion_directory": "companion",
+    "full_frames_member": "scissors_frames.json",
+    "contact_member": "scissors_contact_reference.json",
+    "proxy_spec_member": "proxy_spec.json",
+    "proxy_visual_member": "proxy_reference.glb"
+  },
+  "mount": {
+    "imported_semantic_root": "scissors_root",
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "tracking_anchor": "fixed closed reach plane on shaft axis; no equality with edge/tissue contact",
+    "authored_root_to_closed_tip_m": [
+      0.0,
+      0.0,
+      0.3485900293290615
+    ],
+    "tip_from_imported_visual_root": {
+      "position_m": [
+        0.0,
+        0.0,
+        -0.3485900293290615
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    "hinge_in_tip_m": [
+      0.0,
+      0.0,
+      -0.018590029329061508
+    ],
+    "raw_gltf_to_unity_position_diagonal": [
+      -1,
+      1,
+      1
+    ],
+    "raw_gltf_to_unity_quaternion_xyzw_component_factors": [
+      1,
+      -1,
+      -1,
+      1
+    ],
+    "rule": "Let glTFast convert once; local +X rotation sign retained under MirrorX. Tip wrapper is identity, visual root gets negative reach offset. Never also move jaw pivots or use the alternative grip solve simultaneously."
+  },
+  "input": {
+    "telemetry": "j=0 closed; j=1 fully open",
+    "reset_jaw": 1,
+    "authored_jaw_at_load": 0,
+    "drive": "Clamp finite j, reject nonfinite; absolute local axis-angle about +X from identity rest. No incremental angles or secondary animation.",
+    "linear_deg_at_jaw_0_then_1": {
+      "scissors_jaw_left": [
+        0,
+        -22
+      ],
+      "scissors_jaw_right": [
+        0,
+        22
+      ]
+    },
+    "pose_table": "geometry/pose_gaps.csv"
+  },
+  "registration": {
+    "root_from_asset_grip": {
+      "position_m": [
+        0,
+        -0.032,
+        -0.05
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    "alternative_grip_solve": "world_from_root = world_from_device * device_from_asset_grip * inverse(root_from_asset_grip); calibrate per hand. Alternative to tip solve, not an extra offset.",
+    "scene_port": "No per-case port supplied; sidecar datum is an optional shaft station only."
+  },
+  "contact": {
+    "active_region_ids": [
+      "sc.active_edge.left.v1",
+      "sc.active_edge.right.v1"
+    ],
+    "passive_back_region_ids": [
+      "sc.passive_back.left.v1",
+      "sc.passive_back.right.v1"
+    ],
+    "gross_proxy_count": 41,
+    "external_targets_by_default": [],
+    "physics_coefficients": null,
+    "force_or_damage_threshold": null,
+    "new_behavior_implemented": false,
+    "proposed_adapter": "Gate any future cut on closing traversal and the same scenario-eligible external target reaching the two finite opposite land regions; reject back-only, entire-jaw and near-tip sphere hits. Do not emit an extra event on top of the legacy cut path."
+  },
+  "binding_status": {
+    "current_pinned_runtime": "Pinned Scissors.cs builds separate procedural 12 mm blades, independently offset hinges and 24\u00b0 signed half-opening; 3 mm sphere 4.8 mm behind procedural tip. SetClosed refreshes nearest contact when the button closes before visual interpolation; guards/telemetry differ from any finite-edge adapter. These GLBs/JSON are not wired or runtime-tested.",
+    "warning": "Do not overwrite current scripts or equate nearest-sphere events with an edge sweep. B owns Unity, binding and any behavior validation. Preserve mesh names; instantiate proxy solids on separate carriers after SetVisual, which removes descendants\u2019 colliders. Do not bind labels as solids."
+  },
+  "sources": {
+    "tool_spec": "https://github.com/changxlu/nychackathon/blob/ffee2b904f1d0d367354ca3eb38b1cf09a3a2db8/assets/instruments/TOOL_SPEC.md",
+    "runtime_scissors": "https://github.com/changxlu/nychackathon/blob/ffee2b904f1d0d367354ca3eb38b1cf09a3a2db8/unity/Assets/Scripts/Runtime/Instruments/Scissors.cs",
+    "runtime_base": "https://github.com/changxlu/nychackathon/blob/ffee2b904f1d0d367354ca3eb38b1cf09a3a2db8/unity/Assets/Scripts/Runtime/Instruments/InstrumentBase.cs"
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "info": {
+    "animationCount": 0,
+    "drawCallCount": 45,
+    "generator": "NYC Surgical Rehearsal | scissors checkpoint",
+    "hasDefaultScene": true,
+    "hasMorphTargets": false,
+    "hasSkins": false,
+    "hasTextures": false,
+    "materialCount": 3,
+    "maxAttributes": 2,
+    "maxInfluences": 0,
+    "maxUVs": 0,
+    "resources": [
+      {
+        "byteLength": 43224,
+        "mimeType": "application/gltf-buffer",
+        "pointer": "/buffers/0",
+        "storage": "glb"
+      }
+    ],
+    "totalTriangleCount": 972,
+    "totalVertexCount": 1558,
+    "version": "2.0"
+  },
+  "issues": {
+    "messages": [],
+    "numErrors": 0,
+    "numHints": 0,
+    "numInfos": 0,
+    "numWarnings": 0,
+    "truncated": false
+  },
+  "mimeType": "model/gltf-binary",
+  "uri": "proxy_reference.glb",
+  "validatorVersion": "2.0.0-dev.3.10"
+}

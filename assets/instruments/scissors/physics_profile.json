@@ -21,12 +21,20 @@
       }
     ],
     "loose_frames": "frames.json",
-    "loose_frames_sha256": "10889fa484fd5637e83dd156f0b3abd735ac56363624e980e8e88f81d6faf0c2",
+    "loose_frames_sha256": "b3371c840fe62e5db7a861060daee015da34c8ada5f579b0c9d6d41bfaa82e74",
     "companion_directory": "companion",
     "full_frames_member": "scissors_frames.json",
     "contact_member": "scissors_contact_reference.json",
     "proxy_spec_member": "proxy_spec.json",
-    "proxy_visual_member": "proxy_reference.glb"
+    "proxy_visual_member": "proxy_reference.glb",
+    "loader_document": "tool.json",
+    "optional_render_lod": {
+      "file": "lod/scissors_lod.glb",
+      "sha256": "c73c1f54d28f44d52c1797bbc3f5875ed60cd9b6ba3fe9d35f566085bd2efcb7",
+      "not_automatically_selected": true
+    },
+    "stock_proxy_adapter": "loader-v2/contact_reference.json",
+    "physical_source_sidecars": "The original companion directory is a preserved authoring fixture. Root frames/profile + tool.json are authoritative for this pickup. Never let an old companion ZIP replace them."
   },
   "mount": {
     "parent_space": "controller tip, imported Unity metres",

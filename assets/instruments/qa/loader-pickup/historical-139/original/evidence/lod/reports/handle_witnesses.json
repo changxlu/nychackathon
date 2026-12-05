@@ -1,0 +1,106 @@
+{
+  "grasper": {
+    "node": "grasper_handle",
+    "view": [
+      -1,
+      2,
+      1
+    ],
+    "handle_only_full_to_low": {
+      "lower_mm": 0.6338099803309237,
+      "upper_mm": 0.6338099803309237,
+      "witness_uv_mm": [
+        -37.70941642998533,
+        -32.637141708285725
+      ],
+      "bisection_rounds": 4
+    },
+    "full_scene_pose_maxima": {
+      "0": {
+        "lower_with_guard_mm": 0.6338098803309238,
+        "upper_with_guard_mm": 0.6338100803309237,
+        "max_mm_rounded_6dp": 0.63381,
+        "worst_view": [
+          -1,
+          2,
+          1
+        ],
+        "witness_direction": "full_to_low"
+      },
+      "0.5": {
+        "lower_with_guard_mm": 0.6338098803309238,
+        "upper_with_guard_mm": 0.6338100803309237,
+        "max_mm_rounded_6dp": 0.63381,
+        "worst_view": [
+          -1,
+          2,
+          1
+        ],
+        "witness_direction": "full_to_low"
+      },
+      "1": {
+        "lower_with_guard_mm": 0.6338098803309238,
+        "upper_with_guard_mm": 0.6338100803309237,
+        "max_mm_rounded_6dp": 0.63381,
+        "worst_view": [
+          -1,
+          2,
+          1
+        ],
+        "witness_direction": "full_to_low"
+      }
+    }
+  },
+  "clip_applier": {
+    "node": "clip_applier_handle",
+    "view": [
+      1,
+      0,
+      -1
+    ],
+    "handle_only_full_to_low": {
+      "lower_mm": 0.3262791990187154,
+      "upper_mm": 0.3262791990187154,
+      "witness_uv_mm": [
+        33.274351124010984,
+        -49.235548824071884
+      ],
+      "bisection_rounds": 5
+    },
+    "full_scene_pose_maxima": {
+      "0": {
+        "lower_with_guard_mm": 0.3262790990187154,
+        "upper_with_guard_mm": 0.3262792990187154,
+        "max_mm_rounded_6dp": 0.326279,
+        "worst_view": [
+          1,
+          0,
+          -1
+        ],
+        "witness_direction": "full_to_low"
+      },
+      "0.5": {
+        "lower_with_guard_mm": 0.3262790990187154,
+        "upper_with_guard_mm": 0.3262792990187154,
+        "max_mm_rounded_6dp": 0.326279,
+        "worst_view": [
+          1,
+          0,
+          -1
+        ],
+        "witness_direction": "full_to_low"
+      },
+      "1": {
+        "lower_with_guard_mm": 0.3262790990187154,
+        "upper_with_guard_mm": 0.3262792990187154,
+        "max_mm_rounded_6dp": 0.326279,
+        "worst_view": [
+          1,
+          0,
+          -1
+        ],
+        "witness_direction": "full_to_low"
+      }
+    }
+  }
+}

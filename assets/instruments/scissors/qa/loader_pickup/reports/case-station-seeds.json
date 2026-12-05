@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "note": "File-arc intervals from the actions stream measured against exact case meshes; entire tube envelope outside all other structure walls + plate after omitting the modeled fat cover. With intact fat there is NO certified exposed interval. Numbers choose offline fixture centers only. As in the companion clip budget, midpoint of a contiguous conditional interval, not inferred from a cut probe. The two centerlines are not interchangeable.",
+  "source_inputs": {
+    "case_001/centerlines.json": "129b58b118dd46869a7ce8fc4344215f12e442052ebae3de174d856fb96801ae",
+    "case_004/centerlines.json": "22709c6a748491c0a2eb875fd04d60d6eadafe4e36ec58110b42d36bca45beed"
+  },
+  "targets": {
+    "case_001/cystic_artery": {
+      "authored_conditional_exposure_interval_mm": [
+        7.350518792637319,
+        20.094081264655284
+      ],
+      "authored_clip_cut_clip_center_arcs_mm": [
+        10.729354717117843,
+        13.722300028646302,
+        16.71524534017476
+      ],
+      "authored_center_gltf_mm": [
+        -11.614240665653853,
+        20.8748128540509,
+        21.229711232287915
+      ],
+      "reported_fitted_arc_mm": 13.791231078463731
+    },
+    "case_001/cystic_duct": {
+      "authored_conditional_exposure_interval_mm": [
+        5.194585029165122,
+        13.306129343938352
+      ],
+      "authored_clip_cut_clip_center_arcs_mm": [
+        6.836414144678871,
+        9.250357186551737,
+        11.664300228424603
+      ],
+      "authored_center_gltf_mm": [
+        -20.129862358115638,
+        11.541057690650284,
+        25.397444658321742
+      ],
+      "reported_fitted_arc_mm": 9.525259269112931
+    },
+    "case_004/cystic_artery": {
+      "authored_conditional_exposure_interval_mm": [
+        3.556351915988043,
+        15.144464900668183
+      ],
+      "authored_clip_cut_clip_center_arcs_mm": [
+        6.501894282716883,
+        9.350408408328112,
+        12.198922533939342
+      ],
+      "authored_center_gltf_mm": [
+        7.030971502136926,
+        40.17226731503534,
+        9.497742875534232
+      ],
+      "reported_fitted_arc_mm": 9.540721717373401
+    },
+    "case_004/cystic_duct": {
+      "authored_conditional_exposure_interval_mm": [
+        5.072907560194872,
+        11.184363124839088
+      ],
+      "authored_clip_cut_clip_center_arcs_mm": [
+        5.96470339441024,
+        8.12863534251698,
+        10.292567290623719
+      ],
+      "authored_center_gltf_mm": [
+        -4.2349102112285175,
+        40.43507321585181,
+        14.262712535933346
+      ],
+      "reported_fitted_arc_mm": 8.366908354979328
+    }
+  }
+}

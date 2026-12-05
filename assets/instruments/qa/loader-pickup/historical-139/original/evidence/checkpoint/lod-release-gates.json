@@ -1,0 +1,263 @@
+{
+  "clip_applier_lod": {
+    "Khronos": {
+      "numErrors": 0,
+      "numHints": 0,
+      "numInfos": 0,
+      "numWarnings": 0
+    },
+    "full_sha256": "7fa6c49bf0c430ec24d50fabdc72cac9dbc2a776a47b82979679977ad011b9b5",
+    "lod_sha256": "3bfdf3215ce00dba778900b590578387c81b8b8872149a1f80cf1b5bacb986f8",
+    "named_NODE_EMPTY": [],
+    "node_count": 8,
+    "node_sha256": "3bbc332087273777862adb6fb7778f5d73ce72735f80ca7b19dd12bf09dd4cfe",
+    "pivot_m": [
+      0,
+      0,
+      0.33
+    ],
+    "poses": [
+      {
+        "full_low_all_mesh_AABB_max_delta_mm": 0,
+        "jaw": 0,
+        "label": "closed",
+        "left_right_signed_degrees": [
+          7.5,
+          -7.5
+        ],
+        "loaded_Formed": 1,
+        "source_file": "reports/silhouette.json",
+        "tool_max_silhouette_15_views_mm": {
+          "lower_with_guard_mm": 0.3262790990187154,
+          "max_mm_rounded_6dp": 0.326279,
+          "upper_with_guard_mm": 0.3262792990187154,
+          "witness_direction": "full_to_low",
+          "worst_view": [
+            1,
+            0,
+            -1
+          ]
+        }
+      },
+      {
+        "full_low_all_mesh_AABB_max_delta_mm": 0,
+        "jaw": 0.5,
+        "label": "half",
+        "left_right_signed_degrees": [
+          3.75,
+          -3.75
+        ],
+        "loaded_Formed": 0.5,
+        "source_file": "reports/silhouette.json",
+        "tool_max_silhouette_15_views_mm": {
+          "lower_with_guard_mm": 0.3262790990187154,
+          "max_mm_rounded_6dp": 0.326279,
+          "upper_with_guard_mm": 0.3262792990187154,
+          "witness_direction": "full_to_low",
+          "worst_view": [
+            1,
+            0,
+            -1
+          ]
+        }
+      },
+      {
+        "full_low_all_mesh_AABB_max_delta_mm": 0,
+        "jaw": 1,
+        "label": "open",
+        "left_right_signed_degrees": [
+          0.0,
+          -0.0
+        ],
+        "loaded_Formed": 0,
+        "source_file": "reports/silhouette.json",
+        "tool_max_silhouette_15_views_mm": {
+          "lower_with_guard_mm": 0.3262790990187154,
+          "max_mm_rounded_6dp": 0.326279,
+          "upper_with_guard_mm": 0.3262792990187154,
+          "witness_direction": "full_to_low",
+          "worst_view": [
+            1,
+            0,
+            -1
+          ]
+        }
+      }
+    ],
+    "reachable_primitives": 6,
+    "role": "clip_applier_lod",
+    "scope": "Source-authenticated, render-only. Contact bindings and runtime deployment are unchanged and untested.",
+    "status": "OFFLINE_RENDER_ASSET_PASS",
+    "triangles": 2498,
+    "triangles_by_render_node": {
+      "clip_applier_clip": 152,
+      "clip_applier_handle": 1218,
+      "clip_applier_hinge": 180,
+      "clip_applier_jaw_left": 334,
+      "clip_applier_jaw_right": 334,
+      "clip_applier_shaft": 280
+    },
+    "unchanged_working_properties": {
+      "clip_applier_clip": {
+        "triangles": 152,
+        "unchanged_accessor_payload_sha256": {
+          "NORMAL": "915a1feaa028e871cb5e46173b4646588e26c945aafd769e4ae947f6637c64af",
+          "POSITION": "7b6493b4ec3c35280e3de865165afd5cd900dc6991b0de06b5d6c12c5237fc2f",
+          "indices": "420df86006bfaa2cf3553b9b8c030b8e73a932f587c53bb17a5d9008febbccdc",
+          "target_0_NORMAL": "1769e0781a3851a48b150f73866943ea35eea7259569e874093365c3f549f6b9",
+          "target_0_POSITION": "e6f2a2b817912c72513dc68dcf4c262e70ad5c0eb105649e43931907d4686a73"
+        }
+      },
+      "clip_applier_jaw_left": {
+        "triangles": 334,
+        "unchanged_accessor_payload_sha256": {
+          "NORMAL": "3ebeded408e62108d0aa2fc460a04ff7e7a400ce5b6f47c622c6b473a51b874e",
+          "POSITION": "b515310d84495b4c7baf9e36d31a9333744e901c7d9d9bf86747dd451792c234",
+          "indices": "86ecfb1318e6b814a3efa3d97962cfda0933f16c9137d90dc580cc990d6320fa"
+        }
+      },
+      "clip_applier_jaw_right": {
+        "triangles": 334,
+        "unchanged_accessor_payload_sha256": {
+          "NORMAL": "a2fa2c263f7e3f687f8b7523acfbed0e0095fb3d55ca791c39e44045a5ed2de0",
+          "POSITION": "0fd1e9cd138e22d1737775c89e12e71add4b00bbebf2883b6c2caf83ee384d7d",
+          "indices": "6da1dd062d05f8eafa2c32992461e33e8578cf1ff5da234bd06a6490e99989f5"
+        }
+      }
+    }
+  },
+  "grasper_lod": {
+    "Khronos": {
+      "numErrors": 0,
+      "numHints": 0,
+      "numInfos": 5,
+      "numWarnings": 0
+    },
+    "full_sha256": "742323c70b0350ac61045e561854599f7ca0724a432688e70e6b00025bbc195e",
+    "lod_sha256": "17f9238e82a254c88e41e828e2489c08c5f0f86e6d36e7af2a4001b491a6f6f5",
+    "named_NODE_EMPTY": [
+      "shaft_axis_origin",
+      "hinge_center",
+      "tip_ref_closed",
+      "left_contact_ref",
+      "right_contact_ref"
+    ],
+    "node_count": 11,
+    "node_sha256": "21b96c0c772f8d3a98d7210fb14f9f5291644588eee12c09b205725228868f06",
+    "pivot_m": [
+      0,
+      0,
+      0.33
+    ],
+    "poses": [
+      {
+        "full_low_all_mesh_AABB_max_delta_mm": 0,
+        "jaw": 0,
+        "label": "closed",
+        "left_right_signed_degrees": [
+          0,
+          0
+        ],
+        "loaded_Formed": null,
+        "source_file": "reports/silhouette.json",
+        "tool_max_silhouette_15_views_mm": {
+          "lower_with_guard_mm": 0.6338098803309238,
+          "max_mm_rounded_6dp": 0.63381,
+          "upper_with_guard_mm": 0.6338100803309237,
+          "witness_direction": "full_to_low",
+          "worst_view": [
+            -1,
+            2,
+            1
+          ]
+        }
+      },
+      {
+        "full_low_all_mesh_AABB_max_delta_mm": 0,
+        "jaw": 0.5,
+        "label": "half",
+        "left_right_signed_degrees": [
+          12.5,
+          -12.5
+        ],
+        "loaded_Formed": null,
+        "source_file": "reports/silhouette.json",
+        "tool_max_silhouette_15_views_mm": {
+          "lower_with_guard_mm": 0.6338098803309238,
+          "max_mm_rounded_6dp": 0.63381,
+          "upper_with_guard_mm": 0.6338100803309237,
+          "witness_direction": "full_to_low",
+          "worst_view": [
+            -1,
+            2,
+            1
+          ]
+        }
+      },
+      {
+        "full_low_all_mesh_AABB_max_delta_mm": 0,
+        "jaw": 1,
+        "label": "open",
+        "left_right_signed_degrees": [
+          25,
+          -25
+        ],
+        "loaded_Formed": null,
+        "source_file": "reports/silhouette.json",
+        "tool_max_silhouette_15_views_mm": {
+          "lower_with_guard_mm": 0.6338098803309238,
+          "max_mm_rounded_6dp": 0.63381,
+          "upper_with_guard_mm": 0.6338100803309237,
+          "witness_direction": "full_to_low",
+          "worst_view": [
+            -1,
+            2,
+            1
+          ]
+        }
+      }
+    ],
+    "reachable_primitives": 5,
+    "role": "grasper_lod",
+    "scope": "Source-authenticated, render-only. Contact bindings and runtime deployment are unchanged and untested.",
+    "status": "OFFLINE_RENDER_ASSET_PASS",
+    "triangles": 2498,
+    "triangles_by_render_node": {
+      "grasper_handle": 770,
+      "grasper_hinge": 168,
+      "grasper_jaw_left": 740,
+      "grasper_jaw_right": 740,
+      "grasper_shaft": 80
+    },
+    "unchanged_working_properties": {
+      "grasper_jaw_left": {
+        "canonical_inward_grip_plane": {
+          "full_ordinal_count_unchanged": 0,
+          "full_to_lod_protected_geometry_delta_mm": 0,
+          "identical_oriented_face_count": 60,
+          "ordered_corner_and_normal_multiset_sha256": "44e5a2f15c9dca446422bd9731572b8aa31a83060bfdcbb778a885eb3c2184af"
+        },
+        "terminal_cap_all_faces_intersecting_z_ge_cut": {
+          "full_ordinal_count_unchanged": 0,
+          "full_to_lod_protected_geometry_delta_mm": 0,
+          "identical_oriented_face_count": 260,
+          "ordered_corner_and_normal_multiset_sha256": "1e0e676064634d39c202b09a141bb731e8190c4868c8bb48dcaf7fab1febdb7d"
+        }
+      },
+      "grasper_jaw_right": {
+        "canonical_inward_grip_plane": {
+          "full_ordinal_count_unchanged": 0,
+          "full_to_lod_protected_geometry_delta_mm": 0,
+          "identical_oriented_face_count": 60,
+          "ordered_corner_and_normal_multiset_sha256": "44a19f99bc4becad42eacb8b27e4688eff9c9676a1db45f527d20ef80ef1dac4"
+        },
+        "terminal_cap_all_faces_intersecting_z_ge_cut": {
+          "full_ordinal_count_unchanged": 0,
+          "full_to_lod_protected_geometry_delta_mm": 0,
+          "identical_oriented_face_count": 260,
+          "ordered_corner_and_normal_multiset_sha256": "12ca24f5a39fa9ea74008fe49232a0c76efe3c1f3da4a80b5058d4ebea4528a7"
+        }
+      }
+    }
+  }
+}

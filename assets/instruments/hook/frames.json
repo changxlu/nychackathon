@@ -1,0 +1,170 @@
+{
+  "action_geometry": {
+    "active_reference": {
+      "existing_node": "hook_root/hook_active_tip",
+      "meaning": "existing fixed electrode datum, not shaft length; no geometry edits",
+      "position_root_mm": [
+        0.0,
+        -1.9,
+        353.2
+      ],
+      "unchanged": true
+    },
+    "audience": "@B-William, @A-devin; offline simulation recommendations. Additive sidecar only; not tool.json or a change to stock behavior.",
+    "full_visual_source_sha256": "7b47ea4c072eca259ae7d6bf1fef5c3a02a370ef9d04b8638804702bb410ee85",
+    "physical_shaft": {
+      "class_field": "ShaftLengthAdultM",
+      "class_length_mm": 360,
+      "class_point_delta_mm": -34.4999885559082,
+      "comparison": "inside sourced adult family interval, not at 360 mm class point; 450 mm is separate bariatric variant",
+      "diameter_across_x_mm": 4.999999888241291,
+      "diameter_delta_mm": -1.1175870895385742e-07,
+      "entire_shaft_named_node_max_x_span_mm_not_used": 4.999999888241291,
+      "family_310_to_370_low_high_margins_mm": [
+        15.500011444091797,
+        44.4999885559082
+      ],
+      "gltf_root_z_mm": [
+        0.0,
+        325.5000114440918
+      ],
+      "length_mm": 325.5000114440918,
+      "node": "hook_shaft",
+      "nominal_diameter_mm": 5,
+      "side_triangles": 96
+    },
+    "schema_version": 1,
+    "source_frames_url": "https://github.com/changxlu/nychackathon/blob/e1c856726d9413df1dada0e4bc88343ac898a79a/assets/instruments/hook/frames.json",
+    "space": "right-handed glTF root; mm unless explicitly named _m; root +Z distal"
+  },
+  "active_tip_ref_mm": [
+    0,
+    -1.9,
+    353.2
+  ],
+  "active_tip_root_m": [
+    0.0,
+    -0.0019,
+    0.3532
+  ],
+  "asset_sha256": "7b47ea4c072eca259ae7d6bf1fef5c3a02a370ef9d04b8638804702bb410ee85",
+  "axial_reach_ref_mm": [
+    0,
+    0,
+    353.2
+  ],
+  "cad_unit": "mm",
+  "closed_tip_ref_mm": [
+    0,
+    -1.9,
+    353.2
+  ],
+  "datum_note": "closed_tip_ref_mm is a compatibility alias of the physical fixed active rim, NOT a closed-jaw state. The free-end pole and projected axial reach are distinct.",
+  "detailed_frames_member": "hook_frames.json",
+  "fixed_distal_datum_mm": [
+    0,
+    0,
+    330
+  ],
+  "frame": "Right-handed glTF: +Z distal, +Y up, +X transverse. Model root at shaft centre/handle junction. Unity importer converts handedness once.",
+  "free_end_pole_root_mm": [
+    0,
+    -2.45,
+    352.65
+  ],
+  "glb_unit": "m",
+  "hinge_axis": null,
+  "hinge_center_mm": null,
+  "joint": null,
+  "left_range_x_deg": null,
+  "model": "hook",
+  "parts": {
+    "hook_electrode": {
+      "max_root_mm": [
+        0.55,
+        1.85,
+        353.2
+      ],
+      "min_root_mm": [
+        -0.55,
+        -2.45,
+        343.5
+      ],
+      "origin_mm": [
+        0,
+        1.3,
+        343.5
+      ],
+      "role": "fixed metal; only the indexed contact patch is eligible",
+      "triangles": 1792
+    },
+    "hook_handle": {
+      "max_root_mm": [
+        10.9376917,
+        10.4,
+        0.0
+      ],
+      "min_root_mm": [
+        -10.9376917,
+        -12.8,
+        -126.0
+      ],
+      "origin_mm": [
+        0,
+        0,
+        0
+      ],
+      "role": "fixed handpiece; incidental only",
+      "triangles": 5280
+    },
+    "hook_neck": {
+      "max_root_mm": [
+        2.5,
+        2.5,
+        343.5
+      ],
+      "min_root_mm": [
+        -2.5,
+        -2.5,
+        325.5
+      ],
+      "origin_mm": [
+        0,
+        0,
+        325.5
+      ],
+      "role": "insulated fixed transition, inactive",
+      "triangles": 704
+    },
+    "hook_shaft": {
+      "max_root_mm": [
+        2.5,
+        2.5,
+        325.5
+      ],
+      "min_root_mm": [
+        -2.5,
+        -2.5,
+        0.0
+      ],
+      "origin_mm": [
+        0,
+        0,
+        0
+      ],
+      "role": "straight insulated shaft; inactive",
+      "triangles": 192
+    }
+  },
+  "rest_pose": "fixed",
+  "right_range_x_deg": null,
+  "root": "hook_root",
+  "rotation_local_to_root_xyzw": [
+    0,
+    0,
+    0,
+    1
+  ],
+  "schema_version": 1,
+  "triangles": 7968
+}

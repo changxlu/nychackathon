@@ -1,0 +1,30 @@
+{
+  "clip_applier": {
+    "source_base": "51562cbc568421a050106398038cc4a2f42683b56feee0385b926b00d0d05e6e",
+    "accepted_owner_patch": "36b42fee210984c4ea0665ee55069dc0d819abaa258144c81ae8766ba6f08a57",
+    "full_visual": "6ed9b86e047492de38d3901625a9043c4a4ba42d2048b1a3837dc920f155acfa",
+    "result_frame": "93bd0a29df1b1f7fd261aa0fdff4a8fa8e509c18b0a261153eb6e9cb5ca2d79a",
+    "preexisting_keys_unchanged": true
+  },
+  "grasper": {
+    "source_base": "0cca64ee26d36833cc8a22cc3655ad99477ca766fbc732018c8cfb37a18ff4aa",
+    "accepted_owner_patch": "457dfca8e916780aafaba9dfd045e40f5e3a1177e40feeecbc38c705d0b59b58",
+    "full_visual": "742323c70b0350ac61045e561854599f7ca0724a432688e70e6b00025bbc195e",
+    "result_frame": "2f8e22a87eb5a588f0903ed4d6cf51cef5408fb1bc81c458e2025694c42f1f86",
+    "preexisting_keys_unchanged": true
+  },
+  "hook": {
+    "source_base": "d8aded02958861fef344a0e0663e1f33422b8b4ad5c7a8cef3234ec6e8793123",
+    "accepted_owner_patch": "b1ac899ce76ee08daba4f4fc0b76e4612be07446ee39d6e7c9cb540362db0427",
+    "full_visual": "7b47ea4c072eca259ae7d6bf1fef5c3a02a370ef9d04b8638804702bb410ee85",
+    "result_frame": "44163a16b5b4cc31ceda49302231460bf14bb885c473ec2cd4d14aaa3ca1b4b4",
+    "preexisting_keys_unchanged": true
+  },
+  "scissors": {
+    "source_base": "7f8f9af515c09eaf47adfdbc4311b2496e9cc54315b281b679882fbe45c8af5c",
+    "accepted_owner_patch": "78f204b3353d98a8d9751ddf8cd5062e83062b1cf3ebaef079578aff6c25afcc",
+    "full_visual": "cb07db253de5092560ab8da08990a166f0a64d0ca382c1f09224e939a725f6c1",
+    "result_frame": "b3371c840fe62e5db7a861060daee015da34c8ada5f579b0c9d6d41bfaa82e74",
+    "preexisting_keys_unchanged": true
+  }
+}

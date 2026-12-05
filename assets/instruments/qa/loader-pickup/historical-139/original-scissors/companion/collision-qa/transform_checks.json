@@ -1,0 +1,190 @@
+{
+  "full_sha256": "f862a747ae9c7b9088bdabc75c95bc7f2d3b3e8f38e4eb8e4832119ad7f0270f",
+  "lod_sha256": "430acce59dd99e6daf6a0a13dde8230a7ea5096be84a09291c721a2f71907d31",
+  "proxy_sha256": "fdd1f62d65ed0c1877b85cf6f424b32c8bb27eff9fb37b0a5cd99f7913ed35ee",
+  "meters_to_mm": 1000,
+  "whole_stroke_samples": 101,
+  "test": "Closed/open signs and transforms; 7 frame sidecar; actual rigid rest; 2 independent compositions of GlTFast-style mirrored input, fixed-tip offset and arbitrary world pose. Mathematical checks only; importer not executed.",
+  "max_world_witness_error_mm": 6.206335383118183e-14,
+  "closed_tip_mount_error_mm": 0.0,
+  "per_side_finite_support": {
+    "left": {
+      "true_clipped_mesh_area_mm2": 2.6730515440469116,
+      "active_visual_triangle_ids": [
+        188,
+        189,
+        190,
+        191,
+        192,
+        193
+      ],
+      "passive_back_visual_triangle_ids": [
+        194,
+        195,
+        196,
+        197,
+        198,
+        199,
+        200,
+        201,
+        202,
+        203,
+        462,
+        463,
+        464,
+        465,
+        466,
+        467,
+        468,
+        469,
+        470,
+        471
+      ],
+      "active_and_back_source_triangle_sets_disjoint": true,
+      "intersection_of_full_opening_sweep_Z_support_mm": [
+        3.0254140585808478,
+        17.164393098202158
+      ],
+      "checks": "Exact projected-interval union has no unmarked holes through all working bands at the 101 evaluated openings."
+    },
+    "right": {
+      "true_clipped_mesh_area_mm2": 2.6842965870017137,
+      "active_visual_triangle_ids": [
+        189,
+        190,
+        191,
+        192,
+        193,
+        194
+      ],
+      "passive_back_visual_triangle_ids": [
+        187,
+        188,
+        331,
+        332
+      ],
+      "active_and_back_source_triangle_sets_disjoint": true,
+      "intersection_of_full_opening_sweep_Z_support_mm": [
+        3.0326656584325433,
+        15.750480506799661
+      ],
+      "checks": "Exact projected-interval union has no unmarked holes through all working bands at the 101 evaluated openings."
+    }
+  },
+  "sample_poses": [
+    {
+      "side": "left",
+      "jaw": 0.0,
+      "absolute_local_quaternion_xyzw": [
+        -0.0,
+        0,
+        0,
+        1.0
+      ],
+      "witness_posed_root_m": [
+        0.00012,
+        -0.0009228277761363313,
+        0.3425
+      ],
+      "finite_projected_edge_z_support_from_hinge_mm": [
+        3.000000026077032,
+        17.69999973475933
+      ]
+    },
+    {
+      "side": "left",
+      "jaw": 0.5,
+      "absolute_local_quaternion_xyzw": [
+        -0.09584575252022398,
+        0,
+        0,
+        0.9953961983671789
+      ],
+      "witness_posed_root_m": [
+        0.00012,
+        0.001479239611510832,
+        0.34244642363396594
+      ],
+      "finite_projected_edge_z_support_from_hinge_mm": [
+        3.0195502191676047,
+        17.75846951920739
+      ]
+    },
+    {
+      "side": "left",
+      "jaw": 1.0,
+      "absolute_local_quaternion_xyzw": [
+        -0.1908089953765448,
+        0,
+        0,
+        0.981627183447664
+      ],
+      "witness_posed_root_m": [
+        0.00012,
+        0.0038269514031195203,
+        0.34193549555161284
+      ],
+      "finite_projected_edge_z_support_from_hinge_mm": [
+        2.928145127763512,
+        17.164393098202158
+      ]
+    },
+    {
+      "side": "right",
+      "jaw": 0.0,
+      "absolute_local_quaternion_xyzw": [
+        0.0,
+        0,
+        0,
+        1.0
+      ],
+      "witness_posed_root_m": [
+        -0.00012,
+        -0.0004930902486171791,
+        0.3425
+      ],
+      "finite_projected_edge_z_support_from_hinge_mm": [
+        3.000000026077032,
+        17.69999973475933
+      ]
+    },
+    {
+      "side": "right",
+      "jaw": 0.5,
+      "absolute_local_quaternion_xyzw": [
+        0.09584575252022398,
+        0,
+        0,
+        0.9953961983671789
+      ],
+      "witness_posed_root_m": [
+        -0.00012,
+        -0.0028691432341424,
+        0.3421762537381272
+      ],
+      "finite_projected_edge_z_support_from_hinge_mm": [
+        3.0295865932971364,
+        17.038281338172837
+      ]
+    },
+    {
+      "side": "right",
+      "jaw": 1.0,
+      "absolute_local_quaternion_xyzw": [
+        0.1908089953765448,
+        0,
+        0,
+        0.981627183447664
+      ],
+      "witness_posed_root_m": [
+        -0.00012,
+        -0.005139767735061072,
+        0.34140508332380376
+      ],
+      "finite_projected_edge_z_support_from_hinge_mm": [
+        2.9478490831011106,
+        15.750480506799661
+      ]
+    }
+  ]
+}

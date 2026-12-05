@@ -1,0 +1,8 @@
+numpy==2.5.5
+scipy==1.18.1
+trimesh==5.2.2
+manifold3d==3.5.5
+vtk==9.7.2
+shapely==2.2.0
+rtree==1.4.1
+requests==2.34.2
