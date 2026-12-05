@@ -33,16 +33,21 @@ def world_mesh(path):
 
 
 def floor_height(mesh, points):
-    """Height of the floor: the lowest large level surface. Stray points below it do not move it."""
-    normals = mesh.face_normals
-    centres = points[mesh.faces].mean(axis=1)
-    level = normals[:, 1] > 0.9
+    """Height of the floor: the largest level surface near the bottom of the scan.
+
+    Stray points below the floor do not move it, a countertop is too high to be picked, and the result
+    does not depend on which way the triangles are wound.
+    """
+    bottom = float(np.percentile(points[:, 1], 1))
+    centres = points[mesh.faces].mean(axis=1) if len(mesh.faces) else np.zeros((0, 3))
+    level = (np.abs(mesh.face_normals[:, 1]) > 0.9) & (np.abs(centres[:, 1] - bottom) < 0.4) \
+        if len(mesh.faces) else np.zeros(0, bool)
     if level.sum() < 10:
-        return float(np.percentile(points[:, 1], 1))
-    edges = np.arange(centres[level, 1].min() - 0.05, centres[level, 1].max() + 0.1, 0.05)
+        return bottom
+    edges = bottom + np.arange(-0.4, 0.4001, 0.05)  # fixed 16 bins, whatever the scan's extent
     area, edges = np.histogram(centres[level, 1], bins=edges, weights=mesh.area_faces[level])
-    lowest = np.flatnonzero(area >= 0.3 * area.max())[0]
-    near = level & (np.abs(centres[:, 1] - (edges[lowest] + 0.025)) < 0.075)
+    middle = edges[area.argmax()] + 0.025
+    near = level & (np.abs(centres[:, 1] - middle) < 0.075)
     return float(np.average(centres[near, 1], weights=mesh.area_faces[near]))
 
 

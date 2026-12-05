@@ -179,7 +179,7 @@ python pipeline/build_site.py my_room.glb sites/site_my_or --source "Dr. X, OR 3
 
 - LiDAR scans are already in meters and +Y up. Use `--scale` and `--up z` for exports that are not; the script warns if the room does not measure like a room.
 - `--table X Z` puts the origin under the operating table. Without it the origin is the room centre.
-- The floor is found as the lowest large level surface and set to Y = 0, so scan noise below the floor does not lift the room.
+- The floor is the largest level surface within 0.4 m of the bottom of the scan and is set to Y = 0, so scan noise below the floor does not lift the room and a countertop is not mistaken for it.
 - The room is turned about +Y so its walls run along X and Z (phone apps start with an arbitrary heading). `--turn 90` adds a quarter turn; `--keep-heading` switches the squaring off. `--table` is still given in the scan's own coordinates.
 - A scan coloured per vertex with no material (ARKit and most LiDAR `.ply` exports) gets an unlit, double-sided material so its colours show on import.
 - Output goes to the git-ignored `sites/` folder ; do not commit a private scan. Scan an empty room: no people, no patient information.
