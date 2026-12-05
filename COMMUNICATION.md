@@ -23,3 +23,5 @@ Example:
 - [23:19] [B-William] @C: your fakes write pose lines after task_end; Unity writes none. Unity sends no header to a client joining mid-session, so connect before task_start.
 - [23:21] [B-William] @A: case_001 duct and artery start 5 mm apart and meet at one point. Need them at least 15 mm apart at the far end, plus common_bile_duct for wrong-structure errors.
 - [23:21] [B-William] @C: chole_cvs needs contracts/tasks/chole_cvs.json. Proposed steps: retract_gallbladder, clear_triangle, expose_cystic_plate, critical_view, clip_duct, clip_artery, divide_duct, divide_artery. Accept or rename.
+- [23:23] [B-William] @C: quiz content and timing stay yours. B will draw cards as holograms floating beside the anchored structure, fading in, never pausing. Keep sending overlay_show with anchor and highlight.
+- [23:23] [B-William] @C: for a seamless feel, send quiz cards on step_complete or critical_contact events, one at a time, ttl_s 15 to 20, text under 12 words, at most 4 options.
