@@ -519,6 +519,50 @@ static async Task<bool> Setup(StringBuilder log)
     return true;
 }
 
+// Neck traction with the right grasper (the surgeon's other hand): give the right hand its grasper
+// back, take the gallbladder neck, and pull it until critical_view is written. Pull directions are
+// tried in order; TipBlocker may stop a pull against the liver, so the measured neck shift decides.
+static async Task<bool> NeckPull(CholeCvsTask task, InstrumentRack rack, StringBuilder log)
+{
+    CholeScene s = task.Scene;
+    GallbladderRetraction r = task.Retraction;
+    rack.enabled = true;
+    bool eq = rack.Equip(task.Right, null);
+    await Frames(1);
+    rack.enabled = false;
+    Grasper R = task.Right;
+    if (!eq || R == null || !R.gameObject.activeInHierarchy || r == null) { log.AppendLine("NECK FAILED grasper_R not back: equip=" + eq); return false; }
+    Vector3[] pulls = { new Vector3(-0.011f, 0f, 0f), new Vector3(0f, 0f, 0.011f), new Vector3(-0.008f, -0.008f, 0f), new Vector3(0f, -0.009f, 0.006f) };
+    float[] along = { 0.2f, 0.3f, 0.12f, 0.4f };
+    for (int k = 0; k < pulls.Length; k++)
+    {
+        if (task.IsComplete(CholeSteps.CriticalView)) return true;
+        if (R.Closed) { R.SetClosed(false); await Frames(2); }
+        await WaitFor(() => r.NeckShift.magnitude < 0.0005f, 2f);
+        bool held = false;
+        foreach (float a in along)
+        {
+            if (R.Closed) { R.SetClosed(false); await Frames(2); }
+            Vector3 p = Vector3.Lerp(s.CurrentNeckEnd, s.CurrentFundusEnd, a);
+            TipBlocker.Forget(R.transform); // scripted placement, not a hand path
+            await MoveGrasper(R, ClampBox(p, s.ReachMin, s.ReachMax), 0.4f);
+            await Frames(2);
+            R.SetClosed(true);
+            await Frames(3);
+            held = r.IsNeckHeld;
+            if (held) break;
+        }
+        if (!held) { log.AppendLine("NECK GRAB FAILED tip=" + V(R.TipPosition) + " neck=" + V(s.CurrentNeckEnd)); continue; }
+        Vector3 start = R.TargetPosition;
+        await MoveGrasper(R, ClampBox(start + pulls[k], s.ReachMin, s.ReachMax), 0.6f);
+        await Hold(0.5f);
+        bool cvs = await WaitFor(() => task.IsComplete(CholeSteps.CriticalView), 3f);
+        log.AppendLine("neck pull " + V(pulls[k]) + ": held=" + r.IsNeckHeld + " shift=" + V(r.NeckShift) + " critical_view=" + cvs);
+        if (cvs) return true;
+    }
+    return task.IsComplete(CholeSteps.CriticalView);
+}
+
 static async Task Phase1(CholeCvsTask task, InstrumentRack rack, Vector3[] dirs, string[] names, float deg, StringBuilder log, string[] outv)
 {
     TelemetryHub hub = TelemetryHub.Instance;
@@ -547,8 +591,14 @@ static async Task Phase1(CholeCvsTask task, InstrumentRack rack, Vector3[] dirs,
     await Dissect(task, rack, dp, log);
 
     // ---- step 4: simulated CVS proxies ----
-    bool cvsOk = cv != null && await WaitFor(() => task.IsComplete(CholeSteps.CriticalView), 3f);
-    log.AppendLine("critical view with pull " + names[first] + ": written=" + cvsOk + " " + CvsState(cv, task));
+    bool cvsOk = cv != null && await WaitFor(() => task.IsComplete(CholeSteps.CriticalView), 1f);
+    log.AppendLine("critical view before neck traction: written=" + cvsOk + " " + CvsState(cv, task));
+    if (!cvsOk && cv != null && cv.Available)
+    {
+        cvsOk = await NeckPull(task, rack, log);
+        log.AppendLine("critical view with neck traction: written=" + cvsOk + " " + CvsState(cv, task));
+        if (task.Right.Closed) { task.Right.SetClosed(false); await Frames(2); } // let go before the clip applier
+    }
     if (!cvsOk && cv != null && !cv.Available)
         log.AppendLine("proxy 3 unavailable in this scene (too few usable sight points); no pull direction can help, other pulls skipped");
     else if (!cvsOk && cv != null)
@@ -623,6 +673,7 @@ static async Task Phase1(CholeCvsTask task, InstrumentRack rack, Vector3[] dirs,
     log.AppendLine((frame ? "" : "FILE FAILED ") + "clean task_start=" + Ev(ev, Ids.TaskStart) + " task_end=" + Ev(ev, Ids.TaskEnd));
     int crit = EvPrefix(ev, Ids.CriticalContactPrefix), drops = Ev(ev, Ids.Drop);
     if (crit > 0) log.AppendLine("note: clean run touched critical structures: " + EvList(ev, Ids.CriticalContactPrefix));
+    if (drops > 0) log.AppendLine("DROPS FAILED clean run wrote drop: " + EvList(ev, Ids.Drop));
     log.AppendLine("end1: steps=" + once + "/8 file=" + path + " critical_contacts=" + crit + " drops=" + drops);
     outv[0] = path;
     outv[1] = once.ToString(CultureInfo.InvariantCulture);

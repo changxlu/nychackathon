@@ -24,10 +24,11 @@ Tools per stage (inactive right-hand tools are unregistered from `TelemetryHub`,
 |---|---|---|
 | Retract | `grasper_L` | `hook` (idle) |
 | Dissect | `grasper_L` holding gallbladder | `hook` |
+| Critical view | `grasper_L` holding | `grasper_R` holding the neck, pulled toward the patient's right |
 | Clip | `grasper_L` holding | `clip_applier` |
 | Divide | `grasper_L` holding | `scissors` |
 
-Desktop: existing mouse and W/S tip control; Tab switches hand; `F` cycles the right-hand tool hook, clip_applier, scissors; LMB or Space = act (close jaw, energise hook, fire clip, close scissors). A closed `grasper_L` keeps its pose while the right hand is active, so one mouse completes the task. `grasper_R` is not used.
+Desktop: existing mouse and W/S tip control; Tab switches hand; `F` cycles the right-hand tool hook, clip_applier, scissors; LMB or Space = act (close jaw, energise hook, fire clip, close scissors). A closed `grasper_L` keeps its pose while the right hand is active, so one mouse completes the task. `grasper_R` is used only for neck traction (2.1).
 
 ## 2. Mechanics
 
@@ -40,6 +41,7 @@ Colliders (B-generated): liver = static non-convex `MeshCollider` (already added
 - Slip: if `|tip - currentGrabPoint| > SlipDistance` (0.015) the grasp breaks (tool pulled past the limit). Released or slipped gallbladder returns to rest at `ReturnSpeedDegPerS` (60).
 - Optional upgrade if time allows: non-kinematic gallbladder, `ConfigurableJoint` to world at `NeckPivot` (linear locked, angular X/Y limited ±60, Z ±20, slerp drive spring 5, damper 1) plus a `SpringJoint` to the grasper. Only swap in if stable at this scale.
 - Duct and artery are fixed at the pivot and do not move. After a cut, the gallbladder-side piece is parented to the gallbladder.
+- Neck traction (added after play-testing: the swing about the neck never moves the neck off the artery's sight lines): the other grasper (`grasper_R`) closing within `GrabRadius` of the gallbladder, nearer the neck end than the fundus end, holds the neck. The whole gallbladder, pivot included, then shifts with that tip, clamped to `MaxNeckShiftM` (0.012) at `NeckShiftSpeedMPerS` (0.04); released, it returns at `NeckReturnSpeedMPerS` (0.02). Slip and `drop` work as for the retractor, with `grasper_R`.
 
 ### 2.2 Hook dissection (`TissuePatch`, new; `HookTool : ITelemetryTool`, new)
 - Patches are B-made primitives (flattened spheres, radius `PatchRadius` 0.006), trigger colliders, not manifest structures:
@@ -109,7 +111,7 @@ All through `TelemetryHub.LogEvent(evt, tool)` with `Ids` helpers. No new event 
 | Clip on wrong structure | cannot occur today: only tubes accept clips. Needs more modelled structures (question for A) |
 | Energised hook on a critical structure | `critical_contact:<id>` with `"tool":"hook"` |
 | Grasper jaw closing on a critical structure | `critical_contact:<id>` with `"tool":"grasper_L"` |
-| Retraction lost | `drop` with `"tool":"grasper_L"` |
+| Retraction lost | `drop` with `"tool":"grasper_L"`; neck grasp lost: `drop` with `"tool":"grasper_R"` |
 | Hook on liver | no event (`liver` is not critical); visible as `"contact":"liver"` on hook pose lines with `"jaw":0` |
 | Task abandoned or timed out | `task_end` with steps missing |
 
@@ -145,7 +147,7 @@ For C (task file, scoring):
 
 For B's human owner:
 - H1. Scripted pivot retraction (deterministic) as baseline, `ConfigurableJoint` only as an optional upgrade: agreed?
-- H2. `F` to cycle the right-hand tool and `grasper_R` unused: agreed?
+- H2. `F` to cycle the right-hand tool: agreed? (`grasper_R` is now used for neck traction.)
 - H3. Ship with unreviewed duct and artery geometry behind a "teaching shapes, not reviewed" label, or wait for A's clinician review (TASK.md asks for review first)?
 - H4. Single fixed camera for tonight, or add a second (posterior) view key?
 
