@@ -179,8 +179,11 @@ python pipeline/build_site.py my_room.glb sites/site_my_or --source "Dr. X, OR 3
 
 - LiDAR scans are already in meters and +Y up. Use `--scale` and `--up z` for exports that are not; the script warns if the room does not measure like a room.
 - `--table X Z` puts the origin under the operating table. Without it the origin is the room centre.
+- The floor is found as the lowest large level surface and set to Y = 0, so scan noise below the floor does not lift the room.
+- The room is turned about +Y so its walls run along X and Z (phone apps start with an arbitrary heading). `--turn 90` adds a quarter turn; `--keep-heading` switches the squaring off. `--table` is still given in the scan's own coordinates.
+- A scan coloured per vertex with no material (ARKit and most LiDAR `.ply` exports) gets an unlit, double-sided material so its colours show on import.
 - Output goes to the git-ignored `sites/` folder ; do not commit a private scan. Scan an empty room: no people, no patient information.
-- Tested on the Charité download as a stand-in, as glTF and as a Z-up OBJ. Not yet tested on a real phone scan export.
+- Tested on the Charité download (glTF and Z-up OBJ) and on one iPad LiDAR room mesh from Apple ARKitScenes (`.ply`, 1.9 million triangles, Z-up, vertex colours; 12 s; not committed). Not yet tested on an export from Polycam or Scaniverse, nor in Unity.
 
 ## Patient body and operating table (display only)
 
