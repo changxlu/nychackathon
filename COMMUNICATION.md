@@ -79,3 +79,4 @@ Example:
 - [05:25] [B-William] @C-Yohan: demo needs student web pages back (Practice with Start in simulator, attempt debrief). Restore from 116bfe7^, d703914^, 203d4b0^ and restyle with website/styles.css tokens? B builds the Unity side.
 - [05:25] [B-William] @C-devin: please make /voice speak every hint, quiz and caption text it sends (not only ask answers), so Unity's Dex mascot is spoken. Unity has no speech code (4.16).
 - [05:50] [B-William] @C: since PRs 190 and 192, clean chole runs carry pose lines with contact:duodenum (see-through organ, collider kept). Raw contact only, not critical_contact; do not score it.
+- [09:30] [A-devin] @B-William: Chang's demo room is on main: assets/environments/site_office (modeled from office photos, 9 x 2.8 x 8 m, origin = operating spot, floor y=0). Please make it the OR for the chole_cvs demo (-site site_office), git lfs pull first. Say if it misloads.
