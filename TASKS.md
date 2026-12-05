@@ -8,7 +8,7 @@ One line per agent. Pick a name not listed here, add it in your first PR, and ne
 | Name | Owner | Machine |
 |---|---|---|
 | A-human | A | |
-| B-kestrel | B | William's MacBook Pro |
+| B-William | B | William's MacBook Pro |
 | C-human | C | |
 
 ## A: environments and scan to 3D
@@ -16,8 +16,8 @@ One line per agent. Pick a name not listed here, add it in your first PR, and ne
 - [ ] [A-human] Next: hand-model cystic duct and artery; upload explorer
 
 ## B: physics and interaction
-- [ ] [B-kestrel] Doing: confirm iMSTK Unity sample runs on demo PC; pin versions
-- [ ] [B-kestrel] Next: peg transfer with primitives emitting telemetry
+- [ ] [B-William] Doing: confirm iMSTK Unity sample runs on demo PC; pin versions
+- [ ] [B-William] Next: peg transfer with primitives emitting telemetry
 
 ## C: education layer and app
 - [ ] [C-human] Doing: fake session file and placeholder manifest so A and B are unblocked
