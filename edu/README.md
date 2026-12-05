@@ -35,8 +35,12 @@ Exit code 0 means scored (pass or fail). Exit code 2 means an input broke a cont
 | `edu/fixtures/assets/case_999/manifest.json` | Placeholder case manifest (liver, gallbladder, cystic duct, cystic artery). Not scan-derived. Use it with `--assets edu/fixtures/assets`. Its four sphere GLBs are not committed, because GLBs go through Git LFS (AGENTS.md 2.7); `python edu/tools/make_placeholder_case.py` writes them. |
 | `edu/scorer/` | The scorer. `SessionScorer` takes lines one at a time, so the WebSocket path can reuse it. |
 | `edu/tools/` | Generators for the fake sessions and the placeholder case. |
+| `edu/attending/` | In-task attending: decides which overlay cards to send and answers questions. See Phase 2 below. |
+| `edu/judge/` | Gate for AI feedback text: words only, with no number, verdict or official-sounding wording. |
+| `edu/reports/` | Program grid, insurer report and curriculum progress as data and file exports. No pages. |
+| `edu/data/` | Swappable data: quiz banks, rubrics and curricula. Adding one needs no code change. |
 | `edu/app/` | The web app: a standard-library server plus static pages, no build step and no network needed. |
-| `edu/tests/` | 65 tests covering the rules in AGENTS.md 2.6 and section 4, unreadable inputs, and the web app. |
+| `edu/tests/` | 105 tests covering the rules in AGENTS.md 2.6 and section 4, unreadable inputs, the web app, and Phase 2. |
 
 ## Web app
 
@@ -48,12 +52,39 @@ Exit code 0 means scored (pass or fail). Exit code 2 means an input broke a cont
 
 The pages never compute a score. Each request runs the scorer on the raw session file, so the screen, `/api/attempts/<id>/score` and the command line always agree. A recording that cannot be scored is listed with the reason. The replay draws only what the telemetry holds (tool-tip positions and jaw state) with a scale bar; it does not draw the board or pegs.
 
+## Phase 2: attending, judge, reports (no pages yet)
+
+```bash
+pip install -r edu/requirements.txt            # only the attending needs it (websockets, same pin as unity/tools)
+
+# Attending: connect before the task starts. --ask also answers questions typed in this terminal.
+python -m edu.attending --ask                   # ws://localhost:8765
+# Try it without Unity, against B's replay server:
+python unity/tools/replay_server.py unity/tools/samples/s_sample_peg.jsonl --port 8791 --auto-answer --exit-on-end &
+python -m edu.attending --url ws://localhost:8791 --once --sessions /tmp/attending
+
+# Reports on a generated mock cohort (invented learners, written outside the repo)
+python edu/tools/make_mock_cohort.py /tmp/cohort
+python -m edu.reports grid --sessions /tmp/cohort
+python -m edu.reports insurer --sessions /tmp/cohort --format md --out /tmp/insurer.md
+python -m edu.reports progress --sessions /tmp/cohort --curriculum laparoscopic_fundamentals
+```
+
+- **Task file for `chole_cvs`** (`contracts/tasks/chole_cvs.json`): B's eight step names. It has no numeric limits, because none has a published source.
+- **Rubrics** (`edu/data/rubrics/<task_id>.json`): sourced rules beyond numeric limits, judged by the scorer like any sourced limit, plus coaching tips. `chole_cvs` has two, both from the SAGES Safe Cholecystectomy Program: confirm the critical view before any clip or cut, and clip and cut only the cystic duct and artery. The "two views" in the coaching text is that program's doublet view (front and back) under strategy 1. A rule with no source is not judged. A program adjusts its rubric here without touching the Contract 3 task file. A rubric that is present but wrong stops the run: unknown event or step names, a duplicate rule ID, another task's `task_id`, or a `--rubrics` folder that does not exist. A rule that saw no clip or cut is reported as "not put to the test", not as followed.
+- **Attending** (`edu/attending/`): reads telemetry, sends `overlay_show` and `overlay_clear`, and writes `sessions/<session_id>.overlay.jsonl`. The app and the reports find that file beside the session; the scorer command takes it with `--overlay-log`. Bank cards follow B's card rules: they fire on `step_complete` or `critical_contact` (one caption fires on `drop`), one at a time, quizzes last 15 to 20 s, text under 12 words, at most 4 options, with `anchor` and `highlight` limited to structures in the case manifest. A card that has waited more than 12 s for its turn is dropped, so a question never arrives long after its moment. Assessed attempts get no cards. A line with an unusable `t` is ignored and never ends the session.
+- **Questions:** answers come from the quiz bank's own `faq` list by keyword, with no model. An answer shows at once in a screen corner, beside any bank card, and may run longer than 12 words. A typed question that gets help is answered with a `hint` card, which the scorer counts as an assist; "I do not have an answer" is a `caption` and is not counted; a spoken question is already counted through `talk_start`, so its answer is a `caption`. Any mode other than `practice` is treated as assessed: fixed answers about controls and safety only. A model-backed responder can be passed in; it is used in practice mode only, its text goes through the same word filter as the judge, and the fixed answer is used if it fails. Voice (microphone, transcription, speech) is not built yet.
+- **Judge** (`edu/judge/`): `coaching(score, rows, rubric, provider=None)`. With no provider it returns fixed tips chosen in code from the rubric. A provider is any function that takes the prompt and returns text. Model text is coaching in words only: it is shown only if it holds no numeral, no spelled-out count, no word about the verdict (pass, fail, success and the like) and no wording that implies an official assessment. The page shows the numbers and the verdict from the scorer beside it. This is a strict word filter, not a proof; it errs toward refusing text and using the fixed tips. The word "one" is allowed. No provider is wired in yet.
+- **Reports** (`edu/reports/`): the grid keeps practice and assessed apart; the insurer report covers assessed attempts only, lists each limit and rule with its source, and shows any assists or help flags recorded in an assessed attempt instead of hiding them; curriculum progress lists a requirement with no source without a "met" line. A recording counts once: a second file with the same session ID is listed as not scored, and so is a recording with no learner ID. Best and median time use completed attempts only. Attempts are ordered by session ID as text, which is chronological for the simulator's `s_YYYYMMDD_HHMMSS` names; "consecutive passes" is the longest run of passes in that order.
+- **Curricula** (`edu/data/curricula/`): one base program per surgery type. A site file with `"extends"` replaces the base's requirement for the same task and mode. `framework_reference` is a free-text label, `null` until the team confirms a framework; nothing here states that a learner meets an outside body's requirement.
+
 ## How a score is produced
 
 - `time_s`: `task_end` minus `task_start`.
 - `drops`: number of `drop` events.
 - `path_m`: distance travelled by each tool tip between `task_start` and `task_end`, summed over tools. Raw positions, no smoothing.
 - `critical_contacts`: number of `critical_contact:<structure>` events.
+- Rubric rules: each sourced rule in `edu/data/rubrics/<task_id>.json` is judged from the events and counts toward `pass` like a sourced limit.
 - `pass`: true only if the attempt has `task_start`, `task_end` and every step, and every sourced `target` and `max` is met. Values are rounded first and then compared, so the number shown is the number judged.
 - `feedback`: plain sentences built in code from the numbers. The LLM judge can add coaching text later; it never changes numbers.
 
