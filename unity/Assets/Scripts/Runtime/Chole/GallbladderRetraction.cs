@@ -34,6 +34,12 @@ namespace SurgSim
     /// line with the retractor's tool ID (same meaning as owner B decision 4b: the grasp was lost,
     /// not released). Opening the jaw on purpose writes nothing.
     ///
+    /// Solid against the liver and the free tools: before a held swing or neck-shift step is committed,
+    /// the candidate pose is tried. If any gallbladder capsule would sink more than LiverSlackM deeper
+    /// into an enabled liver collider than it sat at rest, or would come within TipBlocker.TipRadius +
+    /// 0.001 m of the tip of a tool that is not holding the gallbladder, the step is halved, up to
+    /// MaxStepHalvings times, else the previous pose is kept. Returning to rest is not limited.
+    ///
     /// Every number is a tunable simulation parameter, not a clinical threshold.
     /// Built and ticked by CholeCvsTask before the registered parts, so parts read a current AngleDeg.
     /// </summary>
@@ -52,13 +58,19 @@ namespace SurgSim
         /// <summary>Retraction angle that counts as retracted (step retract_gallbladder, dissection gate), degrees.</summary>
         public float RetractMinDeg = 20f;
         /// <summary>Largest neck shift from rest under neck traction, meters.</summary>
-        public float MaxNeckShiftM = 0.012f;
+        public float MaxNeckShiftM = 0.004f;
         /// <summary>How fast the held neck follows the tip, meters per second.</summary>
         public float NeckShiftSpeedMPerS = 0.04f;
         /// <summary>How fast a released neck returns to rest, meters per second.</summary>
         public float NeckReturnSpeedMPerS = 0.02f;
         /// <summary>The neck can be taken only within this fraction of the long axis from the neck end.</summary>
         public float NeckGrabFraction = 1f / 3f;
+        /// <summary>A held step may push a capsule at most this much deeper into the liver than at rest, meters.</summary>
+        public float LiverSlackM = 0.0005f;
+        /// <summary>How many times a blocked step is halved before the previous pose is kept.</summary>
+        public int MaxStepHalvings = 6;
+        /// <summary>Clearance kept between any capsule and the tip of a tool not holding the gallbladder, meters.</summary>
+        public static float ToolClearanceM { get { return TipBlocker.TipRadius + 0.001f; } }
 
         /// <summary>Current rotation away from rest, degrees.</summary>
         public float AngleDeg { get { return Quaternion.Angle(Quaternion.identity, _current); } }
@@ -108,6 +120,12 @@ namespace SurgSim
         Vector3 _neckGrabTip;    // tip where the neck was taken
         Vector3 _neckLocal;      // neck grab point in the body's local space
         Vector3 _shiftAtGrab;    // shift when the neck was taken
+        Collider[] _liver = new Collider[0];
+        float[,] _restDepth = new float[0, 0];   // [capsule, liver collider] penetration at rest, meters
+        readonly System.Collections.Generic.List<Vector3> _freeTips = new System.Collections.Generic.List<Vector3>();
+
+        /// <summary>Held steps that were shortened or refused by the liver or tool test (for checks).</summary>
+        public int BlockedSteps { get; private set; }
 
         /// <summary>Finds the retractor among the task's graspers and stores the gallbladder's rest pose.</summary>
         public void Build(CholeScene scene, CholeCvsTask task)
@@ -127,6 +145,114 @@ namespace SurgSim
             _neckWasClosed = _neckGrasper != null && _neckGrasper.Closed;
             _shift = Vector3.zero;
             _neckHeld = false;
+            StoreRestDepths();
+        }
+
+        // The gallbladder is at rest here: record how deep each capsule already sits in each liver collider.
+        void StoreRestDepths()
+        {
+            var list = new System.Collections.Generic.List<Collider>();
+            if (_scene.Liver != null)
+                foreach (Collider c in _scene.Liver.GetComponentsInChildren<Collider>(true))
+                    if (c != null && !c.isTrigger) list.Add(c);
+            _liver = list.ToArray();
+            var caps = _scene.GallbladderCapsules;
+            _restDepth = new float[caps.Count, _liver.Length];
+            Physics.SyncTransforms();
+            for (int i = 0; i < caps.Count; i++)
+                for (int j = 0; j < _liver.Length; j++)
+                    _restDepth[i, j] = Depth(caps[i], _liver[j]);
+        }
+
+        static float Depth(CapsuleCollider cap, Collider other)
+        {
+            if (cap == null || other == null) return 0f;
+            Vector3 dir; float dist;
+            return Physics.ComputePenetration(cap, cap.transform.position, cap.transform.rotation,
+                                              other, other.transform.position, other.transform.rotation,
+                                              out dir, out dist) ? dist : 0f;
+        }
+
+        // Tips of the tools that could be pushed into: each hand's grasper while it does not hold the
+        // gallbladder, or the instrument that hand holds instead.
+        void CollectFreeTips()
+        {
+            _freeTips.Clear();
+            AddFreeTip(_grasper, _held);
+            AddFreeTip(_neckGrasper, _neckHeld);
+        }
+
+        void AddFreeTip(Grasper g, bool holdsGallbladder)
+        {
+            if (g == null) return;
+            if (g.gameObject.activeInHierarchy)
+            {
+                if (!holdsGallbladder && g.HeldStructure != _scene.Gallbladder) _freeTips.Add(g.TipPosition);
+                return;
+            }
+            InstrumentRack rack = InstrumentRack.Instance;
+            InstrumentBase inst = rack != null ? rack.HeldBy(g) : null;
+            if (inst != null && inst.Visible && inst.gameObject.activeInHierarchy) _freeTips.Add(inst.TipPosition);
+        }
+
+        void SetPose(Quaternion rot, Vector3 shift)
+        {
+            Vector3 pivot = _scene.NeckPivot;
+            _body.SetPositionAndRotation(pivot + shift + rot * (_restPos - pivot), rot * _restRot);
+            Physics.SyncTransforms();
+        }
+
+        float MinTipDistance()
+        {
+            float best = float.MaxValue;
+            var caps = _scene.GallbladderCapsules;
+            for (int t = 0; t < _freeTips.Count; t++)
+                for (int i = 0; i < caps.Count; i++)
+                    best = Mathf.Min(best, ContactProbe.DistanceToCapsule(caps[i], _freeTips[t]));
+            return best;
+        }
+
+        // The body is at the candidate pose. oldTip = MinTipDistance at the committed pose.
+        bool PoseAllowed(float oldTip)
+        {
+            var caps = _scene.GallbladderCapsules;
+            for (int j = 0; j < _liver.Length; j++)
+            {
+                Collider c = _liver[j];
+                if (c == null || !c.enabled || !c.gameObject.activeInHierarchy) continue;
+                for (int i = 0; i < caps.Count && i < _restDepth.GetLength(0); i++)
+                    if (Depth(caps[i], c) > _restDepth[i, j] + LiverSlackM) return false;
+            }
+            if (_freeTips.Count > 0)
+            {
+                float d = MinTipDistance();
+                // Moving away from a tip that is already too close is allowed.
+                if (d < ToolClearanceM && d < oldTip) return false;
+            }
+            return true;
+        }
+
+        // Tries the step from (fromRot, fromShift) to (toRot, toShift), halving it up to MaxStepHalvings
+        // times. Returns the fraction of the step taken (0 = keep the previous pose). Leaves the body at
+        // the chosen pose.
+        float LimitStep(Quaternion fromRot, Vector3 fromShift, Quaternion toRot, Vector3 toShift)
+        {
+            CollectFreeTips();
+            SetPose(fromRot, fromShift);
+            float oldTip = _freeTips.Count > 0 ? MinTipDistance() : float.MaxValue;
+            float f = 1f;
+            for (int k = 0; k <= MaxStepHalvings; k++, f *= 0.5f)
+            {
+                SetPose(Quaternion.Slerp(fromRot, toRot, f), Vector3.Lerp(fromShift, toShift, f));
+                if (PoseAllowed(oldTip))
+                {
+                    if (k > 0) BlockedSteps++;
+                    return f;
+                }
+            }
+            BlockedSteps++;
+            SetPose(fromRot, fromShift);
+            return 0f;
         }
 
         /// <summary>Back to rest, not held. The grasper itself is reset by the task.</summary>
@@ -211,6 +337,12 @@ namespace SurgSim
             float speed = _held ? SwingSpeedDegPerS : ReturnSpeedDegPerS;
             Quaternion goal = _held ? wanted : Quaternion.identity;
             Quaternion next = Quaternion.RotateTowards(_current, goal, speed * Mathf.Max(0f, dt));
+            if (_held && !next.Equals(_current))
+            {
+                float f = LimitStep(_current, _shift, next, _shift);
+                next = f <= 0f ? _current : Quaternion.Slerp(_current, next, f);
+                moved = true; // the body was posed for the test: always put it back with Apply
+            }
             // Exact compare: Quaternion != treats rotations under about 0.1 degree as equal, so at a
             // high frame rate (headless runs, ~5000 fps) every per-frame step was dropped and the
             // gallbladder never turned.
@@ -263,6 +395,12 @@ namespace SurgSim
             Vector3 next = Vector3.MoveTowards(_shift, goal, speed * Mathf.Max(0f, dt));
             // Exact compare, as for the rotation: Vector3 == treats steps under 1e-5 m as equal.
             if (next.Equals(_shift)) return false;
+            if (_neckHeld)
+            {
+                float f = LimitStep(_current, _shift, _current, next);
+                if (f <= 0f) return true; // the body was posed for the test: Apply puts it back
+                next = Vector3.Lerp(_shift, next, f);
+            }
             _shift = next;
             return true;
         }

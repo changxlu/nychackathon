@@ -105,6 +105,19 @@ namespace SurgSim
         /// <summary>Raw JSON received from a socket client, raised on the main thread.</summary>
         public event Action<string> CommandReceived;
 
+        /// <summary>
+        /// Raised on the main thread after LogEvent wrote an event line (file and socket), with the event string,
+        /// e.g. "critical_contact:cystic_duct". Not raised for refused or dropped events, task_start, task_end or
+        /// overlay_answer. The shell's toasts and debrief listen to it. A throwing handler is logged, never rethrown.
+        /// </summary>
+        public event Action<string> EventLogged;
+
+        /// <summary>
+        /// Raised with the session id after EndTask closed a session normally (task_end written). Never raised by
+        /// AbortTask (restart, leave, quit). The shell opens its debrief on it. A throwing handler is logged.
+        /// </summary>
+        public event Action<string> TaskEnded;
+
         public bool TaskRunning { get; private set; }
 
         /// <summary>Seconds since task_start as of the current frame. Holds the final value after the task ends.</summary>
@@ -241,6 +254,7 @@ namespace SurgSim
                 Debug.LogError("[TelemetryHub] EndTask failed: " + e);
             }
             CloseSession();
+            Raise(TaskEnded, SessionId, "TaskEnded");
         }
 
         /// <summary>
@@ -315,7 +329,17 @@ namespace SurgSim
             catch (Exception e)
             {
                 Debug.LogError("[TelemetryHub] LogEvent failed: " + e);
+                return;
             }
+            Raise(EventLogged, evt, "EventLogged");
+        }
+
+        // Listeners are UI: one that throws must never break telemetry.
+        static void Raise(Action<string> handler, string value, string name)
+        {
+            if (handler == null) return;
+            try { handler(value); }
+            catch (Exception e) { Debug.LogError("[TelemetryHub] a " + name + " listener threw: " + e); }
         }
 
         /// <summary>

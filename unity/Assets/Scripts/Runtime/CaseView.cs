@@ -223,6 +223,7 @@ namespace SurgSim
         void OnGUI()
         {
             if (!Showing || TaskMode) return; // a task scene draws its own text, including the notice below
+            if (DesktopInput.LegacyGuiHidden) return; // the Dextra shell draws the notice and case line
             if (_label == null) { _label = new GUIStyle(GUI.skin.label); _label.wordWrap = true; }
             float w = Mathf.Max(380f, Screen.width * 0.5f - 230f);
             GUILayout.BeginArea(new Rect(10f, 8f, w, Mathf.Max(100f, Screen.height - 16f)));

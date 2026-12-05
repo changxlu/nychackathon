@@ -33,7 +33,7 @@ namespace SurgSim
 
         void OnGUI()
         {
-            if (Task == null || !Task.Active) return;
+            if (Task == null || !Task.Active || DesktopInput.LegacyGuiHidden) return; // the Dextra shell draws the task HUD
             CholeScene scene = Task.Scene;
             if (_label == null) { _label = new GUIStyle(GUI.skin.label); _label.wordWrap = true; }
             if (_legendFor != scene) { _legend = BuildLegend(scene); _legendFor = scene; }

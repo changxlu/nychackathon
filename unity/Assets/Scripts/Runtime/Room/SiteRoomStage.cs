@@ -22,6 +22,9 @@ namespace SurgSim.Room
     /// (both contracts). Up maps to the case's anterior (-Z) and head to superior (+Y); the table's patient surface sits on
     /// the case's back plane (back_z_m of its body surface, else the deepest structure bound plus FallbackBackMarginM).
     /// The credit and the "scale not measured" note are shown on screen while a room is shown.
+    ///
+    /// Runtime control (Dextra shell): Use(siteId) turns a room on without the switch (or swaps to another site),
+    /// SetVisible(false) hides every placed room and stops new placements until SetVisible(true). Visible says which.
     /// </summary>
     public sealed class SiteRoomStage : MonoBehaviour
     {
@@ -39,30 +42,82 @@ namespace SurgSim.Room
         /// <summary>The room that passed RoomFiles' checks, or null.</summary>
         public SiteRoom Room { get; private set; }
         public static SiteRoomStage Instance { get; private set; }
+        /// <summary>False after SetVisible(false): placed rooms are hidden and no new ones are placed.</summary>
+        public bool Visible { get; private set; } = true;
 
         readonly HashSet<CaseLoader> _busy = new HashSet<CaseLoader>();
         readonly List<GltfImport> _imports = new List<GltfImport>();
         float _nextScan;
+        int _generation; // bumped when the site changes, so a placement still loading for the old site is dropped
         Material _skin;
         GUIStyle _label;
 
         void Awake()
         {
             Instance = this;
-            SiteId = RepoPaths.Arg(Switch);
-            if (SiteId == null) { enabled = false; return; }
+            string site = RepoPaths.Arg(Switch);
+            if (site == null) { enabled = false; return; }
+            LoadSite(site);
+        }
+
+        /// <summary>
+        /// Turns the room of siteId on at runtime, without "-site" on the command line: uses the scene's stage, or adds
+        /// one. Same checks as the switch (RoomFiles.Load). True when the room loaded; it is placed around every loaded case
+        /// within half a second and is made visible.
+        /// </summary>
+        public static bool Use(string siteId)
+        {
+            SiteRoomStage stage = Instance;
+            if (stage == null) stage = new GameObject("SiteRoomStage").AddComponent<SiteRoomStage>();
+            return stage.LoadSite(siteId);
+        }
+
+        /// <summary>
+        /// Loads siteId into this stage. The same site again only makes it visible. Another site removes the rooms
+        /// placed for the old one first. On failure the stage is disabled, Room is null and Error says why.
+        /// </summary>
+        public bool LoadSite(string siteId)
+        {
+            if (string.IsNullOrEmpty(siteId)) { Fail("no site_id given"); return false; }
+            if (Room != null && siteId == SiteId) { SetVisible(true); enabled = true; return true; }
+            ClearPlaced();
+            SiteId = siteId;
+            Room = null;
             string reason;
             SiteRoom room;
             RoomFileStatus st = RoomFiles.Load(SiteId, out room, out reason);
-            if (st != RoomFileStatus.Ok) { Fail("site '" + SiteId + "': " + st + ": " + reason); enabled = false; return; }
+            if (st != RoomFileStatus.Ok) { Fail("site '" + SiteId + "': " + st + ": " + reason); enabled = false; return false; }
             Room = room;
+            Error = null;
+            Visible = true;
+            _nextScan = 0f;
+            enabled = true;
             Debug.Log("[SiteRoomStage] site " + SiteId + " from " + room.Dir + (room.FromPrivateScan ? " (private scan)" : "")
                       + ", " + (room.Manifest != null ? room.Manifest.triangles : 0) + " triangles");
+            return true;
+        }
+
+        /// <summary>Shows or hides every placed room (with its table and the patient's skin). Hidden: nothing new is placed.</summary>
+        public void SetVisible(bool visible)
+        {
+            Visible = visible;
+            foreach (KeyValuePair<CaseLoader, Transform> kv in Placed)
+                if (kv.Value != null) kv.Value.gameObject.SetActive(visible);
+            if (visible) _nextScan = 0f;
+        }
+
+        void ClearPlaced()
+        {
+            _generation++;
+            foreach (KeyValuePair<CaseLoader, Transform> kv in Placed)
+                if (kv.Value != null) Destroy(kv.Value.gameObject);
+            Placed.Clear();
+            _busy.Clear();
         }
 
         void Update()
         {
-            if (Room == null || Time.unscaledTime < _nextScan) return;
+            if (Room == null || !Visible || Time.unscaledTime < _nextScan) return;
             _nextScan = Time.unscaledTime + ScanIntervalS;
             foreach (CaseLoader c in FindObjectsByType<CaseLoader>(FindObjectsSortMode.None))
             {
@@ -75,6 +130,7 @@ namespace SurgSim.Room
 
         async Task PlaceAsync(CaseLoader c)
         {
+            int generation = _generation;
             try
             {
                 var root = new GameObject("SiteRoom_" + SiteId).transform;
@@ -95,15 +151,23 @@ namespace SurgSim.Room
                 tris += await Import(Room.GlbPath, frame, "room");
                 if (tm != null) tris += await Import(Path.Combine(tableDir, tm.mesh), frame, "operating_table");
                 if (this == null || c == null) return;
+                if (generation != _generation)
+                {
+                    // The site changed while this one loaded: drop it, the new site places its own.
+                    foreach (GameObject s in surfaces) if (s != null) Destroy(s);
+                    if (root != null) Destroy(root.gameObject);
+                    return;
+                }
                 foreach (GameObject s in surfaces) if (s != null) { s.transform.SetParent(root, true); }
                 StripColliders(root);
                 Placed[c] = root;
+                root.gameObject.SetActive(Visible);
                 Debug.Log("[SiteRoomStage] placed " + SiteId + " around " + c.CaseId + ": back plane z=" + F(back)
                           + " m, table surface " + F(surfaceY) + " m, room+table " + tris + " triangles, case " + c.Triangles
                           + (tris + c.Triangles > 100000 ? " (over the 100k budget)" : ""));
             }
             catch (Exception e) { Fail("placing room around " + (c != null ? c.CaseId : "?") + " threw: " + e); }
-            finally { _busy.Remove(c); }
+            finally { if (generation == _generation) _busy.Remove(c); }
         }
 
         // Case back plane (case-space z, +Z posterior) and the case's display-only surfaces, loaded here.
@@ -201,7 +265,7 @@ namespace SurgSim.Room
 
         void OnGUI()
         {
-            if (Room == null || Placed.Count == 0) return;
+            if (Room == null || Placed.Count == 0 || !Visible || DesktopInput.LegacyGuiHidden) return;
             string notice = Room.Notice;
             if (string.IsNullOrEmpty(notice)) return;
             if (_label == null) _label = new GUIStyle(GUI.skin.label) { fontSize = 11, wordWrap = true };

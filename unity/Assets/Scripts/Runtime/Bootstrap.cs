@@ -86,6 +86,30 @@ namespace SurgSim
 
             // Operating room around any loaded case ("-site <site_id>", contracts/environment.md). Display only.
             root.AddComponent<SurgSim.Room.SiteRoomStage>();
+
+            // Dextra shell (Home, HUD, Dex, menus, debrief), unless "-legacyHud" keeps the old IMGUI text.
+            if (!RepoPaths.HasFlag(SurgSim.Shell.AppShell.LegacySwitch)) InstallShell(root, hub, overlay, task, chole, view, input, launch);
+        }
+
+        static void InstallShell(GameObject root, TelemetryHub hub, OverlayRenderer overlay, PegTransferTask peg,
+            CholeCvsTask chole, CaseView view, DesktopInput input, TaskLaunch launch)
+        {
+            try
+            {
+                if (overlay != null) overlay.bottomInsetPixels = 112f; // cards stay above the bottom dock
+                var shell = root.AddComponent<SurgSim.Shell.AppShell>();
+                shell.Hub = hub;
+                shell.Overlay = overlay;
+                shell.Peg = peg;
+                shell.Chole = chole;
+                shell.View = view;
+                shell.Desktop = input;
+                shell.Launch = launch;
+            }
+            catch (Exception e)
+            {
+                Debug.LogError("[Bootstrap] shell install failed, continuing without it: " + e);
+            }
         }
 
         static Grasper MakeGrasper(string toolId, Vector3 pivot, Vector3 home, Color color)

@@ -2,6 +2,11 @@
 
 VR surgical rehearsal trainer. **Training only. Not for clinical use.** De-identified scans only; nothing here is used to plan a real patient's care.
 
+## Demo (one command)
+`unity/tools/demo.sh` (or double-click `unity/tools/demo.command` in Finder). It checks that port 8765 is free, the project is not open in another editor and the LFS meshes are pulled; starts C's web app in the background (`python -m edu.demo --no-open`); opens the small voice window in Chrome; then starts the Unity editor with `-autoPlay -taskLaunch -site charite_or -userId u_01`, which opens the scene and presses Play by itself. Closing Unity stops the web app.
+- First run: click "Allow microphone" once in the voice window. Speech needs Chrome and internet at the venue.
+- Env overrides: `UNITY_APP`, `WEB_PORT` (3000), `WS_PORT` (8765; another port switches to `python -m edu.app --live --sim-url`), `DEXTRA_WEB=app`, `DEXTRA_SITE` (`none` for no room), `DEXTRA_USER`, `DEXTRA_NO_VOICE=1`. Extra arguments go to Unity.
+
 ## Open
 0. In the repo: `git lfs install` then `git lfs pull`. Case meshes and tool models are stored in Git LFS; without this they are pointer files and the case viewer reports them.
 1. Install Unity **6000.3.30f1** (changeset `2fdaaa454674`) from Unity Hub.
@@ -33,7 +38,28 @@ VR surgical rehearsal trainer. **Training only. Not for clinical use.** De-ident
 - Each structure gets a root GameObject named by its ID, an `AnatomyStructure` component (critical, tissue, origin) and a mesh collider. Overlay `anchor` and `highlight` resolve to these.
 - A manifest problem (wrong `schema_version`, `case_id` not matching the folder, unknown tissue or origin, duplicate or invalid ID, missing mesh) fails the whole load with an error in the console.
 
-## Controls (desktop fallback)
+## Controls (Dextra shell)
+The shell (Home, top bar, tool dock, Dex, menu, debrief) is on by default; `-legacyHud` brings back the old on-screen text instead. Every key has a button.
+
+| Button | Key | Action |
+|---|---|---|
+| Home: Lap chole / Peg transfer tile | F2 / F1 | Pick the procedure (on Home it only selects; it does not load) |
+| Home: case chips | V | Next case (chole) |
+| Home: Practice / Assessed | M | Mode. Home only: M does nothing once a session is open |
+| Start | Enter | Start the picked task |
+| Watch last run / Watch replay | F9 | Replay the newest session |
+| Keys / Controls | F10 | Controls sheet |
+| Menu / Resume | Esc | Esc menu (the clock keeps running) |
+| Grasper / Hook / Scissors / Clip | G / H / X / C | Tool for the active hand (Hook, Scissors, Clip: chole only) |
+| Left / Right | Tab, Q / E | Active hand |
+| Restart | R | Restart (the button asks first while a task runs; the key does not) |
+| End task | Enter | End the chole task |
+| Hold to ask | hold T | Talk to Dex |
+| Quiz option | 1 to 9 | Answer |
+
+While Home, the menu, the debrief, the Controls sheet or a "Yes / No" confirm is open, the scene gets no input. While the pointer is over a panel or button the mouse does not move the tip or close the jaw; keys still work.
+
+## Controls (desktop fallback, legacy keys)
 | Input | Action |
 |---|---|
 | Tab (Q = left, E = right) | Switch the active grasper |
@@ -52,7 +78,7 @@ The jaws turn yellow when closing would pick an object up. The dark disc on the 
 
 Switches are read from the Unity editor's own command line; opening the project from Unity Hub passes none. To use them, close the project and start the editor from a terminal, then press Play. macOS: `/Applications/Unity/Hub/Editor/6000.3.30f1/Unity.app/Contents/MacOS/Unity -projectPath <repo>/unity -case case_001`. Windows: `"C:\Program Files\Unity\Hub\Editor\6000.3.30f1\Editor\Unity.exe" -projectPath <repo>\unity -case case_001`.
 
-Command-line switches: `-sessionsDir <path>`, `-mode practice|assessed` (lowercase), `-case <case_id>`, `-assetsDir <path>`, `-wsPort <n>` (default 8765), `-replay <path or session_id>` (or `-replay` as the last switch for the newest session), `-replayLoop`, `-noBootstrap` (builds nothing), `-taskLaunch` (accept Contract 4 `task_launch` from the web app and answer each with the reply on the socket; off by default until B and C have tested it together), `-userId <id>` (user_id in the session header until a `task_launch` sets another; default `u_01`), `-site <site_id>` (an operating room around any loaded case: `sites/<site_id>` first, then `assets/environments/<site_id>`, e.g. `-site charite_or`; with A's operating table and the patient's skin; display only, no colliders; its credit is shown at the bottom left), `-overlayDebug` (hand test only: F1 quiz, F2 caption, F3 hint and label, F4 clear, Shift+F4 bad input; it ignores the mode, so not in an assessed attempt or the demo).
+Command-line switches: `-sessionsDir <path>`, `-mode practice|assessed` (lowercase), `-case <case_id>`, `-assetsDir <path>`, `-wsPort <n>` (default 8765), `-replay <path or session_id>` (or `-replay` as the last switch for the newest session), `-replayLoop`, `-noBootstrap` (builds nothing), `-taskLaunch` (accept Contract 4 `task_launch` from the web app and answer each with the reply on the socket; off by default until B and C have tested it together), `-userId <id>` (user_id in the session header until a `task_launch` sets another; default `u_01`), `-site <site_id>` (an operating room around any loaded case: `sites/<site_id>` first, then `assets/environments/<site_id>`, e.g. `-site charite_or`; with A's operating table and the patient's skin; display only, no colliders; its credit is shown at the bottom left), `-autoPlay` (editor only: open `PegTransfer.unity` and press Play once at start; `tools/demo.sh` passes it), `-legacyHud` (no Dextra shell; the old IMGUI text), `-overlayDebug` (hand test only: F1 quiz, F2 caption, F3 hint and label, F4 clear, Shift+F4 bad input; it ignores the mode, so not in an assessed attempt or the demo).
 
 ## Telemetry (Contract 2 and 4)
 - Session files: `sessions/<session_id>.jsonl`, UTF-8, one JSON object per line.

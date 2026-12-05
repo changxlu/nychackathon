@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 
 namespace SurgSim
@@ -16,8 +17,10 @@ namespace SurgSim
     /// <summary>
     /// A transfer object. Three states: seated on a peg (kinematic), held by a grasper
     /// (kinematic, parented to the tip), or loose (dynamic, falling or lying on the board or table).
-    /// Pegs have no colliders; "on a peg" is decided by a zone test, not by ring-on-post physics,
-    /// which PhysX cannot do reliably at 5 mm scale.
+    /// Pegs have static capsule colliders so nothing passes through them, but "on a peg" is still
+    /// decided by a zone test, not by ring-on-post physics, which PhysX cannot do reliably at 5 mm scale.
+    /// A held object is kinematic, so PhysX does not stop it: LateUpdate pushes it out of any solid
+    /// it overlaps (pegs, board, other objects) every frame (ResolveOverlaps).
     ///
     /// A release is a grasper opening its jaw on the object it holds (a hand-off is not a release:
     /// the object goes from one jaw to the other). Every release ends in exactly one outcome, and
@@ -78,8 +81,19 @@ namespace SurgSim
         public bool Pending { get; private set; }
         public string LastToolId { get; private set; }
 
+        /// <summary>Height of one ring, meters: how far Recover raises the drop point per object already in the slot.</summary>
+        public const float RingHeight = HalfHeight * 2f;
+        const int RecoverRaiseMax = 3;
+        const int PushOutPasses = 2;
+
         Rigidbody _rb;
         float _restTimer;
+        Vector3 _heldLocalPos;     // pose under the holder at the grab, before any push-out
+        Quaternion _heldLocalRot;
+        BoxCollider[] _boxes;
+        static readonly Collider[] OverlapBuf = new Collider[32];
+        static readonly List<Collider> PushCols = new List<Collider>();
+        static readonly List<Vector3> PushVecs = new List<Vector3>();
 
         void Awake() { _rb = GetComponent<Rigidbody>(); }
 
@@ -106,6 +120,8 @@ namespace SurgSim
             LastToolId = g.ToolId;
             SetKinematic(true);
             transform.SetParent(g.transform, true);
+            _heldLocalPos = transform.localPosition;
+            _heldLocalRot = transform.localRotation;
             if (retrieved && Landed != null) Landed(this, releasedBy);
         }
 
@@ -159,6 +175,92 @@ namespace SurgSim
                 _rb.angularVelocity = Vector3.zero;
                 _rb.WakeUp();
             }
+        }
+
+        // Held: kinematic and parented to the jaw, so PhysX lets it pass into pegs, the board and other
+        // objects. Each frame it goes back to where the jaw holds it and is then pushed out of whatever
+        // it overlaps, so the push never accumulates into a drift away from the jaw.
+        void LateUpdate()
+        {
+            if (Holder == null || transform.parent != Holder.transform) return;
+            transform.localPosition = _heldLocalPos;
+            transform.localRotation = _heldLocalRot;
+            ResolveOverlaps();
+        }
+
+        /// <summary>
+        /// Moves the object out of every solid collider its ring boxes overlap, except its own, the
+        /// holder's and the instruments' (jaw and shaft contact is not handled here). Per collider the
+        /// deepest push of any box is used, and the pushes of different colliders are summed; two passes.
+        /// Returns the total move, world meters. Public for the pass-through check.
+        /// </summary>
+        public Vector3 ResolveOverlaps()
+        {
+            if (_boxes == null) _boxes = GetComponentsInChildren<BoxCollider>(true);
+            Vector3 total = Vector3.zero;
+            for (int pass = 0; pass < PushOutPasses; pass++)
+            {
+                Physics.SyncTransforms();
+                PushCols.Clear();
+                PushVecs.Clear();
+                for (int b = 0; b < _boxes.Length; b++)
+                {
+                    BoxCollider box = _boxes[b];
+                    if (box == null || !box.enabled) continue;
+                    Transform bt = box.transform;
+                    Vector3 half = Vector3.Scale(box.size, Abs(bt.lossyScale)) * 0.5f;
+                    int n = Physics.OverlapBoxNonAlloc(bt.TransformPoint(box.center), half, OverlapBuf, bt.rotation,
+                                                       Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore);
+                    for (int i = 0; i < n; i++)
+                    {
+                        Collider other = OverlapBuf[i];
+                        if (!IsObstacle(other)) continue;
+                        Vector3 dir; float dist;
+                        if (!Physics.ComputePenetration(box, bt.position, bt.rotation,
+                                                        other, other.transform.position, other.transform.rotation,
+                                                        out dir, out dist) || dist <= 0f) continue;
+                        Vector3 push = dir * dist;
+                        int k = PushCols.IndexOf(other);
+                        if (k < 0) { PushCols.Add(other); PushVecs.Add(push); }
+                        else if (push.sqrMagnitude > PushVecs[k].sqrMagnitude) PushVecs[k] = push;
+                    }
+                }
+                if (PushVecs.Count == 0) break;
+                Vector3 sum = Vector3.zero;
+                for (int i = 0; i < PushVecs.Count; i++) sum += PushVecs[i];
+                transform.position += sum;
+                total += sum;
+            }
+            if (total != Vector3.zero) Physics.SyncTransforms();
+            return total;
+        }
+
+        bool IsObstacle(Collider c)
+        {
+            if (c == null || c.isTrigger || !c.enabled) return false;
+            Transform ct = c.transform;
+            if (ct.IsChildOf(transform)) return false;                                     // own ring boxes
+            if (Holder != null && ct.IsChildOf(Holder.transform)) return false;            // the holding jaw
+            if (c.GetComponentInParent<ITelemetryTool>() != null) return false;            // any instrument
+            return true;
+        }
+
+        static Vector3 Abs(Vector3 v) { return new Vector3(Mathf.Abs(v.x), Mathf.Abs(v.y), Mathf.Abs(v.z)); }
+
+        // True when another transfer object's collider overlaps a ring-sized box at a position.
+        bool OtherObjectAt(Vector3 pos)
+        {
+            float r = PegTransferSceneBuilder.ObjectDiameter * 0.5f;
+            int n = Physics.OverlapBoxNonAlloc(pos, new Vector3(r, HalfHeight, r), OverlapBuf, Quaternion.identity,
+                                               Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore);
+            for (int i = 0; i < n; i++)
+            {
+                Collider c = OverlapBuf[i];
+                if (c == null || c.isTrigger || c.transform.IsChildOf(transform)) continue;
+                PegObject o = c.GetComponentInParent<PegObject>();
+                if (o != null && o != this) return true;
+            }
+            return false;
         }
 
         void OnCollisionEnter(Collision collision)
@@ -221,11 +323,17 @@ namespace SurgSim
         // is the outcome of that release: Dropped, the one outcome written as a `drop` line.
         void Recover()
         {
+            if (_rb == null) _rb = GetComponent<Rigidbody>();
             bool wasPending = Pending;
             Pending = false;
             Airborne = false;
             _restTimer = 0f;
-            transform.position = PegTransferSceneBuilder.RecoverPosition(Index, Board != null ? Board.Objects.Count : 1);
+            Vector3 pos = PegTransferSceneBuilder.RecoverPosition(Index, Board != null ? Board.Objects.Count : 1);
+            // Another object already lies in the slot (or was recovered there): drop from one ring
+            // higher per object found, so the two are never put inside each other.
+            Physics.SyncTransforms();
+            for (int k = 0; k < RecoverRaiseMax && OtherObjectAt(pos); k++) pos.y += RingHeight;
+            transform.position = pos;
             transform.rotation = Quaternion.identity;
             _rb.linearVelocity = Vector3.zero;
             _rb.angularVelocity = Vector3.zero;

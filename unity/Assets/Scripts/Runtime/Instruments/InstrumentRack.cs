@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using SurgSim.Core;
+using SurgSim.Shell;
 using UnityEngine;
 using UnityEngine.EventSystems;
 
@@ -335,7 +336,10 @@ namespace SurgSim
             for (int i = 0; i < _hands.Count; i++)
                 if (_hands[i].Grasper != null && _hands[i].Grasper.IsActive) active = _hands[i];
 
-            if (live && active != null)
+            // A shell screen (Home, menu, debrief, controls, a confirm) has the keyboard and mouse: no hotkeys, no action.
+            bool blocked = ShellState.BlockWorldInput;
+
+            if (live && active != null && !blocked)
             {
                 if (Input.GetKeyDown(GrasperKey)) Equip(active.Grasper, null);
                 for (int i = 0; i < Registry.Count; i++)
@@ -379,7 +383,7 @@ namespace SurgSim
                 g.TargetPosition = hand.Park;
 
                 inst.IsActive = g.IsActive;
-                if (hand == active)
+                if (hand == active && !blocked)
                 {
                     bool overUi = PointerOverUi();
                     if ((Input.GetMouseButtonDown(0) && !overUi) || Input.GetKeyDown(KeyCode.Space)) inst.Act();
@@ -402,7 +406,7 @@ namespace SurgSim
 
         void OnGUI()
         {
-            if (!_ready || !InputLive()) return;
+            if (!_ready || !InputLive() || DesktopInput.LegacyGuiHidden) return;
             if (_label == null) { _label = new GUIStyle(GUI.skin.label); _label.wordWrap = true; }
 
             Hand active = null;
