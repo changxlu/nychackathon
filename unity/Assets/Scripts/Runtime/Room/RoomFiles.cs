@@ -84,8 +84,8 @@ namespace SurgSim.Room
     {
         public const string ManifestName = "manifest.json";
         public const int SchemaVersion = 1;
-        /// <summary>contracts/environment.md: at most 40,000 triangles, so room, case and tools stay under 100k.</summary>
-        public const int MaxTriangles = 40000;
+        /// <summary>contracts/environment.md: at most 30,000 triangles, so room, table, case with body and two tools stay under 100k.</summary>
+        public const int MaxTriangles = 30000;
 
         const string LfsPrefix = "version https://git-lfs";
         const int LfsMaxBytes = 1024;
