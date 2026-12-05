@@ -4,7 +4,7 @@ using System.Text;
 using SurgSim;
 
 // Play mode script, run like Autopilot.cs through `unity command script eval --file` while the editor
-// is in Play mode with the Bootstrap scene. Records unity/tools/samples/s_20261205_040314.jsonl to TGA
+// is in Play mode with the Bootstrap scene. Records unity/tools/samples/s_20261205_052700.jsonl to TGA
 // frames at 5 fps with ReplayFrameRecorder and checks them.
 // Output folder: the environment variable REPLAY_FRAMES_DIR if set (an absolute folder outside the
 // repo; the recorder refuses anything inside it), else Application.temporaryCachePath/captures/<session_id>.
@@ -21,7 +21,7 @@ static async Task Hold(float secs)
 var log = new StringBuilder();
 int Fps = 5;
 string root = RepoPaths.RepoRoot;
-string sample = root != null ? Path.Combine(root, "unity", "tools", "samples", "s_20261205_040314.jsonl") : null;
+string sample = root != null ? Path.Combine(root, "unity", "tools", "samples", "s_20261205_052700.jsonl") : null;
 if (sample == null || !File.Exists(sample))
 {
     log.AppendLine("FAIL sample not found: " + (sample ?? "(repo root not found)"));

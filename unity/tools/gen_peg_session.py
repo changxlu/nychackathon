@@ -13,8 +13,10 @@ The session follows the rules the Unity build applies (PegTransferTask.cs, PegOb
 - Start. task_start is the first successful grasp and nothing else. At t = 0 grasper_L is on the
   first object with its jaw open and closes from there; there is no approach before t = 0.
 - Drop. A `drop` line is written only when a released object leaves the field the tips can reach
-  (|x| > 0.095 m or |z| > 0.065 m); Unity then puts it back at the front edge of the board. The
-  session has one such release. It also has one mid-air release over the board: that object lands
+  (|x| > 0.100 m or |z| > 0.070 m); Unity then puts it back at the front edge of the board. The
+  session has one such release. To make it, the tool is carried 25 mm past that field, which is
+  beyond the travel the desktop mouse input allows (0.09 m): a desktop session can only contain a
+  drop when an object tumbles out by itself. The play test's autopilot does the same. It also has one mid-air release over the board: that object lands
   inside the field, nothing is written for it, and it is picked up again.
 - End. step_complete is written when the last object of a step is seated; task_end is written
   together with step_complete:transfer_back.
@@ -48,8 +50,8 @@ JAW_GRIP = 0.15
 
 # The reachable field (PegObject.ReachX / ReachZ) and where a lost object is put back
 # (PegTransferSceneBuilder.RecoverPosition).
-REACH_X, REACH_Z = 0.095, 0.065
-RECOVER_SLOT, RECOVER_Z = 0.014, -0.032
+REACH_X, REACH_Z = 0.100, 0.070
+RECOVER_SLOT, RECOVER_Z = 0.014, -0.033
 
 
 def in_reach(pos):

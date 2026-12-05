@@ -41,7 +41,7 @@ What the validator cannot see: whether a `drop` line was justified, and whether 
 ## Start and drop rules of the peg transfer task
 
 - **Start.** `task_start` is written at the first successful grasp, with `t = 0` at that instant, and before the first pose line. Nothing else starts the task: there is no start key.
-- **Drop.** A `drop` line is written only when a released object leaves the field the tips can reach: it comes to rest more than 0.095 m left or right, or more than 0.065 m in front of or behind, the board centre, or it falls off the table. The build then puts the object back at the front edge of the board. `tool` is the grasper that let go.
+- **Drop.** A `drop` line is written only when a released object leaves the field the tips can reach: it comes to rest more than 0.100 m left or right, or more than 0.070 m in front of or behind, the board centre, or it falls off the table. The build then puts the object back at the front edge of the board. `tool` is the grasper that let go.
 - **Not a drop.** Opening the jaw in mid-air over the board. The object lands, stays where it is, and can be picked up again. Nothing is written for it.
 - The task ends when the last object is seated on its starting side: `step_complete:transfer_back` and `task_end` carry the same `t`.
 
@@ -66,9 +66,9 @@ The motion is synthetic, not recorded from Unity. Positions are the Unity scene'
 
 `samples/s_sample_peg.jsonl` is the output of the first command (seed 1, practice). The tests fail if the two drift apart.
 
-`samples/s_20261205_040314.jsonl` is different: it was recorded by the Unity build in Play mode (real scene, real physics, 30 Hz poses), with the two graspers moved by a script instead of a person. About 41 s, practice mode: 12 transfers with a hand-off each, one `drop`, one `talk_start`/`talk_end`, one `overlay_answer`. It is not a human attempt, so do not present its metrics as anyone's performance.
+`samples/s_20261205_052700.jsonl` is different: it was recorded by the Unity build in Play mode (real scene, real physics, 30 Hz poses), with the two graspers moved by a script instead of a person. About 43 s, practice mode: 12 transfers with a hand-off each, one `drop`, one `talk_start`/`talk_end`, one `overlay_answer`. It is not a human attempt, so do not present its metrics as anyone's performance.
 
-**That recording was made before the drop rule above.** Its one `drop` line (t = 8.342, `grasper_R`) is a mid-air release over the board at about (0, 0.05, 0.01): the object landed inside the reachable field, which the current build does not write as a drop. Its start already follows the start rule. It still passes the validator, but a scorer reads `drops = 1` from it where the current build would write none for the same motion. It is to be re-recorded with the current `cs-tests/playtest.sh`.
+It was recorded after the drop rule above. It has one mid-air release over the board that lands inside the reachable field (no `drop` line), and one release past the field edge at about (0.13, 0.03, 0): that one is written as `drop` (t = 22.020, `grasper_R`) and the object comes back in the recovery row.
 
 ## Replay a session over WebSocket
 

@@ -162,7 +162,9 @@ namespace SurgSim
         {
             const float slot = ObjectDiameter + 0.002f;
             float x = (index - (Mathf.Max(1, objectCount) - 1) * 0.5f) * slot;
-            float z = -BoardDepth * 0.5f + ObjectDiameter * 0.5f - 0.0005f;
+            // 1 mm clear of an object seated on a front-row peg; the object overhangs the board's
+            // front edge by 1.5 mm of its 12 mm and stays on it.
+            float z = -BoardDepth * 0.5f + ObjectDiameter * 0.5f - 0.0015f;
             return new Vector3(x, PegObject.HalfHeight + 0.0005f, z);
         }
 

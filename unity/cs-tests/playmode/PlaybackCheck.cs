@@ -9,11 +9,11 @@ using SurgSim;
 //   unity command script eval --timeout 120 --project-path <repo>/unity -- --file <repo>/unity/cs-tests/playmode/PlaybackCheck.cs --timeout 100
 // Takes about 10 s. The returned log ends with "PLAYBACK CHECK PASS" or "PLAYBACK CHECK FAIL" (failed checks listed above it).
 //
-// Part 1 replays unity/tools/samples/s_20261205_040314.jsonl through SessionPlayback and asserts:
+// Part 1 replays unity/tools/samples/s_20261205_052700.jsonl through SessionPlayback and asserts:
 //   - the ghost poses equal the recorded values at sampled times (the file is parsed again here, independently
 //     of SessionRecording), halfway between samples, before the first and after the last sample, seeking backwards;
 //   - the clock follows real time at 1x, 2x and 0.5x, holds when paused, stops at the end, wraps with Loop;
-//   - the label says "REPLAY of s_20261205_040314" and that it is not a live attempt;
+//   - the label says "REPLAY of s_20261205_052700" and that it is not a live attempt;
 //   - while replaying: input, the live tasks and the anatomy view disabled, live tools hidden and none registered with
 //     TelemetryHub, no task running, no file created or changed in the sessions folders;
 //   - after Stop: the scene is given back exactly (tools visible and registered in the same order, components
@@ -248,7 +248,7 @@ static void CheckPose(StringBuilder log, List<string> fails, int[] count, string
 
 static async Task PartOne(StringBuilder log, List<string> fails, int[] count, TelemetryHub hub, SessionPlayback pb, PlaybackHud hud)
 {
-    const string sessionId = "s_20261205_040314";
+    const string sessionId = "s_20261205_052700";
     string sample = Path.Combine(Path.Combine(Path.Combine(Path.Combine(RepoPaths.RepoRoot ?? "", "unity"), "tools"), "samples"), sessionId + ".jsonl");
     log.AppendLine("== part 1: " + sample);
     if (!Check(log, fails, count, "sample session file exists", File.Exists(sample), sample)) return;

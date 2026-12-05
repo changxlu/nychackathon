@@ -244,8 +244,12 @@ class SampleTests(TempFiles):
             with self.subTest(path.name):
                 v = vs.validate_file(str(path), strict=True, strict_rate=True, contracts=self.contracts)
                 self.assertEqual(v.errors, [])
-                self.assertEqual(v.header["task_id"], "fls_peg_transfer")
-                self.assertEqual(v.header["case_id"], "case_000")
+                # Peg-board sessions carry case_000 (no scan); every other task names a real case.
+                self.assertIn(v.header["task_id"], ("fls_peg_transfer", "fls_pattern_cut", "chole_cvs"))
+                if v.header["task_id"] == "fls_peg_transfer":
+                    self.assertEqual(v.header["case_id"], "case_000")
+                else:
+                    self.assertRegex(v.header["case_id"], r"^case_[0-9]{3}$")
 
     def test_assessed_sample_has_no_quiz_answer_and_passes(self):
         lines = gen.generate_lines(seed=5, mode="assessed")
