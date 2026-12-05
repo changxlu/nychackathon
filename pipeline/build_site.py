@@ -2,7 +2,9 @@
 
 Writes SITE_DIR/environment.glb and SITE_DIR/manifest.json: meters, right-handed, +Y up,
 floor at y = 0, origin on the floor where the operating table stands (room centre unless
---table is given). Accepts .glb, .gltf, .obj and .ply. Needs Node (npx) for glTF-Transform.
+--table is given). Accepts .glb, .gltf, .obj, .ply, .usdz (needs `pip install usd-core`) and a
+.zip holding one of those with its textures, as iPhone scanning apps share them.
+Needs Node (npx) for glTF-Transform.
 
 Scan an empty room only: no people, no patient information on screens or boards.
 """
@@ -12,6 +14,7 @@ import re
 import shutil
 import subprocess
 import tempfile
+import zipfile
 from pathlib import Path
 
 import numpy as np
@@ -30,6 +33,93 @@ def gt(*args):
 
 def world_mesh(path):
     return trimesh.load(path, force="mesh", process=False)
+
+
+MESH_KINDS = (".glb", ".gltf", ".obj", ".ply", ".usdz")
+
+
+def unzip_scan(archive, folder):
+    """Extract a shared scan (.zip) and return the mesh file inside it: the largest one of a known kind."""
+    with zipfile.ZipFile(archive) as z:
+        total = 0
+        for info in z.infolist():
+            target = (folder / info.filename).resolve()
+            if not target.is_relative_to(folder.resolve()):
+                raise ValueError(f"Zip entry {info.filename!r} points outside the archive")
+            total += info.file_size
+            if total > 2 * 1024 ** 3:
+                raise ValueError("Zip unpacks to more than 2 GB")
+        z.extractall(folder)
+    found = [f for f in folder.rglob("*") if f.is_file() and f.suffix.lower() in MESH_KINDS
+             and "__MACOSX" not in f.parts]
+    if not found:
+        raise ValueError(f"No {', '.join(MESH_KINDS)} file inside {archive.name}")
+    return max(found, key=lambda f: f.stat().st_size)
+
+
+def usdz_to_glb(scan, out, folder):
+    """Convert a .usdz scan to GLB: triangles, texture coordinates and the base colour texture of each mesh.
+
+    Returns (up, scale) read from the file, so --up and --scale are not needed for USD.
+    """
+    try:
+        from pxr import Usd, UsdGeom, UsdShade
+    except ImportError as err:
+        raise ValueError("Reading .usdz needs the usd-core package: pip install usd-core") from err
+    from PIL import Image
+
+    with zipfile.ZipFile(scan) as z:
+        z.extractall(folder)  # textures are read from here; USD itself reads the archive
+    stage = Usd.Stage.Open(str(scan))
+    scene = trimesh.Scene()
+    cache = UsdGeom.XformCache()
+    for prim in stage.Traverse():
+        if not prim.IsA(UsdGeom.Mesh):
+            continue
+        geom = UsdGeom.Mesh(prim)
+        points = np.array(geom.GetPointsAttr().Get() or [], dtype=float).reshape(-1, 3)
+        counts = np.array(geom.GetFaceVertexCountsAttr().Get() or [], dtype=int)
+        index = np.array(geom.GetFaceVertexIndicesAttr().Get() or [], dtype=int)
+        if len(points) == 0 or len(counts) == 0:
+            continue
+        # fan-triangulate, keeping for each corner its position in the face-vertex list
+        start = np.concatenate([[0], np.cumsum(counts)[:-1]])
+        corners = np.concatenate([np.stack([np.full(n - 2, s), s + np.arange(1, n - 1), s + np.arange(2, n)], axis=1)
+                                  for s, n in zip(start, counts) if n >= 3])
+        vertices, uv = points[index[corners]].reshape(-1, 3), None
+        flat = [v for v in UsdGeom.PrimvarsAPI(prim).GetPrimvars()
+                if str(v.GetTypeName()) in ("texCoord2f[]", "float2[]") and v.Get() is not None]
+        primvar = next((v for v in flat if v.GetPrimvarName() == "st"), flat[0] if flat else None)
+        if primvar:
+            st = np.array(primvar.Get(), dtype=float).reshape(-1, 2)
+            lookup = primvar.GetIndices()
+            pick = corners if primvar.GetInterpolation() == UsdGeom.Tokens.faceVarying else index[corners]
+            if lookup:
+                pick = np.array(lookup)[pick]
+            uv = st[pick].reshape(-1, 2)
+        image = None
+        material = UsdShade.MaterialBindingAPI(prim).ComputeBoundMaterial()[0]
+        if material:
+            for shader in Usd.PrimRange(material.GetPrim()):
+                file = UsdShade.Shader(shader).GetInput("file") if shader.IsA(UsdShade.Shader) else None
+                if not file or file.Get() is None:
+                    continue
+                # scans carry one texture per material: the first image found is the base colour
+                texture = folder / file.Get().path.split("[")[-1].rstrip("]")
+                if texture.is_file():
+                    image = Image.open(texture).convert("RGB")
+                    break
+        mesh = trimesh.Trimesh(vertices, np.arange(len(vertices)).reshape(-1, 3), process=False)
+        if uv is not None and image is not None:
+            mesh.visual = trimesh.visual.TextureVisuals(uv=uv, image=image)
+        colours = geom.GetDisplayColorPrimvar()
+        if image is None and colours and colours.Get() is not None and len(colours.Get()) == len(points):
+            mesh.visual.vertex_colors = (np.array(colours.Get())[index[corners]].reshape(-1, 3) * 255).astype(np.uint8)
+        scene.add_geometry(mesh, transform=np.array(cache.GetLocalToWorldTransform(prim)).T)
+    if not scene.geometry:
+        raise ValueError("The .usdz holds no mesh; export a mesh, not a floor plan or point cloud")
+    scene.export(out)
+    return str(UsdGeom.GetStageUpAxis(stage)).lower(), float(UsdGeom.GetStageMetersPerUnit(stage))
 
 
 def floor_height(mesh, points):
@@ -73,7 +163,17 @@ def build_site(scan, site_dir, site_id, source, license_name, credit, up, scale,
     site_dir.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory() as tmp:
         tmp = Path(tmp)
-        if scan.suffix.lower() in (".obj", ".ply"):
+        if scan.suffix.lower() == ".zip":
+            (tmp / "zip").mkdir()
+            scan = unzip_scan(scan, tmp / "zip")
+        if scan.suffix.lower() not in MESH_KINDS:
+            raise ValueError(f"{scan.suffix} is not a mesh export; use one of {', '.join(MESH_KINDS)} or a .zip of one")
+        if scan.suffix.lower() == ".usdz":
+            (tmp / "usd").mkdir()
+            up, unit = usdz_to_glb(scan, tmp / "in.glb", tmp / "usd")
+            scale *= unit
+            scan = tmp / "in.glb"
+        elif scan.suffix.lower() in (".obj", ".ply"):
             trimesh.load(scan).export(tmp / "in.glb")
             scan = tmp / "in.glb"
         gt("dequantize", scan, tmp / "0.gltf")  # plain float positions, so the measurements below are in scan units
@@ -155,7 +255,7 @@ def build_site(scan, site_dir, site_id, source, license_name, credit, up, scale,
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("scan", type=Path, help="Room scan export: .glb, .gltf, .obj or .ply mesh")
+    parser.add_argument("scan", type=Path, help="Room scan export: .glb, .gltf, .obj, .ply or .usdz mesh, or a .zip of one")
     parser.add_argument("site_dir", type=Path, help="Output folder, e.g. sites/site_brown_or3")
     parser.add_argument("--site-id", help="Defaults to the output folder name")
     parser.add_argument("--source", required=True, help="Who scanned which room, with what app")
