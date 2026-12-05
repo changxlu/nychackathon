@@ -13,5 +13,12 @@
     "duodenum",
     "pancreas",
     "portal_vein_and_splenic_vein"
+  ],
+  "tools": [
+    "grasper_L",
+    "grasper_R",
+    "scissors",
+    "clip_applier",
+    "hook"
   ]
 }

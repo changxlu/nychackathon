@@ -1,0 +1,1542 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dextra · Student</title>
+<style>
+@import url("https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Source+Serif+4:opsz,wght@8..60,600&display=swap");
+:root { --space-1: 4px; --space-1-5: 6px; --space-2: 8px; --space-2-5: 10px; --space-3: 12px; --space-4: 16px; --space-6: 24px; --space-8: 32px; --radius-sm: 6px; --radius-md: 12px; --radius-lg: 14px; --radius-xl: 16px; --radius-pill: 999px; --font-sans: Inter, system-ui, -apple-system, sans-serif; }
+:root, [data-theme="light"] { --surface-000: #F7F7F7; --surface-100: #FFFFFF; --surface-200: rgba(0, 0, 0, 0.04); --selected: rgba(0, 0, 0, 0.06); --scene: #1B2B2F; --ink: #191919; --ink-muted: #6B6B6B; --line: rgba(0, 0, 0, 0.08); --line-strong: #949494; --primary: #191919; --on-primary: #FFFFFF; --brand: #0B6459; --brand-hover: #08463F; --brand-soft: rgba(11, 100, 89, 0.10); --caution: #7A5A12; --caution-soft: #F7EDD5; --critical: #A8431E; --critical-soft: #F8E6DF; --overlay-panel: rgba(18, 23, 31, 0.72); --overlay-ink: #F2F5F7; --kind-quiz: #5C9EFA; --kind-hint: #FABD40; --kind-label: #73D9A6; --anatomy-liver: #7A2E25; --anatomy-gallbladder: #447A36; --anatomy-cystic-duct: #E8C531; --anatomy-cystic-artery: #D93636; --anatomy-cbd: #3CC0C0; }
+[data-theme="dark"] { --surface-000: #0F0F0F; --surface-100: #171717; --surface-200: rgba(255, 255, 255, 0.04); --selected: rgba(255, 255, 255, 0.08); --scene: #1B2B2F; --ink: #EDEDED; --ink-muted: #A1A1A1; --line: rgba(255, 255, 255, 0.08); --line-strong: #6B6B6B; --primary: #EDEDED; --on-primary: #111111; --brand: #6bd0b8; --brand-hover: #8edacc; --brand-soft: rgba(107, 208, 184, 0.14); --caution: #f1cc8c; --caution-soft: #2e2a1c; --critical: #ff8a80; --critical-soft: #2a1215; --overlay-panel: rgba(18, 23, 31, 0.72); --overlay-ink: #F2F5F7; --kind-quiz: #5C9EFA; --kind-hint: #FABD40; --kind-label: #73D9A6; --anatomy-liver: #7A2E25; --anatomy-gallbladder: #447A36; --anatomy-cystic-duct: #E8C531; --anatomy-cystic-artery: #D93636; --anatomy-cbd: #3CC0C0; }
+
+body { margin: 0; font-family: var(--font-sans); font-size: 13px; line-height: 18px; background: var(--surface-100); color: var(--ink); -webkit-font-smoothing: antialiased; }
+.dx-pad { padding: var(--space-4); }
+.dx-row { display: flex; flex-wrap: wrap; gap: var(--space-2); align-items: center; }
+.dx-col { display: flex; flex-direction: column; gap: var(--space-3); }
+.dx-num { font-variant-numeric: tabular-nums; }
+.dx-muted { color: var(--ink-muted); }
+.dx-h { font-weight: 500; margin: 0; color: var(--ink); }
+.dx-h-xl { font-size: 22px; line-height: 28px; font-weight: 600; letter-spacing: -0.01em; }
+.dx-h-l, .dx-h-m { font-size: 14px; line-height: 20px; font-weight: 500; }
+.dx-meta { font-size: 12px; line-height: 16px; color: var(--ink-muted); margin: 0; }
+.dx-panel-title { font-size: 12px; line-height: 16px; font-weight: 500; color: var(--ink-muted); margin: 0 0 var(--space-2); }
+
+/* Motion: hover only, 150ms; nothing moves under reduced motion */
+.dx-btn, .dx-chip, .dx-seg button, .dx-nav a, .dx-side a, .dx-cat-tasks li, .dx-people li, .dx-table td, .dx-ov-opts button { transition: background-color 150ms ease, color 150ms ease, opacity 150ms ease; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+
+/* Button */
+.dx-btn { font: inherit; font-size: 13px; line-height: 18px; font-weight: 500; height: 28px; padding: 0 var(--space-3); border-radius: var(--radius-sm); border: 1px solid var(--line); background: var(--surface-100); color: var(--ink); cursor: pointer; white-space: nowrap; display: inline-flex; align-items: center; gap: 6px; }
+.dx-btn:hover { background: var(--surface-200); }
+.dx-btn-primary { background: var(--primary); border-color: var(--primary); color: var(--on-primary); }
+.dx-btn-primary:hover { background: var(--primary); opacity: .86; }
+.dx-btn-ghost { border-color: transparent; background: transparent; color: var(--ink-muted); padding-inline: var(--space-2); }
+.dx-btn-ghost:hover { background: var(--surface-200); color: var(--ink); }
+.dx-btn-sm { font-size: 12px; height: 24px; padding: 0 var(--space-2-5); }
+.dx-btn:focus-visible, .dx-chip:focus-visible, .dx-seg button:focus-visible, .dx-nav a:focus-visible, .dx-side a:focus-visible, .dx-select:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.dx-btn[disabled] { opacity: .45; cursor: not-allowed; }
+
+/* Badge */
+.dx-badge { display: inline-flex; align-items: center; gap: var(--space-1); font-size: 12px; line-height: 16px; font-weight: 500; padding: 2px var(--space-2); border-radius: var(--radius-md); background: var(--selected); color: var(--ink-muted); white-space: nowrap; }
+.dx-badge-brand { background: var(--brand-soft); color: var(--brand); }
+.dx-badge-caution { background: var(--caution-soft); color: var(--caution); }
+.dx-badge-critical { background: var(--critical-soft); color: var(--critical); }
+.dx-badge-outline { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1px var(--line-strong); }
+.dx-dot { width: 6px; height: 6px; border-radius: 3px; background: currentColor; flex: none; }
+.dx-dot-quiz { background: var(--kind-quiz); }
+
+/* Notice */
+.dx-notice { display: flex; gap: 6px; align-items: baseline; font-size: 12px; line-height: 16px; padding: var(--space-2) var(--space-2-5); border-radius: var(--radius-sm); background: var(--surface-200); color: var(--ink); margin: 0; }
+.dx-notice strong { font-weight: 500; }
+.dx-notice-caution { background: var(--caution-soft); color: var(--caution); }
+.dx-notice-critical { background: var(--critical-soft); color: var(--critical); }
+.dx-notice-inline { background: transparent; padding: 0; color: var(--ink-muted); }
+
+/* Header bar at the top of the main panel */
+.dx-top { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); min-height: 44px; padding: 0 var(--space-4); border-bottom: 1px solid var(--line); background: var(--surface-100); color: var(--ink); }
+.dx-crumbs { display: flex; align-items: center; gap: 6px; font-size: 13px; }
+.dx-crumbs .dx-crumb-past { color: var(--ink-muted); }
+.dx-crumbs i { font-style: normal; color: var(--ink-muted); }
+.dx-wordmark { font-weight: 600; font-size: 14px; letter-spacing: -0.01em; color: var(--ink); }
+.dx-nav { display: flex; gap: 2px; }
+.dx-nav a { color: var(--ink-muted); padding: 4px 10px; border-radius: var(--radius-sm); text-decoration: none; font-size: 13px; }
+.dx-nav a:hover { background: var(--surface-200); color: var(--ink); }
+.dx-nav a[aria-current="page"] { background: var(--selected); color: var(--ink); font-weight: 500; }
+.dx-top-right { display: flex; align-items: center; gap: var(--space-2); font-size: 12px; color: var(--ink-muted); }
+
+/* Sidebar */
+.dx-side { width: 240px; flex: none; box-sizing: border-box; padding: var(--space-3) var(--space-2); display: flex; flex-direction: column; gap: var(--space-4); background: var(--surface-000); color: var(--ink); }
+.dx-side-head { display: flex; align-items: center; justify-content: space-between; padding: 2px var(--space-2); gap: var(--space-2); }
+.dx-side-group { display: flex; flex-direction: column; gap: 1px; }
+.dx-side-title { font-size: 13px; line-height: 18px; font-weight: 500; color: var(--ink); padding: 4px var(--space-2); margin: 0; }
+.dx-side-sub { font-size: 12px; line-height: 16px; font-weight: 500; color: var(--ink-muted); padding: 6px var(--space-2) 2px; margin: 0; }
+.dx-side a { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); padding: 5px var(--space-2); border-radius: var(--radius-sm); color: var(--ink); text-decoration: none; font-size: 13px; line-height: 18px; }
+.dx-side a:hover { background: var(--surface-200); }
+.dx-side a[aria-current="page"] { background: var(--selected); font-weight: 500; }
+.dx-side a span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dx-side a .dx-count { color: var(--ink-muted); font-size: 12px; font-weight: 400; font-variant-numeric: tabular-nums; }
+.dx-side-foot { margin-top: auto; padding: 0 var(--space-2); display: flex; flex-direction: column; gap: var(--space-2); }
+
+/* Segmented control */
+.dx-seg { display: inline-flex; padding: 2px; gap: 2px; border-radius: var(--radius-sm); background: var(--surface-200); }
+.dx-seg button { font: inherit; font-size: 12px; line-height: 16px; padding: 3px var(--space-2-5); border: 0; border-radius: 4px; background: transparent; color: var(--ink-muted); cursor: pointer; }
+.dx-seg button[aria-pressed="true"] { background: var(--surface-100); color: var(--ink); font-weight: 500; box-shadow: 0 0 0 1px var(--line); }
+
+/* Chips */
+.dx-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.dx-chip { font: inherit; font-size: 12px; line-height: 16px; padding: 4px var(--space-2-5); border-radius: var(--radius-pill); border: 1px solid var(--line); background: transparent; color: var(--ink-muted); cursor: pointer; }
+.dx-chip:hover { background: var(--surface-200); color: var(--ink); }
+.dx-chip[aria-pressed="true"] { background: var(--selected); color: var(--ink); border-color: transparent; font-weight: 500; }
+.dx-chip .dx-count { opacity: .75; margin-left: 4px; font-variant-numeric: tabular-nums; }
+
+/* Card */
+.dx-card { background: var(--surface-100); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: var(--space-4); display: flex; flex-direction: column; gap: var(--space-3); min-width: 0; }
+.dx-card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: var(--space-3); }
+.dx-card p { margin: 0; }
+
+/* Assignment */
+.dx-assign { display: grid; grid-template-columns: 1fr auto; gap: 6px var(--space-4); align-items: start; }
+.dx-assign .dx-assign-track { font-size: 12px; line-height: 16px; color: var(--ink-muted); margin: 0 0 2px; }
+.dx-assign .dx-assign-meta { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; grid-column: 1 / -1; }
+
+/* Category grid */
+.dx-catgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: var(--space-3); }
+.dx-cat-tasks { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 1px; }
+.dx-cat-tasks li { display: flex; justify-content: space-between; align-items: center; gap: var(--space-2); padding: 4px 6px; margin: 0 -6px; border-radius: var(--radius-sm); font-size: 13px; line-height: 18px; min-height: 24px; }
+.dx-cat-tasks li:hover { background: var(--surface-200); }
+.dx-swatches { display: flex; gap: 3px; padding-top: 6px; }
+.dx-swatch { width: 8px; height: 8px; border-radius: 2px; }
+
+/* Step rail */
+.dx-steps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 1px; }
+.dx-step { display: grid; grid-template-columns: 18px 1fr auto; gap: var(--space-2); align-items: center; padding: 4px 6px; margin: 0 -6px; border-radius: var(--radius-sm); font-size: 13px; line-height: 18px; color: var(--ink-muted); }
+.dx-step-mark { width: 16px; height: 16px; border-radius: 8px; display: grid; place-items: center; font-size: 10px; font-weight: 600; box-shadow: inset 0 0 0 1.5px var(--line-strong); color: var(--ink-muted); }
+.dx-step-done { color: var(--ink); }
+.dx-step-done .dx-step-mark { background: var(--brand); box-shadow: none; color: var(--surface-100); }
+.dx-step-now { background: var(--selected); color: var(--ink); font-weight: 500; }
+.dx-step-now .dx-step-mark { box-shadow: inset 0 0 0 1.5px var(--ink); color: var(--ink); }
+.dx-step-state { font-size: 12px; font-weight: 400; color: var(--ink-muted); }
+.dx-step-done .dx-step-state { color: var(--brand); }
+
+/* Tables */
+.dx-table { width: 100%; border-collapse: collapse; font-size: 13px; line-height: 18px; }
+.dx-table th { text-align: left; font-size: 12px; font-weight: 500; color: var(--ink-muted); padding: 6px var(--space-2-5); border-bottom: 1px solid var(--line); white-space: nowrap; }
+.dx-table td { padding: var(--space-2) var(--space-2-5); border-bottom: 1px solid var(--line); vertical-align: top; }
+.dx-table tr:last-child td { border-bottom: 0; }
+.dx-table tbody tr:hover td { background: var(--surface-200); }
+.dx-table .dx-r { text-align: right; font-variant-numeric: tabular-nums; }
+.dx-src { font-size: 12px; line-height: 16px; color: var(--ink-muted); max-width: 320px; }
+.dx-bar { position: relative; height: 4px; border-radius: 2px; background: var(--selected); min-width: 80px; margin-top: 7px; }
+.dx-bar-fill { position: absolute; inset: 0 auto 0 0; border-radius: 2px; background: var(--brand); }
+.dx-bar-fill.dx-over { background: var(--critical); }
+.dx-bar-target { position: absolute; top: -4px; bottom: -4px; width: 2px; border-radius: 1px; background: var(--ink); }
+
+/* Progress */
+.dx-progress { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.dx-progress-track { height: 4px; border-radius: 2px; background: var(--selected); overflow: hidden; }
+.dx-progress-fill { height: 100%; border-radius: 2px; background: var(--brand); }
+.dx-progress-label { display: flex; justify-content: space-between; font-size: 12px; line-height: 16px; color: var(--ink-muted); font-variant-numeric: tabular-nums; }
+.dx-progress-label span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; margin-right: 6px; }
+
+/* Cohort grid */
+.dx-cohort { border-collapse: separate; border-spacing: 3px; font-size: 12px; }
+.dx-cohort th { font-size: 12px; font-weight: 500; color: var(--ink-muted); text-align: left; padding: 0 6px 4px; white-space: nowrap; }
+.dx-cohort th.dx-colh { text-align: center; max-width: 96px; white-space: normal; line-height: 15px; vertical-align: bottom; }
+.dx-cohort td.dx-name { padding-right: var(--space-3); white-space: nowrap; font-weight: 500; font-size: 13px; color: var(--ink); }
+.dx-cohort td.dx-name small { display: block; font-weight: 400; font-size: 12px; color: var(--ink-muted); }
+.dx-cell { width: 92px; height: 28px; border-radius: var(--radius-sm); text-align: center; font-size: 12px; font-weight: 500; font-variant-numeric: tabular-nums; background: var(--surface-200); color: var(--ink-muted); }
+.dx-cell-met { background: var(--brand-soft); color: var(--brand); }
+.dx-cell-progress { background: var(--caution-soft); color: var(--caution); }
+.dx-cell-overdue { background: var(--critical-soft); color: var(--critical); }
+.dx-legend { display: flex; flex-wrap: wrap; gap: var(--space-3); font-size: 12px; color: var(--ink-muted); }
+.dx-legend span { display: inline-flex; align-items: center; gap: 6px; }
+.dx-legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; }
+
+/* Completion list */
+.dx-people { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 1px; }
+.dx-people li { display: grid; grid-template-columns: 24px 1fr auto auto; gap: var(--space-2-5); align-items: center; padding: 6px; margin: 0 -6px; border-radius: var(--radius-sm); font-size: 13px; line-height: 18px; }
+.dx-people li:hover { background: var(--surface-200); }
+.dx-people-name { display: flex; flex-direction: column; min-width: 0; }
+.dx-avatar { width: 24px; height: 24px; border-radius: var(--radius-sm); display: grid; place-items: center; font-size: 10px; font-weight: 600; background: var(--selected); color: var(--ink); }
+
+/* Requirement tracker */
+.dx-reqs { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.dx-req { display: grid; grid-template-columns: 16px minmax(0, 1fr); gap: 4px var(--space-2-5); align-items: start; padding: var(--space-2-5) 0; border-bottom: 1px solid var(--line); }
+.dx-req:last-child { border-bottom: 0; }
+.dx-req-glyph { font-weight: 600; text-align: center; font-size: 12px; line-height: 18px; }
+.dx-req-met .dx-req-glyph { color: var(--brand); }
+.dx-req-progress .dx-req-glyph { color: var(--caution); }
+.dx-req-overdue .dx-req-glyph { color: var(--critical); }
+.dx-req-none .dx-req-glyph { color: var(--ink-muted); }
+.dx-req-title { font-size: 13px; line-height: 18px; font-weight: 500; margin: 0; }
+.dx-req-detail { font-size: 12px; line-height: 16px; color: var(--ink-muted); margin: 2px 0 0; }
+.dx-req .dx-progress { grid-column: 2; margin-top: 4px; }
+
+/* Overlay card (scene) */
+.dx-scene { background: var(--scene); border-radius: var(--radius-xl); padding: var(--space-6); display: flex; flex-wrap: wrap; gap: var(--space-4); align-items: flex-start; }
+.dx-ov { position: relative; width: 380px; max-width: 100%; box-sizing: border-box; background: var(--overlay-panel); color: var(--overlay-ink); border-radius: var(--radius-md); padding: var(--space-3) var(--space-4) var(--space-3) 22px; border: 2px solid var(--ov-accent); box-shadow: 0 0 12px -2px var(--ov-accent); font-size: 14px; line-height: 20px; }
+.dx-ov::before { content: ""; position: absolute; left: 6px; top: 8px; bottom: 8px; width: 6px; border-radius: 3px; background: var(--ov-accent); }
+.dx-ov-quiz { --ov-accent: var(--kind-quiz); width: 430px; }
+.dx-ov-hint { --ov-accent: var(--kind-hint); }
+.dx-ov-label { --ov-accent: var(--kind-label); width: 280px; }
+.dx-ov-kind { font-size: 12px; font-weight: 500; opacity: .8; margin: 0 0 4px; }
+.dx-ov p { margin: 0; }
+.dx-ov-opts { display: flex; flex-direction: column; gap: 6px; margin-top: var(--space-3); }
+.dx-ov-opts button { font: inherit; text-align: left; color: var(--overlay-ink); background: rgba(255,255,255,.12); border: 0; border-radius: var(--radius-sm); padding: 8px var(--space-3); cursor: pointer; }
+.dx-ov-opts button:hover { background: rgba(255,255,255,.28); }
+.dx-ov-opts button[aria-pressed="true"] { background: var(--kind-quiz); color: #0b171d; font-weight: 500; }
+.dx-ov-opts.dx-answered button:not([aria-pressed="true"]) { background: rgba(255,255,255,.05); opacity: .6; }
+.dx-caption { align-self: flex-end; width: 100%; text-align: center; font-weight: 600; font-size: 22px; line-height: 28px; color: var(--overlay-ink); text-shadow: 0 0 3px #000, 0 0 3px #000; }
+
+/* App layout: sidebar on the frame, main panel inset */
+.dx-app { display: flex; min-height: 100vh; background: var(--surface-000); }
+.dx-main { flex: 1; min-width: 0; margin: var(--space-2) var(--space-2) var(--space-2) 0; background: var(--surface-100); border-radius: var(--radius-md); box-shadow: 0 0 0 1px var(--line); display: flex; flex-direction: column; overflow: hidden; }
+.dx-dash-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: var(--space-4); padding: var(--space-6) var(--space-8) var(--space-4); }
+.dx-dash-body { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: var(--space-6); padding: 0 var(--space-8) var(--space-8); }
+.dx-dash-main, .dx-dash-side { display: flex; flex-direction: column; gap: var(--space-6); min-width: 0; }
+.dx-section-head { display: flex; justify-content: space-between; align-items: center; gap: var(--space-3); flex-wrap: wrap; }
+.dx-assign-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: var(--space-3); }
+.dx-scroll { overflow-x: auto; }
+.dx-select { font: inherit; font-size: 13px; height: 28px; padding: 0 var(--space-2); border-radius: var(--radius-sm); border: 1px solid var(--line-strong); background: var(--surface-100); color: var(--ink); cursor: pointer; }
+.dx-stat-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-3); }
+.dx-stat { background: var(--surface-100); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: var(--space-3) var(--space-4); }
+.dx-stat-v { font-weight: 600; font-size: 22px; line-height: 28px; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; margin: 0; }
+.dx-stat-l { font-size: 12px; line-height: 16px; color: var(--ink-muted); margin: 0; }
+
+/* Shell additions. Tokens only; component look comes from the Dextra bundle.css. */
+html, body { height: 100%; }
+.dx-app { height: 100vh; min-height: 0; }
+.dx-side { overflow-y: auto; }
+.dx-main { overflow-y: auto; }
+.sa-page { flex: 1; }
+.sa-live { text-decoration: none; }
+.sa-toast { position: fixed; bottom: var(--space-6); left: 50%; transform: translateX(-50%); background: var(--primary); color: var(--on-primary); font-size: 13px; line-height: 18px; padding: var(--space-2) var(--space-3); border-radius: var(--radius-sm); z-index: 30; }
+.sa-scrim { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.32); display: grid; place-items: center; z-index: 20; padding: var(--space-4); }
+.sa-dialog { width: 520px; max-width: 100%; max-height: 90vh; overflow-y: auto; box-sizing: border-box; background: var(--surface-100); color: var(--ink); border-radius: var(--radius-lg); box-shadow: 0 0 0 1px var(--line), 0 16px 48px rgba(0, 0, 0, 0.18); padding: var(--space-6); display: flex; flex-direction: column; gap: var(--space-3); }
+.sa-kv { display: grid; grid-template-columns: 96px 1fr; gap: 6px var(--space-3); font-size: 13px; line-height: 18px; align-items: center; }
+.sa-kv > span:nth-child(odd) { color: var(--ink-muted); }
+.sa-code { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); background: var(--surface-200); border-radius: var(--radius-sm); padding: 6px 6px 6px var(--space-2-5); }
+.sa-code code { font: 12px/16px ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--ink); overflow-wrap: anywhere; }
+.sa-empty { border: 1px dashed var(--line-strong); border-radius: var(--radius-lg); padding: var(--space-6); display: flex; flex-direction: column; gap: var(--space-2); align-items: flex-start; }
+.sa-skel { display: flex; flex-direction: column; gap: var(--space-2); }
+.sa-skel div { height: 14px; border-radius: 4px; background: var(--selected); }
+.sa-skel div:nth-child(2) { width: 80%; } .sa-skel div:nth-child(3) { width: 60%; }
+.sa-tabs { display: flex; gap: 2px; border-bottom: 1px solid var(--line); }
+.sa-tabs button { font: inherit; font-size: 13px; line-height: 18px; padding: var(--space-2) var(--space-3); border: 0; background: transparent; color: var(--ink-muted); cursor: pointer; border-bottom: 2px solid transparent; margin-bottom: -1px; }
+.sa-tabs button[aria-selected="true"] { color: var(--ink); font-weight: 500; border-bottom-color: var(--ink); }
+.sa-tabs button:focus-visible { outline: 2px solid var(--ink); outline-offset: -2px; }
+.sa-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3); }
+.sa-grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-3); }
+.sa-input { font: inherit; font-size: 13px; height: 28px; padding: 0 var(--space-2-5); border-radius: var(--radius-sm); border: 1px solid var(--line-strong); background: var(--surface-100); color: var(--ink); min-width: 220px; }
+.sa-input:focus-visible { outline: 2px solid var(--ink); outline-offset: 1px; }
+@media (max-width: 1100px) { .dx-dash-body { grid-template-columns: minmax(0, 1fr); } .dx-stat-row { grid-template-columns: repeat(2, minmax(0, 1fr)); } .sa-grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 760px) { .dx-side { display: none; } .dx-main { margin: 0; border-radius: 0; } .dx-dash-head, .dx-dash-body { padding-inline: var(--space-4); } .sa-grid-2, .sa-grid-3 { grid-template-columns: minmax(0, 1fr); } }
+.sa-skip { position: absolute; left: -9999px; top: var(--space-2); z-index: 40; background: var(--surface-100); color: var(--ink); padding: var(--space-2) var(--space-3); border-radius: var(--radius-sm); }
+.sa-skip:focus { left: var(--space-2); }
+.dx-notice { display: block; }
+.dx-notice strong { margin-right: 6px; }
+.dx-side-foot .dx-notice strong { display: block; }
+.sa-mascot { position: fixed; left: var(--space-3); bottom: 72px; z-index: 6; display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-2); pointer-events: none; }
+.sa-teddy { pointer-events: auto; width: 76px; padding: 0; border: 0; background: transparent; cursor: pointer; transform-origin: 50% 100%; border-radius: var(--radius-md); }
+.sa-teddy img { display: block; width: 100%; height: auto; }
+.sa-teddy:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.sa-bob { animation: sa-bob 1.4s cubic-bezier(.45, 0, .55, 1) infinite; }
+.sa-dance { animation: sa-dance 0.6s cubic-bezier(.45, 0, .55, 1) 4; }
+@keyframes sa-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+@keyframes sa-dance { 0%, 100% { transform: translateY(0) rotate(0); } 25% { transform: translateY(-12px) rotate(-8deg); } 50% { transform: translateY(0) rotate(0) scale(1.04, 0.96); } 75% { transform: translateY(-12px) rotate(8deg); } }
+.sa-bubble { pointer-events: auto; max-width: 220px; background: var(--surface-100); color: var(--ink); font-size: 12px; line-height: 16px; padding: var(--space-2) var(--space-2-5); border-radius: var(--radius-md); box-shadow: 0 0 0 1px var(--line), 0 6px 18px rgba(0, 0, 0, 0.1); animation: sa-pop 0.2s ease-out; }
+@keyframes sa-pop { from { opacity: 0; transform: translateY(4px) scale(0.96); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .sa-bob, .sa-dance, .sa-bubble { animation: none; } }
+@media (max-width: 760px) { .sa-mascot { display: none; } }
+
+/* Student pages. Tokens only. */
+.sp-sub { margin-top: 4px; }
+.sp-body { padding: 0 var(--space-8) var(--space-8); display: flex; flex-direction: column; gap: var(--space-3); max-width: 960px; }
+.sp-has-dock { padding-bottom: 180px; }
+.sp-title { margin-top: var(--space-3); }
+.sp-grow { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.sp-name { font-weight: 500; }
+.sp-top { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: var(--space-3); }
+.sp-list { list-style: none; margin: 0; padding: var(--space-1); display: flex; flex-direction: column; }
+.sp-todo .sp-list { padding: 0; margin: var(--space-2) calc(-1 * var(--space-2)) 0; }
+.sp-row { display: flex; align-items: center; gap: var(--space-3); padding: var(--space-2) var(--space-2-5); border-radius: var(--radius-sm); color: var(--ink); text-decoration: none; font: inherit; font-size: 13px; line-height: 18px; background: transparent; border: 0; width: 100%; text-align: left; box-sizing: border-box; transition: background 150ms; }
+a.sp-row, button.sp-row { cursor: pointer; }
+a.sp-row:hover, button.sp-row:hover { background: var(--surface-200); }
+a.sp-row:focus-visible, button.sp-row:focus-visible, .sp-course:focus-visible, .sp-day:focus-visible { outline: 2px solid var(--ink); outline-offset: -2px; }
+.sp-off { color: var(--ink-muted); }
+.sp-off .sp-name { font-weight: 400; }
+.sp-check { width: 16px; height: 16px; flex: none; border-radius: 4px; border: 1px solid var(--line-strong); display: grid; place-items: center; font-size: 11px; line-height: 1; color: var(--on-primary); }
+.sp-done .sp-check { background: var(--brand); border-color: var(--brand); }
+.sp-done .sp-name { color: var(--ink-muted); text-decoration: line-through; font-weight: 400; }
+.sp-num { width: 20px; height: 20px; flex: none; border-radius: 999px; background: var(--surface-200); display: grid; place-items: center; font-size: 12px; color: var(--ink-muted); font-variant-numeric: tabular-nums; }
+.sp-cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; margin-top: var(--space-2); text-align: center; }
+.sp-cal-w { font-size: 12px; line-height: 16px; color: var(--ink-muted); padding-bottom: var(--space-1); }
+.sp-day { font-size: 12px; line-height: 28px; border-radius: var(--radius-sm); color: var(--ink); text-decoration: none; font-variant-numeric: tabular-nums; position: relative; }
+.sp-today { background: var(--primary); color: var(--on-primary); font-weight: 600; }
+.sp-due { font-weight: 600; cursor: pointer; }
+.sp-due::after { content: ""; position: absolute; left: 50%; bottom: 3px; width: 4px; height: 4px; margin-left: -2px; border-radius: 999px; background: var(--caution); }
+a.sp-due:hover { background: var(--surface-200); }
+.sp-next { display: flex; flex-direction: row; align-items: flex-end; gap: var(--space-6); }
+.sp-next .dx-progress { margin-top: var(--space-2); max-width: 360px; }
+.sp-chart { width: 100%; height: auto; display: block; margin-top: var(--space-2); }
+.sp-tick { font-size: 11px; fill: var(--ink-muted); font-variant-numeric: tabular-nums; }
+.sp-end { font-size: 12px; fill: var(--ink); font-weight: 500; }
+.sp-target { stroke: var(--ink-muted); stroke-dasharray: 2 3; }
+.sp-line { fill: none; stroke: var(--ink); stroke-width: 1.5; }
+.sp-dashed { stroke-dasharray: 5 4; }
+.sp-dot { fill: var(--ink); }
+.sp-dot-open { fill: var(--surface-100); stroke: var(--ink); stroke-width: 1.5; }
+.sp-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: var(--space-3); }
+.sp-course { display: flex; flex-direction: column; gap: var(--space-2); color: var(--ink); text-decoration: none; transition: background 150ms; }
+a.sp-course { cursor: pointer; }
+a.sp-course:hover { background: var(--surface-200); }
+.sp-course.sp-off h2 { color: var(--ink-muted); font-weight: 400; }
+.sp-dock { position: fixed; right: var(--space-6); bottom: var(--space-6); width: 260px; display: flex; flex-direction: column; gap: var(--space-2-5); box-shadow: 0 0 0 1px var(--line), 0 8px 24px rgba(0, 0, 0, 0.08); z-index: 5; }
+.sp-dock .dx-panel-title { margin: 0; }
+.sp-setup { gap: var(--space-4); align-items: flex-end; }
+.sp-field { display: flex; flex-direction: column; gap: 4px; }
+.sp-steps { counter-reset: none; }
+.sp-attempt { list-style: none; }
+.sp-caret { width: 16px; text-align: center; color: var(--ink-muted); }
+.sp-detail { padding: var(--space-2) var(--space-2-5) var(--space-3); display: flex; flex-direction: column; gap: var(--space-2-5); }
+.sp-empty { padding: var(--space-2) 0; }
+.sp-toggle { cursor: pointer; }
+.sp-toggle input { width: 16px; height: 16px; accent-color: var(--primary); cursor: pointer; }
+.sp-controls { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: var(--space-3); }
+.sp-keys { display: grid; grid-template-columns: auto 1fr; gap: 6px var(--space-3); margin: var(--space-2) 0 0; font-size: 12px; line-height: 16px; }
+.sp-keys dd { margin: 0; color: var(--ink-muted); }
+.sp-keys kbd { font: 11px/16px ui-monospace, SFMono-Regular, Menlo, monospace; background: var(--surface-200); border-radius: 4px; padding: 1px 5px; white-space: nowrap; }
+.sa-details summary { font-size: 12px; color: var(--ink-muted); cursor: pointer; }
+.sa-details[open] summary { margin-bottom: var(--space-2); }
+.sa-foot-link { color: var(--ink); text-decoration: none; font-size: 13px; padding: 6px var(--space-2); margin: 0 calc(-1 * var(--space-2)); border-radius: var(--radius-sm); }
+.sa-foot-link:hover, .sa-foot-link[aria-current="page"] { background: var(--selected); }
+@media (max-width: 900px) { .sp-top { grid-template-columns: minmax(0, 1fr); } .sp-body { padding-inline: var(--space-4); } .sp-dock { position: static; width: auto; margin: 0 var(--space-4) var(--space-6); } .sp-has-dock { padding-bottom: var(--space-4); } .sp-next { flex-direction: column; align-items: stretch; } }
+.sp-lib { padding: var(--space-1); }
+.sp-lib-head { padding: var(--space-2-5); }
+.sp-strip { display: flex; gap: var(--space-2); overflow-x: auto; padding: var(--space-1) var(--space-2-5) var(--space-2-5); scroll-snap-type: x proximity; }
+.sp-tile { flex: none; width: 200px; display: flex; flex-direction: column; gap: 2px; text-align: left; font: inherit; font-size: 13px; line-height: 18px; color: var(--ink); background: var(--surface-100); border: 1px solid var(--line); border-radius: var(--radius-md); padding: var(--space-2) var(--space-2-5); cursor: pointer; scroll-snap-align: start; transition: background 150ms, border-color 150ms; }
+.sp-tile:hover { background: var(--surface-200); }
+.sp-tile:focus-visible { outline: 2px solid var(--ink); outline-offset: 1px; }
+.sp-picked { border-color: var(--ink); }
+.sp-tile.sp-off .sp-name { color: var(--ink-muted); font-weight: 400; }
+.sp-more { display: flex; align-items: center; gap: var(--space-4); margin: 0 var(--space-2-5) var(--space-2-5); padding: var(--space-3); border-radius: var(--radius-md); background: var(--surface-200); }
+.sp-link { color: inherit; text-decoration: none; }
+.sp-link:hover { text-decoration: underline; }
+.sp-skillcard { display: flex; flex-direction: column; gap: var(--space-2-5); }
+.sp-skillcard .dx-panel-title { margin: var(--space-2) 0 0; }
+.sp-scene { border-radius: var(--radius-lg); padding: var(--space-6); display: flex; flex-direction: column; gap: var(--space-6); align-items: center; }
+.sp-scene-cards { display: flex; gap: var(--space-4); align-self: stretch; align-items: flex-start; }
+.sp-ask { display: flex; align-items: flex-end; gap: var(--space-3); }
+.sp-ask .sa-input { width: 100%; box-sizing: border-box; }
+
+/* ---------- Dextra friendly layer ----------
+   Layout, colour and type only, on top of the Dextra design package. No component, class or token is renamed.
+   Dark navy by default, matching the Dextra website (website/styles.css: #0C1728 navy, #F3B79A peach).
+   Cues from Khan Academy: Lato for text with a serif for headings, a solid blue action colour,
+   green for "met", a colour per course, one obvious next action, thick progress bars.
+   Set data-theme="light" on <html> for the light version. */
+:root, [data-theme="dark"] {
+  --font-sans: Lato, "Helvetica Neue", Arial, sans-serif;
+  --font-serif: "Source Serif 4", "Iowan Old Style", Georgia, serif;
+  --surface-000: #08101D; --surface-100: #0C1728; --surface-card: #13223A; --surface-200: rgba(190, 210, 240, 0.06); --selected: rgba(127, 178, 255, 0.14);
+  --scene: #14233F; --ink: #EEF2F8; --ink-muted: #A3AFC2; --line: rgba(190, 210, 240, 0.14); --line-strong: #7C8AA3;
+  --primary: #1865F2; --primary-hover: #3D82FF; --on-primary: #FFFFFF;
+  --brand: #7FB2FF; --brand-hover: #A6C9FF; --brand-soft: rgba(127, 178, 255, 0.14);
+  --good: #6FD08C; --good-soft: rgba(111, 208, 140, 0.15); --warm: #F3B79A;
+  --caution: #F4CF86; --caution-soft: rgba(244, 207, 134, 0.14); --critical: #FF9A8F; --critical-soft: rgba(255, 138, 128, 0.15);
+  --shadow: none;
+}
+[data-theme="light"] {
+  --surface-000: #F4F7FC; --surface-100: #FFFFFF; --surface-card: #FFFFFF; --surface-200: rgba(12, 23, 40, 0.04); --selected: rgba(24, 101, 242, 0.09);
+  --ink: #0C1728; --ink-muted: #5A6578; --line: rgba(12, 23, 40, 0.10); --line-strong: #8A93A3;
+  --primary: #1865F2; --primary-hover: #0B4FC8; --on-primary: #FFFFFF;
+  --brand: #1865F2; --brand-hover: #0B4FC8; --brand-soft: rgba(24, 101, 242, 0.10);
+  --good: #1A7F37; --good-soft: rgba(26, 127, 55, 0.11); --warm: #A8431E;
+  --caution: #7A5A12; --caution-soft: #F7EDD5; --critical: #A8431E; --critical-soft: #F8E6DF;
+  --shadow: 0 1px 2px rgba(12, 23, 40, 0.06);
+}
+
+html { color-scheme: dark; }
+html[data-theme="light"] { color-scheme: light; }
+body { font-size: 16px; line-height: 24px; }
+.sp-row, .sp-tile, .sa-kv, .sa-input, .sa-toast, .sa-tabs button, .sa-foot-link, .in-steps, .dx-table, .dx-select { font-size: 15px; line-height: 22px; }
+.sa-bubble, .sp-end, .sp-keys, .sa-details summary, .sp-cal-w, .in-lvl { font-size: 14px; line-height: 20px; }
+
+/* type: serif headings, as on the website */
+.dx-h-xl, .dx-h-l, .dx-wordmark { font-family: var(--font-serif); font-weight: 600; letter-spacing: 0; }
+.dx-h-xl { font-size: 32px; line-height: 38px; }
+.dx-h-l { font-size: 22px; line-height: 28px; }
+.dx-h-m, .dx-panel-title { font-size: 17px; line-height: 24px; font-weight: 700; }
+.dx-meta, .dx-caption { font-size: 14px; line-height: 20px; }
+
+/* sidebar: bigger targets, the current page marked */
+.dx-side { width: 256px; padding: var(--space-4) var(--space-3); }
+.dx-side a { font-size: 16px; line-height: 22px; padding: 9px var(--space-3); border-radius: 8px; }
+.dx-side a[aria-current="page"] { background: var(--brand-soft); color: var(--brand); font-weight: 700; box-shadow: inset 3px 0 0 var(--brand); }
+.dx-wordmark { font-size: 24px; }
+.dx-wordmark::after { content: "."; color: var(--warm); }
+.dx-side-title { font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--warm); padding: 4px var(--space-3); }
+
+/* page: one centred column */
+.dx-dash-head, .sp-body { width: 100%; max-width: 1080px; margin-inline: auto; box-sizing: border-box; }
+.sp-body { gap: var(--space-4); padding: 0 var(--space-8) 48px; }
+
+/* cards and controls */
+.dx-card { background: var(--surface-card); border-radius: var(--radius-md); padding: 20px; box-shadow: var(--shadow); }
+a.dx-card:hover { border-color: var(--brand); }
+.dx-btn { font-size: 15px; line-height: 20px; font-weight: 700; height: 40px; padding: 0 var(--space-4); border-radius: 6px; background: transparent; border-color: var(--line-strong); }
+.dx-btn-sm { font-size: 14px; height: 32px; padding: 0 var(--space-3); }
+.dx-btn-primary { background: var(--primary); border-color: var(--primary); }
+.dx-btn-primary:hover { background: var(--primary-hover); border-color: var(--primary-hover); opacity: 1; }
+.dx-badge { font-size: 13px; font-weight: 700; }
+.dx-badge-brand { background: var(--good-soft); color: var(--good); }
+.dx-progress-track { height: 10px; border-radius: var(--radius-pill); }
+.dx-progress-fill { border-radius: var(--radius-pill); }
+.dx-progress-label { font-size: 14px; }
+.dx-table th { font-size: 13px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; padding: 10px var(--space-3); }
+.dx-table td { padding: var(--space-3); }
+.dx-seg button { font-size: 14px; line-height: 20px; padding: 5px var(--space-3); }
+:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+
+/* student home: the next thing to do comes first */
+.sp-next { align-items: center; padding: var(--space-6); background: var(--scene); border-color: transparent; border-left: 6px solid var(--warm); }
+[data-theme="light"] .sp-next { background: var(--brand-soft); border-left-color: var(--brand); }
+.sp-next .dx-meta { color: var(--warm); font-weight: 700; }
+.sp-next .dx-h-l { font-size: 28px; line-height: 34px; }
+.sp-next .dx-progress { max-width: 420px; }
+.sp-next .dx-btn { height: 48px; padding: 0 var(--space-6); font-size: 17px; }
+.sp-check { width: 20px; height: 20px; border-radius: 4px; font-size: 13px; }
+.sp-day { font-size: 14px; line-height: 34px; }
+
+/* courses: a colour per course, as subject tiles */
+.sp-course { border-top: 6px solid var(--tile, var(--brand)); padding-top: var(--space-4); }
+.sp-grid .sp-course:nth-child(6n+1) { --tile: #7FB2FF; }
+.sp-grid .sp-course:nth-child(6n+2) { --tile: #6BD0B8; }
+.sp-grid .sp-course:nth-child(6n+3) { --tile: #F3B79A; }
+.sp-grid .sp-course:nth-child(6n+4) { --tile: #F4CF86; }
+.sp-grid .sp-course:nth-child(6n+5) { --tile: #C3A6F2; }
+.sp-grid .sp-course:nth-child(6n) { --tile: #6FD08C; }
+.sp-course.sp-off { border-top-color: var(--line); }
+.sp-grid { grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: var(--space-4); }
+
+/* instructor: counts you can read from across the room */
+.in-kpi { padding: var(--space-4) 20px; }
+.in-kpi .dx-num, .in-kpi .in-num { font-family: var(--font-serif); font-size: 38px; line-height: 44px; }
+
+@media (max-width: 820px) {
+  .sp-top { grid-template-columns: minmax(0, 1fr); }
+  .sp-next { flex-direction: column; align-items: stretch; }
+  .sp-body { padding-inline: var(--space-4); }
+}
+/* phone: the package hides the sidebar, which is the only navigation. Show it as a scrolling bar on top. */
+@media (max-width: 760px) {
+  .dx-app { flex-direction: column; }
+  .dx-side { display: flex; flex-direction: row; align-items: center; width: auto; gap: var(--space-1); padding: var(--space-2) var(--space-3); overflow-x: auto; overflow-y: hidden; }
+  .dx-side > *, .dx-side nav, .dx-side ul, .dx-side-group, .dx-side-foot { display: flex; flex-direction: row; align-items: center; gap: var(--space-1); margin: 0; padding: 0; flex: none; }
+  .dx-side li { list-style: none; }
+  .dx-side a { white-space: nowrap; padding: 7px var(--space-3); }
+  .dx-side a[aria-current="page"] { box-shadow: inset 0 -3px 0 var(--brand); }
+  .dx-side-title, .dx-side-foot > :not(a):not(nav):not(ul) { display: none; }
+  .dx-wordmark { font-size: 20px; margin-right: var(--space-2); }
+}
+</style>
+</head>
+<body>
+<a class="sa-skip" href="#main">Skip to content</a>
+<div id="root"></div>
+<script src="https://cdn.jsdelivr.net/npm/react@18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
+<script>
+/* @ds-bundle: {"format":4,"namespace":"Dextra","components":[{"name":"Button"},{"name":"Badge"},{"name":"StatusBadge"},{"name":"ModeBadge"},{"name":"ClinicalNotice"},{"name":"Notice"},{"name":"TopBar"},{"name":"Sidebar"},{"name":"SegmentedControl"},{"name":"FilterChips"},{"name":"ProgressBar"},{"name":"AssignmentCard"},{"name":"CategoryCard"},{"name":"CategoryGrid"},{"name":"StepRail"},{"name":"MetricTable"},{"name":"CohortGrid"},{"name":"CompletionList"},{"name":"RequirementTracker"},{"name":"OverlayCard"},{"name":"StudentDashboard"},{"name":"EducatorDashboard"}]} */
+(function () {
+  var React = window.React;
+  var h = React.createElement;
+  var useState = React.useState;
+  function cx() { return Array.prototype.filter.call(arguments, Boolean).join(" "); }
+
+  var STATUS = {
+    not_started: { label: "Not started", tone: "neutral", glyph: "○" },
+    in_progress: { label: "In progress", tone: "caution", glyph: "●" },
+    submitted: { label: "Submitted", tone: "outline", glyph: "↑" },
+    met: { label: "Met", tone: "brand", glyph: "✓" },
+    overdue: { label: "Overdue", tone: "critical", glyph: "!" },
+    coming_soon: { label: "Coming soon", tone: "neutral", glyph: "…" }
+  };
+
+  function Button(p) {
+    var variant = p.variant || "quiet", size = p.size;
+    var rest = Object.assign({}, p); delete rest.variant; delete rest.size; delete rest.className;
+    return h("button", Object.assign({ type: "button" }, rest, { className: cx("dx-btn", variant !== "quiet" && "dx-btn-" + variant, size === "sm" && "dx-btn-sm", p.className) }), p.children);
+  }
+
+  function Badge(p) {
+    var tone = p.tone || "neutral";
+    return h("span", { className: cx("dx-badge", tone !== "neutral" && "dx-badge-" + tone) }, p.dot ? h("span", { className: cx("dx-dot", p.dot === "quiz" && "dx-dot-quiz") }) : null, p.children);
+  }
+
+  function StatusBadge(p) {
+    var s = STATUS[p.status] || STATUS.not_started;
+    return h(Badge, { tone: s.tone }, h("span", { "aria-hidden": "true" }, s.glyph), p.label || s.label);
+  }
+
+  function ModeBadge(p) {
+    if (p.mode === "assessed") return h(Badge, { tone: "outline" }, "Assessed");
+    return h(Badge, { dot: "quiz" }, "Practice");
+  }
+
+  function ClinicalNotice(p) {
+    return h("p", { className: cx("dx-notice", p.inline && "dx-notice-inline"), role: "note", style: { margin: 0 } },
+      h("strong", null, "Not for clinical use."), h("span", null, p.children || "Simulated training on de-identified scans."));
+  }
+
+  function Notice(p) {
+    return h("div", { className: cx("dx-notice", p.tone && "dx-notice-" + p.tone), role: p.tone === "critical" ? "alert" : "note" },
+      p.title ? h("strong", null, p.title) : null, h("span", null, p.children));
+  }
+
+  function SegmentedControl(p) {
+    return h("div", { className: "dx-seg", role: "group", "aria-label": p.label },
+      p.options.map(function (o) {
+        var id = o.id || o;
+        return h("button", { key: id, type: "button", "aria-pressed": String(p.value === id), onClick: function () { p.onChange && p.onChange(id); } }, o.label || o);
+      }));
+  }
+
+  function TopBar(p) {
+    var crumbs = p.crumbs || [];
+    return h("header", { className: "dx-top" },
+      h("div", { className: "dx-crumbs" },
+        crumbs.map(function (c, i) {
+          return h(React.Fragment, { key: c },
+            i ? h("i", { "aria-hidden": "true" }, "›") : null,
+            h("span", { className: i < crumbs.length - 1 ? "dx-crumb-past" : null }, c));
+        })),
+      h("div", { className: "dx-top-right" }, p.right || null));
+  }
+
+  function Sidebar(p) {
+    function link(it) {
+      return h("a", { key: it.id || it.label, href: "#", "aria-current": it.current ? "page" : undefined, onClick: function (e) { e.preventDefault(); p.onSelect && p.onSelect(it.id || it.label); } },
+        h("span", null, it.label), it.count != null ? h("span", { className: "dx-count" }, it.count) : null);
+    }
+    return h("nav", { className: "dx-side", "aria-label": "Main" },
+      h("div", { className: "dx-side-head" },
+        h("span", { className: "dx-wordmark" }, "Dextra"),
+        p.onRoleChange ? h(SegmentedControl, { label: "View as", value: p.role, onChange: p.onRoleChange, options: [{ id: "student", label: "Student" }, { id: "educator", label: "Educator" }] }) : null),
+      (p.groups || []).map(function (g, gi) {
+        return h("div", { key: g.title || gi, className: "dx-side-group" },
+          g.title ? h("p", { className: "dx-side-title" }, g.title) : null,
+          (g.items || []).map(function (it) {
+            return it.sub ? h("p", { key: "s-" + it.sub, className: "dx-side-sub" }, it.sub) : link(it);
+          }));
+      }),
+      h("div", { className: "dx-side-foot" }, p.footer || null));
+  }
+
+  function FilterChips(p) {
+    return h("div", { className: "dx-chips", role: "group", "aria-label": p.label || "Filter" },
+      p.options.map(function (o) {
+        return h("button", { key: o.id, type: "button", className: "dx-chip", "aria-pressed": String(p.value === o.id), onClick: function () { p.onChange && p.onChange(o.id); } },
+          o.label, o.count != null ? h("span", { className: "dx-count dx-num" }, o.count) : null);
+      }));
+  }
+
+  function ProgressBar(p) {
+    var max = p.max || 1, v = Math.max(0, Math.min(p.value || 0, max));
+    return h("div", { className: "dx-progress" },
+      h("div", { className: "dx-progress-track", role: "progressbar", "aria-valuemin": 0, "aria-valuemax": max, "aria-valuenow": v, "aria-label": p.label },
+        h("div", { className: "dx-progress-fill", style: { width: (100 * v / max) + "%" } })),
+      h("div", { className: "dx-progress-label" }, h("span", null, p.label), h("span", null, v + " of " + max)));
+  }
+
+  function AssignmentCard(p) {
+    return h("article", { className: "dx-card dx-assign" },
+      h("div", null,
+        h("p", { className: "dx-assign-track" }, p.track),
+        h("h3", { className: "dx-h dx-h-m" }, p.title)),
+      h(Button, { variant: p.status === "met" ? "quiet" : "primary", size: "sm", onClick: p.onOpen }, p.action || (p.status === "met" ? "Review" : p.status === "not_started" ? "Start" : "Continue")),
+      h("div", { className: "dx-assign-meta" },
+        p.hideStatus ? null : h(StatusBadge, { status: p.status }),
+        h(ModeBadge, { mode: p.mode }),
+        h("span", { className: "dx-meta" }, p.due ? "Due " + p.due : null, p.attempts != null ? " · " + p.attempts + (p.attempts === 1 ? " attempt" : " attempts") : null, p.assignedBy ? " · from " + p.assignedBy : null)),
+      p.caveat ? h("div", { style: { gridColumn: "1 / -1" } }, h(Notice, { tone: "caution", title: "Untested case." }, p.caveat)) : null,
+      p.footer ? h("div", { style: { gridColumn: "1 / -1" } }, p.footer) : null);
+  }
+
+  function CategoryCard(p) {
+    var tasks = p.tasks || [];
+    return h("article", { className: "dx-card" },
+      h("div", { className: "dx-card-head" },
+        h("div", null, h("h3", { className: "dx-h dx-h-m" }, p.title), h("p", { className: "dx-meta", style: { marginTop: 4 } }, p.about)),
+        p.swatches ? h("div", { className: "dx-swatches", "aria-hidden": "true" }, p.swatches.map(function (s) { return h("span", { key: s, className: "dx-swatch", style: { background: "var(--anatomy-" + s + ")" } }); })) : null),
+      h("ul", { className: "dx-cat-tasks" }, tasks.map(function (t) {
+        return h("li", { key: t.title },
+          h("span", { className: t.status === "coming_soon" ? "dx-muted" : null }, t.title),
+          t.status === "coming_soon" ? h(StatusBadge, { status: "coming_soon" }) : t.assigned ? h(Badge, { tone: "brand" }, "Assigned") : h(Button, { variant: "ghost", size: "sm" }, "Practice"));
+      })),
+      p.extra || null);
+  }
+
+  function CategoryGrid(p) {
+    return h("div", { className: "dx-catgrid" }, (p.categories || []).map(function (c) { return h(CategoryCard, Object.assign({ key: c.title }, c, { extra: p.renderExtra ? p.renderExtra(c) : null })); }));
+  }
+
+  function StepRail(p) {
+    var labels = { done: "Done", now: "Now", next: "Next" };
+    return h("ol", { className: "dx-steps", "aria-label": p.label || "Procedure steps" }, (p.steps || []).map(function (s, i) {
+      return h("li", { key: s.name, className: cx("dx-step", "dx-step-" + s.state), "aria-current": s.state === "now" ? "step" : undefined },
+        h("span", { className: "dx-step-mark", "aria-hidden": "true" }, s.state === "done" ? "✓" : i + 1),
+        h("span", null, s.name),
+        h("span", { className: "dx-step-state" }, labels[s.state] || ""));
+    }));
+  }
+
+  function MetricTable(p) {
+    return h("table", { className: "dx-table" },
+      h("thead", null, h("tr", null, h("th", null, "Metric"), h("th", { className: "dx-r" }, "Value"), h("th", { className: "dx-r" }, "Target"), h("th", null, "Against target"), h("th", null, "Source"))),
+      h("tbody", null, (p.rows || []).map(function (r) {
+        var hasLine = r.source && r.target != null;
+        var over = hasLine && (r.lowerIsBetter === false ? r.value < r.target : r.value > r.target);
+        var scale = hasLine ? Math.max(r.value, r.target) * 1.25 || 1 : 1;
+        return h("tr", { key: r.label },
+          h("td", null, r.label),
+          h("td", { className: "dx-r", style: over ? { color: "var(--critical)", fontWeight: 600 } : null }, r.value + (r.unit ? " " + r.unit : "")),
+          h("td", { className: "dx-r" }, hasLine ? r.target + (r.unit ? " " + r.unit : "") : h("span", { className: "dx-muted" }, "")),
+          h("td", null, hasLine ? h("div", { className: "dx-bar", title: over ? "Outside target" : "Within target" },
+            h("div", { className: cx("dx-bar-fill", over && "dx-over"), style: { width: (100 * r.value / scale) + "%" } }),
+            h("div", { className: "dx-bar-target", style: { left: (100 * r.target / scale) + "%" } })) : h("span", { className: "dx-meta" }, "Raw metric, no pass line")),
+          h("td", null, h("div", { className: "dx-src" }, r.source || "No published source")));
+      })));
+  }
+
+  var CELL = { met: "dx-cell-met", in_progress: "dx-cell-progress", overdue: "dx-cell-overdue", not_started: "", submitted: "dx-cell-progress" };
+  function CohortGrid(p) {
+    return h("div", { className: "dx-col" },
+      h("div", { className: "dx-scroll" }, h("table", { className: "dx-cohort" },
+        h("thead", null, h("tr", null, h("th", null, "Resident"), (p.tasks || []).map(function (t) { return h("th", { key: t.id, className: "dx-colh", scope: "col" }, t.title); }))),
+        h("tbody", null, (p.students || []).map(function (s) {
+          return h("tr", { key: s.name },
+            h("td", { className: "dx-name" }, s.name, s.level ? h("small", null, s.level) : null),
+            (p.tasks || []).map(function (t) {
+              var c = (s.cells || {})[t.id] || { state: "not_started" };
+              var st = STATUS[c.state] || STATUS.not_started;
+              return h("td", { key: t.id, className: cx("dx-cell", CELL[c.state]), title: s.name + ", " + t.title + ": " + st.label },
+                h("span", { "aria-hidden": "true" }, st.glyph + " "), c.text || st.label);
+            }));
+        })))),
+      h("div", { className: "dx-legend" },
+        h("span", null, h("i", { style: { background: "var(--brand-soft)", outline: "1px solid var(--brand)" } }), "✓ Met"),
+        h("span", null, h("i", { style: { background: "var(--caution-soft)", outline: "1px solid var(--caution)" } }), "● In progress"),
+        h("span", null, h("i", { style: { background: "var(--critical-soft)", outline: "1px solid var(--critical)" } }), "! Overdue"),
+        h("span", null, h("i", { style: { background: "var(--surface-200)", outline: "1px solid var(--line)" } }), "– Not started")));
+  }
+
+  function initials(n) { return n.replace(/[^A-Za-z ]/g, "").split(" ").filter(Boolean).map(function (w) { return w[0]; }).join("").slice(0, 2).toUpperCase(); }
+
+  function CompletionList(p) {
+    var people = p.people || [];
+    var done = people.filter(function (x) { return x.status === "met" || x.status === "submitted"; }).length;
+    return h("div", { className: "dx-col" },
+      h(ProgressBar, { value: done, max: people.length, label: "Completed" }),
+      h("ul", { className: "dx-people" }, people.map(function (x) {
+        return h("li", { key: x.name },
+          h("span", { className: "dx-avatar", "aria-hidden": "true" }, initials(x.name)),
+          h("span", { className: "dx-people-name" }, h("span", { style: { fontWeight: 600 } }, x.name), h("span", { className: "dx-meta" }, (x.level ? x.level : "") + (x.detail ? " · " + x.detail : ""))),
+          h("span", { className: "dx-meta dx-num" }, x.when || ""),
+          h(StatusBadge, { status: x.status }));
+      })));
+  }
+
+  function RequirementTracker(p) {
+    var reqs = p.requirements || [];
+    var met = reqs.filter(function (r) { return r.status === "met"; }).length;
+    var cls = { met: "dx-req-met", in_progress: "dx-req-progress", overdue: "dx-req-overdue", not_started: "dx-req-none" };
+    return h("div", { className: "dx-col" },
+      h("div", { className: "dx-section-head" },
+        h("div", null, h("h3", { className: "dx-h dx-h-m" }, p.student || "Program requirements"), h("p", { className: "dx-meta" }, met + " of " + reqs.length + " program requirements met (simulated)")),
+        p.action || null),
+      h("ul", { className: "dx-reqs" }, reqs.map(function (r) {
+        var s = STATUS[r.status] || STATUS.not_started;
+        return h("li", { key: r.title, className: cx("dx-req", cls[r.status]) },
+          h("span", { className: "dx-req-glyph", "aria-label": s.label }, s.glyph),
+          h("div", null, h("p", { className: "dx-req-title" }, r.title), h("p", { className: "dx-req-detail" }, r.detail)),
+          h(ProgressBar, { value: r.done, max: r.needed, label: s.label }));
+      })),
+      h("p", { className: "dx-meta" }, p.footnote || "The program's own record of simulated attempts. Not an official certification, ABS assessment or clinical clearance."));
+  }
+
+  function OverlayCard(p) {
+    var kind = p.kind || "hint";
+    var st = useState(p.chosen == null ? null : p.chosen), chosen = st[0], setChosen = st[1];
+    if (kind === "caption") return h("div", { className: "dx-caption" }, p.text);
+    return h("div", { className: cx("dx-ov", "dx-ov-" + kind), role: kind === "quiz" ? "group" : "note" },
+      h("p", { className: "dx-ov-kind" }, { quiz: "Quiz", hint: "Hint", label: "Label" }[kind]),
+      h("p", null, p.text),
+      kind === "quiz" && p.options ? h("div", { className: cx("dx-ov-opts", chosen != null && "dx-answered") }, p.options.map(function (o, i) {
+        return h("button", { key: o, type: "button", "aria-pressed": String(chosen === i), disabled: chosen != null && chosen !== i, onClick: function () { if (chosen == null) setChosen(i); } }, o);
+      })) : null);
+  }
+
+  /* ---------- sample data (illustrative, not real trainee results) ---------- */
+  var sample = {
+    categories: [
+      { id: "fls", title: "Fundamentals of laparoscopic surgery", about: "Box-trainer tasks scored against the published FLS proficiency levels.", tasks: [{ title: "Peg transfer", status: "available", assigned: true }, { title: "Pattern cut", status: "coming_soon" }] },
+      { id: "chole", title: "Laparoscopic cholecystectomy", about: "Rehearsal on anatomy built from a public, de-identified CT.", swatches: ["liver", "gallbladder", "cystic-duct", "cystic-artery", "cbd"], tasks: [{ title: "Critical view of safety", status: "available", assigned: true }] },
+      { id: "neph", title: "Partial nephrectomy", about: "Locate a tumor on the scan and in 3D before planning the approach.", tasks: [{ title: "Tumor localization", status: "coming_soon" }] },
+      { id: "suture", title: "Suturing and knot tying", about: "Needle handling and intracorporeal knots.", tasks: [{ title: "Intracorporeal suture", status: "coming_soon" }] }
+    ],
+    assignments: [
+      { id: "a1", title: "Critical view of safety", track: "Laparoscopic cholecystectomy", category: "chole", due: "Dec 9", mode: "practice", status: "in_progress", attempts: 2, assignedBy: "Dr. Alvarez" },
+      { id: "a2", title: "Peg transfer", track: "Fundamentals of laparoscopic surgery", category: "fls", due: "Dec 12", mode: "assessed", status: "not_started", attempts: 0, assignedBy: "Dr. Alvarez" },
+      { id: "a3", title: "Peg transfer", track: "Fundamentals of laparoscopic surgery", category: "fls", due: "Dec 2", mode: "practice", status: "met", attempts: 6, assignedBy: "Dr. Alvarez" }
+    ],
+    tasks: [{ id: "a3", title: "Peg transfer (practice)" }, { id: "a2", title: "Peg transfer (assessed)" }, { id: "a1", title: "Critical view of safety" }],
+    students: [
+      { name: "A. Rivera", level: "PGY-1", cells: { a3: { state: "met", text: "6 att." }, a2: { state: "in_progress", text: "1 att." }, a1: { state: "met", text: "3 att." } } },
+      { name: "J. Chen", level: "PGY-1", cells: { a3: { state: "met", text: "4 att." }, a2: { state: "not_started" }, a1: { state: "in_progress", text: "2 att." } } },
+      { name: "M. Okafor", level: "PGY-2", cells: { a3: { state: "met", text: "5 att." }, a2: { state: "met", text: "2 att." }, a1: { state: "met", text: "4 att." } } },
+      { name: "S. Patel", level: "PGY-1", cells: { a3: { state: "overdue", text: "1 att." }, a2: { state: "not_started" }, a1: { state: "not_started" } } },
+      { name: "L. Nguyen", level: "PGY-2", cells: { a3: { state: "met", text: "8 att." }, a2: { state: "in_progress", text: "1 att." }, a1: { state: "overdue", text: "0 att." } } }
+    ],
+    completion: [
+      { name: "M. Okafor", level: "PGY-2", status: "met", when: "Dec 4", detail: "4 assessed, 0 critical contacts" },
+      { name: "A. Rivera", level: "PGY-1", status: "met", when: "Dec 5", detail: "3 assessed, 0 assists" },
+      { name: "J. Chen", level: "PGY-1", status: "in_progress", when: "", detail: "2 practice, 3 assists" },
+      { name: "L. Nguyen", level: "PGY-2", status: "overdue", when: "", detail: "Due Dec 3" },
+      { name: "S. Patel", level: "PGY-1", status: "not_started", when: "", detail: "" }
+    ],
+    requirements: [
+      { title: "Peg transfer at FLS proficiency", detail: "2 consecutive assessed attempts ≤ 48 s, 0 drops · FLS proficiency curriculum, SAGES 2019", done: 1, needed: 2, status: "in_progress" },
+      { title: "Critical view of safety, no critical contacts", detail: "3 assessed attempts · program-set requirement, no published target", done: 3, needed: 3, status: "met" },
+      { title: "Practice volume", detail: "10 practice attempts across any task · program-set", done: 10, needed: 10, status: "met" },
+      { title: "Structure identification quiz", detail: "20 overlay quiz cards answered in practice · program-set", done: 9, needed: 20, status: "overdue" },
+      { title: "Pattern cut", detail: "Opens when the task ships · FLS Task 2", done: 0, needed: 2, status: "not_started" }
+    ],
+    steps: [{ name: "Retract gallbladder", state: "done" }, { name: "Clear hepatocystic triangle", state: "done" }, { name: "Expose cystic plate", state: "now" }, { name: "Critical view", state: "next" }, { name: "Clip duct", state: "next" }, { name: "Clip artery", state: "next" }, { name: "Divide duct", state: "next" }, { name: "Divide artery", state: "next" }],
+    metrics: [
+      { label: "Time", value: 52.1, unit: "s", target: 48, source: "FLS Technical Skills Proficiency-Based Training Curriculum (SAGES, 2019), Task 1 proficiency level" },
+      { label: "Drops", value: 0, target: 0, source: "Same curriculum, Task 1 allowable errors" },
+      { label: "Instrument path", value: 1.84, unit: "m" },
+      { label: "Critical-structure contacts", value: 0 }
+    ]
+  };
+
+  function Section(p) {
+    return h("section", { className: "dx-col", "aria-label": p.title },
+      h("div", { className: "dx-section-head" }, h("h2", { className: "dx-h dx-h-l" }, p.title), p.right || null), p.children);
+  }
+
+  function useFilter(categories, assignments) {
+    var st = useState("all"), f = st[0], setF = st[1];
+    function count(id) { return assignments.filter(function (a) { return a.category === id; }).length; }
+    return { value: f, set: setF,
+      items: [{ id: "all", label: "All surgery types", count: assignments.length, current: f === "all" }].concat(categories.map(function (c) { return { id: c.id, label: c.title, count: count(c.id), current: f === c.id }; })),
+      chips: [{ id: "all", label: "All", count: assignments.length }].concat(categories.map(function (c) { return { id: c.id, label: c.title, count: count(c.id) }; })),
+      assignments: f === "all" ? assignments : assignments.filter(function (a) { return a.category === f; }),
+      categories: f === "all" ? categories : categories.filter(function (c) { return c.id === f; }),
+      title: f === "all" ? "All surgery types" : (categories.filter(function (c) { return c.id === f; })[0] || {}).title };
+  }
+
+  function StudentDashboard(p) {
+    var d = p.data || sample;
+    var flt = useFilter(d.categories, d.assignments);
+    var open = d.assignments.filter(function (a) { return a.status !== "met"; }).length;
+    return h("div", { className: "dx-app" },
+      h(Sidebar, { role: "student", onRoleChange: p.onRoleChange,
+        groups: [
+          { items: [{ id: "assign", label: "My assignments", count: open, current: true }, { label: "Attempts" }, { label: "Skill record" }] },
+          { title: "Surgery types", items: flt.items }
+        ],
+        onSelect: function (id) { if (id === "all" || d.categories.some(function (c) { return c.id === id; })) flt.set(id); },
+        footer: [h(ClinicalNotice, { key: "n", inline: true }), h("span", { key: "u", className: "dx-meta" }, p.user || "A. Rivera · PGY-1")] }),
+      h("main", { className: "dx-main" },
+        h(TopBar, { crumbs: ["My assignments", flt.title], right: h(Button, { variant: "primary", size: "sm" }, "Start practice") }),
+        h("div", { className: "dx-dash-head" },
+          h("div", null, h("h1", { className: "dx-h dx-h-xl" }, "My assignments"), h("p", { className: "dx-meta", style: { marginTop: 4 } }, open + " open · practice and assessed attempts are scored separately"))),
+        h("div", { className: "dx-dash-body" },
+          h("div", { className: "dx-dash-main" },
+            h(Section, { title: "Due next", right: h(FilterChips, { label: "Surgery type", options: flt.chips, value: flt.value, onChange: flt.set }) },
+              h("div", { className: "dx-assign-list" }, flt.assignments.map(function (a) { return h(AssignmentCard, Object.assign({ key: a.id }, a)); }))),
+            h(Section, { title: "Browse by surgery type" }, h(CategoryGrid, { categories: flt.categories }))),
+          h("aside", { className: "dx-dash-side" },
+            h("div", { className: "dx-card" }, h("p", { className: "dx-panel-title" }, "Current procedure · Critical view of safety"), h(StepRail, { steps: d.steps })),
+            h("div", { className: "dx-card" }, h(RequirementTracker, { student: "My program requirements", requirements: d.requirements }))))));
+  }
+
+  function EducatorDashboard(p) {
+    var d = p.data || sample;
+    var flt = useFilter(d.categories, d.assignments);
+    var cls = useState("PGY-1/2 · Fall block"), sel = useState(d.students[0].name);
+    var met = d.completion.filter(function (x) { return x.status === "met"; }).length;
+    return h("div", { className: "dx-app" },
+      h(Sidebar, { role: "educator", onRoleChange: p.onRoleChange,
+        groups: [
+          { items: [{ id: "class", label: "Class overview", current: true }, { label: "Assignments", count: d.assignments.length }, { label: "Requirements" }, { label: "Reports" }] },
+          { title: "Classes", items: [{ id: "c1", label: "PGY-1/2 · Fall block", count: d.students.length }, { id: "c2", label: "PGY-3 · Fall block", count: 4 }] },
+          { title: "Surgery types", items: flt.items }
+        ],
+        onSelect: function (id) { if (id === "all" || d.categories.some(function (c) { return c.id === id; })) flt.set(id); if (id === "c1") cls[1]("PGY-1/2 · Fall block"); if (id === "c2") cls[1]("PGY-3 · Fall block"); },
+        footer: [h(ClinicalNotice, { key: "n", inline: true }), h("span", { key: "u", className: "dx-meta" }, p.user || "Dr. Alvarez · Educator")] }),
+      h("main", { className: "dx-main" },
+        h(TopBar, { crumbs: ["Classes", cls[0]], right: [h(Button, { key: "e", size: "sm" }, "Export record"), h(Button, { key: "a", variant: "primary", size: "sm" }, "Assign task")] }),
+        h("div", { className: "dx-dash-head" },
+          h("div", null, h("h1", { className: "dx-h dx-h-xl" }, "Class overview"), h("p", { className: "dx-meta", style: { marginTop: 4 } }, d.students.length + " residents · " + cls[0]))),
+        h("div", { className: "dx-dash-body" },
+          h("div", { className: "dx-dash-main" },
+            h("div", { className: "dx-stat-row" },
+              [["Active assignments", d.assignments.length], ["Completed CVS", met + " of " + d.completion.length], ["Overdue items", 3], ["Assessed attempts this week", 7]].map(function (s) {
+                return h("div", { key: s[0], className: "dx-stat" }, h("p", { className: "dx-stat-v" }, s[1]), h("p", { className: "dx-stat-l" }, s[0]));
+              })),
+            h(Section, { title: "Who completed what" }, h("div", { className: "dx-card" }, h(CohortGrid, { tasks: d.tasks, students: d.students }))),
+            h(Section, { title: "Assignments", right: h(FilterChips, { label: "Surgery type", options: flt.chips, value: flt.value, onChange: flt.set }) },
+              h("div", { className: "dx-assign-list" }, flt.assignments.map(function (a) {
+                return h(AssignmentCard, Object.assign({ key: a.id }, a, { assignedBy: null, action: "View results", hideStatus: true, footer: h(ProgressBar, { value: a.id === "a3" ? 4 : a.id === "a1" ? 2 : 1, max: d.students.length, label: "Residents met" }) }));
+              }))),
+            h(Section, { title: "Browse by surgery type" }, h(CategoryGrid, { categories: flt.categories }))),
+          h("aside", { className: "dx-dash-side" },
+            h("div", { className: "dx-card" }, h("p", { className: "dx-panel-title" }, "Critical view of safety · due Dec 9"), h(CompletionList, { people: d.completion })),
+            h("div", { className: "dx-card" },
+              h("select", { className: "dx-select", value: sel[0], onChange: function (e) { sel[1](e.target.value); }, "aria-label": "Resident" }, d.students.map(function (s) { return h("option", { key: s.name }, s.name); })),
+              h(RequirementTracker, { student: sel[0], requirements: d.requirements, action: h(Button, { size: "sm" }, "Sign off") }))))));
+  }
+
+  window.Dextra = Object.assign(window.Dextra || {}, {
+    Button: Button, Badge: Badge, StatusBadge: StatusBadge, ModeBadge: ModeBadge, ClinicalNotice: ClinicalNotice, Notice: Notice,
+    TopBar: TopBar, Sidebar: Sidebar, SegmentedControl: SegmentedControl, FilterChips: FilterChips, ProgressBar: ProgressBar,
+    AssignmentCard: AssignmentCard, CategoryCard: CategoryCard, CategoryGrid: CategoryGrid, StepRail: StepRail, MetricTable: MetricTable,
+    CohortGrid: CohortGrid, CompletionList: CompletionList, RequirementTracker: RequirementTracker, OverlayCard: OverlayCard,
+    StudentDashboard: StudentDashboard, EducatorDashboard: EducatorDashboard, sample: sample
+  });
+})();
+
+;
+/* Sample data for the student app. Real values from the repo where they exist (cases, steps, sources, controls);
+   people, dates and attempt numbers are illustrative. When the page is served by C's app, the shell replaces
+   attempts and catalog with /api data. */
+(function () {
+  var CHOLE_STEPS = [
+    { id: "retract_gallbladder", name: "Retract gallbladder", desc: "Grasp the fundus and lift it up and over the liver." },
+    { id: "clear_triangle", name: "Clear hepatocystic triangle", desc: "Clear fat and fibrous tissue from the hepatocystic triangle." },
+    { id: "expose_cystic_plate", name: "Expose cystic plate", desc: "Separate the lower third of the gallbladder from the liver bed." },
+    { id: "critical_view", name: "Critical view of safety", desc: "Show two, and only two, structures entering the gallbladder." },
+    { id: "clip_duct", name: "Clip cystic duct", desc: "Place clips on the cystic duct, two on the patient side." },
+    { id: "clip_artery", name: "Clip cystic artery", desc: "Place clips on the cystic artery." },
+    { id: "divide_duct", name: "Divide cystic duct", desc: "Cut the cystic duct between the clips." },
+    { id: "divide_artery", name: "Divide cystic artery", desc: "Cut the cystic artery between the clips." }
+  ];
+  var FLS_SRC = "FLS Technical Skills Proficiency Based Training Curriculum (SAGES FLS committee, updated May 2019), Task 1 proficiency level";
+
+  window.DXData = {
+    user: { id: "u_01", name: "A. Rivera", level: "PGY1", program: "General Surgery Residency" },
+    live: { enabled: false },
+    choleSteps: CHOLE_STEPS,
+
+    stats: [
+      { label: "Practice time this week", value: "2 h 40 m" },
+      { label: "Attempts (practice / assessed)", value: "11 / 3" },
+      { label: "Lap chole steps reached", value: "3 of 8" },
+      { label: "Critical contacts, last 5 assessed", value: "1" },
+      { label: "Assists used this week", value: "7" }
+    ],
+    /* peg transfer time per attempt, seconds; target from FLS */
+    trend: {
+      label: "Peg transfer time per attempt", unit: "s", target: 48, source: FLS_SRC,
+      series: [
+        { name: "Practice", style: "solid", points: [142, 118, 104, 96, 88, 79, 71, 66, 61, 57, 54] },
+        { name: "Assessed", style: "dashed", points: [null, null, null, null, 92, null, null, 68, null, null, 52.1] }
+      ]
+    },
+    pathTrend: { label: "Instrument path per peg attempt", unit: "m", series: [{ name: "Path", style: "solid", points: [4.1, 3.6, 3.3, 3.0, 2.8, 2.6, 2.4, 2.2, 2.0, 1.9, 1.84] }] },
+    stepHeat: {
+      attempts: ["Nov 28", "Nov 30", "Dec 1", "Dec 3", "Dec 4"],
+      /* per step: reached in each attempt (1), not reached (0), critical contact during step (2) */
+      rows: [[1, 1, 1, 1, 1], [0, 1, 1, 1, 1], [0, 0, 2, 1, 1], [0, 0, 0, 0, 0], [0, 0, 0, 0, 0], [0, 0, 0, 0, 0], [0, 0, 0, 0, 0], [0, 0, 0, 0, 0]]
+    },
+    quizByStructure: [
+      { id: "cystic_duct", name: "Cystic duct", asked: 14, correct: 12 },
+      { id: "cystic_artery", name: "Cystic artery", asked: 11, correct: 7 },
+      { id: "common_bile_duct", name: "Common bile duct", asked: 9, correct: 8 },
+      { id: "gallbladder", name: "Gallbladder", asked: 6, correct: 6 }
+    ],
+    lastDebrief: {
+      attempt: "s_20261205_052700", task: "Peg transfer", mode: "practice",
+      win: "Hand-to-hand transfers were all completed in mid-air with no drops in the second half.",
+      gap: "Time is 9 s over the FLS proficiency target; most of it is in the return leg.",
+      next: "Two more practice runs focused on the return leg, then an assessed attempt."
+    },
+    due: [
+      { title: "Critical view of safety (practice)", course: "Laparoscopic cholecystectomy", due: "Dec 9", status: "in_progress" },
+      { title: "Peg transfer (assessed)", course: "Fundamentals of laparoscopic surgery", due: "Dec 12", status: "not_started" },
+      { title: "Cognitive steps test: lap chole", course: "Laparoscopic cholecystectomy", due: "Dec 14", status: "not_started" }
+    ],
+    requirements: [
+      { title: "Peg transfer at FLS proficiency", detail: "2 consecutive assessed attempts ≤ 48 s, 0 drops · " + FLS_SRC, done: 0, needed: 2, status: "in_progress" },
+      { title: "Critical view of safety, no critical contacts", detail: "3 assessed attempts · program-set requirement, no published target", done: 0, needed: 3, status: "not_started" },
+      { title: "Practice volume", detail: "10 practice attempts across any task · program-set", done: 10, needed: 10, status: "met" },
+      { title: "Structure identification quiz", detail: "20 overlay quiz cards answered in practice · program-set", done: 40, needed: 20, status: "met" },
+      { title: "Cognitive steps test", detail: "Lap chole step order and decision points · program-set", done: 0, needed: 1, status: "overdue" }
+    ],
+
+    courses: [
+      { id: "fls", title: "Fundamentals of laparoscopic surgery", about: "Box-trainer tasks scored against the published FLS proficiency levels.", modulesDone: 0, modules: 5, due: "Dec 12", functional: true, specialty: "General surgery" },
+      { id: "chole", title: "Laparoscopic cholecystectomy", about: "Rehearse gallbladder removal on anatomy built from a public, de-identified CT.", modulesDone: 2, modules: 6, due: "Dec 9", functional: true, specialty: "Hepatobiliary", swatches: ["liver", "gallbladder", "cystic-duct", "cystic-artery", "cbd"] },
+      { id: "appy", title: "Laparoscopic appendectomy", about: "Port placement, mesoappendix division and stump closure.", modulesDone: 0, modules: 5, functional: false, specialty: "General surgery" },
+      { id: "tep", title: "Inguinal hernia repair (TEP)", about: "Preperitoneal space creation and mesh placement.", modulesDone: 0, modules: 5, functional: false, specialty: "General surgery" },
+      { id: "neph", title: "Partial nephrectomy", about: "Locate a tumor on the scan and in 3D before planning the approach.", modulesDone: 0, modules: 4, functional: false, specialty: "Urology" },
+      { id: "suture", title: "Suturing and knot tying", about: "Needle handling and intracorporeal knots.", modulesDone: 0, modules: 4, functional: false, specialty: "General surgery" }
+    ],
+    choleModules: [
+      { n: 1, title: "Anatomy briefing", kind: "3D case", about: "Explore case_001: liver, gallbladder, cystic duct, cystic artery and common bile duct. Toggle layers and opacity.", status: "met", action: "Explore case" },
+      { n: 2, title: "Cognitive steps", kind: "Learn / Test", about: "The eight steps and their decision points as step cards, then a timed order test.", status: "in_progress", action: "Continue" },
+      { n: 3, title: "Skills prerequisite: peg transfer", kind: "Drill", about: "Peg transfer at FLS proficiency before the procedure.", status: "in_progress", action: "Open drill", link: "#/courses/fls" },
+      { n: 4, title: "Procedure rehearsal: critical view of safety", kind: "VR procedure", about: "Practice the dissection to the critical view in the simulator with the attending and quiz overlays.", status: "in_progress", action: "Open task", link: "#/task/chole_cvs", functional: true },
+      { n: 5, title: "Assessed attempt", kind: "VR procedure", about: "No hints, no quiz cards. Unlocks after module 4 is met in two consecutive sessions.", status: "locked", lockReason: "Unlocks after module 4" },
+      { n: 6, title: "Debrief and reflection", kind: "Reflection", about: "Review the attempt timeline with your attending and write one learning goal.", status: "locked", lockReason: "Unlocks after module 5" }
+    ],
+
+    task: {
+      id: "chole_cvs", title: "Critical view of safety", course: "Laparoscopic cholecystectomy",
+      about: "Retract the gallbladder and expose the three criteria before anything is clipped or cut.",
+      metrics: [
+        { label: "Time", unit: "s", note: "Raw metric, no published target" },
+        { label: "Critical-structure contacts", note: "Raw metric; any contact is flagged" },
+        { label: "Instrument path", unit: "m", note: "Raw metric, no published target" },
+        { label: "Steps reached", note: "Of 8, in task-file order" }
+      ],
+      instruments: [
+        { id: "grasper_L", name: "Grasper, left hand", key: "G (left active)" },
+        { id: "grasper_R", name: "Grasper, right hand", key: "G (right active)" },
+        { id: "hook", name: "Hook (energised)", key: "H, hold click to energise" },
+        { id: "scissors", name: "Scissors", key: "X, click to close" },
+        { id: "clip_applier", name: "Clip applier", key: "C" }
+      ]
+    },
+
+    cases: [
+      { id: "case_001", modality: "CT", source: "TotalSegmentator CT s0306, Wasserthal et al.", doi: "https://doi.org/10.5281/zenodo.10047292", structures: 10, critical: ["cystic_duct", "cystic_artery", "common_bile_duct"], chole: "ready", triangles: "≈ 94k with room" },
+      { id: "case_002", modality: "CT", source: "TotalSegmentator CT s0325, Wasserthal et al.", doi: "https://doi.org/10.5281/zenodo.10047292", structures: 7, critical: [], chole: "refused", reason: "No cystic duct or artery in this case." },
+      { id: "case_003", modality: "MR", source: "AMOS22 MRI amos_0545, Ji et al.", doi: "https://doi.org/10.5281/zenodo.7155725", structures: 5, critical: [], chole: "refused", reason: "No cystic duct or artery in this case.", lowConfidence: true },
+      { id: "case_004", modality: "CT", source: "TotalSegmentator CT s0355, Wasserthal et al.", doi: "https://doi.org/10.5281/zenodo.10047292", structures: 10, critical: ["cystic_duct", "cystic_artery", "common_bile_duct"], chole: "untested", reason: "Untested in the simulator: one closure near the gallbladder neck can log a critical contact for both the cystic duct and the cystic artery.", triangles: "≈ 94k with room" }
+    ],
+    rooms: [
+      { id: "charite_or", name: "Charité operating room", kind: "Shared scan", credit: "Based on “Charité University Hospital, Operating Room” by Digital Surgery, licensed CC BY NC 4.0", triangles: 29722, scaleVerified: false },
+      { id: "box_trainer", name: "Box trainer (no room)", kind: "Built in", credit: "Peg board scene" }
+    ],
+    instrumentLibrary: ["Babcock grasper", "Bipolar grasper", "Fenestrated grasper", "J-hook cautery", "Kittner dissector", "Knot pusher", "Laparoscope camera", "Liver fan retractor", "Maryland dissector", "Metzenbaum scissors", "Needle driver", "Ratcheted fundus grasper", "Retrieval bag", "Spatula cautery", "Suction irrigator", "Toothed grasper", "Trocar port", "Ultrasonic shears"],
+
+    controls: [
+      { group: "Instruments", rows: [["Tab, or Q / E", "Switch active hand (left / right)"], ["Mouse or arrow keys", "Move the tip left/right, up/down"], ["W / S or scroll", "Tip away from / toward the camera"], ["Left click or Space", "Close / open the jaw; the first tool action starts the task"], ["G / H / X / C", "Grasper / hook / scissors / clip applier"]] },
+      { group: "Task", rows: [["Enter", "End the task (task_end)"], ["R", "Restart at once"], ["M", "Switch practice / assessed before the start"], ["F2 / F1", "Open lap chole / back to the peg board"], ["V", "Anatomy view: next case (no task running)"]] },
+      { group: "Attending and quiz", rows: [["Hold T or the MIC button", "Push to talk"], ["1 to 9, or click", "Answer the newest quiz card"]] },
+      { group: "Replay", rows: [["F9", "Replay the newest session"], ["P / O", "Pause / restart"], ["[ / ]", "Slower / faster (0.5x, 1x, 2x)"], ["J / L, Shift for 10 s", "Back / forward 2 s"]] },
+      { group: "Anatomy view", rows: [["Left drag", "Orbit the camera"], ["Scroll", "Zoom"]] }
+    ],
+
+    library: {
+      specialties: ["General surgery", "Hepatobiliary", "Colorectal", "Urology", "Gynaecology", "Orthopaedics", "Neurosurgery", "Cardiothoracic", "ENT", "Vascular"],
+      fields: ["Anatomy", "Imaging", "Anaesthesia", "Emergency medicine", "Patient safety and OR teamwork", "Ergonomics", "Instrument handling"],
+      types: ["Case", "Procedure", "Drill", "Video", "Reading", "Quiz deck"],
+      items: [
+        { id: "l1", desc: "A liver and gallbladder CT rebuilt in 3D, with the ducts and artery modelled by hand.", title: "Case 001: hepatobiliary CT", type: "Case", specialty: "Hepatobiliary", field: "Anatomy", modality: "CT", vr: true, ar: true, mins: 10, level: "Intro", functional: true, link: "#/courses/chole" },
+        { id: "l2", desc: "An MRI case where the automatic outlines are less reliable, so check every structure.", title: "Case 003: liver MRI (low confidence)", type: "Case", specialty: "Hepatobiliary", field: "Imaging", modality: "MR", vr: true, ar: true, mins: 10, level: "Intro" },
+        { id: "l3", desc: "Dissect the hepatocystic triangle until only two structures enter the gallbladder.", title: "Critical view of safety", type: "Procedure", specialty: "Hepatobiliary", field: "Patient safety and OR teamwork", vr: true, mins: 20, level: "Core", functional: true, link: "#/task/chole_cvs" },
+        { id: "l4", desc: "Move six pegs between hands and across the board against the FLS time target.", title: "Peg transfer", type: "Drill", specialty: "General surgery", field: "Instrument handling", vr: true, mins: 5, level: "Intro", functional: true, link: "#/courses/fls" },
+        { id: "l5", desc: "Cut a marked circle out of gauze while keeping inside the lines.", title: "Pattern cut", type: "Drill", specialty: "General surgery", field: "Instrument handling", vr: true, mins: 8, level: "Core" },
+        { id: "l6", desc: "How to spot a bile duct injury early and when to stop or convert.", title: "Bile duct injury: recognition and bailout", type: "Video", specialty: "Hepatobiliary", field: "Patient safety and OR teamwork", mins: 14, level: "Advanced" },
+        { id: "l7", desc: "Where to place the ports for upper abdominal laparoscopy and why.", title: "Port placement for upper GI", type: "Reading", specialty: "General surgery", field: "Anatomy", mins: 12, level: "Intro" },
+        { id: "l8", desc: "Name the structures in Calot's triangle on real scan anatomy.", title: "Calot's triangle structure ID", type: "Quiz deck", specialty: "Hepatobiliary", field: "Anatomy", mins: 6, level: "Intro" },
+        { id: "l9", desc: "Mobilise the right colon and divide the vessels in the correct order.", title: "Laparoscopic right hemicolectomy", type: "Procedure", specialty: "Colorectal", field: "Anatomy", vr: true, mins: 35, level: "Advanced" },
+        { id: "l10", desc: "Find the kidney tumour on the scan and in 3D before planning the cut.", title: "Partial nephrectomy: tumor localisation", type: "Case", specialty: "Urology", field: "Imaging", modality: "CT", vr: true, ar: true, mins: 15, level: "Core" },
+        { id: "l11", desc: "Remove a fallopian tube while protecting the ovary and its blood supply.", title: "Laparoscopic salpingectomy", type: "Procedure", specialty: "Gynaecology", field: "Anatomy", vr: true, mins: 20, level: "Core" },
+        { id: "l12", desc: "Move the scope through each part of the knee without scuffing cartilage.", title: "Knee arthroscopy navigation", type: "Drill", specialty: "Orthopaedics", field: "Instrument handling", vr: true, mins: 15, level: "Core" },
+        { id: "l13", desc: "Plan the entry point and drill a burr hole to place a ventricular drain.", title: "Burr hole and ventricular drain", type: "Procedure", specialty: "Neurosurgery", field: "Anatomy", vr: true, ar: true, mins: 25, level: "Advanced" },
+        { id: "l14", desc: "Chest wall anatomy that decides where thoracoscopic ports go.", title: "Thoracoscopic port anatomy", type: "Reading", specialty: "Cardiothoracic", field: "Anatomy", mins: 10, level: "Intro" },
+        { id: "l15", desc: "Key landmarks to keep you safe inside the nasal sinuses.", title: "Endoscopic sinus surgery landmarks", type: "Case", specialty: "ENT", field: "Imaging", modality: "CT", vr: true, ar: true, mins: 15, level: "Core" },
+        { id: "l16", desc: "Sew two vessel ends together on a bench model with even bites.", title: "Vascular anastomosis on a bench model", type: "Drill", specialty: "Vascular", field: "Instrument handling", vr: true, mins: 20, level: "Core" },
+        { id: "l17", desc: "Run the safety checklist and time out the way a real team does.", title: "Surgical safety checklist and time out", type: "Video", specialty: "General surgery", field: "Patient safety and OR teamwork", mins: 8, level: "Intro" },
+        { id: "l18", desc: "The steps and drugs of a rapid sequence induction.", title: "Rapid sequence induction", type: "Reading", specialty: "General surgery", field: "Anaesthesia", mins: 12, level: "Core" },
+        { id: "l19", desc: "Scan the four FAST windows to look for free fluid after trauma.", title: "FAST ultrasound in trauma", type: "Video", specialty: "General surgery", field: "Emergency medicine", mins: 10, level: "Core" },
+        { id: "l20", desc: "Set the tower, table and your posture to reduce strain.", title: "Ergonomics at the laparoscopic tower", type: "Reading", specialty: "General surgery", field: "Ergonomics", mins: 7, level: "Intro" }
+      ]
+    },
+
+    /* matches the shape of C's GET /api/attempts rows */
+    attempts: [
+      { session_id: "s_20261205_052700", task_id: "fls_peg_transfer", task_title: "Peg transfer", case_id: "case_000", mode: "practice", metrics: { time_s: 57.0, drops: 1, path_m: 1.91 }, passed: false, assists: 1, entrustment_level: 1, flags: [], note: "Recorded in the Unity build with scripted tools, not a person's attempt." },
+      { session_id: "fake_peg_assessed", task_id: "fls_peg_transfer", task_title: "Peg transfer", case_id: "case_000", mode: "assessed", metrics: { time_s: 52.1, drops: 0, path_m: 1.84 }, passed: false, assists: 0, entrustment_level: 2, flags: [], note: "Generated test recording, not a person's attempt." },
+      { session_id: "fake_peg", task_id: "fls_peg_transfer", task_title: "Peg transfer", case_id: "case_000", mode: "practice", metrics: { time_s: 61.4, drops: 0, path_m: 2.02 }, passed: false, assists: 2, entrustment_level: 1, flags: [], note: "Generated test recording, not a person's attempt." },
+      { session_id: "s_chole_demo", task_id: "chole_cvs", task_title: "Critical view of safety", case_id: "case_001", mode: "practice", metrics: { time_s: 412.0, critical_contacts: 1, path_m: 6.3 }, passed: null, assists: 3, entrustment_level: null, flags: ["critical_contact:cystic_artery"], note: "Illustrative sample, not a recording." }
+    ],
+    attemptDetail: {
+      rows: [
+        { label: "Time", value: 52.1, unit: "s", target: 48, source: FLS_SRC },
+        { label: "Drops", value: 0, target: 0, source: "Same curriculum, Task 1 allowable errors" },
+        { label: "Instrument path", value: 1.84, unit: "m" },
+        { label: "Smoothness (SPARC)", value: -4.2 }
+      ],
+      events: [
+        { t: 0, event: "task_start" }, { t: 4.2, event: "talk_start" }, { t: 6.9, event: "talk_end" },
+        { t: 24.8, event: "step_complete:transfer_out" }, { t: 31.2, event: "overlay_answer", quiz: { text: "Which hand receives?", chosen: "Right", correct: true } },
+        { t: 52.1, event: "step_complete:transfer_back" }, { t: 52.1, event: "task_end" }
+      ]
+    }
+  };
+})();
+
+;
+/* App shell: routing, API access, sidebar, header, launch dialog and shared helpers.
+   Pages register on window.DXPages and read helpers from window.DXApp. */
+(function () {
+  var React = window.React, h = React.createElement, useState = React.useState, useEffect = React.useEffect;
+  var D = window.Dextra, data = window.DXData;
+  window.DXPages = window.DXPages || {};
+
+  /* ---------- routing: URL hash, so every screen deep-links and Back works ---------- */
+  function parse() {
+    var p = (location.hash.replace(/^#\/?/, "") || "home").split("/");
+    return { name: p[0] || "home", id: p[1] || null, raw: p.join("/") };
+  }
+  function nav(path) { location.hash = "#/" + path.replace(/^#?\/?/, ""); }
+  function useRoute() {
+    var st = useState(parse());
+    useEffect(function () { function on() { st[1](parse()); var m = document.querySelector(".dx-main"); if (m) m.scrollTop = 0; } window.addEventListener("hashchange", on); return function () { window.removeEventListener("hashchange", on); }; }, []);
+    return st[0];
+  }
+
+  /* ---------- API: same-origin calls to C's app; sample data when it is not there ---------- */
+  var served = location.protocol.indexOf("http") === 0 && !/claude\.ai|claudeusercontent/.test(location.host);
+  function get(path, fallback) {
+    if (!served) return Promise.resolve({ data: fallback, sample: true });
+    return fetch(path, { headers: { Accept: "application/json" } }).then(function (r) {
+      if (!r.ok) throw new Error(r.status);
+      return r.json();
+    }).then(function (j) { return { data: j, sample: false }; }, function () { return { data: fallback, sample: true }; });
+  }
+  var api = {
+    live: function () { return get("/api/live", { enabled: false }); },
+    attempts: function () { return get("/api/attempts", data.attempts).then(function (r) { if (r.data && r.data.attempts) r.data = r.data.attempts; return r; }); },
+    ask: function (q) {
+      if (!served) return Promise.resolve({ ok: false });
+      return fetch("/api/ask", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ question: q }) })
+        .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, data: j }; }); }).catch(function () { return { ok: false }; });
+    },
+    launch: function (body) {
+      if (!served) return Promise.resolve({ ok: false, sample: true, error: "This preview can't reach the simulator. Use the command line below." });
+      return fetch("/api/launch", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) })
+        .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, data: j, error: j.error }; }); })
+        .catch(function () { return { ok: false, error: "The Dextra app did not answer." }; });
+    }
+  };
+  function useAsync(fn, deps) {
+    var st = useState({ loading: true });
+    useEffect(function () { var live = true; st[1]({ loading: true }); fn().then(function (r) { if (live) st[1](Object.assign({ loading: false }, r)); }); return function () { live = false; }; }, deps || []);
+    return st[0];
+  }
+
+  /* Unity command line that opens a task today (unity/README.md) */
+  function command(o) {
+    var parts = ["Unity -projectPath unity"];
+    if (o.task) parts.push("-task " + o.task);
+    if (o.case) parts.push("-case " + o.case);
+    if (o.mode) parts.push("-mode " + o.mode);
+    if (o.replay) parts.push("-replay " + o.replay);
+    return parts.join(" ");
+  }
+  function copy(text, done) {
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(function () { toast(done || "Copied"); }, function () { toast("Select the text to copy it"); });
+    else toast("Select the text to copy it");
+  }
+
+  /* ---------- toast ---------- */
+  var toastSet = null, toastTimer = null;
+  function toast(msg) { if (toastSet) { toastSet(msg); clearTimeout(toastTimer); toastTimer = setTimeout(function () { toastSet(null); }, 2400); } }
+  function Toast() { var st = useState(null); toastSet = st[1]; return st[0] ? h("div", { className: "sa-toast", role: "status" }, st[0]) : null; }
+
+  function Code(p) { return h("div", { className: "sa-code" }, h("code", null, p.children), h(D.Button, { size: "sm", variant: "ghost", onClick: function () { copy(p.children, "Command copied"); } }, "Copy")); }
+
+  /* ---------- launch dialog ---------- */
+  var TASKS = {
+    chole_cvs: { title: "Critical view of safety", course: "chole" },
+    fls_peg_transfer: { title: "Peg transfer", course: "fls" }
+  };
+  var launchSet = null;
+  function openLaunch(o) { launchSet && launchSet(Object.assign({ task: "chole_cvs", case: "case_001", mode: "practice" }, o || {})); }
+  function LaunchDialog() {
+    var st = useState(null), o = st[0];
+    var res = useState(null), busy = useState(false);
+    launchSet = function (v) { res[1](null); st[1](v); };
+    useEffect(function () {
+      if (!o) return;
+      function key(e) { if (e.key === "Escape") st[1](null); }
+      window.addEventListener("keydown", key);
+      var f = document.querySelector(".sa-dialog .dx-btn-primary"); if (f) f.focus();
+      return function () { window.removeEventListener("keydown", key); };
+    }, [o]);
+    if (!o) return null;
+    var t = TASKS[o.task] || { title: o.task };
+    function go() {
+      busy[1](true);
+      api.launch({ task_id: o.task, case_id: o.case, mode: o.mode, user_id: data.user.id }).then(function (r) { busy[1](false); res[1](r); if (r.ok) toast("Sent to the simulator"); });
+    }
+    return h("div", { className: "sa-scrim", onClick: function (e) { if (e.target === e.currentTarget) st[1](null); } },
+      h("div", { className: "sa-dialog", role: "dialog", "aria-modal": "true", "aria-labelledby": "launch-title" },
+        h("div", { className: "dx-card-head" },
+          h("h2", { className: "dx-h dx-h-l", id: "launch-title" }, t.title),
+          h(D.Button, { variant: "ghost", size: "sm", onClick: function () { st[1](null); } }, "Close")),
+        h("div", { className: "dx-row" }, h(D.ModeBadge, { mode: o.mode }), o.case !== "case_000" ? h("span", { className: "dx-meta" }, o.case) : null),
+        h(D.Button, { variant: "primary", onClick: go, disabled: busy[0] }, busy[0] ? "Sending…" : "Open in simulator"),
+        res[0] ? (res[0].ok ? h(D.Notice, null, "Sent. Switch to the headset or Unity window.")
+          : h(D.Notice, { tone: res[0].sample ? null : "critical" }, res[0].error)) : null,
+        h("details", { className: "sa-details" }, h("summary", null, "Command line"), h(Code, null, command(o)))));
+  }
+
+  /* ---------- sidebar and header ---------- */
+  var NAV = [{ id: "home", label: "Home" }, { id: "courses", label: "Courses" }, { id: "library", label: "Library" }, { id: "skills", label: "Skill acquisition" }];
+  var SIM = [{ id: "simulator", label: "Setup" }, { id: "controls", label: "Controls" }];
+
+  function crumbsFor(r) {
+    var course = function (id) { return (data.courses.filter(function (c) { return c.id === id; })[0] || {}).title || id; };
+    if (r.name === "courses") return r.id ? ["Courses", course(r.id)] : ["Courses"];
+    if (r.name === "task") { var t = TASKS[r.id] || { title: r.id }; return ["Courses", course(t.course), t.title]; }
+    return [{ home: "Home", library: "Library", skills: "Skill acquisition", simulator: "Simulator", controls: "Controls", settings: "Settings" }[r.name] || "Home"];
+  }
+
+  function Shell() {
+    var r = useRoute();
+    var key = { home: "Home", courses: r.id ? "Course" : "Courses", task: "Task", library: "Library", skills: "Skills", simulator: "Simulator", controls: "Controls", settings: "Settings" }[r.name];
+    var Page = window.DXPages[key] || window.DXPages.Home;
+    function cur(id) { return r.name === id || (id === "courses" && r.name === "task"); }
+    return h("div", { className: "dx-app" },
+      h(D.Sidebar, {
+        groups: [{ items: NAV.map(function (n) { return Object.assign({}, n, { current: cur(n.id) }); }) }, { title: "Simulator", items: SIM.map(function (n) { return Object.assign({}, n, { current: cur(n.id) }); }) }],
+        onSelect: nav,
+        footer: [
+          h("a", { key: "s", href: "#/settings", className: "sa-foot-link", "aria-current": r.name === "settings" ? "page" : undefined }, "Settings"),
+          h("span", { key: "u", className: "dx-meta" }, data.user.name + " · " + data.user.level)]
+      }),
+      h("main", { className: "dx-main", id: "main" },
+        h(D.TopBar, { crumbs: crumbsFor(r) }),
+        h("div", { className: "sa-page" }, h(Page, { route: r, key: r.raw }))),
+      h(LaunchDialog), h(Toast), window.DXMascotView ? h(window.DXMascotView) : null);
+  }
+
+  window.DXApp = { h: h, D: D, data: data, nav: nav, api: api, useAsync: useAsync, command: command, copy: copy, toast: toast, openLaunch: openLaunch, Code: Code, served: served, TASKS: TASKS };
+  window.DXStart = function () { ReactDOM.createRoot(document.getElementById("root")).render(h(Shell)); };
+})();
+
+;
+window.DXMascot = {idle: 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNjAgMjgwIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IlRlZGR5IGJlYXIgbWFzY290IGluIGEgc2NydWIgY2FwIj4KICA8c3R5bGU+CiAgICAubSB7IHRyYW5zZm9ybS1ib3g6IGZpbGwtYm94OyB9CiAgICAuYWxsIHsgdHJhbnNmb3JtLW9yaWdpbjogNTAlIDEwMCU7IGFuaW1hdGlvbjogYm91bmNlIDMuNnMgY3ViaWMtYmV6aWVyKC40NSwwLC41NSwxKSBpbmZpbml0ZTsgfQogICAgLmhlYWQgeyB0cmFuc2Zvcm0tb3JpZ2luOiA1MCUgOTUlOyBhbmltYXRpb246IHRpbHQgNy4ycyBjdWJpYy1iZXppZXIoLjQ1LDAsLjU1LDEpIGluZmluaXRlOyB9CiAgICAubGlkIHsgdHJhbnNmb3JtLW9yaWdpbjogNTAlIDAlOyB0cmFuc2Zvcm06IHNjYWxlWSgwKTsgYW5pbWF0aW9uOiBibGluayA1cyBlYXNlLWluLW91dCBpbmZpbml0ZTsgfQogICAgLnB1cGlsIHsgYW5pbWF0aW9uOiBsb29rIDlzIGVhc2UtaW4tb3V0IGluZmluaXRlOyB9CiAgICAuZWFyLWwgeyB0cmFuc2Zvcm0tb3JpZ2luOiA4MCUgOTAlOyBhbmltYXRpb246IHR3aXRjaCA2cyBlYXNlLWluLW91dCBpbmZpbml0ZSAxLjVzOyB9CiAgICAuZWFyLXIgeyB0cmFuc2Zvcm0tb3JpZ2luOiAyMCUgOTAlOyBhbmltYXRpb246IHR3aXRjaCA2cyBlYXNlLWluLW91dCBpbmZpbml0ZTsgfQogICAgLmFybS1yIHsgdHJhbnNmb3JtLW9yaWdpbjogNTAlIDg2JTsgYW5pbWF0aW9uOiB3YXZlIDcuMnMgY3ViaWMtYmV6aWVyKC40NSwwLC41NSwxKSBpbmZpbml0ZTsgfQogICAgLnRpZXMgeyB0cmFuc2Zvcm0tb3JpZ2luOiAwJSAwJTsgYW5pbWF0aW9uOiBzd2F5IDMuNnMgZWFzZS1pbi1vdXQgaW5maW5pdGU7IH0KICAgIC50YWxrIHsgZGlzcGxheTogbm9uZTsgdHJhbnNmb3JtLW9yaWdpbjogNTAlIDAlOyB9CiAgICAudGFsa2luZyAudGFsayB7IGRpc3BsYXk6IGlubGluZTsgYW5pbWF0aW9uOiB0YWxrIDEuN3MgZWFzZS1pbi1vdXQgaW5maW5pdGU7IH0KICAgIC50YWxraW5nIC5zbWlsZSB7IGRpc3BsYXk6IG5vbmU7IH0KICAgIEBrZXlmcmFtZXMgYm91bmNlIHsgMCUsIDEwMCUgeyB0cmFuc2Zvcm06IHNjYWxlKDEsIDEpOyB9IDUwJSB7IHRyYW5zZm9ybTogc2NhbGUoMS4wMiwgMC45NzUpOyB9IH0KICAgIEBrZXlmcmFtZXMgdGlsdCB7IDAlLCAxMDAlIHsgdHJhbnNmb3JtOiByb3RhdGUoLTNkZWcpOyB9IDUwJSB7IHRyYW5zZm9ybTogcm90YXRlKDNkZWcpIHRyYW5zbGF0ZVkoLTJweCk7IH0gfQogICAgQGtleWZyYW1lcyBibGluayB7IDAlLCA5MiUsIDEwMCUgeyB0cmFuc2Zvcm06IHNjYWxlWSgwKTsgfSA5NS41JSB7IHRyYW5zZm9ybTogc2NhbGVZKDEpOyB9IH0KICAgIEBrZXlmcmFtZXMgbG9vayB7IDAlLCA0MCUsIDEwMCUgeyB0cmFuc2Zvcm06IHRyYW5zbGF0ZSgwLCAwKTsgfSA0OCUsIDYyJSB7IHRyYW5zZm9ybTogdHJhbnNsYXRlKDRweCwgMXB4KTsgfSA3MCUsIDg0JSB7IHRyYW5zZm9ybTogdHJhbnNsYXRlKC0zcHgsIDApOyB9IH0KICAgIEBrZXlmcmFtZXMgdHdpdGNoIHsgMCUsIDg0JSwgMTAwJSB7IHRyYW5zZm9ybTogcm90YXRlKDApOyB9IDg4JSB7IHRyYW5zZm9ybTogcm90YXRlKDEyZGVnKTsgfSA5MiUgeyB0cmFuc2Zvcm06IHJvdGF0ZSgtNGRlZyk7IH0gOTYlIHsgdHJhbnNmb3JtOiByb3RhdGUoNmRlZyk7IH0gfQogICAgQGtleWZyYW1lcyB3YXZlIHsgMCUsIDglLCA0NCUsIDEwMCUgeyB0cmFuc2Zvcm06IHJvdGF0ZSgwKTsgfSAxNCUsIDI2JSwgMzglIHsgdHJhbnNmb3JtOiByb3RhdGUoMTZkZWcpOyB9IDIwJSwgMzIlIHsgdHJhbnNmb3JtOiByb3RhdGUoLTEwZGVnKTsgfSB9CiAgICBAa2V5ZnJhbWVzIHN3YXkgeyA1MCUgeyB0cmFuc2Zvcm06IHJvdGF0ZSgtOWRlZyk7IH0gfQogICAgQGtleWZyYW1lcyB0YWxrIHsgMCUsIDEwMCUgeyB0cmFuc2Zvcm06IHNjYWxlWSgwLjMpOyB9IDEyJSB7IHRyYW5zZm9ybTogc2NhbGVZKDEpOyB9IDI1JSB7IHRyYW5zZm9ybTogc2NhbGVZKDAuNDUpOyB9IDM4JSB7IHRyYW5zZm9ybTogc2NhbGVZKDAuOTUpOyB9IDUyJSB7IHRyYW5zZm9ybTogc2NhbGVZKDAuMyk7IH0gNjYlIHsgdHJhbnNmb3JtOiBzY2FsZVkoMC44NSk7IH0gODAlIHsgdHJhbnNmb3JtOiBzY2FsZVkoMC4zNSk7IH0gfQogICAgQG1lZGlhIChwcmVmZXJzLXJlZHVjZWQtbW90aW9uOiByZWR1Y2UpIHsgLm0geyBhbmltYXRpb246IG5vbmUgIWltcG9ydGFudDsgfSB9CiAgPC9zdHlsZT4KICA8ZWxsaXBzZSBjeD0iMTMwIiBjeT0iMjY4IiByeD0iNzYiIHJ5PSI4IiBmaWxsPSIjMDAwIiBvcGFjaXR5PSIwLjE2Ii8+CiAgPGcgY2xhc3M9Im0gYWxsIj4KICAgIDxyZWN0IHg9Ijc0IiB5PSIyMzgiIHdpZHRoPSI0OCIgaGVpZ2h0PSIzMCIgcng9IjE1IiBmaWxsPSIjOEU1QjM2Ii8+PHJlY3QgeD0iMTM4IiB5PSIyMzgiIHdpZHRoPSI0OCIgaGVpZ2h0PSIzMCIgcng9IjE1IiBmaWxsPSIjOEU1QjM2Ii8+CiAgICA8cGF0aCBkPSJNMTMwIDE1MCBDIDE3OCAxNTAsIDE5MiAxOTYsIDE5MCAyMjYgQyAxODggMjU2LCAxNjAgMjYyLCAxMzAgMjYyIEMgMTAwIDI2MiwgNzIgMjU2LCA3MCAyMjYgQyA2OCAxOTYsIDgyIDE1MCwgMTMwIDE1MCBaIiBmaWxsPSIjQjY3QzRCIi8+CiAgICA8cGF0aCBkPSJNMTMwIDE4NCBDIDE1NCAxODQsIDE2MiAyMDgsIDE2MSAyMjggQyAxNjAgMjQ4LCAxNDcgMjU1LCAxMzAgMjU1IEMgMTEzIDI1NSwgMTAwIDI0OCwgOTkgMjI4IEMgOTggMjA4LCAxMDYgMTg0LCAxMzAgMTg0IFoiIGZpbGw9IiNGN0U0QzkiLz4KICAgIDxyZWN0IHg9IjYyIiB5PSIxODAiIHdpZHRoPSIyOCIgaGVpZ2h0PSI1MCIgcng9IjE0IiBmaWxsPSIjOEU1QjM2IiB0cmFuc2Zvcm09InJvdGF0ZSgxNiA3NiAyMDUpIi8+CiAgICA8ZyB0cmFuc2Zvcm09InJvdGF0ZSgzOCAxOTAgMTc2KSI+PHJlY3QgY2xhc3M9Im0gYXJtLXIiIHg9IjE3NiIgeT0iMTUwIiB3aWR0aD0iMjgiIGhlaWdodD0iNTIiIHJ4PSIxNCIgZmlsbD0iIzhFNUIzNiIvPjwvZz4KICAgIDxnIGNsYXNzPSJtIGhlYWQiPgogICAgICA8ZyBjbGFzcz0ibSBlYXItbCI+PGNpcmNsZSBjeD0iNDIiIGN5PSI1OCIgcj0iMjciIGZpbGw9IiM4RTVCMzYiLz48Y2lyY2xlIGN4PSI0NCIgY3k9IjYwIiByPSIxNCIgZmlsbD0iI0U5QjQ5QSIvPjwvZz4KICAgICAgPGcgY2xhc3M9Im0gZWFyLXIiPjxjaXJjbGUgY3g9IjIxOCIgY3k9IjU4IiByPSIyNyIgZmlsbD0iIzhFNUIzNiIvPjxjaXJjbGUgY3g9IjIxNiIgY3k9IjYwIiByPSIxNCIgZmlsbD0iI0U5QjQ5QSIvPjwvZz4KICAgICAgPHBhdGggZD0iTTEzMCAzMCBDIDE4NiAzMCwgMjE2IDcwLCAyMTYgMTA4IEMgMjE2IDE1MiwgMTc4IDE3NCwgMTMwIDE3NCBDIDgyIDE3NCwgNDQgMTUyLCA0NCAxMDggQyA0NCA3MCwgNzQgMzAsIDEzMCAzMCBaIiBmaWxsPSIjQjY3QzRCIi8+CiAgICAgIDxwYXRoIGQ9Ik02MCAxNTAgQyA4NCAxNzAsIDE3NiAxNzAsIDIwMCAxNTAgQyAxODYgMTY4LCAxNjAgMTc0LCAxMzAgMTc0IEMgMTAwIDE3NCwgNzQgMTY4LCA2MCAxNTAgWiIgZmlsbD0iI0E0NkMzRiIvPgogICAgICA8ZyBjbGFzcz0ibSB0aWVzIj48cGF0aCBkPSJNMjAwIDY4IEMgMjE2IDY0LCAyMjggNzIsIDIzMiA4NiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMUUzQTZCIiBzdHJva2Utd2lkdGg9IjYuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PHBhdGggZD0iTTIwMCA3MCBDIDIxMiA3NiwgMjE3IDg2LCAyMTUgOTkiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzFFM0E2QiIgc3Ryb2tlLXdpZHRoPSI2LjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxjaXJjbGUgY3g9IjIwMSIgY3k9IjY5IiByPSI2LjUiIGZpbGw9IiMxRTNBNkIiLz48L2c+CiAgICAgIDxwYXRoIGQ9Ik01NyA3NSBDIDQ2IDUwLCA1MiAyNiwgNzYgMTUgQyA5MiA2LCAxMTIgOSwgMTMwIDcgQyAxNTAgNSwgMTcyIDYsIDE4NyAxNyBDIDIwOSAyOSwgMjEzIDUyLCAyMDMgNzUgQyAxNjYgNTksIDk0IDU5LCA1NyA3NSBaIiBmaWxsPSIjMkY1NTk2Ii8+CiAgICAgIDxwYXRoIGQ9Ik0xODcgMTcgQyAyMDkgMjksIDIxMyA1MiwgMjAzIDc1IEMgMTkyIDcwLCAxODAgNjYuNTAwLCAxNjcgNjQgQyAxODAgNTAsIDE4NiAzMywgMTg3IDE3IFoiIGZpbGw9IiMyMzQzNzgiLz4KICAgICAgPHBhdGggZD0iTTc2IDE1IEMgOTIgNiwgMTEyIDksIDEzMCA3IEMgMTA4IDE0LCA4NiAyNiwgNzAgNTAgQyA2MCA0NCwgNjIgMjQsIDc2IDE1IFoiIGZpbGw9IiM0QTcyQjgiIG9wYWNpdHk9IjAuNyIvPgogICAgICA8cGF0aCBkPSJNNTcgNzUgQyA5NCA1OSwgMTY2IDU5LCAyMDMgNzUiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzFFM0E2QiIgc3Ryb2tlLXdpZHRoPSIxMCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgICAgIDxwYXRoIGQ9Ik02MiA3MC41MDAgQyA5NiA1NiwgMTY0IDU2LCAxOTggNzAuNTAwIiBmaWxsPSJub25lIiBzdHJva2U9IiM1Qzg0QzgiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBvcGFjaXR5PSIwLjgiLz4KICAgICAgPGVsbGlwc2UgY3g9IjEzMCIgY3k9IjEzNCIgcng9IjQ0IiByeT0iMjkiIGZpbGw9IiNGN0U0QzkiLz4KICAgICAgPGc+CiAgICAgICAgPGVsbGlwc2UgY3g9Ijk4IiBjeT0iOTgiIHJ4PSIyMCIgcnk9IjIyIiBmaWxsPSIjZmZmIi8+CiAgICAgICAgPGcgY2xhc3M9Im0gcHVwaWwiPjxjaXJjbGUgY3g9IjEwMiIgY3k9IjEwMCIgcj0iMTEuMiIgZmlsbD0iIzJCMUQyRSIvPjxjaXJjbGUgY3g9IjEwNiIgY3k9Ijk1IiByPSI0IiBmaWxsPSIjZmZmIi8+PC9nPgogICAgICAgIDxlbGxpcHNlIGNsYXNzPSJtIGxpZCIgY3g9Ijk4IiBjeT0iOTgiIHJ4PSIyMC41IiByeT0iMjIuNSIgZmlsbD0iI0I2N0M0QiIvPgogICAgICA8L2c+CiAgICAgIDxnPgogICAgICAgIDxlbGxpcHNlIGN4PSIxNjIiIGN5PSI5OCIgcng9IjIwIiByeT0iMjIiIGZpbGw9IiNmZmYiLz4KICAgICAgICA8ZyBjbGFzcz0ibSBwdXBpbCI+PGNpcmNsZSBjeD0iMTU4IiBjeT0iMTAwIiByPSIxMS4yIiBmaWxsPSIjMkIxRDJFIi8+PGNpcmNsZSBjeD0iMTYyIiBjeT0iOTUiIHI9IjQiIGZpbGw9IiNmZmYiLz48L2c+CiAgICAgICAgPGVsbGlwc2UgY2xhc3M9Im0gbGlkIiBjeD0iMTYyIiBjeT0iOTgiIHJ4PSIyMC41IiByeT0iMjIuNSIgZmlsbD0iI0I2N0M0QiIvPgogICAgICA8L2c+CiAgICAgIDxwYXRoIGQ9Ik0xMTYgMTE5IFExMzAgMTExIDE0NCAxMTkgUTE0MiAxMzQgMTMwIDEzNSBRMTE4IDEzNCAxMTYgMTE5IFoiIGZpbGw9IiMyQjFEMkUiLz48ZWxsaXBzZSBjeD0iMTI1IiBjeT0iMTE5LjUwMCIgcng9IjUiIHJ5PSIyLjIwMCIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iMC4zNSIvPgogICAgICA8cGF0aCBjbGFzcz0ic21pbGUiIGQ9Ik0xMDggMTM5IFExMTkgMTUzIDEzMCAxNDEgUTE0MSAxNTMgMTUyIDEzOSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMkIxRDJFIiBzdHJva2Utd2lkdGg9IjQuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+CiAgICAgIDxnIGNsYXNzPSJtIHRhbGsiPjxwYXRoIGQ9Ik0xMTEgMTQwIFExMzAgMTQ1IDE0OSAxNDAgUTE0NiAxNjIgMTMwIDE2MiBRMTE0IDE2MiAxMTEgMTQwIFoiIGZpbGw9IiMyQjFEMkUiLz48ZWxsaXBzZSBjeD0iMTMwIiBjeT0iMTU2LjUwMCIgcng9IjkuNTAwIiByeT0iNC41MDAiIGZpbGw9IiNGRjdBN0EiLz48L2c+CiAgICA8L2c+CiAgPC9nPgo8L3N2Zz4K', talking: 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNjAgMjgwIiBjbGFzcz0idGFsa2luZyIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJUZWRkeSBiZWFyIG1hc2NvdCBpbiBhIHNjcnViIGNhcCwgdGFsa2luZyI+CiAgPHN0eWxlPgogICAgLm0geyB0cmFuc2Zvcm0tYm94OiBmaWxsLWJveDsgfQogICAgLmFsbCB7IHRyYW5zZm9ybS1vcmlnaW46IDUwJSAxMDAlOyBhbmltYXRpb246IGJvdW5jZSAzLjZzIGN1YmljLWJlemllciguNDUsMCwuNTUsMSkgaW5maW5pdGU7IH0KICAgIC5oZWFkIHsgdHJhbnNmb3JtLW9yaWdpbjogNTAlIDk1JTsgYW5pbWF0aW9uOiB0aWx0IDcuMnMgY3ViaWMtYmV6aWVyKC40NSwwLC41NSwxKSBpbmZpbml0ZTsgfQogICAgLmxpZCB7IHRyYW5zZm9ybS1vcmlnaW46IDUwJSAwJTsgdHJhbnNmb3JtOiBzY2FsZVkoMCk7IGFuaW1hdGlvbjogYmxpbmsgNXMgZWFzZS1pbi1vdXQgaW5maW5pdGU7IH0KICAgIC5wdXBpbCB7IGFuaW1hdGlvbjogbG9vayA5cyBlYXNlLWluLW91dCBpbmZpbml0ZTsgfQogICAgLmVhci1sIHsgdHJhbnNmb3JtLW9yaWdpbjogODAlIDkwJTsgYW5pbWF0aW9uOiB0d2l0Y2ggNnMgZWFzZS1pbi1vdXQgaW5maW5pdGUgMS41czsgfQogICAgLmVhci1yIHsgdHJhbnNmb3JtLW9yaWdpbjogMjAlIDkwJTsgYW5pbWF0aW9uOiB0d2l0Y2ggNnMgZWFzZS1pbi1vdXQgaW5maW5pdGU7IH0KICAgIC5hcm0tciB7IHRyYW5zZm9ybS1vcmlnaW46IDUwJSA4NiU7IGFuaW1hdGlvbjogd2F2ZSA3LjJzIGN1YmljLWJlemllciguNDUsMCwuNTUsMSkgaW5maW5pdGU7IH0KICAgIC50aWVzIHsgdHJhbnNmb3JtLW9yaWdpbjogMCUgMCU7IGFuaW1hdGlvbjogc3dheSAzLjZzIGVhc2UtaW4tb3V0IGluZmluaXRlOyB9CiAgICAudGFsayB7IGRpc3BsYXk6IG5vbmU7IHRyYW5zZm9ybS1vcmlnaW46IDUwJSAwJTsgfQogICAgLnRhbGtpbmcgLnRhbGsgeyBkaXNwbGF5OiBpbmxpbmU7IGFuaW1hdGlvbjogdGFsayAxLjdzIGVhc2UtaW4tb3V0IGluZmluaXRlOyB9CiAgICAudGFsa2luZyAuc21pbGUgeyBkaXNwbGF5OiBub25lOyB9CiAgICBAa2V5ZnJhbWVzIGJvdW5jZSB7IDAlLCAxMDAlIHsgdHJhbnNmb3JtOiBzY2FsZSgxLCAxKTsgfSA1MCUgeyB0cmFuc2Zvcm06IHNjYWxlKDEuMDIsIDAuOTc1KTsgfSB9CiAgICBAa2V5ZnJhbWVzIHRpbHQgeyAwJSwgMTAwJSB7IHRyYW5zZm9ybTogcm90YXRlKC0zZGVnKTsgfSA1MCUgeyB0cmFuc2Zvcm06IHJvdGF0ZSgzZGVnKSB0cmFuc2xhdGVZKC0ycHgpOyB9IH0KICAgIEBrZXlmcmFtZXMgYmxpbmsgeyAwJSwgOTIlLCAxMDAlIHsgdHJhbnNmb3JtOiBzY2FsZVkoMCk7IH0gOTUuNSUgeyB0cmFuc2Zvcm06IHNjYWxlWSgxKTsgfSB9CiAgICBAa2V5ZnJhbWVzIGxvb2sgeyAwJSwgNDAlLCAxMDAlIHsgdHJhbnNmb3JtOiB0cmFuc2xhdGUoMCwgMCk7IH0gNDglLCA2MiUgeyB0cmFuc2Zvcm06IHRyYW5zbGF0ZSg0cHgsIDFweCk7IH0gNzAlLCA4NCUgeyB0cmFuc2Zvcm06IHRyYW5zbGF0ZSgtM3B4LCAwKTsgfSB9CiAgICBAa2V5ZnJhbWVzIHR3aXRjaCB7IDAlLCA4NCUsIDEwMCUgeyB0cmFuc2Zvcm06IHJvdGF0ZSgwKTsgfSA4OCUgeyB0cmFuc2Zvcm06IHJvdGF0ZSgxMmRlZyk7IH0gOTIlIHsgdHJhbnNmb3JtOiByb3RhdGUoLTRkZWcpOyB9IDk2JSB7IHRyYW5zZm9ybTogcm90YXRlKDZkZWcpOyB9IH0KICAgIEBrZXlmcmFtZXMgd2F2ZSB7IDAlLCA4JSwgNDQlLCAxMDAlIHsgdHJhbnNmb3JtOiByb3RhdGUoMCk7IH0gMTQlLCAyNiUsIDM4JSB7IHRyYW5zZm9ybTogcm90YXRlKDE2ZGVnKTsgfSAyMCUsIDMyJSB7IHRyYW5zZm9ybTogcm90YXRlKC0xMGRlZyk7IH0gfQogICAgQGtleWZyYW1lcyBzd2F5IHsgNTAlIHsgdHJhbnNmb3JtOiByb3RhdGUoLTlkZWcpOyB9IH0KICAgIEBrZXlmcmFtZXMgdGFsayB7IDAlLCAxMDAlIHsgdHJhbnNmb3JtOiBzY2FsZVkoMC4zKTsgfSAxMiUgeyB0cmFuc2Zvcm06IHNjYWxlWSgxKTsgfSAyNSUgeyB0cmFuc2Zvcm06IHNjYWxlWSgwLjQ1KTsgfSAzOCUgeyB0cmFuc2Zvcm06IHNjYWxlWSgwLjk1KTsgfSA1MiUgeyB0cmFuc2Zvcm06IHNjYWxlWSgwLjMpOyB9IDY2JSB7IHRyYW5zZm9ybTogc2NhbGVZKDAuODUpOyB9IDgwJSB7IHRyYW5zZm9ybTogc2NhbGVZKDAuMzUpOyB9IH0KICAgIEBtZWRpYSAocHJlZmVycy1yZWR1Y2VkLW1vdGlvbjogcmVkdWNlKSB7IC5tIHsgYW5pbWF0aW9uOiBub25lICFpbXBvcnRhbnQ7IH0gfQogIDwvc3R5bGU+CiAgPGVsbGlwc2UgY3g9IjEzMCIgY3k9IjI2OCIgcng9Ijc2IiByeT0iOCIgZmlsbD0iIzAwMCIgb3BhY2l0eT0iMC4xNiIvPgogIDxnIGNsYXNzPSJtIGFsbCI+CiAgICA8cmVjdCB4PSI3NCIgeT0iMjM4IiB3aWR0aD0iNDgiIGhlaWdodD0iMzAiIHJ4PSIxNSIgZmlsbD0iIzhFNUIzNiIvPjxyZWN0IHg9IjEzOCIgeT0iMjM4IiB3aWR0aD0iNDgiIGhlaWdodD0iMzAiIHJ4PSIxNSIgZmlsbD0iIzhFNUIzNiIvPgogICAgPHBhdGggZD0iTTEzMCAxNTAgQyAxNzggMTUwLCAxOTIgMTk2LCAxOTAgMjI2IEMgMTg4IDI1NiwgMTYwIDI2MiwgMTMwIDI2MiBDIDEwMCAyNjIsIDcyIDI1NiwgNzAgMjI2IEMgNjggMTk2LCA4MiAxNTAsIDEzMCAxNTAgWiIgZmlsbD0iI0I2N0M0QiIvPgogICAgPHBhdGggZD0iTTEzMCAxODQgQyAxNTQgMTg0LCAxNjIgMjA4LCAxNjEgMjI4IEMgMTYwIDI0OCwgMTQ3IDI1NSwgMTMwIDI1NSBDIDExMyAyNTUsIDEwMCAyNDgsIDk5IDIyOCBDIDk4IDIwOCwgMTA2IDE4NCwgMTMwIDE4NCBaIiBmaWxsPSIjRjdFNEM5Ii8+CiAgICA8cmVjdCB4PSI2MiIgeT0iMTgwIiB3aWR0aD0iMjgiIGhlaWdodD0iNTAiIHJ4PSIxNCIgZmlsbD0iIzhFNUIzNiIgdHJhbnNmb3JtPSJyb3RhdGUoMTYgNzYgMjA1KSIvPgogICAgPGcgdHJhbnNmb3JtPSJyb3RhdGUoMzggMTkwIDE3NikiPjxyZWN0IGNsYXNzPSJtIGFybS1yIiB4PSIxNzYiIHk9IjE1MCIgd2lkdGg9IjI4IiBoZWlnaHQ9IjUyIiByeD0iMTQiIGZpbGw9IiM4RTVCMzYiLz48L2c+CiAgICA8ZyBjbGFzcz0ibSBoZWFkIj4KICAgICAgPGcgY2xhc3M9Im0gZWFyLWwiPjxjaXJjbGUgY3g9IjQyIiBjeT0iNTgiIHI9IjI3IiBmaWxsPSIjOEU1QjM2Ii8+PGNpcmNsZSBjeD0iNDQiIGN5PSI2MCIgcj0iMTQiIGZpbGw9IiNFOUI0OUEiLz48L2c+CiAgICAgIDxnIGNsYXNzPSJtIGVhci1yIj48Y2lyY2xlIGN4PSIyMTgiIGN5PSI1OCIgcj0iMjciIGZpbGw9IiM4RTVCMzYiLz48Y2lyY2xlIGN4PSIyMTYiIGN5PSI2MCIgcj0iMTQiIGZpbGw9IiNFOUI0OUEiLz48L2c+CiAgICAgIDxwYXRoIGQ9Ik0xMzAgMzAgQyAxODYgMzAsIDIxNiA3MCwgMjE2IDEwOCBDIDIxNiAxNTIsIDE3OCAxNzQsIDEzMCAxNzQgQyA4MiAxNzQsIDQ0IDE1MiwgNDQgMTA4IEMgNDQgNzAsIDc0IDMwLCAxMzAgMzAgWiIgZmlsbD0iI0I2N0M0QiIvPgogICAgICA8cGF0aCBkPSJNNjAgMTUwIEMgODQgMTcwLCAxNzYgMTcwLCAyMDAgMTUwIEMgMTg2IDE2OCwgMTYwIDE3NCwgMTMwIDE3NCBDIDEwMCAxNzQsIDc0IDE2OCwgNjAgMTUwIFoiIGZpbGw9IiNBNDZDM0YiLz4KICAgICAgPGcgY2xhc3M9Im0gdGllcyI+PHBhdGggZD0iTTIwMCA2OCBDIDIxNiA2NCwgMjI4IDcyLCAyMzIgODYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzFFM0E2QiIgc3Ryb2tlLXdpZHRoPSI2LjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxwYXRoIGQ9Ik0yMDAgNzAgQyAyMTIgNzYsIDIxNyA4NiwgMjE1IDk5IiBmaWxsPSJub25lIiBzdHJva2U9IiMxRTNBNkIiIHN0cm9rZS13aWR0aD0iNi41IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48Y2lyY2xlIGN4PSIyMDEiIGN5PSI2OSIgcj0iNi41IiBmaWxsPSIjMUUzQTZCIi8+PC9nPgogICAgICA8cGF0aCBkPSJNNTcgNzUgQyA0NiA1MCwgNTIgMjYsIDc2IDE1IEMgOTIgNiwgMTEyIDksIDEzMCA3IEMgMTUwIDUsIDE3MiA2LCAxODcgMTcgQyAyMDkgMjksIDIxMyA1MiwgMjAzIDc1IEMgMTY2IDU5LCA5NCA1OSwgNTcgNzUgWiIgZmlsbD0iIzJGNTU5NiIvPgogICAgICA8cGF0aCBkPSJNMTg3IDE3IEMgMjA5IDI5LCAyMTMgNTIsIDIwMyA3NSBDIDE5MiA3MCwgMTgwIDY2LjUwMCwgMTY3IDY0IEMgMTgwIDUwLCAxODYgMzMsIDE4NyAxNyBaIiBmaWxsPSIjMjM0Mzc4Ii8+CiAgICAgIDxwYXRoIGQ9Ik03NiAxNSBDIDkyIDYsIDExMiA5LCAxMzAgNyBDIDEwOCAxNCwgODYgMjYsIDcwIDUwIEMgNjAgNDQsIDYyIDI0LCA3NiAxNSBaIiBmaWxsPSIjNEE3MkI4IiBvcGFjaXR5PSIwLjciLz4KICAgICAgPHBhdGggZD0iTTU3IDc1IEMgOTQgNTksIDE2NiA1OSwgMjAzIDc1IiBmaWxsPSJub25lIiBzdHJva2U9IiMxRTNBNkIiIHN0cm9rZS13aWR0aD0iMTAiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogICAgICA8cGF0aCBkPSJNNjIgNzAuNTAwIEMgOTYgNTYsIDE2NCA1NiwgMTk4IDcwLjUwMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNUM4NEM4IiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgb3BhY2l0eT0iMC44Ii8+CiAgICAgIDxlbGxpcHNlIGN4PSIxMzAiIGN5PSIxMzQiIHJ4PSI0NCIgcnk9IjI5IiBmaWxsPSIjRjdFNEM5Ii8+CiAgICAgIDxnPgogICAgICAgIDxlbGxpcHNlIGN4PSI5OCIgY3k9Ijk4IiByeD0iMjAiIHJ5PSIyMiIgZmlsbD0iI2ZmZiIvPgogICAgICAgIDxnIGNsYXNzPSJtIHB1cGlsIj48Y2lyY2xlIGN4PSIxMDIiIGN5PSIxMDAiIHI9IjExLjIiIGZpbGw9IiMyQjFEMkUiLz48Y2lyY2xlIGN4PSIxMDYiIGN5PSI5NSIgcj0iNCIgZmlsbD0iI2ZmZiIvPjwvZz4KICAgICAgICA8ZWxsaXBzZSBjbGFzcz0ibSBsaWQiIGN4PSI5OCIgY3k9Ijk4IiByeD0iMjAuNSIgcnk9IjIyLjUiIGZpbGw9IiNCNjdDNEIiLz4KICAgICAgPC9nPgogICAgICA8Zz4KICAgICAgICA8ZWxsaXBzZSBjeD0iMTYyIiBjeT0iOTgiIHJ4PSIyMCIgcnk9IjIyIiBmaWxsPSIjZmZmIi8+CiAgICAgICAgPGcgY2xhc3M9Im0gcHVwaWwiPjxjaXJjbGUgY3g9IjE1OCIgY3k9IjEwMCIgcj0iMTEuMiIgZmlsbD0iIzJCMUQyRSIvPjxjaXJjbGUgY3g9IjE2MiIgY3k9Ijk1IiByPSI0IiBmaWxsPSIjZmZmIi8+PC9nPgogICAgICAgIDxlbGxpcHNlIGNsYXNzPSJtIGxpZCIgY3g9IjE2MiIgY3k9Ijk4IiByeD0iMjAuNSIgcnk9IjIyLjUiIGZpbGw9IiNCNjdDNEIiLz4KICAgICAgPC9nPgogICAgICA8cGF0aCBkPSJNMTE2IDExOSBRMTMwIDExMSAxNDQgMTE5IFExNDIgMTM0IDEzMCAxMzUgUTExOCAxMzQgMTE2IDExOSBaIiBmaWxsPSIjMkIxRDJFIi8+PGVsbGlwc2UgY3g9IjEyNSIgY3k9IjExOS41MDAiIHJ4PSI1IiByeT0iMi4yMDAiIGZpbGw9IiNmZmYiIG9wYWNpdHk9IjAuMzUiLz4KICAgICAgPHBhdGggY2xhc3M9InNtaWxlIiBkPSJNMTA4IDEzOSBRMTE5IDE1MyAxMzAgMTQxIFExNDEgMTUzIDE1MiAxMzkiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzJCMUQyRSIgc3Ryb2tlLXdpZHRoPSI0LjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgogICAgICA8ZyBjbGFzcz0ibSB0YWxrIj48cGF0aCBkPSJNMTExIDE0MCBRMTMwIDE0NSAxNDkgMTQwIFExNDYgMTYyIDEzMCAxNjIgUTExNCAxNjIgMTExIDE0MCBaIiBmaWxsPSIjMkIxRDJFIi8+PGVsbGlwc2UgY3g9IjEzMCIgY3k9IjE1Ni41MDAiIHJ4PSI5LjUwMCIgcnk9IjQuNTAwIiBmaWxsPSIjRkY3QTdBIi8+PC9nPgogICAgPC9nPgogIDwvZz4KPC9zdmc+Cg=='};
+;
+/* Teddy mascot (website/media/teddy.svg on main), bottom left. Hops and sways; click for a tip. */
+(function () {
+  var React = window.React, h = React.createElement, useState = React.useState, useEffect = React.useEffect;
+  var TIPS = [
+    "Critical view of safety is next. Two structures, and only two, into the gallbladder.",
+    "Peg transfer target is 48 s. Your last assessed run was 52.1 s.",
+    "Hold T in the simulator to ask me anything.",
+    "Practice and assessed attempts are kept apart, so practise freely."
+  ];
+  function Mascot() {
+    var talk = useState(false), tip = useState(0), mood = useState("bob");
+    useEffect(function () {
+      var t = setInterval(function () { mood[1]("dance"); setTimeout(function () { mood[1]("bob"); }, 2400); }, 12000);
+      return function () { clearInterval(t); };
+    }, []);
+    function poke() {
+      if (talk[0]) { talk[1](false); return; }
+      tip[1]((tip[0] + 1) % TIPS.length); talk[1](true); mood[1]("dance");
+      setTimeout(function () { mood[1]("bob"); }, 2400);
+    }
+    useEffect(function () { if (!talk[0]) return; var t = setTimeout(function () { talk[1](false); }, 6000); return function () { clearTimeout(t); }; }, [talk[0], tip[0]]);
+    return h("div", { className: "sa-mascot" },
+      talk[0] ? h("div", { className: "sa-bubble", role: "status" }, TIPS[tip[0]]) : null,
+      h("button", { type: "button", className: "sa-teddy sa-" + mood[0], onClick: poke, "aria-label": talk[0] ? "Hide tip" : "Show a tip from the guide" },
+        h("img", { src: talk[0] ? window.DXMascot.talking : window.DXMascot.idle, alt: "", width: 260, height: 280 })));
+  }
+  window.DXMascotView = Mascot;
+})();
+
+;
+/* Student pages: Home, Courses, Course, Task, Library, Settings. Few words, few controls. */
+(function () {
+  var A = window.DXApp, h = A.h, D = A.D, data = A.data, React = window.React, useState = React.useState;
+  var FLS_SHORT = "FLS proficiency, SAGES 2019";
+  var TODAY = new Date(2026, 11, 5);
+  var MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+  function course(id) { return data.courses.filter(function (c) { return c.id === id; })[0]; }
+  function attemptsFor(list, task) { return (list || []).filter(function (a) { return a.task_id === task; }); }
+  function Head(p) {
+    return h("div", { className: "dx-dash-head" },
+      h("div", null, h("h1", { className: "dx-h dx-h-xl" }, p.title), p.sub ? h("p", { className: "dx-meta sp-sub" }, p.sub) : null),
+      p.right ? h("div", { className: "dx-row" }, p.right) : null);
+  }
+  function Body(p) { return h("div", { className: "sp-body" + (p.dock ? " sp-has-dock" : "") }, p.children); }
+  function Title(p) { return h("h2", { className: "dx-h dx-h-m sp-title" }, p.children); }
+
+  /* bottom-right progress card */
+  function Dock(p) {
+    return h("aside", { className: "dx-card sp-dock", "aria-label": "Progress" },
+      h("p", { className: "dx-panel-title" }, p.title || "Your progress"),
+      p.bars.map(function (b) { return h(D.ProgressBar, { key: b.label, value: b.value, max: b.max, label: b.label }); }),
+      p.note ? h("p", { className: "dx-meta" }, p.note) : null);
+  }
+
+  /* ---------- to-do and calendar ---------- */
+  var TODO = [
+    { title: "Anatomy briefing", course: "chole", done: true },
+    { title: "Critical view of safety", course: "chole", due: "Dec 9", go: "task/chole_cvs", mode: "practice" },
+    { title: "Peg transfer", course: "fls", due: "Dec 12", go: "task/fls_peg_transfer", mode: "assessed" },
+    { title: "Cognitive steps test", course: "chole", due: "Dec 14", go: "courses/chole" }
+  ];
+  function dayOf(due) { return due ? parseInt(due.split(" ")[1], 10) : null; }
+
+  function Todo() {
+    return h("section", { className: "dx-card sp-todo", "aria-labelledby": "todo-h" },
+      h("h2", { className: "dx-h dx-h-m", id: "todo-h" }, "To do"),
+      h("ul", { className: "sp-list" }, TODO.map(function (t) {
+        var c = course(t.course);
+        return h("li", { key: t.title },
+          h("a", { href: t.go ? "#/" + t.go : undefined, className: "sp-row" + (t.done ? " sp-done" : ""), "aria-disabled": t.go ? undefined : "true" },
+            h("span", { className: "sp-check", "aria-label": t.done ? "Done" : "Not done" }, t.done ? "✓" : ""),
+            h("span", { className: "sp-grow" }, h("span", { className: "sp-name" }, t.title), h("span", { className: "dx-meta" }, c.title)),
+            t.mode === "assessed" ? h(D.ModeBadge, { mode: "assessed" }) : null,
+            h("span", { className: "dx-meta dx-num" }, t.done ? "Done" : t.due)));
+      })));
+  }
+
+  function Calendar() {
+    var start = new Date(TODAY); start.setDate(TODAY.getDate() - ((TODAY.getDay() + 6) % 7));
+    var days = [];
+    for (var i = 0; i < 21; i++) { var d = new Date(start); d.setDate(start.getDate() + i); days.push(d); }
+    var dueByDay = {};
+    TODO.forEach(function (t) { if (t.due && !t.done) dueByDay[dayOf(t.due)] = t; });
+    return h("section", { className: "dx-card sp-cal", "aria-labelledby": "cal-h" },
+      h("div", { className: "dx-card-head" }, h("h2", { className: "dx-h dx-h-m", id: "cal-h" }, MON[TODAY.getMonth()] + " " + TODAY.getFullYear())),
+      h("div", { className: "sp-cal-grid", role: "grid" },
+        ["M", "T", "W", "T", "F", "S", "S"].map(function (w, i) { return h("span", { key: "w" + i, className: "sp-cal-w", "aria-hidden": "true" }, w); }),
+        days.map(function (d) {
+          var t = d.getMonth() === TODAY.getMonth() ? dueByDay[d.getDate()] : null;
+          var isToday = d.getTime() === TODAY.getTime();
+          var cls = "sp-day" + (isToday ? " sp-today" : "") + (t ? " sp-due" : "") + (d.getMonth() !== TODAY.getMonth() ? " dx-muted" : "");
+          var label = MON[d.getMonth()] + " " + d.getDate() + (t ? ": " + t.title + " due" : "");
+          return t ? h("a", { key: d.getTime(), href: "#/" + t.go, className: cls, title: label, "aria-label": label }, d.getDate())
+            : h("span", { key: d.getTime(), className: cls, "aria-label": label }, d.getDate());
+        })));
+  }
+
+  /* ---------- small line chart: peg transfer time with the FLS target ---------- */
+  function Trend() {
+    var tr = data.trend, W = 900, H = 170, L = 32, R = 80, T = 10, B = 14;
+    var all = []; tr.series.forEach(function (s) { s.points.forEach(function (v) { if (v != null) all.push(v); }); });
+    var max = Math.ceil(Math.max.apply(null, all) / 50) * 50, min = 0, n = tr.series[0].points.length;
+    var x = function (i) { return L + i * (W - L - R) / (n - 1); }, y = function (v) { return T + (H - T - B) * (1 - (v - min) / (max - min)); };
+    var kids = [];
+    [0, max / 2, max].forEach(function (v) { kids.push(h("text", { key: "y" + v, x: L - 6, y: y(v) + 4, textAnchor: "end", className: "sp-tick" }, v)); });
+    kids.push(h("line", { key: "tg", x1: L, x2: W - R, y1: y(tr.target), y2: y(tr.target), className: "sp-target" }));
+    kids.push(h("text", { key: "tgl", x: L + 6, y: y(tr.target) - 5, className: "sp-tick" }, "Target " + tr.target + " s"));
+    tr.series.forEach(function (s, si) {
+      var pts = s.points.map(function (v, i) { return v == null ? null : [x(i), y(v)]; }).filter(Boolean);
+      kids.push(h("polyline", { key: "l" + si, points: pts.map(function (p) { return p.join(","); }).join(" "), className: "sp-line" + (s.style === "dashed" ? " sp-dashed" : "") }));
+      pts.forEach(function (p, pi) { kids.push(h("circle", { key: "c" + si + pi, cx: p[0], cy: p[1], r: 2.5, className: s.style === "dashed" ? "sp-dot-open" : "sp-dot" })); });
+      var last = pts[pts.length - 1];
+      kids.push(h("text", { key: "e" + si, x: W - R + 6, y: last[1] + (si ? 16 : -6), className: "sp-end" }, s.name));
+    });
+    return h("section", { className: "dx-card", "aria-labelledby": "trend-h" },
+      h("div", { className: "dx-card-head" }, h("h2", { className: "dx-h dx-h-m", id: "trend-h" }, "Peg transfer time"), h("span", { className: "dx-meta" }, "Target: " + FLS_SHORT)),
+      h("svg", { viewBox: "0 0 " + W + " " + H, className: "sp-chart", role: "img", "aria-label": "Peg transfer time fell from 142 s to 54 s in practice; last assessed 52.1 s; target 48 s." }, kids));
+  }
+
+  /* ---------- Home ---------- */
+  function Home() {
+    var c = course("chole");
+    return h("div", null,
+      h(Head, { title: "Welcome back, " + data.user.name, sub: "Pick up where you left off." }),
+      h(Body, null,
+        h("section", { className: "dx-card sp-next", "aria-labelledby": "next-h" },
+          h("div", { className: "sp-grow" },
+            h("p", { className: "dx-meta" }, "Next for you · " + c.title),
+            h("h2", { className: "dx-h dx-h-l", id: "next-h" }, "Critical view of safety"),
+            h(D.ProgressBar, { value: 3, max: 8, label: "Steps reached" })),
+          h("div", { className: "dx-row" },
+            h(D.Button, { onClick: function () { A.nav("task/chole_cvs"); } }, "Open"),
+            h(D.Button, { variant: "primary", onClick: function () { A.openLaunch({ task: "chole_cvs" }); } }, "Launch"))),
+        h("div", { className: "sp-top" }, h(Todo), h(Calendar)),
+        h(Trend)));
+  }
+
+  /* ---------- Courses ---------- */
+  function Courses() {
+    return h("div", null,
+      h(Head, { title: "Courses" }),
+      h(Body, null, h("div", { className: "sp-grid" }, data.courses.map(function (c) {
+        var inner = [
+          h("p", { key: "s", className: "dx-meta" }, c.specialty),
+          h("h2", { key: "t", className: "dx-h dx-h-m" }, c.title),
+          c.functional ? h(D.ProgressBar, { key: "p", value: c.modulesDone, max: c.modules, label: "Modules" }) : h("span", { key: "p", className: "dx-meta" }, "Coming soon")];
+        return c.functional ? h("a", { key: c.id, href: "#/courses/" + c.id, className: "dx-card sp-course" }, inner)
+          : h("div", { key: c.id, className: "dx-card sp-course sp-off" }, inner);
+      }))));
+  }
+
+  /* ---------- Course ---------- */
+  var FLS_MODULES = [
+    { n: 1, title: "Peg transfer", kind: "Drill", status: "in_progress", link: "#/task/fls_peg_transfer" },
+    { n: 2, title: "Pattern cut", kind: "Drill", status: "coming_soon" },
+    { n: 3, title: "Ligating loop", kind: "Drill", status: "coming_soon" },
+    { n: 4, title: "Extracorporeal suture", kind: "Drill", status: "coming_soon" },
+    { n: 5, title: "Intracorporeal suture", kind: "Drill", status: "coming_soon" }
+  ];
+  function ModuleRow(m) {
+    var locked = m.status === "locked", soon = m.status === "coming_soon" || (!m.link && !locked && m.status !== "met");
+    var right = locked ? h("span", { className: "dx-meta" }, "🔒︎ " + m.lockReason)
+      : m.status === "met" ? h(D.StatusBadge, { status: "met" })
+      : soon ? h("span", { className: "dx-meta" }, "Coming soon")
+      : h(D.StatusBadge, { status: m.status });
+    var inner = [h("span", { key: "n", className: "sp-num" }, m.n),
+      h("span", { key: "t", className: "sp-grow" }, h("span", { className: "sp-name" }, m.title), h("span", { className: "dx-meta" }, m.kind)), h("span", { key: "r" }, right)];
+    return h("li", { key: m.n }, m.link ? h("a", { href: m.link, className: "sp-row" }, inner) : h("div", { className: "sp-row" + (locked || soon ? " sp-off" : "") }, inner));
+  }
+  function Course(p) {
+    var c = course(p.route.id);
+    if (!c || !c.functional) return h("div", null, h(Head, { title: c ? c.title : "Course" }), h(Body, null, h("p", { className: "dx-meta" }, "Coming soon. "), h("a", { href: "#/courses" }, "Back to courses")));
+    var mods = c.id === "chole" ? data.choleModules.map(function (m) { return m.n === 1 ? Object.assign({}, m, { link: null }) : m; }) : FLS_MODULES;
+    var peg = attemptsFor(data.attempts, "fls_peg_transfer").filter(function (a) { return a.mode === "assessed"; });
+    return h("div", null,
+      h(Head, { title: c.title, sub: "Due " + c.due }),
+      h(Body, { dock: true }, h("ul", { className: "dx-card sp-list sp-modules" }, mods.map(ModuleRow))),
+      h(Dock, c.id === "chole"
+        ? { bars: [{ label: "Modules", value: c.modulesDone, max: c.modules }, { label: "Steps reached, best attempt", value: 3, max: 8 }] }
+        : { bars: [{ label: "Modules", value: c.modulesDone, max: c.modules }, { label: "Assessed attempts at target", value: data.requirements[0].done, max: data.requirements[0].needed }],
+            note: peg.length ? "Best assessed time " + Math.min.apply(null, peg.map(function (a) { return a.metrics.time_s; })) + " s · target 48 s" : null }));
+  }
+
+  /* ---------- Task: setup, steps, attempts ---------- */
+  var PEG_STEPS = [{ id: "transfer_out", name: "Transfer all six pegs to the other side" }, { id: "transfer_back", name: "Transfer them back" }];
+  function rowsFor(a) {
+    if (a.session_id === "fake_peg_assessed") return data.attemptDetail.rows;
+    var m = a.metrics, peg = a.task_id === "fls_peg_transfer", rows = [];
+    if (m.time_s != null) rows.push(peg ? { label: "Time", value: m.time_s, unit: "s", target: 48, source: data.trend.source } : { label: "Time", value: m.time_s, unit: "s" });
+    if (m.drops != null) rows.push({ label: "Drops", value: m.drops, target: 0, source: "Same curriculum, Task 1 allowable errors" });
+    if (m.critical_contacts != null) rows.push({ label: "Critical contacts", value: m.critical_contacts });
+    if (m.path_m != null) rows.push({ label: "Instrument path", value: m.path_m, unit: "m" });
+    return rows;
+  }
+  function Attempt(p) {
+    var a = p.a, open = useState(false);
+    var m = a.metrics, sum = [m.time_s != null ? m.time_s + " s" : null, m.drops != null ? m.drops + (m.drops === 1 ? " drop" : " drops") : null,
+      m.critical_contacts ? m.critical_contacts + " critical contact" + (m.critical_contacts > 1 ? "s" : "") : null].filter(Boolean).join(" · ");
+    var result = a.passed === true ? h(D.Badge, { tone: "brand" }, "At target") : a.passed === false ? h(D.Badge, null, "Above target") : null;
+    return h("li", { className: "sp-attempt" },
+      h("button", { type: "button", className: "sp-row", "aria-expanded": String(open[0]), onClick: function () { open[1](!open[0]); } },
+        h(D.ModeBadge, { mode: a.mode }),
+        h("span", { className: "sp-grow dx-num" }, sum),
+        result,
+        a.assists ? h("span", { className: "dx-meta" }, a.assists + (a.assists === 1 ? " assist" : " assists")) : null,
+        h("span", { className: "sp-caret", "aria-hidden": "true" }, open[0] ? "−" : "+")),
+      open[0] ? h("div", { className: "sp-detail" },
+        h(D.MetricTable, { rows: rowsFor(a) }),
+        h("div", { className: "dx-row" },
+          h(D.Button, { size: "sm", onClick: function () { A.copy(A.command({ replay: a.session_id }), "Replay command copied"); } }, "Copy replay command"),
+          A.served ? h("a", { className: "dx-btn dx-btn-sm dx-btn-ghost", href: "/api/attempts/" + encodeURIComponent(a.session_id) + "/raw", download: a.session_id + ".jsonl" }, "Download raw") : null),
+        a.note ? h("p", { className: "dx-meta" }, a.note) : null) : null);
+  }
+  function Task(p) {
+    var id = p.route.id, chole = id === "chole_cvs", meta = A.TASKS[id];
+    if (!meta) return h("div", null, h(Head, { title: "Not found" }), h(Body, null, h("a", { href: "#/courses" }, "Back to courses")));
+    var cs = useState(chole ? "case_001" : "case_000"), md = useState("practice"), tab = useState("practice");
+    var list = A.useAsync(A.api.attempts, []);
+    var mine = attemptsFor(list.data, id), shown = mine.filter(function (a) { return a.mode === tab[0]; });
+    var usable = data.cases.filter(function (c) { return c.chole !== "refused"; });
+    var picked = data.cases.filter(function (c) { return c.id === cs[0]; })[0];
+    var steps = chole ? data.choleSteps : PEG_STEPS;
+    return h("div", null,
+      h(Head, { title: meta.title, sub: chole ? data.task.about : "Move six pegs across with two graspers and back. " + FLS_SHORT + " target 48 s.",
+        right: h(D.Button, { variant: "primary", onClick: function () { A.openLaunch({ task: id, case: cs[0], mode: md[0] }); } }, "Launch") }),
+      h(Body, { dock: true },
+        h("div", { className: "dx-row sp-setup" },
+          chole ? h("label", { className: "sp-field" }, h("span", { className: "dx-meta" }, "Case"),
+            h("select", { className: "dx-select", value: cs[0], onChange: function (e) { cs[1](e.target.value); } },
+              usable.map(function (c) { return h("option", { key: c.id, value: c.id }, c.id + (c.chole === "untested" ? " (untested)" : "")); }))) : null,
+          h("div", { className: "sp-field" }, h("span", { className: "dx-meta" }, "Mode"),
+            h(D.SegmentedControl, { label: "Mode", value: md[0], onChange: md[1], options: [{ id: "practice", label: "Practice" }, { id: "assessed", label: "Assessed" }] }))),
+        picked && picked.chole === "untested" ? h(D.Notice, { tone: "caution" }, "Untested case: a contact near the gallbladder neck may count for both duct and artery.") : null,
+        md[0] === "assessed" ? h("p", { className: "dx-meta" }, "Assessed: no hints or quiz cards.") : null,
+        h(Title, null, "Steps"),
+        h("ol", { className: "dx-card sp-list sp-steps" }, steps.map(function (s, i) {
+          return h("li", { key: s.id, className: "sp-row" }, h("span", { className: "sp-num" }, i + 1), h("span", { className: "sp-name" }, s.name));
+        })),
+        h("div", { className: "dx-section-head sp-title" }, h("h2", { className: "dx-h dx-h-m" }, "Your attempts"),
+          h(D.SegmentedControl, { label: "Attempt mode", value: tab[0], onChange: tab[1], options: [{ id: "practice", label: "Practice" }, { id: "assessed", label: "Assessed" }] })),
+        list.loading ? h("p", { className: "dx-meta" }, "Loading…")
+          : shown.length ? h("ul", { className: "dx-card sp-list" }, shown.map(function (a) { return h(Attempt, { key: a.session_id, a: a }); }))
+          : h("p", { className: "dx-meta sp-empty" }, "No " + tab[0] + " attempts yet.")),
+      h(Dock, chole
+        ? { bars: [{ label: "Steps reached, best attempt", value: 3, max: 8 }, { label: "Assessed with no critical contact", value: data.requirements[1].done, max: data.requirements[1].needed }] }
+        : { bars: [{ label: "Assessed attempts at target", value: data.requirements[0].done, max: data.requirements[0].needed }],
+            note: mine.length + " attempts · target 48 s" }));
+  }
+
+  /* ---------- Library: one collapsible section per specialty, cards in a row ---------- */
+  function LibSection(p) {
+    var open = useState(p.first), pick = useState(null);
+    var sel = p.items.filter(function (i) { return i.id === pick[0]; })[0];
+    var id = "lib-" + p.name.replace(/\W+/g, "");
+    return h("section", { className: "dx-card sp-lib" },
+      h("button", { type: "button", className: "sp-row sp-lib-head", "aria-expanded": String(open[0]), "aria-controls": id, onClick: function () { open[1](!open[0]); } },
+        h("span", { className: "sp-grow sp-name" }, p.name),
+        h("span", { className: "dx-meta dx-num" }, p.items.length),
+        h("span", { className: "sp-caret", "aria-hidden": "true" }, open[0] ? "\u2212" : "+")),
+      open[0] ? h("div", { id: id },
+        h("div", { className: "sp-strip", role: "list" }, p.items.map(function (i) {
+          return h("button", { key: i.id, type: "button", role: "listitem", className: "sp-tile" + (pick[0] === i.id ? " sp-picked" : "") + (i.functional ? "" : " sp-off"), "aria-pressed": String(pick[0] === i.id), onClick: function () { pick[1](pick[0] === i.id ? null : i.id); } },
+            h("span", { className: "dx-meta" }, i.type + " \u00B7 " + i.mins + " min"),
+            h("span", { className: "sp-name" }, i.title));
+        })),
+        sel ? h("div", { className: "sp-more" },
+          h("div", { className: "sp-grow" }, h("span", { className: "sp-name" }, sel.title), h("span", { className: "dx-meta" }, sel.desc)),
+          sel.functional ? h(D.Button, { variant: "primary", onClick: function () { location.hash = sel.link; } }, "Open now")
+            : h("span", { className: "dx-meta" }, "Coming soon")) : null) : null);
+  }
+  function Library() {
+    var lib = data.library;
+    var groups = lib.specialties.map(function (sp) { return { name: sp, items: lib.items.filter(function (i) { return i.specialty === sp; }) }; }).filter(function (g) { return g.items.length; });
+    return h("div", null,
+      h(Head, { title: "Library" }),
+      h(Body, null, groups.map(function (g, gi) { return h(LibSection, { key: g.name, name: g.name, items: g.items, first: gi < 2 }); })));
+  }
+
+  /* ---------- Skill acquisition: practice and assessed kept apart ---------- */
+  var SKILL_TASKS = [
+    { id: "fls_peg_transfer", title: "Peg transfer", req: 0, metrics: [["time_s", "Time", "s", 48, FLS_SHORT], ["drops", "Drops", "", 0, FLS_SHORT], ["path_m", "Instrument path", "m"]] },
+    { id: "chole_cvs", title: "Critical view of safety", req: 1, metrics: [["time_s", "Time", "s"], ["critical_contacts", "Critical contacts", ""], ["path_m", "Instrument path", "m"]] }
+  ];
+  function SkillCard(p) {
+    var t = p.t, all = attemptsFor(p.list, t.id);
+    function block(mode) {
+      var xs = all.filter(function (a) { return a.mode === mode; });
+      if (!xs.length) return h("p", { className: "dx-meta" }, "No " + mode + " attempts yet.");
+      var last = xs[0];
+      return h("table", { className: "dx-table sp-skill" },
+        h("thead", null, h("tr", null, h("th", null, "Metric"), h("th", { className: "dx-r" }, "Best"), h("th", { className: "dx-r" }, "Last"), h("th", { className: "dx-r" }, "Target"), h("th", null, "Source"))),
+        h("tbody", null, t.metrics.filter(function (m) { return xs.some(function (a) { return a.metrics[m[0]] != null; }); }).map(function (m) {
+          var vals = xs.map(function (a) { return a.metrics[m[0]]; }).filter(function (v) { return v != null; });
+          var u = m[2] ? " " + m[2] : "";
+          return h("tr", { key: m[0] }, h("td", null, m[1]), h("td", { className: "dx-r dx-num" }, Math.min.apply(null, vals) + u), h("td", { className: "dx-r dx-num" }, last.metrics[m[0]] != null ? last.metrics[m[0]] + u : ""),
+            h("td", { className: "dx-r dx-num" }, m[3] != null ? m[3] + u : h("span", { className: "dx-muted" }, "None")), h("td", { className: "dx-meta" }, m[4] || "No published target"));
+        })));
+    }
+    var assessed = all.filter(function (a) { return a.mode === "assessed"; });
+    var level = assessed.length ? assessed[0].entrustment_level : null;
+    var assists = all.reduce(function (n, a) { return n + (a.assists || 0); }, 0);
+    var r = data.requirements[t.req];
+    return h("section", { className: "dx-card sp-skillcard", "aria-labelledby": "sk-" + t.id },
+      h("div", { className: "dx-card-head" },
+        h("h2", { className: "dx-h dx-h-m", id: "sk-" + t.id }, h("a", { href: "#/task/" + t.id, className: "sp-link" }, t.title)),
+        h("span", { className: "dx-meta" }, level != null ? "Simulated entrustment level " + level : "Simulated entrustment not set")),
+      h(D.ProgressBar, { value: r.done, max: r.needed, label: r.title }),
+      h("p", { className: "dx-panel-title" }, "Practice"), block("practice"),
+      h("p", { className: "dx-panel-title" }, "Assessed"), block("assessed"),
+      h("p", { className: "dx-meta" }, all.length + " attempts · " + assists + " assists used"));
+  }
+  function Skills() {
+    var list = A.useAsync(A.api.attempts, []);
+    return h("div", null,
+      h(Head, { title: "Skill acquisition", right: h(D.Button, { onClick: function () { if (A.served) window.open("/api/learners/" + data.user.id); else A.toast("Export needs the Dextra app"); } }, "Export record") }),
+      h(Body, null,
+        list.loading ? h("p", { className: "dx-meta" }, "Loading…") : SKILL_TASKS.map(function (t) { return h(SkillCard, { key: t.id, t: t, list: list.data }); }),
+        h("section", { className: "dx-card" }, h(D.RequirementTracker, { requirements: data.requirements.map(function (r) { return Object.assign({}, r, { detail: r.detail.split(" · ")[0] }); }) }))));
+  }
+
+  /* ---------- Simulator: link, cases, rooms, overlay ---------- */
+  var CASE_TEXT = {
+    case_001: "Liver and gallbladder CT with the ducts and artery modelled by hand.",
+    case_002: "Abdominal CT without the cystic duct or artery, so it is for anatomy only.",
+    case_003: "Abdominal MRI; automatic outlines are less reliable on MRI.",
+    case_004: "Second gallbladder CT; one contact near the neck may count twice."
+  };
+  var CASE_STATE = { ready: ["brand", "Ready"], untested: ["caution", "Untested"], refused: ["neutral", "Anatomy only"] };
+  function Simulator() {
+    var live = A.useAsync(A.api.live, []), q = useState(""), ans = useState(null);
+    var linkText = live.loading ? "Checking…" : !live.data || !live.data.enabled ? "Off" : live.data.connected ? "Connected" : "Not running";
+    function ask(e) { e.preventDefault(); if (!q[0].trim()) return; ans[1]({ busy: true }); A.api.ask(q[0]).then(function (r) { ans[1](r); }); }
+    return h("div", null,
+      h(Head, { title: "Simulator" }),
+      h(Body, null,
+        h(Title, null, "Connection"),
+        h("div", { className: "dx-card sp-list" },
+          h("div", { className: "sp-row" }, h("span", { className: "sp-grow sp-name" }, "Live link"), h(D.Badge, { tone: live.data && live.data.connected ? "brand" : "neutral", dot: true }, linkText)),
+          h("div", { className: "sp-row" }, h("span", { className: "sp-grow sp-name" }, "Port"), h("span", { className: "dx-num" }, "8765")),
+          h("div", { className: "sp-row" }, h("span", { className: "sp-grow sp-name" }, "Headset"), h("span", { className: "dx-meta" }, "Tethered to a PC, or mouse and keyboard"))),
+        h(Title, null, "Cases"),
+        h("ul", { className: "dx-card sp-list" }, data.cases.map(function (c) {
+          var st = CASE_STATE[c.chole];
+          return h("li", { key: c.id, className: "sp-row" },
+            h("span", { className: "sp-grow" }, h("span", { className: "sp-name" }, c.id + " · " + c.modality), h("span", { className: "dx-meta" }, CASE_TEXT[c.id])),
+            h(D.Badge, { tone: st[0] }, st[1]),
+            h(D.Button, { size: "sm", variant: "ghost", onClick: function () { A.copy(A.command({ case: c.id }), "Anatomy view command copied") } }, "View in 3D"));
+        })),
+        h(Title, null, "Operating rooms"),
+        h("ul", { className: "dx-card sp-list" }, data.rooms.map(function (r) {
+          return h("li", { key: r.id, className: "sp-row" }, h("span", { className: "sp-grow" }, h("span", { className: "sp-name" }, r.name), h("span", { className: "dx-meta" }, r.credit)));
+        })),
+        h(Title, null, "Overlay and attending"),
+        h("div", { className: "dx-scene sp-scene" },
+          h("div", { className: "sp-scene-cards" },
+            h(D.OverlayCard, { kind: "quiz", text: "Which structure is this?", options: ["cystic duct", "common bile duct", "cystic artery"] }),
+            h("div", { className: "dx-col" }, h(D.OverlayCard, { kind: "hint", text: "Retract the fundus up and to the right." }), h(D.OverlayCard, { kind: "label", text: "Cystic duct" }))),
+          h(D.OverlayCard, { kind: "caption", text: "Hold T to ask the attending." })),
+        h("form", { className: "dx-card sp-ask", onSubmit: ask },
+          h("label", { className: "sp-field sp-grow" }, h("span", { className: "dx-meta" }, "Ask the attending"),
+            h("input", { className: "sa-input", value: q[0], onChange: function (e) { q[1](e.target.value); }, placeholder: "How do I energise the hook?" })),
+          h(D.Button, { type: "submit", variant: "primary", disabled: ans[0] && ans[0].busy }, "Ask")),
+        ans[0] && !ans[0].busy ? h(D.Notice, { tone: ans[0].ok ? null : null }, ans[0].ok ? (ans[0].data.answer || ans[0].data.text || "Answered.") : "Not connected. Start the Dextra app to ask.") : null));
+  }
+
+  /* ---------- Controls: key tables and feedback ---------- */
+  var FEEDBACK = [
+    { id: "tones", label: "Contact tones", about: "A soft tone when a tool touches tissue" },
+    { id: "rumble", label: "Controller rumble", about: "Vibration on contact with VR controllers" },
+    { id: "flash", label: "Critical structure flash", about: "Screen edge flashes on a critical contact" },
+    { id: "captions", label: "Captions", about: "Show the attending's answers as text" }
+  ];
+  function Controls() {
+    var fb = useState({ tones: true, rumble: true, flash: true, captions: true });
+    return h("div", null,
+      h(Head, { title: "Controls" }),
+      h(Body, null,
+        h("div", { className: "sp-controls" }, data.controls.map(function (g) {
+          return h("div", { key: g.group, className: "dx-card" },
+            h("p", { className: "dx-panel-title" }, g.group),
+            h("dl", { className: "sp-keys" }, g.rows.map(function (r) { return [h("dt", { key: "k" + r[0] }, h("kbd", null, r[0])), h("dd", { key: "d" + r[0] }, r[1])]; })));
+        })),
+        h(Title, null, "Feedback"),
+        h("div", { className: "dx-card sp-list" }, FEEDBACK.map(function (f) {
+          return h("label", { key: f.id, className: "sp-row sp-toggle" },
+            h("span", { className: "sp-grow" }, h("span", { className: "sp-name" }, f.label), h("span", { className: "dx-meta" }, f.about)),
+            h("input", { type: "checkbox", checked: fb[0][f.id], onChange: function () { var n = Object.assign({}, fb[0]); n[f.id] = !n[f.id]; fb[1](n); } }));
+        }))));
+  }
+
+  /* ---------- Settings: appearance ---------- */
+  function Settings() {
+    var theme = useState(document.documentElement.dataset.theme || "light");
+    function setTheme(t) { theme[1](t); document.documentElement.dataset.theme = t; }
+    return h("div", null,
+      h(Head, { title: "Settings" }),
+      h(Body, null,
+        h("div", { className: "dx-card sp-list" },
+          h("div", { className: "sp-row" }, h("span", { className: "sp-grow sp-name" }, "Theme"),
+            h(D.SegmentedControl, { label: "Theme", value: theme[0], onChange: setTheme, options: [{ id: "light", label: "Light" }, { id: "dark", label: "Dark" }] })),
+          h("div", { className: "sp-row" }, h("span", { className: "sp-grow sp-name" }, "Name"), h("span", null, data.user.name)),
+          h("div", { className: "sp-row" }, h("span", { className: "sp-grow sp-name" }, "Training year"), h("span", null, data.user.level)))));
+  }
+
+  Object.assign(window.DXPages, { Home: Home, Courses: Courses, Course: Course, Task: Task, Library: Library, Skills: Skills, Simulator: Simulator, Controls: Controls, Settings: Settings });
+})();
+
+;window.DXStart();
+</script>
+</body>
+</html>
