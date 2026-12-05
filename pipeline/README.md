@@ -137,6 +137,27 @@ The `chole_cvs` task (laparoscopic cholecystectomy up to the critical view of sa
 
 The two meshes are listed under `dissection` in the manifest and the path file under `centerlines`, not under `structures`, so a loader that reads only `structures` is unchanged. Neither mesh is in `contracts/ids.json`: B and C decide whether contact with them is reported. `model_cystic.py` also keeps at least 4.5 mm between the duct and artery walls, so a 4.4 mm grasper jaw can hold one without the other; where the default artery course is tighter it moves the artery's entry along the gallbladder, then its origin up the trunk. None of this has been reviewed by a clinician or loaded in Unity ([Reproduce case_004](#reproduce-case_004)). `case_002` has none: there the script's tubes pass through the liver.
 
+### Step target points for scripted playback
+
+`step_targets.json` (manifest key `step_targets`, optional) gives the points an instrument visits in each of the eight `chole_cvs` steps, for B's demo keys that play a step at human pace. Case space: meters, same axes and origin as the GLBs (+x patient right, +y head, +z back). Built from the bundle alone:
+
+```
+cd pipeline && python step_targets.py ../assets/case_001
+```
+
+| Step | Fields |
+|---|---|
+| `retract_gallbladder` | `grasp` on the gallbladder wall a third of the way from the neck, clear of the liver; `pivot` at the neck; `pull_dir` to the patient's right and toward the feet; `fundus` |
+| `clear_triangle` | `sweep`: stations along the midline between duct and artery, each with the `front` and `back` face of the fat cover |
+| `expose_cystic_plate` | 5 `points` spread over `cystic_plate.glb`, neck end first, each with the `normal` toward the gallbladder |
+| `critical_view` | `look_at` and the two camera directions, `front` and `back` |
+| `clip_duct`, `clip_artery` | 3 `clips`: one on the gallbladder side, two on the side that stays. Each has `s` (centreline fraction, 0 at the gallbladder end), `pos`, `tangent`, and `approach` (unit vector from the tube toward the front, at right angles to it) |
+| `divide_duct`, `divide_artery` | `cut` between the first and second clip, same fields |
+
+In `case_001` neighbouring clips are 4.3 to 5.9 mm apart (B's `MinDivideGap` is 4 mm), every stop is outside the gallbladder, and the nearest stop is 5.6 mm from the common bile duct wall. The clip layout is a common teaching layout, an assumption with no cited source. Nothing here is scored, no clinician has reviewed it, and it is untested in Unity. Not for clinical use.
+
+`case_004` has no file: its cystic duct runs alongside the common bile duct, leaving 5 mm of duct between the gallbladder wall and a point 4 mm from the bile duct, too short for three clips and a cut. The script stops with an error there. The duct course has to change first.
+
 ## Surrounding organs (context)
 
 `add_context.py` adds stomach, colon, duodenum, pancreas and the portal and splenic vein from the same TotalSegmentator mask to an existing bundle, as non-critical `auto` structures at 800 to 1,500 triangles each (5,400 per case). Only the largest connected piece of each label is kept, loose slivers of under four triangles left by decimation are dropped (so a mesh can be a few triangles under its limit) and smoothing thins narrow parts, so these are visual context, not measured anatomy.
@@ -214,3 +235,19 @@ python pipeline/build_tissue_textures.py DSAD_DIR assets/materials/tissue
 - The photos are of other patients. They give an organ a real surface pattern, not that case's appearance. The normal maps are estimated from photo brightness, not measured. The dataset has no gallbladder, duct or vessel class.
 - The structure GLBs carry no UVs. Apply these by projecting along the three world axes (triplanar) in the shader. Not tested in Unity.
 - The dataset is 2D photos, so it cannot replace the CT cases as a source of anatomy.
+
+## Segment a CT on Modal
+
+`segment_modal.py` runs TotalSegmentator's `total` task (Apache-2.0 weights) on [Modal](https://modal.com) and returns a multilabel mask that `build_case.py` reads. It is optional: the committed cases need no GPU.
+
+```bash
+pip install modal nibabel && python3 -m modal setup   # once; local Python 3.11 or later, or pin as the script does
+modal run pipeline/segment_modal.py --ct CT.nii.gz --out MASK.nii.gz
+python pipeline/build_case.py MASK.nii.gz OUTPUT/case_901 --source "dataset and case attribution"
+```
+
+- Public de-identified scans only (AGENTS.md 2.8). The script rebuilds the NIfTI header locally, so only voxels and the affine are uploaded.
+- Runs on CPU (16 cores) by default, because Modal credits without a payment method do not allow GPUs. `--fast` uses the 3 mm model. `SEGMENT_GPU=T4 modal run ...` uses a GPU once the account has a payment method; that path is untested.
+- Checked on s0306 (case_001's scan), Dice against the dataset mask. Full resolution, 4 min 26 s: 0.99 liver, 0.97 gallbladder, 0.96 stomach, 0.86 pancreas. `--fast`, 48 s: 0.97, 0.93, 0.92, 0.76. s0306 is from TotalSegmentator's own dataset, so a new scan will likely score lower. `build_case.py` built a bundle from the `--fast` mask.
+- The scan must be in millimeters and the output must be named `*.nii.gz`.
+- Not wired to the upload viewer. A local service can call the deployed function with `modal.Function.from_name("surgsim-segment", "segment")` after `modal deploy pipeline/segment_modal.py`, which keeps the Modal token on the PC.
