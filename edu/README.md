@@ -32,7 +32,7 @@ Exit code 0 means scored (pass or fail). Exit code 2 means an input broke a cont
 | `edu/fixtures/assets/case_999/manifest.json` | Placeholder case manifest (liver, gallbladder, cystic duct, cystic artery). Not scan-derived. Use it with `--assets edu/fixtures/assets`. Its four sphere GLBs are not committed, because GLBs go through Git LFS (AGENTS.md 2.7); `python edu/tools/make_placeholder_case.py` writes them. |
 | `edu/scorer/` | The scorer. `SessionScorer` takes lines one at a time, so the WebSocket path can reuse it. |
 | `edu/tools/` | Generators for the fake sessions and the placeholder case. |
-| `edu/tests/` | 47 tests covering the rules in AGENTS.md 2.6 and section 4, and unreadable inputs. |
+| `edu/tests/` | 48 tests covering the rules in AGENTS.md 2.6 and section 4, and unreadable inputs. |
 
 ## How a score is produced
 
@@ -43,7 +43,7 @@ Exit code 0 means scored (pass or fail). Exit code 2 means an input broke a cont
 - `pass`: true only if the attempt has `task_start`, `task_end` and every step, and every sourced `target` and `max` is met. Values are rounded first and then compared, so the number shown is the number judged.
 - `feedback`: plain sentences built in code from the numbers. The LLM judge can add coaching text later; it never changes numbers.
 
-Unknown tool, structure, step or event IDs stop the run, and so does a `case_id` with no manifest. The one exception is `case_000`, B's ID for box-trainer tasks with no anatomy; `null` is not accepted. Structure IDs are read from `assets/<case_id>/manifest.json` and from `contracts/ids.json` once that file exists.
+Unknown tool, structure, step or event IDs stop the run, and so does a `case_id` with no manifest. The one exception is `case_000`, B's ID for box-trainer tasks with no anatomy; `null` is not accepted. A structure ID is valid only if the session's own case manifest (`assets/<case_id>/manifest.json`) lists it; `contracts/ids.json` is the register of names and does not add structures to a case.
 
 ## Sources for the peg-transfer targets
 
