@@ -22,7 +22,8 @@ namespace SurgSim
     public sealed class ContextOrganClearance : ICholePart
     {
         /// <summary>Structures the task works on; never hidden.</summary>
-        public static readonly string[] Keep = { "liver", "gallbladder", "cystic_duct", "cystic_artery", "common_bile_duct" };
+        public static readonly string[] Keep = { "liver", "gallbladder", "cystic_duct", "cystic_artery", "common_bile_duct",
+                                                         "common_hepatic_duct", "right_hepatic_artery" };
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         static void Register() { CholeCvsTask.RegisterPart(Create); }

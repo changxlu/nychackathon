@@ -7,6 +7,8 @@
     { "id": "cystic_duct", "colour": "#E8C531" },
     { "id": "cystic_artery", "colour": "#D93636" },
     { "id": "common_bile_duct", "colour": "#3CC0C0" },
+    { "id": "common_hepatic_duct", "colour": "#2F7FD0" },
+    { "id": "right_hepatic_artery", "colour": "#9E4868" },
     { "id": "stomach", "colour": "#C98C98" },
     { "id": "colon", "colour": "#8E7A9E" },
     { "id": "duodenum", "colour": "#E39A5C" },
