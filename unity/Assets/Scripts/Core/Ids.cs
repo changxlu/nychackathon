@@ -16,6 +16,29 @@ namespace SurgSim.Core
         public const string FlsPatternCut = "fls_pattern_cut";
         public const string CholeCvs = "chole_cvs";
 
+        // Structure IDs: contracts/ids.json (schema_version 1). Keep this list in step with that file.
+        public const string Liver = "liver";
+        public const string Gallbladder = "gallbladder";
+        public const string CysticDuct = "cystic_duct";
+        public const string CysticArtery = "cystic_artery";
+        public const string CommonBileDuct = "common_bile_duct";
+        public const string Stomach = "stomach";
+        public const string Colon = "colon";
+        public const string Duodenum = "duodenum";
+        public const string Pancreas = "pancreas";
+        public const string PortalVeinAndSplenicVein = "portal_vein_and_splenic_vein";
+
+        public static readonly string[] Structures =
+        {
+            Liver, Gallbladder, CysticDuct, CysticArtery, CommonBileDuct,
+            Stomach, Colon, Duodenum, Pancreas, PortalVeinAndSplenicVein,
+        };
+
+        public static bool IsValidStructure(string id)
+        {
+            return !string.IsNullOrEmpty(id) && System.Array.IndexOf(Structures, id) >= 0;
+        }
+
         // Events (closed list)
         public const string TaskStart = "task_start";
         public const string TaskEnd = "task_end";
