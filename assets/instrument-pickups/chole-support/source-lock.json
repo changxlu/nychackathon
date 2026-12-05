@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "repository": "https://github.com/changxlu/nychackathon",
+  "commit": "2f07580ce75765397c7be414ab6a16ab87390611",
+  "sha256": {
+    "AGENTS.md": "0f04fb83dcd20430885590d8e0c641c78be2662aeab99840faf8d91c7b0e8e1e",
+    "COMMUNICATION.md": "1bccad17808e41da53ece63508b748028bbc9860fcae693dda13213bb79a7f0a",
+    "contracts/ids.json": "d0be04abe2ebe93da566126dde02d788e21c7a8ec69c251088bebd1e3b3b5d50",
+    "assets/instruments/TOOL_SPEC.md": "e72703f44796777f38c830264d718caf0167f83bd5bee9c4c575634c4e21389f",
+    "unity/docs/instruments/id-map.md": "c56ce2ba7fa3d698635ce7d7a16e77a8f606f25d373fec3e89e8ab8a9c72a7b0",
+    "unity/Assets/Scripts/InstrumentLibrary/LiverFanRetractor.cs": "b756c2709f60e29700796436247f1d9acb17c3b9bc5402c12bea99591bffc5fe",
+    "unity/Assets/Scripts/InstrumentLibrary/RetrievalBag.cs": "3ded8595dc27d600f3fa8c0896bcc63da390ab5482f7f69c07292a3841fbd7b2",
+    "unity/Assets/Scripts/InstrumentLibrary/SuctionIrrigator.cs": "e441794e72386424786b75f5cb236f480d3ed9ce6e9cae13056c96f1bf8860d5",
+    "unity/Assets/Scripts/InstrumentLibrary/LaparoscopeCamera.cs": "2be116531eebd9c572eea3d2f60a15a96998f9f3d5da7410090c47a1ef79a825",
+    "unity/Assets/Scripts/InstrumentLibrary/InstrumentDimensions.cs": "d8f32eae51da54a566b7a9f0c40e43eb98a54037b4b1594f91b37d53b497f5f9",
+    "unity/Assets/Scripts/Runtime/Instruments/InstrumentBase.cs": "8865d4664ba1fe356e9b6758b93e762eabb81767b4a5758141476953eb160d01",
+    "unity/Assets/Scripts/Runtime/Instruments/ToolSpec.cs": "b0deac687802bada0d21b481f1aa479238bc4757aac1a8904902e39f57430928",
+    "unity/Assets/Scripts/Runtime/Instruments/ToolModel.cs": "5414fb27b6869c7983c72a5fd49899813c6c97d8f9a127842a18e8c1573b815a",
+    "unity/Assets/Scripts/Core/Ids.cs": "5a50ba1c5cd18d1ef132a42bff9ca5c1d42dbaa4b39f30e4332fd01572967c01",
+    "unity/Assets/Scripts/Core/TelemetryLines.cs": "2904c047c79ed293667116a2fdd30d83c79b012818c3234bf6cda57bec387673",
+    "unity/Assets/Scripts/Runtime/Playback/SessionRecording.cs": "ed7316a7a131bfa6dc41e6418cca709d401145c8d12369f77e2e3ff4152b7d8d"
+  }
+}
