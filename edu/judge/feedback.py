@@ -18,8 +18,8 @@ gate that enforces it:
 The gate is a strict word filter, not a proof. It errs toward refusing text
 and falling back to the fixed lines.
 
-No provider is wired in yet. To add one, pass a function, for example one that
-calls a hosted model with a key read from an environment variable.
+`edu.judge.claude.text_provider()` is the provider the web app uses when the
+environment variable ANTHROPIC_API_KEY is set.
 """
 from __future__ import annotations
 
