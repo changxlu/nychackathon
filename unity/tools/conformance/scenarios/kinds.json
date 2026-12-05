@@ -1,0 +1,18 @@
+{
+  "name": "kinds",
+  "description": "Show then clear one card of each Contract 4 kind: quiz, hint, label, caption.",
+  "steps": [
+    {"send": {"cmd":"overlay_show","id":"q_101","kind":"quiz","text":"Which structure is this?","options":["cystic duct","common bile duct","cystic artery"],"anchor":null,"ttl_s":20}},
+    {"wait_s": 1.0},
+    {"send": {"cmd":"overlay_show","id":"h_101","kind":"hint","text":"Sample hint text.","anchor":null,"ttl_s":10}},
+    {"wait_s": 1.0},
+    {"send": {"cmd":"overlay_show","id":"l_101","kind":"label","text":"gallbladder","anchor":"gallbladder","highlight":["gallbladder"],"ttl_s":10}},
+    {"wait_s": 1.0},
+    {"send": {"cmd":"overlay_show","id":"c_101","kind":"caption","text":"Retract the fundus up and to the right.","ttl_s":6}},
+    {"wait_s": 1.0},
+    {"send": {"cmd":"overlay_clear","id":"q_101"}},
+    {"send": {"cmd":"overlay_clear","id":"h_101"}},
+    {"send": {"cmd":"overlay_clear","id":"l_101"}},
+    {"send": {"cmd":"overlay_clear","id":"c_101"}}
+  ]
+}

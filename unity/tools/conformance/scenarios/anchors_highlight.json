@@ -1,0 +1,13 @@
+{
+  "name": "anchors_highlight",
+  "description": "Anchor null (screen corner), anchor to a structure id, and a highlight list of two structure ids.",
+  "steps": [
+    {"send": {"cmd":"overlay_show","id":"h_201","kind":"hint","text":"Sample hint text.","anchor":null,"ttl_s":10}},
+    {"send": {"cmd":"overlay_show","id":"h_202","kind":"hint","text":"Sample hint text.","anchor":"cystic_duct","ttl_s":10}},
+    {"send": {"cmd":"overlay_show","id":"l_203","kind":"label","text":"cystic_duct","anchor":"cystic_duct","highlight":["cystic_duct","gallbladder"],"ttl_s":10}},
+    {"wait_s": 1.0, "note": "Unresolved anchors (no anatomy in case_000) go to the top-right stack."},
+    {"send": {"cmd":"overlay_clear","id":"h_201"}},
+    {"send": {"cmd":"overlay_clear","id":"h_202"}},
+    {"send": {"cmd":"overlay_clear","id":"l_203"}}
+  ]
+}
