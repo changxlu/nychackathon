@@ -38,7 +38,7 @@ namespace SurgSim
     /// only transform it adds is ToolModel's rigid tip alignment (on ToolModel.Content, so everything
     /// under ToolModel.ModelRoot keeps owner A's frame).
     ///
-    /// Problems are logged as errors and kept in Problems: unknown tool ID, missing file, Git LFS
+    /// Problems are logged (a missing file as a warning, the rest as errors) and kept in Problems: unknown tool ID, missing file, Git LFS
     /// pointer instead of a GLB, wrong units, a tip that is not at the tip, missing jaw nodes, proxy
     /// data that does not fit the model. A tool whose model has a problem keeps its primitives.
     /// </summary>
@@ -327,7 +327,9 @@ namespace SurgSim
         void Report(string message)
         {
             _problems.Add(message);
-            Debug.LogError("[ToolModelLoader] " + message);
+            // A missing GLB is a warning: the tool keeps its built-in shape, play is unaffected.
+            if (message.StartsWith("missing file: ")) Debug.LogWarning("[ToolModelLoader] " + message + " (built-in shape kept)");
+            else Debug.LogError("[ToolModelLoader] " + message);
         }
 
         void Update()
