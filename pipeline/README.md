@@ -1,6 +1,6 @@
 # Curated gallbladder cases
 
-From the repository root, run `git lfs pull --include="assets/case_*/*.glb"`. Load a case manifest such as [case_001](../assets/case_001/manifest.json) [case_002](../assets/case_002/manifest.json) or [case_003](../assets/case_003/manifest.json) and resolve each mesh path relative to it. The two meshes are in meters with shared coordinates. Display **Not for clinical use** in any scan-derived view.
+From the repository root, run `git lfs pull --include="assets/case_*/*.glb"`. Load a case manifest such as [case_001](../assets/case_001/manifest.json) [case_002](../assets/case_002/manifest.json), [case_003](../assets/case_003/manifest.json) or [case_004](../assets/case_004/manifest.json) and resolve each mesh path relative to it. The two meshes are in meters with shared coordinates. Display **Not for clinical use** in any scan-derived view.
 
 ## Build from a local segmentation
 
@@ -73,6 +73,30 @@ python pipeline/reference/render_slice.py /tmp/amos/amos_0545 pipeline/reference
 
 The liver label centroid lies 164 mm to the patient's right of the spleen's. Both meshes are watertight, neither label touches the edge of the scan, and the gallbladder label is one connected component. The case has no cystic duct, cystic artery or common bile duct: `model_cystic.py` needs a portal vein label, which AMOS22 does not have. The viewer marks the case as MRI with a lower-confidence notice.
 
+## Reproduce case_004
+
+case_004 is subject s0355 from the same TotalSegmentator release and pinned CT-Lite mirror as case_002 (1.5 mm isotropic voxels; CT 26,085,468 bytes, SHA-256 `87cc704f6b4be696823e9e534544364f7e43d19fc484be7d324ffdc66574d299`; mask 1,111,033 bytes, SHA-256 `78e3ba388c98304ef3787108f94e20f4377994873b77e51ca521ca3fd4edc394`). It is the second case with the cystic duct, cystic artery and bile duct teaching tubes.
+
+```sh
+python pipeline/fetch_case.py s0355 /tmp/tsg
+python pipeline/build_case.py /tmp/tsg/s0355/mask.nii.gz assets/case_004 \
+    --source "TotalSegmentator CT s0355, Wasserthal et al., https://doi.org/10.5281/zenodo.10047292"
+python pipeline/reference/render_slice.py /tmp/tsg/s0355 pipeline/reference/case_004.png --case-id case_004
+cd pipeline && python add_context.py /tmp/tsg/s0355/mask.nii.gz ../assets/case_004 \
+    && python model_cystic.py /tmp/tsg/s0355/mask.nii.gz ../assets/case_004 && cd ..
+python pipeline/add_body.py /tmp/tsg/s0355/ct.nii.gz /tmp/tsg/s0355/mask.nii.gz assets/case_004
+```
+
+**Why this subject.** `model_cystic.py` on case_002 puts all three tubes through the liver, so the first 400 masks of the mirror were screened: 87 had a single-piece gallbladder of 15 to 70 ml with liver and gallbladder inside the scan, and the default placement was run on each. s0355 is the only one where no tube enters the liver, the cystic duct and artery lie outside every exported organ except where they join the gallbladder, and most of the artery is exposed. In many others the artery runs inside the gallbladder.
+
+| Check | Liver | Gallbladder |
+|---|---|---|
+| Triangles (structures total 43,196) | 30,000 | 6,000 |
+| Mesh extent R × S × A, mm | 238.6 × 187.3 × 181.6 | 42.6 × 72.9 × 46.5 |
+| Mesh volume / label volume, ml | 2025 / 2028 | 54.9 / 56.1 |
+
+The liver label centroid lies 168 mm to the patient's right of the spleen's. All ten structure meshes are watertight with unit normals, and the gallbladder label is one connected component. Tubes: cystic duct 25 mm (23 mm outside the gallbladder), cystic artery 13 mm (10 mm outside), bile duct 62 mm. Duct and artery centrelines are 6 mm apart where they join the gallbladder, their closest point, and 21 mm apart at their far ends; that leaves a 2.6 mm gap between their walls at the gallbladder, tighter than case_001's 7.4 mm and narrower than the grasper jaw (4.4 mm). Nearest tube wall to the liver mesh: artery and bile duct 2.2 mm, cystic duct 5.6 mm; to the portal vein mesh 2.1 mm. The lower third of the bile duct lies inside the pancreas mesh (up to 7.5 mm deep). The gallbladder is large (56 ml). The tube course has not been reviewed by a clinician.
+
 ## Vertex normals
 
 Every bundle GLB carries a glTF `NORMAL` attribute (unit length, one per vertex, outward), so Unity and other importers shade the surfaces without deriving normals. `build_case.py` writes them for new cases. The four existing files were rewritten in place with identical vertex positions and triangle indices:
@@ -99,11 +123,11 @@ Rerunning replaces the three tubes. They are placed from the case's own labels:
 | `cystic_duct` | From the gallbladder neck to the bile duct. | 31 mm | 4 mm |
 | `cystic_artery` | From a point beside the bile duct, 20 mm above the junction, to the gallbladder neck. | 20 mm | 2.5 mm |
 
-The cystic duct and artery are 8 mm apart at the gallbladder and 21 mm apart at their far ends, so the three tubes and the liver edge bound an open hepatocystic triangle. Sizes are typical textbook values, not measurements of this patient. Each tube is 600 triangles, watertight, with normals, and shares the case origin. No tube vertex lies inside the liver surface. The tubes do touch labels that are not exported as meshes: the cystic duct grazes the duodenum label for about 3 mm, the bile duct wall touches the portal vein label near the hilum, and about 12 mm of the bile duct near its lower end lies in the pancreas label. Also, and the cystic duct and artery start inside the gallbladder so they join its surface. The course has not been reviewed by a clinician. There is no hepatic artery, so the cystic artery's far end is free. `case_002` has none of the three.
+The cystic duct and artery are 8 mm apart at the gallbladder and 21 mm apart at their far ends, so the three tubes and the liver edge bound an open hepatocystic triangle. Sizes are typical textbook values, not measurements of this patient. Each tube is 600 triangles, watertight, with normals, and shares the case origin. No tube vertex lies inside the liver surface. The tubes do touch labels that are not exported as meshes: the cystic duct grazes the duodenum label for about 3 mm, the bile duct wall touches the portal vein label near the hilum, and about 12 mm of the bile duct near its lower end lies in the pancreas label. Also, and the cystic duct and artery start inside the gallbladder so they join its surface. The course has not been reviewed by a clinician. There is no hepatic artery, so the cystic artery's far end is free. `case_004` carries the same three tubes from the same command ([Reproduce case_004](#reproduce-case_004)). `case_002` has none: there the script's tubes pass through the liver.
 
 ## Surrounding organs (context)
 
-`add_context.py` adds stomach, colon, duodenum, pancreas and the portal and splenic vein from the same TotalSegmentator mask to an existing bundle, as non-critical `auto` structures at 800 to 1,500 triangles each (5,400 per case). Only the largest connected piece of each label is kept and smoothing thins narrow parts, so these are visual context, not measured anatomy.
+`add_context.py` adds stomach, colon, duodenum, pancreas and the portal and splenic vein from the same TotalSegmentator mask to an existing bundle, as non-critical `auto` structures at 800 to 1,500 triangles each (5,400 per case). Only the largest connected piece of each label is kept, loose slivers of under four triangles left by decimation are dropped (so a mesh can be a few triangles under its limit) and smoothing thins narrow parts, so these are visual context, not measured anatomy.
 
 ```bash
 cd pipeline && python add_context.py /path/to/s0306/mask.nii.gz ../assets/case_001
@@ -117,7 +141,7 @@ Only sources whose license allows commercial use with attribution are built into
 
 | Dataset | Scans | Labels useful here | License | Status |
 |---|---|---|---|---|
-| [TotalSegmentator CT v2.0.1](https://doi.org/10.5281/zenodo.10047292) | 1,228 CT | 117 structures, incl. portal vein, duodenum, pancreas | CC BY 4.0 | Used: case_001, case_002 |
+| [TotalSegmentator CT v2.0.1](https://doi.org/10.5281/zenodo.10047292) | 1,228 CT | 117 structures, incl. portal vein, duodenum, pancreas | CC BY 4.0 | Used: case_001, case_002, case_004 |
 | [AMOS22](https://doi.org/10.5281/zenodo.7155725) | 300 CT and 60 MRI with public labels | 15 organs | CC BY 4.0 | Used: case_003 (MRI) |
 | Medical Segmentation Decathlon, Task08 hepatic vessel | 443 CT | Liver vessels, incompletely labeled | CC BY-SA 4.0 | Not used: share-alike would apply to derived meshes |
 | [PANORAMA](https://doi.org/10.5281/zenodo.13715870) | 2,238 CT | Common bile duct, arteries, veins (machine-generated) | CC BY-NC 4.0 | Not usable: non-commercial |

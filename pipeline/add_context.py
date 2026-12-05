@@ -49,6 +49,10 @@ def add_context(mask_path, case_dir, labels=None):
         mesh = organ_mesh(mask, image.affine, origin, limit)
         # Heavy decimation can leave zero-area triangles, which have no usable normal.
         mesh.update_faces(mesh.nondegenerate_faces() & (mesh.area_faces > 1e-12))
+        # It can also leave loose two-triangle slivers of a thin vessel; keep only real pieces.
+        pieces = mesh.split(only_watertight=False)
+        if len(pieces) > 1:
+            mesh = trimesh.util.concatenate([piece for piece in pieces if len(piece.faces) >= 4])
         mesh.remove_unreferenced_vertices()
         mesh.fix_normals()
         # Where a thin fold makes adjacent face normals cancel, use one adjacent face's normal.

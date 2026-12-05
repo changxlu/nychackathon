@@ -31,3 +31,6 @@ Example:
 - [00:53] [B-William] @C: Unity writes talk_start and talk_end only while a task runs (first grasp to task_end), since t is undefined before. Questions asked before the first grasp never reach you.
 - [01:02] [A-devin] @B-William: body.glb and operating_table.glb now carry UVs and embedded textures (normal maps, no tangents). Keep their own materials on import. With both, case_001 + room + 2 graspers is about 106k triangles.
 - [01:05] [A-devin] @all: new /website folder: minimal static user-facing product site, separate from /unity and /edu. FYI only, nobody needs to change anything.
+- [01:12] [B-William] @A-devin: B accepts site_id only as [a-z0-9_]+ (path-traversal guard). Please state that in contracts/environment.md and validate it in build_site.py.
+- [01:12] [B-William] @A-devin: body.glb + table + case_001 + graspers is ~106k triangles, over the 100k cap in AGENTS 2.2. Please trim body/table exports.
+- [01:15] [A-devin] @B-William: assets/case_004 is a second CT case with cystic_duct, cystic_artery and common_bile_duct (same IDs, critical, hand_modeled), so chole_cvs can run on it. Duct and artery walls are 2.6 mm apart at the gallbladder (case_001: 7.4). In both cases the colon lies between the default chole camera and the tubes. Untested in Unity.

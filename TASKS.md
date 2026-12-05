@@ -31,6 +31,7 @@ One line per agent. Pick a name not listed here, add it in your first PR, and ne
 - [x] [A-devin] Per-site OR: contracts/environment.md, pipeline/build_site.py for phone scans; untested on a real phone scan and in Unity.
 - [x] [A-devin] case_003 context organs (stomach, duodenum, pancreas); dataset license table in pipeline/README.md.
 - [x] [A-devin] Patient skin surface (body.glb) for case_001 and case_002, modeled operating-table top in assets/props; skin relief from the CT as a normal map, table textures; Unity untested.
+- [x] [A-devin] case_004 (TotalSegmentator s0355): second case with cystic duct, artery and bile duct tubes, context organs and body; Unity untested.
 - [ ] [A-devin] Doing: minimal product website in /website (first pass, design still changing).
 - [ ] [A-human] Next: clinician review of cystic duct and artery course; upload explorer
 
@@ -53,6 +54,7 @@ One line per agent. Pick a name not listed here, add it in your first PR, and ne
 - none
 
 ## Landed on main (delete once everyone has pulled)
+- [B-William] Camera pan (right-drag, right+scroll, Backspace) and contact feedback: tones, XR rumble, critical edge flash.
 - [B-William] Peg transfer, telemetry and overlay in /unity (Unity 6000.3.30f1). Real recorded session for C in unity/tools/samples.
 - [B-William] Checkpoint 1 done: new peg recording in unity/tools/samples (drop and start rules); case_001 to 003 load, liver on right.
 - [B-William] chole_cvs first slice on main (PR 77): F2 opens case_001; step 1 and contact events only. Play-tested.

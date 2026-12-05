@@ -7,7 +7,9 @@
 #      reachable field (the one drop line); push-to-talk; a quiz answer sent by a socket client.
 #   3. Validates the recorded session, checks it holds exactly one drop line and that the
 #      WebSocket stream equals the file.
-#   4. playmode/CaseImport.cs loads every case under <repo>/assets; check_case_import.py compares
+#   4. The contact feedback summary for that session (sound, rumble, flash cues) is in the editor log,
+#      and playmode/CameraPan.cs checks right-drag pan, zoom, limits and reset without a mouse.
+#   5. playmode/CaseImport.cs loads every case under <repo>/assets; check_case_import.py compares
 #      it with the raw GLBs (meters, no flip beyond glTFast's, liver on the patient's right).
 # Needs: Unity 6000.3.30f1, the `unity` CLI, python3 with `websockets`, `git lfs pull` done.
 # The project must not be open in another Unity editor.
@@ -87,6 +89,19 @@ sys.exit(0 if all(ok for ok, _ in checks) else 1)
 PY
   if cmp -s "$SESSION" "$OUT/ws-capture.jsonl"; then echo "ok   WebSocket stream is byte-identical to $SESSION"; else echo "FAIL: WebSocket stream differs from the session file"; fail=1; fi
 fi
+
+note "contact feedback"
+# FeedbackDriver tails the session file and logs one summary line when the task ends. The peg
+# autopilot session holds task_start, one drop, two step_complete lines and task_end, and its pose
+# lines carry no contact, so exactly these cues play.
+FB=$(grep -m1 "^\[Feedback\] session " "$OUT/editor.log")
+echo "${FB:-no [Feedback] summary line in the editor log}"
+echo "$FB" | grep -q "cues (drop=1 step_done=2 task_end=1 task_start=1)" || { echo "FAIL: feedback did not play exactly task_start, drop, two step_done and task_end"; fail=1; }
+
+note "camera pan"
+unity command script eval --timeout 200 --project-path "$PROJECT" -- --file "$HERE/playmode/CameraPan.cs" --timeout 180 >"$OUT/camera-pan.txt" 2>&1
+cat "$OUT/camera-pan.txt"
+grep -q "camera pan: passed=[0-9]* failed=0" "$OUT/camera-pan.txt" || { echo "FAIL: a camera pan check failed (see above)"; fail=1; }
 
 note "case import"
 unity command script eval --timeout 200 --format json --project-path "$PROJECT" -- --file "$HERE/playmode/CaseImport.cs" --timeout 180 >"$OUT/case-import.json" 2>"$OUT/case-import.err" || { cat "$OUT/case-import.err"; fail=1; }
