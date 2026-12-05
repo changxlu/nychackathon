@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "task_id": "chole_cvs",
+  "title": "Laparoscopic cholecystectomy",
+  "subtitle": "Critical view of safety",
+  "index": 79,
+  "index_change": 5,
+  "kpis": [
+    {"label": "Time to critical view", "value": "14:32", "note": "Reference 12:00"},
+    {"label": "Total time", "value": "21:48", "note": "8 of 8 steps"},
+    {"label": "Critical view score", "value": "5 / 6", "note": "Adequate at 5 or more"},
+    {"label": "Critical structure contact", "value": "1", "note": "Common bile duct, 0.4 s"},
+    {"label": "Clips placed", "value": "5", "note": "3 duct, 2 artery, none misplaced"},
+    {"label": "Help used", "value": "2", "note": "1 hint, 1 spoken question"}
+  ],
+  "areas_legend": "Bar: this attempt   Tick: PGY-3 cohort median",
+  "areas": [
+    {"label": "Technical skill", "score": 23, "max": 30, "median": 20},
+    {"label": "Errors and safety", "score": 25, "max": 30, "median": 22},
+    {"label": "Decision-making", "score": 17, "max": 20, "median": 14},
+    {"label": "Communication", "score": 6, "max": 10, "median": 6},
+    {"label": "Learning and retention", "score": 8, "max": 10, "median": 7}
+  ],
+  "cvs": [
+    {"label": "Hepatocystic triangle cleared", "score": 2, "max": 2},
+    {"label": "Lower third off the liver bed", "score": 1, "max": 2},
+    {"label": "Two structures only", "score": 2, "max": 2}
+  ],
+  "cvs_pause": "Paused and confirmed front and back views before the first clip",
+  "goals": [
+    {"label": "Depth perception", "score": 4, "max": 5},
+    {"label": "Bimanual dexterity", "score": 3, "max": 5},
+    {"label": "Efficiency", "score": 3, "max": 5},
+    {"label": "Tissue handling", "score": 4, "max": 5},
+    {"label": "Autonomy", "score": 4, "max": 5}
+  ],
+  "attempts": [52, 58, 63, 69, 74, 79],
+  "motion": [
+    {"label": "Instrument path", "value": "4.82 m", "note": "L 1.96 / R 2.86"},
+    {"label": "Idle time", "value": "18%", "note": "Cohort 22%"},
+    {"label": "Instrument changes", "value": "9", "note": "Cohort 11"}
+  ],
+  "steps": [
+    {"id": "retract_gallbladder", "label": "Retract gallbladder", "seconds": 96, "reference": 90},
+    {"id": "clear_triangle", "label": "Clear the triangle", "seconds": 412, "reference": 300},
+    {"id": "expose_cystic_plate", "label": "Expose cystic plate", "seconds": 268, "reference": 190},
+    {"id": "critical_view", "label": "Confirm critical view", "seconds": 96, "reference": 100},
+    {"id": "clip_duct", "label": "Clip cystic duct", "seconds": 142, "reference": 130},
+    {"id": "clip_artery", "label": "Clip cystic artery", "seconds": 118, "reference": 110},
+    {"id": "divide_duct", "label": "Divide cystic duct", "seconds": 92, "reference": 90},
+    {"id": "divide_artery", "label": "Divide cystic artery", "seconds": 84, "reference": 85}
+  ],
+  "events": [
+    {"step": "clear_triangle", "t": 581, "label": "CBD contact"}
+  ],
+  "improve": [
+    {"title": "Free more of the cystic plate",
+     "detail": "The lower third of the gallbladder was only partly off the liver bed. Pull the infundibulum laterally and keep dissecting the posterior leaf before calling the view.",
+     "tag": "CVS 5 / 6"},
+    {"title": "Keep the hook above Rouvière's sulcus",
+     "detail": "The hook touched the common bile duct at 9:41 while clearing the triangle. Stay on the gallbladder side and lift tissue away before applying energy.",
+     "tag": "1 contact"},
+    {"title": "Work with both hands",
+     "detail": "The left grasper sat still for 31% of the dissection. Re-grip to keep the triangle open; clearing took 6:52 against a 5:00 reference.",
+     "tag": "Bimanual 3 / 5"}
+  ],
+  "strengths": "Clean clipping: two proximal clips on the duct, no clip on a wrong structure, and a full pause before dividing.",
+  "sources": "Sources: critical view criteria and 6-point score (Strasberg 1995; Sanford and Strasberg 2014) · technique domains (GOALS, Vassiliou 2005) · step order (Tokyo Guidelines 2018) · area weights: program setting."
+}
