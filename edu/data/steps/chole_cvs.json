@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "task_id": "chole_cvs",
+  "about": "Which instrument a learner uses in each step of chole_cvs, for building instrument models and controls. Reference only: nothing here is scored, and it is not a contract. Reviewed against the sources below by an AI agent, not by a clinician. Not for clinical use.",
+  "sources": {
+    "brunt_2020": "Majumder A, Altieri MS, Brunt LM. How do I do it: laparoscopic cholecystectomy. Annals of Laparoscopic and Endoscopic Surgery 2020;5. doi:10.21037/ales.2020.02.06",
+    "wustl_video": "Washington University surgical education, laparoscopic cholecystectomy technique page, https://surgicaleducation.wustl.edu/?p=1676 (no author or date shown)",
+    "statpearls": "Laparoscopic Cholecystectomy. StatPearls, NCBI Bookshelf NBK448145, equipment list",
+    "sages_scp": "SAGES Safe Cholecystectomy Program, strategy 1 (critical view of safety, doublet view), https://www.sages.org/safe-cholecystectomy-program/"
+  },
+  "steps": [
+    {"step": "retract_gallbladder", "tools": ["grasper_L"],
+     "basis": "A grasper lifts the fundus toward the head and a second grasper pulls the infundibulum to the side and down.",
+     "source": ["brunt_2020", "wustl_video"],
+     "note": "The fundus grasper is usually held by an assistant. The simulator gives the learner one retracting grasper."},
+    {"step": "clear_triangle", "tools": ["hook", "grasper_L"],
+     "basis": "Blunt dissection and monopolar cautery clear the hepatocystic triangle while the grasper holds the retraction. The dissecting port carries an L-hook cautery, dissecting scissors or Maryland forceps.",
+     "source": ["brunt_2020", "wustl_video"],
+     "note": "brunt_2020 names no single dissecting instrument. The hook is one of the three wustl_video lists."},
+    {"step": "expose_cystic_plate", "tools": ["hook", "grasper_L"],
+     "basis": "Same dissection, continued until the lower third of the gallbladder is off the cystic plate.",
+     "source": ["brunt_2020", "wustl_video", "sages_scp"], "note": null},
+    {"step": "critical_view", "tools": ["grasper_L"],
+     "basis": "A check, not a cut: the three criteria are confirmed from the front and from behind by moving the infundibulum.",
+     "source": ["sages_scp"], "note": null},
+    {"step": "clip_duct", "tools": ["clip_applier"],
+     "basis": "Clips are placed on the cystic duct before it is divided.",
+     "source": ["brunt_2020", "statpearls"], "note": null},
+    {"step": "clip_artery", "tools": ["clip_applier"],
+     "basis": "Clips are placed on the cystic artery with a clip applier.",
+     "source": ["brunt_2020", "statpearls"], "note": null},
+    {"step": "divide_duct", "tools": ["scissors"],
+     "basis": "The duct is divided between clips.",
+     "source": ["brunt_2020"],
+     "note": "brunt_2020 uses hook scissors on the duct for the cholangiogram cut but does not name the instrument for the final division. Scissors here is an assumption carried over from the artery."},
+    {"step": "divide_artery", "tools": ["scissors"],
+     "basis": "The artery is divided with hook scissors.",
+     "source": ["brunt_2020"], "note": null}
+  ]
+}
