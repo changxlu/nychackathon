@@ -20,7 +20,7 @@ namespace SurgSim
     /// Holding tissue is decided by the scene (GallbladderRetraction calls HoldStructure); the
     /// grasper only remembers it and lets go when the jaw opens. A jaw CLOSING on a structure the
     /// manifest marks critical writes critical_contact:&lt;id&gt;, once per continuous contact
-    /// (CriticalContactLatch). A passive touch writes nothing. With no case loaded nothing matches
+    /// (CriticalContactLatch); with several critical structures in the probe, only the nearest. A passive touch writes nothing. With no case loaded nothing matches
     /// and none of this costs more than one overlap query per jaw closure.
     ///
     /// Visual. The primitives, or owner A's model through IToolModelHost (ToolModelLoader). Only
@@ -236,13 +236,14 @@ namespace SurgSim
         }
 
         // Design section 4: a jaw closing on a critical structure is a critical contact. Runs once per
-        // closure, right after TryGrab (which synced the physics transforms).
+        // closure, right after TryGrab (which synced the physics transforms). When the probe holds
+        // more than one critical structure (duct and artery close together), only the nearest one
+        // counts as bitten, so one closure writes at most one critical_contact line.
         void Bite()
         {
             ContactProbe.Nearest(transform.position, ContactRadius, _under);
-            float now = Time.unscaledTime;
-            for (int i = 0; i < _under.Count; i++)
-                if (_under[i] != null && _under[i].Critical) _bite.Touch(_under[i], _toolId, now);
+            AnatomyStructure bitten = ContactProbe.NearestCritical(transform.position, ContactRadius, _under);
+            if (bitten != null) _bite.Touch(bitten, _toolId, Time.unscaledTime);
             _under.Clear();
         }
 

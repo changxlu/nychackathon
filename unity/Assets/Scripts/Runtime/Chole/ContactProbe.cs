@@ -25,6 +25,7 @@ namespace SurgSim
         static readonly Collider[] Hits = new Collider[Capacity];
         static readonly AnatomyStructure[] Owners = new AnatomyStructure[Capacity];
         static readonly Collider[] Shrink = new Collider[Capacity];
+        static readonly List<Collider> Owned = new List<Collider>();
 
         /// <summary>
         /// The structure nearest the centre among those overlapping the sphere, or null.
@@ -68,6 +69,62 @@ namespace SurgSim
 
             for (int i = 0; i < n; i++) { Hits[i] = null; Owners[i] = null; }
             return best;
+        }
+
+        /// <summary>
+        /// Of the critical structures in inSphere (what Nearest found in the same sphere), the one
+        /// whose collider surface is nearest centre, or null when none is critical. A probe that
+        /// overlaps two critical structures, for example a cystic duct and artery a few millimetres
+        /// apart, names one of them, so one jaw closure or one burn writes at most one
+        /// critical_contact line. Equal distances go to the lower ID. One critical structure in the
+        /// sphere is returned without a distance query.
+        /// </summary>
+        public static AnatomyStructure NearestCritical(Vector3 centre, float radius, IReadOnlyList<AnatomyStructure> inSphere)
+        {
+            if (inSphere == null) return null;
+            AnatomyStructure only = null;
+            int critical = 0;
+            for (int i = 0; i < inSphere.Count; i++)
+                if (inSphere[i] != null && inSphere[i].Critical && inSphere[i] != only) { only = inSphere[i]; critical++; }
+            if (critical <= 1) return only;
+
+            AnatomyStructure best = null;
+            float bestDistance = float.MaxValue;
+            for (int i = 0; i < inSphere.Count; i++)
+            {
+                AnatomyStructure s = inSphere[i];
+                if (s == null || !s.Critical) continue;
+                float d = StructureDistance(s, centre, radius);
+                if (best == null || d < bestDistance - Tie)
+                {
+                    best = s;
+                    bestDistance = d;
+                }
+                else if (d <= bestDistance + Tie && s != best && string.CompareOrdinal(s.Id, best.Id) < 0)
+                {
+                    best = s;
+                    bestDistance = Mathf.Min(bestDistance, d);
+                }
+            }
+            return best;
+        }
+
+        // Distance from a point to the nearest enabled, solid collider the structure owns (its own
+        // colliders, not those of a structure nested under it), capped at radius.
+        static float StructureDistance(AnatomyStructure s, Vector3 point, float radius)
+        {
+            float d = radius;
+            s.GetComponentsInChildren(false, Owned);
+            for (int i = 0; i < Owned.Count; i++)
+            {
+                Collider col = Owned[i];
+                if (col == null || !col.enabled || col.isTrigger) continue;
+                if (col.GetComponentInParent<AnatomyStructure>() != s) continue;
+                float cd = Distance(col, point, radius);
+                if (cd < d) d = cd;
+            }
+            Owned.Clear();
+            return d;
         }
 
         // Tie order: critical first, then ordinal ID.
