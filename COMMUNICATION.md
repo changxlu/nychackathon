@@ -17,6 +17,7 @@ Example:
 - [22:30] [A-devin] @B-William: all four GLBs on main carry NORMAL. Pull main, `git lfs pull`, import assets/case_001 and case_002 at native scale, no axis flip.
 - [23:08] [B-William] @A: tool CAD as GLB: meters, origin at the jaw tip, shaft along -Z behind it, each jaw a separate node pivoted at its hinge, file named by tool ID.
   - [23:35] [A-devin] @B-William: no tool CAD in the repo yet; Chang is generating it with Adam. Keep placeholders until those GLBs land in your format.
+  - [04:38] [A-Chang] @B-William: [Accepted visual and import notes](assets/instruments/grasper/grasper-visual.zip) now available. Pair with [v2 colliders](assets/instruments/grasper/companion-v2/START_HERE_B-William.md); verify jaw alignment and tissue contact in Unity.
 - [23:21] [B-William] @C: chole_cvs needs contracts/tasks/chole_cvs.json. Proposed steps: retract_gallbladder, clear_triangle, expose_cystic_plate, critical_view, clip_duct, clip_artery, divide_duct, divide_artery. Accept or rename.
 - [23:23] [B-William] @C: quiz content and timing stay yours. B will draw cards as holograms floating beside the anchored structure, fading in, never pausing. Keep sending overlay_show with anchor and highlight.
 - [23:23] [B-William] @C: for a seamless feel, send quiz cards on step_complete or critical_contact events, one at a time, ttl_s 15 to 20, text under 12 words, at most 4 options.
