@@ -1,0 +1,247 @@
+{
+  "full_sha256": "cb07db253de5092560ab8da08990a166f0a64d0ca382c1f09224e939a725f6c1",
+  "lod_sha256": "c73c1f54d28f44d52c1797bbc3f5875ed60cd9b6ba3fe9d35f566085bd2efcb7",
+  "case_results": {
+    "case_001/cystic_duct": {
+      "closed_named_markers": {
+        "left": {
+          "closed_case_mm": [
+            -20.214688599007573,
+            11.686061210928301,
+            25.24615315560493
+          ],
+          "strictly_inside_intended_closed_mesh": true,
+          "distance_to_nearest_target_boundary_mm": 1.7331868585915555
+        },
+        "right": {
+          "closed_case_mm": [
+            -20.138674974811053,
+            11.214361554673928,
+            25.525001247168063
+          ],
+          "strictly_inside_intended_closed_mesh": true,
+          "distance_to_nearest_target_boundary_mm": 1.6029790222536882
+        }
+      },
+      "lod_non_targets": {
+        "cystic_artery": {
+          "open_clearance_mm": 1.830097523902853,
+          "half_clearance_mm": 5.75223008247438,
+          "closed_clearance_mm": 9.349780960836329,
+          "sampled_minimum_clearance_mm": 1.830097523902853,
+          "sampled_worst_each_deg": 22,
+          "sampled_worst_node": "scissors_jaw_right",
+          "continuous_static_fixed_root_lower_bound_mm": 1.6273259656108134
+        },
+        "gallbladder": {
+          "open_clearance_mm": 1.7556016355116921,
+          "half_clearance_mm": 1.9087271037629898,
+          "closed_clearance_mm": 2.1503555964597076,
+          "sampled_minimum_clearance_mm": 1.7556016355116921,
+          "sampled_worst_each_deg": 22,
+          "sampled_worst_node": "scissors_jaw_right",
+          "continuous_static_fixed_root_lower_bound_mm": 1.5528300772196526
+        }
+      },
+      "default_gameplay_probe_center_case_mm": [
+        -18.116735951934373,
+        14.206384471212516,
+        30.194645416182595
+      ],
+      "probe_to_marked_left_cut_closed_mm": 5.936413925821562,
+      "default_gameplay_probe_vs_capsules": {
+        "cystic_duct": {
+          "offline_8_capsule_radius_mm": 1.986487050120634,
+          "probe_sphere_to_capsules_signed_gap_mm": 1.0272306396119948,
+          "analytic_overlap_at_fixture_root": false
+        },
+        "cystic_artery": {
+          "offline_8_capsule_radius_mm": 1.2419137616591465,
+          "probe_sphere_to_capsules_signed_gap_mm": 8.531792488827133,
+          "analytic_overlap_at_fixture_root": false
+        }
+      }
+    },
+    "case_001/cystic_artery": {
+      "closed_named_markers": {
+        "left": {
+          "closed_case_mm": [
+            -11.655509736207193,
+            21.020827779340166,
+            21.190799146701522
+          ],
+          "strictly_inside_intended_closed_mesh": true,
+          "distance_to_nearest_target_boundary_mm": 1.110195989793356
+        },
+        "right": {
+          "closed_case_mm": [
+            -11.754775520276397,
+            20.492599648702495,
+            21.32178098154344
+          ],
+          "strictly_inside_intended_closed_mesh": true,
+          "distance_to_nearest_target_boundary_mm": 0.8103769588660984
+        }
+      },
+      "lod_non_targets": {
+        "cystic_duct": {
+          "open_clearance_mm": 4.364618286819571,
+          "half_clearance_mm": 6.85089505846697,
+          "closed_clearance_mm": 8.888050472425872,
+          "sampled_minimum_clearance_mm": 4.364618286819571,
+          "sampled_worst_each_deg": 22,
+          "sampled_worst_node": "scissors_jaw_left",
+          "continuous_static_fixed_root_lower_bound_mm": 4.161384438558767
+        },
+        "gallbladder": {
+          "open_clearance_mm": 0.1619736229590908,
+          "half_clearance_mm": 0.1619736229590908,
+          "closed_clearance_mm": 0.1619736229590908,
+          "sampled_minimum_clearance_mm": 0.1619736229590908,
+          "sampled_worst_each_deg": 0,
+          "sampled_worst_node": "scissors_shaft",
+          "continuous_static_fixed_root_lower_bound_mm": 0.16196362295909078
+        }
+      },
+      "default_gameplay_probe_center_case_mm": [
+        -10.565227581686344,
+        21.592395115829348,
+        26.998174276833936
+      ],
+      "probe_to_marked_left_cut_closed_mm": 5.936413925821584,
+      "default_gameplay_probe_vs_capsules": {
+        "cystic_duct": {
+          "offline_8_capsule_radius_mm": 1.986487050120634,
+          "probe_sphere_to_capsules_signed_gap_mm": 8.628819944498444,
+          "analytic_overlap_at_fixture_root": false
+        },
+        "cystic_artery": {
+          "offline_8_capsule_radius_mm": 1.2419137616591465,
+          "probe_sphere_to_capsules_signed_gap_mm": 1.6991210750125205,
+          "analytic_overlap_at_fixture_root": false
+        }
+      }
+    },
+    "case_004/cystic_duct": {
+      "closed_named_markers": {
+        "left": {
+          "closed_case_mm": [
+            -4.300998778497529,
+            40.55576406666928,
+            14.210779534727124
+          ],
+          "strictly_inside_intended_closed_mesh": true,
+          "distance_to_nearest_target_boundary_mm": 1.8507116155066665
+        },
+        "right": {
+          "closed_case_mm": [
+            -4.353519504061829,
+            40.02044052931031,
+            14.340028049914224
+          ],
+          "strictly_inside_intended_closed_mesh": true,
+          "distance_to_nearest_target_boundary_mm": 1.518024103018883
+        }
+      },
+      "lod_non_targets": {
+        "cystic_artery": {
+          "open_clearance_mm": 3.4231983499462855,
+          "half_clearance_mm": 4.680434182317096,
+          "closed_clearance_mm": 6.207360506118902,
+          "sampled_minimum_clearance_mm": 3.4231983499462855,
+          "sampled_worst_each_deg": 22,
+          "sampled_worst_node": "scissors_jaw_right",
+          "continuous_static_fixed_root_lower_bound_mm": 3.220426791654246
+        },
+        "gallbladder": {
+          "open_clearance_mm": 0.3860865153647249,
+          "half_clearance_mm": 1.4046891081692172,
+          "closed_clearance_mm": 1.7154107979140532,
+          "sampled_minimum_clearance_mm": 0.3860865153647249,
+          "sampled_worst_each_deg": 22,
+          "sampled_worst_node": "scissors_jaw_left",
+          "continuous_static_fixed_root_lower_bound_mm": 0.18285266710392087
+        }
+      },
+      "default_gameplay_probe_center_case_mm": [
+        -3.6933497406794586,
+        41.25704519635116,
+        20.074223720756265
+      ],
+      "probe_to_marked_left_cut_closed_mm": 5.936413925821553,
+      "default_gameplay_probe_vs_capsules": {
+        "cystic_duct": {
+          "offline_8_capsule_radius_mm": 1.9701904832060693,
+          "probe_sphere_to_capsules_signed_gap_mm": 1.1775781418146734,
+          "analytic_overlap_at_fixture_root": false
+        },
+        "cystic_artery": {
+          "offline_8_capsule_radius_mm": 1.2214062035698021,
+          "probe_sphere_to_capsules_signed_gap_mm": 9.165796997047556,
+          "analytic_overlap_at_fixture_root": false
+        }
+      }
+    },
+    "case_004/cystic_artery": {
+      "closed_named_markers": {
+        "left": {
+          "closed_case_mm": [
+            6.98163252293017,
+            40.26838944896082,
+            9.397371957543442
+          ],
+          "strictly_inside_intended_closed_mesh": true,
+          "distance_to_nearest_target_boundary_mm": 1.1222862100386322
+        },
+        "right": {
+          "closed_case_mm": [
+            6.737025984820548,
+            39.91461829994779,
+            9.745292222234127
+          ],
+          "strictly_inside_intended_closed_mesh": true,
+          "distance_to_nearest_target_boundary_mm": 0.7533400456834078
+        }
+      },
+      "lod_non_targets": {
+        "cystic_duct": {
+          "open_clearance_mm": 2.067230768569497,
+          "half_clearance_mm": 4.130383531281221,
+          "closed_clearance_mm": 5.902301104119493,
+          "sampled_minimum_clearance_mm": 2.067230768569497,
+          "sampled_worst_each_deg": 22,
+          "sampled_worst_node": "scissors_jaw_left",
+          "continuous_static_fixed_root_lower_bound_mm": 1.8639969203086928
+        },
+        "gallbladder": {
+          "open_clearance_mm": 0.41304151725905525,
+          "half_clearance_mm": 0.41304151725905525,
+          "closed_clearance_mm": 0.41304151725905525,
+          "sampled_minimum_clearance_mm": 0.41304151725905525,
+          "sampled_worst_each_deg": 0,
+          "sampled_worst_node": "scissors_clevis",
+          "continuous_static_fixed_root_lower_bound_mm": 0.41303151725905524
+        }
+      },
+      "default_gameplay_probe_center_case_mm": [
+        9.643346720121457,
+        42.2701353303118,
+        14.311565813879724
+      ],
+      "probe_to_marked_left_cut_closed_mm": 5.936413925821594,
+      "default_gameplay_probe_vs_capsules": {
+        "cystic_duct": {
+          "offline_8_capsule_radius_mm": 1.9701904832060693,
+          "probe_sphere_to_capsules_signed_gap_mm": 7.737819662080714,
+          "analytic_overlap_at_fixture_root": false
+        },
+        "cystic_artery": {
+          "offline_8_capsule_radius_mm": 1.2214062035698021,
+          "probe_sphere_to_capsules_signed_gap_mm": 1.6979288509777284,
+          "analytic_overlap_at_fixture_root": false
+        }
+      }
+    }
+  },
+  "scope": "Same exact root transforms, static shapes; LOD contact lines and moving ends identical. Default probe model is separate from active geometry: Scissors.cs ProbeCenter=\u22120.4\u00d712mm Z from the fixed loader tip; 3mm sphere, trigger on closing input, not mesh line. Analytic sphere vs original 8 radius-constant capsules, excluding contacts with other organs/filters/offset/animation. Not PhysX or an event prediction."
+}

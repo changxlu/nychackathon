@@ -1,0 +1,1998 @@
+{
+  "engine": "unmodified ToolSpec/ToolModelLoader/ToolModel/ToolModelProxySet/ToolModelHull/ToolModelProxies; offline test shim; no Unity/glTFast/PhysX execution",
+  "extent_tip_severity_tests": "PASS",
+  "discovery_edge_cases": "PASS",
+  "triangle_warning_boundaries": "30000 no warning / 30001 accepted + warning",
+  "actual_scissors_counterexamples": "cutting point as mount rejected at rest; physical tip passes at rest but drifts 8.887 mm fully open",
+  "stock_reports": [
+    {
+      "id": "clip_applier",
+      "full_visible_triangles": 5586,
+      "stock_meshfilter_triangles": 5434,
+      "stock_bounds_size_m": [
+        0.01403085,
+        0.08277441,
+        0.41751084
+      ],
+      "stock_signed_beyond_tip_m": -0.0003540516,
+      "tip": "clip_applier_tip_ref_closed",
+      "colliders": 15,
+      "per_active_collider_offset_m": 0.0003,
+      "synthetic_stock_tint_check": true,
+      "capsules": 0,
+      "convex": 15,
+      "opposed_pairs": 16,
+      "max_stock_hull_triangles": 140,
+      "hulls": [
+        {
+          "body": "ca.proxy.shaft_tube.v1",
+          "points": 48,
+          "triangles": 92,
+          "degenerate": 0,
+          "nonmanifold_edges": 0,
+          "stock_volume_m3": 6.131388237425498e-06
+        },
+        {
+          "body": "ca.proxy.housing.v1",
+          "points": 72,
+          "triangles": 140,
+          "degenerate": 0,
+          "nonmanifold_edges": 0,
+          "stock_volume_m3": 1.0812408277975177e-07
+        },
+        {
+          "body": "ca.proxy.fork_stub_neg.v1",
+          "points": 8,
+          "triangles": 12,
+          "degenerate": 0,
+          "nonmanifold_edges": 0,
+          "stock_volume_m3": 1.3182887670382117e-08
+        },
+        {
+          "body": "ca.proxy.pin_cap_neg.v1",
+          "points": 24,
+          "triangles": 44,
+          "degenerate": 0,
+          "nonmanifold_edges": 0,
+          "stock_volume_m3": 7.841460105661078e-10
+        },
+        {
+          "body": "ca.proxy.fork_stub_pos.v1",
+          "points": 8,
+          "triangles": 12,
+          "degenerate": 0,
+          "nonmanifold_edges": 0,
+          "stock_volume_m3": 1.3182887670382117e-08
+        },
+        {
+          "body": "ca.proxy.pin_cap_pos.v1",
+          "points": 24,
+          "triangles": 44,
+          "degenerate": 0,
+          "nonmanifold_edges": 0,
+          "stock_volume_m3": 7.841460105661078e-10
+        },
+        {
+          "body": "ca.proxy.handle_body.v1",
+          "points": 16,
+          "triangles": 28,
+          "degenerate": 0,
+          "nonmanifold_edges": 0,
+          "stock_volume_m3": 4.298670224519204e-06
+        },
+        {
+          "body": "ca.proxy.left_backing.v1",
+          "points": 14,
+          "triangles": 24,
+          "degenerate": 0,
+          "nonmanifold_edges": 0,
+          "stock_volume_m3": 1.1799548227386934e-08
+        },
+        {
+          "body": "ca.proxy.left_guide_tang_side.v1",
+          "points": 14,
+          "triangles": 24,
+          "degenerate": 0,
+          "nonmanifold_edges": 0,
+          "stock_volume_m3": 7.634106897561981e-09
+        },
+        {
+          "body": "ca.proxy.left_guide_free_side.v1",
+          "points": 14,
+          "triangles": 24,
+          "degenerate": 0,
+          "nonmanifold_edges": 0,
+          "stock_volume_m3": 7.634106897561981e-09
+        },
+        {
+          "body": "ca.proxy.left_tang_stub.v1",
+          "points": 8,
+          "triangles": 12,
+          "degenerate": 0,
+          "nonmanifold_edges": 0,
+          "stock_volume_m3": 7.2481501541451126e-09
+        },
+        {
+          "body": "ca.proxy.right_backing.v1",
+          "points": 14,
+          "triangles": 24,
+          "degenerate": 0,
+          "nonmanifold_edges": 0,
+          "stock_volume_m3": 1.1799548782498453e-08
+        },
+        {
+          "body": "ca.proxy.right_guide_tang_side.v1",
+          "points": 14,
+          "triangles": 24,
+          "degenerate": 0,
+          "nonmanifold_edges": 0,
+          "stock_volume_m3": 7.63410702246207e-09
+        },
+        {
+          "body": "ca.proxy.right_guide_free_side.v1",
+          "points": 14,
+          "triangles": 24,
+          "degenerate": 0,
+          "nonmanifold_edges": 0,
+          "stock_volume_m3": 7.63410702246207e-09
+        },
+        {
+          "body": "ca.proxy.right_tang_stub.v1",
+          "points": 8,
+          "triangles": 12,
+          "degenerate": 0,
+          "nonmanifold_edges": 0,
+          "stock_volume_m3": 7.24815004312281e-09
+        }
+      ],
+      "poses": [
+        {
+          "jaw": 0,
+          "angles": [
+            7.5,
+            -7.5
+          ],
+          "tipTool": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "jaw": 0.5,
+          "angles": [
+            3.75,
+            -3.75
+          ],
+          "tipTool": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "jaw": 1,
+          "angles": [
+            0,
+            0
+          ],
+          "tipTool": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "jaw": 0,
+          "angles": [
+            7.5,
+            -7.5
+          ],
+          "tipTool": [
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "grasper_L",
+      "full_visible_triangles": 9008,
+      "stock_meshfilter_triangles": 9008,
+      "stock_bounds_size_m": [
+        0.017187191,
+        0.07795973,
+        0.4460733
+      ],
+      "stock_signed_beyond_tip_m": 2.9802322e-08,
+      "tip": "tip_ref_closed",
+      "colliders": 11,
+      "per_active_collider_offset_m": 0.0003,
+      "synthetic_stock_tint_check": true,
+      "capsules": 1,
+      "convex": 10,
+      "opposed_pairs": 25,
+      "max_stock_hull_triangles": 76,
+      "hulls": [
+        {
+          "body": "px_left_rail_xpos",
+          "points": 20,
+          "triangles": 36,
+          "degenerate": 0,
+          "nonmanifold_edges": 0,
+          "stock_volume_m3": 1.825630990825999e-08
+        },
+        {
+          "body": "px_left_rail_xneg",
+          "points": 20,
+          "triangles": 36,
+          "degenerate": 0,
+          "nonmanifold_edges": 0,
+          "stock_volume_m3": 1.8256310037786015e-08
+        },
+        {
+          "body": "px_left_heel",
+          "points": 40,
+          "triangles": 76,
+          "degenerate": 0,
+          "nonmanifold_edges": 0,
+          "stock_volume_m3": 1.1327456618526193e-08
+        },
+        {
+          "body": "px_left_nose",
+          "points": 36,
+          "triangles": 68,
+          "degenerate": 0,
+          "nonmanifold_edges": 0,
+          "stock_volume_m3": 5.039203666036083e-09
+        },
+        {
+          "body": "px_left_neck",
+          "points": 12,
+          "triangles": 20,
+          "degenerate": 0,
+          "nonmanifold_edges": 0,
+          "stock_volume_m3": 1.3059498575144584e-09
+        },
+        {
+          "body": "px_right_rail_xneg",
+          "points": 20,
+          "triangles": 36,
+          "degenerate": 0,
+          "nonmanifold_edges": 0,
+          "stock_volume_m3": 1.8256310426364077e-08
+        },
+        {
+          "body": "px_right_rail_xpos",
+          "points": 20,
+          "triangles": 36,
+          "degenerate": 0,
+          "nonmanifold_edges": 0,
+          "stock_volume_m3": 1.8256312665313836e-08
+        },
+        {
+          "body": "px_right_heel",
+          "points": 40,
+          "triangles": 76,
+          "degenerate": 0,
+          "nonmanifold_edges": 0,
+          "stock_volume_m3": 1.132745550367723e-08
+        },
+        {
+          "body": "px_right_nose",
+          "points": 36,
+          "triangles": 68,
+          "degenerate": 0,
+          "nonmanifold_edges": 0,
+          "stock_volume_m3": 5.039201452528928e-09
+        },
+        {
+          "body": "px_right_neck",
+          "points": 12,
+          "triangles": 20,
+          "degenerate": 0,
+          "nonmanifold_edges": 0,
+          "stock_volume_m3": 1.3059499644890726e-09
+        }
+      ],
+      "poses": [
+        {
+          "jaw": 0,
+          "angles": [
+            0,
+            0
+          ],
+          "tipTool": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "jaw": 0.5,
+          "angles": [
+            12.5,
+            -12.5
+          ],
+          "tipTool": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "jaw": 1,
+          "angles": [
+            25,
+            -25
+          ],
+          "tipTool": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "jaw": 0,
+          "angles": [
+            0,
+            0
+          ],
+          "tipTool": [
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "grasper_R",
+      "full_visible_triangles": 9008,
+      "stock_meshfilter_triangles": 9008,
+      "stock_bounds_size_m": [
+        0.017187191,
+        0.07795973,
+        0.4460733
+      ],
+      "stock_signed_beyond_tip_m": 2.9802322e-08,
+      "tip": "tip_ref_closed",
+      "colliders": 11,
+      "per_active_collider_offset_m": 0.0003,
+      "synthetic_stock_tint_check": true,
+      "capsules": 1,
+      "convex": 10,
+      "opposed_pairs": 25,
+      "max_stock_hull_triangles": 76,
+      "hulls": [
+        {
+          "body": "px_left_rail_xpos",
+          "points": 20,
+          "triangles": 36,
+          "degenerate": 0,
+          "nonmanifold_edges": 0,
+          "stock_volume_m3": 1.825630990825999e-08
+        },
+        {
+          "body": "px_left_rail_xneg",
+          "points": 20,
+          "triangles": 36,
+          "degenerate": 0,
+          "nonmanifold_edges": 0,
+          "stock_volume_m3": 1.8256310037786015e-08
+        },
+        {
+          "body": "px_left_heel",
+          "points": 40,
+          "triangles": 76,
+          "degenerate": 0,
+          "nonmanifold_edges": 0,
+          "stock_volume_m3": 1.1327456618526193e-08
+        },
+        {
+          "body": "px_left_nose",
+          "points": 36,
+          "triangles": 68,
+          "degenerate": 0,
+          "nonmanifold_edges": 0,
+          "stock_volume_m3": 5.039203666036083e-09
+        },
+        {
+          "body": "px_left_neck",
+          "points": 12,
+          "triangles": 20,
+          "degenerate": 0,
+          "nonmanifold_edges": 0,
+          "stock_volume_m3": 1.3059498575144584e-09
+        },
+        {
+          "body": "px_right_rail_xneg",
+          "points": 20,
+          "triangles": 36,
+          "degenerate": 0,
+          "nonmanifold_edges": 0,
+          "stock_volume_m3": 1.8256310426364077e-08
+        },
+        {
+          "body": "px_right_rail_xpos",
+          "points": 20,
+          "triangles": 36,
+          "degenerate": 0,
+          "nonmanifold_edges": 0,
+          "stock_volume_m3": 1.8256312665313836e-08
+        },
+        {
+          "body": "px_right_heel",
+          "points": 40,
+          "triangles": 76,
+          "degenerate": 0,
+          "nonmanifold_edges": 0,
+          "stock_volume_m3": 1.132745550367723e-08
+        },
+        {
+          "body": "px_right_nose",
+          "points": 36,
+          "triangles": 68,
+          "degenerate": 0,
+          "nonmanifold_edges": 0,
+          "stock_volume_m3": 5.039201452528928e-09
+        },
+        {
+          "body": "px_right_neck",
+          "points": 12,
+          "triangles": 20,
+          "degenerate": 0,
+          "nonmanifold_edges": 0,
+          "stock_volume_m3": 1.3059499644890726e-09
+        }
+      ],
+      "poses": [
+        {
+          "jaw": 0,
+          "angles": [
+            0,
+            0
+          ],
+          "tipTool": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "jaw": 0.5,
+          "angles": [
+            12.5,
+            -12.5
+          ],
+          "tipTool": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "jaw": 1,
+          "angles": [
+            25,
+            -25
+          ],
+          "tipTool": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "jaw": 0,
+          "angles": [
+            0,
+            0
+          ],
+          "tipTool": [
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hook",
+      "full_visible_triangles": 7968,
+      "stock_meshfilter_triangles": 7968,
+      "stock_bounds_size_m": [
+        0.021875383,
+        0.0232,
+        0.47919998
+      ],
+      "stock_signed_beyond_tip_m": 0,
+      "tip": "hook_active_tip",
+      "colliders": 30,
+      "per_active_collider_offset_m": 0.0003,
+      "synthetic_stock_tint_check": true,
+      "capsules": 0,
+      "convex": 30,
+      "opposed_pairs": 0,
+      "max_stock_hull_triangles": 222,
+      "hulls": [
+        {
+          "body": "px_insulated_shaft",
+          "points": 32,
+          "triangles": 60,
+          "degenerate": 0,
+          "nonmanifold_edges": 0,
+          "stock_volume_m3": 6.228173366669884e-06
+        },
+        {
+          "body": "px_insulator_1",
+          "points": 64,
+          "triangles": 124,
+          "degenerate": 0,
+          "nonmanifold_edges": 0,
+          "stock_volume_m3": 6.132425530343727e-08
+        },
+        {
+          "body": "px_insulator_2",
+          "points": 52,
+          "triangles": 100,
+          "degenerate": 0,
+          "nonmanifold_edges": 0,
+          "stock_volume_m3": 6.223326520782281e-08
+        },
+        {
+          "body": "px_insulator_3",
+          "points": 64,
+          "triangles": 124,
+          "degenerate": 0,
+          "nonmanifold_edges": 0,
+          "stock_volume_m3": 5.557739167031771e-09
+        },
+        {
+          "body": "px_electrode_stem",
+          "points": 32,
+          "triangles": 60,
+          "degenerate": 0,
+          "nonmanifold_edges": 0,
+          "stock_volume_m3": 7.130922926220272e-09
+        },
+        {
+          "body": "px_electrode_heel_a_x00",
+          "points": 16,
+          "triangles": 28,
+          "degenerate": 0,
+          "nonmanifold_edges": 0,
+          "stock_volume_m3": 7.551521329548121e-12
+        },
+        {
+          "body": "px_electrode_heel_a_x01",
+          "points": 18,
+          "triangles": 32,
+          "degenerate": 0,
+          "nonmanifold_edges": 0,
+          "stock_volume_m3": 5.599888087959308e-11
+        },
+        {
+          "body": "px_electrode_heel_a_x02",
+          "points": 18,
+          "triangles": 32,
+          "degenerate": 0,
+          "nonmanifold_edges": 0,
+          "stock_volume_m3": 1.2342233774350253e-10
+        },
+        {
+          "body": "px_electrode_heel_a_x03",
+          "points": 18,
+          "triangles": 32,
+          "degenerate": 0,
+          "nonmanifold_edges": 0,
+          "stock_volume_m3": 1.7091962683143025e-10
+        },
+        {
+          "body": "px_electrode_heel_a_x04",
+          "points": 18,
+          "triangles": 32,
+          "degenerate": 0,
+          "nonmanifold_edges": 0,
+          "stock_volume_m3": 1.7091961815781284e-10
+        },
+        {
+          "body": "px_electrode_heel_a_x05",
+          "points": 18,
+          "triangles": 32,
+          "degenerate": 0,
+          "nonmanifold_edges": 0,
+          "stock_volume_m3": 1.2342227673906028e-10
+        },
+        {
+          "body": "px_electrode_heel_a_x06",
+          "points": 18,
+          "triangles": 32,
+          "degenerate": 0,
+          "nonmanifold_edges": 0,
+          "stock_volume_m3": 5.599881004505109e-11
+        },
+        {
+          "body": "px_electrode_heel_a_x07",
+          "points": 16,
+          "triangles": 28,
+          "degenerate": 0,
+          "nonmanifold_edges": 0,
+          "stock_volume_m3": 7.551674563455163e-12
+        },
+        {
+          "body": "px_electrode_heel_b_x00",
+          "points": 16,
+          "triangles": 28,
+          "degenerate": 0,
+          "nonmanifold_edges": 0,
+          "stock_volume_m3": 7.551625991197864e-12
+        },
+        {
+          "body": "px_electrode_heel_b_x01",
+          "points": 18,
+          "triangles": 32,
+          "degenerate": 0,
+          "nonmanifold_edges": 0,
+          "stock_volume_m3": 5.599873111513292e-11
+        },
+        {
+          "body": "px_electrode_heel_b_x02",
+          "points": 18,
+          "triangles": 32,
+          "degenerate": 0,
+          "nonmanifold_edges": 0,
+          "stock_volume_m3": 1.2342227702818082e-10
+        },
+        {
+          "body": "px_electrode_heel_b_x03",
+          "points": 18,
+          "triangles": 32,
+          "degenerate": 0,
+          "nonmanifold_edges": 0,
+          "stock_volume_m3": 1.709194614544588e-10
+        },
+        {
+          "body": "px_electrode_heel_b_x04",
+          "points": 18,
+          "triangles": 32,
+          "degenerate": 0,
+          "nonmanifold_edges": 0,
+          "stock_volume_m3": 1.7091947070631736e-10
+        },
+        {
+          "body": "px_electrode_heel_b_x05",
+          "points": 18,
+          "triangles": 32,
+          "degenerate": 0,
+          "nonmanifold_edges": 0,
+          "stock_volume_m3": 1.234222978448626e-10
+        },
+        {
+          "body": "px_electrode_heel_b_x06",
+          "points": 18,
+          "triangles": 32,
+          "degenerate": 0,
+          "nonmanifold_edges": 0,
+          "stock_volume_m3": 5.599880050407205e-11
+        },
+        {
+          "body": "px_electrode_heel_b_x07",
+          "points": 16,
+          "triangles": 28,
+          "degenerate": 0,
+          "nonmanifold_edges": 0,
+          "stock_volume_m3": 7.551524220753931e-12
+        },
+        {
+          "body": "px_electrode_heel_c_x00",
+          "points": 16,
+          "triangles": 28,
+          "degenerate": 0,
+          "nonmanifold_edges": 0,
+          "stock_volume_m3": 7.551425919756954e-12
+        },
+        {
+          "body": "px_electrode_heel_c_x01",
+          "points": 18,
+          "triangles": 32,
+          "degenerate": 0,
+          "nonmanifold_edges": 0,
+          "stock_volume_m3": 5.5999034113500094e-11
+        },
+        {
+          "body": "px_electrode_heel_c_x02",
+          "points": 18,
+          "triangles": 32,
+          "degenerate": 0,
+          "nonmanifold_edges": 0,
+          "stock_volume_m3": 1.2342222845592352e-10
+        },
+        {
+          "body": "px_electrode_heel_c_x03",
+          "points": 18,
+          "triangles": 32,
+          "degenerate": 0,
+          "nonmanifold_edges": 0,
+          "stock_volume_m3": 1.7091954934711495e-10
+        },
+        {
+          "body": "px_electrode_heel_c_x04",
+          "points": 18,
+          "triangles": 32,
+          "degenerate": 0,
+          "nonmanifold_edges": 0,
+          "stock_volume_m3": 1.7091952159153934e-10
+        },
+        {
+          "body": "px_electrode_heel_c_x05",
+          "points": 18,
+          "triangles": 32,
+          "degenerate": 0,
+          "nonmanifold_edges": 0,
+          "stock_volume_m3": 1.2342230709672106e-10
+        },
+        {
+          "body": "px_electrode_heel_c_x06",
+          "points": 18,
+          "triangles": 32,
+          "degenerate": 0,
+          "nonmanifold_edges": 0,
+          "stock_volume_m3": 5.599914050987329e-11
+        },
+        {
+          "body": "px_electrode_heel_c_x07",
+          "points": 16,
+          "triangles": 28,
+          "degenerate": 0,
+          "nonmanifold_edges": 0,
+          "stock_volume_m3": 7.551549663364927e-12
+        },
+        {
+          "body": "px_electrode_limb",
+          "points": 113,
+          "triangles": 222,
+          "degenerate": 0,
+          "nonmanifold_edges": 0,
+          "stock_volume_m3": 1.954445179337416e-09
+        }
+      ],
+      "poses": [
+        {
+          "jaw": 0,
+          "angles": [],
+          "tipTool": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "jaw": 0.5,
+          "angles": [],
+          "tipTool": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "jaw": 1,
+          "angles": [],
+          "tipTool": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "jaw": 0,
+          "angles": [],
+          "tipTool": [
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "scissors",
+      "full_visible_triangles": 6276,
+      "stock_meshfilter_triangles": 6276,
+      "stock_bounds_size_m": [
+        0.015529539,
+        0.07273542,
+        0.43803552
+      ],
+      "stock_signed_beyond_tip_m": 2.9802322e-08,
+      "tip": "scissors_closed_tip_ref",
+      "colliders": 140,
+      "per_active_collider_offset_m": 0.0003,
+      "synthetic_stock_tint_check": true,
+      "capsules": 0,
+      "convex": 140,
+      "opposed_pairs": 9,
+      "max_stock_hull_triangles": 116,
+      "hulls": [
+        {
+          "body": "scissors_proxy_distal_shaft",
+          "points": 32,
+          "triangles": 60,
+          "degenerate": 0,
+          "nonmanifold_edges": 0,
+          "stock_volume_m3": 4.209520814886974e-07
+        },
+        {
+          "body": "scissors_proxy_clevis_negative_00",
+          "points": 8,
+          "triangles": 12,
+          "degenerate": 0,
+          "nonmanifold_edges": 0,
+          "stock_volume_m3": 5.718713003144416e-11
+        },
+        {
+          "body": "scissors_proxy_clevis_negative_01",
+          "points": 8,
+          "triangles": 12,
+          "degenerate": 0,
+          "nonmanifold_edges": 0,
+          "stock_volume_m3": 5.7187120201344456e-11
+        },
+        {
+          "body": "scissors_proxy_clevis_negative_02",
+          "points": 8,
+          "triangles": 12,
+          "degenerate": 0,
+          "nonmanifold_edges": 0,
+          "stock_volume_m3": 5.7187125405514884e-11
+        },
+        {
+          "body": "scissors_proxy_clevis_negative_03",
+          "points": 8,
+          "triangles": 12,
+          "degenerate": 0,
+          "nonmanifold_edges": 0,
+          "stock_volume_m3": 5.7187106901797805e-11
+        },
+        {
+          "body": "scissors_proxy_clevis_negative_04",
+          "points": 8,
+          "triangles": 12,
+          "degenerate": 0,
+          "nonmanifold_edges": 0,
+          "stock_volume_m3": 5.7187153739331676e-11
+        },
+        {
+          "body": "scissors_proxy_clevis_negative_05",
+          "points": 8,
+          "triangles": 12,
+          "degenerate": 0,
+          "nonmanifold_edges": 0,
+          "stock_volume_m3": 5.71871600999844e-11
+        },
+        {
+          "body": "scissors_proxy_clevis_negative_06",
+          "points": 8,
+          "triangles": 12,
+          "degenerate": 0,
+          "nonmanifold_edges": 0,
+          "stock_volume_m3": 5.718716530415483e-11
+        },
+        {
+          "body": "scissors_proxy_clevis_negative_07",
+          "points": 8,
+          "triangles": 12,
+          "degenerate": 0,
+          "nonmanifold_edges": 0,
+          "stock_volume_m3": 5.718712020134447e-11
+        },
+        {
+          "body": "scissors_proxy_clevis_negative_08",
+          "points": 8,
+          "triangles": 12,
+          "degenerate": 0,
+          "nonmanifold_edges": 0,
+          "stock_volume_m3": 5.718711152772709e-11
+        },
+        {
+          "body": "scissors_proxy_clevis_negative_09",
+          "points": 8,
+          "triangles": 12,
+          "degenerate": 0,
+          "nonmanifold_edges": 0,
+          "stock_volume_m3": 5.7187105745315485e-11
+        },
+        {
+          "body": "scissors_proxy_clevis_negative_10",
+          "points": 8,
+          "triangles": 12,
+          "degenerate": 0,
+          "nonmanifold_edges": 0,
+          "stock_volume_m3": 5.718710227586854e-11
+        },
+        {
+          "body": "scissors_proxy_clevis_negative_11",
+          "points": 8,
+          "triangles": 12,
+          "degenerate": 0,
+          "nonmanifold_edges": 0,
+          "stock_volume_m3": 5.718717282128991e-11
+        },
+        {
+          "body": "scissors_proxy_clevis_negative_12",
+          "points": 8,
+          "triangles": 12,
+          "degenerate": 0,
+          "nonmanifold_edges": 0,
+          "stock_volume_m3": 5.718713234440879e-11
+        },
+        {
+          "body": "scissors_proxy_clevis_negative_13",
+          "points": 8,
+          "triangles": 12,
+          "degenerate": 0,
+          "nonmanifold_edges": 0,
+          "stock_volume_m3": 5.7187125405514884e-11
+        },
+        {
+          "body": "scissors_proxy_clevis_negative_14",
+          "points": 8,
+          "triangles": 12,
+          "degenerate": 0,
+          "nonmanifold_edges": 0,
+          "stock_volume_m3": 5.718713407913227e-11
+        },
+        {
+          "body": "scissors_proxy_clevis_negative_15",
+          "points": 8,
+          "triangles": 12,
+          "degenerate": 0,
+          "nonmanifold_edges": 0,
+          "stock_volume_m3": 5.7187123092550265e-11
+        },
+        {
+          "body": "scissors_proxy_clevis_negative_16",
+          "points": 8,
+          "triangles": 12,
+          "degenerate": 0,
+          "nonmanifold_edges": 0,
+          "stock_volume_m3": 5.761448494216264e-11
+        },
+        {
+          "body": "scissors_proxy_clevis_negative_17",
+          "points": 8,
+          "triangles": 12,
+          "degenerate": 0,
+          "nonmanifold_edges": 0,
+          "stock_volume_m3": 5.935324396318572e-11
+        },
+        {
+          "body": "scissors_proxy_clevis_negative_18",
+          "points": 8,
+          "triangles": 12,
+          "degenerate": 0,
+          "nonmanifold_edges": 0,
+          "stock_volume_m3": 6.296977060153233e-11
+        },
+        {
+          "body": "scissors_proxy_clevis_negative_19",
+          "points": 8,
+          "triangles": 12,
+          "degenerate": 0,
+          "nonmanifold_edges": 0,
+          "stock_volume_m3": 6.87662895376695e-11
+        },
+        {
+          "body": "scissors_proxy_clevis_negative_20",
+          "points": 8,
+          "triangles": 12,
+          "degenerate": 0,
+          "nonmanifold_edges": 0,
+          "stock_volume_m3": 7.726449861855667e-11
+        },
+        {
+          "body": "scissors_proxy_clevis_negative_21",
+          "points": 8,
+          "triangles": 12,
+          "degenerate": 0,
+          "nonmanifold_edges": 0,
+          "stock_volume_m3": 8.931240700708423e-11
+        },
+        {
+          "body": "scissors_proxy_clevis_negative_22",
+          "points": 8,
+          "triangles": 12,
+          "degenerate": 0,
+          "nonmanifold_edges": 0,
+          "stock_volume_m3": 1.0628290897836864e-10
+        },
+        {
+          "body": "scissors_proxy_clevis_negative_23",
+          "points": 8,
+          "triangles": 12,
+          "degenerate": 0,
+          "nonmanifold_edges": 0,
+          "stock_volume_m3": 1.3045179751240233e-10
+        },
+        {
+          "body": "scissors_proxy_clevis_negative_24",
+          "points": 8,
+          "triangles": 12,
+          "degenerate": 0,
+          "nonmanifold_edges": 0,
+          "stock_volume_m3": 1.6575986648096716e-10
+        },
+        {
+          "body": "scissors_proxy_clevis_negative_25",
+          "points": 8,
+          "triangles": 12,
+          "degenerate": 0,
+          "nonmanifold_edges": 0,
+          "stock_volume_m3": 2.1946538683592645e-10
+        },
+        {
+          "body": "scissors_proxy_clevis_negative_26",
+          "points": 8,
+          "triangles": 12,
+          "degenerate": 0,
+          "nonmanifold_edges": 0,
+          "stock_volume_m3": 3.061174473628636e-10
+        },
+        {
+          "body": "scissors_proxy_clevis_negative_27",
+          "points": 8,
+          "triangles": 12,
+          "degenerate": 0,
+          "nonmanifold_edges": 0,
+          "stock_volume_m3": 4.584811373146517e-10
+        },
+        {
+          "body": "scissors_proxy_clevis_negative_28",
+          "points": 8,
+          "triangles": 12,
+          "degenerate": 0,
+          "nonmanifold_edges": 0,
+          "stock_volume_m3": 7.63960177526298e-10
+        },
+        {
+          "body": "scissors_proxy_clevis_negative_29",
+          "points": 8,
+          "triangles": 12,
+          "degenerate": 0,
+          "nonmanifold_edges": 0,
+          "stock_volume_m3": 1.9187842475199924e-10
+        },
+        {
+          "body": "scissors_proxy_clevis_negative_30",
+          "points": 8,
+          "triangles": 12,
+          "degenerate": 0,
+          "nonmanifold_edges": 0,
+          "stock_volume_m3": 9.269804200860248e-10
+        },
+        {
+          "body": "scissors_proxy_clevis_negative_31",
+          "points": 8,
+          "triangles": 12,
+          "degenerate": 0,
+          "nonmanifold_edges": 0,
+          "stock_volume_m3": 1.0873004510636444e-09
+        },
+        {
+          "body": "scissors_proxy_clevis_negative_32",
+          "points": 8,
+          "triangles": 12,
+          "degenerate": 0,
+          "nonmanifold_edges": 0,
+          "stock_volume_m3": 1.0658100721427921e-09
+        },
+        {
+          "body": "scissors_proxy_clevis_negative_33",
+          "points": 8,
+          "triangles": 12,
+          "degenerate": 0,
+          "nonmanifold_edges": 0,
+          "stock_volume_m3": 1.0658099333649138e-09
+        },
+        {
+          "body": "scissors_proxy_clevis_negative_34",
+          "points": 8,
+          "triangles": 12,
+          "degenerate": 0,
+          "nonmanifold_edges": 0,
+          "stock_volume_m3": 1.0873004811321843e-09
+        },
+        {
+          "body": "scissors_proxy_clevis_negative_35",
+          "points": 8,
+          "triangles": 12,
+          "degenerate": 0,
+          "nonmanifold_edges": 0,
+          "stock_volume_m3": 9.269804380115009e-10
+        },
+        {
+          "body": "scissors_proxy_clevis_negative_36",
+          "points": 8,
+          "triangles": 12,
+          "degenerate": 0,
+          "nonmanifold_edges": 0,
+          "stock_volume_m3": 1.9187836765068486e-10
+        },
+        {
+          "body": "scissors_proxy_clevis_negative_37",
+          "points": 8,
+          "triangles": 12,
+          "degenerate": 0,
+          "nonmanifold_edges": 0,
+          "stock_volume_m3": 7.639601405188641e-10
+        },
+        {
+          "body": "scissors_proxy_clevis_negative_38",
+          "points": 8,
+          "triangles": 12,
+          "degenerate": 0,
+          "nonmanifold_edges": 0,
+          "stock_volume_m3": 4.5848110030721756e-10
+        },
+        {
+          "body": "scissors_proxy_clevis_negative_39",
+          "points": 8,
+          "triangles": 12,
+          "degenerate": 0,
+          "nonmanifold_edges": 0,
+          "stock_volume_m3": 3.061173791304069e-10
+        },
+        {
+          "body": "scissors_proxy_clevis_negative_40",
+          "points": 8,
+          "triangles": 12,
+          "degenerate": 0,
+          "nonmanifold_edges": 0,
+          "stock_volume_m3": 2.1946538914889105e-10
+        },
+        {
+          "body": "scissors_proxy_clevis_negative_41",
+          "points": 8,
+          "triangles": 12,
+          "degenerate": 0,
+          "nonmanifold_edges": 0,
+          "stock_volume_m3": 1.6575981790870975e-10
+        },
+        {
+          "body": "scissors_proxy_clevis_negative_42",
+          "points": 8,
+          "triangles": 12,
+          "degenerate": 0,
+          "nonmanifold_edges": 0,
+          "stock_volume_m3": 1.3045178826054382e-10
+        },
+        {
+          "body": "scissors_proxy_clevis_negative_43",
+          "points": 8,
+          "triangles": 12,
+          "degenerate": 0,
+          "nonmanifold_edges": 0,
+          "stock_volume_m3": 1.0628283669822378e-10
+        },
+        {
+          "body": "scissors_proxy_clevis_negative_44",
+          "points": 8,
+          "triangles": 12,
+          "degenerate": 0,
+          "nonmanifold_edges": 0,
+          "stock_volume_m3": 8.93123110190519e-11
+        },
+        {
+          "body": "scissors_proxy_clevis_negative_45",
+          "points": 8,
+          "triangles": 12,
+          "degenerate": 0,
+          "nonmanifold_edges": 0,
+          "stock_volume_m3": 7.726444715509354e-11
+        },
+        {
+          "body": "scissors_proxy_clevis_negative_46",
+          "points": 8,
+          "triangles": 12,
+          "degenerate": 0,
+          "nonmanifold_edges": 0,
+          "stock_volume_m3": 6.876628433349907e-11
+        },
+        {
+          "body": "scissors_proxy_clevis_negative_47",
+          "points": 8,
+          "triangles": 12,
+          "degenerate": 0,
+          "nonmanifold_edges": 0,
+          "stock_volume_m3": 6.296975672374453e-11
+        },
+        {
+          "body": "scissors_proxy_clevis_negative_48",
+          "points": 8,
+          "triangles": 12,
+          "degenerate": 0,
+          "nonmanifold_edges": 0,
+          "stock_volume_m3": 5.935323702429181e-11
+        },
+        {
+          "body": "scissors_proxy_clevis_negative_49",
+          "points": 8,
+          "triangles": 12,
+          "degenerate": 0,
+          "nonmanifold_edges": 0,
+          "stock_volume_m3": 5.761449245929768e-11
+        },
+        {
+          "body": "scissors_proxy_clevis_negative_50",
+          "points": 8,
+          "triangles": 12,
+          "degenerate": 0,
+          "nonmanifold_edges": 0,
+          "stock_volume_m3": 5.718713350089111e-11
+        },
+        {
+          "body": "scissors_proxy_clevis_negative_51",
+          "points": 8,
+          "triangles": 12,
+          "degenerate": 0,
+          "nonmanifold_edges": 0,
+          "stock_volume_m3": 5.718712540551488e-11
+        },
+        {
+          "body": "scissors_proxy_clevis_negative_52",
+          "points": 8,
+          "triangles": 12,
+          "degenerate": 0,
+          "nonmanifold_edges": 0,
+          "stock_volume_m3": 5.71871265619972e-11
+        },
+        {
+          "body": "scissors_proxy_clevis_negative_53",
+          "points": 8,
+          "triangles": 12,
+          "degenerate": 0,
+          "nonmanifold_edges": 0,
+          "stock_volume_m3": 5.718713928330268e-11
+        },
+        {
+          "body": "scissors_proxy_clevis_negative_54",
+          "points": 8,
+          "triangles": 12,
+          "degenerate": 0,
+          "nonmanifold_edges": 0,
+          "stock_volume_m3": 5.71871265619972e-11
+        },
+        {
+          "body": "scissors_proxy_clevis_negative_55",
+          "points": 8,
+          "triangles": 12,
+          "degenerate": 0,
+          "nonmanifold_edges": 0,
+          "stock_volume_m3": 5.718714275274964e-11
+        },
+        {
+          "body": "scissors_proxy_clevis_negative_56",
+          "points": 8,
+          "triangles": 12,
+          "degenerate": 0,
+          "nonmanifold_edges": 0,
+          "stock_volume_m3": 5.718718438611307e-11
+        },
+        {
+          "body": "scissors_proxy_clevis_negative_57",
+          "points": 8,
+          "triangles": 12,
+          "degenerate": 0,
+          "nonmanifold_edges": 0,
+          "stock_volume_m3": 5.7187154317572826e-11
+        },
+        {
+          "body": "scissors_proxy_clevis_negative_58",
+          "points": 8,
+          "triangles": 12,
+          "degenerate": 0,
+          "nonmanifold_edges": 0,
+          "stock_volume_m3": 5.7187110371244763e-11
+        },
+        {
+          "body": "scissors_proxy_clevis_negative_59",
+          "points": 8,
+          "triangles": 12,
+          "degenerate": 0,
+          "nonmanifold_edges": 0,
+          "stock_volume_m3": 5.7187096493456955e-11
+        },
+        {
+          "body": "scissors_proxy_clevis_negative_60",
+          "points": 8,
+          "triangles": 12,
+          "degenerate": 0,
+          "nonmanifold_edges": 0,
+          "stock_volume_m3": 5.7187095336974655e-11
+        },
+        {
+          "body": "scissors_proxy_clevis_negative_61",
+          "points": 8,
+          "triangles": 12,
+          "degenerate": 0,
+          "nonmanifold_edges": 0,
+          "stock_volume_m3": 5.718714506571429e-11
+        },
+        {
+          "body": "scissors_proxy_clevis_negative_62",
+          "points": 8,
+          "triangles": 12,
+          "degenerate": 0,
+          "nonmanifold_edges": 0,
+          "stock_volume_m3": 5.718714853516122e-11
+        },
+        {
+          "body": "scissors_proxy_clevis_negative_63",
+          "points": 8,
+          "triangles": 12,
+          "degenerate": 0,
+          "nonmanifold_edges": 0,
+          "stock_volume_m3": 5.718712077958562e-11
+        },
+        {
+          "body": "scissors_proxy_clevis_negative_64",
+          "points": 8,
+          "triangles": 12,
+          "degenerate": 0,
+          "nonmanifold_edges": 0,
+          "stock_volume_m3": 5.718713407913228e-11
+        },
+        {
+          "body": "scissors_proxy_clevis_negative_65",
+          "points": 8,
+          "triangles": 12,
+          "degenerate": 0,
+          "nonmanifold_edges": 0,
+          "stock_volume_m3": 5.718712309255022e-11
+        },
+        {
+          "body": "scissors_proxy_clevis_positive_00",
+          "points": 8,
+          "triangles": 12,
+          "degenerate": 0,
+          "nonmanifold_edges": 0,
+          "stock_volume_m3": 5.7187130031444156e-11
+        },
+        {
+          "body": "scissors_proxy_clevis_positive_01",
+          "points": 8,
+          "triangles": 12,
+          "degenerate": 0,
+          "nonmanifold_edges": 0,
+          "stock_volume_m3": 5.71871167318975e-11
+        },
+        {
+          "body": "scissors_proxy_clevis_positive_02",
+          "points": 8,
+          "triangles": 12,
+          "degenerate": 0,
+          "nonmanifold_edges": 0,
+          "stock_volume_m3": 5.718713812682038e-11
+        },
+        {
+          "body": "scissors_proxy_clevis_positive_03",
+          "points": 8,
+          "triangles": 12,
+          "degenerate": 0,
+          "nonmanifold_edges": 0,
+          "stock_volume_m3": 5.7187105745315485e-11
+        },
+        {
+          "body": "scissors_proxy_clevis_positive_04",
+          "points": 8,
+          "triangles": 12,
+          "degenerate": 0,
+          "nonmanifold_edges": 0,
+          "stock_volume_m3": 5.718714390923197e-11
+        },
+        {
+          "body": "scissors_proxy_clevis_positive_05",
+          "points": 8,
+          "triangles": 12,
+          "degenerate": 0,
+          "nonmanifold_edges": 0,
+          "stock_volume_m3": 5.718715778701978e-11
+        },
+        {
+          "body": "scissors_proxy_clevis_positive_06",
+          "points": 8,
+          "triangles": 12,
+          "degenerate": 0,
+          "nonmanifold_edges": 0,
+          "stock_volume_m3": 5.7187163569431356e-11
+        },
+        {
+          "body": "scissors_proxy_clevis_positive_07",
+          "points": 8,
+          "triangles": 12,
+          "degenerate": 0,
+          "nonmanifold_edges": 0,
+          "stock_volume_m3": 5.718713697033806e-11
+        },
+        {
+          "body": "scissors_proxy_clevis_positive_08",
+          "points": 8,
+          "triangles": 12,
+          "degenerate": 0,
+          "nonmanifold_edges": 0,
+          "stock_volume_m3": 5.718708666335726e-11
+        },
+        {
+          "body": "scissors_proxy_clevis_positive_09",
+          "points": 8,
+          "triangles": 12,
+          "degenerate": 0,
+          "nonmanifold_edges": 0,
+          "stock_volume_m3": 5.7187075098534074e-11
+        },
+        {
+          "body": "scissors_proxy_clevis_positive_10",
+          "points": 8,
+          "triangles": 12,
+          "degenerate": 0,
+          "nonmanifold_edges": 0,
+          "stock_volume_m3": 5.718712077958562e-11
+        },
+        {
+          "body": "scissors_proxy_clevis_positive_11",
+          "points": 8,
+          "triangles": 12,
+          "degenerate": 0,
+          "nonmanifold_edges": 0,
+          "stock_volume_m3": 5.718714911340239e-11
+        },
+        {
+          "body": "scissors_proxy_clevis_positive_12",
+          "points": 8,
+          "triangles": 12,
+          "degenerate": 0,
+          "nonmanifold_edges": 0,
+          "stock_volume_m3": 5.7187118466620987e-11
+        },
+        {
+          "body": "scissors_proxy_clevis_positive_13",
+          "points": 8,
+          "triangles": 12,
+          "degenerate": 0,
+          "nonmanifold_edges": 0,
+          "stock_volume_m3": 5.718712771847951e-11
+        },
+        {
+          "body": "scissors_proxy_clevis_positive_14",
+          "points": 8,
+          "triangles": 12,
+          "degenerate": 0,
+          "nonmanifold_edges": 0,
+          "stock_volume_m3": 5.718711904486213e-11
+        },
+        {
+          "body": "scissors_proxy_clevis_positive_15",
+          "points": 8,
+          "triangles": 12,
+          "degenerate": 0,
+          "nonmanifold_edges": 0,
+          "stock_volume_m3": 5.718712077958561e-11
+        },
+        {
+          "body": "scissors_proxy_clevis_positive_16",
+          "points": 8,
+          "triangles": 12,
+          "degenerate": 0,
+          "nonmanifold_edges": 0,
+          "stock_volume_m3": 5.761448320743915e-11
+        },
+        {
+          "body": "scissors_proxy_clevis_positive_17",
+          "points": 8,
+          "triangles": 12,
+          "degenerate": 0,
+          "nonmanifold_edges": 0,
+          "stock_volume_m3": 5.935325205856193e-11
+        },
+        {
+          "body": "scissors_proxy_clevis_positive_18",
+          "points": 8,
+          "triangles": 12,
+          "degenerate": 0,
+          "nonmanifold_edges": 0,
+          "stock_volume_m3": 6.296977407097928e-11
+        },
+        {
+          "body": "scissors_proxy_clevis_positive_19",
+          "points": 8,
+          "triangles": 12,
+          "degenerate": 0,
+          "nonmanifold_edges": 0,
+          "stock_volume_m3": 6.876628375525791e-11
+        },
+        {
+          "body": "scissors_proxy_clevis_positive_20",
+          "points": 8,
+          "triangles": 12,
+          "degenerate": 0,
+          "nonmanifold_edges": 0,
+          "stock_volume_m3": 7.726448300604538e-11
+        },
+        {
+          "body": "scissors_proxy_clevis_positive_21",
+          "points": 8,
+          "triangles": 12,
+          "degenerate": 0,
+          "nonmanifold_edges": 0,
+          "stock_volume_m3": 8.931241915014858e-11
+        },
+        {
+          "body": "scissors_proxy_clevis_positive_22",
+          "points": 8,
+          "triangles": 12,
+          "degenerate": 0,
+          "nonmanifold_edges": 0,
+          "stock_volume_m3": 1.0628287370565796e-10
+        },
+        {
+          "body": "scissors_proxy_clevis_positive_23",
+          "points": 8,
+          "triangles": 12,
+          "degenerate": 0,
+          "nonmanifold_edges": 0,
+          "stock_volume_m3": 1.3045178826054382e-10
+        },
+        {
+          "body": "scissors_proxy_clevis_positive_24",
+          "points": 8,
+          "triangles": 12,
+          "degenerate": 0,
+          "nonmanifold_edges": 0,
+          "stock_volume_m3": 1.6575992314860066e-10
+        },
+        {
+          "body": "scissors_proxy_clevis_positive_25",
+          "points": 8,
+          "triangles": 12,
+          "degenerate": 0,
+          "nonmanifold_edges": 0,
+          "stock_volume_m3": 2.1946545622486546e-10
+        },
+        {
+          "body": "scissors_proxy_clevis_positive_26",
+          "points": 8,
+          "triangles": 12,
+          "degenerate": 0,
+          "nonmanifold_edges": 0,
+          "stock_volume_m3": 3.0611754335089597e-10
+        },
+        {
+          "body": "scissors_proxy_clevis_positive_27",
+          "points": 8,
+          "triangles": 12,
+          "degenerate": 0,
+          "nonmanifold_edges": 0,
+          "stock_volume_m3": 4.5848107255164194e-10
+        },
+        {
+          "body": "scissors_proxy_clevis_positive_28",
+          "points": 8,
+          "triangles": 12,
+          "degenerate": 0,
+          "nonmanifold_edges": 0,
+          "stock_volume_m3": 7.639602422893077e-10
+        },
+        {
+          "body": "scissors_proxy_clevis_positive_29",
+          "points": 8,
+          "triangles": 12,
+          "degenerate": 0,
+          "nonmanifold_edges": 0,
+          "stock_volume_m3": 1.918785722034947e-10
+        },
+        {
+          "body": "scissors_proxy_clevis_positive_30",
+          "points": 8,
+          "triangles": 12,
+          "degenerate": 0,
+          "nonmanifold_edges": 0,
+          "stock_volume_m3": 9.269803645748735e-10
+        },
+        {
+          "body": "scissors_proxy_clevis_positive_31",
+          "points": 8,
+          "triangles": 12,
+          "degenerate": 0,
+          "nonmanifold_edges": 0,
+          "stock_volume_m3": 1.0873005736507697e-09
+        },
+        {
+          "body": "scissors_proxy_clevis_positive_32",
+          "points": 8,
+          "triangles": 12,
+          "degenerate": 0,
+          "nonmanifold_edges": 0,
+          "stock_volume_m3": 1.0658100767687213e-09
+        },
+        {
+          "body": "scissors_proxy_clevis_positive_33",
+          "points": 8,
+          "triangles": 12,
+          "degenerate": 0,
+          "nonmanifold_edges": 0,
+          "stock_volume_m3": 1.0658099715288305e-09
+        },
+        {
+          "body": "scissors_proxy_clevis_positive_34",
+          "points": 8,
+          "triangles": 12,
+          "degenerate": 0,
+          "nonmanifold_edges": 0,
+          "stock_volume_m3": 1.0873006314748856e-09
+        },
+        {
+          "body": "scissors_proxy_clevis_positive_35",
+          "points": 8,
+          "triangles": 12,
+          "degenerate": 0,
+          "nonmanifold_edges": 0,
+          "stock_volume_m3": 9.269805114481278e-10
+        },
+        {
+          "body": "scissors_proxy_clevis_positive_36",
+          "points": 8,
+          "triangles": 12,
+          "degenerate": 0,
+          "nonmanifold_edges": 0,
+          "stock_volume_m3": 1.9187844658060302e-10
+        },
+        {
+          "body": "scissors_proxy_clevis_positive_37",
+          "points": 8,
+          "triangles": 12,
+          "degenerate": 0,
+          "nonmanifold_edges": 0,
+          "stock_volume_m3": 7.639602573235778e-10
+        },
+        {
+          "body": "scissors_proxy_clevis_positive_38",
+          "points": 8,
+          "triangles": 12,
+          "degenerate": 0,
+          "nonmanifold_edges": 0,
+          "stock_volume_m3": 4.5848100200622055e-10
+        },
+        {
+          "body": "scissors_proxy_clevis_positive_39",
+          "points": 8,
+          "triangles": 12,
+          "degenerate": 0,
+          "nonmanifold_edges": 0,
+          "stock_volume_m3": 3.06117492465674e-10
+        },
+        {
+          "body": "scissors_proxy_clevis_positive_40",
+          "points": 8,
+          "triangles": 12,
+          "degenerate": 0,
+          "nonmanifold_edges": 0,
+          "stock_volume_m3": 2.1946540880909044e-10
+        },
+        {
+          "body": "scissors_proxy_clevis_positive_41",
+          "points": 8,
+          "triangles": 12,
+          "degenerate": 0,
+          "nonmanifold_edges": 0,
+          "stock_volume_m3": 1.6575985029021467e-10
+        },
+        {
+          "body": "scissors_proxy_clevis_positive_42",
+          "points": 8,
+          "triangles": 12,
+          "degenerate": 0,
+          "nonmanifold_edges": 0,
+          "stock_volume_m3": 1.3045179172999077e-10
+        },
+        {
+          "body": "scissors_proxy_clevis_positive_43",
+          "points": 8,
+          "triangles": 12,
+          "degenerate": 0,
+          "nonmanifold_edges": 0,
+          "stock_volume_m3": 1.062828309158122e-10
+        },
+        {
+          "body": "scissors_proxy_clevis_positive_44",
+          "points": 8,
+          "triangles": 12,
+          "degenerate": 0,
+          "nonmanifold_edges": 0,
+          "stock_volume_m3": 8.931234108759217e-11
+        },
+        {
+          "body": "scissors_proxy_clevis_positive_45",
+          "points": 8,
+          "triangles": 12,
+          "degenerate": 0,
+          "nonmanifold_edges": 0,
+          "stock_volume_m3": 7.726444252916428e-11
+        },
+        {
+          "body": "scissors_proxy_clevis_positive_46",
+          "points": 8,
+          "triangles": 12,
+          "degenerate": 0,
+          "nonmanifold_edges": 0,
+          "stock_volume_m3": 6.87662854899814e-11
+        },
+        {
+          "body": "scissors_proxy_clevis_positive_47",
+          "points": 8,
+          "triangles": 12,
+          "degenerate": 0,
+          "nonmanifold_edges": 0,
+          "stock_volume_m3": 6.296975325429759e-11
+        },
+        {
+          "body": "scissors_proxy_clevis_positive_48",
+          "points": 8,
+          "triangles": 12,
+          "degenerate": 0,
+          "nonmanifold_edges": 0,
+          "stock_volume_m3": 5.935324627615035e-11
+        },
+        {
+          "body": "scissors_proxy_clevis_positive_49",
+          "points": 8,
+          "triangles": 12,
+          "degenerate": 0,
+          "nonmanifold_edges": 0,
+          "stock_volume_m3": 5.761448725512727e-11
+        },
+        {
+          "body": "scissors_proxy_clevis_positive_50",
+          "points": 8,
+          "triangles": 12,
+          "degenerate": 0,
+          "nonmanifold_edges": 0,
+          "stock_volume_m3": 5.7187131766167644e-11
+        },
+        {
+          "body": "scissors_proxy_clevis_positive_51",
+          "points": 8,
+          "triangles": 12,
+          "degenerate": 0,
+          "nonmanifold_edges": 0,
+          "stock_volume_m3": 5.7187123670791415e-11
+        },
+        {
+          "body": "scissors_proxy_clevis_positive_52",
+          "points": 8,
+          "triangles": 12,
+          "degenerate": 0,
+          "nonmanifold_edges": 0,
+          "stock_volume_m3": 5.718713234440878e-11
+        },
+        {
+          "body": "scissors_proxy_clevis_positive_53",
+          "points": 8,
+          "triangles": 12,
+          "degenerate": 0,
+          "nonmanifold_edges": 0,
+          "stock_volume_m3": 5.718712077958561e-11
+        },
+        {
+          "body": "scissors_proxy_clevis_positive_54",
+          "points": 8,
+          "triangles": 12,
+          "degenerate": 0,
+          "nonmanifold_edges": 0,
+          "stock_volume_m3": 5.718711731013867e-11
+        },
+        {
+          "body": "scissors_proxy_clevis_positive_55",
+          "points": 8,
+          "triangles": 12,
+          "degenerate": 0,
+          "nonmanifold_edges": 0,
+          "stock_volume_m3": 5.718715084812588e-11
+        },
+        {
+          "body": "scissors_proxy_clevis_positive_56",
+          "points": 8,
+          "triangles": 12,
+          "degenerate": 0,
+          "nonmanifold_edges": 0,
+          "stock_volume_m3": 5.718715778701977e-11
+        },
+        {
+          "body": "scissors_proxy_clevis_positive_57",
+          "points": 8,
+          "triangles": 12,
+          "degenerate": 0,
+          "nonmanifold_edges": 0,
+          "stock_volume_m3": 5.718713465737343e-11
+        },
+        {
+          "body": "scissors_proxy_clevis_positive_58",
+          "points": 8,
+          "triangles": 12,
+          "degenerate": 0,
+          "nonmanifold_edges": 0,
+          "stock_volume_m3": 5.718712424903258e-11
+        },
+        {
+          "body": "scissors_proxy_clevis_positive_59",
+          "points": 8,
+          "triangles": 12,
+          "degenerate": 0,
+          "nonmanifold_edges": 0,
+          "stock_volume_m3": 5.718709649345695e-11
+        },
+        {
+          "body": "scissors_proxy_clevis_positive_60",
+          "points": 8,
+          "triangles": 12,
+          "degenerate": 0,
+          "nonmanifold_edges": 0,
+          "stock_volume_m3": 5.718710111938622e-11
+        },
+        {
+          "body": "scissors_proxy_clevis_positive_61",
+          "points": 8,
+          "triangles": 12,
+          "degenerate": 0,
+          "nonmanifold_edges": 0,
+          "stock_volume_m3": 5.7187126561997204e-11
+        },
+        {
+          "body": "scissors_proxy_clevis_positive_62",
+          "points": 8,
+          "triangles": 12,
+          "degenerate": 0,
+          "nonmanifold_edges": 0,
+          "stock_volume_m3": 5.7187147378678915e-11
+        },
+        {
+          "body": "scissors_proxy_clevis_positive_63",
+          "points": 8,
+          "triangles": 12,
+          "degenerate": 0,
+          "nonmanifold_edges": 0,
+          "stock_volume_m3": 5.7187130031444156e-11
+        },
+        {
+          "body": "scissors_proxy_clevis_positive_64",
+          "points": 8,
+          "triangles": 12,
+          "degenerate": 0,
+          "nonmanifold_edges": 0,
+          "stock_volume_m3": 5.718712540551488e-11
+        },
+        {
+          "body": "scissors_proxy_clevis_positive_65",
+          "points": 8,
+          "triangles": 12,
+          "degenerate": 0,
+          "nonmanifold_edges": 0,
+          "stock_volume_m3": 5.718712482727373e-11
+        },
+        {
+          "body": "scissors_proxy_pin",
+          "points": 32,
+          "triangles": 60,
+          "degenerate": 0,
+          "nonmanifold_edges": 0,
+          "stock_volume_m3": 7.140566580151239e-09
+        },
+        {
+          "body": "scissors_proxy_left_heel",
+          "points": 59,
+          "triangles": 114,
+          "degenerate": 0,
+          "nonmanifold_edges": 0,
+          "stock_volume_m3": 1.0164490768313727e-08
+        },
+        {
+          "body": "scissors_proxy_left_working",
+          "points": 12,
+          "triangles": 20,
+          "degenerate": 0,
+          "nonmanifold_edges": 0,
+          "stock_volume_m3": 1.211007606809663e-08
+        },
+        {
+          "body": "scissors_proxy_left_end",
+          "points": 56,
+          "triangles": 108,
+          "degenerate": 0,
+          "nonmanifold_edges": 0,
+          "stock_volume_m3": 9.528142358204327e-09
+        },
+        {
+          "body": "scissors_proxy_right_heel",
+          "points": 60,
+          "triangles": 116,
+          "degenerate": 0,
+          "nonmanifold_edges": 0,
+          "stock_volume_m3": 1.0295362188857472e-08
+        },
+        {
+          "body": "scissors_proxy_right_working",
+          "points": 14,
+          "triangles": 24,
+          "degenerate": 0,
+          "nonmanifold_edges": 0,
+          "stock_volume_m3": 1.2811507544655912e-08
+        },
+        {
+          "body": "scissors_proxy_right_end",
+          "points": 56,
+          "triangles": 108,
+          "degenerate": 0,
+          "nonmanifold_edges": 0,
+          "stock_volume_m3": 8.368581908953086e-09
+        }
+      ],
+      "poses": [
+        {
+          "jaw": 0,
+          "angles": [
+            0,
+            0
+          ],
+          "tipTool": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "jaw": 0.5,
+          "angles": [
+            -10.999999,
+            10.999999
+          ],
+          "tipTool": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "jaw": 1,
+          "angles": [
+            -21.999998,
+            21.999998
+          ],
+          "tipTool": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "jaw": 0,
+          "angles": [
+            0,
+            0
+          ],
+          "tipTool": [
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    }
+  ],
+  "warnings": [],
+  "problems": [],
+  "stock_commit": "e21b5d95a5b56d4ba3bc5237fa20c300ad6312ea",
+  "stock_source_files_sha256_verified": 11,
+  "directly_compared_to_git_objects": true,
+  "release_stock_json": true
+}

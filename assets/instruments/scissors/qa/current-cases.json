@@ -1,0 +1,825 @@
+{
+  "case_commit": "459f0895a377e6a042e22318d7dc1ab4e6e5bc86",
+  "fit_file_sha256": "56af03fd6b4ea34ba5bd4f106a62eef20b1d31548c3bd042f78818c7ea60a39a",
+  "verbatim_fit_method_sha256": "a8df402feccbeec47e22a0e162637515f6b15c4718ec0aa6ae615affba3a1bb0",
+  "inputs": {
+    "case_001/cystic_duct": "c614f336776329df20be966d65df89c8d5bd667ee85e250cfc9fd6b62fe01e55",
+    "case_001/cystic_artery": "3ab0668edcc57867328af6428d1f9271f8e2fcdd7e9fc163323cdd382251c9a7",
+    "case_001/gallbladder": "97edde8ede73b9a4b3e42a755aae569d80650cbfdee5d9bea1a46955a3158c4f",
+    "case_004/cystic_duct": "0bf8a9221e684c6cccac6a0f59aa64a0855866f024d01de0651c9b179692db19",
+    "case_004/cystic_artery": "93383e142d7b0f863ceea47f26fb4b85b58bd1993d00c43ec55f92008978bbf5",
+    "case_004/gallbladder": "ad0addae9f7eb0f61020ca004877e4e6ee5cae4ec1f6169e5d93f96dd83af534"
+  },
+  "targets": {
+    "case_001/cystic_duct": {
+      "ring_radius_range_mm": [
+        1.999998619479202,
+        2.0000017743303964
+      ],
+      "compiled_vs_float32_max_mm": 1.409237880319407e-05,
+      "families": {
+        "authored_ring": {
+          "length_mm": 30.6478571521922,
+          "whole_parameter_range": [
+            0,
+            1
+          ],
+          "evaluated_nonempty_events": 337,
+          "max_feret_mm": 4.003914278304149,
+          "max_centered_radius_mm": 2.0058669757394147,
+          "witness_max_feret": {
+            "s_arc_fraction": 0.2550996778506241,
+            "center_gltf_m": [
+              -0.018894574604928493,
+              0.01091993817438682,
+              0.025030228464553755
+            ],
+            "normal_xyz": [
+              -0.857282724305933,
+              0.4320150848098998,
+              0.28005231136930897
+            ]
+          },
+          "witness_max_radius": {
+            "s_arc_fraction": 0.2550996778506241,
+            "center_gltf_m": [
+              -0.018894574604928493,
+              0.01091993817438682,
+              0.025030228464553755
+            ],
+            "normal_xyz": [
+              -0.857282724305933,
+              0.4320150848098998,
+              0.28005231136930897
+            ]
+          }
+        },
+        "runtime_float64": {
+          "length_mm": 30.95627801266735,
+          "whole_parameter_range": [
+            0,
+            1
+          ],
+          "evaluated_nonempty_events": 343,
+          "max_feret_mm": 4.050793838110258,
+          "max_centered_radius_mm": 2.149015003500458,
+          "witness_max_feret": {
+            "s_arc_fraction": 0.020493672066144015,
+            "center_gltf_m": [
+              -0.013486067591063928,
+              0.008098482402846689,
+              0.02081492957999034
+            ],
+            "normal_xyz": [
+              -0.6845924872149507,
+              0.3609878055665108,
+              0.6332621342549406
+            ]
+          },
+          "witness_max_radius": {
+            "s_arc_fraction": 0.12504338820077807,
+            "center_gltf_m": [
+              -0.015694665760073025,
+              0.00926404796538956,
+              0.02287348339494167
+            ],
+            "normal_xyz": [
+              -0.6769841897983352,
+              0.3574836286106096,
+              0.6433489426730128
+            ]
+          }
+        },
+        "runtime_float32": {
+          "length_mm": 30.95628337688916,
+          "whole_parameter_range": [
+            0,
+            1
+          ],
+          "evaluated_nonempty_events": 342,
+          "max_feret_mm": 4.050797238505476,
+          "max_centered_radius_mm": 2.1490095542351133,
+          "witness_max_feret": {
+            "s_arc_fraction": 0.020494262512963993,
+            "center_gltf_m": [
+              -0.013486071395970668,
+              0.008098480198656709,
+              0.020814944473128517
+            ],
+            "normal_xyz": [
+              -0.6845950387369597,
+              0.36099001587830754,
+              0.6332581159155561
+            ]
+          },
+          "witness_max_radius": {
+            "s_arc_fraction": 0.12504336418124617,
+            "center_gltf_m": [
+              -0.015694653511047364,
+              0.009264050483703613,
+              0.022873483657836913
+            ],
+            "normal_xyz": [
+              -0.6769801184823744,
+              0.3574860415118699,
+              0.6433518860652886
+            ]
+          }
+        },
+        "runtime_verbatim_CSharp": {
+          "length_mm": 30.95627480922306,
+          "whole_parameter_range": [
+            0,
+            1
+          ],
+          "evaluated_nonempty_events": 342,
+          "max_feret_mm": 4.050797178188059,
+          "max_centered_radius_mm": 2.1490065932875004,
+          "witness_max_feret": {
+            "s_arc_fraction": 0.02049433683881905,
+            "center_gltf_m": [
+              -0.01348607159359255,
+              0.00809847782394574,
+              0.0208149452633346
+            ],
+            "normal_xyz": [
+              -0.6845944544251823,
+              0.36099080623394514,
+              0.6332582970517271
+            ]
+          },
+          "witness_max_radius": {
+            "s_arc_fraction": 0.12504337450202332,
+            "center_gltf_m": [
+              -0.015694651752710342,
+              0.009264045394957066,
+              0.02287348359823227
+            ],
+            "normal_xyz": [
+              -0.6769818043051464,
+              0.3574837583667916,
+              0.6433513807739143
+            ]
+          }
+        },
+        "published_centerline": {
+          "length_mm": 30.648051672074217,
+          "whole_parameter_range": [
+            0,
+            1
+          ],
+          "evaluated_nonempty_events": 332,
+          "max_feret_mm": 4.004012921172407,
+          "max_centered_radius_mm": 2.00610734661323,
+          "witness_max_feret": {
+            "s_arc_fraction": 0.2890831542877393,
+            "center_gltf_m": [
+              -0.019787,
+              0.01137,
+              0.025322
+            ],
+            "normal_xyz": [
+              -0.8569684370541409,
+              0.43232712631655046,
+              0.2805322686320713
+            ]
+          },
+          "witness_max_radius": {
+            "s_arc_fraction": 0.3231997126760723,
+            "center_gltf_m": [
+              -0.020705,
+              0.011828,
+              0.025524
+            ],
+            "normal_xyz": [
+              -0.8779597296253236,
+              0.43802348166492067,
+              0.19318939584348188
+            ]
+          }
+        }
+      },
+      "reported_centerline_vs_rings_max_mm": 0.0006839484942356761,
+      "published_point_count": 25
+    },
+    "case_001/cystic_artery": {
+      "ring_radius_range_mm": [
+        1.2499988102100015,
+        1.25000123239663
+      ],
+      "compiled_vs_float32_max_mm": 7.1522042378531925e-06,
+      "families": {
+        "authored_ring": {
+          "length_mm": 20.093941699360492,
+          "whole_parameter_range": [
+            0,
+            1
+          ],
+          "evaluated_nonempty_events": 336,
+          "max_feret_mm": 2.5008696577927445,
+          "max_centered_radius_mm": 1.2513040051743474,
+          "witness_max_feret": {
+            "s_arc_fraction": 0.4097771961581141,
+            "center_gltf_m": [
+              -0.007985481681923073,
+              0.016854447312653065,
+              0.020539230201393366
+            ],
+            "normal_xyz": [
+              -0.5444654093931321,
+              0.8201577150438699,
+              0.17578037554968243
+            ]
+          },
+          "witness_max_radius": {
+            "s_arc_fraction": 0.4097771961581141,
+            "center_gltf_m": [
+              -0.007985481681923073,
+              0.016854447312653065,
+              0.020539230201393366
+            ],
+            "normal_xyz": [
+              -0.5444654093931321,
+              0.8201577150438699,
+              0.17578037554968243
+            ]
+          }
+        },
+        "runtime_float64": {
+          "length_mm": 20.238859841503185,
+          "whole_parameter_range": [
+            0,
+            1
+          ],
+          "evaluated_nonempty_events": 346,
+          "max_feret_mm": 2.5090528483254606,
+          "max_centered_radius_mm": 1.3068236188798996,
+          "witness_max_feret": {
+            "s_arc_fraction": 0.9583268465870644,
+            "center_gltf_m": [
+              -0.016403146304387033,
+              0.0237584980938485,
+              0.021333715547630867
+            ],
+            "normal_xyz": [
+              -0.878627923440764,
+              0.47749659990989884,
+              0.0031574079015767834
+            ]
+          },
+          "witness_max_radius": {
+            "s_arc_fraction": 0.9024462138664637,
+            "center_gltf_m": [
+              -0.015405261537247526,
+              0.02322650832779563,
+              0.02133397880001552
+            ],
+            "normal_xyz": [
+              -0.8931949276795021,
+              0.4495547101913125,
+              -0.010167778145400607
+            ]
+          }
+        },
+        "runtime_float32": {
+          "length_mm": 20.23885644321926,
+          "whole_parameter_range": [
+            0,
+            1
+          ],
+          "evaluated_nonempty_events": 346,
+          "max_feret_mm": 2.509052432917887,
+          "max_centered_radius_mm": 1.3068231108694566,
+          "witness_max_feret": {
+            "s_arc_fraction": 0.958326913464481,
+            "center_gltf_m": [
+              -0.016403148651123047,
+              0.023758499145507813,
+              0.021333717346191407
+            ],
+            "normal_xyz": [
+              -0.8786295922461219,
+              0.47749351218295816,
+              0.003159976676581236
+            ]
+          },
+          "witness_max_radius": {
+            "s_arc_fraction": 0.9024465615380317,
+            "center_gltf_m": [
+              -0.015405268551935514,
+              0.023226512965376863,
+              0.021333977912176998
+            ],
+            "normal_xyz": [
+              -0.8931920701925042,
+              0.449560423204072,
+              -0.01016620055893082
+            ]
+          }
+        },
+        "runtime_verbatim_CSharp": {
+          "length_mm": 20.23886003832113,
+          "whole_parameter_range": [
+            0,
+            1
+          ],
+          "evaluated_nonempty_events": 346,
+          "max_feret_mm": 2.509051714741768,
+          "max_centered_radius_mm": 1.3068184698212,
+          "witness_max_feret": {
+            "s_arc_fraction": 0.9583268437464498,
+            "center_gltf_m": [
+              -0.01640314981341362,
+              0.023758500814437866,
+              0.021333716809749603
+            ],
+            "normal_xyz": [
+              -0.8786310860091995,
+              0.4774907712298296,
+              0.003158811269649272
+            ]
+          },
+          "witness_max_radius": {
+            "s_arc_fraction": 0.902446143074439,
+            "center_gltf_m": [
+              -0.015405261668590032,
+              0.023226514312477468,
+              0.021333979762241276
+            ],
+            "normal_xyz": [
+              -0.8931931082684198,
+              0.44955825644354347,
+              -0.01017081143469913
+            ]
+          }
+        },
+        "published_centerline": {
+          "length_mm": 20.094081264655284,
+          "whole_parameter_range": [
+            0,
+            1
+          ],
+          "evaluated_nonempty_events": 338,
+          "max_feret_mm": 2.500938137325539,
+          "max_centered_radius_mm": 1.2517502323676304,
+          "witness_max_feret": {
+            "s_arc_fraction": 0.40975311332910613,
+            "center_gltf_m": [
+              -0.007985,
+              0.016854,
+              0.020539
+            ],
+            "normal_xyz": [
+              -0.5448962978540919,
+              0.8198906911636379,
+              0.17569086239220522
+            ]
+          },
+          "witness_max_radius": {
+            "s_arc_fraction": 0.5272494209721895,
+            "center_gltf_m": [
+              -0.00937,
+              0.018726,
+              0.020915
+            ],
+            "normal_xyz": [
+              -0.6674009713372637,
+              0.7340153809057698,
+              0.1256875652235918
+            ]
+          }
+        }
+      },
+      "reported_centerline_vs_rings_max_mm": 0.0007257671611983666,
+      "published_point_count": 25
+    },
+    "case_004/cystic_duct": {
+      "ring_radius_range_mm": [
+        1.9999979787923332,
+        2.000001921782139
+      ],
+      "compiled_vs_float32_max_mm": 4.2986338314348166e-05,
+      "families": {
+        "authored_ring": {
+          "length_mm": 25.44381853939846,
+          "whole_parameter_range": [
+            0,
+            1
+          ],
+          "evaluated_nonempty_events": 336,
+          "max_feret_mm": 4.0111892938933265,
+          "max_centered_radius_mm": 2.016689433672865,
+          "witness_max_feret": {
+            "s_arc_fraction": 0.32833959075364066,
+            "center_gltf_m": [
+              -0.004413570684846491,
+              0.04057327006012201,
+              0.014275016263127327
+            ],
+            "normal_xyz": [
+              -0.8673652472518877,
+              0.49761471398255747,
+              -0.007558061109118392
+            ]
+          },
+          "witness_max_radius": {
+            "s_arc_fraction": 0.32833959075364066,
+            "center_gltf_m": [
+              -0.004413570684846491,
+              0.04057327006012201,
+              0.014275016263127327
+            ],
+            "normal_xyz": [
+              -0.8673652472518877,
+              0.49761471398255747,
+              -0.007558061109118392
+            ]
+          }
+        },
+        "runtime_float64": {
+          "length_mm": 26.801607520258603,
+          "whole_parameter_range": [
+            0,
+            1
+          ],
+          "evaluated_nonempty_events": 361,
+          "max_feret_mm": 5.802945075098757,
+          "max_centered_radius_mm": 4.009556653995127,
+          "witness_max_feret": {
+            "s_arc_fraction": 0.9180207094354931,
+            "center_gltf_m": [
+              -0.018253852448096658,
+              0.037426137074925904,
+              0.00976644473266555
+            ],
+            "normal_xyz": [
+              -0.9396740658658909,
+              0.3420707142393294,
+              -0.0005257364935489333
+            ]
+          },
+          "witness_max_radius": {
+            "s_arc_fraction": 0.9180207094354931,
+            "center_gltf_m": [
+              -0.018253852448096658,
+              0.037426137074925904,
+              0.00976644473266555
+            ],
+            "normal_xyz": [
+              -0.9396740658658909,
+              0.3420707142393294,
+              -0.0005257364935489333
+            ]
+          }
+        },
+        "runtime_float32": {
+          "length_mm": 26.80159838665979,
+          "whole_parameter_range": [
+            0,
+            1
+          ],
+          "evaluated_nonempty_events": 361,
+          "max_feret_mm": 5.8029398979814,
+          "max_centered_radius_mm": 4.009550394289866,
+          "witness_max_feret": {
+            "s_arc_fraction": 0.9180207435651322,
+            "center_gltf_m": [
+              -0.018253850936889648,
+              0.037426136016845704,
+              0.009766446113586427
+            ],
+            "normal_xyz": [
+              -0.9396749676905495,
+              0.34206823888534993,
+              -0.0005244441247016226
+            ]
+          },
+          "witness_max_radius": {
+            "s_arc_fraction": 0.9180207435651322,
+            "center_gltf_m": [
+              -0.018253850936889648,
+              0.037426136016845704,
+              0.009766446113586427
+            ],
+            "normal_xyz": [
+              -0.9396749676905495,
+              0.34206823888534993,
+              -0.0005244441247016226
+            ]
+          }
+        },
+        "runtime_verbatim_CSharp": {
+          "length_mm": 26.801606085147295,
+          "whole_parameter_range": [
+            0,
+            1
+          ],
+          "evaluated_nonempty_events": 361,
+          "max_feret_mm": 5.802954158920217,
+          "max_centered_radius_mm": 4.009586268003003,
+          "witness_max_feret": {
+            "s_arc_fraction": 0.9180206407093333,
+            "center_gltf_m": [
+              -0.018253866583108902,
+              0.03742613643407822,
+              0.009766440838575363
+            ],
+            "normal_xyz": [
+              -0.939672201569585,
+              0.3420758456618777,
+              -0.0005190492082764966
+            ]
+          },
+          "witness_max_radius": {
+            "s_arc_fraction": 0.9180206407093333,
+            "center_gltf_m": [
+              -0.018253866583108902,
+              0.03742613643407822,
+              0.009766440838575363
+            ],
+            "normal_xyz": [
+              -0.939672201569585,
+              0.3420758456618777,
+              -0.0005190492082764966
+            ]
+          }
+        },
+        "published_centerline": {
+          "length_mm": 25.444426109008923,
+          "whole_parameter_range": [
+            0,
+            1
+          ],
+          "evaluated_nonempty_events": 344,
+          "max_feret_mm": 4.011217057019273,
+          "max_centered_radius_mm": 2.01632993255021,
+          "witness_max_feret": {
+            "s_arc_fraction": 0.3283632874124888,
+            "center_gltf_m": [
+              -0.004414,
+              0.040573,
+              0.014275
+            ],
+            "normal_xyz": [
+              -0.867289481890462,
+              0.49773688819185646,
+              -0.008181976244249961
+            ]
+          },
+          "witness_max_radius": {
+            "s_arc_fraction": 0.3283632874124888,
+            "center_gltf_m": [
+              -0.004414,
+              0.040573,
+              0.014275
+            ],
+            "normal_xyz": [
+              -0.867289481890462,
+              0.49773688819185646,
+              -0.008181976244249961
+            ]
+          }
+        }
+      },
+      "reported_centerline_vs_rings_max_mm": 0.0006946628760172556,
+      "published_point_count": 25
+    },
+    "case_004/cystic_artery": {
+      "ring_radius_range_mm": [
+        1.2499985997929783,
+        1.2500014861301882
+      ],
+      "compiled_vs_float32_max_mm": 1.859015415025246e-05,
+      "families": {
+        "authored_ring": {
+          "length_mm": 15.143635607834476,
+          "whole_parameter_range": [
+            0,
+            1
+          ],
+          "evaluated_nonempty_events": 335,
+          "max_feret_mm": 2.50168185303902,
+          "max_centered_radius_mm": 1.2525205469778014,
+          "witness_max_feret": {
+            "s_arc_fraction": 0.6040660817810575,
+            "center_gltf_m": [
+              0.0071395160630345345,
+              0.04000378462175528,
+              0.009525022314240536
+            ],
+            "normal_xyz": [
+              -0.5373492672097004,
+              0.8324878376664758,
+              -0.13498061033568243
+            ]
+          },
+          "witness_max_radius": {
+            "s_arc_fraction": 0.6040660817810575,
+            "center_gltf_m": [
+              0.0071395160630345345,
+              0.04000378462175528,
+              0.009525022314240536
+            ],
+            "normal_xyz": [
+              -0.5373492672097004,
+              0.8324878376664758,
+              -0.13498061033568243
+            ]
+          }
+        },
+        "runtime_float64": {
+          "length_mm": 16.07090489810136,
+          "whole_parameter_range": [
+            0,
+            1
+          ],
+          "evaluated_nonempty_events": 349,
+          "max_feret_mm": 3.34254634215163,
+          "max_centered_radius_mm": 2.175775289605637,
+          "witness_max_feret": {
+            "s_arc_fraction": 0.9178363159079557,
+            "center_gltf_m": [
+              0.003187319307820632,
+              0.043132406485683006,
+              0.008774814425735964
+            ],
+            "normal_xyz": [
+              -0.19846129385017458,
+              0.9708463468214127,
+              -0.13442650671215106
+            ]
+          },
+          "witness_max_radius": {
+            "s_arc_fraction": 0.9178363159079557,
+            "center_gltf_m": [
+              0.003187319307820632,
+              0.043132406485683006,
+              0.008774814425735964
+            ],
+            "normal_xyz": [
+              -0.19846129385017458,
+              0.9708463468214127,
+              -0.13442650671215106
+            ]
+          }
+        },
+        "runtime_float32": {
+          "length_mm": 16.070927490153274,
+          "whole_parameter_range": [
+            0,
+            1
+          ],
+          "evaluated_nonempty_events": 348,
+          "max_feret_mm": 3.342559472088835,
+          "max_centered_radius_mm": 2.1757953665214,
+          "witness_max_feret": {
+            "s_arc_fraction": 0.9178361433353753,
+            "center_gltf_m": [
+              0.0031873178482055664,
+              0.043132408142089844,
+              0.008774815559387207
+            ],
+            "normal_xyz": [
+              -0.1984525868397875,
+              0.9708487099692449,
+              -0.13442229401274794
+            ]
+          },
+          "witness_max_radius": {
+            "s_arc_fraction": 0.9178361433353753,
+            "center_gltf_m": [
+              0.0031873178482055664,
+              0.043132408142089844,
+              0.008774815559387207
+            ],
+            "normal_xyz": [
+              -0.1984525868397875,
+              0.9708487099692449,
+              -0.13442229401274794
+            ]
+          }
+        },
+        "runtime_verbatim_CSharp": {
+          "length_mm": 16.07091626190786,
+          "whole_parameter_range": [
+            0,
+            1
+          ],
+          "evaluated_nonempty_events": 348,
+          "max_feret_mm": 3.342581705766903,
+          "max_centered_radius_mm": 2.1758187179719326,
+          "witness_max_feret": {
+            "s_arc_fraction": 0.9178362341131412,
+            "center_gltf_m": [
+              0.00318731926381588,
+              0.04313239827752113,
+              0.008774814195930958
+            ],
+            "normal_xyz": [
+              -0.19844685581737953,
+              0.9708499353076525,
+              -0.1344219049460435
+            ]
+          },
+          "witness_max_radius": {
+            "s_arc_fraction": 0.9178362341131412,
+            "center_gltf_m": [
+              0.00318731926381588,
+              0.04313239827752113,
+              0.008774814195930958
+            ],
+            "normal_xyz": [
+              -0.19844685581737953,
+              0.9708499353076525,
+              -0.1344219049460435
+            ]
+          }
+        },
+        "published_centerline": {
+          "length_mm": 15.144464900668183,
+          "whole_parameter_range": [
+            0,
+            1
+          ],
+          "evaluated_nonempty_events": 342,
+          "max_feret_mm": 2.5018372291158566,
+          "max_centered_radius_mm": 1.2531702672653913,
+          "witness_max_feret": {
+            "s_arc_fraction": 0.6040531704644091,
+            "center_gltf_m": [
+              0.00714,
+              0.040004,
+              0.009525
+            ],
+            "normal_xyz": [
+              -0.5388211205034894,
+              0.831580595977067,
+              -0.13470528012587435
+            ]
+          },
+          "witness_max_radius": {
+            "s_arc_fraction": 0.6040531704644091,
+            "center_gltf_m": [
+              0.00714,
+              0.040004,
+              0.009525
+            ],
+            "normal_xyz": [
+              -0.5388211205034894,
+              0.831580595977067,
+              -0.13470528012587435
+            ]
+          }
+        }
+      },
+      "reported_centerline_vs_rings_max_mm": 0.0007785723096005056,
+      "published_point_count": 25
+    }
+  },
+  "case_geometry": {
+    "case_001": {
+      "wall_mesh_minimum_distance_mm": 5.499740136467476,
+      "duct_surface_point_case_mm": [
+        -11.933471533568058,
+        9.178627688411371,
+        21.111382531034455
+      ],
+      "artery_surface_point_case_mm": [
+        -6.975739448596233,
+        10.495623166528247,
+        19.128062825860347
+      ],
+      "gap_unit_normal_duct_to_artery": [
+        0.9014484251898152,
+        0.23946503751771667,
+        -0.3606206213313941
+      ],
+      "duct_triangle": 14,
+      "artery_triangle": 25,
+      "scope": "Closest triangle pair. Not a uniform corridor or a collision-free insertion path."
+    },
+    "case_004": {
+      "wall_mesh_minimum_distance_mm": 5.744121736665643,
+      "duct_surface_point_case_mm": [
+        -1.4128127060914588,
+        39.94096169196168,
+        12.982482159806146
+      ],
+      "artery_surface_point_case_mm": [
+        2.1292869932949543,
+        42.9253876209259,
+        9.585179388523102
+      ],
+      "gap_unit_normal_duct_to_artery": [
+        0.6166477421215897,
+        0.5195617477801968,
+        -0.5914398975212382
+      ],
+      "duct_triangle": 135,
+      "artery_triangle": 597,
+      "scope": "Closest triangle pair. Not a uniform corridor or a collision-free insertion path."
+    }
+  },
+  "solver": "#139 continuous vertex-event sweep of actual triangulated contours over all station fractions, both incident normals and all simultaneous loops. No nearest-loop deletion. Case-space glTF metres; measurements mm.",
+  "dotnet_version": "8.0.428"
+}

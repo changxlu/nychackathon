@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "tool_ids": [
+    "clip_applier"
+  ],
+  "visual": "clip_applier_loader.glb",
+  "tip_node": "clip_applier_tip_ref_closed",
+  "distal_axis": [
+    0,
+    0,
+    1
+  ],
+  "jaws": [
+    {
+      "node": "clip_applier_jaw_left",
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "open_deg": 0,
+      "closed_deg": 7.5
+    },
+    {
+      "node": "clip_applier_jaw_right",
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "open_deg": 0,
+      "closed_deg": -7.5
+    }
+  ],
+  "tint_nodes": [
+    "clip_applier_jaw_left",
+    "clip_applier_jaw_right"
+  ],
+  "proxies": "loader-v2/contact_reference.json",
+  "proxy_contact_offset_m": 0.0003
+}

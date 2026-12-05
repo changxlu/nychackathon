@@ -1,5 +1,7 @@
 # Clip-applier review checkpoint
 
+**Current loader pickup:** [Final paths and SHA-256](PICKUP_STATUS.md). The historic checkout/unzip instructions below are for the original geometry audit only. Keep `grasper/alternates/grasper_animated.glb` and `clip_applier/reference/clip_applier.glb` nested, not loose beside the active models.
+
 **For Chang, B-William and Devin. Stop here before the hook.** [TOOL_SPEC.md](TOOL_SPEC.md) was the [first commit on this branch](https://github.com/changxlu/nychackathon/commit/1122879cd850a1900951158c5926c84d1d949bde). Select one visual per instrument, not the grasper’s static and animated versions simultaneously. The two new visual GLBs are transported on GitHub as **one-file ZIPs**; extract before import. There are no new standalone LFS pointers to resolve. Each companion separately includes its real proxy GLB.
 
 | Instrument | Visual | Companion | Where to start |

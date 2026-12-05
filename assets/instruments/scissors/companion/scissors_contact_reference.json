@@ -1,0 +1,395 @@
+{
+  "schema_version": 1,
+  "visual_sha256": "cb07db253de5092560ab8da08990a166f0a64d0ca382c1f09224e939a725f6c1",
+  "tool_ids": [
+    "scissors"
+  ],
+  "primitive_indices_zero_based": true,
+  "active_pair": [
+    "left_finite_land",
+    "right_finite_land"
+  ],
+  "surface_definition": {
+    "local_z_band_m": [
+      0.003,
+      0.022
+    ],
+    "local_x_land_m": {
+      "left": [
+        3e-05,
+        0.00021
+      ],
+      "right": [
+        -0.00021,
+        -3e-05
+      ]
+    },
+    "inner_normal_y_magnitude_min": 0.75,
+    "positive_only": "The eligible region is precisely the listed finite polygon in its triangle, not the whole source triangle or jaw. Everything else is inactive."
+  },
+  "datums": {
+    "scissors_cutting_point": {
+      "node": "scissors_cutting_point",
+      "parent_path": "scissors_root/scissors_jaw_left",
+      "parent_local_m": [
+        0.00011999999999999999,
+        -0.0006454535604429668,
+        0.0125
+      ],
+      "source_triangle": 191,
+      "barycentric": [
+        0.28602094449056903,
+        0.21397906224535082,
+        0.49999999326408034
+      ]
+    },
+    "scissors_opposing_edge_point": {
+      "node": "scissors_opposing_edge_point",
+      "parent_path": "scissors_root/scissors_jaw_right",
+      "parent_local_m": [
+        -0.00012,
+        -0.00014702112275216211,
+        0.0125
+      ],
+      "source_triangle": 191,
+      "barycentric": [
+        0.3594299948017755,
+        0.14056999846230456,
+        0.5000000067359199
+      ]
+    }
+  },
+  "regions": [
+    {
+      "region_id": "left_finite_land",
+      "active_for_cut": true,
+      "visual_parent_path": "scissors_root/scissors_jaw_left",
+      "query_only": true,
+      "solid_collider": false,
+      "area_mm2": 3.441127391987752,
+      "triangle_source_map": [
+        {
+          "visual_primitive": 0,
+          "visual_triangle_index": 188,
+          "polygon_jaw_local_m": [
+            [
+              0.0002099999983329326,
+              -0.0007900199852883816,
+              0.014606514945626259
+            ],
+            [
+              0.0002099999983329326,
+              -0.002000489501927989,
+              0.022
+            ],
+            [
+              4.739718157998112e-05,
+              -0.0020004895019279886,
+              0.022
+            ]
+          ]
+        },
+        {
+          "visual_primitive": 0,
+          "visual_triangle_index": 189,
+          "polygon_jaw_local_m": [
+            [
+              0.0002099999983329326,
+              -0.0007900199852883816,
+              0.014606514945626259
+            ],
+            [
+              4.739718157998113e-05,
+              -0.002000489501927989,
+              0.022
+            ],
+            [
+              2.9999999242136255e-05,
+              -0.0020004895019279886,
+              0.022
+            ],
+            [
+              2.9999999242136255e-05,
+              -0.0007900199852883816,
+              0.014606514945626259
+            ]
+          ]
+        },
+        {
+          "visual_primitive": 0,
+          "visual_triangle_index": 190,
+          "polygon_jaw_local_m": [
+            [
+              0.0002099999983329326,
+              -0.0002845799899660051,
+              0.007241617422550917
+            ],
+            [
+              2.9999999242136255e-05,
+              -0.0007900199852883816,
+              0.014606514945626259
+            ],
+            [
+              2.9999999242136255e-05,
+              -0.0002845799899660051,
+              0.007241617422550917
+            ]
+          ]
+        },
+        {
+          "visual_primitive": 0,
+          "visual_triangle_index": 191,
+          "polygon_jaw_local_m": [
+            [
+              0.0002099999983329326,
+              -0.0002845799899660051,
+              0.007241617422550917
+            ],
+            [
+              0.0002099999983329326,
+              -0.0007900199852883816,
+              0.014606514945626259
+            ],
+            [
+              2.9999999242136255e-05,
+              -0.0007900199852883816,
+              0.014606514945626259
+            ]
+          ]
+        },
+        {
+          "visual_primitive": 0,
+          "visual_triangle_index": 192,
+          "polygon_jaw_local_m": [
+            [
+              0.0001623906304020015,
+              -0.00040170157453804655,
+              0.003
+            ],
+            [
+              2.9999999242136255e-05,
+              -0.0002845799899660051,
+              0.007241617422550917
+            ],
+            [
+              2.9999999242136255e-05,
+              -0.0004017015745380465,
+              0.003
+            ]
+          ]
+        },
+        {
+          "visual_primitive": 0,
+          "visual_triangle_index": 193,
+          "polygon_jaw_local_m": [
+            [
+              0.0002099999983329326,
+              -0.00040170157453804655,
+              0.003
+            ],
+            [
+              0.0002099999983329326,
+              -0.0002845799899660051,
+              0.007241617422550917
+            ],
+            [
+              2.9999999242136255e-05,
+              -0.0002845799899660051,
+              0.007241617422550917
+            ],
+            [
+              0.0001623906304020015,
+              -0.0004017015745380465,
+              0.003
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "region_id": "left_inactive_back_witnesses",
+      "active_for_cut": false,
+      "visual_parent_path": "scissors_root/scissors_jaw_left",
+      "triangle_indices": [
+        195,
+        196,
+        197,
+        198,
+        199,
+        200,
+        201,
+        202,
+        203,
+        463,
+        464,
+        465,
+        466,
+        467,
+        468,
+        469,
+        470,
+        471
+      ],
+      "scope": "Representative positive witnesses of the backs. All geometry not in the two clipped eligible lands is inactive, including unlisted backs, flats, bevels, rounded tip and bearing."
+    },
+    {
+      "region_id": "right_finite_land",
+      "active_for_cut": true,
+      "visual_parent_path": "scissors_root/scissors_jaw_right",
+      "query_only": true,
+      "solid_collider": false,
+      "area_mm2": 3.449989343626631,
+      "triangle_source_map": [
+        {
+          "visual_primitive": 0,
+          "visual_triangle_index": 189,
+          "polygon_jaw_local_m": [
+            [
+              -2.9999999242136255e-05,
+              0.00011862999963341281,
+              0.010260304436087608
+            ],
+            [
+              -2.9999999242136255e-05,
+              0.00046280383669424456,
+              0.003
+            ],
+            [
+              -0.00017822301185254347,
+              0.0004628038366942445,
+              0.003
+            ]
+          ]
+        },
+        {
+          "visual_primitive": 0,
+          "visual_triangle_index": 190,
+          "polygon_jaw_local_m": [
+            [
+              -0.0002099999983329326,
+              0.00011862999963341281,
+              0.010260304436087608
+            ],
+            [
+              -2.9999999242136255e-05,
+              0.00011862999963341281,
+              0.010260304436087608
+            ],
+            [
+              -0.00017822301185254347,
+              0.00046280383669424456,
+              0.003
+            ],
+            [
+              -0.0002099999983329326,
+              0.0004628038366942445,
+              0.003
+            ]
+          ]
+        },
+        {
+          "visual_primitive": 0,
+          "visual_triangle_index": 191,
+          "polygon_jaw_local_m": [
+            [
+              -2.9999999242136255e-05,
+              -0.0006204600213095546,
+              0.016491547226905823
+            ],
+            [
+              -2.9999999242136255e-05,
+              0.00011862999963341281,
+              0.010260304436087608
+            ],
+            [
+              -0.0002099999983329326,
+              0.00011862999963341281,
+              0.010260304436087608
+            ]
+          ]
+        },
+        {
+          "visual_primitive": 0,
+          "visual_triangle_index": 192,
+          "polygon_jaw_local_m": [
+            [
+              -0.0002099999983329326,
+              -0.0006204600213095546,
+              0.016491547226905823
+            ],
+            [
+              -2.9999999242136255e-05,
+              -0.0006204600213095546,
+              0.016491547226905823
+            ],
+            [
+              -0.0002099999983329326,
+              0.00011862999963341281,
+              0.010260304436087608
+            ]
+          ]
+        },
+        {
+          "visual_primitive": 0,
+          "visual_triangle_index": 193,
+          "polygon_jaw_local_m": [
+            [
+              -2.9999999242136255e-05,
+              -0.0017507897666421454,
+              0.022
+            ],
+            [
+              -2.9999999242136255e-05,
+              -0.0006204600213095546,
+              0.016491547226905823
+            ],
+            [
+              -0.0002099999983329326,
+              -0.0006204600213095546,
+              0.016491547226905823
+            ],
+            [
+              -5.0990235897745786e-05,
+              -0.0017507897666421454,
+              0.022
+            ]
+          ]
+        },
+        {
+          "visual_primitive": 0,
+          "visual_triangle_index": 194,
+          "polygon_jaw_local_m": [
+            [
+              -5.099023589774579e-05,
+              -0.0017507897666421454,
+              0.022
+            ],
+            [
+              -0.0002099999983329326,
+              -0.0006204600213095546,
+              0.016491547226905823
+            ],
+            [
+              -0.0002099999983329326,
+              -0.0017507897666421454,
+              0.022
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "region_id": "right_inactive_back_witnesses",
+      "active_for_cut": false,
+      "visual_parent_path": "scissors_root/scissors_jaw_right",
+      "triangle_indices": [
+        187,
+        188,
+        331,
+        332
+      ],
+      "scope": "Representative positive witnesses of the backs. All geometry not in the two clipped eligible lands is inactive, including unlisted backs, flats, bevels, rounded tip and bearing."
+    }
+  ],
+  "gates": "Anatomy contact/closure requires the same target across opposing finite regions on a closing stroke. Witness alone, whole convex proxy, back, shaft or contact offset is not cutting. No prescribed surgical or physical threshold; runtime binding not implemented."
+}

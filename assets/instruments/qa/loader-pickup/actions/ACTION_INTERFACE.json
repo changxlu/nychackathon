@@ -1,0 +1,1142 @@
+{
+  "action_rules": {
+    "acceptance": "Only retract progression in pinned main, threshold 20\u00b0/1s. Main ClipApplier.Fired uses actual probe tube, no clip roll/angle test; the scorer uses step event timestamp and target ID, not geometry. With no CVS, or a clip/cut before the first CVS timestamp, rule broken (same timestamp is not earlier); only cystic_duct and cystic_artery allowed for both; passing these is not sufficient for a session pass.",
+    "actual_cut": "For the three admissible examples each of the two exact Formed solids clears every triangle the draft centroid rule would delete, against the compiled fitted line. On case_004 duct a relaxed end-guard-free example passes ideal 1D/cut gates but first formed clip touches removed triangle 159. No guarded physical pass, not an accepted placement.",
+    "draft_CVS": "#125 requires removed six triangle and three plate patches; live same-tube center distance <=6 mm counts as covered (not a placement block); energized hook dwell 1.5s while retracted, 20\u00b0 threshold. Front-camera dynamic line visibility at every selected sample on both tubes + retraction, >=3 usable per tube of up to five; all three CVS proxies for 1s, default no extra confirmation, session-dependent. Mesh-cover scenario is not this patch mechanic.",
+    "draft_placement": "Per-session clip cap 12; same tube duplicate reject <2 mm, step needs sorted neighbors >=4 mm minus 0.01 mm float tolerance. Use literal >=4 mm for geometry. Divide at first cut when <=cut\u22121 and >=cut+1 at that moment. 3 mm visual gap means remove triangle centroids within \u00b11.5 mm, and disable one capsule. No anatomical end safety bounds or tip roll gate here. Cube faces local +Z along tangent, ClipSize.z=1mm. Authored real metal local X along tangent; virtual tip/proxy != actual clip center; material/seat socket gates separate from draft score.",
+    "minimum_span": "For each full width w, half distance h >= max(4/2,1,1.5+w/2); required full interval 2h+w = 4.8 mm real metal or 5.0 mm stock cube. No extra source end buffer in draft. In later optional playback cap at 12.5 mm from first outside GB sample; keep duct 4 mm from approximate CBD wall, artery 2 mm short of modeled end; we additionally guard entire finite footprint and exact CBD surface. Discrete playback search rounds stops upward; raw s4 can overshoot the continuous ceiling by <1 sample.",
+    "source_scope": "Separate simulator-friendly hypothetical: remove only original fat entirely and keep all other manifest structure / plate geometry. No original skin or camera surface counted as a structural obstacle. Whole-tube envelope clear from adjacent walls sufficient not necessary; root transforms in case-results pertain to clip alone, not path/applier/ownership/scissors/force. Later playback supplied front approach is perpendicular to authored tangent, not a mandatory stock event test; independent 3D rolls are not those demo poses. Sign-checked triangle distances are in case-results."
+  },
+  "case_asset_hashes": {
+    "inputs/media/assets/case_001/colon.glb": {
+      "LFS_pointer_local": "inputs/main/assets/case_001/colon.glb",
+      "bytes": 36920,
+      "sha256": "2b6d6e699d9fe031a305d36fbc18eb92c2921142cfb3db1ddc465c1726520187",
+      "url": "https://github.com/changxlu/nychackathon/blob/e21b5d95a5b56d4ba3bc5237fa20c300ad6312ea/assets/case_001/colon.glb"
+    },
+    "inputs/media/assets/case_001/common_bile_duct.glb": {
+      "LFS_pointer_local": "inputs/main/assets/case_001/common_bile_duct.glb",
+      "bytes": 15508,
+      "sha256": "2eac5a9ceca3a68d3a613d5c65971b6186b5d3e10bc531626ab78c8e491a1ecb",
+      "url": "https://github.com/changxlu/nychackathon/blob/e21b5d95a5b56d4ba3bc5237fa20c300ad6312ea/assets/case_001/common_bile_duct.glb"
+    },
+    "inputs/media/assets/case_001/cystic_artery.glb": {
+      "LFS_pointer_local": "inputs/main/assets/case_001/cystic_artery.glb",
+      "bytes": 15508,
+      "sha256": "3ab0668edcc57867328af6428d1f9271f8e2fcdd7e9fc163323cdd382251c9a7",
+      "url": "https://github.com/changxlu/nychackathon/blob/e21b5d95a5b56d4ba3bc5237fa20c300ad6312ea/assets/case_001/cystic_artery.glb"
+    },
+    "inputs/media/assets/case_001/cystic_duct.glb": {
+      "LFS_pointer_local": "inputs/main/assets/case_001/cystic_duct.glb",
+      "bytes": 15512,
+      "sha256": "c614f336776329df20be966d65df89c8d5bd667ee85e250cfc9fd6b62fe01e55",
+      "url": "https://github.com/changxlu/nychackathon/blob/e21b5d95a5b56d4ba3bc5237fa20c300ad6312ea/assets/case_001/cystic_duct.glb"
+    },
+    "inputs/media/assets/case_001/cystic_plate.glb": {
+      "LFS_pointer_local": "inputs/main/assets/case_001/cystic_plate.glb",
+      "bytes": 7828,
+      "sha256": "f6222c4393b8feb78858a10e535ad44a9d1a50bc5b30506369abbe1f21d9a876",
+      "url": "https://github.com/changxlu/nychackathon/blob/e21b5d95a5b56d4ba3bc5237fa20c300ad6312ea/assets/case_001/cystic_plate.glb"
+    },
+    "inputs/media/assets/case_001/duodenum.glb": {
+      "LFS_pointer_local": "inputs/main/assets/case_001/duodenum.glb",
+      "bytes": 20316,
+      "sha256": "c8519c00b599cfdf8f26de5d18da20c447f2fb65278308c897ce5571190e0912",
+      "url": "https://github.com/changxlu/nychackathon/blob/e21b5d95a5b56d4ba3bc5237fa20c300ad6312ea/assets/case_001/duodenum.glb"
+    },
+    "inputs/media/assets/case_001/gallbladder.glb": {
+      "LFS_pointer_local": "inputs/main/assets/case_001/gallbladder.glb",
+      "bytes": 145224,
+      "sha256": "97edde8ede73b9a4b3e42a755aae569d80650cbfdee5d9bea1a46955a3158c4f",
+      "url": "https://github.com/changxlu/nychackathon/blob/e21b5d95a5b56d4ba3bc5237fa20c300ad6312ea/assets/case_001/gallbladder.glb"
+    },
+    "inputs/media/assets/case_001/hepatocystic_fat.glb": {
+      "LFS_pointer_local": "inputs/main/assets/case_001/hepatocystic_fat.glb",
+      "bytes": 11984,
+      "sha256": "adef7f209069d7ef88e10fa8dd10f2f8cfaf37d8b70fb1a8ba9c2715f43be551",
+      "url": "https://github.com/changxlu/nychackathon/blob/e21b5d95a5b56d4ba3bc5237fa20c300ad6312ea/assets/case_001/hepatocystic_fat.glb"
+    },
+    "inputs/media/assets/case_001/liver.glb": {
+      "LFS_pointer_local": "inputs/main/assets/case_001/liver.glb",
+      "bytes": 721164,
+      "sha256": "eeda4cdc9df26a3c485a22f612636fc2af199c11313464f3797034189ef010eb",
+      "url": "https://github.com/changxlu/nychackathon/blob/e21b5d95a5b56d4ba3bc5237fa20c300ad6312ea/assets/case_001/liver.glb"
+    },
+    "inputs/media/assets/case_001/pancreas.glb": {
+      "LFS_pointer_local": "inputs/main/assets/case_001/pancreas.glb",
+      "bytes": 20264,
+      "sha256": "e3fd2dfa6de8da35d81c70e9a254df0a15c5f0c79466fc547626d7374a06a046",
+      "url": "https://github.com/changxlu/nychackathon/blob/e21b5d95a5b56d4ba3bc5237fa20c300ad6312ea/assets/case_001/pancreas.glb"
+    },
+    "inputs/media/assets/case_001/portal_vein_and_splenic_vein.glb": {
+      "LFS_pointer_local": "inputs/main/assets/case_001/portal_vein_and_splenic_vein.glb",
+      "bytes": 20312,
+      "sha256": "1b5023aa3b6e8896976622c390372a31fec8e6b5580d39a300bbeb5b32798b98",
+      "url": "https://github.com/changxlu/nychackathon/blob/e21b5d95a5b56d4ba3bc5237fa20c300ad6312ea/assets/case_001/portal_vein_and_splenic_vein.glb"
+    },
+    "inputs/media/assets/case_001/stomach.glb": {
+      "LFS_pointer_local": "inputs/main/assets/case_001/stomach.glb",
+      "bytes": 37116,
+      "sha256": "858ba33062e1cb6a615ca4a0c6c577243568c5e590568e601c912ac017ee2cd3",
+      "url": "https://github.com/changxlu/nychackathon/blob/e21b5d95a5b56d4ba3bc5237fa20c300ad6312ea/assets/case_001/stomach.glb"
+    },
+    "inputs/media/assets/case_004/colon.glb": {
+      "LFS_pointer_local": "inputs/main/assets/case_004/colon.glb",
+      "bytes": 36916,
+      "sha256": "8ec1217826715b3b1e928b31b878226465f4bb112aec3c14b7aa02958985f6e7",
+      "url": "https://github.com/changxlu/nychackathon/blob/e21b5d95a5b56d4ba3bc5237fa20c300ad6312ea/assets/case_004/colon.glb"
+    },
+    "inputs/media/assets/case_004/common_bile_duct.glb": {
+      "LFS_pointer_local": "inputs/main/assets/case_004/common_bile_duct.glb",
+      "bytes": 15512,
+      "sha256": "c98ee038f5161b529f025e87127caa406abb90851ff5b2aa840883fe9c68b834",
+      "url": "https://github.com/changxlu/nychackathon/blob/e21b5d95a5b56d4ba3bc5237fa20c300ad6312ea/assets/case_004/common_bile_duct.glb"
+    },
+    "inputs/media/assets/case_004/cystic_artery.glb": {
+      "LFS_pointer_local": "inputs/main/assets/case_004/cystic_artery.glb",
+      "bytes": 15480,
+      "sha256": "93383e142d7b0f863ceea47f26fb4b85b58bd1993d00c43ec55f92008978bbf5",
+      "url": "https://github.com/changxlu/nychackathon/blob/e21b5d95a5b56d4ba3bc5237fa20c300ad6312ea/assets/case_004/cystic_artery.glb"
+    },
+    "inputs/media/assets/case_004/cystic_duct.glb": {
+      "LFS_pointer_local": "inputs/main/assets/case_004/cystic_duct.glb",
+      "bytes": 15508,
+      "sha256": "0bf8a9221e684c6cccac6a0f59aa64a0855866f024d01de0651c9b179692db19",
+      "url": "https://github.com/changxlu/nychackathon/blob/e21b5d95a5b56d4ba3bc5237fa20c300ad6312ea/assets/case_004/cystic_duct.glb"
+    },
+    "inputs/media/assets/case_004/cystic_plate.glb": {
+      "LFS_pointer_local": "inputs/main/assets/case_004/cystic_plate.glb",
+      "bytes": 16336,
+      "sha256": "2aa947a474edc61c9ceaa49316c2519f6b20e569180973caeb197dc309da51e6",
+      "url": "https://github.com/changxlu/nychackathon/blob/e21b5d95a5b56d4ba3bc5237fa20c300ad6312ea/assets/case_004/cystic_plate.glb"
+    },
+    "inputs/media/assets/case_004/duodenum.glb": {
+      "LFS_pointer_local": "inputs/main/assets/case_004/duodenum.glb",
+      "bytes": 20316,
+      "sha256": "e604df6e5e8a6b0332e01b6713cbb3953e80f5fc95b8630d25163df3d037dc97",
+      "url": "https://github.com/changxlu/nychackathon/blob/e21b5d95a5b56d4ba3bc5237fa20c300ad6312ea/assets/case_004/duodenum.glb"
+    },
+    "inputs/media/assets/case_004/gallbladder.glb": {
+      "LFS_pointer_local": "inputs/main/assets/case_004/gallbladder.glb",
+      "bytes": 145136,
+      "sha256": "ad0addae9f7eb0f61020ca004877e4e6ee5cae4ec1f6169e5d93f96dd83af534",
+      "url": "https://github.com/changxlu/nychackathon/blob/e21b5d95a5b56d4ba3bc5237fa20c300ad6312ea/assets/case_004/gallbladder.glb"
+    },
+    "inputs/media/assets/case_004/hepatocystic_fat.glb": {
+      "LFS_pointer_local": "inputs/main/assets/case_004/hepatocystic_fat.glb",
+      "bytes": 13352,
+      "sha256": "8e7e44a39e8ce9202374d1e01d56494c587a440ef02107519accdac6da251886",
+      "url": "https://github.com/changxlu/nychackathon/blob/e21b5d95a5b56d4ba3bc5237fa20c300ad6312ea/assets/case_004/hepatocystic_fat.glb"
+    },
+    "inputs/media/assets/case_004/liver.glb": {
+      "LFS_pointer_local": "inputs/main/assets/case_004/liver.glb",
+      "bytes": 721092,
+      "sha256": "a9d2661f28672794665ccfc1abc77d4655c64f65566884b83b6c1aec23a22e7e",
+      "url": "https://github.com/changxlu/nychackathon/blob/e21b5d95a5b56d4ba3bc5237fa20c300ad6312ea/assets/case_004/liver.glb"
+    },
+    "inputs/media/assets/case_004/pancreas.glb": {
+      "LFS_pointer_local": "inputs/main/assets/case_004/pancreas.glb",
+      "bytes": 20312,
+      "sha256": "babe40e025deff1fb4911e544e5c4d38f9c98a7123901fff5b7762bd9e0920af",
+      "url": "https://github.com/changxlu/nychackathon/blob/e21b5d95a5b56d4ba3bc5237fa20c300ad6312ea/assets/case_004/pancreas.glb"
+    },
+    "inputs/media/assets/case_004/portal_vein_and_splenic_vein.glb": {
+      "LFS_pointer_local": "inputs/main/assets/case_004/portal_vein_and_splenic_vein.glb",
+      "bytes": 20212,
+      "sha256": "5b4a5a5bee89e354a189e19d0f931049be33db212ac714bc7461c53cbfcbbb78",
+      "url": "https://github.com/changxlu/nychackathon/blob/e21b5d95a5b56d4ba3bc5237fa20c300ad6312ea/assets/case_004/portal_vein_and_splenic_vein.glb"
+    },
+    "inputs/media/assets/case_004/stomach.glb": {
+      "LFS_pointer_local": "inputs/main/assets/case_004/stomach.glb",
+      "bytes": 37116,
+      "sha256": "269fa3d17b61ac5cbe9102295e2124bc866294843d98210390e9f4361437f7f3",
+      "url": "https://github.com/changxlu/nychackathon/blob/e21b5d95a5b56d4ba3bc5237fa20c300ad6312ea/assets/case_004/stomach.glb"
+    }
+  },
+  "case_results_cohort": "all 10 structure + 2 dissection surfaces in EACH manifest verified; source/input/integrity inventory inputs/input_sha256.json. case-results.json stores interval lists for all eight patch-live masks independently per target, exact material/pose/root transforms, retained gap margins, and separate three-clip replay.",
+  "case_results_file": {
+    "local": "/home/adam/workspace/loader-pickup/actions/case-results.json",
+    "relative": "case-results.json",
+    "sha256": "9741cd15579263bb127d8ed76a72d5f853cf74e090db2372d4fa6d1335e66af8"
+  },
+  "cases": {
+    "case_001": {
+      "cystic_artery": {
+        "accepted_clips_cut_on_fitted_arc_mm_if_admissible": [
+          10.80359373678563,
+          13.791231078463731,
+          16.782154901848173
+        ],
+        "all_session_masks_and_raw_geometry": "case-results.json#/case_001/cystic_artery",
+        "compared_three_clip_playback_preflight_passes_for_tube": true,
+        "frozen_geometric_verdict": "verified static post-fat clip-pair endpoints; still conditional on CVS, pose, tissue deformation and actual path",
+        "guarded_certified_margin_over_4p8_mm": 5.9435624922276595,
+        "guarded_upper_bound_margin_over_4p8_mm_if_available": null,
+        "intact_fat_static_full_envelope_intervals_mm": [],
+        "measured_mm_gap_3D_retained_clip_to_deleted_triangles_lower_bounds": [
+          0.6957502083961581,
+          0.6677979732856356
+        ],
+        "post_fat_all_others_retained_intervals_mm": [
+          [
+            7.350518792637319,
+            20.094081264655284
+          ]
+        ],
+        "post_fat_plus_later_playback_end_guards_mm": [
+          [
+            7.350518792637319,
+            18.09408126465528
+          ]
+        ],
+        "realized_exposure_or_playmode_result": null,
+        "simulated_arc_clip_cut_clip_authored_mm_if_admissible": [
+          10.729354717117843,
+          13.722300028646302,
+          16.71524534017476
+        ],
+        "source_guarded_pair_and_rendered_cut": true,
+        "stock_host_at_physical_fixture": {
+          "basis": "Physical example poses; actual mounted canonical geometry paired with integration derivative closed reference. Host root tip aligns root Z=348.074072223; InstrumentBase.TipPosition is TransformPoint(ProbeCenter), and ClipApplier has 10 mm primitive JawLength/\u22120.3\u00d7jaw offset; thus stock effective tip/probe is root Z=345.074072223, radius 3 mm. Derived capsule overlap on eight fitted chords; does not resolve other colliders/disabled parts/retraction/intersection order, count caps, mixed-suture events, or a firing session. Reference cut assumed at specified fixture midpoint, not a scissors-host action.",
+          "center_spacing_margin_over_4mm": 1.928551059323457,
+          "clip_sites": [
+            {
+              "signed_probe_to_each_eight_capsule_chain_mm_negative_overlaps": {
+                "common_bile_duct": 8.906274785016766,
+                "cystic_artery": -1.2324632588617301,
+                "cystic_duct": 8.750931503122398
+              },
+              "source_center_case_mm": [
+                -7.445790233157766,
+                20.405810538002953,
+                22.39465871225815
+              ],
+              "stock_event_arc_minus_seated_clip_center_fitted_arc_mm": 0.09121864279183711,
+              "stock_event_arc_mm": 10.894812379577466,
+              "unique_target_tube_overlap": true
+            },
+            {
+              "signed_probe_to_each_eight_capsule_chain_mm_negative_overlaps": {
+                "common_bile_duct": 0.725045588579674,
+                "cystic_artery": 2.2782033874031837,
+                "cystic_duct": 13.162839200545804
+              },
+              "source_center_case_mm": [
+                -11.245579300198841,
+                27.37713643970784,
+                24.576442288691254
+              ],
+              "stock_event_arc_minus_seated_clip_center_fitted_arc_mm": 0.04120853705274996,
+              "stock_event_arc_mm": 16.823363438900923,
+              "unique_target_tube_overlap": false
+            }
+          ],
+          "cut_clearance_margins_beyond_1mm": [
+            1.896418698886265,
+            2.032132360437192
+          ],
+          "effective_tip_root_mm": [
+            0,
+            0,
+            345.074072223
+          ],
+          "not_equivalent_to": "clip ring placement or satisfying the chronological CVS/tube-ID scoring rules; no Unity run",
+          "probe_radius_mm": 3,
+          "score_center_spacing_mm": 5.928551059323457,
+          "two_unique_tube_overlaps_and_clip_cut_centers_pass_conditionally": false
+        },
+        "stock_nominal_aperture_margin_mm": 1.1,
+        "stock_three_clip_margin_mm": 0.33280314815753886
+      },
+      "cystic_duct": {
+        "accepted_clips_cut_on_fitted_arc_mm_if_admissible": [
+          7.11822084906891,
+          9.525259269112931,
+          11.925340166574603
+        ],
+        "all_session_masks_and_raw_geometry": "case-results.json#/case_001/cystic_duct",
+        "compared_three_clip_playback_preflight_passes_for_tube": true,
+        "frozen_geometric_verdict": "verified static post-fat clip-pair endpoints; still conditional on CVS, pose, tissue deformation and actual path",
+        "guarded_certified_margin_over_4p8_mm": 3.31154433498293,
+        "guarded_upper_bound_margin_over_4p8_mm_if_available": 7.1640000202096985,
+        "intact_fat_static_full_envelope_intervals_mm": [],
+        "measured_mm_gap_3D_retained_clip_to_deleted_triangles_lower_bounds": [
+          0.04612217935745033,
+          0.04468051712669713
+        ],
+        "post_fat_all_others_retained_intervals_mm": [
+          [
+            5.194585029165122,
+            13.306129343938352
+          ]
+        ],
+        "post_fat_plus_later_playback_end_guards_mm": [
+          [
+            5.194585029165122,
+            13.306129343938352
+          ]
+        ],
+        "realized_exposure_or_playmode_result": null,
+        "simulated_arc_clip_cut_clip_authored_mm_if_admissible": [
+          6.836414144678871,
+          9.250357186551737,
+          11.664300228424603
+        ],
+        "source_guarded_pair_and_rendered_cut": true,
+        "stock_host_at_physical_fixture": {
+          "basis": "Physical example poses; actual mounted canonical geometry paired with integration derivative closed reference. Host root tip aligns root Z=348.074072223; InstrumentBase.TipPosition is TransformPoint(ProbeCenter), and ClipApplier has 10 mm primitive JawLength/\u22120.3\u00d7jaw offset; thus stock effective tip/probe is root Z=345.074072223, radius 3 mm. Derived capsule overlap on eight fitted chords; does not resolve other colliders/disabled parts/retraction/intersection order, count caps, mixed-suture events, or a firing session. Reference cut assumed at specified fixture midpoint, not a scissors-host action.",
+          "center_spacing_margin_over_4mm": 0.8614048340964189,
+          "clip_sites": [
+            {
+              "signed_probe_to_each_eight_capsule_chain_mm_negative_overlaps": {
+                "common_bile_duct": 11.198622830272733,
+                "cystic_artery": 7.556232400879491,
+                "cystic_duct": -3.867258868683648
+              },
+              "source_center_case_mm": [
+                -18.145747141423325,
+                11.215983031604082,
+                23.698353717185
+              ],
+              "stock_event_arc_minus_seated_clip_center_fitted_arc_mm": -0.05563900011678058,
+              "stock_event_arc_mm": 7.06258184895213,
+              "unique_target_tube_overlap": true
+            },
+            {
+              "signed_probe_to_each_eight_capsule_chain_mm_negative_overlaps": {
+                "common_bile_duct": 8.659764474145657,
+                "cystic_artery": 9.235117989394075,
+                "cystic_duct": -4.78903220636076
+              },
+              "source_center_case_mm": [
+                -22.357913072977624,
+                12.441876002697427,
+                25.584533202644593
+              ],
+              "stock_event_arc_minus_seated_clip_center_fitted_arc_mm": -0.0013534835260546885,
+              "stock_event_arc_mm": 11.923986683048549,
+              "unique_target_tube_overlap": true
+            }
+          ],
+          "cut_clearance_margins_beyond_1mm": [
+            1.4626774201608015,
+            1.3987274139356174
+          ],
+          "effective_tip_root_mm": [
+            0,
+            0,
+            345.074072223
+          ],
+          "not_equivalent_to": "clip ring placement or satisfying the chronological CVS/tube-ID scoring rules; no Unity run",
+          "probe_radius_mm": 3,
+          "score_center_spacing_mm": 4.861404834096419,
+          "two_unique_tube_overlaps_and_clip_cut_centers_pass_conditionally": true
+        },
+        "stock_nominal_aperture_margin_mm": -0.3999999999999999,
+        "stock_three_clip_margin_mm": 0.5
+      }
+    },
+    "case_004": {
+      "cystic_artery": {
+        "accepted_clips_cut_on_fitted_arc_mm_if_admissible": [
+          6.693691553088516,
+          9.540721717373401,
+          12.40431147828606
+        ],
+        "all_session_masks_and_raw_geometry": "case-results.json#/case_004/cystic_artery",
+        "compared_three_clip_playback_preflight_passes_for_tube": false,
+        "frozen_geometric_verdict": "verified static post-fat clip-pair endpoints; still conditional on CVS, pose, tissue deformation and actual path",
+        "guarded_certified_margin_over_4p8_mm": 4.788113004889844,
+        "guarded_upper_bound_margin_over_4p8_mm_if_available": null,
+        "intact_fat_static_full_envelope_intervals_mm": [],
+        "measured_mm_gap_3D_retained_clip_to_deleted_triangles_lower_bounds": [
+          0.35425343182764374,
+          0.4677023549067173
+        ],
+        "post_fat_all_others_retained_intervals_mm": [
+          [
+            3.556351915988043,
+            15.144464900668183
+          ]
+        ],
+        "post_fat_plus_later_playback_end_guards_mm": [
+          [
+            3.556351915988043,
+            13.144464900668186
+          ]
+        ],
+        "realized_exposure_or_playmode_result": null,
+        "simulated_arc_clip_cut_clip_authored_mm_if_admissible": [
+          6.501894282716883,
+          9.350408408328112,
+          12.198922533939342
+        ],
+        "source_guarded_pair_and_rendered_cut": true,
+        "stock_host_at_physical_fixture": {
+          "basis": "Physical example poses; actual mounted canonical geometry paired with integration derivative closed reference. Host root tip aligns root Z=348.074072223; InstrumentBase.TipPosition is TransformPoint(ProbeCenter), and ClipApplier has 10 mm primitive JawLength/\u22120.3\u00d7jaw offset; thus stock effective tip/probe is root Z=345.074072223, radius 3 mm. Derived capsule overlap on eight fitted chords; does not resolve other colliders/disabled parts/retraction/intersection order, count caps, mixed-suture events, or a firing session. Reference cut assumed at specified fixture midpoint, not a scissors-host action.",
+          "center_spacing_margin_over_4mm": 1.6096540858401038,
+          "clip_sites": [
+            {
+              "signed_probe_to_each_eight_capsule_chain_mm_negative_overlaps": {
+                "common_bile_duct": 9.549843982752357,
+                "cystic_artery": -1.2793468550965856,
+                "cystic_duct": 6.269807062598186
+              },
+              "source_center_case_mm": [
+                8.130434165163766,
+                37.26190789360406,
+                6.903471342428929
+              ],
+              "stock_event_arc_minus_seated_clip_center_fitted_arc_mm": -0.0035653298193141225,
+              "stock_event_arc_mm": 6.690126223269202,
+              "unique_target_tube_overlap": true
+            },
+            {
+              "signed_probe_to_each_eight_capsule_chain_mm_negative_overlaps": {
+                "common_bile_duct": 2.433859998120763,
+                "cystic_artery": -1.3699836730423731,
+                "cystic_duct": 7.3922886118976585
+              },
+              "source_center_case_mm": [
+                6.8762142116154905,
+                44.593404818980275,
+                9.089394897021325
+              ],
+              "stock_event_arc_minus_seated_clip_center_fitted_arc_mm": -0.10453116917675409,
+              "stock_event_arc_mm": 12.299780309109305,
+              "unique_target_tube_overlap": true
+            }
+          ],
+          "cut_clearance_margins_beyond_1mm": [
+            1.8505954941041995,
+            1.7590585917359043
+          ],
+          "effective_tip_root_mm": [
+            0,
+            0,
+            345.074072223
+          ],
+          "not_equivalent_to": "clip ring placement or satisfying the chronological CVS/tube-ID scoring rules; no Unity run",
+          "probe_radius_mm": 3,
+          "score_center_spacing_mm": 5.609654085840104,
+          "two_unique_tube_overlaps_and_clip_cut_centers_pass_conditionally": true
+        },
+        "stock_nominal_aperture_margin_mm": 1.1,
+        "stock_three_clip_margin_mm": -0.035109249823450206
+      },
+      "cystic_duct": {
+        "accepted_clips_cut_on_fitted_arc_mm_if_admissible": null,
+        "all_session_masks_and_raw_geometry": "case-results.json#/case_004/cystic_duct",
+        "compared_three_clip_playback_preflight_passes_for_tube": false,
+        "frozen_geometric_verdict": "NO for full circumference + current playback keepaways in this frozen pose: certified upper bound shorter than minimum; retraction, partial-circumference capture, actual session remain untested.",
+        "guarded_certified_margin_over_4p8_mm": -2.003909198580528,
+        "guarded_upper_bound_margin_over_4p8_mm_if_available": -0.1013228473545329,
+        "intact_fat_static_full_envelope_intervals_mm": [],
+        "measured_mm_gap_3D_retained_clip_to_deleted_triangles_lower_bounds": [
+          0,
+          0.04819290937232473
+        ],
+        "post_fat_all_others_retained_intervals_mm": [
+          [
+            5.072907560194872,
+            11.184363124839088
+          ]
+        ],
+        "post_fat_plus_later_playback_end_guards_mm": [
+          [
+            5.072907560194872,
+            7.868998341404644
+          ]
+        ],
+        "realized_exposure_or_playmode_result": null,
+        "simulated_arc_clip_cut_clip_authored_mm_if_admissible": null,
+        "source_guarded_pair_and_rendered_cut": false,
+        "stock_host_at_physical_fixture": {
+          "basis": "Physical example poses; actual mounted canonical geometry paired with integration derivative closed reference. Host root tip aligns root Z=348.074072223; InstrumentBase.TipPosition is TransformPoint(ProbeCenter), and ClipApplier has 10 mm primitive JawLength/\u22120.3\u00d7jaw offset; thus stock effective tip/probe is root Z=345.074072223, radius 3 mm. Derived capsule overlap on eight fitted chords; does not resolve other colliders/disabled parts/retraction/intersection order, count caps, mixed-suture events, or a firing session. Reference cut assumed at specified fixture midpoint, not a scissors-host action.",
+          "center_spacing_margin_over_4mm": 0.16494584560772285,
+          "clip_sites": [
+            {
+              "signed_probe_to_each_eight_capsule_chain_mm_negative_overlaps": {
+                "common_bile_duct": 2.520343720345563,
+                "cystic_artery": 3.7910626957321165,
+                "cystic_duct": -3.5562470250402756
+              },
+              "source_center_case_mm": [
+                -1.7376254501322705,
+                39.50475952771825,
+                13.996104065158711
+              ],
+              "stock_event_arc_minus_seated_clip_center_fitted_arc_mm": 0.06418515309009099,
+              "stock_event_arc_mm": 6.31038447147668,
+              "unique_target_tube_overlap": true
+            },
+            {
+              "signed_probe_to_each_eight_capsule_chain_mm_negative_overlaps": {
+                "common_bile_duct": -0.11125629516982416,
+                "cystic_artery": 6.956768504489952,
+                "cystic_duct": -3.5652820256904487
+              },
+              "source_center_case_mm": [
+                -6.150379513160972,
+                41.95120729339402,
+                15.19861847249291
+              ],
+              "stock_event_arc_minus_seated_clip_center_fitted_arc_mm": -0.011738153671785767,
+              "stock_event_arc_mm": 10.475330317084403,
+              "unique_target_tube_overlap": false
+            }
+          ],
+          "cut_clearance_margins_beyond_1mm": [
+            1.0565238835026483,
+            1.1084219621050746
+          ],
+          "effective_tip_root_mm": [
+            0,
+            0,
+            345.074072223
+          ],
+          "not_equivalent_to": "clip ring placement or satisfying the chronological CVS/tube-ID scoring rules; no Unity run",
+          "probe_radius_mm": 3,
+          "score_center_spacing_mm": 4.164945845607723,
+          "two_unique_tube_overlaps_and_clip_cut_centers_pass_conditionally": false
+        },
+        "stock_nominal_aperture_margin_mm": -0.3999999999999999,
+        "stock_three_clip_margin_mm": -2.204825414218668
+      }
+    }
+  },
+  "clinical_use": false,
+  "clip_applier": {
+    "along_tube_width_mm": 0.7999999797903001,
+    "circle_rule": "Whole circular section (local constant tangent), no tissue deformation, inside real inner metal incl bight; tangent or proximal to open distal lip, not merely mouth-tip width. All points on circle fit if center-to-metal and center-to-mouth >= r. 2D normal section exact for extruded clip; not proof an oblique bent tube, all jaws, insertion route or formed rigid target fits.",
+    "clip_arms_plane": "YZ; +Z bight to mouth, opposed +Y/\u2212Y inner walls; cylinder axis is \u00b1X. Other rolls/obliquities require reprojection.",
+    "formed_along_tube_width_mm": 0.7999999797903001,
+    "formed_clip_root_z_extrema_mm": [
+      336.61503000011214,
+      347.2748601223342
+    ],
+    "formed_distal_inner_gap_mm": 1.69305969029665,
+    "formed_distal_inner_root_z_mm": 347.2200401181821,
+    "formed_length_definition": "Root-Z projected full actual material extent from bight to furthest distal end in Formed=1, not jaw reach, wire path or along-tube width.",
+    "formed_overall_length_mm": 10.659830122222047,
+    "node": "clip_applier_clip",
+    "open_circle_center_at_max_root_z_mm": 344.65900001364776,
+    "open_inner_gap_at_prox_mid_mouth_mm": [
+      2.3312000557780266,
+      3.9655999280512333,
+      5.59999980032444
+    ],
+    "open_inner_gap_linear_slope_mm_per_mm": 0.35999996769090226,
+    "open_max_fully_seated_centered_rigid_circle_mm": 4.681996131960448,
+    "pose_formed": {
+      "Formed": 1,
+      "jaw_angles_deg": [
+        7.5,
+        -7.5
+      ]
+    },
+    "pose_open": {
+      "Formed": 0,
+      "jaw_angles_deg": [
+        0,
+        0
+      ]
+    },
+    "rest_clip_root_z_extrema_mm": [
+      336.6551299998631,
+      347.0000001132488
+    ],
+    "rest_overall_length_mm": 10.344870113385696,
+    "seated_circles": {
+      "2.5": {
+        "balanced_example_z_mm": 342.1252460536455,
+        "balanced_radial_clearance_to_metal_or_mouth_mm": 0.6421359939926541,
+        "diametric_margin_at_mouth_mm": 3.09999980032444,
+        "tube_center_root_z_mm_interval": [
+          338.5004919940423,
+          345.75000011324875
+        ]
+      },
+      "3.6": {
+        "balanced_example_z_mm": 343.40257667475436,
+        "balanced_radial_clearance_to_metal_or_mouth_mm": 0.31841892369099534,
+        "diametric_margin_at_mouth_mm": 1.99999980032444,
+        "tube_center_root_z_mm_interval": [
+          341.6051532362599,
+          345.2000001132488
+        ]
+      },
+      "4.0": {
+        "balanced_example_z_mm": 343.8670605369756,
+        "balanced_radial_clearance_to_metal_or_mouth_mm": 0.20070362539945696,
+        "diametric_margin_at_mouth_mm": 1.59999980032444,
+        "tube_center_root_z_mm_interval": [
+          342.73412096070246,
+          345.0000001132488
+        ]
+      },
+      "4.2": {
+        "balanced_example_z_mm": 344.0993024680863,
+        "balanced_radial_clearance_to_metal_or_mouth_mm": 0.14184597625370277,
+        "diametric_margin_at_mouth_mm": 1.3999998003244398,
+        "tube_center_root_z_mm_interval": [
+          343.29860482292383,
+          344.9000001132488
+        ]
+      }
+    },
+    "stock": {
+      "applicable_class": "ClipApplier; 5 mm titanium medium-large, not polymer ML or a 10 mm applier",
+      "clip_aperture_mm": 3.6,
+      "count_in_stock": 15,
+      "delta_formed_length_mm": 1.8598301222220464,
+      "delta_open_mouth_mm": 1.99999980032444,
+      "formed_length_mm": 8.8,
+      "other_10mm_ML_titanium_reference_only": {
+        "aperture_mm": 4.2,
+        "count": 20,
+        "formed_length_mm": 8.8
+      },
+      "stock_wire_or_footprint_comparison": "No stock axial footprint, wire thickness or open-leg-spread constant; this is not the 11 mm inferred jaw length or jaw width. No manufacturer tolerance band around 3.6 or 8.8. Polymer ML vessel rating 3\u201310 mm is a different class, not a metal clip aperture.",
+      "width_wire_spec_mm": null
+    },
+    "straight_inner_arms_root_z_mm": [
+      337.92000000793485,
+      347.0000001132488
+    ],
+    "tube_tangent_in_root": [
+      1,
+      0,
+      0
+    ]
+  },
+  "consumers": {
+    "@A-devin": "Apply only patches.py to verified sidecar bases; never overwrite blade cutting_frames. Stock case_004 lacks an admissible source-guarded duct layout in this frozen test; preserve assets, do not promote an artificial stop.",
+    "@B-William": "May consume optional action_geometry in four external frames; do not move or replace host tips/colliders. Need human or Play Mode validation with session state and bilateral/deployment authorization."
+  },
+  "coordinate_basis": "Right-handed glTF. Tool +Z distal, +Y up. Case space from centerlines.json metres \u00d71000: authored s from gallbladder toward far end. Points on the independently compiled runtime fit have their own s/mm. Do not mirror or apply offsets twice.",
+  "frame_patches": {
+    "clip_applier": {
+      "accepted_base_frames_sha256": [
+        "51562cbc568421a050106398038cc4a2f42683b56feee0385b926b00d0d05e6e"
+      ],
+      "accepted_visual_sha256": [
+        "7fa6c49bf0c430ec24d50fabdc72cac9dbc2a776a47b82979679977ad011b9b5",
+        "6ed9b86e047492de38d3901625a9043c4a4ba42d2048b1a3837dc920f155acfa"
+      ],
+      "local": "/home/adam/workspace/loader-pickup/actions/patches/clip_applier.json",
+      "relative": "patches/clip_applier.json",
+      "sha256": "36b42fee210984c4ea0665ee55069dc0d819abaa258144c81ae8766ba6f08a57",
+      "target": "assets/instruments/clip_applier/frames.json"
+    },
+    "grasper": {
+      "accepted_base_frames_sha256": [
+        "0cca64ee26d36833cc8a22cc3655ad99477ca766fbc732018c8cfb37a18ff4aa"
+      ],
+      "accepted_visual_sha256": [
+        "742323c70b0350ac61045e561854599f7ca0724a432688e70e6b00025bbc195e"
+      ],
+      "local": "/home/adam/workspace/loader-pickup/actions/patches/grasper.json",
+      "relative": "patches/grasper.json",
+      "sha256": "457dfca8e916780aafaba9dfd045e40f5e3a1177e40feeecbc38c705d0b59b58",
+      "target": "assets/instruments/grasper/frames.json"
+    },
+    "hook": {
+      "accepted_base_frames_sha256": [
+        "d8aded02958861fef344a0e0663e1f33422b8b4ad5c7a8cef3234ec6e8793123"
+      ],
+      "accepted_visual_sha256": [
+        "7b47ea4c072eca259ae7d6bf1fef5c3a02a370ef9d04b8638804702bb410ee85"
+      ],
+      "local": "/home/adam/workspace/loader-pickup/actions/patches/hook.json",
+      "relative": "patches/hook.json",
+      "sha256": "b1ac899ce76ee08daba4f4fc0b76e4612be07446ee39d6e7c9cb540362db0427",
+      "target": "assets/instruments/hook/frames.json"
+    },
+    "scissors": {
+      "accepted_base_frames_sha256": [
+        "10889fa484fd5637e83dd156f0b3abd735ac56363624e980e8e88f81d6faf0c2",
+        "7f8f9af515c09eaf47adfdbc4311b2496e9cc54315b281b679882fbe45c8af5c"
+      ],
+      "accepted_visual_sha256": [
+        "cb07db253de5092560ab8da08990a166f0a64d0ca382c1f09224e939a725f6c1"
+      ],
+      "local": "/home/adam/workspace/loader-pickup/actions/patches/scissors.json",
+      "relative": "patches/scissors.json",
+      "sha256": "78f204b3353d98a8d9751ddf8cd5062e83062b1cf3ebaef079578aff6c25afcc",
+      "target": "assets/instruments/scissors/frames.json"
+    }
+  },
+  "grasper": {
+    "active_patch_axial_span_closed_mm": 19.965,
+    "active_patch_root_z_span_closed_mm": [
+      332.8,
+      352.765
+    ],
+    "closed_compact": {
+      "center_root_mm": [
+        0,
+        0,
+        342.77
+      ],
+      "max_required_radius_by_angle_mm": {
+        "0": 9.99803342735882
+      },
+      "radius_mm": 10.0,
+      "residual_uncovered_patch_axial_length_mm": 0,
+      "verified_range_each_jaw_deg": [
+        0,
+        0
+      ],
+      "worst_radial_margin_mm": 0.0019665726411801643
+    },
+    "closed_proxy_residual_whole_hinge_tip_center_segment_mm": {
+      "compact_10mm_at_342p77": 3.1999999999999886,
+      "full_range_11p7mm_at_344p09": 2.3900000000000006,
+      "meaning": "Ideal axial hinge-to-tip segment at closure, NOT measured active patch length, jaw shell surface or a physical contact plane.",
+      "old_10mm_at_tip": 13.199999999999989
+    },
+    "compact_all_patches_through_deg": 1.0625399946608614,
+    "compact_at_full_open": {
+      "jaw_angle_deg": 25,
+      "jaw_axis_all_material_missed_mm": 3.2623495583554494,
+      "jaw_axis_some_material_missed_mm": 3.450173739257968,
+      "root_projection_all_material_missed_mm": 2.9566928087731195,
+      "root_projection_some_material_missed_mm": 3.126919326518853,
+      "root_z_intervals_any_contact_patch_inside_sphere_mm": [
+        [
+          332.8592838165424,
+          347.99702597595603
+        ]
+      ]
+    },
+    "contact_witness_closed_root_mm": [
+      0.0,
+      0.0,
+      352.4
+    ],
+    "derivation": "All finite regions are planar convex polygons at jaw Y=0; signed \u00b1X opening; sphere center c>0 on shaft measured from hinge. Squared distance to a corner = x\u00b2+z\u00b2+c\u00b2\u22122cz cos \u03b8, nondecreasing on [0\u00b0,25\u00b0]. Convexity bounds every polygon interior; max at 25\u00b0 suffices for continuous proof. Center rounded to 0.01 mm and radius rounded upwards to 0.1 mm. Closed-only radius is not a full-open recommendation. Distinct absence-of-any-material vs any-missed-material axial projections use disk clipping in rotating jaw planes; gold polygons only. Broad phase cannot establish bilateral contact; pair finite opposing patches, exclude fenestration, rails\u2019 exterior and non-gripping faces.",
+    "frozen_tip_root_mm": [
+      0.0,
+      0.0,
+      353.2
+    ],
+    "full_range_radial_padding_at_25_mm": 0.06313776027899642,
+    "hinge_root_mm": [
+      0.0,
+      0.0,
+      330.0
+    ],
+    "jaw_from_pin_to_tip_mm": 23.19999999999999,
+    "jaw_root_tip_to_patch_end_mm": 0.43499999999998806,
+    "old_center_root_mm": [
+      0.0,
+      0.0,
+      353.2
+    ],
+    "old_grab_radius_mm": 10,
+    "old_ideal_center_axis_jaw_uncovered_closed_mm": 13.199999999999989,
+    "old_sphere_by_pose": [
+      {
+        "jaw_angle_deg": 0,
+        "jaw_axis_all_material_missed_mm": 10.513140067468159,
+        "jaw_axis_some_material_missed_mm": 10.575450435182727,
+        "root_projection_all_material_missed_mm": 10.513140067468159,
+        "root_projection_some_material_missed_mm": 10.575450435182727,
+        "root_z_intervals_any_contact_patch_inside_sphere_mm": [
+          [
+            343.31314006746817,
+            352.765
+          ]
+        ]
+      },
+      {
+        "jaw_angle_deg": 12.5,
+        "jaw_axis_all_material_missed_mm": 11.333286798307794,
+        "jaw_axis_some_material_missed_mm": 11.405700840924112,
+        "root_projection_all_material_missed_mm": 11.064642648732953,
+        "root_projection_some_material_missed_mm": 11.135340189398677,
+        "root_z_intervals_any_contact_patch_inside_sphere_mm": [
+          [
+            343.79827146866876,
+            352.2253786020853
+          ]
+        ]
+      },
+      {
+        "jaw_angle_deg": 25,
+        "jaw_axis_all_material_missed_mm": 16.954726923133762,
+        "jaw_axis_some_material_missed_mm": 17.602821223658637,
+        "root_projection_all_material_missed_mm": 15.366201037516069,
+        "root_projection_some_material_missed_mm": 15.953573948815833,
+        "root_z_intervals_any_contact_patch_inside_sphere_mm": [
+          [
+            347.9038628412187,
+            350.63209677188934
+          ]
+        ]
+      }
+    ],
+    "patches": [
+      {
+        "id": "inner_left_rail_xpos",
+        "jaw_local_z_mm": [
+          5.2,
+          21.6
+        ],
+        "matching_visual_faces": 60,
+        "metadata_area_mm2": 5.9372664550000005,
+        "owner": "grasper_jaw_left",
+        "uncovered_by_shipped_planar_faces_mm2": 0.0
+      },
+      {
+        "id": "inner_left_rail_xneg",
+        "jaw_local_z_mm": [
+          5.2,
+          21.6
+        ],
+        "matching_visual_faces": 60,
+        "metadata_area_mm2": 5.9372664550000005,
+        "owner": "grasper_jaw_left",
+        "uncovered_by_shipped_planar_faces_mm2": 0.0
+      },
+      {
+        "id": "inner_left_heel",
+        "jaw_local_z_mm": [
+          2.8,
+          5.2
+        ],
+        "matching_visual_faces": 60,
+        "metadata_area_mm2": 7.800240376595331,
+        "owner": "grasper_jaw_left",
+        "uncovered_by_shipped_planar_faces_mm2": 0.0
+      },
+      {
+        "id": "inner_left_nose",
+        "jaw_local_z_mm": [
+          21.6,
+          22.765
+        ],
+        "matching_visual_faces": 60,
+        "metadata_area_mm2": 2.810703235073718,
+        "owner": "grasper_jaw_left",
+        "uncovered_by_shipped_planar_faces_mm2": 0.0
+      },
+      {
+        "id": "inner_right_rail_xneg",
+        "jaw_local_z_mm": [
+          5.2,
+          21.6
+        ],
+        "matching_visual_faces": 60,
+        "metadata_area_mm2": 5.9372664550000005,
+        "owner": "grasper_jaw_right",
+        "uncovered_by_shipped_planar_faces_mm2": 0.0
+      },
+      {
+        "id": "inner_right_rail_xpos",
+        "jaw_local_z_mm": [
+          5.2,
+          21.6
+        ],
+        "matching_visual_faces": 60,
+        "metadata_area_mm2": 5.9372664550000005,
+        "owner": "grasper_jaw_right",
+        "uncovered_by_shipped_planar_faces_mm2": 0.0
+      },
+      {
+        "id": "inner_right_heel",
+        "jaw_local_z_mm": [
+          2.8,
+          5.2
+        ],
+        "matching_visual_faces": 60,
+        "metadata_area_mm2": 7.800240376595331,
+        "owner": "grasper_jaw_right",
+        "uncovered_by_shipped_planar_faces_mm2": 0.0
+      },
+      {
+        "id": "inner_right_nose",
+        "jaw_local_z_mm": [
+          21.6,
+          22.765
+        ],
+        "matching_visual_faces": 60,
+        "metadata_area_mm2": 2.810703235073718,
+        "owner": "grasper_jaw_right",
+        "uncovered_by_shipped_planar_faces_mm2": 0.0
+      }
+    ],
+    "probe_radius_mm_not_grab": 3,
+    "recommended_continuous": {
+      "center_root_mm": [
+        0,
+        0,
+        344.09
+      ],
+      "max_required_radius_by_angle_mm": {
+        "0": 11.314763471437852,
+        "12.5": 11.397114207938479,
+        "25": 11.636862239721003
+      },
+      "radius_mm": 11.7,
+      "residual_uncovered_patch_axial_length_mm": 0,
+      "verified_range_each_jaw_deg": [
+        0,
+        25
+      ],
+      "worst_radial_margin_mm": 0.06313776027899642
+    }
+  },
+  "hook_pin": "e1c856726d9413df1dada0e4bc88343ac898a79a",
+  "independent_compiled_fit_reference_pin": "d1006894c552e162aa882533dd9725361b71065e",
+  "main_acceptance": "e21b5d95a5b56d4ba3bc5237fa20c300ad6312ea",
+  "observed_current_main": "c4755d45ddcc07d0a8cc1aa60db506c6ae768e44",
+  "observed_main_note": "Compared content at c4755d4: optional case_001 step_targets added after acceptance; case_004 has none. Pinned action runtime, geometry and dimensional constants unchanged. Later score.py change filters decision cards from quizzes; rule_results and the two rules unchanged.",
+  "package_files": [
+    "ACTION_INTERFACE.json",
+    "ACCEPTANCE.md",
+    "case-results.json",
+    "patches/",
+    "patches.py",
+    "verify_actions.py",
+    "inputs/input_sha256.json"
+  ],
+  "playback_reference_pin": "8d395440d6b365c4296e0d8cda53d9e1fd1ba5e0",
+  "promotion": {
+    "clip_applier": {
+      "base": "pinned original; see frame_patches",
+      "local": "/home/adam/workspace/loader-pickup/actions/overlay/assets/instruments/clip_applier/frames.json",
+      "relative": "overlay/assets/instruments/clip_applier/frames.json",
+      "sha256": "93bd0a29df1b1f7fd261aa0fdff4a8fa8e509c18b0a261153eb6e9cb5ca2d79a",
+      "target": "assets/instruments/clip_applier/frames.json"
+    },
+    "grasper": {
+      "base": "pinned original; see frame_patches",
+      "local": "/home/adam/workspace/loader-pickup/actions/overlay/assets/instruments/grasper/frames.json",
+      "relative": "overlay/assets/instruments/grasper/frames.json",
+      "sha256": "2f8e22a87eb5a588f0903ed4d6cf51cef5408fb1bc81c458e2025694c42f1f86",
+      "target": "assets/instruments/grasper/frames.json"
+    },
+    "hook": {
+      "base": "pinned original; see frame_patches",
+      "local": "/home/adam/workspace/loader-pickup/actions/overlay/assets/instruments/hook/frames.json",
+      "relative": "overlay/assets/instruments/hook/frames.json",
+      "sha256": "44163a16b5b4cc31ceda49302231460bf14bb885c473ec2cd4d14aaa3ca1b4b4",
+      "target": "assets/instruments/hook/frames.json"
+    },
+    "scissors": {
+      "base": "blades/ verified cutting_frames additive base",
+      "local": "/home/adam/workspace/loader-pickup/actions/overlay/assets/instruments/scissors/frames.json",
+      "relative": "overlay/assets/instruments/scissors/frames.json",
+      "sha256": "b3371c840fe62e5db7a861060daee015da34c8ada5f579b0c9d6d41bfaa82e74",
+      "target": "assets/instruments/scissors/frames.json"
+    }
+  },
+  "reproducible": "OPENBLAS_NUM_THREADS=1 python verify_actions.py --full",
+  "runtime_run": false,
+  "schema": "simulated-action-interface/1",
+  "scissors_pin": "b27de44ca0d016393e5ab42699399162446a753b",
+  "scope": "Offline medical education assets only; no clinical, force, deformation, passage or gameplay validation. No geometry or repository mutation. Measurements in mm unless field states otherwise.",
+  "shaft_comparison_qualification": "ShaftDiameter5mmM = nominal, not a manufacturer OD tolerance. For Grasper/Scissors/Hook the class points are 5\u00d7360 and separate 450 bariatric. 310\u2013370 is a sourced family envelope (31 cm grasper; 37 cm sealer), not an individual tool tolerance. ClipApplier: 5\u00d7337, length explicitly inferred from other MCL20; no sourced clip-class min/max. 11 mm jaw midpoint inferred from 10\u201312 mm, NOT a metal clip dimension. Full comparison comments and URLs are in source_constants.",
+  "shafts": {
+    "clip_applier": {
+      "class_field": "TitaniumClipApplierShaftLengthM",
+      "class_length_mm": 337,
+      "class_point_delta_mm": -15.999990224838257,
+      "comparison": "clip-specific 337 mm is explicitly UNCONFIRMED, inferred from different 33.7 cm MCL20; no sourced interval for this specific class",
+      "diameter_across_x_mm": 4.999999888241291,
+      "diameter_delta_mm": -1.1175870895385742e-07,
+      "entire_shaft_named_node_max_x_span_mm_not_used": 6.6999997943639755,
+      "family_310_to_370_low_high_margins_mm": [
+        11.000009775161743,
+        48.99999022483826
+      ],
+      "gltf_root_z_mm": [
+        0.0,
+        321.00000977516174
+      ],
+      "length_mm": 321.00000977516174,
+      "node": "clip_applier_shaft",
+      "nominal_diameter_mm": 5,
+      "side_triangles": 80
+    },
+    "grasper": {
+      "class_field": "ShaftLengthAdultM",
+      "class_length_mm": 360,
+      "class_point_delta_mm": -34.50001835823059,
+      "comparison": "inside sourced adult family interval, not at 360 mm class point; 450 mm is separate bariatric variant",
+      "diameter_across_x_mm": 4.999999888241291,
+      "diameter_delta_mm": -1.1175870895385742e-07,
+      "entire_shaft_named_node_max_x_span_mm_not_used": 4.999999888241291,
+      "family_310_to_370_low_high_margins_mm": [
+        15.49998164176941,
+        44.50001835823059
+      ],
+      "gltf_root_z_mm": [
+        0.0,
+        325.4999816417694
+      ],
+      "length_mm": 325.4999816417694,
+      "node": "grasper_shaft",
+      "nominal_diameter_mm": 5,
+      "side_triangles": 116
+    },
+    "hook": {
+      "class_field": "ShaftLengthAdultM",
+      "class_length_mm": 360,
+      "class_point_delta_mm": -34.4999885559082,
+      "comparison": "inside sourced adult family interval, not at 360 mm class point; 450 mm is separate bariatric variant",
+      "diameter_across_x_mm": 4.999999888241291,
+      "diameter_delta_mm": -1.1175870895385742e-07,
+      "entire_shaft_named_node_max_x_span_mm_not_used": 4.999999888241291,
+      "family_310_to_370_low_high_margins_mm": [
+        15.500011444091797,
+        44.4999885559082
+      ],
+      "gltf_root_z_mm": [
+        0.0,
+        325.5000114440918
+      ],
+      "length_mm": 325.5000114440918,
+      "node": "hook_shaft",
+      "nominal_diameter_mm": 5,
+      "side_triangles": 96
+    },
+    "scissors": {
+      "class_field": "ShaftLengthAdultM",
+      "class_length_mm": 360,
+      "class_point_delta_mm": -34.4999885559082,
+      "comparison": "inside sourced adult family interval, not at 360 mm class point; 450 mm is separate bariatric variant",
+      "diameter_across_x_mm": 4.999999888241291,
+      "diameter_delta_mm": -1.1175870895385742e-07,
+      "entire_shaft_named_node_max_x_span_mm_not_used": 4.999999888241291,
+      "family_310_to_370_low_high_margins_mm": [
+        15.500011444091797,
+        44.4999885559082
+      ],
+      "gltf_root_z_mm": [
+        0.0,
+        325.5000114440918
+      ],
+      "length_mm": 325.5000114440918,
+      "node": "scissors_shaft",
+      "nominal_diameter_mm": 5,
+      "side_triangles": 116
+    }
+  },
+  "source_constants": {
+    "PolymerClipMlVesselMaxM": {
+      "comment_and_urls": "",
+      "exact_constant_source": "https://github.com/changxlu/nychackathon/blob/e21b5d95a5b56d4ba3bc5237fa20c300ad6312ea/unity/Assets/Scripts/InstrumentLibrary/InstrumentDimensions.cs#L162",
+      "value_source_units": 0.01
+    },
+    "PolymerClipMlVesselMinM": {
+      "comment_and_urls": "// Primary (above): ML 3 to 10 mm.",
+      "exact_constant_source": "https://github.com/changxlu/nychackathon/blob/e21b5d95a5b56d4ba3bc5237fa20c300ad6312ea/unity/Assets/Scripts/InstrumentLibrary/InstrumentDimensions.cs#L161",
+      "value_source_units": 0.003
+    },
+    "ShaftDiameter5mmM": {
+      "comment_and_urls": "// Primary: https://bd.com/en-us/offerings/brands/snowden-pencer  (5 mm line)\n        // Primary: https://www.jnjmedtech.com/en-EMEA/product/harmonic-ace7-shears-advanced-hemostasis  (5 mm shaft)",
+      "exact_constant_source": "https://github.com/changxlu/nychackathon/blob/e21b5d95a5b56d4ba3bc5237fa20c300ad6312ea/unity/Assets/Scripts/InstrumentLibrary/InstrumentDimensions.cs#L52",
+      "value_source_units": 0.005
+    },
+    "ShaftLengthAdultM": {
+      "comment_and_urls": "// Primary: https://www.jnjmedtech.com/en-EMEA/product/harmonic-ace7-shears-advanced-hemostasis  (36 cm, HARH36)\n        // Primary: https://www.bd.com/en-us/offerings/capabilities/surgical-instruments/laparoscopic-instruments/dorsey-fenestrated-grasper/sp8479  (36 cm grasper)",
+      "exact_constant_source": "https://github.com/changxlu/nychackathon/blob/e21b5d95a5b56d4ba3bc5237fa20c300ad6312ea/unity/Assets/Scripts/InstrumentLibrary/InstrumentDimensions.cs#L69",
+      "value_source_units": 0.36
+    },
+    "ShaftLengthAdultMaxM": {
+      "comment_and_urls": "// Primary: https://www.medtronic.com/en-us/healthcare-professionals/products/surgical-energy/vessel-sealing/laparoscopic-instruments/ligasure-maryland-jaw-sealer-divider-nano-coating.html  (LF1937, 37 cm)\n        // Secondary: https://mms.mckesson.com/product/1109561/Medtronic-MITG-LF1937  (5 mm x 37 cm)",
+      "exact_constant_source": "https://github.com/changxlu/nychackathon/blob/e21b5d95a5b56d4ba3bc5237fa20c300ad6312ea/unity/Assets/Scripts/InstrumentLibrary/InstrumentDimensions.cs#L74",
+      "value_source_units": 0.37
+    },
+    "ShaftLengthAdultMinM": {
+      "comment_and_urls": "// Primary: https://www.medtronic.com/en-us/healthcare-professionals/products/access-instruments/laparoscopic-access/surgical-graspers/endo-grasp-instrument.html  (5 mm, 31 cm grasper)",
+      "exact_constant_source": "https://github.com/changxlu/nychackathon/blob/e21b5d95a5b56d4ba3bc5237fa20c300ad6312ea/unity/Assets/Scripts/InstrumentLibrary/InstrumentDimensions.cs#L71",
+      "value_source_units": 0.31
+    },
+    "ShaftLengthBariatricM": {
+      "comment_and_urls": "// Primary: https://www.jnjmedtech.com/en-EMEA/product/harmonic-ace7-shears-advanced-hemostasis  (45 cm, HARH45)",
+      "exact_constant_source": "https://github.com/changxlu/nychackathon/blob/e21b5d95a5b56d4ba3bc5237fa20c300ad6312ea/unity/Assets/Scripts/InstrumentLibrary/InstrumentDimensions.cs#L76",
+      "value_source_units": 0.45
+    },
+    "TitaniumClip10mmMlApertureM": {
+      "comment_and_urls": "// Primary document, distributor-hosted: https://henryschein.com/assets/Medical/EthiconLigationPortfolioBrochurev3.pdf  (ER320: 10 mm shaft, 20 medium-large clips, aperture 4.2 mm, closed 8.8 mm)",
+      "exact_constant_source": "https://github.com/changxlu/nychackathon/blob/e21b5d95a5b56d4ba3bc5237fa20c300ad6312ea/unity/Assets/Scripts/InstrumentLibrary/InstrumentDimensions.cs#L137",
+      "value_source_units": 0.0042
+    },
+    "TitaniumClip10mmMlClipCount": {
+      "comment_and_urls": "",
+      "exact_constant_source": "https://github.com/changxlu/nychackathon/blob/e21b5d95a5b56d4ba3bc5237fa20c300ad6312ea/unity/Assets/Scripts/InstrumentLibrary/InstrumentDimensions.cs#L139",
+      "value_source_units": 20.0
+    },
+    "TitaniumClip10mmMlClosedLengthM": {
+      "comment_and_urls": "",
+      "exact_constant_source": "https://github.com/changxlu/nychackathon/blob/e21b5d95a5b56d4ba3bc5237fa20c300ad6312ea/unity/Assets/Scripts/InstrumentLibrary/InstrumentDimensions.cs#L138",
+      "value_source_units": 0.0088
+    },
+    "TitaniumClip5mmMlApertureM": {
+      "comment_and_urls": "// Primary: https://www.jnjmedtech.com/sites/default/files/user_uploaded_assets/pdf_assets/2021-06/LIGAMAX-5-Endoscopic-Clip-Applier-Fact-Sheet-020099-160323.pdf  (EL5ML: 5 mm shaft, 15 medium-large clips)\n        // Primary: https://www.jnjmedtech.com/sites/default/files/2021-09/ETHICON-Endoscopic-Multiple-Clip-Applier-Comparison-Overview-008298-181022.pdf  (aperture 3.6 mm, closed length 8.8 mm)",
+      "exact_constant_source": "https://github.com/changxlu/nychackathon/blob/e21b5d95a5b56d4ba3bc5237fa20c300ad6312ea/unity/Assets/Scripts/InstrumentLibrary/InstrumentDimensions.cs#L133",
+      "value_source_units": 0.0036
+    },
+    "TitaniumClip5mmMlClipCount": {
+      "comment_and_urls": "",
+      "exact_constant_source": "https://github.com/changxlu/nychackathon/blob/e21b5d95a5b56d4ba3bc5237fa20c300ad6312ea/unity/Assets/Scripts/InstrumentLibrary/InstrumentDimensions.cs#L135",
+      "value_source_units": 15.0
+    },
+    "TitaniumClip5mmMlClosedLengthM": {
+      "comment_and_urls": "",
+      "exact_constant_source": "https://github.com/changxlu/nychackathon/blob/e21b5d95a5b56d4ba3bc5237fa20c300ad6312ea/unity/Assets/Scripts/InstrumentLibrary/InstrumentDimensions.cs#L134",
+      "value_source_units": 0.0088
+    },
+    "TitaniumClipApplierJawLengthM": {
+      "comment_and_urls": "// UNCONFIRMED: jaw length of the 5 mm titanium clip applier. It must exceed the 8.8 mm closed\n        // clip, so 10 to 12 mm is inferred; the midpoint is used.",
+      "exact_constant_source": "https://github.com/changxlu/nychackathon/blob/e21b5d95a5b56d4ba3bc5237fa20c300ad6312ea/unity/Assets/Scripts/InstrumentLibrary/InstrumentDimensions.cs#L144",
+      "value_source_units": 0.011
+    },
+    "TitaniumClipApplierShaftLengthM": {
+      "comment_and_urls": "// UNCONFIRMED: 5 mm titanium clip applier working length. Inferred from a different multi-fire\n        // applier (MCL20) listed at 33.7 cm in https://www.jnjmedtech.com/sites/default/files/2021-09/ETHICON-Endoscopic-Multiple-Clip-Applier-Comparison-Overview-008298-181022.pdf",
+      "exact_constant_source": "https://github.com/changxlu/nychackathon/blob/e21b5d95a5b56d4ba3bc5237fa20c300ad6312ea/unity/Assets/Scripts/InstrumentLibrary/InstrumentDimensions.cs#L147",
+      "value_source_units": 0.337
+    }
+  },
+  "source_urls": {
+    "CvsProxies": "https://github.com/changxlu/nychackathon/blob/0a7816cb8d385ce84331a1605eea84babc81a64f/unity/Assets/Scripts/Runtime/Chole/CvsProxies.cs",
+    "DissectionPatches": "https://github.com/changxlu/nychackathon/blob/0a7816cb8d385ce84331a1605eea84babc81a64f/unity/Assets/Scripts/Runtime/Chole/DissectionPatches.cs",
+    "TubeClips": "https://github.com/changxlu/nychackathon/blob/0a7816cb8d385ce84331a1605eea84babc81a64f/unity/Assets/Scripts/Runtime/Chole/TubeClips.cs",
+    "TubeDivision": "https://github.com/changxlu/nychackathon/blob/0a7816cb8d385ce84331a1605eea84babc81a64f/unity/Assets/Scripts/Runtime/Chole/TubeDivision.cs",
+    "acceptance_chole_task": "https://github.com/changxlu/nychackathon/blob/e21b5d95a5b56d4ba3bc5237fa20c300ad6312ea/unity/Assets/Scripts/Runtime/Chole/CholeCvsTask.cs",
+    "case_001_centerlines": "https://github.com/changxlu/nychackathon/blob/e21b5d95a5b56d4ba3bc5237fa20c300ad6312ea/assets/case_001/centerlines.json",
+    "case_001_manifest": "https://github.com/changxlu/nychackathon/blob/e21b5d95a5b56d4ba3bc5237fa20c300ad6312ea/assets/case_001/manifest.json",
+    "case_004_centerlines": "https://github.com/changxlu/nychackathon/blob/e21b5d95a5b56d4ba3bc5237fa20c300ad6312ea/assets/case_004/centerlines.json",
+    "case_004_manifest": "https://github.com/changxlu/nychackathon/blob/e21b5d95a5b56d4ba3bc5237fa20c300ad6312ea/assets/case_004/manifest.json",
+    "case_maker": "https://github.com/changxlu/nychackathon/blob/e21b5d95a5b56d4ba3bc5237fa20c300ad6312ea/pipeline/model_cystic.py",
+    "clip_frames": "https://github.com/changxlu/nychackathon/blob/e21b5d95a5b56d4ba3bc5237fa20c300ad6312ea/assets/instruments/clip_applier/companion/clip_applier_frames.json",
+    "clip_seats": "https://github.com/changxlu/nychackathon/blob/e21b5d95a5b56d4ba3bc5237fa20c300ad6312ea/assets/instruments/clip_applier/companion/clip_applier_contact_reference.json",
+    "compiled_case_fit": "https://github.com/changxlu/nychackathon/blob/d1006894c552e162aa882533dd9725361b71065e/assets/instruments/lod-scissors-checkpoint/verification/snapshot-64de7da/measurements.json",
+    "dimensions": "https://github.com/changxlu/nychackathon/blob/e21b5d95a5b56d4ba3bc5237fa20c300ad6312ea/unity/Assets/Scripts/InstrumentLibrary/InstrumentDimensions.cs",
+    "draft_notes": "https://github.com/changxlu/nychackathon/blob/0a7816cb8d385ce84331a1605eea84babc81a64f/unity/docs/chole-steps.md",
+    "grab_code": "https://github.com/changxlu/nychackathon/blob/e21b5d95a5b56d4ba3bc5237fa20c300ad6312ea/unity/Assets/Scripts/Runtime/Grasper.cs",
+    "grasper_patches": "https://github.com/changxlu/nychackathon/blob/e21b5d95a5b56d4ba3bc5237fa20c300ad6312ea/assets/instruments/grasper/companion-v2/grasper_contact_reference.json",
+    "host_note": "https://github.com/changxlu/nychackathon/blob/e21b5d95a5b56d4ba3bc5237fa20c300ad6312ea/unity/docs/instruments/grasper-model-hook.md",
+    "loader": "https://github.com/changxlu/nychackathon/blob/e21b5d95a5b56d4ba3bc5237fa20c300ad6312ea/unity/Assets/Scripts/Runtime/Instruments/ToolModelLoader.cs",
+    "main_fit": "https://github.com/changxlu/nychackathon/blob/e21b5d95a5b56d4ba3bc5237fa20c300ad6312ea/unity/Assets/Scripts/Runtime/Chole/TubeModel.cs",
+    "newest_scorer": "https://github.com/changxlu/nychackathon/blob/c4755d45ddcc07d0a8cc1aa60db506c6ae768e44/edu/scorer/score.py",
+    "observed_generator": "https://github.com/changxlu/nychackathon/blob/8d395440d6b365c4296e0d8cda53d9e1fd1ba5e0/pipeline/step_targets.py",
+    "observed_playback": "https://github.com/changxlu/nychackathon/blob/8d395440d6b365c4296e0d8cda53d9e1fd1ba5e0/assets/case_001/step_targets.json",
+    "observed_readme": "https://github.com/changxlu/nychackathon/blob/8d395440d6b365c4296e0d8cda53d9e1fd1ba5e0/pipeline/README.md",
+    "rubric": "https://github.com/changxlu/nychackathon/blob/e21b5d95a5b56d4ba3bc5237fa20c300ad6312ea/edu/data/rubrics/chole_cvs.json",
+    "scorer": "https://github.com/changxlu/nychackathon/blob/e21b5d95a5b56d4ba3bc5237fa20c300ad6312ea/edu/scorer/score.py",
+    "stock_clip_probe": "https://github.com/changxlu/nychackathon/blob/e21b5d95a5b56d4ba3bc5237fa20c300ad6312ea/unity/Assets/Scripts/Runtime/Instruments/ClipApplier.cs",
+    "task": "https://github.com/changxlu/nychackathon/blob/e21b5d95a5b56d4ba3bc5237fa20c300ad6312ea/contracts/tasks/chole_cvs.json",
+    "tool_spec": "https://github.com/changxlu/nychackathon/blob/e21b5d95a5b56d4ba3bc5237fa20c300ad6312ea/unity/Assets/Scripts/Runtime/Instruments/ToolSpec.cs"
+  },
+  "step_logic_draft": "0a7816cb8d385ce84331a1605eea84babc81a64f",
+  "stock_host_interpretation": "Under the distinct unmodified probe model at these exact physical poses (tip 3 mm behind the closed alignment datum, probe R3), both simulated tube candidates are unique on case_001 duct and case_004 artery. Case_001 artery second pose misses the target capsule chain by 2.278 mm; case_004 duct second pose also overlaps the CBD capsule envelope by 0.111 mm. This is not an assertion about every pose or Unity selection.",
+  "stock_vs_real": {
+    "fixed_diameter_screen": "A 4.0 mm uncompressed duct exceeds stock aperture by 0.4 mm (authored open geometry admits it). A 2.5 mm artery is 1.1 mm smaller than that aperture. The 1.693 mm formed mouth is smaller than either. Actual clip-on-rigid-tube intersections are recorded; neither seal, compression, physiology nor safe release was modeled.",
+    "main": "ClipApplier is the 5 mm 15-clip titanium medium-large class. 3.6 mm and 8.8 mm are un-toleranced sourced point specs; no sourced axial clip footprint/wire thickness or opening profile. The reference 10 mm 4.2/8.8/20 and polymer 3\u201310 mm vessel rating are not substitutes."
+  }
+}

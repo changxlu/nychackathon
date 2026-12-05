@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "tool_ids": [
+    "hook"
+  ],
+  "visual": "hook.glb",
+  "tip_node": "hook_active_tip",
+  "distal_axis": [
+    0,
+    0,
+    1
+  ],
+  "jaws": [],
+  "tint_nodes": [
+    "hook_electrode"
+  ],
+  "proxies": "loader-v2/contact_reference.json",
+  "proxy_contact_offset_m": 0.0003
+}

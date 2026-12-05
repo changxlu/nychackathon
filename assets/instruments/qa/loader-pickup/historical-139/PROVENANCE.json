@@ -1,0 +1,28 @@
+{
+  "commit": "d1006894c552e162aa882533dd9725361b71065e",
+  "pr": "https://github.com/changxlu/nychackathon/pull/139",
+  "scope": "archived inputs/measurements only; old scissors + paths are NOT runtime inputs; see current PICKUP_STATUS.md",
+  "captured": [
+    {
+      "copy": "source-MANIFEST.json",
+      "original_path": "assets/instruments/lod-scissors-checkpoint/MANIFEST.json",
+      "sha256": "0c18d116bcd17522bae328184a2076e145aef2932a082b186f7eebf3f1baf5e8"
+    },
+    {
+      "copy": "source-lod-release-gates.json",
+      "original_path": "assets/instruments/lod-scissors-checkpoint/evidence/checkpoint/lod-release-gates.json",
+      "sha256": "d869a542c77c2524db4857033ca69bc55b90a76f4b05071b97964f7c7427c9e0"
+    },
+    {
+      "copy": "source-silhouette.json",
+      "original_path": "assets/instruments/lod-scissors-checkpoint/evidence/lod/reports/silhouette.json",
+      "sha256": "2f81e1050c6f2dd952122b73c9cbd0ec129705ba106d76ae0aa961e6db2bd530"
+    },
+    {
+      "copy": "source-replay_receipt.json",
+      "original_path": "assets/instruments/lod-scissors-checkpoint/evidence/lod/reports/replay_receipt.json",
+      "sha256": "55a67e5ca98390e82694338ff68b04fa3937551e9f5977eca1d53f5ec2f49946"
+    }
+  ],
+  "rollback_sha256": "9c11212939328a0266dbef204edf8e5dd796c0024adb985aa9b538f597b813d2"
+}

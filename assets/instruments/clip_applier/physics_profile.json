@@ -11,10 +11,18 @@
     "unregistered_library_commit": "7aa5349235bfa138e48dbf0555d38b0d3a208cbf"
   },
   "assets": {
-    "default": "clip_applier.glb",
+    "default": "clip_applier_loader.glb",
     "variants": [
       {
-        "file": "clip_applier.glb",
+        "file": "clip_applier_loader.glb",
+        "sha256": "6ed9b86e047492de38d3901625a9043c4a4ba42d2048b1a3837dc920f155acfa",
+        "authored_rest": "open_loaded",
+        "default_controller": "manual_absolute_local_rotation",
+        "embedded_jaw_animation": null,
+        "integration_change": "Single fixed root child clip_applier_tip_ref_closed; original geometry, morph and jaw transforms identical."
+      },
+      {
+        "file": "reference/clip_applier.glb",
         "sha256": "7fa6c49bf0c430ec24d50fabdc72cac9dbc2a776a47b82979679977ad011b9b5",
         "authored_rest": "open_loaded",
         "default_controller": "manual_absolute_local_rotation",
@@ -22,13 +30,21 @@
       }
     ],
     "loose_frames": "frames.json",
-    "loose_frames_sha256": "51562cbc568421a050106398038cc4a2f42683b56feee0385b926b00d0d05e6e",
+    "loose_frames_sha256": "93bd0a29df1b1f7fd261aa0fdff4a8fa8e509c18b0a261153eb6e9cb5ca2d79a",
     "companion_directory": "companion",
     "full_frames_member": "clip_applier_frames.json",
     "contact_member": "clip_applier_contact_reference.json",
     "proxy_spec_member": "proxy_spec.json",
     "proxy_visual_member": "proxy_reference.glb",
-    "member_lookup": "Files named *_member are at the extracted companion root. Extract visual ZIPs separately; LFS pointers are not models."
+    "member_lookup": "Files named *_member are at the extracted companion root. Extract visual ZIPs separately; LFS pointers are not models.",
+    "loader_document": "tool.json",
+    "optional_render_lod": {
+      "file": "lod/clip_applier_lod.glb",
+      "sha256": "dc1de99c9768687e19aa34a80bc246f9b80e4d7d0ee0210bc42257b652ff7d66",
+      "not_automatically_selected": true
+    },
+    "stock_proxy_adapter": "loader-v2/contact_reference.json",
+    "physical_source_sidecars": "The original companion directory is a preserved authoring fixture. Root frames/profile + tool.json are authoritative for this pickup. Never let an old companion ZIP replace them."
   },
   "mount": {
     "parent_space": "controller tip in Unity metres; local +Z from port to tip, local +Y projected world-up in current LookRotation",

@@ -1,0 +1,294 @@
+{
+  "schema_version": 1,
+  "sources": {
+    "final_scissors": "https://github.com/changxlu/nychackathon/tree/b27de44ca0d016393e5ab42699399162446a753b/assets/instruments/scissors",
+    "previous_versions_and_historical_tool_hashes": "https://github.com/changxlu/nychackathon/blob/d1006894c552e162aa882533dd9725361b71065e/assets/instruments/lod-scissors-checkpoint/verification/snapshot-64de7da/measurements.json",
+    "current_case_fitted_disk_and_historical_12_poses": "https://github.com/changxlu/nychackathon/blob/b27de44ca0d016393e5ab42699399162446a753b/assets/instruments/scissors/qa/fit-comparison.json",
+    "source_generator": "https://github.com/changxlu/nychackathon/blob/b27de44ca0d016393e5ab42699399162446a753b/assets/instruments/scissors/source/build.py",
+    "scissors_action": "https://github.com/changxlu/nychackathon/blob/e21b5d95a5b56d4ba3bc5237fa20c300ad6312ea/unity/Assets/Scripts/Runtime/Instruments/Scissors.cs",
+    "host": "https://github.com/changxlu/nychackathon/blob/e21b5d95a5b56d4ba3bc5237fa20c300ad6312ea/unity/Assets/Scripts/Runtime/Instruments/InstrumentBase.cs",
+    "fixed_mount": "https://github.com/changxlu/nychackathon/blob/e21b5d95a5b56d4ba3bc5237fa20c300ad6312ea/unity/Assets/Scripts/Runtime/Instruments/ToolModel.cs",
+    "published_reference_separate": "https://github.com/changxlu/nychackathon/blob/8d395440d6b365c4296e0d8cda53d9e1fd1ba5e0/assets/case_001/step_targets.json"
+  },
+  "named_source_pins": {
+    "dedicated_scissors": "b27de44ca0d016393e5ab42699399162446a753b",
+    "historical_Lod_and_shared_center": "d1006894c552e162aa882533dd9725361b71065e",
+    "case_pin_147_original": "459f0895a377e6a042e22318d7dc1ab4e6e5bc86",
+    "main_acceptance": "e21b5d95a5b56d4ba3bc5237fa20c300ad6312ea",
+    "optional_main_observed": "8d395440d6b365c4296e0d8cda53d9e1fd1ba5e0"
+  },
+  "raw_github_paths_each_pin": {
+    "unity/Assets/Scripts/Runtime/Chole/TubeModel.cs": {
+      "459f0895a377e6a042e22318d7dc1ab4e6e5bc86": {
+        "raw_sha256": "56af03fd6b4ea34ba5bd4f106a62eef20b1d31548c3bd042f78818c7ea60a39a"
+      },
+      "e21b5d95a5b56d4ba3bc5237fa20c300ad6312ea": {
+        "raw_sha256": "56af03fd6b4ea34ba5bd4f106a62eef20b1d31548c3bd042f78818c7ea60a39a"
+      },
+      "8d395440d6b365c4296e0d8cda53d9e1fd1ba5e0": {
+        "raw_sha256": "56af03fd6b4ea34ba5bd4f106a62eef20b1d31548c3bd042f78818c7ea60a39a"
+      }
+    },
+    "unity/Assets/Scripts/Runtime/Chole/CholeScene.cs": {
+      "459f0895a377e6a042e22318d7dc1ab4e6e5bc86": {
+        "raw_sha256": "fe4e72fdc7a561c59b3d77ccaac541b4dc51dbcf2bda534f8dbf993d4f56ffab"
+      },
+      "e21b5d95a5b56d4ba3bc5237fa20c300ad6312ea": {
+        "raw_sha256": "fe4e72fdc7a561c59b3d77ccaac541b4dc51dbcf2bda534f8dbf993d4f56ffab"
+      },
+      "8d395440d6b365c4296e0d8cda53d9e1fd1ba5e0": {
+        "raw_sha256": "fe4e72fdc7a561c59b3d77ccaac541b4dc51dbcf2bda534f8dbf993d4f56ffab"
+      }
+    },
+    "unity/Assets/Scripts/Runtime/Chole/CholeConfig.cs": {
+      "459f0895a377e6a042e22318d7dc1ab4e6e5bc86": {
+        "raw_sha256": "99a823d4ae5e83a0bfe84128ecb4a6a4cd1b6c5be0ceb252577a2c3488e9ab87"
+      },
+      "e21b5d95a5b56d4ba3bc5237fa20c300ad6312ea": {
+        "raw_sha256": "99a823d4ae5e83a0bfe84128ecb4a6a4cd1b6c5be0ceb252577a2c3488e9ab87"
+      },
+      "8d395440d6b365c4296e0d8cda53d9e1fd1ba5e0": {
+        "raw_sha256": "99a823d4ae5e83a0bfe84128ecb4a6a4cd1b6c5be0ceb252577a2c3488e9ab87"
+      }
+    },
+    "unity/Assets/Scripts/Runtime/Instruments/Scissors.cs": {
+      "459f0895a377e6a042e22318d7dc1ab4e6e5bc86": {
+        "raw_sha256": "112f64fc1d9b33ff9cb687c4c39b4132e26b3f6d07904c0e936daff4223f5958"
+      },
+      "e21b5d95a5b56d4ba3bc5237fa20c300ad6312ea": {
+        "raw_sha256": "112f64fc1d9b33ff9cb687c4c39b4132e26b3f6d07904c0e936daff4223f5958"
+      },
+      "8d395440d6b365c4296e0d8cda53d9e1fd1ba5e0": {
+        "raw_sha256": "112f64fc1d9b33ff9cb687c4c39b4132e26b3f6d07904c0e936daff4223f5958"
+      }
+    },
+    "assets/case_001/centerlines.json": {
+      "459f0895a377e6a042e22318d7dc1ab4e6e5bc86": {
+        "raw_sha256": "129b58b118dd46869a7ce8fc4344215f12e442052ebae3de174d856fb96801ae"
+      },
+      "e21b5d95a5b56d4ba3bc5237fa20c300ad6312ea": {
+        "raw_sha256": "129b58b118dd46869a7ce8fc4344215f12e442052ebae3de174d856fb96801ae"
+      },
+      "8d395440d6b365c4296e0d8cda53d9e1fd1ba5e0": {
+        "raw_sha256": "129b58b118dd46869a7ce8fc4344215f12e442052ebae3de174d856fb96801ae"
+      }
+    },
+    "assets/case_004/centerlines.json": {
+      "459f0895a377e6a042e22318d7dc1ab4e6e5bc86": {
+        "raw_sha256": "22709c6a748491c0a2eb875fd04d60d6eadafe4e36ec58110b42d36bca45beed"
+      },
+      "e21b5d95a5b56d4ba3bc5237fa20c300ad6312ea": {
+        "raw_sha256": "22709c6a748491c0a2eb875fd04d60d6eadafe4e36ec58110b42d36bca45beed"
+      },
+      "8d395440d6b365c4296e0d8cda53d9e1fd1ba5e0": {
+        "raw_sha256": "22709c6a748491c0a2eb875fd04d60d6eadafe4e36ec58110b42d36bca45beed"
+      }
+    },
+    "assets/case_001/cystic_duct.glb": {
+      "459f0895a377e6a042e22318d7dc1ab4e6e5bc86": {
+        "raw_sha256": "c94dafeaae11db47307523e62a59953931b037c279a29f71928fcae30848d891",
+        "oid": "c614f336776329df20be966d65df89c8d5bd667ee85e250cfc9fd6b62fe01e55",
+        "bytes": 15512
+      },
+      "e21b5d95a5b56d4ba3bc5237fa20c300ad6312ea": {
+        "raw_sha256": "c94dafeaae11db47307523e62a59953931b037c279a29f71928fcae30848d891",
+        "oid": "c614f336776329df20be966d65df89c8d5bd667ee85e250cfc9fd6b62fe01e55",
+        "bytes": 15512
+      },
+      "8d395440d6b365c4296e0d8cda53d9e1fd1ba5e0": {
+        "raw_sha256": "c94dafeaae11db47307523e62a59953931b037c279a29f71928fcae30848d891",
+        "oid": "c614f336776329df20be966d65df89c8d5bd667ee85e250cfc9fd6b62fe01e55",
+        "bytes": 15512
+      }
+    },
+    "assets/case_001/cystic_artery.glb": {
+      "459f0895a377e6a042e22318d7dc1ab4e6e5bc86": {
+        "raw_sha256": "d6a227c7c16137f051d6b6990567cae1a0bc6af00b80f842683e568a5caebede",
+        "oid": "3ab0668edcc57867328af6428d1f9271f8e2fcdd7e9fc163323cdd382251c9a7",
+        "bytes": 15508
+      },
+      "e21b5d95a5b56d4ba3bc5237fa20c300ad6312ea": {
+        "raw_sha256": "d6a227c7c16137f051d6b6990567cae1a0bc6af00b80f842683e568a5caebede",
+        "oid": "3ab0668edcc57867328af6428d1f9271f8e2fcdd7e9fc163323cdd382251c9a7",
+        "bytes": 15508
+      },
+      "8d395440d6b365c4296e0d8cda53d9e1fd1ba5e0": {
+        "raw_sha256": "d6a227c7c16137f051d6b6990567cae1a0bc6af00b80f842683e568a5caebede",
+        "oid": "3ab0668edcc57867328af6428d1f9271f8e2fcdd7e9fc163323cdd382251c9a7",
+        "bytes": 15508
+      }
+    },
+    "assets/case_001/gallbladder.glb": {
+      "459f0895a377e6a042e22318d7dc1ab4e6e5bc86": {
+        "raw_sha256": "109ddc4e8c6b5792a89a126abbdf2bc954a5bb53fde8fab2498bc462b2a0dd1e",
+        "oid": "97edde8ede73b9a4b3e42a755aae569d80650cbfdee5d9bea1a46955a3158c4f",
+        "bytes": 145224
+      },
+      "e21b5d95a5b56d4ba3bc5237fa20c300ad6312ea": {
+        "raw_sha256": "109ddc4e8c6b5792a89a126abbdf2bc954a5bb53fde8fab2498bc462b2a0dd1e",
+        "oid": "97edde8ede73b9a4b3e42a755aae569d80650cbfdee5d9bea1a46955a3158c4f",
+        "bytes": 145224
+      },
+      "8d395440d6b365c4296e0d8cda53d9e1fd1ba5e0": {
+        "raw_sha256": "109ddc4e8c6b5792a89a126abbdf2bc954a5bb53fde8fab2498bc462b2a0dd1e",
+        "oid": "97edde8ede73b9a4b3e42a755aae569d80650cbfdee5d9bea1a46955a3158c4f",
+        "bytes": 145224
+      }
+    },
+    "assets/case_004/cystic_duct.glb": {
+      "459f0895a377e6a042e22318d7dc1ab4e6e5bc86": {
+        "raw_sha256": "6ef40454fe6d061f65d4a6ff13126ccf2201352f314982359f5b2b8c04abc589",
+        "oid": "0bf8a9221e684c6cccac6a0f59aa64a0855866f024d01de0651c9b179692db19",
+        "bytes": 15508
+      },
+      "e21b5d95a5b56d4ba3bc5237fa20c300ad6312ea": {
+        "raw_sha256": "6ef40454fe6d061f65d4a6ff13126ccf2201352f314982359f5b2b8c04abc589",
+        "oid": "0bf8a9221e684c6cccac6a0f59aa64a0855866f024d01de0651c9b179692db19",
+        "bytes": 15508
+      },
+      "8d395440d6b365c4296e0d8cda53d9e1fd1ba5e0": {
+        "raw_sha256": "6ef40454fe6d061f65d4a6ff13126ccf2201352f314982359f5b2b8c04abc589",
+        "oid": "0bf8a9221e684c6cccac6a0f59aa64a0855866f024d01de0651c9b179692db19",
+        "bytes": 15508
+      }
+    },
+    "assets/case_004/cystic_artery.glb": {
+      "459f0895a377e6a042e22318d7dc1ab4e6e5bc86": {
+        "raw_sha256": "e9bfb23674bf2800431cd2de0c523c5e89bc779c238b3b39394b484e28ebc5dc",
+        "oid": "93383e142d7b0f863ceea47f26fb4b85b58bd1993d00c43ec55f92008978bbf5",
+        "bytes": 15480
+      },
+      "e21b5d95a5b56d4ba3bc5237fa20c300ad6312ea": {
+        "raw_sha256": "e9bfb23674bf2800431cd2de0c523c5e89bc779c238b3b39394b484e28ebc5dc",
+        "oid": "93383e142d7b0f863ceea47f26fb4b85b58bd1993d00c43ec55f92008978bbf5",
+        "bytes": 15480
+      },
+      "8d395440d6b365c4296e0d8cda53d9e1fd1ba5e0": {
+        "raw_sha256": "e9bfb23674bf2800431cd2de0c523c5e89bc779c238b3b39394b484e28ebc5dc",
+        "oid": "93383e142d7b0f863ceea47f26fb4b85b58bd1993d00c43ec55f92008978bbf5",
+        "bytes": 15480
+      }
+    },
+    "assets/case_004/gallbladder.glb": {
+      "459f0895a377e6a042e22318d7dc1ab4e6e5bc86": {
+        "raw_sha256": "eeacc55bfedfcfa6a0c18b3f6e690fb7494c0ab253eae1418cd70a740ab1af14",
+        "oid": "ad0addae9f7eb0f61020ca004877e4e6ee5cae4ec1f6169e5d93f96dd83af534",
+        "bytes": 145136
+      },
+      "e21b5d95a5b56d4ba3bc5237fa20c300ad6312ea": {
+        "raw_sha256": "eeacc55bfedfcfa6a0c18b3f6e690fb7494c0ab253eae1418cd70a740ab1af14",
+        "oid": "ad0addae9f7eb0f61020ca004877e4e6ee5cae4ec1f6169e5d93f96dd83af534",
+        "bytes": 145136
+      },
+      "8d395440d6b365c4296e0d8cda53d9e1fd1ba5e0": {
+        "raw_sha256": "eeacc55bfedfcfa6a0c18b3f6e690fb7494c0ab253eae1418cd70a740ab1af14",
+        "oid": "ad0addae9f7eb0f61020ca004877e4e6ee5cae4ec1f6169e5d93f96dd83af534",
+        "bytes": 145136
+      }
+    }
+  },
+  "case_inputs": {
+    "case_001/gallbladder": "97edde8ede73b9a4b3e42a755aae569d80650cbfdee5d9bea1a46955a3158c4f",
+    "case_001/cystic_duct": "c614f336776329df20be966d65df89c8d5bd667ee85e250cfc9fd6b62fe01e55",
+    "case_001/cystic_artery": "3ab0668edcc57867328af6428d1f9271f8e2fcdd7e9fc163323cdd382251c9a7",
+    "case_004/gallbladder": "ad0addae9f7eb0f61020ca004877e4e6ee5cae4ec1f6169e5d93f96dd83af534",
+    "case_004/cystic_duct": "0bf8a9221e684c6cccac6a0f59aa64a0855866f024d01de0651c9b179692db19",
+    "case_004/cystic_artery": "93383e142d7b0f863ceea47f26fb4b85b58bd1993d00c43ec55f92008978bbf5"
+  },
+  "compiled_centerlines_record_exact_match_to_published_139": true,
+  "dedicated_full_vs_archived_lod": {
+    "old_lod_sha256": "430acce59dd99e6daf6a0a13dde8230a7ea5096be84a09291c721a2f71907d31",
+    "old_lod_triangles": 2490,
+    "present_in_selected_absent_in_139_lod": [
+      "scissors_clevis",
+      "scissors_closed_tip_ref",
+      "scissors_cutting_point",
+      "scissors_distal_tip",
+      "scissors_hinge_center",
+      "scissors_opposing_edge_point"
+    ],
+    "blades": {
+      "scissors_jaw_left": {
+        "old_bbox_mm": [
+          [
+            0.029999999242136255,
+            -2.1466000471264124,
+            -1.5385299921035767
+          ],
+          [
+            0.8699999889358878,
+            1.5379800461232662,
+            18.590029329061508
+          ]
+        ],
+        "selected_bbox_mm": [
+          [
+            0.029999999242136255,
+            -2.1466000471264124,
+            -1.5385299921035767
+          ],
+          [
+            0.8699999889358878,
+            1.5379800461232662,
+            23.19999970495701
+          ]
+        ],
+        "index_order_equal": true,
+        "indexed_max_vertex_displacement_mm": 4.6099703758955
+      },
+      "scissors_jaw_right": {
+        "old_bbox_mm": [
+          [
+            -0.8699999889358878,
+            -2.302230102941394,
+            -1.5390700427815318
+          ],
+          [
+            -0.029999999242136255,
+            1.5397099778056145,
+            18.53879913687706
+          ]
+        ],
+        "selected_bbox_mm": [
+          [
+            -0.8699999889358878,
+            -2.302230102941394,
+            -1.5390700427815318
+          ],
+          [
+            -0.029999999242136255,
+            1.5397099778056145,
+            23.134533315896988
+          ]
+        ],
+        "index_order_equal": true,
+        "indexed_max_vertex_displacement_mm": 4.595734179019928
+      }
+    }
+  },
+  "retain_original_139_receipts": {
+    "grasper_closed_lod": {
+      "sha256": "17f9238e82a254c88e41e828e2489c08c5f0f86e6d36e7af2a4001b491a6f6f5",
+      "zip_sha256": "540a899faa5afb894345803ba7cefeae55d31c41f8907a464839f02d4f717cb5",
+      "triangles": 2498,
+      "source": "https://github.com/changxlu/nychackathon/blob/d44d9b2c31fcc0b1abb7d7878572e3f41baaa367/assets/instruments/lod-scissors-checkpoint/grasper_closed_lod.glb.zip"
+    },
+    "clip_applier_lod": {
+      "sha256": "3bfdf3215ce00dba778900b590578387c81b8b8872149a1f80cf1b5bacb986f8",
+      "zip_sha256": "eb09f824d045d1937b1a9bc36803f75cba038aa26be2d2adad9bd53b85bfc868",
+      "triangles": 2498,
+      "source": "https://github.com/changxlu/nychackathon/blob/d44d9b2c31fcc0b1abb7d7878572e3f41baaa367/assets/instruments/lod-scissors-checkpoint/clip_applier_lod.glb.zip"
+    }
+  },
+  "original_147_fit_and_fixed_gap": {
+    "continuous_all_station_all_roll_projected_per_side_mm": {
+      "case_001/cystic_duct": 2.080085752728183,
+      "case_001/cystic_artery": 2.923085752728183,
+      "case_004/cystic_duct": 0.22008575272818298,
+      "case_004/cystic_artery": 2.0540857527281826
+    },
+    "old_gap_fixed_pose_count": 12,
+    "old_hit_artery": 5,
+    "interpretation": "Old positions centered the gap midpoint and used +/- projected duct tangent, not a target or commanded action. New fixtures use positive active contact, all six solids and a specific shared conditional cut station."
+  }
+}

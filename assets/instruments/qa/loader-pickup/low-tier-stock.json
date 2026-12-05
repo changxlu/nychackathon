@@ -1,0 +1,259 @@
+{
+  "result": "PASS",
+  "scope": "readback of four low-tier binaries in four nonpublished nested visual selectors; compiled stock C# with importer shim; not Unity, glTFast or PhysX",
+  "stock_reports": [
+    {
+      "id": "clip_applier",
+      "visual": "clip_applier/lod/clip_applier_lod.glb",
+      "explicit_fixed_tip": "clip_applier_tip_ref_closed",
+      "tip_parent": "clip_applier_root",
+      "meshfilter_triangles": 2346,
+      "all_visible_triangles": 2498,
+      "proxy": "clip_applier/loader-v2/contact_reference.json",
+      "verified_bodies": 15,
+      "verified_parent_paths": [
+        "clip_applier_root/clip_applier_handle",
+        "clip_applier_root/clip_applier_hinge",
+        "clip_applier_root/clip_applier_jaw_left",
+        "clip_applier_root/clip_applier_jaw_right",
+        "clip_applier_root/clip_applier_shaft"
+      ],
+      "tint": [
+        "clip_applier_jaw_left",
+        "clip_applier_jaw_right"
+      ],
+      "poses": [
+        {
+          "jaw": 0,
+          "angles": [
+            7.5,
+            -7.5
+          ]
+        },
+        {
+          "jaw": 0.5,
+          "angles": [
+            3.75,
+            -3.75
+          ]
+        },
+        {
+          "jaw": 1,
+          "angles": [
+            0,
+            0
+          ]
+        },
+        {
+          "jaw": 0,
+          "angles": [
+            7.5,
+            -7.5
+          ]
+        }
+      ]
+    },
+    {
+      "id": "grasper_L",
+      "visual": "grasper/lod/grasper_closed_lod.glb",
+      "explicit_fixed_tip": "tip_ref_closed",
+      "tip_parent": "grasper_root",
+      "meshfilter_triangles": 2498,
+      "all_visible_triangles": 2498,
+      "proxy": "grasper/loader-v2/contact_reference.json",
+      "verified_bodies": 11,
+      "verified_parent_paths": [
+        "grasper_root/grasper_jaw_left",
+        "grasper_root/grasper_jaw_right",
+        "grasper_root/grasper_shaft"
+      ],
+      "tint": [
+        "grasper_jaw_left",
+        "grasper_jaw_right"
+      ],
+      "poses": [
+        {
+          "jaw": 0,
+          "angles": [
+            0,
+            0
+          ]
+        },
+        {
+          "jaw": 0.5,
+          "angles": [
+            12.5,
+            -12.5
+          ]
+        },
+        {
+          "jaw": 1,
+          "angles": [
+            25,
+            -25
+          ]
+        },
+        {
+          "jaw": 0,
+          "angles": [
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "grasper_R",
+      "visual": "grasper/lod/grasper_closed_lod.glb",
+      "explicit_fixed_tip": "tip_ref_closed",
+      "tip_parent": "grasper_root",
+      "meshfilter_triangles": 2498,
+      "all_visible_triangles": 2498,
+      "proxy": "grasper/loader-v2/contact_reference.json",
+      "verified_bodies": 11,
+      "verified_parent_paths": [
+        "grasper_root/grasper_jaw_left",
+        "grasper_root/grasper_jaw_right",
+        "grasper_root/grasper_shaft"
+      ],
+      "tint": [
+        "grasper_jaw_left",
+        "grasper_jaw_right"
+      ],
+      "poses": [
+        {
+          "jaw": 0,
+          "angles": [
+            0,
+            0
+          ]
+        },
+        {
+          "jaw": 0.5,
+          "angles": [
+            12.5,
+            -12.5
+          ]
+        },
+        {
+          "jaw": 1,
+          "angles": [
+            25,
+            -25
+          ]
+        },
+        {
+          "jaw": 0,
+          "angles": [
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hook",
+      "visual": "hook/lod/hook_lod.glb",
+      "explicit_fixed_tip": "hook_active_tip",
+      "tip_parent": "hook_root",
+      "meshfilter_triangles": 2496,
+      "all_visible_triangles": 2496,
+      "proxy": "hook/loader-v2/contact_reference.json",
+      "verified_bodies": 30,
+      "verified_parent_paths": [
+        "hook_root/hook_electrode",
+        "hook_root/hook_neck",
+        "hook_root/hook_shaft"
+      ],
+      "tint": [
+        "hook_electrode"
+      ],
+      "poses": [
+        {
+          "jaw": 0,
+          "angles": []
+        },
+        {
+          "jaw": 0.5,
+          "angles": []
+        },
+        {
+          "jaw": 1,
+          "angles": []
+        },
+        {
+          "jaw": 0,
+          "angles": []
+        }
+      ]
+    },
+    {
+      "id": "scissors",
+      "visual": "scissors/lod/scissors_lod.glb",
+      "explicit_fixed_tip": "scissors_closed_tip_ref",
+      "tip_parent": "scissors_root",
+      "meshfilter_triangles": 2498,
+      "all_visible_triangles": 2498,
+      "proxy": "scissors/loader-v2/contact_reference.json",
+      "verified_bodies": 140,
+      "verified_parent_paths": [
+        "scissors_root/scissors_clevis",
+        "scissors_root/scissors_hinge",
+        "scissors_root/scissors_jaw_left",
+        "scissors_root/scissors_jaw_right",
+        "scissors_root/scissors_shaft"
+      ],
+      "tint": [
+        "scissors_jaw_left",
+        "scissors_jaw_right"
+      ],
+      "poses": [
+        {
+          "jaw": 0,
+          "angles": [
+            0,
+            0
+          ]
+        },
+        {
+          "jaw": 0.5,
+          "angles": [
+            -10.999999,
+            10.999999
+          ]
+        },
+        {
+          "jaw": 1,
+          "angles": [
+            -21.999998,
+            21.999998
+          ]
+        },
+        {
+          "jaw": 0,
+          "angles": [
+            0,
+            0
+          ]
+        }
+      ]
+    }
+  ],
+  "warnings": [],
+  "problems": [],
+  "historical_unmarked_clip": {
+    "sha256": "3bfdf3215ce00dba778900b590578387c81b8b8872149a1f80cf1b5bacb986f8",
+    "expected_rejection": true,
+    "stock_error": "<disposable-negative>/clip_applier/lod/clip_applier_lod.glb (clip_applier): tip_node: node 'clip_applier_tip_ref_closed' is not in the model. The tool keeps its primitives. Ask A."
+  },
+  "low_tier_sha256": {
+    "clip_applier": "dc1de99c9768687e19aa34a80bc246f9b80e4d7d0ee0210bc42257b652ff7d66",
+    "grasper": "17f9238e82a254c88e41e828e2489c08c5f0f86e6d36e7af2a4001b491a6f6f5",
+    "hook": "3b633c50a722291a34cca67e80562f5c72ca10a3ec266ac7e1b4db395e3c4e59",
+    "scissors": "c73c1f54d28f44d52c1797bbc3f5875ed60cd9b6ba3fe9d35f566085bd2efcb7"
+  },
+  "canonical_source_files_remained_unchanged": true,
+  "frozen_grasper_sha256": "742323c70b0350ac61045e561854599f7ca0724a432688e70e6b00025bbc195e",
+  "canonical_spec_changed_only_in_disposable_fixture": "visual (set to nested render LOD)",
+  "stock_sources_verified": 11
+}

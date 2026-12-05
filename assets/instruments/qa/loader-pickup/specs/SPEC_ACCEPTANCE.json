@@ -1,0 +1,592 @@
+{
+  "verdict": "offline accepted; no Unity import or clinical/gameplay claim",
+  "acceptance_pin": "e21b5d95a5b56d4ba3bc5237fa20c300ad6312ea",
+  "observed_heads": {
+    "observed_reference_count": 288,
+    "distinct_tip_tree_count": 158,
+    "scope": "advertised branch / PR heads fetched in release workspace (assets/instruments/**/tool.json); includes closed/merged PR refs; archive contents not asserted",
+    "preexisting_loose_tool_specs_at_checked_heads": [],
+    "accepted_main": "e21b5d95a5b56d4ba3bc5237fa20c300ad6312ea",
+    "later_observed_main": "8d395440d6b365c4296e0d8cda53d9e1fd1ba5e0"
+  },
+  "branch_pins": {
+    "PR139": "d1006894c552e162aa882533dd9725361b71065e",
+    "PR144": "e1c856726d9413df1dada0e4bc88343ac898a79a",
+    "PR147": "b27de44ca0d016393e5ab42699399162446a753b",
+    "PR110_unmodified_studio": "de47fd13383f274d5a57c39c8e377d2e4d3b521b"
+  },
+  "limits": {
+    "largest_extent_inclusive_m": [
+      0.01,
+      1.5
+    ],
+    "max_signed_positive_axial_overrun_m": 0.005,
+    "warn_triangles_strictly_above": 30000,
+    "whole_scene_project_goal_strictly_below": 100000,
+    "full_reference_not_stock_warning": 9008,
+    "pr139_selectable_lod_max": 2500,
+    "default_proxy_mode": "off",
+    "proxy_offset_per_part_m": 0.0003
+  },
+  "tools": {
+    "grasper": {
+      "runtime_spec_path": "assets/instruments/grasper/tool.json",
+      "runtime_spec_sha256": "5aa906e7d67c82e0dea004cc596151fb8d5fd796d34ebc494ca9a003429be809",
+      "visual": "assets/instruments/grasper/grasper_closed.glb",
+      "visual_sha256": "742323c70b0350ac61045e561854599f7ca0724a432688e70e6b00025bbc195e",
+      "proxy": "assets/instruments/grasper/loader-v2/contact_reference.json",
+      "proxy_sha256": "b3796907859d0dd52921fc3cf91206f06666372d0570c625d446e39e67888a14",
+      "ids": [
+        "grasper_L",
+        "grasper_R"
+      ],
+      "tip_node": "tip_ref_closed",
+      "tip_root_m": [
+        0.0,
+        0.0,
+        0.3532
+      ],
+      "tint_nodes": [
+        "grasper_jaw_left",
+        "grasper_jaw_right"
+      ],
+      "jaws": [
+        {
+          "node": "grasper_jaw_left",
+          "axis": [
+            1,
+            0,
+            0
+          ],
+          "open_deg": 25,
+          "closed_deg": 0
+        },
+        {
+          "node": "grasper_jaw_right",
+          "axis": [
+            1,
+            0,
+            0
+          ],
+          "open_deg": -25,
+          "closed_deg": 0
+        }
+      ],
+      "rest": "closed",
+      "full_visible_triangles": 9008,
+      "raw_bbox_root_m": [
+        [
+          -0.00858140829950571,
+          -0.06938005238771439,
+          -0.09287326037883759
+        ],
+        [
+          0.008605782873928547,
+          0.008579681627452374,
+          0.353199999704957
+        ]
+      ],
+      "raw_xyz_extent_m": [
+        0.017187191173434258,
+        0.07795973401516676,
+        0.4460732600837946
+      ],
+      "raw_signed_delta_z_m": -2.9504299003946244e-10,
+      "stock": {
+        "id": "grasper_L",
+        "full_visible_triangles": 9008,
+        "stock_meshfilter_triangles": 9008,
+        "stock_bounds_size_m": [
+          0.017187191,
+          0.07795973,
+          0.4460733
+        ],
+        "stock_signed_beyond_tip_m": 2.9802322e-08,
+        "tip": "tip_ref_closed",
+        "colliders": 11,
+        "per_active_collider_offset_m": 0.0003,
+        "synthetic_stock_tint_check": true,
+        "capsules": 1,
+        "convex": 10,
+        "opposed_pairs": 25,
+        "max_stock_hull_triangles": 76
+      },
+      "source_proxy_approximation_max_relative_volume_error": 0,
+      "disposition": "ACCEPT, no stock model warning",
+      "caveat": "Unchanged static closed visual and v2 proxies; fixed mount does not move the grab sphere or make the proximal 13.2 mm of jaw active.",
+      "khronos_report": {
+        "path": "assets/instruments/grasper/grasper_closed.glb",
+        "sha256": "742323c70b0350ac61045e561854599f7ca0724a432688e70e6b00025bbc195e",
+        "errors": 0,
+        "warnings": 0,
+        "infos": 5,
+        "hints": 14,
+        "messages": [
+          {
+            "code": "BUFFER_VIEW_TARGET_MISSING",
+            "message": "bufferView.target should be set for vertex or index data.",
+            "severity": 3,
+            "pointer": "/meshes/0/primitives/0/attributes/POSITION"
+          },
+          {
+            "code": "BUFFER_VIEW_TARGET_MISSING",
+            "message": "bufferView.target should be set for vertex or index data.",
+            "severity": 3,
+            "pointer": "/meshes/0/primitives/0/attributes/NORMAL"
+          },
+          {
+            "code": "BUFFER_VIEW_TARGET_MISSING",
+            "message": "bufferView.target should be set for vertex or index data.",
+            "severity": 3,
+            "pointer": "/meshes/0/primitives/0/indices"
+          },
+          {
+            "code": "BUFFER_VIEW_TARGET_MISSING",
+            "message": "bufferView.target should be set for vertex or index data.",
+            "severity": 3,
+            "pointer": "/meshes/1/primitives/0/attributes/POSITION"
+          },
+          {
+            "code": "BUFFER_VIEW_TARGET_MISSING",
+            "message": "bufferView.target should be set for vertex or index data.",
+            "severity": 3,
+            "pointer": "/meshes/1/primitives/0/attributes/NORMAL"
+          },
+          {
+            "code": "BUFFER_VIEW_TARGET_MISSING",
+            "message": "bufferView.target should be set for vertex or index data.",
+            "severity": 3,
+            "pointer": "/meshes/1/primitives/0/indices"
+          },
+          {
+            "code": "BUFFER_VIEW_TARGET_MISSING",
+            "message": "bufferView.target should be set for vertex or index data.",
+            "severity": 3,
+            "pointer": "/meshes/2/primitives/0/attributes/POSITION"
+          },
+          {
+            "code": "BUFFER_VIEW_TARGET_MISSING",
+            "message": "bufferView.target should be set for vertex or index data.",
+            "severity": 3,
+            "pointer": "/meshes/2/primitives/0/attributes/NORMAL"
+          },
+          {
+            "code": "BUFFER_VIEW_TARGET_MISSING",
+            "message": "bufferView.target should be set for vertex or index data.",
+            "severity": 3,
+            "pointer": "/meshes/2/primitives/0/indices"
+          },
+          {
+            "code": "BUFFER_VIEW_TARGET_MISSING",
+            "message": "bufferView.target should be set for vertex or index data.",
+            "severity": 3,
+            "pointer": "/meshes/3/primitives/0/attributes/POSITION"
+          },
+          {
+            "code": "BUFFER_VIEW_TARGET_MISSING",
+            "message": "bufferView.target should be set for vertex or index data.",
+            "severity": 3,
+            "pointer": "/meshes/3/primitives/0/attributes/NORMAL"
+          },
+          {
+            "code": "BUFFER_VIEW_TARGET_MISSING",
+            "message": "bufferView.target should be set for vertex or index data.",
+            "severity": 3,
+            "pointer": "/meshes/4/primitives/0/attributes/POSITION"
+          },
+          {
+            "code": "BUFFER_VIEW_TARGET_MISSING",
+            "message": "bufferView.target should be set for vertex or index data.",
+            "severity": 3,
+            "pointer": "/meshes/4/primitives/0/attributes/NORMAL"
+          },
+          {
+            "code": "BUFFER_VIEW_TARGET_MISSING",
+            "message": "bufferView.target should be set for vertex or index data.",
+            "severity": 3,
+            "pointer": "/meshes/4/primitives/0/indices"
+          },
+          {
+            "code": "NODE_EMPTY",
+            "message": "Empty node encountered.",
+            "severity": 2,
+            "pointer": "/nodes/6"
+          },
+          {
+            "code": "NODE_EMPTY",
+            "message": "Empty node encountered.",
+            "severity": 2,
+            "pointer": "/nodes/7"
+          },
+          {
+            "code": "NODE_EMPTY",
+            "message": "Empty node encountered.",
+            "severity": 2,
+            "pointer": "/nodes/8"
+          },
+          {
+            "code": "NODE_EMPTY",
+            "message": "Empty node encountered.",
+            "severity": 2,
+            "pointer": "/nodes/9"
+          },
+          {
+            "code": "NODE_EMPTY",
+            "message": "Empty node encountered.",
+            "severity": 2,
+            "pointer": "/nodes/10"
+          }
+        ]
+      },
+      "action_frame_recommendation": {
+        "authority": "action-owner additive frames.json patch; not a tool.json key or runtime behavior",
+        "rigid_root_center_mm": [
+          0,
+          0,
+          344.09
+        ],
+        "radius_mm": 11.7,
+        "residual_uncovered_gold_patch_axial_mm": 0,
+        "min_full_range_corner_margin_mm": 0.06313776027899642
+      }
+    },
+    "scissors": {
+      "runtime_spec_path": "assets/instruments/scissors/tool.json",
+      "runtime_spec_sha256": "3b5c2badb79256bd04d1a1cbaaf940ae0dbf712c723fe3b363076d167cbae281",
+      "visual": "assets/instruments/scissors/scissors.glb",
+      "visual_sha256": "cb07db253de5092560ab8da08990a166f0a64d0ca382c1f09224e939a725f6c1",
+      "proxy": "assets/instruments/scissors/loader-v2/contact_reference.json",
+      "proxy_sha256": "707dae12ed18b8f32a0f87503ba3ca9d1982e3ac194ad494e1b12c59f5963d1b",
+      "ids": [
+        "scissors"
+      ],
+      "tip_node": "scissors_closed_tip_ref",
+      "tip_root_m": [
+        0.0,
+        0.0,
+        0.3532
+      ],
+      "tint_nodes": [
+        "scissors_jaw_left",
+        "scissors_jaw_right"
+      ],
+      "jaws": [
+        {
+          "node": "scissors_jaw_left",
+          "axis": [
+            1,
+            0,
+            0
+          ],
+          "open_deg": -22,
+          "closed_deg": 0
+        },
+        {
+          "node": "scissors_jaw_right",
+          "axis": [
+            1,
+            0,
+            0
+          ],
+          "open_deg": 22,
+          "closed_deg": 0
+        }
+      ],
+      "rest": "closed",
+      "full_visible_triangles": 6276,
+      "raw_bbox_root_m": [
+        [
+          -0.007763789966702461,
+          -0.06538423895835876,
+          -0.0848354920744896
+        ],
+        [
+          0.0077657499350607395,
+          0.007351180072873831,
+          0.353199999704957
+        ]
+      ],
+      "raw_xyz_extent_m": [
+        0.0155295399017632,
+        0.0727354190312326,
+        0.4380354917794466
+      ],
+      "raw_signed_delta_z_m": -2.9504299003946244e-10,
+      "stock": {
+        "id": "scissors",
+        "full_visible_triangles": 6276,
+        "stock_meshfilter_triangles": 6276,
+        "stock_bounds_size_m": [
+          0.015529539,
+          0.07273542,
+          0.43803552
+        ],
+        "stock_signed_beyond_tip_m": 2.9802322e-08,
+        "tip": "scissors_closed_tip_ref",
+        "colliders": 140,
+        "per_active_collider_offset_m": 0.0003,
+        "synthetic_stock_tint_check": true,
+        "capsules": 0,
+        "convex": 140,
+        "opposed_pairs": 9,
+        "max_stock_hull_triangles": 116
+      },
+      "source_proxy_approximation_max_relative_volume_error": 4.440892098500626e-16,
+      "disposition": "ACCEPT, no stock model warning",
+      "caveat": "Cutting point as mount rejects (10.7 mm behind). Actual moving physical tip as mount accepts at rest but drifts 8.887048 mm; the selected supported station is off-surface. 140 optional colliders; profile before enabling.",
+      "khronos_report": {
+        "path": "assets/instruments/scissors/scissors.glb",
+        "sha256": "cb07db253de5092560ab8da08990a166f0a64d0ca382c1f09224e939a725f6c1",
+        "errors": 0,
+        "warnings": 0,
+        "infos": 0,
+        "hints": 0,
+        "messages": []
+      }
+    },
+    "clip_applier": {
+      "runtime_spec_path": "assets/instruments/clip_applier/tool.json",
+      "runtime_spec_sha256": "4f74c39b6d89e52cb6d39eaa24e7b37edd51654c453bff77e982a300ba8ba6b0",
+      "visual": "assets/instruments/clip_applier/clip_applier_loader.glb",
+      "visual_sha256": "6ed9b86e047492de38d3901625a9043c4a4ba42d2048b1a3837dc920f155acfa",
+      "proxy": "assets/instruments/clip_applier/loader-v2/contact_reference.json",
+      "proxy_sha256": "c3228ab972a96d8c08900d7a0adc985d2b9e7dea368a568872dc3507b9b65c04",
+      "ids": [
+        "clip_applier"
+      ],
+      "tip_node": "clip_applier_tip_ref_closed",
+      "tip_root_m": [
+        0.0,
+        0.0,
+        0.348074072223
+      ],
+      "tint_nodes": [
+        "clip_applier_jaw_left",
+        "clip_applier_jaw_right"
+      ],
+      "jaws": [
+        {
+          "node": "clip_applier_jaw_left",
+          "axis": [
+            1,
+            0,
+            0
+          ],
+          "open_deg": 0,
+          "closed_deg": 7.5
+        },
+        {
+          "node": "clip_applier_jaw_right",
+          "axis": [
+            1,
+            0,
+            0
+          ],
+          "open_deg": 0,
+          "closed_deg": -7.5
+        }
+      ],
+      "rest": "open_loaded",
+      "full_visible_triangles": 5586,
+      "raw_bbox_root_m": [
+        [
+          -0.007005330175161362,
+          -0.07477440685033798,
+          -0.06979081779718399
+        ],
+        [
+          0.007025519851595163,
+          0.00800000037997961,
+          0.3477200008183718
+        ]
+      ],
+      "raw_xyz_extent_m": [
+        0.014030850026756525,
+        0.08277440723031759,
+        0.4175108186155558
+      ],
+      "raw_signed_delta_z_m": -0.00035407140462823117,
+      "stock": {
+        "id": "clip_applier",
+        "full_visible_triangles": 5586,
+        "stock_meshfilter_triangles": 5434,
+        "stock_bounds_size_m": [
+          0.01403085,
+          0.08277441,
+          0.41751084
+        ],
+        "stock_signed_beyond_tip_m": -0.0003540516,
+        "tip": "clip_applier_tip_ref_closed",
+        "colliders": 15,
+        "per_active_collider_offset_m": 0.0003,
+        "synthetic_stock_tint_check": true,
+        "capsules": 0,
+        "convex": 15,
+        "opposed_pairs": 16,
+        "max_stock_hull_triangles": 140
+      },
+      "source_proxy_approximation_max_relative_volume_error": 8.43607783629352e-09,
+      "disposition": "ACCEPT, no stock model warning",
+      "caveat": "Original has no tip node; explicit original use rejects; fallback open station differs 0.354071 mm from desired fixed full-stroke mount. Only the derived root marker is new. Loaded-clip morph/sockets/actions not driven by stock SetJaw.",
+      "khronos_report": {
+        "path": "assets/instruments/clip_applier/clip_applier_loader.glb",
+        "sha256": "6ed9b86e047492de38d3901625a9043c4a4ba42d2048b1a3837dc920f155acfa",
+        "errors": 0,
+        "warnings": 0,
+        "infos": 1,
+        "hints": 0,
+        "messages": [
+          {
+            "code": "NODE_EMPTY",
+            "message": "Empty node encountered.",
+            "severity": 2,
+            "pointer": "/nodes/8"
+          }
+        ]
+      }
+    },
+    "hook": {
+      "runtime_spec_path": "assets/instruments/hook/tool.json",
+      "runtime_spec_sha256": "0eb72eb4782f9a33c1bdc24047459f408d75f54c3d700b0cf6f3180292e808ca",
+      "visual": "assets/instruments/hook/hook.glb",
+      "visual_sha256": "7b47ea4c072eca259ae7d6bf1fef5c3a02a370ef9d04b8638804702bb410ee85",
+      "proxy": "assets/instruments/hook/loader-v2/contact_reference.json",
+      "proxy_sha256": "67e8f350f9ca9c0c87deae9f97ec258dfcf51d8f2f1c1fc70df0c32c20bae99f",
+      "ids": [
+        "hook"
+      ],
+      "tip_node": "hook_active_tip",
+      "tip_root_m": [
+        0.0,
+        -0.0019,
+        0.3532
+      ],
+      "tint_nodes": [
+        "hook_electrode"
+      ],
+      "jaws": [],
+      "rest": "fixed",
+      "full_visible_triangles": 7968,
+      "raw_bbox_root_m": [
+        [
+          -0.010937691666185856,
+          -0.012799999676644802,
+          -0.12600000202655792
+        ],
+        [
+          0.010937691666185856,
+          0.010400000028312206,
+          0.3532000002861023
+        ]
+      ],
+      "raw_xyz_extent_m": [
+        0.02187538333237171,
+        0.02319999970495701,
+        0.47920000231266024
+      ],
+      "raw_signed_delta_z_m": 2.861023085110048e-10,
+      "stock": {
+        "id": "hook",
+        "full_visible_triangles": 7968,
+        "stock_meshfilter_triangles": 7968,
+        "stock_bounds_size_m": [
+          0.021875383,
+          0.0232,
+          0.47919998
+        ],
+        "stock_signed_beyond_tip_m": 0,
+        "tip": "hook_active_tip",
+        "colliders": 30,
+        "per_active_collider_offset_m": 0.0003,
+        "synthetic_stock_tint_check": true,
+        "capsules": 0,
+        "convex": 30,
+        "opposed_pairs": 0,
+        "max_stock_hull_triangles": 222
+      },
+      "source_proxy_approximation_max_relative_volume_error": 2.086101802412088e-08,
+      "disposition": "ACCEPT, no stock model warning",
+      "caveat": "Real off-axis surface marker. Stock probe remains offset from it. Three curved heel shapes subdivided after stock triangulation failed topology.",
+      "khronos_report": {
+        "path": "assets/instruments/hook/hook.glb",
+        "sha256": "7b47ea4c072eca259ae7d6bf1fef5c3a02a370ef9d04b8638804702bb410ee85",
+        "errors": 0,
+        "warnings": 0,
+        "infos": 0,
+        "hints": 0,
+        "messages": []
+      }
+    }
+  },
+  "checks": {
+    "portable_python_negative_mutations_rejected": 137,
+    "stock_cs_files_compared_to_pinned_git_blobs": 11,
+    "net_sdk_used": "8.0.428",
+    "compiled_stock_scan_problems": [],
+    "compiled_stock_warnings": [],
+    "comparison_with_actual_release_smoke_tree": "passed against all four specs, visuals, eight runtime JSONs and original semantic companions",
+    "stock_hull_topology": "all final bodies checked: 2 faces per edge, nondegenerate, positive volume, <=255 triangles each. No PhysX cooking was done.",
+    "raw_accessor_bounds_match_binary_positions": true,
+    "synthetic_tint_and_active_per_shape_offsets": "PASS for every intended tint node, no shafts tinted, every active trigger set to .00030 m and cross-jaw pair requests recorded in memory"
+  },
+  "sources": {
+    "spec": "https://github.com/changxlu/nychackathon/blob/e21b5d95a5b56d4ba3bc5237fa20c300ad6312ea/unity/Assets/Scripts/Runtime/Instruments/ToolSpec.cs#L108-L151",
+    "spec-infer": "https://github.com/changxlu/nychackathon/blob/e21b5d95a5b56d4ba3bc5237fa20c300ad6312ea/unity/Assets/Scripts/Runtime/Instruments/ToolSpec.cs#L160-L233",
+    "proxy-scan": "https://github.com/changxlu/nychackathon/blob/e21b5d95a5b56d4ba3bc5237fa20c300ad6312ea/unity/Assets/Scripts/Runtime/Instruments/ToolSpec.cs#L242-L273",
+    "spec-jaws": "https://github.com/changxlu/nychackathon/blob/e21b5d95a5b56d4ba3bc5237fa20c300ad6312ea/unity/Assets/Scripts/Runtime/Instruments/ToolSpec.cs#L292-L390",
+    "spec-inside": "https://github.com/changxlu/nychackathon/blob/e21b5d95a5b56d4ba3bc5237fa20c300ad6312ea/unity/Assets/Scripts/Runtime/Instruments/ToolSpec.cs#L405-L452",
+    "limits": "https://github.com/changxlu/nychackathon/blob/e21b5d95a5b56d4ba3bc5237fa20c300ad6312ea/unity/Assets/Scripts/Runtime/Instruments/ToolSpec.cs#L48-L63",
+    "loader-fail": "https://github.com/changxlu/nychackathon/blob/e21b5d95a5b56d4ba3bc5237fa20c300ad6312ea/unity/Assets/Scripts/Runtime/Instruments/ToolModelLoader.cs#L187-L228",
+    "loader-tri": "https://github.com/changxlu/nychackathon/blob/e21b5d95a5b56d4ba3bc5237fa20c300ad6312ea/unity/Assets/Scripts/Runtime/Instruments/ToolModelLoader.cs#L274-L307",
+    "filechecks": "https://github.com/changxlu/nychackathon/blob/e21b5d95a5b56d4ba3bc5237fa20c300ad6312ea/unity/Assets/Scripts/Runtime/Instruments/ToolModelLoader.cs#L542-L560",
+    "host": "https://github.com/changxlu/nychackathon/blob/e21b5d95a5b56d4ba3bc5237fa20c300ad6312ea/unity/Assets/Scripts/Runtime/Instruments/ToolModelLoader.cs#L399-L445",
+    "tip": "https://github.com/changxlu/nychackathon/blob/e21b5d95a5b56d4ba3bc5237fa20c300ad6312ea/unity/Assets/Scripts/Runtime/Instruments/ToolModel.cs#L163-L240",
+    "find": "https://github.com/changxlu/nychackathon/blob/e21b5d95a5b56d4ba3bc5237fa20c300ad6312ea/unity/Assets/Scripts/Runtime/Instruments/ToolModel.cs#L86-L158",
+    "move": "https://github.com/changxlu/nychackathon/blob/e21b5d95a5b56d4ba3bc5237fa20c300ad6312ea/unity/Assets/Scripts/Runtime/Instruments/ToolModel.cs#L252-L260",
+    "jaw": "https://github.com/changxlu/nychackathon/blob/e21b5d95a5b56d4ba3bc5237fa20c300ad6312ea/unity/Assets/Scripts/Runtime/Instruments/ToolModel.cs#L410-L427",
+    "tint": "https://github.com/changxlu/nychackathon/blob/e21b5d95a5b56d4ba3bc5237fa20c300ad6312ea/unity/Assets/Scripts/Runtime/Instruments/ToolModel.cs#L365-L394",
+    "tint2": "https://github.com/changxlu/nychackathon/blob/e21b5d95a5b56d4ba3bc5237fa20c300ad6312ea/unity/Assets/Scripts/Runtime/Instruments/InstrumentBase.cs#L142-L158",
+    "units": "https://github.com/changxlu/nychackathon/blob/e21b5d95a5b56d4ba3bc5237fa20c300ad6312ea/AGENTS.md#L23-L41",
+    "budget": "https://github.com/changxlu/nychackathon/blob/e21b5d95a5b56d4ba3bc5237fa20c300ad6312ea/assets/instruments/TOOL_SPEC.md#L7-L13",
+    "spec-base": "https://github.com/changxlu/nychackathon/blob/e21b5d95a5b56d4ba3bc5237fa20c300ad6312ea/unity/Assets/Scripts/Runtime/Instruments/ToolSpec.cs#L13-L20",
+    "proxies": "https://github.com/changxlu/nychackathon/blob/e21b5d95a5b56d4ba3bc5237fa20c300ad6312ea/unity/Assets/Scripts/Runtime/Instruments/ToolModelProxySet.cs#L94-L162",
+    "shape": "https://github.com/changxlu/nychackathon/blob/e21b5d95a5b56d4ba3bc5237fa20c300ad6312ea/unity/Assets/Scripts/Runtime/Instruments/ToolModelProxySet.cs#L164-L238",
+    "proxyattach": "https://github.com/changxlu/nychackathon/blob/e21b5d95a5b56d4ba3bc5237fa20c300ad6312ea/unity/Assets/Scripts/Runtime/Instruments/ToolModelProxies.cs#L71-L169",
+    "pair": "https://github.com/changxlu/nychackathon/blob/e21b5d95a5b56d4ba3bc5237fa20c300ad6312ea/unity/Assets/Scripts/Runtime/Instruments/ToolModelProxies.cs#L173-L216",
+    "hull": "https://github.com/changxlu/nychackathon/blob/e21b5d95a5b56d4ba3bc5237fa20c300ad6312ea/unity/Assets/Scripts/Runtime/Instruments/ToolModelHull.cs#L17-L38",
+    "gh": "https://github.com/changxlu/nychackathon/blob/e21b5d95a5b56d4ba3bc5237fa20c300ad6312ea/unity/docs/instruments/grasper-model-hook.md#L27-L43",
+    "gm": "https://github.com/changxlu/nychackathon/blob/e21b5d95a5b56d4ba3bc5237fa20c300ad6312ea/assets/instruments/grasper/frames.json#L1-L47",
+    "cm": "https://github.com/changxlu/nychackathon/blob/e21b5d95a5b56d4ba3bc5237fa20c300ad6312ea/assets/instruments/clip_applier/frames.json#L1-L39",
+    "clipmarker": "https://github.com/changxlu/nychackathon/blob/e21b5d95a5b56d4ba3bc5237fa20c300ad6312ea/assets/instruments/clip_applier/companion/clip_applier_frames.json#L7-L40",
+    "guide": "https://github.com/changxlu/nychackathon/blob/e21b5d95a5b56d4ba3bc5237fa20c300ad6312ea/assets/instruments/TOOL_REVIEW.md#L10-L20",
+    "gc": "https://github.com/changxlu/nychackathon/blob/e21b5d95a5b56d4ba3bc5237fa20c300ad6312ea/assets/instruments/grasper/companion-v2/grasper_contact_reference.json#L2-L30",
+    "cp": "https://github.com/changxlu/nychackathon/blob/e21b5d95a5b56d4ba3bc5237fa20c300ad6312ea/assets/instruments/clip_applier/companion/proxy_spec.json#L2-L42",
+    "cc": "https://github.com/changxlu/nychackathon/blob/e21b5d95a5b56d4ba3bc5237fa20c300ad6312ea/assets/instruments/clip_applier/companion/clip_applier_contact_reference.json#L2-L32",
+    "actions": "https://github.com/changxlu/nychackathon/blob/e21b5d95a5b56d4ba3bc5237fa20c300ad6312ea/unity/Assets/Scripts/Runtime/Instruments/InstrumentBase.cs#L75-L103",
+    "sc": "https://github.com/changxlu/nychackathon/blob/e21b5d95a5b56d4ba3bc5237fa20c300ad6312ea/unity/Assets/Scripts/Runtime/Instruments/Scissors.cs#L21-L35",
+    "sc2": "https://github.com/changxlu/nychackathon/blob/e21b5d95a5b56d4ba3bc5237fa20c300ad6312ea/unity/Assets/Scripts/Runtime/Instruments/Scissors.cs#L64-L87",
+    "hk": "https://github.com/changxlu/nychackathon/blob/e21b5d95a5b56d4ba3bc5237fa20c300ad6312ea/unity/Assets/Scripts/Runtime/Instruments/Hook.cs#L21-L33",
+    "cl": "https://github.com/changxlu/nychackathon/blob/e21b5d95a5b56d4ba3bc5237fa20c300ad6312ea/unity/Assets/Scripts/Runtime/Instruments/ClipApplier.cs#L43-L50",
+    "pkg": "https://github.com/changxlu/nychackathon/blob/e21b5d95a5b56d4ba3bc5237fa20c300ad6312ea/unity/Packages/packages-lock.json#L13-L22",
+    "139": "https://github.com/changxlu/nychackathon/blob/d1006894c552e162aa882533dd9725361b71065e/assets/instruments/TOOL_SPEC.md#L7-L11",
+    "sm": "https://github.com/changxlu/nychackathon/blob/b27de44ca0d016393e5ab42699399162446a753b/assets/instruments/scissors/frames.json#L18-L66",
+    "spose": "https://github.com/changxlu/nychackathon/blob/b27de44ca0d016393e5ab42699399162446a753b/assets/instruments/scissors/frames.json#L70-L150",
+    "sclevis": "https://github.com/changxlu/nychackathon/blob/b27de44ca0d016393e5ab42699399162446a753b/assets/instruments/scissors/source/build.py#L33-L70",
+    "sproxy": "https://github.com/changxlu/nychackathon/blob/b27de44ca0d016393e5ab42699399162446a753b/assets/instruments/scissors/source/build.py#L220-L268",
+    "srec": "https://github.com/changxlu/nychackathon/blob/b27de44ca0d016393e5ab42699399162446a753b/assets/instruments/scissors/qa/delivery-receipt.json#L16-L35",
+    "hm": "https://github.com/changxlu/nychackathon/blob/e1c856726d9413df1dada0e4bc88343ac898a79a/assets/instruments/hook/frames.json#L2-L45",
+    "hrec": "https://github.com/changxlu/nychackathon/blob/e1c856726d9413df1dada0e4bc88343ac898a79a/assets/instruments/hook/PICKUP_STATUS.md#L3-L7",
+    "hp": "https://github.com/changxlu/nychackathon/blob/e1c856726d9413df1dada0e4bc88343ac898a79a/assets/instruments/hook/companion/proxy_spec.json#L15-L49",
+    "hcont": "https://github.com/changxlu/nychackathon/blob/e1c856726d9413df1dada0e4bc88343ac898a79a/assets/instruments/hook/companion/hook_contact_reference.json#L10-L47",
+    "clipload": "https://github.com/changxlu/nychackathon/blob/e21b5d95a5b56d4ba3bc5237fa20c300ad6312ea/assets/instruments/clip_applier/physics_profile.json#L235-L253",
+    "import": "https://github.com/needle-mirror/com.unity.cloud.gltfast/blob/049f834773768da9069e5b7a9148b4c3082fa14c/Runtime/Scripts/GameObjectInstantiator.cs#L242-L276"
+  },
+  "evidence_sha256": {
+    "geometry.json": "3113b7bb2f7c5215b2a3dd2f47f11a573d862b737174e6b980d48c0b7c60645a",
+    "stock_results.json": "fd994055eff5e952a4757f69581c05740e067a74353d9dcac56cdb8b91831cbf",
+    "proxy_proofs.json": "8b21125efe63054b38692366c2d5e4fb9e4060da26d7da63fc09b132c33a0fe1",
+    "clip_marker_proof.json": "c1ab011dd914e2018d4b6599feb81f3c22d33ecafb1452d43ccc5c4965ea5552",
+    "inventory.json": "023c3d9297621e96567aaf1e1cabf2ec4f09068a7d3cc44b3c47d003a12f7a30",
+    "mutations.log": "9e29f18ed98d242f3868e4dd51fb22f76f821823d8797e023da630f9f5bd63a3"
+  }
+}

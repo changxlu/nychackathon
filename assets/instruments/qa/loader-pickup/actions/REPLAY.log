@@ -1,0 +1,12 @@
+test_01_immutable_source_and_media (__main__.ActionTests.test_01_immutable_source_and_media) ... ok
+test_02_patch_only_add_no_unknown_or_reapply (__main__.ActionTests.test_02_patch_only_add_no_unknown_or_reapply) ... ok
+test_03_grasper_all_corners_authored_signs_and_uncovered_gold (__main__.ActionTests.test_03_grasper_all_corners_authored_signs_and_uncovered_gold) ... ok
+test_04_measured_shaft_sides_and_real_clip_morph (__main__.ActionTests.test_04_measured_shaft_sides_and_real_clip_morph) ... ok
+test_05_inputs_match_source_and_time_rule (__main__.ActionTests.test_05_inputs_match_source_and_time_rule) ... ok
+test_06_outcomes_rollback_and_sidecar_promotion (__main__.ActionTests.test_06_outcomes_rollback_and_sidecar_promotion) ... ok
+test_07_replay_four_case_targets_from_packed_meshes (__main__.ActionTests.test_07_replay_four_case_targets_from_packed_meshes) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 26.101s
+
+OK

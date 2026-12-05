@@ -1,0 +1,393 @@
+{
+  "schema": "blade-disk-witness/1",
+  "geometry": {
+    "selection": "Only sealed full and LOD GLBs, verified contact map and blade interface were accessible to the geometric selection function. No case file, width, station, fit result or gate participates.",
+    "coordinates": "[Z,Y] root mm (not [Y,Z]); projection across ALL X. Absolute local X rotations: left -22 degrees, right +22 degrees.",
+    "angle_per_blade_degrees": 22.0,
+    "hinge_root_z_mm": 330.0,
+    "old_center_root_zy_mm": [
+      342.5,
+      -0.957585698075891
+    ],
+    "old_center_clearance_mm": 3.2504807638352986,
+    "common_continuous_active_root_z_mm": [
+      332.9478490598861,
+      345.7504807638353
+    ],
+    "max_possible_radius_from_Z_alone_mm": 6.401315851974601,
+    "contact_map": "https://github.com/changxlu/nychackathon/blob/d44d9b2c31fcc0b1abb7d7878572e3f41baaa367/assets/instruments/scissors/companion/scissors_contact_reference.json",
+    "blade_interface": "https://github.com/changxlu/nychackathon/blob/d44d9b2c31fcc0b1abb7d7878572e3f41baaa367/assets/instruments/scissors/blade-interface.json",
+    "raw_geometry_only_candidate_zy_mm": [
+      341.6331163376664,
+      -0.49029782531123667
+    ],
+    "optimizer_numerical_tolerance_mm": 1e-08,
+    "shared_component_optimum_bracket": {
+      "single_opening_optimum_lower_mm": 4.117364326168876,
+      "single_opening_optimum_upper_mm": 4.117366080631875,
+      "terminal_boxes": 108,
+      "boxes_tested": 215,
+      "bound_guard_mm": 1e-07,
+      "stop_interval_width_mm": 2e-06
+    },
+    "rounded_center_root_zy_mm": [
+      341.633,
+      -0.49
+    ],
+    "rounded_center_relative_to_hinge_zy_mm": [
+      11.633,
+      -0.49
+    ],
+    "direct_clearance_after_center_rounding_mm": 4.11704560801907,
+    "safe_radius_downrounded_mm": 4.117,
+    "distance_guard_before_floor_mm": 1e-07,
+    "witnesses": {
+      "full": {
+        "source": "https://github.com/changxlu/nychackathon/blob/d44d9b2c31fcc0b1abb7d7878572e3f41baaa367/assets/instruments/lod-scissors-checkpoint/scissors.glb.zip",
+        "glb_sha256": "f862a747ae9c7b9088bdabc75c95bc7f2d3b3e8f38e4eb8e4832119ad7f0270f",
+        "radius_mm": 4.11704560801907,
+        "limiter": "/scissors_root/scissors_jaw_left::0",
+        "near_active_Z_clearance_mm": 8.685150940113886,
+        "far_active_Z_clearance_mm": 4.117480763835317,
+        "total_triangles": 5752,
+        "total_projected_segments": 17256,
+        "direct_by_render_primitive": {
+          "/scissors_root/scissors_shaft::0": {
+            "triangles": 764,
+            "edge_segments_checked": 2292,
+            "nondegenerate_faces_containing_center": 0,
+            "distance_mm": 9.793414112596675,
+            "primitive_triangle_index": 110,
+            "edge_index": 0,
+            "nearest_zy_mm": [
+              331.84754848480225,
+              -0.09516000136500224
+            ]
+          },
+          "/scissors_root/scissors_jaw_left::0": {
+            "triangles": 516,
+            "edge_segments_checked": 1548,
+            "nondegenerate_faces_containing_center": 0,
+            "distance_mm": 4.11704560801907,
+            "primitive_triangle_index": 84,
+            "edge_index": 2,
+            "nearest_zy_mm": [
+              340.4301118228861,
+              3.4474007380337515
+            ]
+          },
+          "/scissors_root/scissors_jaw_right::0": {
+            "triangles": 496,
+            "edge_segments_checked": 1488,
+            "nondegenerate_faces_containing_center": 0,
+            "distance_mm": 4.117561482265009,
+            "primitive_triangle_index": 107,
+            "edge_index": 2,
+            "nearest_zy_mm": [
+              339.53583511485135,
+              -4.033474566683378
+            ]
+          },
+          "/scissors_root/scissors_hinge::0": {
+            "triangles": 176,
+            "edge_segments_checked": 528,
+            "nondegenerate_faces_containing_center": 0,
+            "distance_mm": 10.945573383762238,
+            "primitive_triangle_index": 0,
+            "edge_index": 0,
+            "nearest_zy_mm": [
+              330.698400021065,
+              0.0
+            ]
+          },
+          "/scissors_root/scissors_handle::0": {
+            "triangles": 3800,
+            "edge_segments_checked": 11400,
+            "nondegenerate_faces_containing_center": 0,
+            "distance_mm": 341.633,
+            "primitive_triangle_index": 3442,
+            "edge_index": 0,
+            "nearest_zy_mm": [
+              0.0,
+              -0.49000000000000005
+            ]
+          }
+        },
+        "distance_to_verified_active_bevel_each_jaw_mm": {
+          "/scissors_root/scissors_jaw_left::0": 4.11704560801907,
+          "/scissors_root/scissors_jaw_right::0": 4.117561482265009
+        }
+      },
+      "lod": {
+        "source": "https://github.com/changxlu/nychackathon/blob/d44d9b2c31fcc0b1abb7d7878572e3f41baaa367/assets/instruments/lod-scissors-checkpoint/scissors_lod.glb.zip",
+        "glb_sha256": "430acce59dd99e6daf6a0a13dde8230a7ea5096be84a09291c721a2f71907d31",
+        "radius_mm": 4.11704560801907,
+        "limiter": "/scissors_root/scissors_jaw_left::0",
+        "near_active_Z_clearance_mm": 8.685150940113886,
+        "far_active_Z_clearance_mm": 4.117480763835317,
+        "total_triangles": 2490,
+        "total_projected_segments": 7470,
+        "direct_by_render_primitive": {
+          "/scissors_root/scissors_shaft::0": {
+            "triangles": 542,
+            "edge_segments_checked": 1626,
+            "nondegenerate_faces_containing_center": 0,
+            "distance_mm": 9.794086186065803,
+            "primitive_triangle_index": 90,
+            "edge_index": 0,
+            "nearest_zy_mm": [
+              331.8456709384918,
+              -0.1262500009033829
+            ]
+          },
+          "/scissors_root/scissors_jaw_left::0": {
+            "triangles": 516,
+            "edge_segments_checked": 1548,
+            "nondegenerate_faces_containing_center": 0,
+            "distance_mm": 4.11704560801907,
+            "primitive_triangle_index": 84,
+            "edge_index": 2,
+            "nearest_zy_mm": [
+              340.4301118228861,
+              3.4474007380337515
+            ]
+          },
+          "/scissors_root/scissors_jaw_right::0": {
+            "triangles": 496,
+            "edge_segments_checked": 1488,
+            "nondegenerate_faces_containing_center": 0,
+            "distance_mm": 4.117561482265009,
+            "primitive_triangle_index": 107,
+            "edge_index": 2,
+            "nearest_zy_mm": [
+              339.53583511485135,
+              -4.033474566683378
+            ]
+          },
+          "/scissors_root/scissors_hinge::0": {
+            "triangles": 76,
+            "edge_segments_checked": 228,
+            "nondegenerate_faces_containing_center": 0,
+            "distance_mm": 10.945573383762238,
+            "primitive_triangle_index": 14,
+            "edge_index": 1,
+            "nearest_zy_mm": [
+              330.698400021065,
+              0.0
+            ]
+          },
+          "/scissors_root/scissors_handle::0": {
+            "triangles": 860,
+            "edge_segments_checked": 2580,
+            "nondegenerate_faces_containing_center": 0,
+            "distance_mm": 341.633,
+            "primitive_triangle_index": 788,
+            "edge_index": 0,
+            "nearest_zy_mm": [
+              0.0,
+              -0.4899999999999999
+            ]
+          }
+        },
+        "distance_to_verified_active_bevel_each_jaw_mm": {
+          "/scissors_root/scissors_jaw_left::0": 4.11704560801907,
+          "/scissors_root/scissors_jaw_right::0": 4.117561482265009
+        }
+      }
+    }
+  },
+  "case_comparison": {
+    "old_case_pin": "ffee2b904f1d0d367354ca3eb38b1cf09a3a2db8",
+    "old_radius_receipt_url": "https://github.com/changxlu/nychackathon/blob/d44d9b2c31fcc0b1abb7d7878572e3f41baaa367/assets/instruments/lod-scissors-checkpoint/evidence/cases/finished-margins.json",
+    "old_radius_receipt_sha256": "7300b32eddd7a967b54964e93349862a6f6bafd5246f9c5f59cf41db4856e4a0",
+    "new_case_pin": "64de7dae8d29b2a7648f5bee1cd248928729036e",
+    "new_radius_receipt": "measurements.json",
+    "new_radius_receipt_sha256": "5f8315f55b3c081eb5ca2bce0548b33006715daf9b69212ef42844abf2e3ed85",
+    "results": {
+      "case_001/cystic_duct": {
+        "ffee2b904f1d0d367354ca3eb38b1cf09a3a2db8": {
+          "authored_transverse": {
+            "max_breadth_outward_mm": 4.004,
+            "required_radius_outward_mm": 2.006,
+            "fixed_band_total_margin_mm_unchanged": 4.06885631757501,
+            "fixed_station_finite_reserve_mm_unchanged": 1.2444807638352988,
+            "new_finite_reserve_mm_per_side": 2.111,
+            "feasible_at_shared_center": true
+          },
+          "including_runtime_fitted_normals": {
+            "max_breadth_outward_mm": 4.051,
+            "required_radius_outward_mm": 2.15,
+            "fixed_band_total_margin_mm_unchanged": 4.0218563175750095,
+            "fixed_station_finite_reserve_mm_unchanged": 1.1004807638352987,
+            "new_finite_reserve_mm_per_side": 1.967,
+            "feasible_at_shared_center": true
+          }
+        },
+        "64de7dae8d29b2a7648f5bee1cd248928729036e": {
+          "authored_mesh_transverse": {
+            "max_breadth_outward_mm": 4.004,
+            "required_radius_outward_mm": 2.006,
+            "fixed_band_total_margin_mm_unchanged": 4.06885631757501,
+            "fixed_station_finite_reserve_mm_unchanged": 1.2444807638352988,
+            "new_finite_reserve_mm_per_side": 2.111,
+            "feasible_at_shared_center": true
+          },
+          "authored_sidecar": {
+            "max_breadth_outward_mm": 4.005,
+            "required_radius_outward_mm": 2.007,
+            "fixed_band_total_margin_mm_unchanged": 4.06785631757501,
+            "fixed_station_finite_reserve_mm_unchanged": 1.2434807638352985,
+            "new_finite_reserve_mm_per_side": 2.11,
+            "feasible_at_shared_center": true
+          },
+          "active_runtime_fit": {
+            "max_breadth_outward_mm": 4.051,
+            "required_radius_outward_mm": 2.15,
+            "fixed_band_total_margin_mm_unchanged": 4.0218563175750095,
+            "fixed_station_finite_reserve_mm_unchanged": 1.1004807638352987,
+            "new_finite_reserve_mm_per_side": 1.967,
+            "feasible_at_shared_center": true
+          }
+        }
+      },
+      "case_001/cystic_artery": {
+        "ffee2b904f1d0d367354ca3eb38b1cf09a3a2db8": {
+          "authored_transverse": {
+            "max_breadth_outward_mm": 2.501,
+            "required_radius_outward_mm": 1.252,
+            "fixed_band_total_margin_mm_unchanged": 5.57185631757501,
+            "fixed_station_finite_reserve_mm_unchanged": 1.9984807638352986,
+            "new_finite_reserve_mm_per_side": 2.865,
+            "feasible_at_shared_center": true
+          },
+          "including_runtime_fitted_normals": {
+            "max_breadth_outward_mm": 2.51,
+            "required_radius_outward_mm": 1.307,
+            "fixed_band_total_margin_mm_unchanged": 5.56285631757501,
+            "fixed_station_finite_reserve_mm_unchanged": 1.9434807638352987,
+            "new_finite_reserve_mm_per_side": 2.81,
+            "feasible_at_shared_center": true
+          }
+        },
+        "64de7dae8d29b2a7648f5bee1cd248928729036e": {
+          "authored_mesh_transverse": {
+            "max_breadth_outward_mm": 2.501,
+            "required_radius_outward_mm": 1.252,
+            "fixed_band_total_margin_mm_unchanged": 5.57185631757501,
+            "fixed_station_finite_reserve_mm_unchanged": 1.9984807638352986,
+            "new_finite_reserve_mm_per_side": 2.865,
+            "feasible_at_shared_center": true
+          },
+          "authored_sidecar": {
+            "max_breadth_outward_mm": 2.501,
+            "required_radius_outward_mm": 1.252,
+            "fixed_band_total_margin_mm_unchanged": 5.57185631757501,
+            "fixed_station_finite_reserve_mm_unchanged": 1.9984807638352986,
+            "new_finite_reserve_mm_per_side": 2.865,
+            "feasible_at_shared_center": true
+          },
+          "active_runtime_fit": {
+            "max_breadth_outward_mm": 2.51,
+            "required_radius_outward_mm": 1.307,
+            "fixed_band_total_margin_mm_unchanged": 5.56285631757501,
+            "fixed_station_finite_reserve_mm_unchanged": 1.9434807638352987,
+            "new_finite_reserve_mm_per_side": 2.81,
+            "feasible_at_shared_center": true
+          }
+        }
+      },
+      "case_004/cystic_duct": {
+        "ffee2b904f1d0d367354ca3eb38b1cf09a3a2db8": {
+          "authored_transverse": {
+            "max_breadth_outward_mm": 4.012,
+            "required_radius_outward_mm": 2.017,
+            "fixed_band_total_margin_mm_unchanged": 4.06085631757501,
+            "fixed_station_finite_reserve_mm_unchanged": 1.2334807638352987,
+            "new_finite_reserve_mm_per_side": 2.1,
+            "feasible_at_shared_center": true
+          },
+          "including_runtime_fitted_normals": {
+            "max_breadth_outward_mm": 5.803,
+            "required_radius_outward_mm": 4.01,
+            "fixed_band_total_margin_mm_unchanged": 2.2698563175750097,
+            "fixed_station_finite_reserve_mm_unchanged": -0.7595192361647012,
+            "new_finite_reserve_mm_per_side": 0.107,
+            "feasible_at_shared_center": true
+          }
+        },
+        "64de7dae8d29b2a7648f5bee1cd248928729036e": {
+          "authored_mesh_transverse": {
+            "max_breadth_outward_mm": 4.012,
+            "required_radius_outward_mm": 2.017,
+            "fixed_band_total_margin_mm_unchanged": 4.06085631757501,
+            "fixed_station_finite_reserve_mm_unchanged": 1.2334807638352987,
+            "new_finite_reserve_mm_per_side": 2.1,
+            "feasible_at_shared_center": true
+          },
+          "authored_sidecar": {
+            "max_breadth_outward_mm": 4.012,
+            "required_radius_outward_mm": 2.017,
+            "fixed_band_total_margin_mm_unchanged": 4.06085631757501,
+            "fixed_station_finite_reserve_mm_unchanged": 1.2334807638352987,
+            "new_finite_reserve_mm_per_side": 2.1,
+            "feasible_at_shared_center": true
+          },
+          "active_runtime_fit": {
+            "max_breadth_outward_mm": 5.803,
+            "required_radius_outward_mm": 4.01,
+            "fixed_band_total_margin_mm_unchanged": 2.2698563175750097,
+            "fixed_station_finite_reserve_mm_unchanged": -0.7595192361647012,
+            "new_finite_reserve_mm_per_side": 0.107,
+            "feasible_at_shared_center": true
+          }
+        }
+      },
+      "case_004/cystic_artery": {
+        "ffee2b904f1d0d367354ca3eb38b1cf09a3a2db8": {
+          "authored_transverse": {
+            "max_breadth_outward_mm": 2.503,
+            "required_radius_outward_mm": 1.254,
+            "fixed_band_total_margin_mm_unchanged": 5.5698563175750095,
+            "fixed_station_finite_reserve_mm_unchanged": 1.9964807638352986,
+            "new_finite_reserve_mm_per_side": 2.863,
+            "feasible_at_shared_center": true
+          },
+          "including_runtime_fitted_normals": {
+            "max_breadth_outward_mm": 12.091,
+            "required_radius_outward_mm": 10.243,
+            "fixed_band_total_margin_mm_unchanged": -4.01814368242499,
+            "fixed_station_finite_reserve_mm_unchanged": -6.992519236164702,
+            "new_finite_reserve_mm_per_side": -6.126,
+            "feasible_at_shared_center": false
+          }
+        },
+        "64de7dae8d29b2a7648f5bee1cd248928729036e": {
+          "authored_mesh_transverse": {
+            "max_breadth_outward_mm": 2.502,
+            "required_radius_outward_mm": 1.253,
+            "fixed_band_total_margin_mm_unchanged": 5.57085631757501,
+            "fixed_station_finite_reserve_mm_unchanged": 1.9974807638352987,
+            "new_finite_reserve_mm_per_side": 2.864,
+            "feasible_at_shared_center": true
+          },
+          "authored_sidecar": {
+            "max_breadth_outward_mm": 2.502,
+            "required_radius_outward_mm": 1.254,
+            "fixed_band_total_margin_mm_unchanged": 5.57085631757501,
+            "fixed_station_finite_reserve_mm_unchanged": 1.9964807638352986,
+            "new_finite_reserve_mm_per_side": 2.863,
+            "feasible_at_shared_center": true
+          },
+          "active_runtime_fit": {
+            "max_breadth_outward_mm": 3.343,
+            "required_radius_outward_mm": 2.176,
+            "fixed_band_total_margin_mm_unchanged": 4.72985631757501,
+            "fixed_station_finite_reserve_mm_unchanged": 1.0744807638352984,
+            "new_finite_reserve_mm_per_side": 1.941,
+            "feasible_at_shared_center": true
+          }
+        }
+      }
+    }
+  }
+}

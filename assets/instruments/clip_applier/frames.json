@@ -1,39 +1,184 @@
 {
-  "schema_version": 1,
-  "model": "clip_applier",
+  "action_geometry": {
+    "audience": "@B-William, @A-devin; offline simulation recommendations. Additive sidecar only; not tool.json or a change to stock behavior.",
+    "clip": {
+      "action_station_role": "virtual center of maximum rigid circular open envelope; capture candidate, not the loader closed tip nor the socket. Do not author another GLB node.",
+      "action_station_root_mm": [
+        0,
+        0,
+        344.65900001364776
+      ],
+      "allowed_capture_ranges_mm": {
+        "2.5": {
+          "balanced_example_z_mm": 342.1252460536455,
+          "balanced_radial_clearance_to_metal_or_mouth_mm": 0.6421359939926541,
+          "diametric_margin_at_mouth_mm": 3.09999980032444,
+          "tube_center_root_z_mm_interval": [
+            338.5004919940423,
+            345.75000011324875
+          ]
+        },
+        "3.6": {
+          "balanced_example_z_mm": 343.40257667475436,
+          "balanced_radial_clearance_to_metal_or_mouth_mm": 0.31841892369099534,
+          "diametric_margin_at_mouth_mm": 1.99999980032444,
+          "tube_center_root_z_mm_interval": [
+            341.6051532362599,
+            345.2000001132488
+          ]
+        },
+        "4.0": {
+          "balanced_example_z_mm": 343.8670605369756,
+          "balanced_radial_clearance_to_metal_or_mouth_mm": 0.20070362539945696,
+          "diametric_margin_at_mouth_mm": 1.59999980032444,
+          "tube_center_root_z_mm_interval": [
+            342.73412096070246,
+            345.0000001132488
+          ]
+        },
+        "4.2": {
+          "balanced_example_z_mm": 344.0993024680863,
+          "balanced_radial_clearance_to_metal_or_mouth_mm": 0.14184597625370277,
+          "diametric_margin_at_mouth_mm": 1.3999998003244398,
+          "tube_center_root_z_mm_interval": [
+            343.29860482292383,
+            344.9000001132488
+          ]
+        }
+      },
+      "authoring_reference_sha256": "14bc973f297a08d7929827491d1477e2bb1d3aaa50b1326dc4e83b12d81c6b02",
+      "authoring_release_all_of": [
+        "loaded_and_owned_clip",
+        "symmetric_terminal_closure_and_Formed_one",
+        "left_matching_finite_pair",
+        "right_matching_finite_pair",
+        "current_external_allowlisted_tissue_hit",
+        "deliberate_placement_request",
+        "not_already_dispensed"
+      ],
+      "axis_across_tube_tangent": [
+        1,
+        0,
+        0
+      ],
+      "binding": "Use existing mounted clip once, morph Formed 0\u21921; detached visual must retain world pose. Finite seat engagement and closed state alone do not authorize release. Do not replace stock scoring/telemetry; future integration needs authorized hit/request.",
+      "canonical_detailed_frames_sha256": "57718038ee346dc6956c5440a1cbe0b8f526ba7c5f0a8af71b139062bca9e26e",
+      "existing_socket": "clip_applier_root/clip_applier_clip_mount",
+      "immutable_reference_visual_sha256": "7fa6c49bf0c430ec24d50fabdc72cac9dbc2a776a47b82979679977ad011b9b5",
+      "loaded_instance": "clip_applier_root/clip_applier_clip_mount/clip_applier_clip",
+      "metal_along_tube_width_mm": 0.7999999797903001,
+      "mount_position_root_mm": [
+        0.0,
+        0.0,
+        336.65
+      ],
+      "mount_rotation_local_to_root_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "open_aperture_and_formed": {
+        "formed_distal_inner_gap_mm": 1.69305969029665,
+        "formed_overall_length_mm": 10.659830122222047,
+        "open_inner_gap_at_prox_mid_mouth_mm": [
+          2.3312000557780266,
+          3.9655999280512333,
+          5.59999980032444
+        ],
+        "open_inner_gap_linear_slope_mm_per_mm": 0.35999996769090226,
+        "pose_formed": {
+          "Formed": 1,
+          "jaw_angles_deg": [
+            7.5,
+            -7.5
+          ]
+        },
+        "pose_open": {
+          "Formed": 0,
+          "jaw_angles_deg": [
+            0,
+            0
+          ]
+        },
+        "straight_inner_arms_root_z_mm": [
+          337.92000000793485,
+          347.0000001132488
+        ]
+      },
+      "opening_direction": [
+        0,
+        1,
+        0
+      ],
+      "rigid_open_circular_capacity_mm": 4.681996131960448,
+      "shaft_or_long_clip_axis": [
+        0,
+        0,
+        1
+      ]
+    },
+    "full_visual_source_sha256": "7fa6c49bf0c430ec24d50fabdc72cac9dbc2a776a47b82979679977ad011b9b5",
+    "physical_shaft": {
+      "class_field": "TitaniumClipApplierShaftLengthM",
+      "class_length_mm": 337,
+      "class_point_delta_mm": -15.999990224838257,
+      "comparison": "clip-specific 337 mm is explicitly UNCONFIRMED, inferred from different 33.7 cm MCL20; no sourced interval for this specific class",
+      "diameter_across_x_mm": 4.999999888241291,
+      "diameter_delta_mm": -1.1175870895385742e-07,
+      "entire_shaft_named_node_max_x_span_mm_not_used": 6.6999997943639755,
+      "family_310_to_370_low_high_margins_mm": [
+        11.000009775161743,
+        48.99999022483826
+      ],
+      "gltf_root_z_mm": [
+        0.0,
+        321.00000977516174
+      ],
+      "length_mm": 321.00000977516174,
+      "node": "clip_applier_shaft",
+      "nominal_diameter_mm": 5,
+      "side_triangles": 80
+    },
+    "schema_version": 1,
+    "source_frames_url": "https://github.com/changxlu/nychackathon/blob/e21b5d95a5b56d4ba3bc5237fa20c300ad6312ea/assets/instruments/clip_applier/frames.json",
+    "space": "right-handed glTF root; mm unless explicitly named _m; root +Z distal"
+  },
   "asset_sha256": "7fa6c49bf0c430ec24d50fabdc72cac9dbc2a776a47b82979679977ad011b9b5",
   "cad_unit": "mm",
-  "glb_unit": "m",
-  "frame": "right-handed glTF; +Z distal, +Y up; root at shaft base",
-  "hinge_center_mm": [
-    0,
-    0,
-    330.0
-  ],
-  "hinge_axis": [
-    1,
-    0,
-    0
-  ],
   "closed_tip_ref_mm": [
     0,
     0,
     348.074072223
   ],
+  "detailed_frames_member": "clip_applier_frames.json",
+  "frame": "right-handed glTF; +Z distal, +Y up; root at shaft base",
+  "glb_unit": "m",
+  "hinge_axis": [
+    1,
+    0,
+    0
+  ],
+  "hinge_center_mm": [
+    0,
+    0,
+    330.0
+  ],
+  "left_range_x_deg": [
+    0,
+    7.5
+  ],
+  "model": "clip_applier",
   "open_tip_ref_mm": [
     0,
     0,
     347.720000818
   ],
+  "ranges_from_rest": "closure, not opening; upper=left. Closed tip means the fixed full-stroke reach datum, not a tissue/clip contact point.",
   "rest_pose": "open_loaded",
-  "left_range_x_deg": [
-    0,
-    7.5
-  ],
   "right_range_x_deg": [
     0,
     -7.5
   ],
-  "ranges_from_rest": "closure, not opening; upper=left. Closed tip means the fixed full-stroke reach datum, not a tissue/clip contact point.",
-  "detailed_frames_member": "clip_applier_frames.json"
+  "schema_version": 1
 }

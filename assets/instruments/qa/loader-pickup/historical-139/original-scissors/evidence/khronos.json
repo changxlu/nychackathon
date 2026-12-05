@@ -1,0 +1,34 @@
+{
+  "validator": "2.0.0-dev.3.10",
+  "upstream": "https://github.com/KhronosGroup/glTF-Validator",
+  "scope": "All three generated GLBs. No ignored codes, all severities, validation against actual binary bytes. Timestamps disabled for reproducibility.",
+  "files": [
+    {
+      "name": "models/scissors.glb",
+      "sha256": "f862a747ae9c7b9088bdabc75c95bc7f2d3b3e8f38e4eb8e4832119ad7f0270f",
+      "version": "2.0.0-dev.3.10",
+      "errors": 0,
+      "warnings": 0,
+      "infos": 0,
+      "hints": 0
+    },
+    {
+      "name": "models/scissors_lod.glb",
+      "sha256": "430acce59dd99e6daf6a0a13dde8230a7ea5096be84a09291c721a2f71907d31",
+      "version": "2.0.0-dev.3.10",
+      "errors": 0,
+      "warnings": 0,
+      "infos": 0,
+      "hints": 0
+    },
+    {
+      "name": "companion/proxy_reference.glb",
+      "sha256": "fdd1f62d65ed0c1877b85cf6f424b32c8bb27eff9fb37b0a5cd99f7913ed35ee",
+      "version": "2.0.0-dev.3.10",
+      "errors": 0,
+      "warnings": 0,
+      "infos": 0,
+      "hints": 0
+    }
+  ]
+}

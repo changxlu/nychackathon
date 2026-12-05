@@ -1,0 +1,444 @@
+{
+  "action_geometry": {
+    "audience": "@B-William, @A-devin; offline simulation recommendations. Additive sidecar only; not tool.json or a change to stock behavior.",
+    "cutting_reference": {
+      "action_role": "Keep blades/ additive cutting_frames, finite blade-local segments, and moving datum bindings. Do not infer a cut from the virtual fixed tip. This patch provides shaft facts, not an alternative scissors solution.",
+      "existing_left": "scissors_root/scissors_jaw_left/scissors_cutting_point",
+      "existing_right": "scissors_root/scissors_jaw_right/scissors_opposing_edge_point",
+      "fixed_virtual_tip": "scissors_closed_tip_ref",
+      "measured_root_closed_mm": [
+        0.12,
+        -0.6454535604429669,
+        342.5
+      ]
+    },
+    "full_visual_source_sha256": "cb07db253de5092560ab8da08990a166f0a64d0ca382c1f09224e939a725f6c1",
+    "physical_shaft": {
+      "class_field": "ShaftLengthAdultM",
+      "class_length_mm": 360,
+      "class_point_delta_mm": -34.4999885559082,
+      "comparison": "inside sourced adult family interval, not at 360 mm class point; 450 mm is separate bariatric variant",
+      "diameter_across_x_mm": 4.999999888241291,
+      "diameter_delta_mm": -1.1175870895385742e-07,
+      "entire_shaft_named_node_max_x_span_mm_not_used": 4.999999888241291,
+      "family_310_to_370_low_high_margins_mm": [
+        15.500011444091797,
+        44.4999885559082
+      ],
+      "gltf_root_z_mm": [
+        0.0,
+        325.5000114440918
+      ],
+      "length_mm": 325.5000114440918,
+      "node": "scissors_shaft",
+      "nominal_diameter_mm": 5,
+      "side_triangles": 116
+    },
+    "schema_version": 1,
+    "source_frames_url": "https://github.com/changxlu/nychackathon/blob/b27de44ca0d016393e5ab42699399162446a753b/assets/instruments/scissors/frames.json",
+    "space": "right-handed glTF root; mm unless explicitly named _m; root +Z distal"
+  },
+  "actual_moving_datum_locals": {
+    "scissors_cutting_point": {
+      "barycentric": [
+        0.28602094449056903,
+        0.21397906224535082,
+        0.49999999326408034
+      ],
+      "node": "scissors_cutting_point",
+      "parent_local_m": [
+        0.00011999999999999999,
+        -0.0006454535604429668,
+        0.0125
+      ],
+      "parent_path": "scissors_root/scissors_jaw_left",
+      "source_triangle": 191
+    },
+    "scissors_opposing_edge_point": {
+      "barycentric": [
+        0.3594299948017755,
+        0.14056999846230456,
+        0.5000000067359199
+      ],
+      "node": "scissors_opposing_edge_point",
+      "parent_local_m": [
+        -0.00012,
+        -0.00014702112275216211,
+        0.0125
+      ],
+      "parent_path": "scissors_root/scissors_jaw_right",
+      "source_triangle": 191
+    }
+  },
+  "asset_sha256": "cb07db253de5092560ab8da08990a166f0a64d0ca382c1f09224e939a725f6c1",
+  "cad_unit": "mm",
+  "closed_physical_tip_root_m": [
+    2.9999999242136255e-05,
+    -0.002020440064370632,
+    0.353199999704957
+  ],
+  "closed_tip_ref_mm": [
+    0,
+    0,
+    353.2
+  ],
+  "cutting_frames": {
+    "blades": {
+      "left": {
+        "active_straight_endpoints_blade_local_mm": [
+          [
+            0.12,
+            -0.2845799899660051,
+            7.241617422550917
+          ],
+          [
+            0.12,
+            -0.7900199852883816,
+            14.606514945626259
+          ]
+        ],
+        "active_straight_endpoints_frame_local_mm": [
+          [
+            0.0,
+            0.3608735704769618,
+            -5.258382577449083
+          ],
+          [
+            0.0,
+            -0.1445664248454147,
+            2.106514945626259
+          ]
+        ],
+        "active_straight_endpoints_root_closed_mm": [
+          [
+            0.12,
+            -0.2845799899660051,
+            337.2416174225509
+          ],
+          [
+            0.12,
+            -0.7900199852883816,
+            344.60651494562626
+          ]
+        ],
+        "active_straight_length_mm": 7.382220879537051,
+        "blade_node": "scissors_jaw_left",
+        "closed_datum_root_mm": [
+          0.12,
+          -0.6454535604429669,
+          342.5
+        ],
+        "datum_rotation_blade_local_xyzw": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "datum_translation_blade_local_mm": [
+          0.12,
+          -0.6454535604429669,
+          12.5
+        ],
+        "full_land_center_trace_blade_local_mm": [
+          [
+            0.12,
+            -0.40170157453804656,
+            3.0
+          ],
+          [
+            0.12,
+            -0.2845799899660051,
+            7.241617422550917
+          ],
+          [
+            0.12,
+            -0.7900199852883816,
+            14.606514945626259
+          ],
+          [
+            0.11999999999999998,
+            -2.0004895019279885,
+            22.0
+          ]
+        ],
+        "full_land_center_trace_endpoints_root_closed_mm": [
+          [
+            0.12,
+            -0.40170157453804656,
+            333.0
+          ],
+          [
+            0.11999999999999998,
+            -2.0004895019279885,
+            352.0
+          ]
+        ],
+        "full_land_trace_length_mm": 19.11737449649633,
+        "name": "scissors_cutting_point",
+        "node_path": "scissors_root/scissors_jaw_left/scissors_cutting_point",
+        "region_id": "left_finite_land",
+        "signed_open_degrees": -22,
+        "trace_width_is_not_blade_width": "X at land midline; finite surface has 0.18 mm transverse width; not all faces of this blade are active."
+      },
+      "right": {
+        "active_straight_endpoints_blade_local_mm": [
+          [
+            -0.12000000000000001,
+            0.11862999963341281,
+            10.260304436087608
+          ],
+          [
+            -0.12000000000000001,
+            -0.6204600213095546,
+            16.491547226905823
+          ]
+        ],
+        "active_straight_endpoints_frame_local_mm": [
+          [
+            0.0,
+            0.2656511223855749,
+            -2.2396955639123917
+          ],
+          [
+            0.0,
+            -0.47343889855739246,
+            3.9915472269058228
+          ]
+        ],
+        "active_straight_endpoints_root_closed_mm": [
+          [
+            -0.12000000000000001,
+            0.11862999963341281,
+            340.2603044360876
+          ],
+          [
+            -0.12000000000000001,
+            -0.6204600213095546,
+            346.4915472269058
+          ]
+        ],
+        "active_straight_length_mm": 6.274921575380958,
+        "blade_node": "scissors_jaw_right",
+        "closed_datum_root_mm": [
+          -0.12000000000000001,
+          -0.14702112275216211,
+          342.5
+        ],
+        "datum_rotation_blade_local_xyzw": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "datum_translation_blade_local_mm": [
+          -0.12000000000000001,
+          -0.14702112275216211,
+          12.5
+        ],
+        "full_land_center_trace_blade_local_mm": [
+          [
+            -0.12000000000000001,
+            0.4628038366942445,
+            3.0
+          ],
+          [
+            -0.12000000000000001,
+            0.11862999963341281,
+            10.260304436087608
+          ],
+          [
+            -0.12000000000000001,
+            -0.6204600213095546,
+            16.491547226905823
+          ],
+          [
+            -0.12000000000000002,
+            -1.7507897666421455,
+            22.0
+          ]
+        ],
+        "full_land_center_trace_endpoints_root_closed_mm": [
+          [
+            -0.12000000000000001,
+            0.4628038366942445,
+            333.0
+          ],
+          [
+            -0.12000000000000002,
+            -1.7507897666421455,
+            352.0
+          ]
+        ],
+        "full_land_trace_length_mm": 19.16660756140545,
+        "name": "scissors_opposing_edge_point",
+        "node_path": "scissors_root/scissors_jaw_right/scissors_opposing_edge_point",
+        "region_id": "right_finite_land",
+        "signed_open_degrees": 22,
+        "trace_width_is_not_blade_width": "X at land midline; finite surface has 0.18 mm transverse width; not all faces of this blade are active."
+      }
+    },
+    "full_visual_sha256": "cb07db253de5092560ab8da08990a166f0a64d0ca382c1f09224e939a725f6c1",
+    "hinge_root_mm": [
+      0,
+      0,
+      330
+    ],
+    "purpose": "Offline simulator actions, not proxy/collision shapes. All lengths below in millimetres. No new GLB node. Each named frame is an existing child node with identity local rotation. Endpoints are ordered proximal to distal. The straight active line is a central subsegment of the full piecewise curved trace, not the chord joining the ends of the full trace.",
+    "schema_version": 1,
+    "space": "RH glTF tool root at handle/shaft junction; +Z distal, +Y up. q in [0,1] = open fraction; rest q=0. root(p,q) = hinge_root_mm + Rx(sign*22*q degrees) @ (datum_translation_blade_local_mm + p_frame_local_mm); frame axes rotate with blade."
+  },
+  "cutting_point_node": "scissors_root/scissors_jaw_left/scissors_cutting_point",
+  "cutting_point_root_m_closed": [
+    0.00011999999999999999,
+    -0.0006454535604429668,
+    0.3425
+  ],
+  "frame": "right-handed XYZ; +Z distal, +Y up, +X transverse; origin shaft center at handle junction. All translations named *_m in metres; numeric *_mm in millimetres. Authored identity scale.",
+  "glb_unit": "m",
+  "hinge_axis": [
+    1,
+    0,
+    0
+  ],
+  "hinge_center_mm": [
+    0,
+    0,
+    330
+  ],
+  "hinge_node": "scissors_root/scissors_hinge_center",
+  "joint_drivers": {
+    "scissors_jaw_left": {
+      "axis_local": [
+        1,
+        0,
+        0
+      ],
+      "parent": "scissors_root",
+      "pivot_root_m": [
+        0,
+        0,
+        0.33
+      ]
+    },
+    "scissors_jaw_right": {
+      "axis_local": [
+        1,
+        0,
+        0
+      ],
+      "parent": "scissors_root",
+      "pivot_root_m": [
+        0,
+        0,
+        0.33
+      ]
+    }
+  },
+  "left_range_x_deg": [
+    0,
+    -22
+  ],
+  "model": "scissors",
+  "opposing_point_node": "scissors_root/scissors_jaw_right/scissors_opposing_edge_point",
+  "pose_reference_keys": "degrees per blade; 0 closed, 11 half, 22 open",
+  "pose_reference_root_m": {
+    "0": {
+      "scissors_closed_tip_ref": [
+        0.0,
+        0.0,
+        0.3532
+      ],
+      "scissors_cutting_point": [
+        0.00011999999999999999,
+        -0.0006454535604429668,
+        0.3425
+      ],
+      "scissors_distal_tip": [
+        2.9999999242136255e-05,
+        -0.002020440064370632,
+        0.353199999704957
+      ],
+      "scissors_hinge_center": [
+        0.0,
+        0.0,
+        0.33
+      ],
+      "scissors_opposing_edge_point": [
+        -0.00012,
+        -0.00014702112275216211,
+        0.3425
+      ]
+    },
+    "11": {
+      "scissors_closed_tip_ref": [
+        0.0,
+        0.0,
+        0.3532
+      ],
+      "scissors_cutting_point": [
+        0.00012000000000000002,
+        0.001751517681622914,
+        0.34239349813852615
+      ],
+      "scissors_distal_tip": [
+        2.999999924213626e-05,
+        0.0024434497467260216,
+        0.3531592685052647
+      ],
+      "scissors_hinge_center": [
+        0.0,
+        0.0,
+        0.33
+      ],
+      "scissors_opposing_edge_point": [
+        -0.00012000000000000003,
+        -0.0025294323728413284,
+        0.34224228684036434
+      ]
+    },
+    "22": {
+      "scissors_closed_tip_ref": [
+        0.0,
+        0.0,
+        0.3532
+      ],
+      "scissors_cutting_point": [
+        0.00011999999999999999,
+        0.004084128297583534,
+        0.3418315893415706
+      ],
+      "scissors_distal_tip": [
+        2.9999999242136255e-05,
+        0.006817553449919778,
+        0.3522675353221053
+      ],
+      "scissors_hinge_center": [
+        0.0,
+        0.0,
+        0.33
+      ],
+      "scissors_opposing_edge_point": [
+        -0.00012,
+        -0.004818898028994987,
+        0.3415347231001305
+      ]
+    }
+  },
+  "quaternion_order": "XYZW",
+  "rest_pose": "closed",
+  "right_range_x_deg": [
+    0,
+    22
+  ],
+  "schema_version": 1,
+  "straight_shaft_interval_m": [
+    0,
+    0.3255
+  ],
+  "tip_note": "Closed axial reference is a fixed station, not on the curved blade. Actual physical tip follows a blade; the separate marked cutting point lies within a finite working edge and is not a tip proxy.",
+  "unit_scale": [
+    1,
+    1,
+    1
+  ]
+}

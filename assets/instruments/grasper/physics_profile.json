@@ -22,7 +22,7 @@
         "embedded_jaw_animation": null
       },
       {
-        "file": "grasper_animated.glb",
+        "file": "alternates/grasper_animated.glb",
         "sha256": "99b1452c74a25bff18eec8b6eb65b288510329f2a2f29beb26837f7b45fbdc5e",
         "authored_rest": "closed",
         "default_controller": "manual_absolute_local_rotation",
@@ -31,13 +31,21 @@
       }
     ],
     "loose_frames": "frames.json",
-    "loose_frames_sha256": "0cca64ee26d36833cc8a22cc3655ad99477ca766fbc732018c8cfb37a18ff4aa",
+    "loose_frames_sha256": "2f8e22a87eb5a588f0903ed4d6cf51cef5408fb1bc81c458e2025694c42f1f86",
     "companion_directory": "companion-v2",
     "full_frames_member": "grasper_frames.json",
     "contact_member": "grasper_contact_reference.json",
     "proxy_spec_member": "proxy_spec.json",
     "proxy_visual_member": "proxy_reference.glb",
-    "member_lookup": "Files named *_member are at the extracted companion root. Extract visual ZIPs separately; LFS pointers are not models."
+    "member_lookup": "Files named *_member are at the extracted companion root. Extract visual ZIPs separately; LFS pointers are not models.",
+    "loader_document": "tool.json",
+    "optional_render_lod": {
+      "file": "lod/grasper_closed_lod.glb",
+      "sha256": "17f9238e82a254c88e41e828e2489c08c5f0f86e6d36e7af2a4001b491a6f6f5",
+      "not_automatically_selected": true
+    },
+    "stock_proxy_adapter": "loader-v2/contact_reference.json",
+    "physical_source_sidecars": "The original companion directory is a preserved authoring fixture. Root frames/profile + tool.json are authoritative for this pickup. Never let an old companion ZIP replace them."
   },
   "mount": {
     "parent_space": "controller tip in Unity metres; local +Z from port to tip, local +Y projected world-up in current LookRotation",

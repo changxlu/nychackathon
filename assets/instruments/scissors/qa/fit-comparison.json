@@ -1,0 +1,949 @@
+{
+  "method": "Absolute 22 degrees each, +X tube normal, all in-plane rolls, z=342.5 mm root; same 340.5..344.5 mm band and finite-disk test as PR139. Floor/ceiling midpoint at that fixed Z, not independent pose optimization. Upper-round widths and centered radii to 0.001 mm. A negative disk reserve falsifies the guarantee, not every possible pose.",
+  "baseline_pr_sha": "d44d9b2c31fcc0b1abb7d7878572e3f41baaa367",
+  "visual_sha256": "cb07db253de5092560ab8da08990a166f0a64d0ca382c1f09224e939a725f6c1",
+  "comparisons": {
+    "historical": {
+      "revision": "ffee2b904f1d0d367354ca3eb38b1cf09a3a2db8",
+      "targets": {
+        "case_001/cystic_duct": {
+          "authored_rings": {
+            "breadth_mm": 4.004,
+            "center_radius_mm": 2.006,
+            "archived_scissors": {
+              "per_side_reserve_mm": 1.2444807638352988,
+              "station_total_margin_mm": 5.767875087169328,
+              "band_total_margin_mm": 4.06885631757501,
+              "finite_disk_guaranteed": true
+            },
+            "dedicated_scissors": {
+              "per_side_reserve_mm": 2.224085752728183,
+              "station_total_margin_mm": 5.647043417822838,
+              "band_total_margin_mm": 3.896459472617952,
+              "finite_disk_guaranteed": true
+            }
+          },
+          "including_runtime_fitted_normals": {
+            "breadth_mm": 4.051,
+            "center_radius_mm": 2.15,
+            "archived_scissors": {
+              "per_side_reserve_mm": 1.1004807638352987,
+              "station_total_margin_mm": 5.720875087169327,
+              "band_total_margin_mm": 4.0218563175750095,
+              "finite_disk_guaranteed": true
+            },
+            "dedicated_scissors": {
+              "per_side_reserve_mm": 2.080085752728183,
+              "station_total_margin_mm": 5.600043417822837,
+              "band_total_margin_mm": 3.8494594726179514,
+              "finite_disk_guaranteed": true
+            }
+          }
+        },
+        "case_001/cystic_artery": {
+          "authored_rings": {
+            "breadth_mm": 2.501,
+            "center_radius_mm": 1.252,
+            "archived_scissors": {
+              "per_side_reserve_mm": 1.9984807638352986,
+              "station_total_margin_mm": 7.270875087169328,
+              "band_total_margin_mm": 5.57185631757501,
+              "finite_disk_guaranteed": true
+            },
+            "dedicated_scissors": {
+              "per_side_reserve_mm": 2.978085752728183,
+              "station_total_margin_mm": 7.150043417822838,
+              "band_total_margin_mm": 5.399459472617952,
+              "finite_disk_guaranteed": true
+            }
+          },
+          "including_runtime_fitted_normals": {
+            "breadth_mm": 2.51,
+            "center_radius_mm": 1.307,
+            "archived_scissors": {
+              "per_side_reserve_mm": 1.9434807638352987,
+              "station_total_margin_mm": 7.261875087169328,
+              "band_total_margin_mm": 5.56285631757501,
+              "finite_disk_guaranteed": true
+            },
+            "dedicated_scissors": {
+              "per_side_reserve_mm": 2.923085752728183,
+              "station_total_margin_mm": 7.1410434178228375,
+              "band_total_margin_mm": 5.390459472617952,
+              "finite_disk_guaranteed": true
+            }
+          }
+        },
+        "case_004/cystic_duct": {
+          "authored_rings": {
+            "breadth_mm": 4.012,
+            "center_radius_mm": 2.017,
+            "archived_scissors": {
+              "per_side_reserve_mm": 1.2334807638352987,
+              "station_total_margin_mm": 5.759875087169328,
+              "band_total_margin_mm": 4.06085631757501,
+              "finite_disk_guaranteed": true
+            },
+            "dedicated_scissors": {
+              "per_side_reserve_mm": 2.213085752728183,
+              "station_total_margin_mm": 5.639043417822838,
+              "band_total_margin_mm": 3.888459472617952,
+              "finite_disk_guaranteed": true
+            }
+          },
+          "including_runtime_fitted_normals": {
+            "breadth_mm": 5.803,
+            "center_radius_mm": 4.01,
+            "archived_scissors": {
+              "per_side_reserve_mm": -0.7595192361647012,
+              "station_total_margin_mm": 3.9688750871693275,
+              "band_total_margin_mm": 2.2698563175750097,
+              "finite_disk_guaranteed": false
+            },
+            "dedicated_scissors": {
+              "per_side_reserve_mm": 0.22008575272818298,
+              "station_total_margin_mm": 3.8480434178228373,
+              "band_total_margin_mm": 2.0974594726179516,
+              "finite_disk_guaranteed": true
+            }
+          }
+        },
+        "case_004/cystic_artery": {
+          "authored_rings": {
+            "breadth_mm": 2.503,
+            "center_radius_mm": 1.254,
+            "archived_scissors": {
+              "per_side_reserve_mm": 1.9964807638352986,
+              "station_total_margin_mm": 7.268875087169327,
+              "band_total_margin_mm": 5.5698563175750095,
+              "finite_disk_guaranteed": true
+            },
+            "dedicated_scissors": {
+              "per_side_reserve_mm": 2.9760857527281828,
+              "station_total_margin_mm": 7.148043417822837,
+              "band_total_margin_mm": 5.3974594726179514,
+              "finite_disk_guaranteed": true
+            }
+          },
+          "including_runtime_fitted_normals": {
+            "breadth_mm": 12.091,
+            "center_radius_mm": 10.243,
+            "archived_scissors": {
+              "per_side_reserve_mm": -6.992519236164702,
+              "station_total_margin_mm": -2.319124912830672,
+              "band_total_margin_mm": -4.01814368242499,
+              "finite_disk_guaranteed": false
+            },
+            "dedicated_scissors": {
+              "per_side_reserve_mm": -6.012914247271818,
+              "station_total_margin_mm": -2.439956582177162,
+              "band_total_margin_mm": -4.190540527382048,
+              "finite_disk_guaranteed": false
+            }
+          }
+        }
+      }
+    },
+    "current": {
+      "revision": "459f0895a377e6a042e22318d7dc1ab4e6e5bc86",
+      "targets": {
+        "case_001/cystic_duct": {
+          "authored_rings": {
+            "breadth_mm": 4.004,
+            "center_radius_mm": 2.006,
+            "archived_scissors": {
+              "per_side_reserve_mm": 1.2444807638352988,
+              "station_total_margin_mm": 5.767875087169328,
+              "band_total_margin_mm": 4.06885631757501,
+              "finite_disk_guaranteed": true
+            },
+            "dedicated_scissors": {
+              "per_side_reserve_mm": 2.224085752728183,
+              "station_total_margin_mm": 5.647043417822838,
+              "band_total_margin_mm": 3.896459472617952,
+              "finite_disk_guaranteed": true
+            }
+          },
+          "including_runtime_fitted_normals": {
+            "breadth_mm": 4.051,
+            "center_radius_mm": 2.15,
+            "archived_scissors": {
+              "per_side_reserve_mm": 1.1004807638352987,
+              "station_total_margin_mm": 5.720875087169327,
+              "band_total_margin_mm": 4.0218563175750095,
+              "finite_disk_guaranteed": true
+            },
+            "dedicated_scissors": {
+              "per_side_reserve_mm": 2.080085752728183,
+              "station_total_margin_mm": 5.600043417822837,
+              "band_total_margin_mm": 3.8494594726179514,
+              "finite_disk_guaranteed": true
+            }
+          },
+          "published_centerline": {
+            "breadth_mm": 4.005,
+            "center_radius_mm": 2.007,
+            "archived_scissors": {
+              "per_side_reserve_mm": 1.2434807638352985,
+              "station_total_margin_mm": 5.7668750871693275,
+              "band_total_margin_mm": 4.06785631757501,
+              "finite_disk_guaranteed": true
+            },
+            "dedicated_scissors": {
+              "per_side_reserve_mm": 2.2230857527281827,
+              "station_total_margin_mm": 5.646043417822837,
+              "band_total_margin_mm": 3.8954594726179517,
+              "finite_disk_guaranteed": true
+            }
+          }
+        },
+        "case_001/cystic_artery": {
+          "authored_rings": {
+            "breadth_mm": 2.501,
+            "center_radius_mm": 1.252,
+            "archived_scissors": {
+              "per_side_reserve_mm": 1.9984807638352986,
+              "station_total_margin_mm": 7.270875087169328,
+              "band_total_margin_mm": 5.57185631757501,
+              "finite_disk_guaranteed": true
+            },
+            "dedicated_scissors": {
+              "per_side_reserve_mm": 2.978085752728183,
+              "station_total_margin_mm": 7.150043417822838,
+              "band_total_margin_mm": 5.399459472617952,
+              "finite_disk_guaranteed": true
+            }
+          },
+          "including_runtime_fitted_normals": {
+            "breadth_mm": 2.51,
+            "center_radius_mm": 1.307,
+            "archived_scissors": {
+              "per_side_reserve_mm": 1.9434807638352987,
+              "station_total_margin_mm": 7.261875087169328,
+              "band_total_margin_mm": 5.56285631757501,
+              "finite_disk_guaranteed": true
+            },
+            "dedicated_scissors": {
+              "per_side_reserve_mm": 2.923085752728183,
+              "station_total_margin_mm": 7.1410434178228375,
+              "band_total_margin_mm": 5.390459472617952,
+              "finite_disk_guaranteed": true
+            }
+          },
+          "published_centerline": {
+            "breadth_mm": 2.501,
+            "center_radius_mm": 1.252,
+            "archived_scissors": {
+              "per_side_reserve_mm": 1.9984807638352986,
+              "station_total_margin_mm": 7.270875087169328,
+              "band_total_margin_mm": 5.57185631757501,
+              "finite_disk_guaranteed": true
+            },
+            "dedicated_scissors": {
+              "per_side_reserve_mm": 2.978085752728183,
+              "station_total_margin_mm": 7.150043417822838,
+              "band_total_margin_mm": 5.399459472617952,
+              "finite_disk_guaranteed": true
+            }
+          }
+        },
+        "case_004/cystic_duct": {
+          "authored_rings": {
+            "breadth_mm": 4.012,
+            "center_radius_mm": 2.017,
+            "archived_scissors": {
+              "per_side_reserve_mm": 1.2334807638352987,
+              "station_total_margin_mm": 5.759875087169328,
+              "band_total_margin_mm": 4.06085631757501,
+              "finite_disk_guaranteed": true
+            },
+            "dedicated_scissors": {
+              "per_side_reserve_mm": 2.213085752728183,
+              "station_total_margin_mm": 5.639043417822838,
+              "band_total_margin_mm": 3.888459472617952,
+              "finite_disk_guaranteed": true
+            }
+          },
+          "including_runtime_fitted_normals": {
+            "breadth_mm": 5.803,
+            "center_radius_mm": 4.01,
+            "archived_scissors": {
+              "per_side_reserve_mm": -0.7595192361647012,
+              "station_total_margin_mm": 3.9688750871693275,
+              "band_total_margin_mm": 2.2698563175750097,
+              "finite_disk_guaranteed": false
+            },
+            "dedicated_scissors": {
+              "per_side_reserve_mm": 0.22008575272818298,
+              "station_total_margin_mm": 3.8480434178228373,
+              "band_total_margin_mm": 2.0974594726179516,
+              "finite_disk_guaranteed": true
+            }
+          },
+          "published_centerline": {
+            "breadth_mm": 4.012,
+            "center_radius_mm": 2.017,
+            "archived_scissors": {
+              "per_side_reserve_mm": 1.2334807638352987,
+              "station_total_margin_mm": 5.759875087169328,
+              "band_total_margin_mm": 4.06085631757501,
+              "finite_disk_guaranteed": true
+            },
+            "dedicated_scissors": {
+              "per_side_reserve_mm": 2.213085752728183,
+              "station_total_margin_mm": 5.639043417822838,
+              "band_total_margin_mm": 3.888459472617952,
+              "finite_disk_guaranteed": true
+            }
+          }
+        },
+        "case_004/cystic_artery": {
+          "authored_rings": {
+            "breadth_mm": 2.502,
+            "center_radius_mm": 1.253,
+            "archived_scissors": {
+              "per_side_reserve_mm": 1.9974807638352987,
+              "station_total_margin_mm": 7.269875087169328,
+              "band_total_margin_mm": 5.57085631757501,
+              "finite_disk_guaranteed": true
+            },
+            "dedicated_scissors": {
+              "per_side_reserve_mm": 2.9770857527281827,
+              "station_total_margin_mm": 7.1490434178228375,
+              "band_total_margin_mm": 5.398459472617952,
+              "finite_disk_guaranteed": true
+            }
+          },
+          "including_runtime_fitted_normals": {
+            "breadth_mm": 3.343,
+            "center_radius_mm": 2.176,
+            "archived_scissors": {
+              "per_side_reserve_mm": 1.0744807638352984,
+              "station_total_margin_mm": 6.428875087169327,
+              "band_total_margin_mm": 4.72985631757501,
+              "finite_disk_guaranteed": true
+            },
+            "dedicated_scissors": {
+              "per_side_reserve_mm": 2.0540857527281826,
+              "station_total_margin_mm": 6.308043417822837,
+              "band_total_margin_mm": 4.557459472617952,
+              "finite_disk_guaranteed": true
+            }
+          },
+          "published_centerline": {
+            "breadth_mm": 2.502,
+            "center_radius_mm": 1.254,
+            "archived_scissors": {
+              "per_side_reserve_mm": 1.9964807638352986,
+              "station_total_margin_mm": 7.269875087169328,
+              "band_total_margin_mm": 5.57085631757501,
+              "finite_disk_guaranteed": true
+            },
+            "dedicated_scissors": {
+              "per_side_reserve_mm": 2.9760857527281828,
+              "station_total_margin_mm": 7.1490434178228375,
+              "band_total_margin_mm": 5.398459472617952,
+              "finite_disk_guaranteed": true
+            }
+          }
+        }
+      }
+    }
+  },
+  "actual_clearance_fixture_examples": {
+    "case_001": {
+      "nominal_gap_mm": 4.9,
+      "source_centerline_samples_min_distance_minus_radii_mm": 4.874199775977939,
+      "true_faceted_wall_minimum_mm": 5.499740136467476,
+      "source_rule": "pipeline/model_cystic.py::wall_gap: nearest pair of the two sets of 25 centers, minus both nominal radii. Different from exact distance between the rendered finite faceted surfaces.",
+      "scope": "Diagnostic static poses, not the acceptance orientation used for fitted-plane guarantees: use exact closest wall midpoint as center at root (0,0,342.5 mm), tool X along gap normal, tool Z either sign of projected local duct tangent. Both signs and all three degrees shown without selection. Distances only to these two undistorted meshes; no patient anatomy, cut, port, path or playback claim.",
+      "poses": [
+        {
+          "fixed_orientation_direction": -1,
+          "jaw_each_deg": 0,
+          "tool_to_case_rotation_rowmajor": [
+            [
+              0.9014484251898152,
+              0.4220325018290233,
+              -0.09632914472130251
+            ],
+            [
+              0.23946503751771667,
+              -0.6715405734916438,
+              -0.7012059283556812
+            ],
+            [
+              -0.3606206213313941,
+              0.6090335175952549,
+              -0.7064212213092905
+            ]
+          ],
+          "tool_to_case_translation_mm": [
+            23.538126575963968,
+            250.0001558892906,
+            262.0689909768794
+          ],
+          "results": {
+            "both_blades": {
+              "cystic_duct": {
+                "intersects": false,
+                "surface_distance_mm": 1.8798700792978584
+              },
+              "cystic_artery": {
+                "intersects": false,
+                "surface_distance_mm": 1.8493605568995102
+              }
+            },
+            "shaft_clevis_pin": {
+              "cystic_duct": {
+                "intersects": false,
+                "surface_distance_mm": 9.026192704061856
+              },
+              "cystic_artery": {
+                "intersects": false,
+                "surface_distance_mm": 5.378924308642226
+              }
+            }
+          }
+        },
+        {
+          "fixed_orientation_direction": -1,
+          "jaw_each_deg": 11,
+          "tool_to_case_rotation_rowmajor": [
+            [
+              0.9014484251898152,
+              0.4220325018290233,
+              -0.09632914472130251
+            ],
+            [
+              0.23946503751771667,
+              -0.6715405734916438,
+              -0.7012059283556812
+            ],
+            [
+              -0.3606206213313941,
+              0.6090335175952549,
+              -0.7064212213092905
+            ]
+          ],
+          "tool_to_case_translation_mm": [
+            23.538126575963968,
+            250.0001558892906,
+            262.0689909768794
+          ],
+          "results": {
+            "both_blades": {
+              "cystic_duct": {
+                "intersects": false,
+                "surface_distance_mm": 2.7035624819291
+              },
+              "cystic_artery": {
+                "intersects": false,
+                "surface_distance_mm": 1.7120145230919062
+              }
+            },
+            "shaft_clevis_pin": {
+              "cystic_duct": {
+                "intersects": false,
+                "surface_distance_mm": 9.026192704061856
+              },
+              "cystic_artery": {
+                "intersects": false,
+                "surface_distance_mm": 5.378924308642226
+              }
+            }
+          }
+        },
+        {
+          "fixed_orientation_direction": -1,
+          "jaw_each_deg": 22,
+          "tool_to_case_rotation_rowmajor": [
+            [
+              0.9014484251898152,
+              0.4220325018290233,
+              -0.09632914472130251
+            ],
+            [
+              0.23946503751771667,
+              -0.6715405734916438,
+              -0.7012059283556812
+            ],
+            [
+              -0.3606206213313941,
+              0.6090335175952549,
+              -0.7064212213092905
+            ]
+          ],
+          "tool_to_case_translation_mm": [
+            23.538126575963968,
+            250.0001558892906,
+            262.0689909768794
+          ],
+          "results": {
+            "both_blades": {
+              "cystic_duct": {
+                "intersects": false,
+                "surface_distance_mm": 4.3882430541654465
+              },
+              "cystic_artery": {
+                "intersects": false,
+                "surface_distance_mm": 1.0976563766163123
+              }
+            },
+            "shaft_clevis_pin": {
+              "cystic_duct": {
+                "intersects": false,
+                "surface_distance_mm": 9.026192704061856
+              },
+              "cystic_artery": {
+                "intersects": false,
+                "surface_distance_mm": 5.378924308642226
+              }
+            }
+          }
+        },
+        {
+          "fixed_orientation_direction": 1,
+          "jaw_each_deg": 0,
+          "tool_to_case_rotation_rowmajor": [
+            [
+              0.9014484251898152,
+              -0.4220325018290233,
+              0.09632914472130251
+            ],
+            [
+              0.23946503751771667,
+              0.6715405734916438,
+              0.7012059283556812
+            ],
+            [
+              -0.3606206213313941,
+              -0.6090335175952549,
+              0.7064212213092905
+            ]
+          ],
+          "tool_to_case_translation_mm": [
+            -42.447337558128254,
+            -230.325905034351,
+            -221.8295456199846
+          ],
+          "results": {
+            "both_blades": {
+              "cystic_duct": {
+                "intersects": false,
+                "surface_distance_mm": 1.9052691641081736
+              },
+              "cystic_artery": {
+                "intersects": false,
+                "surface_distance_mm": 1.792964817029777
+              }
+            },
+            "shaft_clevis_pin": {
+              "cystic_duct": {
+                "intersects": false,
+                "surface_distance_mm": 9.089871899964635
+              },
+              "cystic_artery": {
+                "intersects": false,
+                "surface_distance_mm": 9.6103682110834
+              }
+            }
+          }
+        },
+        {
+          "fixed_orientation_direction": 1,
+          "jaw_each_deg": 11,
+          "tool_to_case_rotation_rowmajor": [
+            [
+              0.9014484251898152,
+              -0.4220325018290233,
+              0.09632914472130251
+            ],
+            [
+              0.23946503751771667,
+              0.6715405734916438,
+              0.7012059283556812
+            ],
+            [
+              -0.3606206213313941,
+              -0.6090335175952549,
+              0.7064212213092905
+            ]
+          ],
+          "tool_to_case_translation_mm": [
+            -42.447337558128254,
+            -230.325905034351,
+            -221.8295456199846
+          ],
+          "results": {
+            "both_blades": {
+              "cystic_duct": {
+                "intersects": false,
+                "surface_distance_mm": 2.807112510119033
+              },
+              "cystic_artery": {
+                "intersects": false,
+                "surface_distance_mm": 0.751943697753151
+              }
+            },
+            "shaft_clevis_pin": {
+              "cystic_duct": {
+                "intersects": false,
+                "surface_distance_mm": 9.089871899964635
+              },
+              "cystic_artery": {
+                "intersects": false,
+                "surface_distance_mm": 9.6103682110834
+              }
+            }
+          }
+        },
+        {
+          "fixed_orientation_direction": 1,
+          "jaw_each_deg": 22,
+          "tool_to_case_rotation_rowmajor": [
+            [
+              0.9014484251898152,
+              -0.4220325018290233,
+              0.09632914472130251
+            ],
+            [
+              0.23946503751771667,
+              0.6715405734916438,
+              0.7012059283556812
+            ],
+            [
+              -0.3606206213313941,
+              -0.6090335175952549,
+              0.7064212213092905
+            ]
+          ],
+          "tool_to_case_translation_mm": [
+            -42.447337558128254,
+            -230.325905034351,
+            -221.8295456199846
+          ],
+          "results": {
+            "both_blades": {
+              "cystic_duct": {
+                "intersects": false,
+                "surface_distance_mm": 3.9666293418635115
+              },
+              "cystic_artery": {
+                "intersects": true,
+                "surface_distance_mm": 0.0
+              }
+            },
+            "shaft_clevis_pin": {
+              "cystic_duct": {
+                "intersects": false,
+                "surface_distance_mm": 9.089871899964635
+              },
+              "cystic_artery": {
+                "intersects": false,
+                "surface_distance_mm": 9.6103682110834
+              }
+            }
+          }
+        }
+      ]
+    },
+    "case_004": {
+      "nominal_gap_mm": 5.7,
+      "source_centerline_samples_min_distance_minus_radii_mm": 5.674100290785621,
+      "true_faceted_wall_minimum_mm": 5.744121736665643,
+      "source_rule": "pipeline/model_cystic.py::wall_gap: nearest pair of the two sets of 25 centers, minus both nominal radii. Different from exact distance between the rendered finite faceted surfaces.",
+      "scope": "Diagnostic static poses, not the acceptance orientation used for fitted-plane guarantees: use exact closest wall midpoint as center at root (0,0,342.5 mm), tool X along gap normal, tool Z either sign of projected local duct tangent. Both signs and all three degrees shown without selection. Distances only to these two undistorted meshes; no patient anatomy, cut, port, path or playback claim.",
+      "poses": [
+        {
+          "fixed_orientation_direction": -1,
+          "jaw_each_deg": 0,
+          "tool_to_case_rotation_rowmajor": [
+            [
+              0.6166477421215897,
+              0.5787288620573741,
+              0.5336838636853494
+            ],
+            [
+              0.5195617477801968,
+              0.2101265059659779,
+              -0.8281922734088486
+            ],
+            [
+              -0.5914398975212382,
+              0.7879846164185612,
+              -0.17111134359755464
+            ]
+          ],
+          "tool_to_case_translation_mm": [
+            -182.42848616863043,
+            325.0890282989744,
+            69.88946595632709
+          ],
+          "results": {
+            "both_blades": {
+              "cystic_duct": {
+                "intersects": false,
+                "surface_distance_mm": 2.0701017288612364
+              },
+              "cystic_artery": {
+                "intersects": false,
+                "surface_distance_mm": 2.0020608793969483
+              }
+            },
+            "shaft_clevis_pin": {
+              "cystic_duct": {
+                "intersects": false,
+                "surface_distance_mm": 6.102222141035657
+              },
+              "cystic_artery": {
+                "intersects": false,
+                "surface_distance_mm": 10.525261824566346
+              }
+            }
+          }
+        },
+        {
+          "fixed_orientation_direction": -1,
+          "jaw_each_deg": 11,
+          "tool_to_case_rotation_rowmajor": [
+            [
+              0.6166477421215897,
+              0.5787288620573741,
+              0.5336838636853494
+            ],
+            [
+              0.5195617477801968,
+              0.2101265059659779,
+              -0.8281922734088486
+            ],
+            [
+              -0.5914398975212382,
+              0.7879846164185612,
+              -0.17111134359755464
+            ]
+          ],
+          "tool_to_case_translation_mm": [
+            -182.42848616863043,
+            325.0890282989744,
+            69.88946595632709
+          ],
+          "results": {
+            "both_blades": {
+              "cystic_duct": {
+                "intersects": false,
+                "surface_distance_mm": 2.6498394431303005
+              },
+              "cystic_artery": {
+                "intersects": true,
+                "surface_distance_mm": 0.0
+              }
+            },
+            "shaft_clevis_pin": {
+              "cystic_duct": {
+                "intersects": false,
+                "surface_distance_mm": 6.102222141035657
+              },
+              "cystic_artery": {
+                "intersects": false,
+                "surface_distance_mm": 10.525261824566346
+              }
+            }
+          }
+        },
+        {
+          "fixed_orientation_direction": -1,
+          "jaw_each_deg": 22,
+          "tool_to_case_rotation_rowmajor": [
+            [
+              0.6166477421215897,
+              0.5787288620573741,
+              0.5336838636853494
+            ],
+            [
+              0.5195617477801968,
+              0.2101265059659779,
+              -0.8281922734088486
+            ],
+            [
+              -0.5914398975212382,
+              0.7879846164185612,
+              -0.17111134359755464
+            ]
+          ],
+          "tool_to_case_translation_mm": [
+            -182.42848616863043,
+            325.0890282989744,
+            69.88946595632709
+          ],
+          "results": {
+            "both_blades": {
+              "cystic_duct": {
+                "intersects": false,
+                "surface_distance_mm": 3.3716345994190804
+              },
+              "cystic_artery": {
+                "intersects": false,
+                "surface_distance_mm": 3.2174080869269965
+              }
+            },
+            "shaft_clevis_pin": {
+              "cystic_duct": {
+                "intersects": false,
+                "surface_distance_mm": 6.102222141035657
+              },
+              "cystic_artery": {
+                "intersects": false,
+                "surface_distance_mm": 10.525261824566346
+              }
+            }
+          }
+        },
+        {
+          "fixed_orientation_direction": 1,
+          "jaw_each_deg": 0,
+          "tool_to_case_rotation_rowmajor": [
+            [
+              0.6166477421215897,
+              -0.5787288620573741,
+              -0.5336838636853494
+            ],
+            [
+              0.5195617477801968,
+              -0.2101265059659779,
+              0.8281922734088486
+            ],
+            [
+              -0.5914398975212382,
+              -0.7879846164185612,
+              0.17111134359755464
+            ]
+          ],
+          "tool_to_case_translation_mm": [
+            183.1449604558339,
+            -242.22267898608686,
+            -47.321804407997845
+          ],
+          "results": {
+            "both_blades": {
+              "cystic_duct": {
+                "intersects": false,
+                "surface_distance_mm": 2.0766758129991683
+              },
+              "cystic_artery": {
+                "intersects": true,
+                "surface_distance_mm": 0.0
+              }
+            },
+            "shaft_clevis_pin": {
+              "cystic_duct": {
+                "intersects": false,
+                "surface_distance_mm": 5.239477052580707
+              },
+              "cystic_artery": {
+                "intersects": true,
+                "surface_distance_mm": 0.0
+              }
+            }
+          }
+        },
+        {
+          "fixed_orientation_direction": 1,
+          "jaw_each_deg": 11,
+          "tool_to_case_rotation_rowmajor": [
+            [
+              0.6166477421215897,
+              -0.5787288620573741,
+              -0.5336838636853494
+            ],
+            [
+              0.5195617477801968,
+              -0.2101265059659779,
+              0.8281922734088486
+            ],
+            [
+              -0.5914398975212382,
+              -0.7879846164185612,
+              0.17111134359755464
+            ]
+          ],
+          "tool_to_case_translation_mm": [
+            183.1449604558339,
+            -242.22267898608686,
+            -47.321804407997845
+          ],
+          "results": {
+            "both_blades": {
+              "cystic_duct": {
+                "intersects": false,
+                "surface_distance_mm": 2.974910014319828
+              },
+              "cystic_artery": {
+                "intersects": true,
+                "surface_distance_mm": 0.0
+              }
+            },
+            "shaft_clevis_pin": {
+              "cystic_duct": {
+                "intersects": false,
+                "surface_distance_mm": 5.239477052580707
+              },
+              "cystic_artery": {
+                "intersects": true,
+                "surface_distance_mm": 0.0
+              }
+            }
+          }
+        },
+        {
+          "fixed_orientation_direction": 1,
+          "jaw_each_deg": 22,
+          "tool_to_case_rotation_rowmajor": [
+            [
+              0.6166477421215897,
+              -0.5787288620573741,
+              -0.5336838636853494
+            ],
+            [
+              0.5195617477801968,
+              -0.2101265059659779,
+              0.8281922734088486
+            ],
+            [
+              -0.5914398975212382,
+              -0.7879846164185612,
+              0.17111134359755464
+            ]
+          ],
+          "tool_to_case_translation_mm": [
+            183.1449604558339,
+            -242.22267898608686,
+            -47.321804407997845
+          ],
+          "results": {
+            "both_blades": {
+              "cystic_duct": {
+                "intersects": false,
+                "surface_distance_mm": 3.616415406359634
+              },
+              "cystic_artery": {
+                "intersects": true,
+                "surface_distance_mm": 0.0
+              }
+            },
+            "shaft_clevis_pin": {
+              "cystic_duct": {
+                "intersects": false,
+                "surface_distance_mm": 5.239477052580707
+              },
+              "cystic_artery": {
+                "intersects": true,
+                "surface_distance_mm": 0.0
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

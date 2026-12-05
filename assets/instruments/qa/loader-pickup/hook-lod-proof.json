@@ -1,0 +1,211 @@
+{
+  "full_and_lod": {
+    "hook": {
+      "sha256": "7b47ea4c072eca259ae7d6bf1fef5c3a02a370ef9d04b8638804702bb410ee85",
+      "triangles": 7968,
+      "parts": {
+        "hook_handle": {
+          "triangles": 5280,
+          "bounds_root_mm": [
+            [
+              -10.93769167,
+              -12.79999968,
+              -126.00000203
+            ],
+            [
+              10.93769167,
+              10.40000003,
+              0.0
+            ]
+          ],
+          "volume_mm3": 32243.44706222
+        },
+        "hook_shaft": {
+          "triangles": 192,
+          "bounds_root_mm": [
+            [
+              -2.49999994,
+              -2.49999994,
+              0.0
+            ],
+            [
+              2.49999994,
+              2.49999994,
+              325.50001144
+            ]
+          ],
+          "volume_mm3": 6372.94159855
+        },
+        "hook_neck": {
+          "triangles": 704,
+          "bounds_root_mm": [
+            [
+              -2.49999994,
+              -2.49999994,
+              325.5
+            ],
+            [
+              2.49999994,
+              2.49999994,
+              343.49999923
+            ]
+          ],
+          "volume_mm3": 129.38391714
+        },
+        "hook_electrode": {
+          "triangles": 1792,
+          "bounds_root_mm": [
+            [
+              -0.55,
+              -2.44999992,
+              343.5
+            ],
+            [
+              0.55,
+              1.85,
+              353.20000029
+            ]
+          ],
+          "volume_mm3": 11.41128027
+        }
+      },
+      "butt_seams": [
+        {
+          "pair": [
+            "hook_handle",
+            "hook_shaft"
+          ],
+          "signed_axial_gap_mm": 0.0,
+          "projected_joint_contact_mm2": 19.57892895388676
+        },
+        {
+          "pair": [
+            "hook_shaft",
+            "hook_neck"
+          ],
+          "signed_axial_gap_mm": -1.1444091796875e-05,
+          "projected_joint_contact_mm2": 19.504377780997885
+        },
+        {
+          "pair": [
+            "hook_neck",
+            "hook_electrode"
+          ],
+          "signed_axial_gap_mm": 7.748603820800781e-07,
+          "projected_joint_contact_mm2": 0.9442371592120141
+        }
+      ]
+    },
+    "hook_lod": {
+      "sha256": "3b633c50a722291a34cca67e80562f5c72ca10a3ec266ac7e1b4db395e3c4e59",
+      "triangles": 2496,
+      "parts": {
+        "hook_handle": {
+          "triangles": 480,
+          "bounds_root_mm": [
+            [
+              -10.74958406,
+              -12.79999968,
+              -126.00000203
+            ],
+            [
+              10.74958406,
+              10.40000003,
+              0.0
+            ]
+          ],
+          "volume_mm3": 31037.39630536
+        },
+        "hook_shaft": {
+          "triangles": 48,
+          "bounds_root_mm": [
+            [
+              -2.49999994,
+              -2.49999994,
+              0.0
+            ],
+            [
+              2.49999994,
+              2.49999994,
+              325.50001144
+            ]
+          ],
+          "volume_mm3": 6103.12509989
+        },
+        "hook_neck": {
+          "triangles": 176,
+          "bounds_root_mm": [
+            [
+              -2.49999994,
+              -2.49999994,
+              325.5
+            ],
+            [
+              2.49999994,
+              2.49999994,
+              343.49999923
+            ]
+          ],
+          "volume_mm3": 117.23831834
+        },
+        "hook_electrode": {
+          "triangles": 1792,
+          "bounds_root_mm": [
+            [
+              -0.55,
+              -2.44999992,
+              343.5
+            ],
+            [
+              0.55,
+              1.85,
+              353.20000029
+            ]
+          ],
+          "volume_mm3": 11.41128027
+        }
+      },
+      "butt_seams": [
+        {
+          "pair": [
+            "hook_handle",
+            "hook_shaft"
+          ],
+          "signed_axial_gap_mm": 0.0,
+          "projected_joint_contact_mm2": 18.74999964765001
+        },
+        {
+          "pair": [
+            "hook_shaft",
+            "hook_neck"
+          ],
+          "signed_axial_gap_mm": -1.1444091796875e-05,
+          "projected_joint_contact_mm2": 17.607593136918535
+        },
+        {
+          "pair": [
+            "hook_neck",
+            "hook_electrode"
+          ],
+          "signed_axial_gap_mm": 7.748603820800781e-07,
+          "projected_joint_contact_mm2": 0.9442371592120141
+        }
+      ]
+    }
+  },
+  "identical_electrode_stream_digests": {
+    "POSITION": "7bece489b05bf11de19e24350c40fa79fd8b0ce521433a920b520aaf1925c770",
+    "NORMAL": "d267357f6bc28ad9bb6b7e975bea27cf5fff96ca56d4ca1549796ef2b18ac100",
+    "indices": "f389965585f998209ed0494500d3b2d40c4a8c0ed39ceeed7e7628a8e0820ee9"
+  },
+  "byte_identical_primitive_and_node_mapping": true,
+  "identical_rigid_tip_for_jaw_0_0.5_1_mm": [
+    0,
+    -1.9,
+    353.2
+  ],
+  "electrode_triangles": 1792,
+  "active_face_ordinals_identical": 640,
+  "original_region_sha256": "31c8630cd0db7644e4d02494d4cb3991b1a7829c7ad80742c11480814c7e8861",
+  "limits": "render-only; use the canonical physical proxy and the SHA-qualified original eligibility data; no runtime selective LOD loading or PhysX asserted"
+}

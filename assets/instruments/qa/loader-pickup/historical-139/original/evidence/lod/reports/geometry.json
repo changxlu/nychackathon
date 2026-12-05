@@ -1,0 +1,990 @@
+{
+  "grasper": {
+    "canonical_sha256": "742323c70b0350ac61045e561854599f7ca0724a432688e70e6b00025bbc195e",
+    "lod_sha256": "17f9238e82a254c88e41e828e2489c08c5f0f86e6d36e7af2a4001b491a6f6f5",
+    "bytes": 50452,
+    "selected_scene": 0,
+    "scene_and_node_json_equal": true,
+    "nodes_sha256_canonical_compact_sorted_json": "57c9b89984dc5094019ef176ad7cce710a1d18f7f05fc69b491037b06b94eb82",
+    "node_names_by_index": [
+      "grasper_root",
+      "grasper_shaft",
+      "grasper_hinge",
+      "grasper_jaw_left",
+      "grasper_jaw_right",
+      "grasper_handle",
+      "shaft_axis_origin",
+      "hinge_center",
+      "tip_ref_closed",
+      "left_contact_ref",
+      "right_contact_ref"
+    ],
+    "materials_equal": true,
+    "animation_channels": 0,
+    "grasper_distal_cut_local_mm": 22.4,
+    "profile_sha256": "3be59dd88aa1741ba94c72213604604c4bfd5c202e6f71cf6fe0cdab7d6be56c",
+    "frames_sha256": "0cca64ee26d36833cc8a22cc3655ad99477ca766fbc732018c8cfb37a18ff4aa",
+    "parts": {
+      "grasper_shaft": {
+        "full_triangles": 228,
+        "lod_triangles": 80,
+        "local_bounds_m": [
+          [
+            -0.0024999999441206455,
+            -0.002496333559975028,
+            0.0
+          ],
+          [
+            0.0024999999441206455,
+            0.002496333559975028,
+            0.3254999816417694
+          ]
+        ],
+        "bounds_exact": true,
+        "topology_lod_equals_full": {
+          "components": 1,
+          "euler": 2,
+          "closed": true,
+          "consistent_winding": true,
+          "positive_volume": true,
+          "zero_area": 0
+        }
+      },
+      "grasper_hinge": {
+        "full_triangles": 720,
+        "lod_triangles": 168,
+        "local_bounds_m": [
+          [
+            -0.0024999999441206455,
+            -0.002496333559975028,
+            -0.0044999998062849045
+          ],
+          [
+            0.0024999999441206455,
+            0.002496333559975028,
+            0.001447836752049625
+          ]
+        ],
+        "bounds_exact": true,
+        "topology_lod_equals_full": {
+          "components": 1,
+          "euler": 0,
+          "closed": true,
+          "consistent_winding": true,
+          "positive_volume": true,
+          "zero_area": 0
+        }
+      },
+      "grasper_jaw_left": {
+        "full_triangles": 2230,
+        "lod_triangles": 740,
+        "local_bounds_m": [
+          [
+            -0.002300000051036477,
+            -0.0019528520060703158,
+            -0.0014949396718293428
+          ],
+          [
+            0.002300000051036477,
+            0.0013289916096255183,
+            0.02319999970495701
+          ]
+        ],
+        "bounds_exact": true,
+        "topology_lod_equals_full": {
+          "components": 1,
+          "euler": -2,
+          "closed": true,
+          "consistent_winding": true,
+          "positive_volume": true,
+          "zero_area": 0
+        },
+        "terminal_cap_all_faces_intersecting_z_ge_cut": {
+          "count": 260,
+          "same_ordered_corners_normals_multiset": true,
+          "full_ordinal_count_unchanged": 0,
+          "triangle_bytes_multiset_sha256": "1e0e676064634d39c202b09a141bb731e8190c4868c8bb48dcaf7fab1febdb7d"
+        },
+        "canonical_inward_grip_plane": {
+          "count": 60,
+          "same_ordered_corners_normals_multiset": true,
+          "full_ordinal_count_unchanged": 0,
+          "triangle_bytes_multiset_sha256": "44e5a2f15c9dca446422bd9731572b8aa31a83060bfdcbb778a885eb3c2184af"
+        }
+      },
+      "grasper_jaw_right": {
+        "full_triangles": 2230,
+        "lod_triangles": 740,
+        "local_bounds_m": [
+          [
+            -0.002300000051036477,
+            -0.0013289916096255183,
+            -0.0014949396718293428
+          ],
+          [
+            0.002300000051036477,
+            0.0019528520060703158,
+            0.02319999970495701
+          ]
+        ],
+        "bounds_exact": true,
+        "topology_lod_equals_full": {
+          "components": 1,
+          "euler": -2,
+          "closed": true,
+          "consistent_winding": true,
+          "positive_volume": true,
+          "zero_area": 0
+        },
+        "terminal_cap_all_faces_intersecting_z_ge_cut": {
+          "count": 260,
+          "same_ordered_corners_normals_multiset": true,
+          "full_ordinal_count_unchanged": 0,
+          "triangle_bytes_multiset_sha256": "12ca24f5a39fa9ea74008fe49232a0c76efe3c1f3da4a80b5058d4ebea4528a7"
+        },
+        "canonical_inward_grip_plane": {
+          "count": 60,
+          "same_ordered_corners_normals_multiset": true,
+          "full_ordinal_count_unchanged": 0,
+          "triangle_bytes_multiset_sha256": "44a19f99bc4becad42eacb8b27e4688eff9c9676a1db45f527d20ef80ef1dac4"
+        }
+      },
+      "grasper_handle": {
+        "full_triangles": 3600,
+        "lod_triangles": 770,
+        "local_bounds_m": [
+          [
+            -0.00858140829950571,
+            -0.06938005238771439,
+            -0.09287326037883759
+          ],
+          [
+            0.008605782873928547,
+            0.008579681627452374,
+            0.0
+          ]
+        ],
+        "bounds_exact": true,
+        "topology_lod_equals_full": {
+          "components": 1,
+          "euler": -2,
+          "closed": true,
+          "consistent_winding": true,
+          "positive_volume": true,
+          "zero_area": 0
+        }
+      }
+    },
+    "poses": {
+      "0.0": {
+        "exact_full_and_low_scene_aabb_root_mm": [
+          [
+            -8.58140829950571,
+            -69.38005238771439,
+            -92.87326037883759
+          ],
+          [
+            8.605782873928547,
+            8.579681627452374,
+            353.199999704957
+          ]
+        ],
+        "bounds_max_abs_diff_mm": 0,
+        "full_triangle_instances": 9008,
+        "low_triangle_instances": 2498,
+        "rendered_primitive_instances": 5,
+        "per_instance": {
+          "grasper_shaft": {
+            "exact_full_and_low_aabb_root_mm": [
+              [
+                -2.4999999441206455,
+                -2.496333559975028,
+                0.0
+              ],
+              [
+                2.4999999441206455,
+                2.496333559975028,
+                325.4999816417694
+              ]
+            ],
+            "triangles": 80
+          },
+          "grasper_hinge": {
+            "exact_full_and_low_aabb_root_mm": [
+              [
+                -2.4999999441206455,
+                -2.496333559975028,
+                325.5000001937151
+              ],
+              [
+                2.4999999441206455,
+                2.496333559975028,
+                331.4478367520496
+              ]
+            ],
+            "triangles": 168
+          },
+          "grasper_jaw_left": {
+            "exact_full_and_low_aabb_root_mm": [
+              [
+                -2.300000051036477,
+                -1.9528520060703158,
+                328.50506032817066
+              ],
+              [
+                2.300000051036477,
+                1.3289916096255183,
+                353.199999704957
+              ]
+            ],
+            "triangles": 740
+          },
+          "grasper_jaw_right": {
+            "exact_full_and_low_aabb_root_mm": [
+              [
+                -2.300000051036477,
+                -1.3289916096255183,
+                328.50506032817066
+              ],
+              [
+                2.300000051036477,
+                1.9528520060703158,
+                353.199999704957
+              ]
+            ],
+            "triangles": 740
+          },
+          "grasper_handle": {
+            "exact_full_and_low_aabb_root_mm": [
+              [
+                -8.58140829950571,
+                -69.38005238771439,
+                -92.87326037883759
+              ],
+              [
+                8.605782873928547,
+                8.579681627452374,
+                0.0
+              ]
+            ],
+            "triangles": 770
+          }
+        }
+      },
+      "0.5": {
+        "exact_full_and_low_scene_aabb_root_mm": [
+          [
+            -8.58140829950571,
+            -69.38005238771439,
+            -92.87326037883759
+          ],
+          [
+            8.605782873928547,
+            8.579681627452374,
+            352.5729654026292
+          ]
+        ],
+        "bounds_max_abs_diff_mm": 0,
+        "full_triangle_instances": 9008,
+        "low_triangle_instances": 2498,
+        "rendered_primitive_instances": 5,
+        "per_instance": {
+          "grasper_shaft": {
+            "exact_full_and_low_aabb_root_mm": [
+              [
+                -2.4999999441206455,
+                -2.496333559975028,
+                0.0
+              ],
+              [
+                2.4999999441206455,
+                2.496333559975028,
+                325.4999816417694
+              ]
+            ],
+            "triangles": 80
+          },
+          "grasper_hinge": {
+            "exact_full_and_low_aabb_root_mm": [
+              [
+                -2.4999999441206455,
+                -2.496333559975028,
+                325.5000001937151
+              ],
+              [
+                2.4999999441206455,
+                2.496333559975028,
+                331.4478367520496
+              ]
+            ],
+            "triangles": 168
+          },
+          "grasper_jaw_left": {
+            "exact_full_and_low_aabb_root_mm": [
+              [
+                -2.300000051036477,
+                -6.145141249027485,
+                328.53186618822576
+              ],
+              [
+                2.300000051036477,
+                1.328538349075569,
+                352.5729654026292
+              ]
+            ],
+            "triangles": 740
+          },
+          "grasper_jaw_right": {
+            "exact_full_and_low_aabb_root_mm": [
+              [
+                -2.300000051036477,
+                -1.328538349075569,
+                328.53186618822576
+              ],
+              [
+                2.300000051036477,
+                6.145141249027485,
+                352.5729654026292
+              ]
+            ],
+            "triangles": 740
+          },
+          "grasper_handle": {
+            "exact_full_and_low_aabb_root_mm": [
+              [
+                -8.58140829950571,
+                -69.38005238771439,
+                -92.87326037883759
+              ],
+              [
+                8.605782873928547,
+                8.579681627452374,
+                0.0
+              ]
+            ],
+            "triangles": 770
+          }
+        }
+      },
+      "1.0": {
+        "exact_full_and_low_scene_aabb_root_mm": [
+          [
+            -8.58140829950571,
+            -69.38005238771439,
+            -92.87326037883759
+          ],
+          [
+            8.605782873928547,
+            10.78790103148718,
+            350.8947385090484
+          ]
+        ],
+        "bounds_max_abs_diff_mm": 0,
+        "full_triangle_instances": 9008,
+        "low_triangle_instances": 2498,
+        "rendered_primitive_instances": 5,
+        "per_instance": {
+          "grasper_shaft": {
+            "exact_full_and_low_aabb_root_mm": [
+              [
+                -2.4999999441206455,
+                -2.496333559975028,
+                0.0
+              ],
+              [
+                2.4999999441206455,
+                2.496333559975028,
+                325.4999816417694
+              ]
+            ],
+            "triangles": 80
+          },
+          "grasper_hinge": {
+            "exact_full_and_low_aabb_root_mm": [
+              [
+                -2.4999999441206455,
+                -2.496333559975028,
+                325.5000001937151
+              ],
+              [
+                2.4999999441206455,
+                2.496333559975028,
+                331.4478367520496
+              ]
+            ],
+            "triangles": 168
+          },
+          "grasper_jaw_left": {
+            "exact_full_and_low_aabb_root_mm": [
+              [
+                -2.300000051036477,
+                -10.78790103148718,
+                328.5773378844042
+              ],
+              [
+                2.300000051036477,
+                1.3280013293967579,
+                350.8947385090484
+              ]
+            ],
+            "triangles": 740
+          },
+          "grasper_jaw_right": {
+            "exact_full_and_low_aabb_root_mm": [
+              [
+                -2.300000051036477,
+                -1.3280013293967579,
+                328.5773378844042
+              ],
+              [
+                2.300000051036477,
+                10.78790103148718,
+                350.8947385090484
+              ]
+            ],
+            "triangles": 740
+          },
+          "grasper_handle": {
+            "exact_full_and_low_aabb_root_mm": [
+              [
+                -8.58140829950571,
+                -69.38005238771439,
+                -92.87326037883759
+              ],
+              [
+                8.605782873928547,
+                8.579681627452374,
+                0.0
+              ]
+            ],
+            "triangles": 770
+          }
+        }
+      }
+    }
+  },
+  "clip_applier": {
+    "canonical_sha256": "7fa6c49bf0c430ec24d50fabdc72cac9dbc2a776a47b82979679977ad011b9b5",
+    "lod_sha256": "3bfdf3215ce00dba778900b590578387c81b8b8872149a1f80cf1b5bacb986f8",
+    "bytes": 81848,
+    "selected_scene": 0,
+    "scene_and_node_json_equal": true,
+    "nodes_sha256_canonical_compact_sorted_json": "1bf62779fd4617d4e254aa0b4153fd9a9f2f81a301f952196407c7c1dc8b4408",
+    "node_names_by_index": [
+      "clip_applier_root",
+      "clip_applier_shaft",
+      "clip_applier_jaw_left",
+      "clip_applier_jaw_right",
+      "clip_applier_hinge",
+      "clip_applier_handle",
+      "clip_applier_clip",
+      "clip_applier_clip_mount"
+    ],
+    "materials_equal": true,
+    "animation_channels": 0,
+    "grasper_distal_cut_local_mm": null,
+    "profile_sha256": "eb741628c1926eb6c9326e3bf5cec52f29f632285e76026d9541b5dba10124a0",
+    "frames_sha256": "51562cbc568421a050106398038cc4a2f42683b56feee0385b926b00d0d05e6e",
+    "parts": {
+      "clip_applier_shaft": {
+        "full_triangles": 908,
+        "lod_triangles": 280,
+        "local_bounds_m": [
+          [
+            -0.0033499998971819878,
+            -0.0033499998971819878,
+            0.0
+          ],
+          [
+            0.0033499998971819878,
+            0.0033499998971819878,
+            0.3316200077533722
+          ]
+        ],
+        "bounds_exact": true,
+        "topology_lod_equals_full": {
+          "components": 1,
+          "euler": -2,
+          "closed": true,
+          "consistent_winding": true,
+          "positive_volume": true,
+          "zero_area": 0
+        }
+      },
+      "clip_applier_jaw_left": {
+        "full_triangles": 334,
+        "lod_triangles": 334,
+        "local_bounds_m": [
+          [
+            -0.001449999981559813,
+            -0.001549159991554916,
+            -0.0015492199454456568
+          ],
+          [
+            0.0010400000028312206,
+            0.004211000166833401,
+            0.017720000818371773
+          ]
+        ],
+        "bounds_exact": true,
+        "topology_lod_equals_full": {
+          "components": 1,
+          "euler": 0,
+          "closed": true,
+          "consistent_winding": true,
+          "positive_volume": true,
+          "zero_area": 0
+        },
+        "unchanged_accessor_payload_sha256": {
+          "POSITION": "b515310d84495b4c7baf9e36d31a9333744e901c7d9d9bf86747dd451792c234",
+          "NORMAL": "3ebeded408e62108d0aa2fc460a04ff7e7a400ce5b6f47c622c6b473a51b874e",
+          "indices": "86ecfb1318e6b814a3efa3d97962cfda0933f16c9137d90dc580cc990d6320fa"
+        }
+      },
+      "clip_applier_jaw_right": {
+        "full_triangles": 334,
+        "lod_triangles": 334,
+        "local_bounds_m": [
+          [
+            -0.0010400000028312206,
+            -0.004211000166833401,
+            -0.0015492199454456568
+          ],
+          [
+            0.001449999981559813,
+            0.001549159991554916,
+            0.017720000818371773
+          ]
+        ],
+        "bounds_exact": true,
+        "topology_lod_equals_full": {
+          "components": 1,
+          "euler": 0,
+          "closed": true,
+          "consistent_winding": true,
+          "positive_volume": true,
+          "zero_area": 0
+        },
+        "unchanged_accessor_payload_sha256": {
+          "POSITION": "0fd1e9cd138e22d1737775c89e12e71add4b00bbebf2883b6c2caf83ee384d7d",
+          "NORMAL": "a2fa2c263f7e3f687f8b7523acfbed0e0095fb3d55ca791c39e44045a5ed2de0",
+          "indices": "6da1dd062d05f8eafa2c32992461e33e8578cf1ff5da234bd06a6490e99989f5"
+        }
+      },
+      "clip_applier_hinge": {
+        "full_triangles": 476,
+        "lod_triangles": 180,
+        "local_bounds_m": [
+          [
+            -0.0028800000436604023,
+            -0.0011399999493733048,
+            -0.0011399999493733048
+          ],
+          [
+            0.0028800000436604023,
+            0.0011399999493733048,
+            0.0011399999493733048
+          ]
+        ],
+        "bounds_exact": true,
+        "topology_lod_equals_full": {
+          "components": 1,
+          "euler": 2,
+          "closed": true,
+          "consistent_winding": true,
+          "positive_volume": true,
+          "zero_area": 0
+        }
+      },
+      "clip_applier_handle": {
+        "full_triangles": 3382,
+        "lod_triangles": 1218,
+        "local_bounds_m": [
+          [
+            -0.007005330175161362,
+            -0.07477440685033798,
+            -0.06979081779718399
+          ],
+          [
+            0.007025519851595163,
+            0.00800000037997961,
+            0.0031953700818121433
+          ]
+        ],
+        "bounds_exact": true,
+        "topology_lod_equals_full": {
+          "components": 1,
+          "euler": -2,
+          "closed": true,
+          "consistent_winding": true,
+          "positive_volume": true,
+          "zero_area": 0
+        }
+      },
+      "clip_applier_clip": {
+        "full_triangles": 152,
+        "lod_triangles": 152,
+        "local_bounds_m": [
+          [
+            -0.00039999998989515007,
+            -0.003220000071451068,
+            5.129999863129342e-06
+          ],
+          [
+            0.00039999998989515007,
+            0.003220000071451068,
+            0.010350000113248825
+          ]
+        ],
+        "bounds_exact": true,
+        "topology_lod_equals_full": {
+          "components": 1,
+          "euler": 2,
+          "closed": true,
+          "consistent_winding": true,
+          "positive_volume": true,
+          "zero_area": 0
+        },
+        "unchanged_accessor_payload_sha256": {
+          "POSITION": "7b6493b4ec3c35280e3de865165afd5cd900dc6991b0de06b5d6c12c5237fc2f",
+          "NORMAL": "915a1feaa028e871cb5e46173b4646588e26c945aafd769e4ae947f6637c64af",
+          "indices": "420df86006bfaa2cf3553b9b8c030b8e73a932f587c53bb17a5d9008febbccdc",
+          "target_0_POSITION": "e6f2a2b817912c72513dc68dcf4c262e70ad5c0eb105649e43931907d4686a73",
+          "target_0_NORMAL": "1769e0781a3851a48b150f73866943ea35eea7259569e874093365c3f549f6b9"
+        }
+      }
+    },
+    "poses": {
+      "0.0": {
+        "exact_full_and_low_scene_aabb_root_mm": [
+          [
+            -7.005330175161362,
+            -74.77440685033798,
+            -69.79081779718399
+          ],
+          [
+            7.025519851595163,
+            8.00000037997961,
+            348.07407222308166
+          ]
+        ],
+        "bounds_max_abs_diff_mm": 0,
+        "full_triangle_instances": 5586,
+        "low_triangle_instances": 2498,
+        "rendered_primitive_instances": 6,
+        "per_instance": {
+          "clip_applier_shaft": {
+            "exact_full_and_low_aabb_root_mm": [
+              [
+                -3.3499998971819878,
+                -3.3499998971819878,
+                0.0
+              ],
+              [
+                3.3499998971819878,
+                3.3499998971819878,
+                331.6200077533722
+              ]
+            ],
+            "triangles": 280
+          },
+          "clip_applier_jaw_left": {
+            "exact_full_and_low_aabb_root_mm": [
+              [
+                -1.449999981559813,
+                -1.5472830296572604,
+                328.45260496484485
+              ],
+              [
+                1.0400000028312206,
+                1.962555508407402,
+                348.07407222308166
+              ]
+            ],
+            "triangles": 334
+          },
+          "clip_applier_jaw_right": {
+            "exact_full_and_low_aabb_root_mm": [
+              [
+                -1.0400000028312206,
+                -1.962555508407402,
+                328.45260496484485
+              ],
+              [
+                1.449999981559813,
+                1.5472830296572604,
+                348.07407222308166
+              ]
+            ],
+            "triangles": 334
+          },
+          "clip_applier_hinge": {
+            "exact_full_and_low_aabb_root_mm": [
+              [
+                -2.8800000436604023,
+                -1.1399999493733048,
+                328.8600000506267
+              ],
+              [
+                2.8800000436604023,
+                1.1399999493733048,
+                331.1399999493733
+              ]
+            ],
+            "triangles": 180
+          },
+          "clip_applier_handle": {
+            "exact_full_and_low_aabb_root_mm": [
+              [
+                -7.005330175161362,
+                -74.77440685033798,
+                -69.79081779718399
+              ],
+              [
+                7.025519851595163,
+                8.00000037997961,
+                3.1953700818121433
+              ]
+            ],
+            "triangles": 1218
+          },
+          "clip_applier_clip": {
+            "exact_full_and_low_aabb_root_mm": [
+              [
+                -0.39999998989515007,
+                -0.9735100902616978,
+                336.61503000011214
+              ],
+              [
+                0.39999998989515007,
+                0.9735100902616978,
+                347.2748601223342
+              ]
+            ],
+            "triangles": 152
+          }
+        }
+      },
+      "0.5": {
+        "exact_full_and_low_scene_aabb_root_mm": [
+          [
+            -7.005330175161362,
+            -74.77440685033798,
+            -69.79081779718399
+          ],
+          [
+            7.025519851595163,
+            8.00000037997961,
+            347.92541566984966
+          ]
+        ],
+        "bounds_max_abs_diff_mm": 0,
+        "full_triangle_instances": 5586,
+        "low_triangle_instances": 2498,
+        "rendered_primitive_instances": 6,
+        "per_instance": {
+          "clip_applier_shaft": {
+            "exact_full_and_low_aabb_root_mm": [
+              [
+                -3.3499998971819878,
+                -3.3499998971819878,
+                0.0
+              ],
+              [
+                3.3499998971819878,
+                3.3499998971819878,
+                331.6200077533722
+              ]
+            ],
+            "triangles": 280
+          },
+          "clip_applier_jaw_left": {
+            "exact_full_and_low_aabb_root_mm": [
+              [
+                -1.449999981559813,
+                -1.5491760645300772,
+                328.45088445161986
+              ],
+              [
+                1.0400000028312206,
+                3.093401046715203,
+                347.92541566984966
+              ]
+            ],
+            "triangles": 334
+          },
+          "clip_applier_jaw_right": {
+            "exact_full_and_low_aabb_root_mm": [
+              [
+                -1.0400000028312206,
+                -3.093401046715203,
+                328.45088445161986
+              ],
+              [
+                1.449999981559813,
+                1.5491760645300772,
+                347.92541566984966
+              ]
+            ],
+            "triangles": 334
+          },
+          "clip_applier_hinge": {
+            "exact_full_and_low_aabb_root_mm": [
+              [
+                -2.8800000436604023,
+                -1.1399999493733048,
+                328.8600000506267
+              ],
+              [
+                2.8800000436604023,
+                1.1399999493733048,
+                331.1399999493733
+              ]
+            ],
+            "triangles": 180
+          },
+          "clip_applier_handle": {
+            "exact_full_and_low_aabb_root_mm": [
+              [
+                -7.005330175161362,
+                -74.77440685033798,
+                -69.79081779718399
+              ],
+              [
+                7.025519851595163,
+                8.00000037997961,
+                3.1953700818121433
+              ]
+            ],
+            "triangles": 1218
+          },
+          "clip_applier_clip": {
+            "exact_full_and_low_aabb_root_mm": [
+              [
+                -0.39999998989515007,
+                -2.096755080856383,
+                336.6350799999876
+              ],
+              [
+                0.39999998989515007,
+                2.096755080856383,
+                347.1374301177915
+              ]
+            ],
+            "triangles": 152
+          }
+        }
+      },
+      "1.0": {
+        "exact_full_and_low_scene_aabb_root_mm": [
+          [
+            -7.005330175161362,
+            -74.77440685033798,
+            -69.79081779718399
+          ],
+          [
+            7.025519851595163,
+            8.00000037997961,
+            347.7200008183718
+          ]
+        ],
+        "bounds_max_abs_diff_mm": 0,
+        "full_triangle_instances": 5586,
+        "low_triangle_instances": 2498,
+        "rendered_primitive_instances": 6,
+        "per_instance": {
+          "clip_applier_shaft": {
+            "exact_full_and_low_aabb_root_mm": [
+              [
+                -3.3499998971819878,
+                -3.3499998971819878,
+                0.0
+              ],
+              [
+                3.3499998971819878,
+                3.3499998971819878,
+                331.6200077533722
+              ]
+            ],
+            "triangles": 280
+          },
+          "clip_applier_jaw_left": {
+            "exact_full_and_low_aabb_root_mm": [
+              [
+                -1.449999981559813,
+                -1.549159991554916,
+                328.45078005455434
+              ],
+              [
+                1.0400000028312206,
+                4.211000166833401,
+                347.7200008183718
+              ]
+            ],
+            "triangles": 334
+          },
+          "clip_applier_jaw_right": {
+            "exact_full_and_low_aabb_root_mm": [
+              [
+                -1.0400000028312206,
+                -4.211000166833401,
+                328.45078005455434
+              ],
+              [
+                1.449999981559813,
+                1.549159991554916,
+                347.7200008183718
+              ]
+            ],
+            "triangles": 334
+          },
+          "clip_applier_hinge": {
+            "exact_full_and_low_aabb_root_mm": [
+              [
+                -2.8800000436604023,
+                -1.1399999493733048,
+                328.8600000506267
+              ],
+              [
+                2.8800000436604023,
+                1.1399999493733048,
+                331.1399999493733
+              ]
+            ],
+            "triangles": 180
+          },
+          "clip_applier_handle": {
+            "exact_full_and_low_aabb_root_mm": [
+              [
+                -7.005330175161362,
+                -74.77440685033798,
+                -69.79081779718399
+              ],
+              [
+                7.025519851595163,
+                8.00000037997961,
+                3.1953700818121433
+              ]
+            ],
+            "triangles": 1218
+          },
+          "clip_applier_clip": {
+            "exact_full_and_low_aabb_root_mm": [
+              [
+                -0.39999998989515007,
+                -3.220000071451068,
+                336.6551299998631
+              ],
+              [
+                0.39999998989515007,
+                3.220000071451068,
+                347.0000001132488
+              ]
+            ],
+            "triangles": 152
+          }
+        }
+      }
+    }
+  }
+}

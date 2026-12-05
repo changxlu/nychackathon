@@ -1,0 +1,4038 @@
+{
+  "view_normal_axes": "RH glTF XYZ; orthographic; antipodes share footprint",
+  "unit": "mm",
+  "projection": "exact rational silhouette union on binary64 posed input; no raster/grid",
+  "directed_interval_tolerance_mm": 2e-08,
+  "views": [
+    [
+      1,
+      0,
+      0
+    ],
+    [
+      0,
+      1,
+      0
+    ],
+    [
+      0,
+      0,
+      1
+    ],
+    [
+      1,
+      1,
+      0
+    ],
+    [
+      1,
+      -1,
+      0
+    ],
+    [
+      1,
+      0,
+      1
+    ],
+    [
+      1,
+      0,
+      -1
+    ],
+    [
+      0,
+      1,
+      1
+    ],
+    [
+      0,
+      1,
+      -1
+    ],
+    [
+      1,
+      1,
+      1
+    ],
+    [
+      1,
+      1,
+      -1
+    ],
+    [
+      1,
+      -1,
+      1
+    ],
+    [
+      -1,
+      1,
+      1
+    ],
+    [
+      -1,
+      2,
+      1
+    ],
+    [
+      2,
+      -1,
+      3
+    ]
+  ],
+  "rows": [
+    {
+      "tool": "grasper",
+      "jaw": 0,
+      "direction": [
+        1,
+        0,
+        0
+      ],
+      "full_to_low": {
+        "lower_mm": 0.35886538529688256,
+        "upper_mm": 0.35886538529688256,
+        "witness_uv_mm": [
+          87.66462976880473,
+          -44.1520066404979
+        ],
+        "bisection_rounds": 4
+      },
+      "low_to_full": {
+        "lower_mm": 0.3579997809199265,
+        "upper_mm": 0.3579997996673509,
+        "witness_uv_mm": [
+          87.34840598675203,
+          -44.325393596418
+        ],
+        "bisection_rounds": 22
+      },
+      "max_mm_lower": 0.35886538529688256,
+      "max_mm_upper": 0.35886538529688256,
+      "full_shape": {
+        "contour_edges_before_arrangement": 825,
+        "atomic_pieces": 1137,
+        "exposed_atomic_segments": 453,
+        "sub_ulp_segments_collapsed": 0,
+        "input_dyadic_unit_power": -84
+      },
+      "lod_shape": {
+        "contour_edges_before_arrangement": 493,
+        "atomic_pieces": 875,
+        "exposed_atomic_segments": 251,
+        "sub_ulp_segments_collapsed": 0,
+        "input_dyadic_unit_power": -83
+      }
+    },
+    {
+      "tool": "grasper",
+      "jaw": 0,
+      "direction": [
+        0,
+        1,
+        0
+      ],
+      "full_to_low": {
+        "lower_mm": 0.49494017923666694,
+        "upper_mm": 0.49494017923666694,
+        "witness_uv_mm": [
+          -7.979542016983032,
+          -7.633723318576813
+        ],
+        "bisection_rounds": 4
+      },
+      "low_to_full": {
+        "lower_mm": 0.4718426795681223,
+        "upper_mm": 0.4718426920457756,
+        "witness_uv_mm": [
+          -7.886611310526703,
+          -8.121451351633642
+        ],
+        "bisection_rounds": 24
+      },
+      "max_mm_lower": 0.49494017923666694,
+      "max_mm_upper": 0.49494017923666694,
+      "full_shape": {
+        "contour_edges_before_arrangement": 996,
+        "atomic_pieces": 1620,
+        "exposed_atomic_segments": 371,
+        "sub_ulp_segments_collapsed": 0,
+        "input_dyadic_unit_power": -84
+      },
+      "lod_shape": {
+        "contour_edges_before_arrangement": 388,
+        "atomic_pieces": 794,
+        "exposed_atomic_segments": 186,
+        "sub_ulp_segments_collapsed": 0,
+        "input_dyadic_unit_power": -83
+      }
+    },
+    {
+      "tool": "grasper",
+      "jaw": 0,
+      "direction": [
+        0,
+        0,
+        1
+      ],
+      "full_to_low": {
+        "lower_mm": 0.22498478458651058,
+        "upper_mm": 0.22498478458651058,
+        "witness_uv_mm": [
+          68.3189108967781,
+          -3.98328248411417
+        ],
+        "bisection_rounds": 6
+      },
+      "low_to_full": {
+        "lower_mm": 0.22071558852563827,
+        "upper_mm": 0.22071559151183173,
+        "witness_uv_mm": [
+          68.23524495254406,
+          -3.774430063493539
+        ],
+        "bisection_rounds": 23
+      },
+      "max_mm_lower": 0.22498478458651058,
+      "max_mm_upper": 0.22498478458651058,
+      "full_shape": {
+        "contour_edges_before_arrangement": 1177,
+        "atomic_pieces": 2325,
+        "exposed_atomic_segments": 92,
+        "sub_ulp_segments_collapsed": 0,
+        "input_dyadic_unit_power": -84
+      },
+      "lod_shape": {
+        "contour_edges_before_arrangement": 521,
+        "atomic_pieces": 1371,
+        "exposed_atomic_segments": 56,
+        "sub_ulp_segments_collapsed": 0,
+        "input_dyadic_unit_power": -83
+      }
+    },
+    {
+      "tool": "grasper",
+      "jaw": 0,
+      "direction": [
+        1,
+        1,
+        0
+      ],
+      "full_to_low": {
+        "lower_mm": 0.4191950100430002,
+        "upper_mm": 0.4191950100430002,
+        "witness_uv_mm": [
+          -41.3509388625357,
+          -73.87002557516098
+        ],
+        "bisection_rounds": 4
+      },
+      "low_to_full": {
+        "lower_mm": 0.4186688813314256,
+        "upper_mm": 0.41866889207187835,
+        "witness_uv_mm": [
+          -40.93289084349274,
+          -73.83358634140538
+        ],
+        "bisection_rounds": 23
+      },
+      "max_mm_lower": 0.4191950100430002,
+      "max_mm_upper": 0.4191950100430002,
+      "full_shape": {
+        "contour_edges_before_arrangement": 969,
+        "atomic_pieces": 1386,
+        "exposed_atomic_segments": 342,
+        "sub_ulp_segments_collapsed": 0,
+        "input_dyadic_unit_power": -84
+      },
+      "lod_shape": {
+        "contour_edges_before_arrangement": 390,
+        "atomic_pieces": 738,
+        "exposed_atomic_segments": 183,
+        "sub_ulp_segments_collapsed": 0,
+        "input_dyadic_unit_power": -83
+      }
+    },
+    {
+      "tool": "grasper",
+      "jaw": 0,
+      "direction": [
+        1,
+        -1,
+        0
+      ],
+      "full_to_low": {
+        "lower_mm": 0.4308947303922532,
+        "upper_mm": 0.4308947303922532,
+        "witness_uv_mm": [
+          -7.686822903119081,
+          -8.007213473320007
+        ],
+        "bisection_rounds": 4
+      },
+      "low_to_full": {
+        "lower_mm": 0.41808285377230225,
+        "upper_mm": 0.41808287057975335,
+        "witness_uv_mm": [
+          -8.109973613522445,
+          -7.918420366083367
+        ],
+        "bisection_rounds": 24
+      },
+      "max_mm_lower": 0.4308947303922532,
+      "max_mm_upper": 0.4308947303922532,
+      "full_shape": {
+        "contour_edges_before_arrangement": 959,
+        "atomic_pieces": 1357,
+        "exposed_atomic_segments": 328,
+        "sub_ulp_segments_collapsed": 0,
+        "input_dyadic_unit_power": -84
+      },
+      "lod_shape": {
+        "contour_edges_before_arrangement": 389,
+        "atomic_pieces": 646,
+        "exposed_atomic_segments": 181,
+        "sub_ulp_segments_collapsed": 0,
+        "input_dyadic_unit_power": -83
+      }
+    },
+    {
+      "tool": "grasper",
+      "jaw": 0,
+      "direction": [
+        1,
+        0,
+        1
+      ],
+      "full_to_low": {
+        "lower_mm": 0.3770198856887446,
+        "upper_mm": 0.3770198856887446,
+        "witness_uv_mm": [
+          17.160027961935135,
+          -63.162483274936676
+        ],
+        "bisection_rounds": 3
+      },
+      "low_to_full": {
+        "lower_mm": 0.3727206343991547,
+        "upper_mm": 0.37272064090504736,
+        "witness_uv_mm": [
+          17.469416888952352,
+          -62.94648559486673
+        ],
+        "bisection_rounds": 25
+      },
+      "max_mm_lower": 0.3770198856887446,
+      "max_mm_upper": 0.3770198856887446,
+      "full_shape": {
+        "contour_edges_before_arrangement": 1013,
+        "atomic_pieces": 1535,
+        "exposed_atomic_segments": 314,
+        "sub_ulp_segments_collapsed": 0,
+        "input_dyadic_unit_power": -84
+      },
+      "lod_shape": {
+        "contour_edges_before_arrangement": 469,
+        "atomic_pieces": 880,
+        "exposed_atomic_segments": 187,
+        "sub_ulp_segments_collapsed": 0,
+        "input_dyadic_unit_power": -83
+      }
+    },
+    {
+      "tool": "grasper",
+      "jaw": 0,
+      "direction": [
+        1,
+        0,
+        -1
+      ],
+      "full_to_low": {
+        "lower_mm": 0.37149617633915594,
+        "upper_mm": 0.37149617633915594,
+        "witness_uv_mm": [
+          17.18248858072943,
+          -63.18583674277461
+        ],
+        "bisection_rounds": 5
+      },
+      "low_to_full": {
+        "lower_mm": 0.3707956938463299,
+        "upper_mm": 0.37079570774668097,
+        "witness_uv_mm": [
+          17.476273913516234,
+          -62.95639210061762
+        ],
+        "bisection_rounds": 22
+      },
+      "max_mm_lower": 0.37149617633915594,
+      "max_mm_upper": 0.37149617633915594,
+      "full_shape": {
+        "contour_edges_before_arrangement": 997,
+        "atomic_pieces": 1464,
+        "exposed_atomic_segments": 308,
+        "sub_ulp_segments_collapsed": 0,
+        "input_dyadic_unit_power": -84
+      },
+      "lod_shape": {
+        "contour_edges_before_arrangement": 465,
+        "atomic_pieces": 835,
+        "exposed_atomic_segments": 185,
+        "sub_ulp_segments_collapsed": 0,
+        "input_dyadic_unit_power": -83
+      }
+    },
+    {
+      "tool": "grasper",
+      "jaw": 0,
+      "direction": [
+        0,
+        1,
+        1
+      ],
+      "full_to_low": {
+        "lower_mm": 0.27753017839934624,
+        "upper_mm": 0.27753017839934624,
+        "witness_uv_mm": [
+          -27.858439190466783,
+          8.500402793288231
+        ],
+        "bisection_rounds": 5
+      },
+      "low_to_full": {
+        "lower_mm": 0.2763576646562655,
+        "upper_mm": 0.27635768339353034,
+        "witness_uv_mm": [
+          -27.792532851318057,
+          8.229080152317936
+        ],
+        "bisection_rounds": 22
+      },
+      "max_mm_lower": 0.27753017839934624,
+      "max_mm_upper": 0.27753017839934624,
+      "full_shape": {
+        "contour_edges_before_arrangement": 1113,
+        "atomic_pieces": 1770,
+        "exposed_atomic_segments": 254,
+        "sub_ulp_segments_collapsed": 0,
+        "input_dyadic_unit_power": -84
+      },
+      "lod_shape": {
+        "contour_edges_before_arrangement": 418,
+        "atomic_pieces": 803,
+        "exposed_atomic_segments": 141,
+        "sub_ulp_segments_collapsed": 0,
+        "input_dyadic_unit_power": -83
+      }
+    },
+    {
+      "tool": "grasper",
+      "jaw": 0,
+      "direction": [
+        0,
+        1,
+        -1
+      ],
+      "full_to_low": {
+        "lower_mm": 0.2852948696351275,
+        "upper_mm": 0.2852948696351275,
+        "witness_uv_mm": [
+          -11.254207924568844,
+          8.230532519519329
+        ],
+        "bisection_rounds": 5
+      },
+      "low_to_full": {
+        "lower_mm": 0.2859064188899306,
+        "upper_mm": 0.2859064188899306,
+        "witness_uv_mm": [
+          1.993669338219377,
+          -2.4854597524610464
+        ],
+        "bisection_rounds": 9
+      },
+      "max_mm_lower": 0.2859064188899306,
+      "max_mm_upper": 0.2859064188899306,
+      "full_shape": {
+        "contour_edges_before_arrangement": 1001,
+        "atomic_pieces": 1650,
+        "exposed_atomic_segments": 285,
+        "sub_ulp_segments_collapsed": 0,
+        "input_dyadic_unit_power": -84
+      },
+      "lod_shape": {
+        "contour_edges_before_arrangement": 398,
+        "atomic_pieces": 759,
+        "exposed_atomic_segments": 147,
+        "sub_ulp_segments_collapsed": 0,
+        "input_dyadic_unit_power": -83
+      }
+    },
+    {
+      "tool": "grasper",
+      "jaw": 0,
+      "direction": [
+        1,
+        1,
+        1
+      ],
+      "full_to_low": {
+        "lower_mm": 0.4267542554466305,
+        "upper_mm": 0.4267542554466305,
+        "witness_uv_mm": [
+          -8.325907091618657,
+          52.55491606765134
+        ],
+        "bisection_rounds": 3
+      },
+      "low_to_full": {
+        "lower_mm": 0.4260690036804217,
+        "upper_mm": 0.426069004357826,
+        "witness_uv_mm": [
+          -8.502728390307379,
+          52.16599565511612
+        ],
+        "bisection_rounds": 21
+      },
+      "max_mm_lower": 0.4267542554466305,
+      "max_mm_upper": 0.4267542554466305,
+      "full_shape": {
+        "contour_edges_before_arrangement": 1044,
+        "atomic_pieces": 1562,
+        "exposed_atomic_segments": 283,
+        "sub_ulp_segments_collapsed": 0,
+        "input_dyadic_unit_power": -84
+      },
+      "lod_shape": {
+        "contour_edges_before_arrangement": 403,
+        "atomic_pieces": 769,
+        "exposed_atomic_segments": 164,
+        "sub_ulp_segments_collapsed": 0,
+        "input_dyadic_unit_power": -83
+      }
+    },
+    {
+      "tool": "grasper",
+      "jaw": 0,
+      "direction": [
+        1,
+        1,
+        -1
+      ],
+      "full_to_low": {
+        "lower_mm": 0.4110347341916526,
+        "upper_mm": 0.4110347341916526,
+        "witness_uv_mm": [
+          -96.14208492962139,
+          -7.7597072475112805
+        ],
+        "bisection_rounds": 5
+      },
+      "low_to_full": {
+        "lower_mm": 0.41012717847345015,
+        "upper_mm": 0.41012718862978903,
+        "witness_uv_mm": [
+          -95.89572443921733,
+          -8.089855750137424
+        ],
+        "bisection_rounds": 23
+      },
+      "max_mm_lower": 0.4110347341916526,
+      "max_mm_upper": 0.4110347341916526,
+      "full_shape": {
+        "contour_edges_before_arrangement": 1001,
+        "atomic_pieces": 1613,
+        "exposed_atomic_segments": 291,
+        "sub_ulp_segments_collapsed": 0,
+        "input_dyadic_unit_power": -84
+      },
+      "lod_shape": {
+        "contour_edges_before_arrangement": 402,
+        "atomic_pieces": 772,
+        "exposed_atomic_segments": 166,
+        "sub_ulp_segments_collapsed": 0,
+        "input_dyadic_unit_power": -83
+      }
+    },
+    {
+      "tool": "grasper",
+      "jaw": 0,
+      "direction": [
+        1,
+        -1,
+        1
+      ],
+      "full_to_low": {
+        "lower_mm": 0.3389096536223386,
+        "upper_mm": 0.3389096536223386,
+        "witness_uv_mm": [
+          94.10975335771394,
+          6.521164703870556
+        ],
+        "bisection_rounds": 4
+      },
+      "low_to_full": {
+        "lower_mm": 0.33865040724149953,
+        "upper_mm": 0.3386504188714737,
+        "witness_uv_mm": [
+          93.96087872946111,
+          6.8270190821337735
+        ],
+        "bisection_rounds": 21
+      },
+      "max_mm_lower": 0.3389096536223386,
+      "max_mm_upper": 0.3389096536223386,
+      "full_shape": {
+        "contour_edges_before_arrangement": 995,
+        "atomic_pieces": 1551,
+        "exposed_atomic_segments": 271,
+        "sub_ulp_segments_collapsed": 0,
+        "input_dyadic_unit_power": -84
+      },
+      "lod_shape": {
+        "contour_edges_before_arrangement": 394,
+        "atomic_pieces": 702,
+        "exposed_atomic_segments": 158,
+        "sub_ulp_segments_collapsed": 0,
+        "input_dyadic_unit_power": -83
+      }
+    },
+    {
+      "tool": "grasper",
+      "jaw": 0,
+      "direction": [
+        -1,
+        1,
+        1
+      ],
+      "full_to_low": {
+        "lower_mm": 0.3957098639566095,
+        "upper_mm": 0.3957098639566095,
+        "witness_uv_mm": [
+          7.622411392512402,
+          -31.550273448234815
+        ],
+        "bisection_rounds": 4
+      },
+      "low_to_full": {
+        "lower_mm": 0.35403978934036634,
+        "upper_mm": 0.3540397946946633,
+        "witness_uv_mm": [
+          8.165292744827088,
+          -31.612138843277414
+        ],
+        "bisection_rounds": 21
+      },
+      "max_mm_lower": 0.3957098639566095,
+      "max_mm_upper": 0.3957098639566095,
+      "full_shape": {
+        "contour_edges_before_arrangement": 1053,
+        "atomic_pieces": 1573,
+        "exposed_atomic_segments": 268,
+        "sub_ulp_segments_collapsed": 0,
+        "input_dyadic_unit_power": -84
+      },
+      "lod_shape": {
+        "contour_edges_before_arrangement": 410,
+        "atomic_pieces": 750,
+        "exposed_atomic_segments": 157,
+        "sub_ulp_segments_collapsed": 0,
+        "input_dyadic_unit_power": -83
+      }
+    },
+    {
+      "tool": "grasper",
+      "jaw": 0,
+      "direction": [
+        -1,
+        2,
+        1
+      ],
+      "full_to_low": {
+        "lower_mm": 0.6338099803309237,
+        "upper_mm": 0.6338099803309237,
+        "witness_uv_mm": [
+          -37.70941642998533,
+          -32.637141708285725
+        ],
+        "bisection_rounds": 4
+      },
+      "low_to_full": {
+        "lower_mm": 0.36817882467264534,
+        "upper_mm": 0.3681788442618321,
+        "witness_uv_mm": [
+          -44.215986378944756,
+          -40.92639230428989
+        ],
+        "bisection_rounds": 21
+      },
+      "max_mm_lower": 0.6338099803309237,
+      "max_mm_upper": 0.6338099803309237,
+      "full_shape": {
+        "contour_edges_before_arrangement": 1003,
+        "atomic_pieces": 1379,
+        "exposed_atomic_segments": 242,
+        "sub_ulp_segments_collapsed": 0,
+        "input_dyadic_unit_power": -84
+      },
+      "lod_shape": {
+        "contour_edges_before_arrangement": 380,
+        "atomic_pieces": 600,
+        "exposed_atomic_segments": 143,
+        "sub_ulp_segments_collapsed": 0,
+        "input_dyadic_unit_power": -83
+      }
+    },
+    {
+      "tool": "grasper",
+      "jaw": 0,
+      "direction": [
+        2,
+        -1,
+        3
+      ],
+      "full_to_low": {
+        "lower_mm": 0.3603659329072527,
+        "upper_mm": 0.3603659329072527,
+        "witness_uv_mm": [
+          14.638937404433754,
+          -47.196063052427256
+        ],
+        "bisection_rounds": 3
+      },
+      "low_to_full": {
+        "lower_mm": 0.2833572030666464,
+        "upper_mm": 0.2833572221702086,
+        "witness_uv_mm": [
+          14.69256431850416,
+          -47.74537186265236
+        ],
+        "bisection_rounds": 17
+      },
+      "max_mm_lower": 0.3603659329072527,
+      "max_mm_upper": 0.3603659329072527,
+      "full_shape": {
+        "contour_edges_before_arrangement": 1065,
+        "atomic_pieces": 1573,
+        "exposed_atomic_segments": 263,
+        "sub_ulp_segments_collapsed": 0,
+        "input_dyadic_unit_power": -84
+      },
+      "lod_shape": {
+        "contour_edges_before_arrangement": 436,
+        "atomic_pieces": 834,
+        "exposed_atomic_segments": 145,
+        "sub_ulp_segments_collapsed": 0,
+        "input_dyadic_unit_power": -83
+      }
+    },
+    {
+      "tool": "grasper",
+      "jaw": 0.5,
+      "direction": [
+        1,
+        0,
+        0
+      ],
+      "full_to_low": {
+        "lower_mm": 0.35886538529688256,
+        "upper_mm": 0.35886538529688256,
+        "witness_uv_mm": [
+          87.66462976880473,
+          -44.1520066404979
+        ],
+        "bisection_rounds": 4
+      },
+      "low_to_full": {
+        "lower_mm": 0.3579997809199265,
+        "upper_mm": 0.3579997996673509,
+        "witness_uv_mm": [
+          87.34840598675203,
+          -44.325393596418
+        ],
+        "bisection_rounds": 22
+      },
+      "max_mm_lower": 0.35886538529688256,
+      "max_mm_upper": 0.35886538529688256,
+      "full_shape": {
+        "contour_edges_before_arrangement": 938,
+        "atomic_pieces": 1497,
+        "exposed_atomic_segments": 468,
+        "sub_ulp_segments_collapsed": 0,
+        "input_dyadic_unit_power": -83
+      },
+      "lod_shape": {
+        "contour_edges_before_arrangement": 555,
+        "atomic_pieces": 1036,
+        "exposed_atomic_segments": 292,
+        "sub_ulp_segments_collapsed": 0,
+        "input_dyadic_unit_power": -81
+      }
+    },
+    {
+      "tool": "grasper",
+      "jaw": 0.5,
+      "direction": [
+        0,
+        1,
+        0
+      ],
+      "full_to_low": {
+        "lower_mm": 0.49494017923666694,
+        "upper_mm": 0.49494017923666694,
+        "witness_uv_mm": [
+          -7.979542016983032,
+          -7.633723318576813
+        ],
+        "bisection_rounds": 4
+      },
+      "low_to_full": {
+        "lower_mm": 0.4718426795681223,
+        "upper_mm": 0.4718426920457756,
+        "witness_uv_mm": [
+          -7.886611310526703,
+          -8.121451351633642
+        ],
+        "bisection_rounds": 24
+      },
+      "max_mm_lower": 0.49494017923666694,
+      "max_mm_upper": 0.49494017923666694,
+      "full_shape": {
+        "contour_edges_before_arrangement": 1018,
+        "atomic_pieces": 1630,
+        "exposed_atomic_segments": 365,
+        "sub_ulp_segments_collapsed": 0,
+        "input_dyadic_unit_power": -83
+      },
+      "lod_shape": {
+        "contour_edges_before_arrangement": 379,
+        "atomic_pieces": 720,
+        "exposed_atomic_segments": 194,
+        "sub_ulp_segments_collapsed": 0,
+        "input_dyadic_unit_power": -81
+      }
+    },
+    {
+      "tool": "grasper",
+      "jaw": 0.5,
+      "direction": [
+        0,
+        0,
+        1
+      ],
+      "full_to_low": {
+        "lower_mm": 0.22498478458651058,
+        "upper_mm": 0.22498478458651058,
+        "witness_uv_mm": [
+          68.3189108967781,
+          -3.98328248411417
+        ],
+        "bisection_rounds": 6
+      },
+      "low_to_full": {
+        "lower_mm": 0.22071558852563827,
+        "upper_mm": 0.22071559151183173,
+        "witness_uv_mm": [
+          68.23524495254406,
+          -3.774430063493539
+        ],
+        "bisection_rounds": 23
+      },
+      "max_mm_lower": 0.22498478458651058,
+      "max_mm_upper": 0.22498478458651058,
+      "full_shape": {
+        "contour_edges_before_arrangement": 1263,
+        "atomic_pieces": 2459,
+        "exposed_atomic_segments": 92,
+        "sub_ulp_segments_collapsed": 0,
+        "input_dyadic_unit_power": -83
+      },
+      "lod_shape": {
+        "contour_edges_before_arrangement": 525,
+        "atomic_pieces": 1300,
+        "exposed_atomic_segments": 56,
+        "sub_ulp_segments_collapsed": 0,
+        "input_dyadic_unit_power": -81
+      }
+    },
+    {
+      "tool": "grasper",
+      "jaw": 0.5,
+      "direction": [
+        1,
+        1,
+        0
+      ],
+      "full_to_low": {
+        "lower_mm": 0.4191950100430002,
+        "upper_mm": 0.4191950100430002,
+        "witness_uv_mm": [
+          -41.3509388625357,
+          -73.87002557516098
+        ],
+        "bisection_rounds": 4
+      },
+      "low_to_full": {
+        "lower_mm": 0.4186688813314256,
+        "upper_mm": 0.41866889207187835,
+        "witness_uv_mm": [
+          -40.93289084349274,
+          -73.83358634140538
+        ],
+        "bisection_rounds": 23
+      },
+      "max_mm_lower": 0.4191950100430002,
+      "max_mm_upper": 0.4191950100430002,
+      "full_shape": {
+        "contour_edges_before_arrangement": 967,
+        "atomic_pieces": 1350,
+        "exposed_atomic_segments": 399,
+        "sub_ulp_segments_collapsed": 0,
+        "input_dyadic_unit_power": -83
+      },
+      "lod_shape": {
+        "contour_edges_before_arrangement": 388,
+        "atomic_pieces": 670,
+        "exposed_atomic_segments": 216,
+        "sub_ulp_segments_collapsed": 0,
+        "input_dyadic_unit_power": -81
+      }
+    },
+    {
+      "tool": "grasper",
+      "jaw": 0.5,
+      "direction": [
+        1,
+        -1,
+        0
+      ],
+      "full_to_low": {
+        "lower_mm": 0.4308947303922532,
+        "upper_mm": 0.4308947303922532,
+        "witness_uv_mm": [
+          -7.686822903119081,
+          -8.007213473320007
+        ],
+        "bisection_rounds": 4
+      },
+      "low_to_full": {
+        "lower_mm": 0.41808285377230225,
+        "upper_mm": 0.41808287057975335,
+        "witness_uv_mm": [
+          -8.109973613522445,
+          -7.918420366083367
+        ],
+        "bisection_rounds": 24
+      },
+      "max_mm_lower": 0.4308947303922532,
+      "max_mm_upper": 0.4308947303922532,
+      "full_shape": {
+        "contour_edges_before_arrangement": 967,
+        "atomic_pieces": 1352,
+        "exposed_atomic_segments": 394,
+        "sub_ulp_segments_collapsed": 0,
+        "input_dyadic_unit_power": -83
+      },
+      "lod_shape": {
+        "contour_edges_before_arrangement": 391,
+        "atomic_pieces": 657,
+        "exposed_atomic_segments": 219,
+        "sub_ulp_segments_collapsed": 0,
+        "input_dyadic_unit_power": -81
+      }
+    },
+    {
+      "tool": "grasper",
+      "jaw": 0.5,
+      "direction": [
+        1,
+        0,
+        1
+      ],
+      "full_to_low": {
+        "lower_mm": 0.3770198856887446,
+        "upper_mm": 0.3770198856887446,
+        "witness_uv_mm": [
+          17.160027961935135,
+          -63.162483274936676
+        ],
+        "bisection_rounds": 3
+      },
+      "low_to_full": {
+        "lower_mm": 0.3727206343991547,
+        "upper_mm": 0.37272064090504736,
+        "witness_uv_mm": [
+          17.469416888952352,
+          -62.94648559486673
+        ],
+        "bisection_rounds": 25
+      },
+      "max_mm_lower": 0.3770198856887446,
+      "max_mm_upper": 0.3770198856887446,
+      "full_shape": {
+        "contour_edges_before_arrangement": 1021,
+        "atomic_pieces": 1466,
+        "exposed_atomic_segments": 318,
+        "sub_ulp_segments_collapsed": 0,
+        "input_dyadic_unit_power": -83
+      },
+      "lod_shape": {
+        "contour_edges_before_arrangement": 439,
+        "atomic_pieces": 799,
+        "exposed_atomic_segments": 204,
+        "sub_ulp_segments_collapsed": 0,
+        "input_dyadic_unit_power": -81
+      }
+    },
+    {
+      "tool": "grasper",
+      "jaw": 0.5,
+      "direction": [
+        1,
+        0,
+        -1
+      ],
+      "full_to_low": {
+        "lower_mm": 0.37149617633915594,
+        "upper_mm": 0.37149617633915594,
+        "witness_uv_mm": [
+          17.18248858072943,
+          -63.18583674277461
+        ],
+        "bisection_rounds": 5
+      },
+      "low_to_full": {
+        "lower_mm": 0.3707956938463299,
+        "upper_mm": 0.37079570774668097,
+        "witness_uv_mm": [
+          17.476273913516234,
+          -62.95639210061762
+        ],
+        "bisection_rounds": 22
+      },
+      "max_mm_lower": 0.37149617633915594,
+      "max_mm_upper": 0.37149617633915594,
+      "full_shape": {
+        "contour_edges_before_arrangement": 1007,
+        "atomic_pieces": 1412,
+        "exposed_atomic_segments": 322,
+        "sub_ulp_segments_collapsed": 0,
+        "input_dyadic_unit_power": -83
+      },
+      "lod_shape": {
+        "contour_edges_before_arrangement": 445,
+        "atomic_pieces": 747,
+        "exposed_atomic_segments": 215,
+        "sub_ulp_segments_collapsed": 0,
+        "input_dyadic_unit_power": -81
+      }
+    },
+    {
+      "tool": "grasper",
+      "jaw": 0.5,
+      "direction": [
+        0,
+        1,
+        1
+      ],
+      "full_to_low": {
+        "lower_mm": 0.27753017839934624,
+        "upper_mm": 0.27753017839934624,
+        "witness_uv_mm": [
+          -27.858439190466783,
+          8.500402793288231
+        ],
+        "bisection_rounds": 5
+      },
+      "low_to_full": {
+        "lower_mm": 0.2763576646562655,
+        "upper_mm": 0.27635768339353034,
+        "witness_uv_mm": [
+          -27.792532851318057,
+          8.229080152317936
+        ],
+        "bisection_rounds": 22
+      },
+      "max_mm_lower": 0.27753017839934624,
+      "max_mm_upper": 0.27753017839934624,
+      "full_shape": {
+        "contour_edges_before_arrangement": 1101,
+        "atomic_pieces": 1791,
+        "exposed_atomic_segments": 221,
+        "sub_ulp_segments_collapsed": 0,
+        "input_dyadic_unit_power": -83
+      },
+      "lod_shape": {
+        "contour_edges_before_arrangement": 407,
+        "atomic_pieces": 813,
+        "exposed_atomic_segments": 122,
+        "sub_ulp_segments_collapsed": 0,
+        "input_dyadic_unit_power": -81
+      }
+    },
+    {
+      "tool": "grasper",
+      "jaw": 0.5,
+      "direction": [
+        0,
+        1,
+        -1
+      ],
+      "full_to_low": {
+        "lower_mm": 0.2852948696351275,
+        "upper_mm": 0.2852948696351275,
+        "witness_uv_mm": [
+          -11.254207924568844,
+          8.230532519519329
+        ],
+        "bisection_rounds": 4
+      },
+      "low_to_full": {
+        "lower_mm": 0.2859064188899306,
+        "upper_mm": 0.2859064188899306,
+        "witness_uv_mm": [
+          1.993669338219377,
+          -2.4854597524610464
+        ],
+        "bisection_rounds": 9
+      },
+      "max_mm_lower": 0.2859064188899306,
+      "max_mm_upper": 0.2859064188899306,
+      "full_shape": {
+        "contour_edges_before_arrangement": 993,
+        "atomic_pieces": 1680,
+        "exposed_atomic_segments": 256,
+        "sub_ulp_segments_collapsed": 0,
+        "input_dyadic_unit_power": -83
+      },
+      "lod_shape": {
+        "contour_edges_before_arrangement": 391,
+        "atomic_pieces": 774,
+        "exposed_atomic_segments": 130,
+        "sub_ulp_segments_collapsed": 0,
+        "input_dyadic_unit_power": -81
+      }
+    },
+    {
+      "tool": "grasper",
+      "jaw": 0.5,
+      "direction": [
+        1,
+        1,
+        1
+      ],
+      "full_to_low": {
+        "lower_mm": 0.4267542554466305,
+        "upper_mm": 0.4267542554466305,
+        "witness_uv_mm": [
+          -8.325907091618657,
+          52.55491606765134
+        ],
+        "bisection_rounds": 3
+      },
+      "low_to_full": {
+        "lower_mm": 0.4260690036804217,
+        "upper_mm": 0.426069004357826,
+        "witness_uv_mm": [
+          -8.502728390307379,
+          52.16599565511612
+        ],
+        "bisection_rounds": 21
+      },
+      "max_mm_lower": 0.4267542554466305,
+      "max_mm_upper": 0.4267542554466305,
+      "full_shape": {
+        "contour_edges_before_arrangement": 1050,
+        "atomic_pieces": 1566,
+        "exposed_atomic_segments": 333,
+        "sub_ulp_segments_collapsed": 0,
+        "input_dyadic_unit_power": -83
+      },
+      "lod_shape": {
+        "contour_edges_before_arrangement": 393,
+        "atomic_pieces": 711,
+        "exposed_atomic_segments": 192,
+        "sub_ulp_segments_collapsed": 0,
+        "input_dyadic_unit_power": -81
+      }
+    },
+    {
+      "tool": "grasper",
+      "jaw": 0.5,
+      "direction": [
+        1,
+        1,
+        -1
+      ],
+      "full_to_low": {
+        "lower_mm": 0.4110347341916526,
+        "upper_mm": 0.4110347341916526,
+        "witness_uv_mm": [
+          -96.14208492962139,
+          -7.7597072475112805
+        ],
+        "bisection_rounds": 5
+      },
+      "low_to_full": {
+        "lower_mm": 0.41012717847345015,
+        "upper_mm": 0.41012718862978903,
+        "witness_uv_mm": [
+          -95.89572443921733,
+          -8.089855750137424
+        ],
+        "bisection_rounds": 23
+      },
+      "max_mm_lower": 0.4110347341916526,
+      "max_mm_upper": 0.4110347341916526,
+      "full_shape": {
+        "contour_edges_before_arrangement": 1007,
+        "atomic_pieces": 1617,
+        "exposed_atomic_segments": 341,
+        "sub_ulp_segments_collapsed": 0,
+        "input_dyadic_unit_power": -83
+      },
+      "lod_shape": {
+        "contour_edges_before_arrangement": 392,
+        "atomic_pieces": 714,
+        "exposed_atomic_segments": 193,
+        "sub_ulp_segments_collapsed": 0,
+        "input_dyadic_unit_power": -81
+      }
+    },
+    {
+      "tool": "grasper",
+      "jaw": 0.5,
+      "direction": [
+        1,
+        -1,
+        1
+      ],
+      "full_to_low": {
+        "lower_mm": 0.3389096536223386,
+        "upper_mm": 0.3389096536223386,
+        "witness_uv_mm": [
+          94.10975335771394,
+          6.521164703870556
+        ],
+        "bisection_rounds": 4
+      },
+      "low_to_full": {
+        "lower_mm": 0.33865040724149953,
+        "upper_mm": 0.3386504188714737,
+        "witness_uv_mm": [
+          93.96087872946111,
+          6.8270190821337735
+        ],
+        "bisection_rounds": 21
+      },
+      "max_mm_lower": 0.3389096536223386,
+      "max_mm_upper": 0.3389096536223386,
+      "full_shape": {
+        "contour_edges_before_arrangement": 1003,
+        "atomic_pieces": 1543,
+        "exposed_atomic_segments": 323,
+        "sub_ulp_segments_collapsed": 0,
+        "input_dyadic_unit_power": -83
+      },
+      "lod_shape": {
+        "contour_edges_before_arrangement": 394,
+        "atomic_pieces": 736,
+        "exposed_atomic_segments": 185,
+        "sub_ulp_segments_collapsed": 0,
+        "input_dyadic_unit_power": -81
+      }
+    },
+    {
+      "tool": "grasper",
+      "jaw": 0.5,
+      "direction": [
+        -1,
+        1,
+        1
+      ],
+      "full_to_low": {
+        "lower_mm": 0.3957098639566095,
+        "upper_mm": 0.3957098639566095,
+        "witness_uv_mm": [
+          7.622411392512402,
+          -31.550273448234815
+        ],
+        "bisection_rounds": 4
+      },
+      "low_to_full": {
+        "lower_mm": 0.35403978934036634,
+        "upper_mm": 0.3540397946946633,
+        "witness_uv_mm": [
+          8.165292744827088,
+          -31.612138843277414
+        ],
+        "bisection_rounds": 21
+      },
+      "max_mm_lower": 0.3957098639566095,
+      "max_mm_upper": 0.3957098639566095,
+      "full_shape": {
+        "contour_edges_before_arrangement": 1061,
+        "atomic_pieces": 1565,
+        "exposed_atomic_segments": 320,
+        "sub_ulp_segments_collapsed": 0,
+        "input_dyadic_unit_power": -83
+      },
+      "lod_shape": {
+        "contour_edges_before_arrangement": 410,
+        "atomic_pieces": 784,
+        "exposed_atomic_segments": 184,
+        "sub_ulp_segments_collapsed": 0,
+        "input_dyadic_unit_power": -81
+      }
+    },
+    {
+      "tool": "grasper",
+      "jaw": 0.5,
+      "direction": [
+        -1,
+        2,
+        1
+      ],
+      "full_to_low": {
+        "lower_mm": 0.6338099803309237,
+        "upper_mm": 0.6338099803309237,
+        "witness_uv_mm": [
+          -37.70941642998533,
+          -32.637141708285725
+        ],
+        "bisection_rounds": 4
+      },
+      "low_to_full": {
+        "lower_mm": 0.36817882467264534,
+        "upper_mm": 0.3681788442618321,
+        "witness_uv_mm": [
+          -44.215986378944756,
+          -40.92639230428989
+        ],
+        "bisection_rounds": 21
+      },
+      "max_mm_lower": 0.6338099803309237,
+      "max_mm_upper": 0.6338099803309237,
+      "full_shape": {
+        "contour_edges_before_arrangement": 998,
+        "atomic_pieces": 1358,
+        "exposed_atomic_segments": 275,
+        "sub_ulp_segments_collapsed": 0,
+        "input_dyadic_unit_power": -83
+      },
+      "lod_shape": {
+        "contour_edges_before_arrangement": 371,
+        "atomic_pieces": 599,
+        "exposed_atomic_segments": 166,
+        "sub_ulp_segments_collapsed": 0,
+        "input_dyadic_unit_power": -81
+      }
+    },
+    {
+      "tool": "grasper",
+      "jaw": 0.5,
+      "direction": [
+        2,
+        -1,
+        3
+      ],
+      "full_to_low": {
+        "lower_mm": 0.3603659329072527,
+        "upper_mm": 0.3603659329072527,
+        "witness_uv_mm": [
+          14.638937404433754,
+          -47.196063052427256
+        ],
+        "bisection_rounds": 3
+      },
+      "low_to_full": {
+        "lower_mm": 0.2833572030666464,
+        "upper_mm": 0.2833572221702086,
+        "witness_uv_mm": [
+          14.69256431850416,
+          -47.74537186265236
+        ],
+        "bisection_rounds": 17
+      },
+      "max_mm_lower": 0.3603659329072527,
+      "max_mm_upper": 0.3603659329072527,
+      "full_shape": {
+        "contour_edges_before_arrangement": 1036,
+        "atomic_pieces": 1528,
+        "exposed_atomic_segments": 309,
+        "sub_ulp_segments_collapsed": 0,
+        "input_dyadic_unit_power": -83
+      },
+      "lod_shape": {
+        "contour_edges_before_arrangement": 437,
+        "atomic_pieces": 795,
+        "exposed_atomic_segments": 180,
+        "sub_ulp_segments_collapsed": 0,
+        "input_dyadic_unit_power": -81
+      }
+    },
+    {
+      "tool": "grasper",
+      "jaw": 1,
+      "direction": [
+        1,
+        0,
+        0
+      ],
+      "full_to_low": {
+        "lower_mm": 0.35886538529688256,
+        "upper_mm": 0.35886538529688256,
+        "witness_uv_mm": [
+          87.66462976880473,
+          -44.1520066404979
+        ],
+        "bisection_rounds": 5
+      },
+      "low_to_full": {
+        "lower_mm": 0.3579997809199265,
+        "upper_mm": 0.3579997996673509,
+        "witness_uv_mm": [
+          87.34840598675203,
+          -44.325393596418
+        ],
+        "bisection_rounds": 22
+      },
+      "max_mm_lower": 0.35886538529688256,
+      "max_mm_upper": 0.35886538529688256,
+      "full_shape": {
+        "contour_edges_before_arrangement": 920,
+        "atomic_pieces": 1491,
+        "exposed_atomic_segments": 456,
+        "sub_ulp_segments_collapsed": 0,
+        "input_dyadic_unit_power": -83
+      },
+      "lod_shape": {
+        "contour_edges_before_arrangement": 559,
+        "atomic_pieces": 1108,
+        "exposed_atomic_segments": 276,
+        "sub_ulp_segments_collapsed": 0,
+        "input_dyadic_unit_power": -81
+      }
+    },
+    {
+      "tool": "grasper",
+      "jaw": 1,
+      "direction": [
+        0,
+        1,
+        0
+      ],
+      "full_to_low": {
+        "lower_mm": 0.49494017923666694,
+        "upper_mm": 0.49494017923666694,
+        "witness_uv_mm": [
+          -7.979542016983032,
+          -7.633723318576813
+        ],
+        "bisection_rounds": 4
+      },
+      "low_to_full": {
+        "lower_mm": 0.4718426795681223,
+        "upper_mm": 0.4718426920457756,
+        "witness_uv_mm": [
+          -7.886611310526703,
+          -8.121451351633642
+        ],
+        "bisection_rounds": 24
+      },
+      "max_mm_lower": 0.49494017923666694,
+      "max_mm_upper": 0.49494017923666694,
+      "full_shape": {
+        "contour_edges_before_arrangement": 1026,
+        "atomic_pieces": 1664,
+        "exposed_atomic_segments": 369,
+        "sub_ulp_segments_collapsed": 0,
+        "input_dyadic_unit_power": -83
+      },
+      "lod_shape": {
+        "contour_edges_before_arrangement": 375,
+        "atomic_pieces": 725,
+        "exposed_atomic_segments": 192,
+        "sub_ulp_segments_collapsed": 0,
+        "input_dyadic_unit_power": -81
+      }
+    },
+    {
+      "tool": "grasper",
+      "jaw": 1,
+      "direction": [
+        0,
+        0,
+        1
+      ],
+      "full_to_low": {
+        "lower_mm": 0.22498478458651058,
+        "upper_mm": 0.22498478458651058,
+        "witness_uv_mm": [
+          68.3189108967781,
+          -3.98328248411417
+        ],
+        "bisection_rounds": 6
+      },
+      "low_to_full": {
+        "lower_mm": 0.22071558852563827,
+        "upper_mm": 0.22071559151183173,
+        "witness_uv_mm": [
+          68.23524495254406,
+          -3.774430063493539
+        ],
+        "bisection_rounds": 23
+      },
+      "max_mm_lower": 0.22498478458651058,
+      "max_mm_upper": 0.22498478458651058,
+      "full_shape": {
+        "contour_edges_before_arrangement": 1227,
+        "atomic_pieces": 2651,
+        "exposed_atomic_segments": 135,
+        "sub_ulp_segments_collapsed": 0,
+        "input_dyadic_unit_power": -83
+      },
+      "lod_shape": {
+        "contour_edges_before_arrangement": 499,
+        "atomic_pieces": 1295,
+        "exposed_atomic_segments": 84,
+        "sub_ulp_segments_collapsed": 0,
+        "input_dyadic_unit_power": -81
+      }
+    },
+    {
+      "tool": "grasper",
+      "jaw": 1,
+      "direction": [
+        1,
+        1,
+        0
+      ],
+      "full_to_low": {
+        "lower_mm": 0.4191950100430002,
+        "upper_mm": 0.4191950100430002,
+        "witness_uv_mm": [
+          -41.3509388625357,
+          -73.87002557516098
+        ],
+        "bisection_rounds": 4
+      },
+      "low_to_full": {
+        "lower_mm": 0.4186688813314256,
+        "upper_mm": 0.41866889207187835,
+        "witness_uv_mm": [
+          -40.93289084349274,
+          -73.83358634140538
+        ],
+        "bisection_rounds": 23
+      },
+      "max_mm_lower": 0.4191950100430002,
+      "max_mm_upper": 0.4191950100430002,
+      "full_shape": {
+        "contour_edges_before_arrangement": 969,
+        "atomic_pieces": 1420,
+        "exposed_atomic_segments": 386,
+        "sub_ulp_segments_collapsed": 0,
+        "input_dyadic_unit_power": -83
+      },
+      "lod_shape": {
+        "contour_edges_before_arrangement": 398,
+        "atomic_pieces": 692,
+        "exposed_atomic_segments": 214,
+        "sub_ulp_segments_collapsed": 0,
+        "input_dyadic_unit_power": -81
+      }
+    },
+    {
+      "tool": "grasper",
+      "jaw": 1,
+      "direction": [
+        1,
+        -1,
+        0
+      ],
+      "full_to_low": {
+        "lower_mm": 0.4308947303922532,
+        "upper_mm": 0.4308947303922532,
+        "witness_uv_mm": [
+          -7.686822903119081,
+          -8.007213473320007
+        ],
+        "bisection_rounds": 4
+      },
+      "low_to_full": {
+        "lower_mm": 0.41808285377230225,
+        "upper_mm": 0.41808287057975335,
+        "witness_uv_mm": [
+          -8.109973613522445,
+          -7.918420366083367
+        ],
+        "bisection_rounds": 24
+      },
+      "max_mm_lower": 0.4308947303922532,
+      "max_mm_upper": 0.4308947303922532,
+      "full_shape": {
+        "contour_edges_before_arrangement": 967,
+        "atomic_pieces": 1422,
+        "exposed_atomic_segments": 391,
+        "sub_ulp_segments_collapsed": 0,
+        "input_dyadic_unit_power": -83
+      },
+      "lod_shape": {
+        "contour_edges_before_arrangement": 393,
+        "atomic_pieces": 631,
+        "exposed_atomic_segments": 217,
+        "sub_ulp_segments_collapsed": 0,
+        "input_dyadic_unit_power": -81
+      }
+    },
+    {
+      "tool": "grasper",
+      "jaw": 1,
+      "direction": [
+        1,
+        0,
+        1
+      ],
+      "full_to_low": {
+        "lower_mm": 0.3770198856887446,
+        "upper_mm": 0.3770198856887446,
+        "witness_uv_mm": [
+          17.160027961935135,
+          -63.162483274936676
+        ],
+        "bisection_rounds": 3
+      },
+      "low_to_full": {
+        "lower_mm": 0.3727206343991547,
+        "upper_mm": 0.37272064090504736,
+        "witness_uv_mm": [
+          17.469416888952352,
+          -62.94648559486673
+        ],
+        "bisection_rounds": 25
+      },
+      "max_mm_lower": 0.3770198856887446,
+      "max_mm_upper": 0.3770198856887446,
+      "full_shape": {
+        "contour_edges_before_arrangement": 1013,
+        "atomic_pieces": 1515,
+        "exposed_atomic_segments": 324,
+        "sub_ulp_segments_collapsed": 0,
+        "input_dyadic_unit_power": -83
+      },
+      "lod_shape": {
+        "contour_edges_before_arrangement": 437,
+        "atomic_pieces": 784,
+        "exposed_atomic_segments": 206,
+        "sub_ulp_segments_collapsed": 0,
+        "input_dyadic_unit_power": -81
+      }
+    },
+    {
+      "tool": "grasper",
+      "jaw": 1,
+      "direction": [
+        1,
+        0,
+        -1
+      ],
+      "full_to_low": {
+        "lower_mm": 0.37149617633915594,
+        "upper_mm": 0.37149617633915594,
+        "witness_uv_mm": [
+          17.18248858072943,
+          -63.18583674277461
+        ],
+        "bisection_rounds": 5
+      },
+      "low_to_full": {
+        "lower_mm": 0.3707956938463299,
+        "upper_mm": 0.37079570774668097,
+        "witness_uv_mm": [
+          17.476273913516234,
+          -62.95639210061762
+        ],
+        "bisection_rounds": 22
+      },
+      "max_mm_lower": 0.37149617633915594,
+      "max_mm_upper": 0.37149617633915594,
+      "full_shape": {
+        "contour_edges_before_arrangement": 999,
+        "atomic_pieces": 1464,
+        "exposed_atomic_segments": 328,
+        "sub_ulp_segments_collapsed": 0,
+        "input_dyadic_unit_power": -83
+      },
+      "lod_shape": {
+        "contour_edges_before_arrangement": 443,
+        "atomic_pieces": 740,
+        "exposed_atomic_segments": 216,
+        "sub_ulp_segments_collapsed": 0,
+        "input_dyadic_unit_power": -81
+      }
+    },
+    {
+      "tool": "grasper",
+      "jaw": 1,
+      "direction": [
+        0,
+        1,
+        1
+      ],
+      "full_to_low": {
+        "lower_mm": 0.27753017839934624,
+        "upper_mm": 0.27753017839934624,
+        "witness_uv_mm": [
+          -27.858439190466783,
+          8.500402793288231
+        ],
+        "bisection_rounds": 5
+      },
+      "low_to_full": {
+        "lower_mm": 0.2763576646562655,
+        "upper_mm": 0.27635768339353034,
+        "witness_uv_mm": [
+          -27.792532851318057,
+          8.229080152317936
+        ],
+        "bisection_rounds": 22
+      },
+      "max_mm_lower": 0.27753017839934624,
+      "max_mm_upper": 0.27753017839934624,
+      "full_shape": {
+        "contour_edges_before_arrangement": 1106,
+        "atomic_pieces": 1778,
+        "exposed_atomic_segments": 209,
+        "sub_ulp_segments_collapsed": 0,
+        "input_dyadic_unit_power": -83
+      },
+      "lod_shape": {
+        "contour_edges_before_arrangement": 402,
+        "atomic_pieces": 803,
+        "exposed_atomic_segments": 123,
+        "sub_ulp_segments_collapsed": 0,
+        "input_dyadic_unit_power": -81
+      }
+    },
+    {
+      "tool": "grasper",
+      "jaw": 1,
+      "direction": [
+        0,
+        1,
+        -1
+      ],
+      "full_to_low": {
+        "lower_mm": 0.2852948696351275,
+        "upper_mm": 0.2852948696351275,
+        "witness_uv_mm": [
+          -11.254207924568844,
+          8.230532519519329
+        ],
+        "bisection_rounds": 4
+      },
+      "low_to_full": {
+        "lower_mm": 0.2859064188899306,
+        "upper_mm": 0.2859064188899306,
+        "witness_uv_mm": [
+          1.993669338219377,
+          -2.4854597524610464
+        ],
+        "bisection_rounds": 9
+      },
+      "max_mm_lower": 0.2859064188899306,
+      "max_mm_upper": 0.2859064188899306,
+      "full_shape": {
+        "contour_edges_before_arrangement": 996,
+        "atomic_pieces": 1715,
+        "exposed_atomic_segments": 254,
+        "sub_ulp_segments_collapsed": 0,
+        "input_dyadic_unit_power": -83
+      },
+      "lod_shape": {
+        "contour_edges_before_arrangement": 390,
+        "atomic_pieces": 783,
+        "exposed_atomic_segments": 131,
+        "sub_ulp_segments_collapsed": 0,
+        "input_dyadic_unit_power": -81
+      }
+    },
+    {
+      "tool": "grasper",
+      "jaw": 1,
+      "direction": [
+        1,
+        1,
+        1
+      ],
+      "full_to_low": {
+        "lower_mm": 0.4267542554466305,
+        "upper_mm": 0.4267542554466305,
+        "witness_uv_mm": [
+          -8.325907091618657,
+          52.55491606765134
+        ],
+        "bisection_rounds": 3
+      },
+      "low_to_full": {
+        "lower_mm": 0.4260690036804217,
+        "upper_mm": 0.426069004357826,
+        "witness_uv_mm": [
+          -8.502728390307379,
+          52.16599565511612
+        ],
+        "bisection_rounds": 21
+      },
+      "max_mm_lower": 0.4267542554466305,
+      "max_mm_upper": 0.4267542554466305,
+      "full_shape": {
+        "contour_edges_before_arrangement": 1051,
+        "atomic_pieces": 1565,
+        "exposed_atomic_segments": 326,
+        "sub_ulp_segments_collapsed": 0,
+        "input_dyadic_unit_power": -83
+      },
+      "lod_shape": {
+        "contour_edges_before_arrangement": 393,
+        "atomic_pieces": 729,
+        "exposed_atomic_segments": 195,
+        "sub_ulp_segments_collapsed": 0,
+        "input_dyadic_unit_power": -81
+      }
+    },
+    {
+      "tool": "grasper",
+      "jaw": 1,
+      "direction": [
+        1,
+        1,
+        -1
+      ],
+      "full_to_low": {
+        "lower_mm": 0.4110347341916526,
+        "upper_mm": 0.4110347341916526,
+        "witness_uv_mm": [
+          -96.14208492962139,
+          -7.7597072475112805
+        ],
+        "bisection_rounds": 5
+      },
+      "low_to_full": {
+        "lower_mm": 0.41012717847345015,
+        "upper_mm": 0.41012718862978903,
+        "witness_uv_mm": [
+          -95.89572443921733,
+          -8.089855750137424
+        ],
+        "bisection_rounds": 23
+      },
+      "max_mm_lower": 0.4110347341916526,
+      "max_mm_upper": 0.4110347341916526,
+      "full_shape": {
+        "contour_edges_before_arrangement": 1008,
+        "atomic_pieces": 1616,
+        "exposed_atomic_segments": 334,
+        "sub_ulp_segments_collapsed": 0,
+        "input_dyadic_unit_power": -83
+      },
+      "lod_shape": {
+        "contour_edges_before_arrangement": 392,
+        "atomic_pieces": 736,
+        "exposed_atomic_segments": 196,
+        "sub_ulp_segments_collapsed": 0,
+        "input_dyadic_unit_power": -81
+      }
+    },
+    {
+      "tool": "grasper",
+      "jaw": 1,
+      "direction": [
+        1,
+        -1,
+        1
+      ],
+      "full_to_low": {
+        "lower_mm": 0.3389096536223386,
+        "upper_mm": 0.3389096536223386,
+        "witness_uv_mm": [
+          94.10975335771394,
+          6.521164703870556
+        ],
+        "bisection_rounds": 4
+      },
+      "low_to_full": {
+        "lower_mm": 0.33865040724149953,
+        "upper_mm": 0.3386504188714737,
+        "witness_uv_mm": [
+          93.96087872946111,
+          6.8270190821337735
+        ],
+        "bisection_rounds": 21
+      },
+      "max_mm_lower": 0.3389096536223386,
+      "max_mm_upper": 0.3389096536223386,
+      "full_shape": {
+        "contour_edges_before_arrangement": 1006,
+        "atomic_pieces": 1526,
+        "exposed_atomic_segments": 325,
+        "sub_ulp_segments_collapsed": 0,
+        "input_dyadic_unit_power": -83
+      },
+      "lod_shape": {
+        "contour_edges_before_arrangement": 386,
+        "atomic_pieces": 690,
+        "exposed_atomic_segments": 191,
+        "sub_ulp_segments_collapsed": 0,
+        "input_dyadic_unit_power": -81
+      }
+    },
+    {
+      "tool": "grasper",
+      "jaw": 1,
+      "direction": [
+        -1,
+        1,
+        1
+      ],
+      "full_to_low": {
+        "lower_mm": 0.3957098639566095,
+        "upper_mm": 0.3957098639566095,
+        "witness_uv_mm": [
+          7.622411392512402,
+          -31.550273448234815
+        ],
+        "bisection_rounds": 4
+      },
+      "low_to_full": {
+        "lower_mm": 0.35403978934036634,
+        "upper_mm": 0.3540397946946633,
+        "witness_uv_mm": [
+          8.165292744827088,
+          -31.612138843277414
+        ],
+        "bisection_rounds": 21
+      },
+      "max_mm_lower": 0.3957098639566095,
+      "max_mm_upper": 0.3957098639566095,
+      "full_shape": {
+        "contour_edges_before_arrangement": 1064,
+        "atomic_pieces": 1548,
+        "exposed_atomic_segments": 322,
+        "sub_ulp_segments_collapsed": 0,
+        "input_dyadic_unit_power": -83
+      },
+      "lod_shape": {
+        "contour_edges_before_arrangement": 402,
+        "atomic_pieces": 734,
+        "exposed_atomic_segments": 190,
+        "sub_ulp_segments_collapsed": 0,
+        "input_dyadic_unit_power": -81
+      }
+    },
+    {
+      "tool": "grasper",
+      "jaw": 1,
+      "direction": [
+        -1,
+        2,
+        1
+      ],
+      "full_to_low": {
+        "lower_mm": 0.6338099803309237,
+        "upper_mm": 0.6338099803309237,
+        "witness_uv_mm": [
+          -37.70941642998533,
+          -32.637141708285725
+        ],
+        "bisection_rounds": 4
+      },
+      "low_to_full": {
+        "lower_mm": 0.36817882467264534,
+        "upper_mm": 0.3681788442618321,
+        "witness_uv_mm": [
+          -44.215986378944756,
+          -40.92639230428989
+        ],
+        "bisection_rounds": 21
+      },
+      "max_mm_lower": 0.6338099803309237,
+      "max_mm_upper": 0.6338099803309237,
+      "full_shape": {
+        "contour_edges_before_arrangement": 1014,
+        "atomic_pieces": 1448,
+        "exposed_atomic_segments": 290,
+        "sub_ulp_segments_collapsed": 0,
+        "input_dyadic_unit_power": -83
+      },
+      "lod_shape": {
+        "contour_edges_before_arrangement": 377,
+        "atomic_pieces": 599,
+        "exposed_atomic_segments": 173,
+        "sub_ulp_segments_collapsed": 0,
+        "input_dyadic_unit_power": -81
+      }
+    },
+    {
+      "tool": "grasper",
+      "jaw": 1,
+      "direction": [
+        2,
+        -1,
+        3
+      ],
+      "full_to_low": {
+        "lower_mm": 0.3603659329072527,
+        "upper_mm": 0.3603659329072527,
+        "witness_uv_mm": [
+          14.638937404433754,
+          -47.196063052427256
+        ],
+        "bisection_rounds": 3
+      },
+      "low_to_full": {
+        "lower_mm": 0.2833572030666464,
+        "upper_mm": 0.2833572221702086,
+        "witness_uv_mm": [
+          14.69256431850416,
+          -47.74537186265236
+        ],
+        "bisection_rounds": 17
+      },
+      "max_mm_lower": 0.3603659329072527,
+      "max_mm_upper": 0.3603659329072527,
+      "full_shape": {
+        "contour_edges_before_arrangement": 1035,
+        "atomic_pieces": 1511,
+        "exposed_atomic_segments": 334,
+        "sub_ulp_segments_collapsed": 0,
+        "input_dyadic_unit_power": -83
+      },
+      "lod_shape": {
+        "contour_edges_before_arrangement": 442,
+        "atomic_pieces": 796,
+        "exposed_atomic_segments": 192,
+        "sub_ulp_segments_collapsed": 0,
+        "input_dyadic_unit_power": -81
+      }
+    },
+    {
+      "tool": "clip_applier",
+      "jaw": 0,
+      "direction": [
+        1,
+        0,
+        0
+      ],
+      "full_to_low": {
+        "lower_mm": 0.24128464156681734,
+        "upper_mm": 0.24128464156681734,
+        "witness_uv_mm": [
+          5.923289805650711,
+          -65.43473899364471
+        ],
+        "bisection_rounds": 6
+      },
+      "low_to_full": {
+        "lower_mm": 0.24124925679356313,
+        "upper_mm": 0.2412492739792287,
+        "witness_uv_mm": [
+          6.132765532926392,
+          -65.31358885574802
+        ],
+        "bisection_rounds": 18
+      },
+      "max_mm_lower": 0.24128464156681734,
+      "max_mm_upper": 0.24128464156681734,
+      "full_shape": {
+        "contour_edges_before_arrangement": 863,
+        "atomic_pieces": 1864,
+        "exposed_atomic_segments": 331,
+        "sub_ulp_segments_collapsed": 0,
+        "input_dyadic_unit_power": -57
+      },
+      "lod_shape": {
+        "contour_edges_before_arrangement": 645,
+        "atomic_pieces": 1388,
+        "exposed_atomic_segments": 249,
+        "sub_ulp_segments_collapsed": 0,
+        "input_dyadic_unit_power": -57
+      }
+    },
+    {
+      "tool": "clip_applier",
+      "jaw": 0,
+      "direction": [
+        0,
+        1,
+        0
+      ],
+      "full_to_low": {
+        "lower_mm": 0.16179936133887013,
+        "upper_mm": 0.16179936133887013,
+        "witness_uv_mm": [
+          324.99998807907104,
+          3.3499998971819878
+        ],
+        "bisection_rounds": 6
+      },
+      "low_to_full": {
+        "lower_mm": 0.15238010131255772,
+        "upper_mm": 0.1523801114129983,
+        "witness_uv_mm": [
+          2.397521272851389,
+          4.544000076677602
+        ],
+        "bisection_rounds": 23
+      },
+      "max_mm_lower": 0.16179936133887013,
+      "max_mm_upper": 0.16179936133887013,
+      "full_shape": {
+        "contour_edges_before_arrangement": 1000,
+        "atomic_pieces": 1994,
+        "exposed_atomic_segments": 281,
+        "sub_ulp_segments_collapsed": 0,
+        "input_dyadic_unit_power": -57
+      },
+      "lod_shape": {
+        "contour_edges_before_arrangement": 542,
+        "atomic_pieces": 1144,
+        "exposed_atomic_segments": 197,
+        "sub_ulp_segments_collapsed": 0,
+        "input_dyadic_unit_power": -57
+      }
+    },
+    {
+      "tool": "clip_applier",
+      "jaw": 0,
+      "direction": [
+        0,
+        0,
+        1
+      ],
+      "full_to_low": {
+        "lower_mm": 0.17174915408591102,
+        "upper_mm": 0.17174915408591102,
+        "witness_uv_mm": [
+          73.94543290138245,
+          -4.687800072133541
+        ],
+        "bisection_rounds": 6
+      },
+      "low_to_full": {
+        "lower_mm": 0.16987043179374156,
+        "upper_mm": 0.16987044069600793,
+        "witness_uv_mm": [
+          73.91062084949773,
+          -4.518378399808315
+        ],
+        "bisection_rounds": 23
+      },
+      "max_mm_lower": 0.17174915408591102,
+      "max_mm_upper": 0.17174915408591102,
+      "full_shape": {
+        "contour_edges_before_arrangement": 1160,
+        "atomic_pieces": 3257,
+        "exposed_atomic_segments": 146,
+        "sub_ulp_segments_collapsed": 0,
+        "input_dyadic_unit_power": -57
+      },
+      "lod_shape": {
+        "contour_edges_before_arrangement": 687,
+        "atomic_pieces": 1807,
+        "exposed_atomic_segments": 88,
+        "sub_ulp_segments_collapsed": 0,
+        "input_dyadic_unit_power": -57
+      }
+    },
+    {
+      "tool": "clip_applier",
+      "jaw": 0,
+      "direction": [
+        1,
+        1,
+        0
+      ],
+      "full_to_low": {
+        "lower_mm": 0.24830974646646486,
+        "upper_mm": 0.24830974646646486,
+        "witness_uv_mm": [
+          -36.886852766593286,
+          -43.23480175427042
+        ],
+        "bisection_rounds": 5
+      },
+      "low_to_full": {
+        "lower_mm": 0.248266442817723,
+        "upper_mm": 0.24826646136888197,
+        "witness_uv_mm": [
+          -36.86650034910609,
+          -43.514080266588074
+        ],
+        "bisection_rounds": 15
+      },
+      "max_mm_lower": 0.24830974646646486,
+      "max_mm_upper": 0.24830974646646486,
+      "full_shape": {
+        "contour_edges_before_arrangement": 984,
+        "atomic_pieces": 1348,
+        "exposed_atomic_segments": 251,
+        "sub_ulp_segments_collapsed": 0,
+        "input_dyadic_unit_power": -57
+      },
+      "lod_shape": {
+        "contour_edges_before_arrangement": 566,
+        "atomic_pieces": 940,
+        "exposed_atomic_segments": 184,
+        "sub_ulp_segments_collapsed": 0,
+        "input_dyadic_unit_power": -57
+      }
+    },
+    {
+      "tool": "clip_applier",
+      "jaw": 0,
+      "direction": [
+        1,
+        -1,
+        0
+      ],
+      "full_to_low": {
+        "lower_mm": 0.23825141639846972,
+        "upper_mm": 0.23825141639846972,
+        "witness_uv_mm": [
+          -26.616644284595104,
+          -12.305529788136482
+        ],
+        "bisection_rounds": 5
+      },
+      "low_to_full": {
+        "lower_mm": 0.2380350599002151,
+        "upper_mm": 0.2380350706284818,
+        "witness_uv_mm": [
+          -26.854773473899876,
+          -12.291504806061893
+        ],
+        "bisection_rounds": 22
+      },
+      "max_mm_lower": 0.23825141639846972,
+      "max_mm_upper": 0.23825141639846972,
+      "full_shape": {
+        "contour_edges_before_arrangement": 1016,
+        "atomic_pieces": 1426,
+        "exposed_atomic_segments": 266,
+        "sub_ulp_segments_collapsed": 0,
+        "input_dyadic_unit_power": -57
+      },
+      "lod_shape": {
+        "contour_edges_before_arrangement": 548,
+        "atomic_pieces": 908,
+        "exposed_atomic_segments": 179,
+        "sub_ulp_segments_collapsed": 0,
+        "input_dyadic_unit_power": -57
+      }
+    },
+    {
+      "tool": "clip_applier",
+      "jaw": 0,
+      "direction": [
+        1,
+        0,
+        1
+      ],
+      "full_to_low": {
+        "lower_mm": 0.22816986326773056,
+        "upper_mm": 0.22816986326773056,
+        "witness_uv_mm": [
+          7.897408730977578,
+          -34.280832145534504
+        ],
+        "bisection_rounds": 5
+      },
+      "low_to_full": {
+        "lower_mm": 0.20860895596508053,
+        "upper_mm": 0.20860895916834862,
+        "witness_uv_mm": [
+          7.928212977142781,
+          -34.51873625430717
+        ],
+        "bisection_rounds": 23
+      },
+      "max_mm_lower": 0.22816986326773056,
+      "max_mm_upper": 0.22816986326773056,
+      "full_shape": {
+        "contour_edges_before_arrangement": 992,
+        "atomic_pieces": 1518,
+        "exposed_atomic_segments": 260,
+        "sub_ulp_segments_collapsed": 0,
+        "input_dyadic_unit_power": -57
+      },
+      "lod_shape": {
+        "contour_edges_before_arrangement": 583,
+        "atomic_pieces": 1003,
+        "exposed_atomic_segments": 193,
+        "sub_ulp_segments_collapsed": 0,
+        "input_dyadic_unit_power": -57
+      }
+    },
+    {
+      "tool": "clip_applier",
+      "jaw": 0,
+      "direction": [
+        1,
+        0,
+        -1
+      ],
+      "full_to_low": {
+        "lower_mm": 0.3262791990187154,
+        "upper_mm": 0.3262791990187154,
+        "witness_uv_mm": [
+          33.274351124010984,
+          -49.235548824071884
+        ],
+        "bisection_rounds": 5
+      },
+      "low_to_full": {
+        "lower_mm": 0.32622730665818866,
+        "upper_mm": 0.32622731277161415,
+        "witness_uv_mm": [
+          33.5944886450236,
+          -49.29857821222443
+        ],
+        "bisection_rounds": 23
+      },
+      "max_mm_lower": 0.3262791990187154,
+      "max_mm_upper": 0.3262791990187154,
+      "full_shape": {
+        "contour_edges_before_arrangement": 963,
+        "atomic_pieces": 1413,
+        "exposed_atomic_segments": 254,
+        "sub_ulp_segments_collapsed": 0,
+        "input_dyadic_unit_power": -57
+      },
+      "lod_shape": {
+        "contour_edges_before_arrangement": 592,
+        "atomic_pieces": 1096,
+        "exposed_atomic_segments": 190,
+        "sub_ulp_segments_collapsed": 0,
+        "input_dyadic_unit_power": -57
+      }
+    },
+    {
+      "tool": "clip_applier",
+      "jaw": 0,
+      "direction": [
+        0,
+        1,
+        1
+      ],
+      "full_to_low": {
+        "lower_mm": 0.18741309525075575,
+        "upper_mm": 0.18741309525075575,
+        "witness_uv_mm": [
+          -40.17285031759532,
+          -5.793820135295391
+        ],
+        "bisection_rounds": 5
+      },
+      "low_to_full": {
+        "lower_mm": 0.1836035315254573,
+        "upper_mm": 0.18360354298214265,
+        "witness_uv_mm": [
+          -40.068222522609815,
+          -5.637467667674728
+        ],
+        "bisection_rounds": 23
+      },
+      "max_mm_lower": 0.18741309525075575,
+      "max_mm_upper": 0.18741309525075575,
+      "full_shape": {
+        "contour_edges_before_arrangement": 1051,
+        "atomic_pieces": 2592,
+        "exposed_atomic_segments": 276,
+        "sub_ulp_segments_collapsed": 0,
+        "input_dyadic_unit_power": -57
+      },
+      "lod_shape": {
+        "contour_edges_before_arrangement": 579,
+        "atomic_pieces": 1414,
+        "exposed_atomic_segments": 195,
+        "sub_ulp_segments_collapsed": 0,
+        "input_dyadic_unit_power": -57
+      }
+    },
+    {
+      "tool": "clip_applier",
+      "jaw": 0,
+      "direction": [
+        0,
+        1,
+        -1
+      ],
+      "full_to_low": {
+        "lower_mm": 0.1444939227252841,
+        "upper_mm": 0.1444939227252841,
+        "witness_uv_mm": [
+          -40.72624716425809,
+          -5.799919832497835
+        ],
+        "bisection_rounds": 6
+      },
+      "low_to_full": {
+        "lower_mm": 0.14004910426485023,
+        "upper_mm": 0.14004911174327028,
+        "witness_uv_mm": [
+          -40.64858602812057,
+          -5.678038861240298
+        ],
+        "bisection_rounds": 21
+      },
+      "max_mm_lower": 0.1444939227252841,
+      "max_mm_upper": 0.1444939227252841,
+      "full_shape": {
+        "contour_edges_before_arrangement": 1020,
+        "atomic_pieces": 2274,
+        "exposed_atomic_segments": 275,
+        "sub_ulp_segments_collapsed": 0,
+        "input_dyadic_unit_power": -57
+      },
+      "lod_shape": {
+        "contour_edges_before_arrangement": 580,
+        "atomic_pieces": 1225,
+        "exposed_atomic_segments": 217,
+        "sub_ulp_segments_collapsed": 0,
+        "input_dyadic_unit_power": -57
+      }
+    },
+    {
+      "tool": "clip_applier",
+      "jaw": 0,
+      "direction": [
+        1,
+        1,
+        1
+      ],
+      "full_to_low": {
+        "lower_mm": 0.21978955564438782,
+        "upper_mm": 0.2197895634483417,
+        "witness_uv_mm": [
+          -8.85664349283543,
+          28.626139965515588
+        ],
+        "bisection_rounds": 18
+      },
+      "low_to_full": {
+        "lower_mm": 0.2211688327604401,
+        "upper_mm": 0.2211688327604401,
+        "witness_uv_mm": [
+          -8.94603380859502,
+          28.848043266115816
+        ],
+        "bisection_rounds": 6
+      },
+      "max_mm_lower": 0.2211688327604401,
+      "max_mm_upper": 0.2211688327604401,
+      "full_shape": {
+        "contour_edges_before_arrangement": 1008,
+        "atomic_pieces": 1476,
+        "exposed_atomic_segments": 241,
+        "sub_ulp_segments_collapsed": 0,
+        "input_dyadic_unit_power": -57
+      },
+      "lod_shape": {
+        "contour_edges_before_arrangement": 575,
+        "atomic_pieces": 949,
+        "exposed_atomic_segments": 177,
+        "sub_ulp_segments_collapsed": 0,
+        "input_dyadic_unit_power": -57
+      }
+    },
+    {
+      "tool": "clip_applier",
+      "jaw": 0,
+      "direction": [
+        1,
+        1,
+        -1
+      ],
+      "full_to_low": {
+        "lower_mm": 0.31719602093993016,
+        "upper_mm": 0.31719602093993016,
+        "witness_uv_mm": [
+          -65.06281707940393,
+          -0.8400192193543783
+        ],
+        "bisection_rounds": 2
+      },
+      "low_to_full": {
+        "lower_mm": 0.31689165892535387,
+        "upper_mm": 0.3168916686756897,
+        "witness_uv_mm": [
+          -65.28589745264222,
+          -1.065572448663489
+        ],
+        "bisection_rounds": 22
+      },
+      "max_mm_lower": 0.31719602093993016,
+      "max_mm_upper": 0.31719602093993016,
+      "full_shape": {
+        "contour_edges_before_arrangement": 1006,
+        "atomic_pieces": 1472,
+        "exposed_atomic_segments": 244,
+        "sub_ulp_segments_collapsed": 0,
+        "input_dyadic_unit_power": -57
+      },
+      "lod_shape": {
+        "contour_edges_before_arrangement": 586,
+        "atomic_pieces": 1028,
+        "exposed_atomic_segments": 175,
+        "sub_ulp_segments_collapsed": 0,
+        "input_dyadic_unit_power": -57
+      }
+    },
+    {
+      "tool": "clip_applier",
+      "jaw": 0,
+      "direction": [
+        1,
+        -1,
+        1
+      ],
+      "full_to_low": {
+        "lower_mm": 0.239664387045692,
+        "upper_mm": 0.239664387045692,
+        "witness_uv_mm": [
+          32.313895239982315,
+          -12.077817369901839
+        ],
+        "bisection_rounds": 5
+      },
+      "low_to_full": {
+        "lower_mm": 0.23930498275754908,
+        "upper_mm": 0.2393049993830331,
+        "witness_uv_mm": [
+          32.4169954582256,
+          -12.29478854999967
+        ],
+        "bisection_rounds": 21
+      },
+      "max_mm_lower": 0.239664387045692,
+      "max_mm_upper": 0.239664387045692,
+      "full_shape": {
+        "contour_edges_before_arrangement": 989,
+        "atomic_pieces": 1471,
+        "exposed_atomic_segments": 244,
+        "sub_ulp_segments_collapsed": 0,
+        "input_dyadic_unit_power": -57
+      },
+      "lod_shape": {
+        "contour_edges_before_arrangement": 565,
+        "atomic_pieces": 989,
+        "exposed_atomic_segments": 181,
+        "sub_ulp_segments_collapsed": 0,
+        "input_dyadic_unit_power": -57
+      }
+    },
+    {
+      "tool": "clip_applier",
+      "jaw": 0,
+      "direction": [
+        -1,
+        1,
+        1
+      ],
+      "full_to_low": {
+        "lower_mm": 0.3128573370347866,
+        "upper_mm": 0.3128573370347866,
+        "witness_uv_mm": [
+          4.712755233366893,
+          -41.13286089590396
+        ],
+        "bisection_rounds": 2
+      },
+      "low_to_full": {
+        "lower_mm": 0.3128240115185224,
+        "upper_mm": 0.3128240201314851,
+        "witness_uv_mm": [
+          4.615853822715122,
+          -41.430346052875194
+        ],
+        "bisection_rounds": 21
+      },
+      "max_mm_lower": 0.3128573370347866,
+      "max_mm_upper": 0.3128573370347866,
+      "full_shape": {
+        "contour_edges_before_arrangement": 1000,
+        "atomic_pieces": 1466,
+        "exposed_atomic_segments": 234,
+        "sub_ulp_segments_collapsed": 0,
+        "input_dyadic_unit_power": -57
+      },
+      "lod_shape": {
+        "contour_edges_before_arrangement": 587,
+        "atomic_pieces": 1061,
+        "exposed_atomic_segments": 172,
+        "sub_ulp_segments_collapsed": 0,
+        "input_dyadic_unit_power": -57
+      }
+    },
+    {
+      "tool": "clip_applier",
+      "jaw": 0,
+      "direction": [
+        -1,
+        2,
+        1
+      ],
+      "full_to_low": {
+        "lower_mm": 0.2890968364539473,
+        "upper_mm": 0.2890968364539473,
+        "witness_uv_mm": [
+          -19.23571116070526,
+          -28.476804175162613
+        ],
+        "bisection_rounds": 3
+      },
+      "low_to_full": {
+        "lower_mm": 0.18756277044131697,
+        "upper_mm": 0.18756278026455203,
+        "witness_uv_mm": [
+          -49.20641833407492,
+          -13.577810283485032
+        ],
+        "bisection_rounds": 21
+      },
+      "max_mm_lower": 0.2890968364539473,
+      "max_mm_upper": 0.2890968364539473,
+      "full_shape": {
+        "contour_edges_before_arrangement": 1009,
+        "atomic_pieces": 1479,
+        "exposed_atomic_segments": 251,
+        "sub_ulp_segments_collapsed": 0,
+        "input_dyadic_unit_power": -57
+      },
+      "lod_shape": {
+        "contour_edges_before_arrangement": 564,
+        "atomic_pieces": 958,
+        "exposed_atomic_segments": 170,
+        "sub_ulp_segments_collapsed": 0,
+        "input_dyadic_unit_power": -57
+      }
+    },
+    {
+      "tool": "clip_applier",
+      "jaw": 0,
+      "direction": [
+        2,
+        -1,
+        3
+      ],
+      "full_to_low": {
+        "lower_mm": 0.19176486840955442,
+        "upper_mm": 0.19176486840955442,
+        "witness_uv_mm": [
+          20.99930122382526,
+          -43.76759249662714
+        ],
+        "bisection_rounds": 3
+      },
+      "low_to_full": {
+        "lower_mm": 0.322940646662168,
+        "upper_mm": 0.322940646662168,
+        "witness_uv_mm": [
+          19.2004369291841,
+          -22.21502354823807
+        ],
+        "bisection_rounds": 5
+      },
+      "max_mm_lower": 0.322940646662168,
+      "max_mm_upper": 0.322940646662168,
+      "full_shape": {
+        "contour_edges_before_arrangement": 1016,
+        "atomic_pieces": 1576,
+        "exposed_atomic_segments": 228,
+        "sub_ulp_segments_collapsed": 0,
+        "input_dyadic_unit_power": -57
+      },
+      "lod_shape": {
+        "contour_edges_before_arrangement": 586,
+        "atomic_pieces": 1040,
+        "exposed_atomic_segments": 168,
+        "sub_ulp_segments_collapsed": 0,
+        "input_dyadic_unit_power": -57
+      }
+    },
+    {
+      "tool": "clip_applier",
+      "jaw": 0.5,
+      "direction": [
+        1,
+        0,
+        0
+      ],
+      "full_to_low": {
+        "lower_mm": 0.24128464156681734,
+        "upper_mm": 0.24128464156681734,
+        "witness_uv_mm": [
+          5.923289805650711,
+          -65.43473899364471
+        ],
+        "bisection_rounds": 6
+      },
+      "low_to_full": {
+        "lower_mm": 0.24124925679356313,
+        "upper_mm": 0.2412492739792287,
+        "witness_uv_mm": [
+          6.132765532926392,
+          -65.31358885574802
+        ],
+        "bisection_rounds": 18
+      },
+      "max_mm_lower": 0.24128464156681734,
+      "max_mm_upper": 0.24128464156681734,
+      "full_shape": {
+        "contour_edges_before_arrangement": 863,
+        "atomic_pieces": 1852,
+        "exposed_atomic_segments": 345,
+        "sub_ulp_segments_collapsed": 0,
+        "input_dyadic_unit_power": -57
+      },
+      "lod_shape": {
+        "contour_edges_before_arrangement": 645,
+        "atomic_pieces": 1376,
+        "exposed_atomic_segments": 263,
+        "sub_ulp_segments_collapsed": 0,
+        "input_dyadic_unit_power": -57
+      }
+    },
+    {
+      "tool": "clip_applier",
+      "jaw": 0.5,
+      "direction": [
+        0,
+        1,
+        0
+      ],
+      "full_to_low": {
+        "lower_mm": 0.16179936133887013,
+        "upper_mm": 0.16179936133887013,
+        "witness_uv_mm": [
+          324.99998807907104,
+          3.3499998971819878
+        ],
+        "bisection_rounds": 6
+      },
+      "low_to_full": {
+        "lower_mm": 0.15238010131255772,
+        "upper_mm": 0.1523801114129983,
+        "witness_uv_mm": [
+          2.397521272851389,
+          4.544000076677602
+        ],
+        "bisection_rounds": 23
+      },
+      "max_mm_lower": 0.16179936133887013,
+      "max_mm_upper": 0.16179936133887013,
+      "full_shape": {
+        "contour_edges_before_arrangement": 1000,
+        "atomic_pieces": 1994,
+        "exposed_atomic_segments": 285,
+        "sub_ulp_segments_collapsed": 0,
+        "input_dyadic_unit_power": -57
+      },
+      "lod_shape": {
+        "contour_edges_before_arrangement": 542,
+        "atomic_pieces": 1144,
+        "exposed_atomic_segments": 201,
+        "sub_ulp_segments_collapsed": 0,
+        "input_dyadic_unit_power": -57
+      }
+    },
+    {
+      "tool": "clip_applier",
+      "jaw": 0.5,
+      "direction": [
+        0,
+        0,
+        1
+      ],
+      "full_to_low": {
+        "lower_mm": 0.17174915408591102,
+        "upper_mm": 0.17174915408591102,
+        "witness_uv_mm": [
+          73.94543290138245,
+          -4.687800072133541
+        ],
+        "bisection_rounds": 6
+      },
+      "low_to_full": {
+        "lower_mm": 0.16987043179374156,
+        "upper_mm": 0.16987044069600793,
+        "witness_uv_mm": [
+          73.91062084949773,
+          -4.518378399808315
+        ],
+        "bisection_rounds": 23
+      },
+      "max_mm_lower": 0.17174915408591102,
+      "max_mm_upper": 0.17174915408591102,
+      "full_shape": {
+        "contour_edges_before_arrangement": 1146,
+        "atomic_pieces": 3243,
+        "exposed_atomic_segments": 146,
+        "sub_ulp_segments_collapsed": 0,
+        "input_dyadic_unit_power": -57
+      },
+      "lod_shape": {
+        "contour_edges_before_arrangement": 673,
+        "atomic_pieces": 1817,
+        "exposed_atomic_segments": 88,
+        "sub_ulp_segments_collapsed": 0,
+        "input_dyadic_unit_power": -57
+      }
+    },
+    {
+      "tool": "clip_applier",
+      "jaw": 0.5,
+      "direction": [
+        1,
+        1,
+        0
+      ],
+      "full_to_low": {
+        "lower_mm": 0.24830974646646486,
+        "upper_mm": 0.24830974646646486,
+        "witness_uv_mm": [
+          -36.886852766593286,
+          -43.23480175427042
+        ],
+        "bisection_rounds": 5
+      },
+      "low_to_full": {
+        "lower_mm": 0.248266442817723,
+        "upper_mm": 0.24826646136888197,
+        "witness_uv_mm": [
+          -36.86650034910609,
+          -43.514080266588074
+        ],
+        "bisection_rounds": 15
+      },
+      "max_mm_lower": 0.24830974646646486,
+      "max_mm_upper": 0.24830974646646486,
+      "full_shape": {
+        "contour_edges_before_arrangement": 984,
+        "atomic_pieces": 1314,
+        "exposed_atomic_segments": 255,
+        "sub_ulp_segments_collapsed": 0,
+        "input_dyadic_unit_power": -57
+      },
+      "lod_shape": {
+        "contour_edges_before_arrangement": 566,
+        "atomic_pieces": 910,
+        "exposed_atomic_segments": 190,
+        "sub_ulp_segments_collapsed": 0,
+        "input_dyadic_unit_power": -57
+      }
+    },
+    {
+      "tool": "clip_applier",
+      "jaw": 0.5,
+      "direction": [
+        1,
+        -1,
+        0
+      ],
+      "full_to_low": {
+        "lower_mm": 0.23825141639846972,
+        "upper_mm": 0.23825141639846972,
+        "witness_uv_mm": [
+          -26.616644284595104,
+          -12.305529788136482
+        ],
+        "bisection_rounds": 5
+      },
+      "low_to_full": {
+        "lower_mm": 0.2380350599002151,
+        "upper_mm": 0.2380350706284818,
+        "witness_uv_mm": [
+          -26.854773473899876,
+          -12.291504806061893
+        ],
+        "bisection_rounds": 22
+      },
+      "max_mm_lower": 0.23825141639846972,
+      "max_mm_upper": 0.23825141639846972,
+      "full_shape": {
+        "contour_edges_before_arrangement": 1016,
+        "atomic_pieces": 1446,
+        "exposed_atomic_segments": 270,
+        "sub_ulp_segments_collapsed": 0,
+        "input_dyadic_unit_power": -57
+      },
+      "lod_shape": {
+        "contour_edges_before_arrangement": 548,
+        "atomic_pieces": 928,
+        "exposed_atomic_segments": 183,
+        "sub_ulp_segments_collapsed": 0,
+        "input_dyadic_unit_power": -57
+      }
+    },
+    {
+      "tool": "clip_applier",
+      "jaw": 0.5,
+      "direction": [
+        1,
+        0,
+        1
+      ],
+      "full_to_low": {
+        "lower_mm": 0.22816986326773056,
+        "upper_mm": 0.22816986326773056,
+        "witness_uv_mm": [
+          7.897408730977578,
+          -34.280832145534504
+        ],
+        "bisection_rounds": 5
+      },
+      "low_to_full": {
+        "lower_mm": 0.20860895596508053,
+        "upper_mm": 0.20860895916834862,
+        "witness_uv_mm": [
+          7.928212977142781,
+          -34.51873625430717
+        ],
+        "bisection_rounds": 23
+      },
+      "max_mm_lower": 0.22816986326773056,
+      "max_mm_upper": 0.22816986326773056,
+      "full_shape": {
+        "contour_edges_before_arrangement": 984,
+        "atomic_pieces": 1474,
+        "exposed_atomic_segments": 270,
+        "sub_ulp_segments_collapsed": 0,
+        "input_dyadic_unit_power": -57
+      },
+      "lod_shape": {
+        "contour_edges_before_arrangement": 575,
+        "atomic_pieces": 955,
+        "exposed_atomic_segments": 204,
+        "sub_ulp_segments_collapsed": 0,
+        "input_dyadic_unit_power": -57
+      }
+    },
+    {
+      "tool": "clip_applier",
+      "jaw": 0.5,
+      "direction": [
+        1,
+        0,
+        -1
+      ],
+      "full_to_low": {
+        "lower_mm": 0.3262791990187154,
+        "upper_mm": 0.3262791990187154,
+        "witness_uv_mm": [
+          33.274351124010984,
+          -49.235548824071884
+        ],
+        "bisection_rounds": 5
+      },
+      "low_to_full": {
+        "lower_mm": 0.32622730665818866,
+        "upper_mm": 0.32622731277161415,
+        "witness_uv_mm": [
+          33.5944886450236,
+          -49.29857821222443
+        ],
+        "bisection_rounds": 23
+      },
+      "max_mm_lower": 0.3262791990187154,
+      "max_mm_upper": 0.3262791990187154,
+      "full_shape": {
+        "contour_edges_before_arrangement": 955,
+        "atomic_pieces": 1369,
+        "exposed_atomic_segments": 265,
+        "sub_ulp_segments_collapsed": 0,
+        "input_dyadic_unit_power": -57
+      },
+      "lod_shape": {
+        "contour_edges_before_arrangement": 584,
+        "atomic_pieces": 1040,
+        "exposed_atomic_segments": 201,
+        "sub_ulp_segments_collapsed": 0,
+        "input_dyadic_unit_power": -57
+      }
+    },
+    {
+      "tool": "clip_applier",
+      "jaw": 0.5,
+      "direction": [
+        0,
+        1,
+        1
+      ],
+      "full_to_low": {
+        "lower_mm": 0.18741309525075575,
+        "upper_mm": 0.18741309525075575,
+        "witness_uv_mm": [
+          -40.17285031759532,
+          -5.793820135295391
+        ],
+        "bisection_rounds": 5
+      },
+      "low_to_full": {
+        "lower_mm": 0.1836035315254573,
+        "upper_mm": 0.18360354298214265,
+        "witness_uv_mm": [
+          -40.068222522609815,
+          -5.637467667674728
+        ],
+        "bisection_rounds": 23
+      },
+      "max_mm_lower": 0.18741309525075575,
+      "max_mm_upper": 0.18741309525075575,
+      "full_shape": {
+        "contour_edges_before_arrangement": 1051,
+        "atomic_pieces": 2587,
+        "exposed_atomic_segments": 280,
+        "sub_ulp_segments_collapsed": 0,
+        "input_dyadic_unit_power": -57
+      },
+      "lod_shape": {
+        "contour_edges_before_arrangement": 579,
+        "atomic_pieces": 1409,
+        "exposed_atomic_segments": 194,
+        "sub_ulp_segments_collapsed": 0,
+        "input_dyadic_unit_power": -57
+      }
+    },
+    {
+      "tool": "clip_applier",
+      "jaw": 0.5,
+      "direction": [
+        0,
+        1,
+        -1
+      ],
+      "full_to_low": {
+        "lower_mm": 0.1444939227252841,
+        "upper_mm": 0.1444939227252841,
+        "witness_uv_mm": [
+          -40.72624716425809,
+          -5.799919832497835
+        ],
+        "bisection_rounds": 6
+      },
+      "low_to_full": {
+        "lower_mm": 0.14004910426485023,
+        "upper_mm": 0.14004911174327028,
+        "witness_uv_mm": [
+          -40.64858602812057,
+          -5.678038861240298
+        ],
+        "bisection_rounds": 21
+      },
+      "max_mm_lower": 0.1444939227252841,
+      "max_mm_upper": 0.1444939227252841,
+      "full_shape": {
+        "contour_edges_before_arrangement": 1020,
+        "atomic_pieces": 2266,
+        "exposed_atomic_segments": 280,
+        "sub_ulp_segments_collapsed": 0,
+        "input_dyadic_unit_power": -57
+      },
+      "lod_shape": {
+        "contour_edges_before_arrangement": 580,
+        "atomic_pieces": 1217,
+        "exposed_atomic_segments": 216,
+        "sub_ulp_segments_collapsed": 0,
+        "input_dyadic_unit_power": -57
+      }
+    },
+    {
+      "tool": "clip_applier",
+      "jaw": 0.5,
+      "direction": [
+        1,
+        1,
+        1
+      ],
+      "full_to_low": {
+        "lower_mm": 0.21978955564438782,
+        "upper_mm": 0.2197895634483417,
+        "witness_uv_mm": [
+          -8.85664349283543,
+          28.626139965515588
+        ],
+        "bisection_rounds": 18
+      },
+      "low_to_full": {
+        "lower_mm": 0.2211688327604401,
+        "upper_mm": 0.2211688327604401,
+        "witness_uv_mm": [
+          -8.94603380859502,
+          28.848043266115816
+        ],
+        "bisection_rounds": 6
+      },
+      "max_mm_lower": 0.2211688327604401,
+      "max_mm_upper": 0.2211688327604401,
+      "full_shape": {
+        "contour_edges_before_arrangement": 1008,
+        "atomic_pieces": 1468,
+        "exposed_atomic_segments": 245,
+        "sub_ulp_segments_collapsed": 0,
+        "input_dyadic_unit_power": -57
+      },
+      "lod_shape": {
+        "contour_edges_before_arrangement": 575,
+        "atomic_pieces": 945,
+        "exposed_atomic_segments": 182,
+        "sub_ulp_segments_collapsed": 0,
+        "input_dyadic_unit_power": -57
+      }
+    },
+    {
+      "tool": "clip_applier",
+      "jaw": 0.5,
+      "direction": [
+        1,
+        1,
+        -1
+      ],
+      "full_to_low": {
+        "lower_mm": 0.31719602093993016,
+        "upper_mm": 0.31719602093993016,
+        "witness_uv_mm": [
+          -65.06281707940393,
+          -0.8400192193543783
+        ],
+        "bisection_rounds": 2
+      },
+      "low_to_full": {
+        "lower_mm": 0.31689165892535387,
+        "upper_mm": 0.3168916686756897,
+        "witness_uv_mm": [
+          -65.28589745264222,
+          -1.065572448663489
+        ],
+        "bisection_rounds": 22
+      },
+      "max_mm_lower": 0.31719602093993016,
+      "max_mm_upper": 0.31719602093993016,
+      "full_shape": {
+        "contour_edges_before_arrangement": 1006,
+        "atomic_pieces": 1464,
+        "exposed_atomic_segments": 248,
+        "sub_ulp_segments_collapsed": 0,
+        "input_dyadic_unit_power": -57
+      },
+      "lod_shape": {
+        "contour_edges_before_arrangement": 586,
+        "atomic_pieces": 1024,
+        "exposed_atomic_segments": 180,
+        "sub_ulp_segments_collapsed": 0,
+        "input_dyadic_unit_power": -57
+      }
+    },
+    {
+      "tool": "clip_applier",
+      "jaw": 0.5,
+      "direction": [
+        1,
+        -1,
+        1
+      ],
+      "full_to_low": {
+        "lower_mm": 0.239664387045692,
+        "upper_mm": 0.239664387045692,
+        "witness_uv_mm": [
+          32.313895239982315,
+          -12.077817369901839
+        ],
+        "bisection_rounds": 5
+      },
+      "low_to_full": {
+        "lower_mm": 0.23930498275754908,
+        "upper_mm": 0.2393049993830331,
+        "witness_uv_mm": [
+          32.4169954582256,
+          -12.29478854999967
+        ],
+        "bisection_rounds": 21
+      },
+      "max_mm_lower": 0.239664387045692,
+      "max_mm_upper": 0.239664387045692,
+      "full_shape": {
+        "contour_edges_before_arrangement": 989,
+        "atomic_pieces": 1479,
+        "exposed_atomic_segments": 247,
+        "sub_ulp_segments_collapsed": 0,
+        "input_dyadic_unit_power": -57
+      },
+      "lod_shape": {
+        "contour_edges_before_arrangement": 565,
+        "atomic_pieces": 993,
+        "exposed_atomic_segments": 184,
+        "sub_ulp_segments_collapsed": 0,
+        "input_dyadic_unit_power": -57
+      }
+    },
+    {
+      "tool": "clip_applier",
+      "jaw": 0.5,
+      "direction": [
+        -1,
+        1,
+        1
+      ],
+      "full_to_low": {
+        "lower_mm": 0.3128573370347866,
+        "upper_mm": 0.3128573370347866,
+        "witness_uv_mm": [
+          4.712755233366893,
+          -41.13286089590396
+        ],
+        "bisection_rounds": 2
+      },
+      "low_to_full": {
+        "lower_mm": 0.3128240115185224,
+        "upper_mm": 0.3128240201314851,
+        "witness_uv_mm": [
+          4.615853822715122,
+          -41.430346052875194
+        ],
+        "bisection_rounds": 21
+      },
+      "max_mm_lower": 0.3128573370347866,
+      "max_mm_upper": 0.3128573370347866,
+      "full_shape": {
+        "contour_edges_before_arrangement": 1000,
+        "atomic_pieces": 1474,
+        "exposed_atomic_segments": 237,
+        "sub_ulp_segments_collapsed": 0,
+        "input_dyadic_unit_power": -57
+      },
+      "lod_shape": {
+        "contour_edges_before_arrangement": 587,
+        "atomic_pieces": 1065,
+        "exposed_atomic_segments": 176,
+        "sub_ulp_segments_collapsed": 0,
+        "input_dyadic_unit_power": -57
+      }
+    },
+    {
+      "tool": "clip_applier",
+      "jaw": 0.5,
+      "direction": [
+        -1,
+        2,
+        1
+      ],
+      "full_to_low": {
+        "lower_mm": 0.2890968364539473,
+        "upper_mm": 0.2890968364539473,
+        "witness_uv_mm": [
+          -19.23571116070526,
+          -28.476804175162613
+        ],
+        "bisection_rounds": 3
+      },
+      "low_to_full": {
+        "lower_mm": 0.18756277044131697,
+        "upper_mm": 0.18756278026455203,
+        "witness_uv_mm": [
+          -49.20641833407492,
+          -13.577810283485032
+        ],
+        "bisection_rounds": 21
+      },
+      "max_mm_lower": 0.2890968364539473,
+      "max_mm_upper": 0.2890968364539473,
+      "full_shape": {
+        "contour_edges_before_arrangement": 1009,
+        "atomic_pieces": 1471,
+        "exposed_atomic_segments": 252,
+        "sub_ulp_segments_collapsed": 0,
+        "input_dyadic_unit_power": -57
+      },
+      "lod_shape": {
+        "contour_edges_before_arrangement": 564,
+        "atomic_pieces": 954,
+        "exposed_atomic_segments": 171,
+        "sub_ulp_segments_collapsed": 0,
+        "input_dyadic_unit_power": -57
+      }
+    },
+    {
+      "tool": "clip_applier",
+      "jaw": 0.5,
+      "direction": [
+        2,
+        -1,
+        3
+      ],
+      "full_to_low": {
+        "lower_mm": 0.19176486840955442,
+        "upper_mm": 0.19176486840955442,
+        "witness_uv_mm": [
+          20.99930122382526,
+          -43.76759249662714
+        ],
+        "bisection_rounds": 3
+      },
+      "low_to_full": {
+        "lower_mm": 0.322940646662168,
+        "upper_mm": 0.322940646662168,
+        "witness_uv_mm": [
+          19.2004369291841,
+          -22.21502354823807
+        ],
+        "bisection_rounds": 5
+      },
+      "max_mm_lower": 0.322940646662168,
+      "max_mm_upper": 0.322940646662168,
+      "full_shape": {
+        "contour_edges_before_arrangement": 1018,
+        "atomic_pieces": 1576,
+        "exposed_atomic_segments": 231,
+        "sub_ulp_segments_collapsed": 0,
+        "input_dyadic_unit_power": -57
+      },
+      "lod_shape": {
+        "contour_edges_before_arrangement": 588,
+        "atomic_pieces": 1040,
+        "exposed_atomic_segments": 171,
+        "sub_ulp_segments_collapsed": 0,
+        "input_dyadic_unit_power": -57
+      }
+    },
+    {
+      "tool": "clip_applier",
+      "jaw": 1,
+      "direction": [
+        1,
+        0,
+        0
+      ],
+      "full_to_low": {
+        "lower_mm": 0.24128464156681734,
+        "upper_mm": 0.24128464156681734,
+        "witness_uv_mm": [
+          5.923289805650711,
+          -65.43473899364471
+        ],
+        "bisection_rounds": 6
+      },
+      "low_to_full": {
+        "lower_mm": 0.24124925679356313,
+        "upper_mm": 0.2412492739792287,
+        "witness_uv_mm": [
+          6.132765532926392,
+          -65.31358885574802
+        ],
+        "bisection_rounds": 18
+      },
+      "max_mm_lower": 0.24128464156681734,
+      "max_mm_upper": 0.24128464156681734,
+      "full_shape": {
+        "contour_edges_before_arrangement": 823,
+        "atomic_pieces": 1656,
+        "exposed_atomic_segments": 343,
+        "sub_ulp_segments_collapsed": 0,
+        "input_dyadic_unit_power": -43
+      },
+      "lod_shape": {
+        "contour_edges_before_arrangement": 605,
+        "atomic_pieces": 1180,
+        "exposed_atomic_segments": 261,
+        "sub_ulp_segments_collapsed": 0,
+        "input_dyadic_unit_power": -43
+      }
+    },
+    {
+      "tool": "clip_applier",
+      "jaw": 1,
+      "direction": [
+        0,
+        1,
+        0
+      ],
+      "full_to_low": {
+        "lower_mm": 0.16179936133887013,
+        "upper_mm": 0.16179936133887013,
+        "witness_uv_mm": [
+          324.99998807907104,
+          3.3499998971819878
+        ],
+        "bisection_rounds": 6
+      },
+      "low_to_full": {
+        "lower_mm": 0.15238010131255772,
+        "upper_mm": 0.1523801114129983,
+        "witness_uv_mm": [
+          2.397521272851389,
+          4.544000076677602
+        ],
+        "bisection_rounds": 23
+      },
+      "max_mm_lower": 0.16179936133887013,
+      "max_mm_upper": 0.16179936133887013,
+      "full_shape": {
+        "contour_edges_before_arrangement": 988,
+        "atomic_pieces": 1963,
+        "exposed_atomic_segments": 281,
+        "sub_ulp_segments_collapsed": 0,
+        "input_dyadic_unit_power": -43
+      },
+      "lod_shape": {
+        "contour_edges_before_arrangement": 530,
+        "atomic_pieces": 1113,
+        "exposed_atomic_segments": 197,
+        "sub_ulp_segments_collapsed": 0,
+        "input_dyadic_unit_power": -43
+      }
+    },
+    {
+      "tool": "clip_applier",
+      "jaw": 1,
+      "direction": [
+        0,
+        0,
+        1
+      ],
+      "full_to_low": {
+        "lower_mm": 0.17174915408591102,
+        "upper_mm": 0.17174915408591102,
+        "witness_uv_mm": [
+          73.94543290138245,
+          -4.687800072133541
+        ],
+        "bisection_rounds": 6
+      },
+      "low_to_full": {
+        "lower_mm": 0.16987043179374156,
+        "upper_mm": 0.16987044069600793,
+        "witness_uv_mm": [
+          73.91062084949773,
+          -4.518378399808315
+        ],
+        "bisection_rounds": 23
+      },
+      "max_mm_lower": 0.17174915408591102,
+      "max_mm_upper": 0.17174915408591102,
+      "full_shape": {
+        "contour_edges_before_arrangement": 1146,
+        "atomic_pieces": 3229,
+        "exposed_atomic_segments": 146,
+        "sub_ulp_segments_collapsed": 0,
+        "input_dyadic_unit_power": -43
+      },
+      "lod_shape": {
+        "contour_edges_before_arrangement": 673,
+        "atomic_pieces": 1835,
+        "exposed_atomic_segments": 88,
+        "sub_ulp_segments_collapsed": 0,
+        "input_dyadic_unit_power": -43
+      }
+    },
+    {
+      "tool": "clip_applier",
+      "jaw": 1,
+      "direction": [
+        1,
+        1,
+        0
+      ],
+      "full_to_low": {
+        "lower_mm": 0.24830974646646486,
+        "upper_mm": 0.24830974646646486,
+        "witness_uv_mm": [
+          -36.886852766593286,
+          -43.23480175427042
+        ],
+        "bisection_rounds": 5
+      },
+      "low_to_full": {
+        "lower_mm": 0.248266442817723,
+        "upper_mm": 0.24826646136888197,
+        "witness_uv_mm": [
+          -36.86650034910609,
+          -43.514080266588074
+        ],
+        "bisection_rounds": 15
+      },
+      "max_mm_lower": 0.24830974646646486,
+      "max_mm_upper": 0.24830974646646486,
+      "full_shape": {
+        "contour_edges_before_arrangement": 988,
+        "atomic_pieces": 1316,
+        "exposed_atomic_segments": 264,
+        "sub_ulp_segments_collapsed": 0,
+        "input_dyadic_unit_power": -43
+      },
+      "lod_shape": {
+        "contour_edges_before_arrangement": 570,
+        "atomic_pieces": 908,
+        "exposed_atomic_segments": 199,
+        "sub_ulp_segments_collapsed": 0,
+        "input_dyadic_unit_power": -43
+      }
+    },
+    {
+      "tool": "clip_applier",
+      "jaw": 1,
+      "direction": [
+        1,
+        -1,
+        0
+      ],
+      "full_to_low": {
+        "lower_mm": 0.23825141639846972,
+        "upper_mm": 0.23825141639846972,
+        "witness_uv_mm": [
+          -26.616644284595104,
+          -12.305529788136482
+        ],
+        "bisection_rounds": 5
+      },
+      "low_to_full": {
+        "lower_mm": 0.2380350599002151,
+        "upper_mm": 0.2380350706284818,
+        "witness_uv_mm": [
+          -26.854773473899876,
+          -12.291504806061893
+        ],
+        "bisection_rounds": 22
+      },
+      "max_mm_lower": 0.23825141639846972,
+      "max_mm_upper": 0.23825141639846972,
+      "full_shape": {
+        "contour_edges_before_arrangement": 1020,
+        "atomic_pieces": 1442,
+        "exposed_atomic_segments": 283,
+        "sub_ulp_segments_collapsed": 0,
+        "input_dyadic_unit_power": -43
+      },
+      "lod_shape": {
+        "contour_edges_before_arrangement": 552,
+        "atomic_pieces": 920,
+        "exposed_atomic_segments": 195,
+        "sub_ulp_segments_collapsed": 0,
+        "input_dyadic_unit_power": -43
+      }
+    },
+    {
+      "tool": "clip_applier",
+      "jaw": 1,
+      "direction": [
+        1,
+        0,
+        1
+      ],
+      "full_to_low": {
+        "lower_mm": 0.22816986326773056,
+        "upper_mm": 0.22816986326773056,
+        "witness_uv_mm": [
+          7.897408730977578,
+          -34.280832145534504
+        ],
+        "bisection_rounds": 5
+      },
+      "low_to_full": {
+        "lower_mm": 0.20860895596508053,
+        "upper_mm": 0.20860895916834862,
+        "witness_uv_mm": [
+          7.928212977142781,
+          -34.51873625430717
+        ],
+        "bisection_rounds": 23
+      },
+      "max_mm_lower": 0.22816986326773056,
+      "max_mm_upper": 0.22816986326773056,
+      "full_shape": {
+        "contour_edges_before_arrangement": 984,
+        "atomic_pieces": 1482,
+        "exposed_atomic_segments": 280,
+        "sub_ulp_segments_collapsed": 0,
+        "input_dyadic_unit_power": -43
+      },
+      "lod_shape": {
+        "contour_edges_before_arrangement": 575,
+        "atomic_pieces": 963,
+        "exposed_atomic_segments": 214,
+        "sub_ulp_segments_collapsed": 0,
+        "input_dyadic_unit_power": -43
+      }
+    },
+    {
+      "tool": "clip_applier",
+      "jaw": 1,
+      "direction": [
+        1,
+        0,
+        -1
+      ],
+      "full_to_low": {
+        "lower_mm": 0.3262791990187154,
+        "upper_mm": 0.3262791990187154,
+        "witness_uv_mm": [
+          33.274351124010984,
+          -49.235548824071884
+        ],
+        "bisection_rounds": 5
+      },
+      "low_to_full": {
+        "lower_mm": 0.32622730665818866,
+        "upper_mm": 0.32622731277161415,
+        "witness_uv_mm": [
+          33.5944886450236,
+          -49.29857821222443
+        ],
+        "bisection_rounds": 23
+      },
+      "max_mm_lower": 0.3262791990187154,
+      "max_mm_upper": 0.3262791990187154,
+      "full_shape": {
+        "contour_edges_before_arrangement": 955,
+        "atomic_pieces": 1377,
+        "exposed_atomic_segments": 275,
+        "sub_ulp_segments_collapsed": 0,
+        "input_dyadic_unit_power": -43
+      },
+      "lod_shape": {
+        "contour_edges_before_arrangement": 584,
+        "atomic_pieces": 1048,
+        "exposed_atomic_segments": 211,
+        "sub_ulp_segments_collapsed": 0,
+        "input_dyadic_unit_power": -43
+      }
+    },
+    {
+      "tool": "clip_applier",
+      "jaw": 1,
+      "direction": [
+        0,
+        1,
+        1
+      ],
+      "full_to_low": {
+        "lower_mm": 0.18741309525075575,
+        "upper_mm": 0.18741309525075575,
+        "witness_uv_mm": [
+          -40.17285031759532,
+          -5.793820135295391
+        ],
+        "bisection_rounds": 5
+      },
+      "low_to_full": {
+        "lower_mm": 0.1836035315254573,
+        "upper_mm": 0.18360354298214265,
+        "witness_uv_mm": [
+          -40.068222522609815,
+          -5.637467667674728
+        ],
+        "bisection_rounds": 23
+      },
+      "max_mm_lower": 0.18741309525075575,
+      "max_mm_upper": 0.18741309525075575,
+      "full_shape": {
+        "contour_edges_before_arrangement": 1053,
+        "atomic_pieces": 2598,
+        "exposed_atomic_segments": 276,
+        "sub_ulp_segments_collapsed": 0,
+        "input_dyadic_unit_power": -43
+      },
+      "lod_shape": {
+        "contour_edges_before_arrangement": 581,
+        "atomic_pieces": 1420,
+        "exposed_atomic_segments": 193,
+        "sub_ulp_segments_collapsed": 0,
+        "input_dyadic_unit_power": -43
+      }
+    },
+    {
+      "tool": "clip_applier",
+      "jaw": 1,
+      "direction": [
+        0,
+        1,
+        -1
+      ],
+      "full_to_low": {
+        "lower_mm": 0.1444939227252841,
+        "upper_mm": 0.1444939227252841,
+        "witness_uv_mm": [
+          -40.72624716425809,
+          -5.799919832497835
+        ],
+        "bisection_rounds": 6
+      },
+      "low_to_full": {
+        "lower_mm": 0.14004910426485023,
+        "upper_mm": 0.14004911174327028,
+        "witness_uv_mm": [
+          -40.64858602812057,
+          -5.678038861240298
+        ],
+        "bisection_rounds": 21
+      },
+      "max_mm_lower": 0.1444939227252841,
+      "max_mm_upper": 0.1444939227252841,
+      "full_shape": {
+        "contour_edges_before_arrangement": 1018,
+        "atomic_pieces": 2265,
+        "exposed_atomic_segments": 276,
+        "sub_ulp_segments_collapsed": 0,
+        "input_dyadic_unit_power": -43
+      },
+      "lod_shape": {
+        "contour_edges_before_arrangement": 578,
+        "atomic_pieces": 1216,
+        "exposed_atomic_segments": 218,
+        "sub_ulp_segments_collapsed": 0,
+        "input_dyadic_unit_power": -43
+      }
+    },
+    {
+      "tool": "clip_applier",
+      "jaw": 1,
+      "direction": [
+        1,
+        1,
+        1
+      ],
+      "full_to_low": {
+        "lower_mm": 0.21978955564438782,
+        "upper_mm": 0.2197895634483417,
+        "witness_uv_mm": [
+          -8.85664349283543,
+          28.626139965515588
+        ],
+        "bisection_rounds": 18
+      },
+      "low_to_full": {
+        "lower_mm": 0.2211688327604401,
+        "upper_mm": 0.2211688327604401,
+        "witness_uv_mm": [
+          -8.94603380859502,
+          28.848043266115816
+        ],
+        "bisection_rounds": 6
+      },
+      "max_mm_lower": 0.2211688327604401,
+      "max_mm_upper": 0.2211688327604401,
+      "full_shape": {
+        "contour_edges_before_arrangement": 1008,
+        "atomic_pieces": 1468,
+        "exposed_atomic_segments": 258,
+        "sub_ulp_segments_collapsed": 0,
+        "input_dyadic_unit_power": -43
+      },
+      "lod_shape": {
+        "contour_edges_before_arrangement": 575,
+        "atomic_pieces": 945,
+        "exposed_atomic_segments": 195,
+        "sub_ulp_segments_collapsed": 0,
+        "input_dyadic_unit_power": -43
+      }
+    },
+    {
+      "tool": "clip_applier",
+      "jaw": 1,
+      "direction": [
+        1,
+        1,
+        -1
+      ],
+      "full_to_low": {
+        "lower_mm": 0.31719602093993016,
+        "upper_mm": 0.31719602093993016,
+        "witness_uv_mm": [
+          -65.06281707940393,
+          -0.8400192193543783
+        ],
+        "bisection_rounds": 2
+      },
+      "low_to_full": {
+        "lower_mm": 0.31689165892535387,
+        "upper_mm": 0.3168916686756897,
+        "witness_uv_mm": [
+          -65.28589745264222,
+          -1.065572448663489
+        ],
+        "bisection_rounds": 22
+      },
+      "max_mm_lower": 0.31719602093993016,
+      "max_mm_upper": 0.31719602093993016,
+      "full_shape": {
+        "contour_edges_before_arrangement": 1006,
+        "atomic_pieces": 1464,
+        "exposed_atomic_segments": 261,
+        "sub_ulp_segments_collapsed": 0,
+        "input_dyadic_unit_power": -43
+      },
+      "lod_shape": {
+        "contour_edges_before_arrangement": 586,
+        "atomic_pieces": 1024,
+        "exposed_atomic_segments": 194,
+        "sub_ulp_segments_collapsed": 0,
+        "input_dyadic_unit_power": -43
+      }
+    },
+    {
+      "tool": "clip_applier",
+      "jaw": 1,
+      "direction": [
+        1,
+        -1,
+        1
+      ],
+      "full_to_low": {
+        "lower_mm": 0.239664387045692,
+        "upper_mm": 0.239664387045692,
+        "witness_uv_mm": [
+          32.313895239982315,
+          -12.077817369901839
+        ],
+        "bisection_rounds": 5
+      },
+      "low_to_full": {
+        "lower_mm": 0.23930498275754908,
+        "upper_mm": 0.2393049993830331,
+        "witness_uv_mm": [
+          32.4169954582256,
+          -12.29478854999967
+        ],
+        "bisection_rounds": 21
+      },
+      "max_mm_lower": 0.239664387045692,
+      "max_mm_upper": 0.239664387045692,
+      "full_shape": {
+        "contour_edges_before_arrangement": 989,
+        "atomic_pieces": 1451,
+        "exposed_atomic_segments": 252,
+        "sub_ulp_segments_collapsed": 0,
+        "input_dyadic_unit_power": -43
+      },
+      "lod_shape": {
+        "contour_edges_before_arrangement": 565,
+        "atomic_pieces": 973,
+        "exposed_atomic_segments": 189,
+        "sub_ulp_segments_collapsed": 0,
+        "input_dyadic_unit_power": -43
+      }
+    },
+    {
+      "tool": "clip_applier",
+      "jaw": 1,
+      "direction": [
+        -1,
+        1,
+        1
+      ],
+      "full_to_low": {
+        "lower_mm": 0.3128573370347866,
+        "upper_mm": 0.3128573370347866,
+        "witness_uv_mm": [
+          4.712755233366893,
+          -41.13286089590396
+        ],
+        "bisection_rounds": 2
+      },
+      "low_to_full": {
+        "lower_mm": 0.3128240115185224,
+        "upper_mm": 0.3128240201314851,
+        "witness_uv_mm": [
+          4.615853822715122,
+          -41.430346052875194
+        ],
+        "bisection_rounds": 21
+      },
+      "max_mm_lower": 0.3128573370347866,
+      "max_mm_upper": 0.3128573370347866,
+      "full_shape": {
+        "contour_edges_before_arrangement": 1000,
+        "atomic_pieces": 1446,
+        "exposed_atomic_segments": 242,
+        "sub_ulp_segments_collapsed": 0,
+        "input_dyadic_unit_power": -43
+      },
+      "lod_shape": {
+        "contour_edges_before_arrangement": 587,
+        "atomic_pieces": 1045,
+        "exposed_atomic_segments": 181,
+        "sub_ulp_segments_collapsed": 0,
+        "input_dyadic_unit_power": -43
+      }
+    },
+    {
+      "tool": "clip_applier",
+      "jaw": 1,
+      "direction": [
+        -1,
+        2,
+        1
+      ],
+      "full_to_low": {
+        "lower_mm": 0.2890968364539473,
+        "upper_mm": 0.2890968364539473,
+        "witness_uv_mm": [
+          -19.23571116070526,
+          -28.476804175162613
+        ],
+        "bisection_rounds": 3
+      },
+      "low_to_full": {
+        "lower_mm": 0.18756277044131697,
+        "upper_mm": 0.18756278026455203,
+        "witness_uv_mm": [
+          -49.20641833407492,
+          -13.577810283485032
+        ],
+        "bisection_rounds": 21
+      },
+      "max_mm_lower": 0.2890968364539473,
+      "max_mm_upper": 0.2890968364539473,
+      "full_shape": {
+        "contour_edges_before_arrangement": 1009,
+        "atomic_pieces": 1471,
+        "exposed_atomic_segments": 256,
+        "sub_ulp_segments_collapsed": 0,
+        "input_dyadic_unit_power": -43
+      },
+      "lod_shape": {
+        "contour_edges_before_arrangement": 564,
+        "atomic_pieces": 954,
+        "exposed_atomic_segments": 175,
+        "sub_ulp_segments_collapsed": 0,
+        "input_dyadic_unit_power": -43
+      }
+    },
+    {
+      "tool": "clip_applier",
+      "jaw": 1,
+      "direction": [
+        2,
+        -1,
+        3
+      ],
+      "full_to_low": {
+        "lower_mm": 0.19176486840955442,
+        "upper_mm": 0.19176486840955442,
+        "witness_uv_mm": [
+          20.99930122382526,
+          -43.76759249662714
+        ],
+        "bisection_rounds": 3
+      },
+      "low_to_full": {
+        "lower_mm": 0.322940646662168,
+        "upper_mm": 0.322940646662168,
+        "witness_uv_mm": [
+          19.2004369291841,
+          -22.21502354823807
+        ],
+        "bisection_rounds": 5
+      },
+      "max_mm_lower": 0.322940646662168,
+      "max_mm_upper": 0.322940646662168,
+      "full_shape": {
+        "contour_edges_before_arrangement": 1018,
+        "atomic_pieces": 1572,
+        "exposed_atomic_segments": 240,
+        "sub_ulp_segments_collapsed": 0,
+        "input_dyadic_unit_power": -43
+      },
+      "lod_shape": {
+        "contour_edges_before_arrangement": 588,
+        "atomic_pieces": 1044,
+        "exposed_atomic_segments": 181,
+        "sub_ulp_segments_collapsed": 0,
+        "input_dyadic_unit_power": -43
+      }
+    }
+  ],
+  "floating_guard_mm": 1e-07,
+  "quality_limits_mm": {
+    "grasper": 0.65,
+    "clip_applier": 0.35
+  },
+  "files": {
+    "grasper_closed.glb": "742323c70b0350ac61045e561854599f7ca0724a432688e70e6b00025bbc195e",
+    "grasper_closed_lod.glb": "17f9238e82a254c88e41e828e2489c08c5f0f86e6d36e7af2a4001b491a6f6f5",
+    "clip_applier.glb": "7fa6c49bf0c430ec24d50fabdc72cac9dbc2a776a47b82979679977ad011b9b5",
+    "clip_applier_lod.glb": "3bfdf3215ce00dba778900b590578387c81b8b8872149a1f80cf1b5bacb986f8"
+  },
+  "pose_maxima": {
+    "grasper": {
+      "0": {
+        "lower_with_guard_mm": 0.6338098803309238,
+        "upper_with_guard_mm": 0.6338100803309237,
+        "max_mm_rounded_6dp": 0.63381,
+        "worst_view": [
+          -1,
+          2,
+          1
+        ],
+        "witness_direction": "full_to_low"
+      },
+      "0.5": {
+        "lower_with_guard_mm": 0.6338098803309238,
+        "upper_with_guard_mm": 0.6338100803309237,
+        "max_mm_rounded_6dp": 0.63381,
+        "worst_view": [
+          -1,
+          2,
+          1
+        ],
+        "witness_direction": "full_to_low"
+      },
+      "1": {
+        "lower_with_guard_mm": 0.6338098803309238,
+        "upper_with_guard_mm": 0.6338100803309237,
+        "max_mm_rounded_6dp": 0.63381,
+        "worst_view": [
+          -1,
+          2,
+          1
+        ],
+        "witness_direction": "full_to_low"
+      }
+    },
+    "clip_applier": {
+      "0": {
+        "lower_with_guard_mm": 0.3262790990187154,
+        "upper_with_guard_mm": 0.3262792990187154,
+        "max_mm_rounded_6dp": 0.326279,
+        "worst_view": [
+          1,
+          0,
+          -1
+        ],
+        "witness_direction": "full_to_low"
+      },
+      "0.5": {
+        "lower_with_guard_mm": 0.3262790990187154,
+        "upper_with_guard_mm": 0.3262792990187154,
+        "max_mm_rounded_6dp": 0.326279,
+        "worst_view": [
+          1,
+          0,
+          -1
+        ],
+        "witness_direction": "full_to_low"
+      },
+      "1": {
+        "lower_with_guard_mm": 0.3262790990187154,
+        "upper_with_guard_mm": 0.3262792990187154,
+        "max_mm_rounded_6dp": 0.326279,
+        "worst_view": [
+          1,
+          0,
+          -1
+        ],
+        "witness_direction": "full_to_low"
+      }
+    }
+  }
+}

@@ -1,0 +1,1060 @@
+{
+  "schema_version": 1,
+  "tool": "scissors",
+  "units": "m",
+  "authored_basis": "glTF RH; +Z distal +Y up +X transverse",
+  "full_sha256": "f862a747ae9c7b9088bdabc75c95bc7f2d3b3e8f38e4eb8e4832119ad7f0270f",
+  "lod_sha256": "430acce59dd99e6daf6a0a13dde8230a7ea5096be84a09291c721a2f71907d31",
+  "proxy_reference_sha256": "fdd1f62d65ed0c1877b85cf6f424b32c8bb27eff9fb37b0a5cd99f7913ed35ee",
+  "rig_mode": "Reference carrier hierarchy replicates full model rest. Instantiate under real visual parents with the listed parent-local identity (vertices already have local offsets). DO NOT retain the proxy carrier root plus its hinge translations a second time.",
+  "coordinate_definition": "Each polygon and winding is in its named visual jaw LOCAL coordinates, metres, before pose; all transforms rigid. Query exact clipped polygons. Triangle indexes zero-based in that visual primitive; use clipping even on indexed faces that extend outside patch.",
+  "default_external_target_ids": [],
+  "active_pair": [
+    "sc.active_edge.left.v1",
+    "sc.active_edge.right.v1"
+  ],
+  "exclusions": "Blade backs, bevel outside the lands, tip beyond 17.7 mm, bearing, fork, shaft and handle never qualify as active cut contacts.",
+  "reference_only_gating": "If B authors a new training adapter: require the same eligible simulated target on finite opposite active lands during a closing sweep. On missing/ambiguous registration disable this proposed edge-based result. No change to existing Scissors.SetClosed, guards, event taxonomy or training policy.",
+  "regions": [
+    {
+      "region_id": "sc.active_edge.left.v1",
+      "proxy_node": "scissors_label_active_edge_left",
+      "class": "active_cutting_land",
+      "visual_parent_path": "scissors_root/scissors_jaw_left",
+      "visual_parent_from_proxy_mesh": {
+        "position_m": [
+          0,
+          0,
+          0
+        ],
+        "rotation_xyzw": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "solid_collider": false,
+      "query_only": true,
+      "active_for_cut": true,
+      "finite_boundary_rule": "clipped triangle polygons; no radius inflation, no extrapolation past either end or across opposite solid. Key by IDs, never by color.",
+      "triangles": 8,
+      "triangle_source_map": [
+        {
+          "visual_primitive": 0,
+          "visual_triangle_index": 188,
+          "proxy_triangle_indices": [
+            0
+          ],
+          "polygon_jaw_local_m": [
+            [
+              0.0002099999983329326,
+              -0.0007900199852883816,
+              0.01186520978808403
+            ],
+            [
+              0.0002099999983329326,
+              -0.002010747059461318,
+              0.0177
+            ],
+            [
+              4.601928009217241e-05,
+              -0.002010747059461318,
+              0.0177
+            ]
+          ]
+        },
+        {
+          "visual_primitive": 0,
+          "visual_triangle_index": 189,
+          "proxy_triangle_indices": [
+            1,
+            2
+          ],
+          "polygon_jaw_local_m": [
+            [
+              0.0002099999983329326,
+              -0.0007900199852883816,
+              0.01186520978808403
+            ],
+            [
+              4.6019280092172404e-05,
+              -0.002010747059461318,
+              0.0177
+            ],
+            [
+              2.9999999242136255e-05,
+              -0.002010747059461318,
+              0.0177
+            ],
+            [
+              2.9999999242136255e-05,
+              -0.0007900199852883816,
+              0.01186520978808403
+            ]
+          ]
+        },
+        {
+          "visual_primitive": 0,
+          "visual_triangle_index": 190,
+          "proxy_triangle_indices": [
+            3
+          ],
+          "polygon_jaw_local_m": [
+            [
+              0.0002099999983329326,
+              -0.0002845799899660051,
+              0.0061018201522529125
+            ],
+            [
+              2.9999999242136255e-05,
+              -0.0007900199852883816,
+              0.01186520978808403
+            ],
+            [
+              2.9999999242136255e-05,
+              -0.0002845799899660051,
+              0.0061018201522529125
+            ]
+          ]
+        },
+        {
+          "visual_primitive": 0,
+          "visual_triangle_index": 191,
+          "proxy_triangle_indices": [
+            4
+          ],
+          "polygon_jaw_local_m": [
+            [
+              0.0002099999983329326,
+              -0.0002845799899660051,
+              0.0061018201522529125
+            ],
+            [
+              0.0002099999983329326,
+              -0.0007900199852883816,
+              0.01186520978808403
+            ],
+            [
+              2.9999999242136255e-05,
+              -0.0007900199852883816,
+              0.01186520978808403
+            ]
+          ]
+        },
+        {
+          "visual_primitive": 0,
+          "visual_triangle_index": 192,
+          "proxy_triangle_indices": [
+            5
+          ],
+          "polygon_jaw_local_m": [
+            [
+              0.00015066312888979257,
+              -0.0003913266443171736,
+              0.003
+            ],
+            [
+              2.9999999242136255e-05,
+              -0.0002845799899660051,
+              0.0061018201522529125
+            ],
+            [
+              2.9999999242136255e-05,
+              -0.0003913266443171736,
+              0.003
+            ]
+          ]
+        },
+        {
+          "visual_primitive": 0,
+          "visual_triangle_index": 193,
+          "proxy_triangle_indices": [
+            6,
+            7
+          ],
+          "polygon_jaw_local_m": [
+            [
+              0.0002099999983329326,
+              -0.0003913266443171736,
+              0.003
+            ],
+            [
+              0.0002099999983329326,
+              -0.0002845799899660051,
+              0.0061018201522529125
+            ],
+            [
+              2.9999999242136255e-05,
+              -0.0002845799899660051,
+              0.0061018201522529125
+            ],
+            [
+              0.00015066312888979257,
+              -0.0003913266443171736,
+              0.003
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "region_id": "sc.passive_back.left.v1",
+      "proxy_node": "scissors_label_passive_back_left",
+      "class": "passive_noncutting_back",
+      "visual_parent_path": "scissors_root/scissors_jaw_left",
+      "visual_parent_from_proxy_mesh": {
+        "position_m": [
+          0,
+          0,
+          0
+        ],
+        "rotation_xyzw": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "solid_collider": false,
+      "query_only": true,
+      "active_for_cut": false,
+      "finite_boundary_rule": "clipped triangle polygons; no radius inflation, no extrapolation past either end or across opposite solid. Key by IDs, never by color.",
+      "triangles": 24,
+      "triangle_source_map": [
+        {
+          "visual_primitive": 0,
+          "visual_triangle_index": 194,
+          "proxy_triangle_indices": [
+            0
+          ],
+          "polygon_jaw_local_m": [
+            [
+              0.0002099999983329326,
+              0.0013710600323975086,
+              0.005612640175968409
+            ],
+            [
+              0.0002099999983329326,
+              0.0013719637561269288,
+              0.003
+            ],
+            [
+              0.00011431233254960291,
+              0.0013719637561269288,
+              0.003
+            ]
+          ]
+        },
+        {
+          "visual_primitive": 0,
+          "visual_triangle_index": 195,
+          "proxy_triangle_indices": [
+            1,
+            2
+          ],
+          "polygon_jaw_local_m": [
+            [
+              0.0002099999983329326,
+              0.0013710600323975086,
+              0.005612640175968409
+            ],
+            [
+              0.00011431233254960291,
+              0.0013719637561269288,
+              0.003
+            ],
+            [
+              2.9999999242136255e-05,
+              0.0013719637561269288,
+              0.003
+            ],
+            [
+              2.9999999242136255e-05,
+              0.0013710600323975086,
+              0.005612640175968409
+            ]
+          ]
+        },
+        {
+          "visual_primitive": 0,
+          "visual_triangle_index": 196,
+          "proxy_triangle_indices": [
+            3
+          ],
+          "polygon_jaw_local_m": [
+            [
+              0.0002099999983329326,
+              0.0007208599708974361,
+              0.0111821498721838
+            ],
+            [
+              2.9999999242136255e-05,
+              0.0013710600323975086,
+              0.005612640175968409
+            ],
+            [
+              2.9999999242136255e-05,
+              0.0007208599708974361,
+              0.0111821498721838
+            ]
+          ]
+        },
+        {
+          "visual_primitive": 0,
+          "visual_triangle_index": 197,
+          "proxy_triangle_indices": [
+            4
+          ],
+          "polygon_jaw_local_m": [
+            [
+              0.0002099999983329326,
+              0.0007208599708974361,
+              0.0111821498721838
+            ],
+            [
+              0.0002099999983329326,
+              0.0013710600323975086,
+              0.005612640175968409
+            ],
+            [
+              2.9999999242136255e-05,
+              0.0013710600323975086,
+              0.005612640175968409
+            ]
+          ]
+        },
+        {
+          "visual_primitive": 0,
+          "visual_triangle_index": 198,
+          "proxy_triangle_indices": [
+            5
+          ],
+          "polygon_jaw_local_m": [
+            [
+              0.0002099999983329326,
+              -0.0002427300059935078,
+              0.014973260462284088
+            ],
+            [
+              2.9999999242136255e-05,
+              0.0007208599708974361,
+              0.0111821498721838
+            ],
+            [
+              2.9999999242136255e-05,
+              -0.0002427300059935078,
+              0.014973260462284088
+            ]
+          ]
+        },
+        {
+          "visual_primitive": 0,
+          "visual_triangle_index": 199,
+          "proxy_triangle_indices": [
+            6
+          ],
+          "polygon_jaw_local_m": [
+            [
+              0.0002099999983329326,
+              -0.0002427300059935078,
+              0.014973260462284088
+            ],
+            [
+              0.0002099999983329326,
+              0.0007208599708974361,
+              0.0111821498721838
+            ],
+            [
+              2.9999999242136255e-05,
+              0.0007208599708974361,
+              0.0111821498721838
+            ]
+          ]
+        },
+        {
+          "visual_primitive": 0,
+          "visual_triangle_index": 200,
+          "proxy_triangle_indices": [
+            7
+          ],
+          "polygon_jaw_local_m": [
+            [
+              0.0002099999983329326,
+              -0.000824649992864579,
+              0.01656470075249672
+            ],
+            [
+              2.9999999242136255e-05,
+              -0.0002427300059935078,
+              0.014973260462284088
+            ],
+            [
+              2.9999999242136255e-05,
+              -0.000824649992864579,
+              0.01656470075249672
+            ]
+          ]
+        },
+        {
+          "visual_primitive": 0,
+          "visual_triangle_index": 201,
+          "proxy_triangle_indices": [
+            8
+          ],
+          "polygon_jaw_local_m": [
+            [
+              0.0002099999983329326,
+              -0.000824649992864579,
+              0.01656470075249672
+            ],
+            [
+              0.0002099999983329326,
+              -0.0002427300059935078,
+              0.014973260462284088
+            ],
+            [
+              2.9999999242136255e-05,
+              -0.0002427300059935078,
+              0.014973260462284088
+            ]
+          ]
+        },
+        {
+          "visual_primitive": 0,
+          "visual_triangle_index": 202,
+          "proxy_triangle_indices": [
+            9
+          ],
+          "polygon_jaw_local_m": [
+            [
+              0.00016310352396113444,
+              -0.0013388363475373905,
+              0.0177
+            ],
+            [
+              2.9999999242136255e-05,
+              -0.000824649992864579,
+              0.01656470075249672
+            ],
+            [
+              2.9999999242136255e-05,
+              -0.0013388363475373905,
+              0.0177
+            ]
+          ]
+        },
+        {
+          "visual_primitive": 0,
+          "visual_triangle_index": 203,
+          "proxy_triangle_indices": [
+            10,
+            11
+          ],
+          "polygon_jaw_local_m": [
+            [
+              0.0002099999983329326,
+              -0.0013388363475373905,
+              0.0177
+            ],
+            [
+              0.0002099999983329326,
+              -0.000824649992864579,
+              0.01656470075249672
+            ],
+            [
+              2.9999999242136255e-05,
+              -0.000824649992864579,
+              0.01656470075249672
+            ],
+            [
+              0.00016310352396113444,
+              -0.0013388363475373905,
+              0.0177
+            ]
+          ]
+        },
+        {
+          "visual_primitive": 0,
+          "visual_triangle_index": 462,
+          "proxy_triangle_indices": [
+            12
+          ],
+          "polygon_jaw_local_m": [
+            [
+              0.0002099999983329326,
+              0.0013710600323975086,
+              0.005612640175968409
+            ],
+            [
+              0.0005608547696485702,
+              0.0013719637561269288,
+              0.003
+            ],
+            [
+              0.0002099999983329326,
+              0.0013719637561269288,
+              0.003
+            ]
+          ]
+        },
+        {
+          "visual_primitive": 0,
+          "visual_triangle_index": 463,
+          "proxy_triangle_indices": [
+            13,
+            14
+          ],
+          "polygon_jaw_local_m": [
+            [
+              0.0008699999889358878,
+              0.0013710600323975086,
+              0.005612640175968409
+            ],
+            [
+              0.0008699999889358878,
+              0.0013719637561269288,
+              0.003
+            ],
+            [
+              0.0005608547696485702,
+              0.0013719637561269288,
+              0.003
+            ],
+            [
+              0.0002099999983329326,
+              0.0013710600323975086,
+              0.005612640175968409
+            ]
+          ]
+        },
+        {
+          "visual_primitive": 0,
+          "visual_triangle_index": 464,
+          "proxy_triangle_indices": [
+            15
+          ],
+          "polygon_jaw_local_m": [
+            [
+              0.0002099999983329326,
+              0.0007208599708974361,
+              0.0111821498721838
+            ],
+            [
+              0.0008699999889358878,
+              0.0013710600323975086,
+              0.005612640175968409
+            ],
+            [
+              0.0002099999983329326,
+              0.0013710600323975086,
+              0.005612640175968409
+            ]
+          ]
+        },
+        {
+          "visual_primitive": 0,
+          "visual_triangle_index": 465,
+          "proxy_triangle_indices": [
+            16
+          ],
+          "polygon_jaw_local_m": [
+            [
+              0.0008699999889358878,
+              0.0007208599708974361,
+              0.0111821498721838
+            ],
+            [
+              0.0008699999889358878,
+              0.0013710600323975086,
+              0.005612640175968409
+            ],
+            [
+              0.0002099999983329326,
+              0.0007208599708974361,
+              0.0111821498721838
+            ]
+          ]
+        },
+        {
+          "visual_primitive": 0,
+          "visual_triangle_index": 466,
+          "proxy_triangle_indices": [
+            17
+          ],
+          "polygon_jaw_local_m": [
+            [
+              0.0002099999983329326,
+              -0.0002427300059935078,
+              0.014973260462284088
+            ],
+            [
+              0.0008699999889358878,
+              0.0007208599708974361,
+              0.0111821498721838
+            ],
+            [
+              0.0002099999983329326,
+              0.0007208599708974361,
+              0.0111821498721838
+            ]
+          ]
+        },
+        {
+          "visual_primitive": 0,
+          "visual_triangle_index": 467,
+          "proxy_triangle_indices": [
+            18
+          ],
+          "polygon_jaw_local_m": [
+            [
+              0.0008699999889358878,
+              -0.0002427300059935078,
+              0.014973260462284088
+            ],
+            [
+              0.0008699999889358878,
+              0.0007208599708974361,
+              0.0111821498721838
+            ],
+            [
+              0.0002099999983329326,
+              -0.0002427300059935078,
+              0.014973260462284088
+            ]
+          ]
+        },
+        {
+          "visual_primitive": 0,
+          "visual_triangle_index": 468,
+          "proxy_triangle_indices": [
+            19
+          ],
+          "polygon_jaw_local_m": [
+            [
+              0.0002099999983329326,
+              -0.000824649992864579,
+              0.01656470075249672
+            ],
+            [
+              0.0008699999889358878,
+              -0.0002427300059935078,
+              0.014973260462284088
+            ],
+            [
+              0.0002099999983329326,
+              -0.0002427300059935078,
+              0.014973260462284088
+            ]
+          ]
+        },
+        {
+          "visual_primitive": 0,
+          "visual_triangle_index": 469,
+          "proxy_triangle_indices": [
+            20
+          ],
+          "polygon_jaw_local_m": [
+            [
+              0.0008699999889358878,
+              -0.000824649992864579,
+              0.01656470075249672
+            ],
+            [
+              0.0008699999889358878,
+              -0.0002427300059935078,
+              0.014973260462284088
+            ],
+            [
+              0.0002099999983329326,
+              -0.000824649992864579,
+              0.01656470075249672
+            ]
+          ]
+        },
+        {
+          "visual_primitive": 0,
+          "visual_triangle_index": 470,
+          "proxy_triangle_indices": [
+            21,
+            22
+          ],
+          "polygon_jaw_local_m": [
+            [
+              0.00038195373611648535,
+              -0.0013388363475373905,
+              0.0177
+            ],
+            [
+              0.0008699999889358878,
+              -0.000824649992864579,
+              0.01656470075249672
+            ],
+            [
+              0.0002099999983329326,
+              -0.000824649992864579,
+              0.01656470075249672
+            ],
+            [
+              0.0002099999983329326,
+              -0.0013388363475373905,
+              0.0177
+            ]
+          ]
+        },
+        {
+          "visual_primitive": 0,
+          "visual_triangle_index": 471,
+          "proxy_triangle_indices": [
+            23
+          ],
+          "polygon_jaw_local_m": [
+            [
+              0.0008699999889358878,
+              -0.0013388363475373905,
+              0.0177
+            ],
+            [
+              0.0008699999889358878,
+              -0.000824649992864579,
+              0.01656470075249672
+            ],
+            [
+              0.0003819537361164853,
+              -0.0013388363475373905,
+              0.0177
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "region_id": "sc.active_edge.right.v1",
+      "proxy_node": "scissors_label_active_edge_right",
+      "class": "active_cutting_land",
+      "visual_parent_path": "scissors_root/scissors_jaw_right",
+      "visual_parent_from_proxy_mesh": {
+        "position_m": [
+          0,
+          0,
+          0
+        ],
+        "rotation_xyzw": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "solid_collider": false,
+      "query_only": true,
+      "active_for_cut": true,
+      "finite_boundary_rule": "clipped triangle polygons; no radius inflation, no extrapolation past either end or across opposite solid. Key by IDs, never by color.",
+      "triangles": 8,
+      "triangle_source_map": [
+        {
+          "visual_primitive": 0,
+          "visual_triangle_index": 189,
+          "proxy_triangle_indices": [
+            0
+          ],
+          "polygon_jaw_local_m": [
+            [
+              -2.9999999242136255e-05,
+              0.00011862999963341281,
+              0.008464089594781399
+            ],
+            [
+              -2.9999999242136255e-05,
+              0.000443925705282742,
+              0.003
+            ],
+            [
+              -0.00017009289500762625,
+              0.000443925705282742,
+              0.003
+            ]
+          ]
+        },
+        {
+          "visual_primitive": 0,
+          "visual_triangle_index": 190,
+          "proxy_triangle_indices": [
+            1,
+            2
+          ],
+          "polygon_jaw_local_m": [
+            [
+              -0.0002099999983329326,
+              0.00011862999963341281,
+              0.008464089594781399
+            ],
+            [
+              -2.9999999242136255e-05,
+              0.00011862999963341281,
+              0.008464089594781399
+            ],
+            [
+              -0.00017009289500762625,
+              0.000443925705282742,
+              0.003
+            ],
+            [
+              -0.0002099999983329326,
+              0.000443925705282742,
+              0.003
+            ]
+          ]
+        },
+        {
+          "visual_primitive": 0,
+          "visual_triangle_index": 191,
+          "proxy_triangle_indices": [
+            3
+          ],
+          "polygon_jaw_local_m": [
+            [
+              -2.9999999242136255e-05,
+              -0.0006204600213095546,
+              0.013340339995920658
+            ],
+            [
+              -2.9999999242136255e-05,
+              0.00011862999963341281,
+              0.008464089594781399
+            ],
+            [
+              -0.0002099999983329326,
+              0.00011862999963341281,
+              0.008464089594781399
+            ]
+          ]
+        },
+        {
+          "visual_primitive": 0,
+          "visual_triangle_index": 192,
+          "proxy_triangle_indices": [
+            4
+          ],
+          "polygon_jaw_local_m": [
+            [
+              -0.0002099999983329326,
+              -0.0006204600213095546,
+              0.013340339995920658
+            ],
+            [
+              -2.9999999242136255e-05,
+              -0.0006204600213095546,
+              0.013340339995920658
+            ],
+            [
+              -0.0002099999983329326,
+              0.00011862999963341281,
+              0.008464089594781399
+            ]
+          ]
+        },
+        {
+          "visual_primitive": 0,
+          "visual_triangle_index": 193,
+          "proxy_triangle_indices": [
+            5,
+            6
+          ],
+          "polygon_jaw_local_m": [
+            [
+              -2.9999999242136255e-05,
+              -0.0017636461119713625,
+              0.0177
+            ],
+            [
+              -2.9999999242136255e-05,
+              -0.0006204600213095546,
+              0.013340339995920658
+            ],
+            [
+              -0.0002099999983329326,
+              -0.0006204600213095546,
+              0.013340339995920658
+            ],
+            [
+              -4.918166240401545e-05,
+              -0.0017636461119713625,
+              0.0177
+            ]
+          ]
+        },
+        {
+          "visual_primitive": 0,
+          "visual_triangle_index": 194,
+          "proxy_triangle_indices": [
+            7
+          ],
+          "polygon_jaw_local_m": [
+            [
+              -4.918166240401544e-05,
+              -0.0017636461119713625,
+              0.0177
+            ],
+            [
+              -0.0002099999983329326,
+              -0.0006204600213095546,
+              0.013340339995920658
+            ],
+            [
+              -0.0002099999983329326,
+              -0.0017636461119713625,
+              0.0177
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "region_id": "sc.passive_back.right.v1",
+      "proxy_node": "scissors_label_passive_back_right",
+      "class": "passive_noncutting_back",
+      "visual_parent_path": "scissors_root/scissors_jaw_right",
+      "visual_parent_from_proxy_mesh": {
+        "position_m": [
+          0,
+          0,
+          0
+        ],
+        "rotation_xyzw": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "solid_collider": false,
+      "query_only": true,
+      "active_for_cut": false,
+      "finite_boundary_rule": "clipped triangle polygons; no radius inflation, no extrapolation past either end or across opposite solid. Key by IDs, never by color.",
+      "triangles": 8,
+      "triangle_source_map": [
+        {
+          "visual_primitive": 0,
+          "visual_triangle_index": 187,
+          "proxy_triangle_indices": [
+            0,
+            1
+          ],
+          "polygon_jaw_local_m": [
+            [
+              -0.00018761848437046246,
+              -0.0014136762778769296,
+              0.003
+            ],
+            [
+              -3.49839795874197e-05,
+              -0.002271974021847146,
+              0.0177
+            ],
+            [
+              -0.0002099999983329326,
+              -0.002271974021847146,
+              0.0177
+            ],
+            [
+              -0.0002099999983329326,
+              -0.0014136762778769296,
+              0.003
+            ]
+          ]
+        },
+        {
+          "visual_primitive": 0,
+          "visual_triangle_index": 188,
+          "proxy_triangle_indices": [
+            2,
+            3
+          ],
+          "polygon_jaw_local_m": [
+            [
+              -2.9999999242136255e-05,
+              -0.0014136762778769296,
+              0.003
+            ],
+            [
+              -2.9999999242136255e-05,
+              -0.002271974021847146,
+              0.0177
+            ],
+            [
+              -3.4983979587419685e-05,
+              -0.002271974021847146,
+              0.0177
+            ],
+            [
+              -0.00018761848437046246,
+              -0.0014136762778769296,
+              0.003
+            ]
+          ]
+        },
+        {
+          "visual_primitive": 0,
+          "visual_triangle_index": 331,
+          "proxy_triangle_indices": [
+            4,
+            5
+          ],
+          "polygon_jaw_local_m": [
+            [
+              -0.0007879344384940851,
+              -0.0014136762778769296,
+              0.003
+            ],
+            [
+              -0.00022827459276441987,
+              -0.002271974021847146,
+              0.0177
+            ],
+            [
+              -0.0008699999889358878,
+              -0.002271974021847146,
+              0.0177
+            ],
+            [
+              -0.0008699999889358878,
+              -0.0014136762778769296,
+              0.003
+            ]
+          ]
+        },
+        {
+          "visual_primitive": 0,
+          "visual_triangle_index": 332,
+          "proxy_triangle_indices": [
+            6,
+            7
+          ],
+          "polygon_jaw_local_m": [
+            [
+              -0.0002099999983329326,
+              -0.0014136762778769296,
+              0.003
+            ],
+            [
+              -0.0002099999983329326,
+              -0.002271974021847146,
+              0.0177
+            ],
+            [
+              -0.00022827459276441987,
+              -0.002271974021847146,
+              0.0177
+            ],
+            [
+              -0.0007879344384940851,
+              -0.0014136762778769296,
+              0.003
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

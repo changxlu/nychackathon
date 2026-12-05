@@ -1,0 +1,9 @@
+numpy==2.5.5
+scipy==1.18.1
+trimesh==5.2.2
+shapely==2.2.0
+manifold3d==3.5.5
+vtk==9.7.2
+rtree==1.4.1
+# Node.js: gltf-validator@2.0.0-dev.3.10 (use local installation via NODE_PATH).
+# Optional comparison_chart.py uses Matplotlib. Tests run with CPython 3.13.5, double precision.

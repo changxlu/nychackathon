@@ -1,0 +1,17 @@
+{
+  "status": "PASS",
+  "method": "tools/replay.py plus tools/package_lod.py; independent new output directory; checked raw bytes against retained evidence, not merely JSON object equality.",
+  "report_sha256": {
+    "rig.json": "9cb0591b76d06ed70956f5ed87fc0a4b0def5fd579facfe076b4abd52e492427",
+    "silhouette.json": "715d16ed21d6c947f9ae3a7369e34659fab0ae071ae56ed9c1e3b30136e39a75",
+    "case-poses.json": "a06071bb3e0d41a08692e7d587ed4430809d86646d67f5dc08a6cd56b680dc76",
+    "pose-crosscheck.json": "3ab59689f143b43b245297053b32f006b6ef736fe0e96e1fcec71b7a59bfb126",
+    "khronos-lod.json": "b64ccb91d45b0758fc2e26f25ec9c43545381c2653e10a54b1d9cbdac0a84db9",
+    "khronos-full.json": "d53dda6aa3fac2311b3434339920bdae29a7407bf47c008703378b9a29e7ebf5",
+    "khronos-proxy.json": "7072e4a41442bf42e271bffd51168cd4978dbe2daeac9f280a515f36cb3a9df8"
+  },
+  "raw_lod_sha256": "c73c1f54d28f44d52c1797bbc3f5875ed60cd9b6ba3fe9d35f566085bd2efcb7",
+  "replayed_single_member_zip_sha256": "69bfe4c7c146fad15913a793ca04ceff3a1df78c77dcdf10d4712358330f9a27",
+  "replayed_frames_sha256": "7f8f9af515c09eaf47adfdbc4311b2496e9cc54315b281b679882fbe45c8af5c",
+  "replayed_profile_sha256": "8c290fcd6bda1f2af28c4adf9477010e2587ddab645914f81db1907317737363"
+}

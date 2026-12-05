@@ -1,0 +1,1021 @@
+{
+  "schema_version": 1,
+  "tool": "scissors",
+  "units": "m",
+  "authored_basis": "glTF RH; +Z distal +Y up +X transverse",
+  "full_sha256": "f862a747ae9c7b9088bdabc75c95bc7f2d3b3e8f38e4eb8e4832119ad7f0270f",
+  "lod_sha256": "430acce59dd99e6daf6a0a13dde8230a7ea5096be84a09291c721a2f71907d31",
+  "proxy_reference_sha256": "fdd1f62d65ed0c1877b85cf6f424b32c8bb27eff9fb37b0a5cd99f7913ed35ee",
+  "rig_mode": "Reference carrier hierarchy replicates full model rest. Instantiate under real visual parents with the listed parent-local identity (vertices already have local offsets). DO NOT retain the proxy carrier root plus its hinge translations a second time.",
+  "description": "Reference geometry. Import detached, hidden and disabled by default. Use gross entries only as optional convex passive contact proxies; do not create colliders for surface labels. No active logic, contact offset, forces or triggers supplied.",
+  "self_filter": "Ignore the whole instrument against itself. Adjoining inscribed chords, barrel and grip arms on their same stationary handle carrier may overlap intentionally; they are a single compound. Separate shaft/pin/moving jaws tested in sweep.",
+  "proxy_entries": [
+    {
+      "proxy_node": "scissors_proxy_sleeve",
+      "visual_parent_path": "scissors_root/scissors_shaft",
+      "visual_parent_from_proxy_mesh": {
+        "position_m": [
+          0,
+          0,
+          0
+        ],
+        "rotation_xyzw": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "mesh_units": "m",
+      "class": "passive_gross_solid",
+      "shape": "convex mesh",
+      "role": "inscribed broad contact; stops before clevis opening",
+      "active_for_cut": false
+    },
+    {
+      "proxy_node": "scissors_proxy_fork_pos",
+      "visual_parent_path": "scissors_root/scissors_shaft",
+      "visual_parent_from_proxy_mesh": {
+        "position_m": [
+          0,
+          0,
+          0
+        ],
+        "rotation_xyzw": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "mesh_units": "m",
+      "class": "passive_gross_solid",
+      "shape": "convex mesh",
+      "role": "short fixed cheek pad; does not bridge bypass slot",
+      "active_for_cut": false
+    },
+    {
+      "proxy_node": "scissors_proxy_fork_neg",
+      "visual_parent_path": "scissors_root/scissors_shaft",
+      "visual_parent_from_proxy_mesh": {
+        "position_m": [
+          0,
+          0,
+          0
+        ],
+        "rotation_xyzw": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "mesh_units": "m",
+      "class": "passive_gross_solid",
+      "shape": "convex mesh",
+      "role": "short fixed cheek pad; does not bridge bypass slot",
+      "active_for_cut": false
+    },
+    {
+      "proxy_node": "scissors_proxy_pin",
+      "visual_parent_path": "scissors_root/scissors_hinge",
+      "visual_parent_from_proxy_mesh": {
+        "position_m": [
+          0,
+          0,
+          0
+        ],
+        "rotation_xyzw": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "mesh_units": "m",
+      "class": "passive_gross_solid",
+      "shape": "convex mesh",
+      "role": "fixed pin broad phase only; intentionally undersized",
+      "active_for_cut": false
+    },
+    {
+      "proxy_node": "scissors_proxy_grip_barrel",
+      "visual_parent_path": "scissors_root/scissors_handle",
+      "visual_parent_from_proxy_mesh": {
+        "position_m": [
+          0,
+          0,
+          0
+        ],
+        "rotation_xyzw": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "mesh_units": "m",
+      "class": "passive_gross_solid",
+      "shape": "convex mesh",
+      "role": "proximal barrel; never active",
+      "active_for_cut": false
+    },
+    {
+      "proxy_node": "scissors_proxy_thumb_arm",
+      "visual_parent_path": "scissors_root/scissors_handle",
+      "visual_parent_from_proxy_mesh": {
+        "position_m": [
+          0,
+          0,
+          0
+        ],
+        "rotation_xyzw": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "mesh_units": "m",
+      "class": "passive_gross_solid",
+      "shape": "convex mesh",
+      "role": "proximal handle arm",
+      "active_for_cut": false
+    },
+    {
+      "proxy_node": "scissors_proxy_finger_arm",
+      "visual_parent_path": "scissors_root/scissors_handle",
+      "visual_parent_from_proxy_mesh": {
+        "position_m": [
+          0,
+          0,
+          0
+        ],
+        "rotation_xyzw": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "mesh_units": "m",
+      "class": "passive_gross_solid",
+      "shape": "convex mesh",
+      "role": "proximal handle arm",
+      "active_for_cut": false
+    },
+    {
+      "proxy_node": "scissors_proxy_thumb_ring_00",
+      "visual_parent_path": "scissors_root/scissors_handle",
+      "visual_parent_from_proxy_mesh": {
+        "position_m": [
+          0,
+          0,
+          0
+        ],
+        "rotation_xyzw": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "mesh_units": "m",
+      "class": "passive_gross_solid",
+      "shape": "convex mesh",
+      "role": "one passive ring chord; does not fill finger hole",
+      "active_for_cut": false
+    },
+    {
+      "proxy_node": "scissors_proxy_thumb_ring_01",
+      "visual_parent_path": "scissors_root/scissors_handle",
+      "visual_parent_from_proxy_mesh": {
+        "position_m": [
+          0,
+          0,
+          0
+        ],
+        "rotation_xyzw": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "mesh_units": "m",
+      "class": "passive_gross_solid",
+      "shape": "convex mesh",
+      "role": "one passive ring chord; does not fill finger hole",
+      "active_for_cut": false
+    },
+    {
+      "proxy_node": "scissors_proxy_thumb_ring_02",
+      "visual_parent_path": "scissors_root/scissors_handle",
+      "visual_parent_from_proxy_mesh": {
+        "position_m": [
+          0,
+          0,
+          0
+        ],
+        "rotation_xyzw": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "mesh_units": "m",
+      "class": "passive_gross_solid",
+      "shape": "convex mesh",
+      "role": "one passive ring chord; does not fill finger hole",
+      "active_for_cut": false
+    },
+    {
+      "proxy_node": "scissors_proxy_thumb_ring_03",
+      "visual_parent_path": "scissors_root/scissors_handle",
+      "visual_parent_from_proxy_mesh": {
+        "position_m": [
+          0,
+          0,
+          0
+        ],
+        "rotation_xyzw": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "mesh_units": "m",
+      "class": "passive_gross_solid",
+      "shape": "convex mesh",
+      "role": "one passive ring chord; does not fill finger hole",
+      "active_for_cut": false
+    },
+    {
+      "proxy_node": "scissors_proxy_thumb_ring_04",
+      "visual_parent_path": "scissors_root/scissors_handle",
+      "visual_parent_from_proxy_mesh": {
+        "position_m": [
+          0,
+          0,
+          0
+        ],
+        "rotation_xyzw": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "mesh_units": "m",
+      "class": "passive_gross_solid",
+      "shape": "convex mesh",
+      "role": "one passive ring chord; does not fill finger hole",
+      "active_for_cut": false
+    },
+    {
+      "proxy_node": "scissors_proxy_thumb_ring_05",
+      "visual_parent_path": "scissors_root/scissors_handle",
+      "visual_parent_from_proxy_mesh": {
+        "position_m": [
+          0,
+          0,
+          0
+        ],
+        "rotation_xyzw": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "mesh_units": "m",
+      "class": "passive_gross_solid",
+      "shape": "convex mesh",
+      "role": "one passive ring chord; does not fill finger hole",
+      "active_for_cut": false
+    },
+    {
+      "proxy_node": "scissors_proxy_thumb_ring_06",
+      "visual_parent_path": "scissors_root/scissors_handle",
+      "visual_parent_from_proxy_mesh": {
+        "position_m": [
+          0,
+          0,
+          0
+        ],
+        "rotation_xyzw": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "mesh_units": "m",
+      "class": "passive_gross_solid",
+      "shape": "convex mesh",
+      "role": "one passive ring chord; does not fill finger hole",
+      "active_for_cut": false
+    },
+    {
+      "proxy_node": "scissors_proxy_thumb_ring_07",
+      "visual_parent_path": "scissors_root/scissors_handle",
+      "visual_parent_from_proxy_mesh": {
+        "position_m": [
+          0,
+          0,
+          0
+        ],
+        "rotation_xyzw": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "mesh_units": "m",
+      "class": "passive_gross_solid",
+      "shape": "convex mesh",
+      "role": "one passive ring chord; does not fill finger hole",
+      "active_for_cut": false
+    },
+    {
+      "proxy_node": "scissors_proxy_thumb_ring_08",
+      "visual_parent_path": "scissors_root/scissors_handle",
+      "visual_parent_from_proxy_mesh": {
+        "position_m": [
+          0,
+          0,
+          0
+        ],
+        "rotation_xyzw": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "mesh_units": "m",
+      "class": "passive_gross_solid",
+      "shape": "convex mesh",
+      "role": "one passive ring chord; does not fill finger hole",
+      "active_for_cut": false
+    },
+    {
+      "proxy_node": "scissors_proxy_thumb_ring_09",
+      "visual_parent_path": "scissors_root/scissors_handle",
+      "visual_parent_from_proxy_mesh": {
+        "position_m": [
+          0,
+          0,
+          0
+        ],
+        "rotation_xyzw": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "mesh_units": "m",
+      "class": "passive_gross_solid",
+      "shape": "convex mesh",
+      "role": "one passive ring chord; does not fill finger hole",
+      "active_for_cut": false
+    },
+    {
+      "proxy_node": "scissors_proxy_thumb_ring_10",
+      "visual_parent_path": "scissors_root/scissors_handle",
+      "visual_parent_from_proxy_mesh": {
+        "position_m": [
+          0,
+          0,
+          0
+        ],
+        "rotation_xyzw": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "mesh_units": "m",
+      "class": "passive_gross_solid",
+      "shape": "convex mesh",
+      "role": "one passive ring chord; does not fill finger hole",
+      "active_for_cut": false
+    },
+    {
+      "proxy_node": "scissors_proxy_thumb_ring_11",
+      "visual_parent_path": "scissors_root/scissors_handle",
+      "visual_parent_from_proxy_mesh": {
+        "position_m": [
+          0,
+          0,
+          0
+        ],
+        "rotation_xyzw": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "mesh_units": "m",
+      "class": "passive_gross_solid",
+      "shape": "convex mesh",
+      "role": "one passive ring chord; does not fill finger hole",
+      "active_for_cut": false
+    },
+    {
+      "proxy_node": "scissors_proxy_finger_ring_00",
+      "visual_parent_path": "scissors_root/scissors_handle",
+      "visual_parent_from_proxy_mesh": {
+        "position_m": [
+          0,
+          0,
+          0
+        ],
+        "rotation_xyzw": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "mesh_units": "m",
+      "class": "passive_gross_solid",
+      "shape": "convex mesh",
+      "role": "one passive ring chord; does not fill finger hole",
+      "active_for_cut": false
+    },
+    {
+      "proxy_node": "scissors_proxy_finger_ring_01",
+      "visual_parent_path": "scissors_root/scissors_handle",
+      "visual_parent_from_proxy_mesh": {
+        "position_m": [
+          0,
+          0,
+          0
+        ],
+        "rotation_xyzw": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "mesh_units": "m",
+      "class": "passive_gross_solid",
+      "shape": "convex mesh",
+      "role": "one passive ring chord; does not fill finger hole",
+      "active_for_cut": false
+    },
+    {
+      "proxy_node": "scissors_proxy_finger_ring_02",
+      "visual_parent_path": "scissors_root/scissors_handle",
+      "visual_parent_from_proxy_mesh": {
+        "position_m": [
+          0,
+          0,
+          0
+        ],
+        "rotation_xyzw": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "mesh_units": "m",
+      "class": "passive_gross_solid",
+      "shape": "convex mesh",
+      "role": "one passive ring chord; does not fill finger hole",
+      "active_for_cut": false
+    },
+    {
+      "proxy_node": "scissors_proxy_finger_ring_03",
+      "visual_parent_path": "scissors_root/scissors_handle",
+      "visual_parent_from_proxy_mesh": {
+        "position_m": [
+          0,
+          0,
+          0
+        ],
+        "rotation_xyzw": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "mesh_units": "m",
+      "class": "passive_gross_solid",
+      "shape": "convex mesh",
+      "role": "one passive ring chord; does not fill finger hole",
+      "active_for_cut": false
+    },
+    {
+      "proxy_node": "scissors_proxy_finger_ring_04",
+      "visual_parent_path": "scissors_root/scissors_handle",
+      "visual_parent_from_proxy_mesh": {
+        "position_m": [
+          0,
+          0,
+          0
+        ],
+        "rotation_xyzw": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "mesh_units": "m",
+      "class": "passive_gross_solid",
+      "shape": "convex mesh",
+      "role": "one passive ring chord; does not fill finger hole",
+      "active_for_cut": false
+    },
+    {
+      "proxy_node": "scissors_proxy_finger_ring_05",
+      "visual_parent_path": "scissors_root/scissors_handle",
+      "visual_parent_from_proxy_mesh": {
+        "position_m": [
+          0,
+          0,
+          0
+        ],
+        "rotation_xyzw": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "mesh_units": "m",
+      "class": "passive_gross_solid",
+      "shape": "convex mesh",
+      "role": "one passive ring chord; does not fill finger hole",
+      "active_for_cut": false
+    },
+    {
+      "proxy_node": "scissors_proxy_finger_ring_06",
+      "visual_parent_path": "scissors_root/scissors_handle",
+      "visual_parent_from_proxy_mesh": {
+        "position_m": [
+          0,
+          0,
+          0
+        ],
+        "rotation_xyzw": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "mesh_units": "m",
+      "class": "passive_gross_solid",
+      "shape": "convex mesh",
+      "role": "one passive ring chord; does not fill finger hole",
+      "active_for_cut": false
+    },
+    {
+      "proxy_node": "scissors_proxy_finger_ring_07",
+      "visual_parent_path": "scissors_root/scissors_handle",
+      "visual_parent_from_proxy_mesh": {
+        "position_m": [
+          0,
+          0,
+          0
+        ],
+        "rotation_xyzw": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "mesh_units": "m",
+      "class": "passive_gross_solid",
+      "shape": "convex mesh",
+      "role": "one passive ring chord; does not fill finger hole",
+      "active_for_cut": false
+    },
+    {
+      "proxy_node": "scissors_proxy_finger_ring_08",
+      "visual_parent_path": "scissors_root/scissors_handle",
+      "visual_parent_from_proxy_mesh": {
+        "position_m": [
+          0,
+          0,
+          0
+        ],
+        "rotation_xyzw": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "mesh_units": "m",
+      "class": "passive_gross_solid",
+      "shape": "convex mesh",
+      "role": "one passive ring chord; does not fill finger hole",
+      "active_for_cut": false
+    },
+    {
+      "proxy_node": "scissors_proxy_finger_ring_09",
+      "visual_parent_path": "scissors_root/scissors_handle",
+      "visual_parent_from_proxy_mesh": {
+        "position_m": [
+          0,
+          0,
+          0
+        ],
+        "rotation_xyzw": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "mesh_units": "m",
+      "class": "passive_gross_solid",
+      "shape": "convex mesh",
+      "role": "one passive ring chord; does not fill finger hole",
+      "active_for_cut": false
+    },
+    {
+      "proxy_node": "scissors_proxy_finger_ring_10",
+      "visual_parent_path": "scissors_root/scissors_handle",
+      "visual_parent_from_proxy_mesh": {
+        "position_m": [
+          0,
+          0,
+          0
+        ],
+        "rotation_xyzw": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "mesh_units": "m",
+      "class": "passive_gross_solid",
+      "shape": "convex mesh",
+      "role": "one passive ring chord; does not fill finger hole",
+      "active_for_cut": false
+    },
+    {
+      "proxy_node": "scissors_proxy_finger_ring_11",
+      "visual_parent_path": "scissors_root/scissors_handle",
+      "visual_parent_from_proxy_mesh": {
+        "position_m": [
+          0,
+          0,
+          0
+        ],
+        "rotation_xyzw": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "mesh_units": "m",
+      "class": "passive_gross_solid",
+      "shape": "convex mesh",
+      "role": "one passive ring chord; does not fill finger hole",
+      "active_for_cut": false
+    },
+    {
+      "proxy_node": "scissors_proxy_blade_core_left_00",
+      "visual_parent_path": "scissors_root/scissors_jaw_left",
+      "visual_parent_from_proxy_mesh": {
+        "position_m": [
+          0,
+          0,
+          0
+        ],
+        "rotation_xyzw": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "mesh_units": "m",
+      "class": "passive_gross_solid",
+      "shape": "convex mesh",
+      "role": "inscribed passive collision core; NOT the cutting surface",
+      "active_for_cut": false
+    },
+    {
+      "proxy_node": "scissors_proxy_blade_core_left_01",
+      "visual_parent_path": "scissors_root/scissors_jaw_left",
+      "visual_parent_from_proxy_mesh": {
+        "position_m": [
+          0,
+          0,
+          0
+        ],
+        "rotation_xyzw": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "mesh_units": "m",
+      "class": "passive_gross_solid",
+      "shape": "convex mesh",
+      "role": "inscribed passive collision core; NOT the cutting surface",
+      "active_for_cut": false
+    },
+    {
+      "proxy_node": "scissors_proxy_blade_core_left_02",
+      "visual_parent_path": "scissors_root/scissors_jaw_left",
+      "visual_parent_from_proxy_mesh": {
+        "position_m": [
+          0,
+          0,
+          0
+        ],
+        "rotation_xyzw": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "mesh_units": "m",
+      "class": "passive_gross_solid",
+      "shape": "convex mesh",
+      "role": "inscribed passive collision core; NOT the cutting surface",
+      "active_for_cut": false
+    },
+    {
+      "proxy_node": "scissors_proxy_blade_core_left_03",
+      "visual_parent_path": "scissors_root/scissors_jaw_left",
+      "visual_parent_from_proxy_mesh": {
+        "position_m": [
+          0,
+          0,
+          0
+        ],
+        "rotation_xyzw": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "mesh_units": "m",
+      "class": "passive_gross_solid",
+      "shape": "convex mesh",
+      "role": "inscribed passive collision core; NOT the cutting surface",
+      "active_for_cut": false
+    },
+    {
+      "proxy_node": "scissors_proxy_blade_core_left_04",
+      "visual_parent_path": "scissors_root/scissors_jaw_left",
+      "visual_parent_from_proxy_mesh": {
+        "position_m": [
+          0,
+          0,
+          0
+        ],
+        "rotation_xyzw": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "mesh_units": "m",
+      "class": "passive_gross_solid",
+      "shape": "convex mesh",
+      "role": "inscribed passive collision core; NOT the cutting surface",
+      "active_for_cut": false
+    },
+    {
+      "proxy_node": "scissors_proxy_blade_core_right_00",
+      "visual_parent_path": "scissors_root/scissors_jaw_right",
+      "visual_parent_from_proxy_mesh": {
+        "position_m": [
+          0,
+          0,
+          0
+        ],
+        "rotation_xyzw": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "mesh_units": "m",
+      "class": "passive_gross_solid",
+      "shape": "convex mesh",
+      "role": "inscribed passive collision core; NOT the cutting surface",
+      "active_for_cut": false
+    },
+    {
+      "proxy_node": "scissors_proxy_blade_core_right_01",
+      "visual_parent_path": "scissors_root/scissors_jaw_right",
+      "visual_parent_from_proxy_mesh": {
+        "position_m": [
+          0,
+          0,
+          0
+        ],
+        "rotation_xyzw": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "mesh_units": "m",
+      "class": "passive_gross_solid",
+      "shape": "convex mesh",
+      "role": "inscribed passive collision core; NOT the cutting surface",
+      "active_for_cut": false
+    },
+    {
+      "proxy_node": "scissors_proxy_blade_core_right_02",
+      "visual_parent_path": "scissors_root/scissors_jaw_right",
+      "visual_parent_from_proxy_mesh": {
+        "position_m": [
+          0,
+          0,
+          0
+        ],
+        "rotation_xyzw": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "mesh_units": "m",
+      "class": "passive_gross_solid",
+      "shape": "convex mesh",
+      "role": "inscribed passive collision core; NOT the cutting surface",
+      "active_for_cut": false
+    },
+    {
+      "proxy_node": "scissors_proxy_blade_core_right_03",
+      "visual_parent_path": "scissors_root/scissors_jaw_right",
+      "visual_parent_from_proxy_mesh": {
+        "position_m": [
+          0,
+          0,
+          0
+        ],
+        "rotation_xyzw": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "mesh_units": "m",
+      "class": "passive_gross_solid",
+      "shape": "convex mesh",
+      "role": "inscribed passive collision core; NOT the cutting surface",
+      "active_for_cut": false
+    },
+    {
+      "proxy_node": "scissors_proxy_blade_core_right_04",
+      "visual_parent_path": "scissors_root/scissors_jaw_right",
+      "visual_parent_from_proxy_mesh": {
+        "position_m": [
+          0,
+          0,
+          0
+        ],
+        "rotation_xyzw": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "mesh_units": "m",
+      "class": "passive_gross_solid",
+      "shape": "convex mesh",
+      "role": "inscribed passive collision core; NOT the cutting surface",
+      "active_for_cut": false
+    }
+  ],
+  "labels": [
+    {
+      "region_id": "sc.active_edge.left.v1",
+      "proxy_node": "scissors_label_active_edge_left",
+      "class": "active_cutting_land",
+      "visual_parent_path": "scissors_root/scissors_jaw_left",
+      "visual_parent_from_proxy_mesh": {
+        "position_m": [
+          0,
+          0,
+          0
+        ],
+        "rotation_xyzw": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "solid_collider": false,
+      "query_only": true,
+      "active_for_cut": true,
+      "finite_boundary_rule": "clipped triangle polygons; no radius inflation, no extrapolation past either end or across opposite solid. Key by IDs, never by color.",
+      "triangles": 8
+    },
+    {
+      "region_id": "sc.passive_back.left.v1",
+      "proxy_node": "scissors_label_passive_back_left",
+      "class": "passive_noncutting_back",
+      "visual_parent_path": "scissors_root/scissors_jaw_left",
+      "visual_parent_from_proxy_mesh": {
+        "position_m": [
+          0,
+          0,
+          0
+        ],
+        "rotation_xyzw": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "solid_collider": false,
+      "query_only": true,
+      "active_for_cut": false,
+      "finite_boundary_rule": "clipped triangle polygons; no radius inflation, no extrapolation past either end or across opposite solid. Key by IDs, never by color.",
+      "triangles": 24
+    },
+    {
+      "region_id": "sc.active_edge.right.v1",
+      "proxy_node": "scissors_label_active_edge_right",
+      "class": "active_cutting_land",
+      "visual_parent_path": "scissors_root/scissors_jaw_right",
+      "visual_parent_from_proxy_mesh": {
+        "position_m": [
+          0,
+          0,
+          0
+        ],
+        "rotation_xyzw": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "solid_collider": false,
+      "query_only": true,
+      "active_for_cut": true,
+      "finite_boundary_rule": "clipped triangle polygons; no radius inflation, no extrapolation past either end or across opposite solid. Key by IDs, never by color.",
+      "triangles": 8
+    },
+    {
+      "region_id": "sc.passive_back.right.v1",
+      "proxy_node": "scissors_label_passive_back_right",
+      "class": "passive_noncutting_back",
+      "visual_parent_path": "scissors_root/scissors_jaw_right",
+      "visual_parent_from_proxy_mesh": {
+        "position_m": [
+          0,
+          0,
+          0
+        ],
+        "rotation_xyzw": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "solid_collider": false,
+      "query_only": true,
+      "active_for_cut": false,
+      "finite_boundary_rule": "clipped triangle polygons; no radius inflation, no extrapolation past either end or across opposite solid. Key by IDs, never by color.",
+      "triangles": 8
+    }
+  ],
+  "counts": {
+    "passive_convex_solids": 41,
+    "non_solid_labels": 4,
+    "active_labels": 2,
+    "passive_back_labels": 2
+  },
+  "coverage_limits": "Gross approximations: no finger-hole fill, hinge bore is not a collision interface, tip and edge contacts are NOT approximated by blade gross cores. Contact reference is exact finite mesh data, not a Unity action."
+}

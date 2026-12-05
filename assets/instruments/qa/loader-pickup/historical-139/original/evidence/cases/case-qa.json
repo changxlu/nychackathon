@@ -1,0 +1,2086 @@
+{
+  "schema": 1,
+  "case_inputs_sha256": "186fce48e38d6470539214accce90d39fbe435e0bdfa4d9584d4b7507b853b26",
+  "checks": {
+    "independent_trimesh_asset_counts": {
+      "assets/instruments/grasper/grasper_closed.glb": 9008,
+      "assets/case_001/liver.glb": 30000,
+      "assets/case_001/gallbladder.glb": 6000,
+      "assets/case_001/cystic_duct.glb": 600,
+      "assets/case_001/cystic_artery.glb": 600,
+      "assets/case_001/common_bile_duct.glb": 600,
+      "assets/case_001/stomach.glb": 1500,
+      "assets/case_001/colon.glb": 1500,
+      "assets/case_001/duodenum.glb": 800,
+      "assets/case_001/pancreas.glb": 798,
+      "assets/case_001/portal_vein_and_splenic_vein.glb": 800,
+      "assets/case_001/body.glb": 4032,
+      "assets/case_004/liver.glb": 30000,
+      "assets/case_004/gallbladder.glb": 6000,
+      "assets/case_004/stomach.glb": 1500,
+      "assets/case_004/colon.glb": 1500,
+      "assets/case_004/duodenum.glb": 800,
+      "assets/case_004/pancreas.glb": 800,
+      "assets/case_004/portal_vein_and_splenic_vein.glb": 796,
+      "assets/case_004/cystic_duct.glb": 600,
+      "assets/case_004/cystic_artery.glb": 600,
+      "assets/case_004/common_bile_duct.glb": 600,
+      "assets/case_004/body.glb": 5904,
+      "assets/environments/charite_or/environment.glb": 29722,
+      "assets/props/operating_table/operating_table.glb": 880
+    },
+    "shared_mesh_toy_nodes_2_triangles_each_3_total": 6,
+    "result": "PASS"
+  },
+  "sections": {
+    "case_001/cystic_duct": {
+      "watertight": true,
+      "consistent_winding": true,
+      "positive_volume": true,
+      "interior_planes_checked_against_continuous_bound": 288,
+      "greatest_interior_D_minus_bound_mm": -0.0007687097202930815,
+      "greatest_interior_R_minus_bound_mm": -0.0019115409183734222,
+      "max_difference_at_any_extremal_witness_mm": 8.881784197001252e-16,
+      "by_family": {
+        "authored_ring_centroid_polyline": {
+          "section_loop_diagnostics": [
+            {
+              "s": 0.25,
+              "center_gltf_m": [
+                -0.018764858445209573,
+                0.010853994377483302,
+                0.02497319330017027
+              ],
+              "normal_xyz": [
+                -0.8299486554183565,
+                0.4219209518062377,
+                0.3649218269659687
+              ],
+              "whole_plane_min_feret_mm": 3.8600371367304565,
+              "whole_plane_max_feret_mm": 3.9998639868729713,
+              "loops_sorted_nearest_first": [
+                {
+                  "closed_loop_points": 24,
+                  "min_feret_mm": 3.86003713673046,
+                  "max_feret_mm": 3.999863986872971,
+                  "contains_station_center": true,
+                  "nearest_filled_loop_distance_to_center_mm": 0.0
+                }
+              ]
+            },
+            {
+              "s": 0.5,
+              "center_gltf_m": [
+                -0.025536523566338197,
+                0.01418951402187022,
+                0.025223811083148938
+              ],
+              "normal_xyz": [
+                -0.8813364232804559,
+                0.42471670511839127,
+                -0.20703098655174906
+              ],
+              "whole_plane_min_feret_mm": 3.861582332507319,
+              "whole_plane_max_feret_mm": 3.999927068262234,
+              "loops_sorted_nearest_first": [
+                {
+                  "closed_loop_points": 24,
+                  "min_feret_mm": 3.861582332507319,
+                  "max_feret_mm": 3.999927068262234,
+                  "contains_station_center": true,
+                  "nearest_filled_loop_distance_to_center_mm": 0.0
+                }
+              ]
+            },
+            {
+              "s": 0.75,
+              "center_gltf_m": [
+                -0.031885641665090676,
+                0.01719037668040516,
+                0.022234146557608837
+              ],
+              "normal_xyz": [
+                -0.7803470081877227,
+                0.3632704608185427,
+                -0.5090119046831356
+              ],
+              "whole_plane_min_feret_mm": 3.863028723462221,
+              "whole_plane_max_feret_mm": 3.9999740235561805,
+              "loops_sorted_nearest_first": [
+                {
+                  "closed_loop_points": 24,
+                  "min_feret_mm": 3.863028723462221,
+                  "max_feret_mm": 3.9999740235561805,
+                  "contains_station_center": true,
+                  "nearest_filled_loop_distance_to_center_mm": 0.0
+                }
+              ]
+            },
+            {
+              "s": 0.2550996778506241,
+              "center_gltf_m": [
+                -0.018894574604928493,
+                0.01091993817438682,
+                0.025030228464553755
+              ],
+              "normal_xyz": [
+                -0.857282724305933,
+                0.4320150848098998,
+                0.28005231136930897
+              ],
+              "whole_plane_min_feret_mm": 3.8638298221635026,
+              "whole_plane_max_feret_mm": 4.003914278304149,
+              "loops_sorted_nearest_first": [
+                {
+                  "closed_loop_points": 26,
+                  "min_feret_mm": 3.8638298221635026,
+                  "max_feret_mm": 4.003914278304149,
+                  "contains_station_center": true,
+                  "nearest_filled_loop_distance_to_center_mm": 0.0
+                }
+              ]
+            },
+            {
+              "s": 0.2550996778506241,
+              "center_gltf_m": [
+                -0.018894574604928493,
+                0.01091993817438682,
+                0.025030228464553755
+              ],
+              "normal_xyz": [
+                -0.857282724305933,
+                0.4320150848098998,
+                0.28005231136930897
+              ],
+              "whole_plane_min_feret_mm": 3.8638298221635026,
+              "whole_plane_max_feret_mm": 4.003914278304149,
+              "loops_sorted_nearest_first": [
+                {
+                  "closed_loop_points": 26,
+                  "min_feret_mm": 3.8638298221635026,
+                  "max_feret_mm": 4.003914278304149,
+                  "contains_station_center": true,
+                  "nearest_filled_loop_distance_to_center_mm": 0.0
+                }
+              ]
+            }
+          ]
+        },
+        "runtime_fit_float64": {
+          "section_loop_diagnostics": [
+            {
+              "s": 0.25,
+              "center_gltf_m": [
+                -0.018583658765856267,
+                0.010763140655382844,
+                0.02492628659393814
+              ],
+              "normal_xyz": [
+                -0.8100828928220238,
+                0.41434979604162486,
+                0.41482520810259976
+              ],
+              "whole_plane_min_feret_mm": 3.864174771586714,
+              "whole_plane_max_feret_mm": 4.001817936478472,
+              "loops_sorted_nearest_first": [
+                {
+                  "closed_loop_points": 24,
+                  "min_feret_mm": 3.8641747715867156,
+                  "max_feret_mm": 4.001817936478473,
+                  "contains_station_center": true,
+                  "nearest_filled_loop_distance_to_center_mm": 0.0
+                }
+              ]
+            },
+            {
+              "s": 0.5,
+              "center_gltf_m": [
+                -0.02544986273331415,
+                0.014147152545554577,
+                0.025228448113002212
+              ],
+              "normal_xyz": [
+                -0.8667018421292666,
+                0.41477734438675423,
+                -0.2771058848765349
+              ],
+              "whole_plane_min_feret_mm": 3.8639368056865573,
+              "whole_plane_max_feret_mm": 4.007876973464914,
+              "loops_sorted_nearest_first": [
+                {
+                  "closed_loop_points": 24,
+                  "min_feret_mm": 3.863936805686558,
+                  "max_feret_mm": 4.00787697346491,
+                  "contains_station_center": true,
+                  "nearest_filled_loop_distance_to_center_mm": 0.0
+                }
+              ]
+            },
+            {
+              "s": 0.75,
+              "center_gltf_m": [
+                -0.03188430734537166,
+                0.017190182294802934,
+                0.02224623811679141
+              ],
+              "normal_xyz": [
+                -0.7702906529439668,
+                0.3575869173440839,
+                -0.5279999114881674
+              ],
+              "whole_plane_min_feret_mm": 3.863840066960564,
+              "whole_plane_max_feret_mm": 4.000134081534068,
+              "loops_sorted_nearest_first": [
+                {
+                  "closed_loop_points": 24,
+                  "min_feret_mm": 3.863840066960567,
+                  "max_feret_mm": 4.000134081534073,
+                  "contains_station_center": true,
+                  "nearest_filled_loop_distance_to_center_mm": 0.0
+                }
+              ]
+            },
+            {
+              "s": 0.020493672066144015,
+              "center_gltf_m": [
+                -0.013486067591063928,
+                0.008098482402846689,
+                0.02081492957999034
+              ],
+              "normal_xyz": [
+                -0.6845924872149507,
+                0.3609878055665108,
+                0.6332621342549406
+              ],
+              "whole_plane_min_feret_mm": 3.8640116761226033,
+              "whole_plane_max_feret_mm": 4.050793838110258,
+              "loops_sorted_nearest_first": [
+                {
+                  "closed_loop_points": 23,
+                  "min_feret_mm": 3.8640116761226033,
+                  "max_feret_mm": 4.050793838110257,
+                  "contains_station_center": true,
+                  "nearest_filled_loop_distance_to_center_mm": 0.0
+                }
+              ]
+            },
+            {
+              "s": 0.12504338820077807,
+              "center_gltf_m": [
+                -0.015694665760073025,
+                0.00926404796538956,
+                0.02287348339494167
+              ],
+              "normal_xyz": [
+                -0.6769841897983352,
+                0.3574836286106096,
+                0.6433489426730128
+              ],
+              "whole_plane_min_feret_mm": 3.8637838071184696,
+              "whole_plane_max_feret_mm": 4.004291081574702,
+              "loops_sorted_nearest_first": [
+                {
+                  "closed_loop_points": 26,
+                  "min_feret_mm": 3.8637838071184687,
+                  "max_feret_mm": 4.004291081574702,
+                  "contains_station_center": true,
+                  "nearest_filled_loop_distance_to_center_mm": 0.0
+                }
+              ]
+            }
+          ]
+        },
+        "runtime_fit_float32_replay": {
+          "section_loop_diagnostics": [
+            {
+              "s": 0.25,
+              "center_gltf_m": [
+                -0.01858365323847294,
+                0.010763134603593025,
+                0.02492629092655135
+              ],
+              "normal_xyz": [
+                -0.8100816496353368,
+                0.4143467237780417,
+                0.4148307045271538
+              ],
+              "whole_plane_min_feret_mm": 3.86417482225895,
+              "whole_plane_max_feret_mm": 4.001819279807487,
+              "loops_sorted_nearest_first": [
+                {
+                  "closed_loop_points": 24,
+                  "min_feret_mm": 3.86417482225895,
+                  "max_feret_mm": 4.001819279807486,
+                  "contains_station_center": true,
+                  "nearest_filled_loop_distance_to_center_mm": 0.0
+                }
+              ]
+            },
+            {
+              "s": 0.5,
+              "center_gltf_m": [
+                -0.025449858543184198,
+                0.014147149204188544,
+                0.025228450777880024
+              ],
+              "normal_xyz": [
+                -0.8666996036647185,
+                0.4147797375445547,
+                -0.2771093039396008
+              ],
+              "whole_plane_min_feret_mm": 3.863936893584735,
+              "whole_plane_max_feret_mm": 4.00787810400314,
+              "loops_sorted_nearest_first": [
+                {
+                  "closed_loop_points": 24,
+                  "min_feret_mm": 3.863936893584735,
+                  "max_feret_mm": 4.00787810400314,
+                  "contains_station_center": true,
+                  "nearest_filled_loop_distance_to_center_mm": 0.0
+                }
+              ]
+            },
+            {
+              "s": 0.75,
+              "center_gltf_m": [
+                -0.031884301323925564,
+                0.01719017226572023,
+                0.02224622881514485
+              ],
+              "normal_xyz": [
+                -0.7702941209124046,
+                0.3575913992001788,
+                -0.527991816703483
+              ],
+              "whole_plane_min_feret_mm": 3.8638400765442977,
+              "whole_plane_max_feret_mm": 4.000133284599683,
+              "loops_sorted_nearest_first": [
+                {
+                  "closed_loop_points": 24,
+                  "min_feret_mm": 3.863840076544295,
+                  "max_feret_mm": 4.000133284599683,
+                  "contains_station_center": true,
+                  "nearest_filled_loop_distance_to_center_mm": 0.0
+                }
+              ]
+            },
+            {
+              "s": 0.020494262512963993,
+              "center_gltf_m": [
+                -0.013486071395970668,
+                0.008098480198656709,
+                0.020814944473128517
+              ],
+              "normal_xyz": [
+                -0.6845950387369597,
+                0.36099001587830754,
+                0.6332581159155561
+              ],
+              "whole_plane_min_feret_mm": 3.8640117374232146,
+              "whole_plane_max_feret_mm": 4.050797238505476,
+              "loops_sorted_nearest_first": [
+                {
+                  "closed_loop_points": 23,
+                  "min_feret_mm": 3.8640117374232137,
+                  "max_feret_mm": 4.050797238505476,
+                  "contains_station_center": true,
+                  "nearest_filled_loop_distance_to_center_mm": 0.0
+                }
+              ]
+            },
+            {
+              "s": 0.12504336418124617,
+              "center_gltf_m": [
+                -0.015694653511047364,
+                0.009264050483703613,
+                0.022873483657836913
+              ],
+              "normal_xyz": [
+                -0.6769801184823744,
+                0.3574860415118699,
+                0.6433518860652886
+              ],
+              "whole_plane_min_feret_mm": 3.8637837305508453,
+              "whole_plane_max_feret_mm": 4.004290867835661,
+              "loops_sorted_nearest_first": [
+                {
+                  "closed_loop_points": 26,
+                  "min_feret_mm": 3.8637837305508453,
+                  "max_feret_mm": 4.004290867835661,
+                  "contains_station_center": true,
+                  "nearest_filled_loop_distance_to_center_mm": 0.0
+                }
+              ]
+            }
+          ]
+        },
+        "runtime_pinned_CSharp_method": {
+          "section_loop_diagnostics": [
+            {
+              "s": 0.25,
+              "center_gltf_m": [
+                -0.01858365162275167,
+                0.010763136814861995,
+                0.024926285218915177
+              ],
+              "normal_xyz": [
+                -0.8100780363871595,
+                0.4143508663853795,
+                0.41483362265950613
+              ],
+              "whole_plane_min_feret_mm": 3.864174749686724,
+              "whole_plane_max_feret_mm": 4.001819791418994,
+              "loops_sorted_nearest_first": [
+                {
+                  "closed_loop_points": 24,
+                  "min_feret_mm": 3.8641747496867245,
+                  "max_feret_mm": 4.001819791418994,
+                  "contains_station_center": true,
+                  "nearest_filled_loop_distance_to_center_mm": 0.0
+                }
+              ]
+            },
+            {
+              "s": 0.5,
+              "center_gltf_m": [
+                -0.025449855492692835,
+                0.014147146015974447,
+                0.025228452366579654
+              ],
+              "normal_xyz": [
+                -0.8667003930282,
+                0.41477852999749154,
+                -0.2771086425535726
+              ],
+              "whole_plane_min_feret_mm": 3.863936860719554,
+              "whole_plane_max_feret_mm": 4.007877851460304,
+              "loops_sorted_nearest_first": [
+                {
+                  "closed_loop_points": 24,
+                  "min_feret_mm": 3.863936860719555,
+                  "max_feret_mm": 4.007877851460306,
+                  "contains_station_center": true,
+                  "nearest_filled_loop_distance_to_center_mm": 0.0
+                }
+              ]
+            },
+            {
+              "s": 0.75,
+              "center_gltf_m": [
+                -0.03188429197695757,
+                0.017190173158884946,
+                0.022246227027289376
+              ],
+              "normal_xyz": [
+                -0.7702970067014168,
+                0.35759096062953377,
+                -0.5279879035952287
+              ],
+              "whole_plane_min_feret_mm": 3.863840059170765,
+              "whole_plane_max_feret_mm": 4.000132865879803,
+              "loops_sorted_nearest_first": [
+                {
+                  "closed_loop_points": 24,
+                  "min_feret_mm": 3.863840059170765,
+                  "max_feret_mm": 4.000132865879803,
+                  "contains_station_center": true,
+                  "nearest_filled_loop_distance_to_center_mm": 0.0
+                }
+              ]
+            },
+            {
+              "s": 0.02049433683881905,
+              "center_gltf_m": [
+                -0.01348607159359255,
+                0.00809847782394574,
+                0.0208149452633346
+              ],
+              "normal_xyz": [
+                -0.6845944544251823,
+                0.36099080623394514,
+                0.6332582970517271
+              ],
+              "whole_plane_min_feret_mm": 3.864011778560071,
+              "whole_plane_max_feret_mm": 4.050797178188059,
+              "loops_sorted_nearest_first": [
+                {
+                  "closed_loop_points": 23,
+                  "min_feret_mm": 3.864011778560071,
+                  "max_feret_mm": 4.050797178188059,
+                  "contains_station_center": true,
+                  "nearest_filled_loop_distance_to_center_mm": 0.0
+                }
+              ]
+            },
+            {
+              "s": 0.12504337450202332,
+              "center_gltf_m": [
+                -0.015694651752710342,
+                0.009264045394957066,
+                0.02287348359823227
+              ],
+              "normal_xyz": [
+                -0.6769818043051464,
+                0.3574837583667916,
+                0.6433513807739143
+              ],
+              "whole_plane_min_feret_mm": 3.863783781768882,
+              "whole_plane_max_feret_mm": 4.00429061409061,
+              "loops_sorted_nearest_first": [
+                {
+                  "closed_loop_points": 26,
+                  "min_feret_mm": 3.863783781768882,
+                  "max_feret_mm": 4.004290614090611,
+                  "contains_station_center": true,
+                  "nearest_filled_loop_distance_to_center_mm": 0.0
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "case_001/cystic_artery": {
+      "watertight": true,
+      "consistent_winding": true,
+      "positive_volume": true,
+      "interior_planes_checked_against_continuous_bound": 288,
+      "greatest_interior_D_minus_bound_mm": -0.0008709211951445361,
+      "greatest_interior_R_minus_bound_mm": -0.0013041968090081735,
+      "max_difference_at_any_extremal_witness_mm": 6.661338147750939e-16,
+      "by_family": {
+        "authored_ring_centroid_polyline": {
+          "section_loop_diagnostics": [
+            {
+              "s": 0.25,
+              "center_gltf_m": [
+                -0.006607815911591085,
+                0.01404422156091956,
+                0.019849713653294136
+              ],
+              "normal_xyz": [
+                -0.3147185798903101,
+                0.9160068761762397,
+                0.24876418204732217
+              ],
+              "whole_plane_min_feret_mm": 2.4140749146265623,
+              "whole_plane_max_feret_mm": 2.499987984412263,
+              "loops_sorted_nearest_first": [
+                {
+                  "closed_loop_points": 24,
+                  "min_feret_mm": 2.4140749146265623,
+                  "max_feret_mm": 2.499987984412263,
+                  "contains_station_center": true,
+                  "nearest_filled_loop_distance_to_center_mm": 0.0
+                }
+              ]
+            },
+            {
+              "s": 0.5,
+              "center_gltf_m": [
+                -0.009026499841341601,
+                0.01830704488094584,
+                0.020836847268913345
+              ],
+              "normal_xyz": [
+                -0.628164441425708,
+                0.7649334131147237,
+                0.14243001098429883
+              ],
+              "whole_plane_min_feret_mm": 2.4140011879403818,
+              "whole_plane_max_feret_mm": 2.4999874850726727,
+              "loops_sorted_nearest_first": [
+                {
+                  "closed_loop_points": 24,
+                  "min_feret_mm": 2.4140011879403818,
+                  "max_feret_mm": 2.499987485072672,
+                  "contains_station_center": true,
+                  "nearest_filled_loop_distance_to_center_mm": 0.0
+                }
+              ]
+            },
+            {
+              "s": 0.75,
+              "center_gltf_m": [
+                -0.012694997047402061,
+                0.021677074660028516,
+                0.021303286081315195
+              ],
+              "normal_xyz": [
+                -0.821796264221069,
+                0.5682083125169166,
+                0.04231091701881362
+              ],
+              "whole_plane_min_feret_mm": 2.4142233914972957,
+              "whole_plane_max_feret_mm": 2.499990484214613,
+              "loops_sorted_nearest_first": [
+                {
+                  "closed_loop_points": 24,
+                  "min_feret_mm": 2.4142233914972957,
+                  "max_feret_mm": 2.499990484214613,
+                  "contains_station_center": true,
+                  "nearest_filled_loop_distance_to_center_mm": 0.0
+                }
+              ]
+            },
+            {
+              "s": 0.4097771961581141,
+              "center_gltf_m": [
+                -0.007985481681923073,
+                0.016854447312653065,
+                0.020539230201393366
+              ],
+              "normal_xyz": [
+                -0.5444654093931321,
+                0.8201577150438699,
+                0.17578037554968243
+              ],
+              "whole_plane_min_feret_mm": 2.4148708638950405,
+              "whole_plane_max_feret_mm": 2.5008696577927445,
+              "loops_sorted_nearest_first": [
+                {
+                  "closed_loop_points": 26,
+                  "min_feret_mm": 2.414870863895039,
+                  "max_feret_mm": 2.5008696577927454,
+                  "contains_station_center": true,
+                  "nearest_filled_loop_distance_to_center_mm": 0.0
+                }
+              ]
+            },
+            {
+              "s": 0.4097771961581141,
+              "center_gltf_m": [
+                -0.007985481681923073,
+                0.016854447312653065,
+                0.020539230201393366
+              ],
+              "normal_xyz": [
+                -0.5444654093931321,
+                0.8201577150438699,
+                0.17578037554968243
+              ],
+              "whole_plane_min_feret_mm": 2.4148708638950405,
+              "whole_plane_max_feret_mm": 2.5008696577927445,
+              "loops_sorted_nearest_first": [
+                {
+                  "closed_loop_points": 26,
+                  "min_feret_mm": 2.414870863895039,
+                  "max_feret_mm": 2.5008696577927454,
+                  "contains_station_center": true,
+                  "nearest_filled_loop_distance_to_center_mm": 0.0
+                }
+              ]
+            }
+          ]
+        },
+        "runtime_fit_float64": {
+          "section_loop_diagnostics": [
+            {
+              "s": 0.25,
+              "center_gltf_m": [
+                -0.006615179505513037,
+                0.013994356301486844,
+                0.019831840892400834
+              ],
+              "normal_xyz": [
+                -0.35948590722557944,
+                0.9027198325178958,
+                0.23636155881416981
+              ],
+              "whole_plane_min_feret_mm": 2.414855498163358,
+              "whole_plane_max_feret_mm": 2.5021066608481246,
+              "loops_sorted_nearest_first": [
+                {
+                  "closed_loop_points": 24,
+                  "min_feret_mm": 2.414855498163358,
+                  "max_feret_mm": 2.5021066608481255,
+                  "contains_station_center": true,
+                  "nearest_filled_loop_distance_to_center_mm": 0.0
+                }
+              ]
+            },
+            {
+              "s": 0.5,
+              "center_gltf_m": [
+                -0.009039685304131052,
+                0.01829401496164275,
+                0.02083015224840271
+              ],
+              "normal_xyz": [
+                -0.6440782982423757,
+                0.7528504897174627,
+                0.1355702248481654
+              ],
+              "whole_plane_min_feret_mm": 2.4145328466180747,
+              "whole_plane_max_feret_mm": 2.49999564173483,
+              "loops_sorted_nearest_first": [
+                {
+                  "closed_loop_points": 24,
+                  "min_feret_mm": 2.4145328466180755,
+                  "max_feret_mm": 2.49999564173483,
+                  "contains_station_center": true,
+                  "nearest_filled_loop_distance_to_center_mm": 0.0
+                }
+              ]
+            },
+            {
+              "s": 0.75,
+              "center_gltf_m": [
+                -0.012734833403315642,
+                0.021691785845521346,
+                0.021301250437881614
+              ],
+              "normal_xyz": [
+                -0.8252731288540363,
+                0.5632781662949868,
+                0.04052123106257215
+              ],
+              "whole_plane_min_feret_mm": 2.414272545824618,
+              "whole_plane_max_feret_mm": 2.4999924389330643,
+              "loops_sorted_nearest_first": [
+                {
+                  "closed_loop_points": 24,
+                  "min_feret_mm": 2.4142725458246175,
+                  "max_feret_mm": 2.4999924389330643,
+                  "contains_station_center": true,
+                  "nearest_filled_loop_distance_to_center_mm": 0.0
+                }
+              ]
+            },
+            {
+              "s": 0.9583268465870644,
+              "center_gltf_m": [
+                -0.016403146304387033,
+                0.0237584980938485,
+                0.021333715547630867
+              ],
+              "normal_xyz": [
+                -0.878627923440764,
+                0.47749659990989884,
+                0.0031574079015767834
+              ],
+              "whole_plane_min_feret_mm": 2.415019918722219,
+              "whole_plane_max_feret_mm": 2.5090528483254606,
+              "loops_sorted_nearest_first": [
+                {
+                  "closed_loop_points": 24,
+                  "min_feret_mm": 2.415019918722219,
+                  "max_feret_mm": 2.5090528483254606,
+                  "contains_station_center": true,
+                  "nearest_filled_loop_distance_to_center_mm": 0.0
+                }
+              ]
+            },
+            {
+              "s": 0.9024462138664637,
+              "center_gltf_m": [
+                -0.015405261537247526,
+                0.02322650832779563,
+                0.02133397880001552
+              ],
+              "normal_xyz": [
+                -0.8931949276795021,
+                0.4495547101913125,
+                -0.010167778145400607
+              ],
+              "whole_plane_min_feret_mm": 2.4148190911074865,
+              "whole_plane_max_feret_mm": 2.500142256386967,
+              "loops_sorted_nearest_first": [
+                {
+                  "closed_loop_points": 23,
+                  "min_feret_mm": 2.4148190911074865,
+                  "max_feret_mm": 2.500142256386966,
+                  "contains_station_center": true,
+                  "nearest_filled_loop_distance_to_center_mm": 0.0
+                }
+              ]
+            }
+          ]
+        },
+        "runtime_fit_float32_replay": {
+          "section_loop_diagnostics": [
+            {
+              "s": 0.25,
+              "center_gltf_m": [
+                -0.00661518039089115,
+                0.013994359483139367,
+                0.01983183579691027
+              ],
+              "normal_xyz": [
+                -0.35948356417215366,
+                0.9027207867182409,
+                0.23636147807306798
+              ],
+              "whole_plane_min_feret_mm": 2.4148555050596814,
+              "whole_plane_max_feret_mm": 2.502106383976969,
+              "loops_sorted_nearest_first": [
+                {
+                  "closed_loop_points": 24,
+                  "min_feret_mm": 2.4148555050596814,
+                  "max_feret_mm": 2.502106383976969,
+                  "contains_station_center": true,
+                  "nearest_filled_loop_distance_to_center_mm": 0.0
+                }
+              ]
+            },
+            {
+              "s": 0.5,
+              "center_gltf_m": [
+                -0.009039686950212341,
+                0.018294017482839955,
+                0.020830145837625106
+              ],
+              "normal_xyz": [
+                -0.6440816659644235,
+                0.752846050172536,
+                0.13557887854715445
+              ],
+              "whole_plane_min_feret_mm": 2.4145330316525326,
+              "whole_plane_max_feret_mm": 2.49999570726052,
+              "loops_sorted_nearest_first": [
+                {
+                  "closed_loop_points": 24,
+                  "min_feret_mm": 2.4145330316525326,
+                  "max_feret_mm": 2.49999570726052,
+                  "contains_station_center": true,
+                  "nearest_filled_loop_distance_to_center_mm": 0.0
+                }
+              ]
+            },
+            {
+              "s": 0.75,
+              "center_gltf_m": [
+                -0.01273483577794064,
+                0.021691785659226814,
+                0.02130124406666445
+              ],
+              "normal_xyz": [
+                -0.8252736001086205,
+                0.5632767396863544,
+                0.04053146298948078
+              ],
+              "whole_plane_min_feret_mm": 2.4142725334620403,
+              "whole_plane_max_feret_mm": 2.499992468331841,
+              "loops_sorted_nearest_first": [
+                {
+                  "closed_loop_points": 24,
+                  "min_feret_mm": 2.414272533462043,
+                  "max_feret_mm": 2.499992468331841,
+                  "contains_station_center": true,
+                  "nearest_filled_loop_distance_to_center_mm": 0.0
+                }
+              ]
+            },
+            {
+              "s": 0.958326913464481,
+              "center_gltf_m": [
+                -0.016403148651123047,
+                0.023758499145507813,
+                0.021333717346191407
+              ],
+              "normal_xyz": [
+                -0.8786295922461219,
+                0.47749351218295816,
+                0.003159976676581236
+              ],
+              "whole_plane_min_feret_mm": 2.4150200235003485,
+              "whole_plane_max_feret_mm": 2.509052432917887,
+              "loops_sorted_nearest_first": [
+                {
+                  "closed_loop_points": 24,
+                  "min_feret_mm": 2.4150200235003485,
+                  "max_feret_mm": 2.509052432917887,
+                  "contains_station_center": true,
+                  "nearest_filled_loop_distance_to_center_mm": 0.0
+                }
+              ]
+            },
+            {
+              "s": 0.9024465615380317,
+              "center_gltf_m": [
+                -0.015405268551935514,
+                0.023226512965376863,
+                0.021333977912176998
+              ],
+              "normal_xyz": [
+                -0.8931920701925042,
+                0.449560423204072,
+                -0.01016620055893082
+              ],
+              "whole_plane_min_feret_mm": 2.4148190900261497,
+              "whole_plane_max_feret_mm": 2.5001419048170783,
+              "loops_sorted_nearest_first": [
+                {
+                  "closed_loop_points": 23,
+                  "min_feret_mm": 2.4148190900261497,
+                  "max_feret_mm": 2.500141904817079,
+                  "contains_station_center": true,
+                  "nearest_filled_loop_distance_to_center_mm": 0.0
+                }
+              ]
+            }
+          ]
+        },
+        "runtime_pinned_CSharp_method": {
+          "section_loop_diagnostics": [
+            {
+              "s": 0.25,
+              "center_gltf_m": [
+                -0.006615179816644563,
+                0.013994358819887875,
+                0.01983183928015484
+              ],
+              "normal_xyz": [
+                -0.35948578236869516,
+                0.9027195394193611,
+                0.23636286811862753
+              ],
+              "whole_plane_min_feret_mm": 2.4148554759994214,
+              "whole_plane_max_feret_mm": 2.502106597868152,
+              "loops_sorted_nearest_first": [
+                {
+                  "closed_loop_points": 24,
+                  "min_feret_mm": 2.4148554759994214,
+                  "max_feret_mm": 2.502106597868152,
+                  "contains_station_center": true,
+                  "nearest_filled_loop_distance_to_center_mm": 0.0
+                }
+              ]
+            },
+            {
+              "s": 0.5,
+              "center_gltf_m": [
+                -0.009039686879929915,
+                0.018294018195130657,
+                0.020830146842029346
+              ],
+              "normal_xyz": [
+                -0.6440781877180548,
+                0.7528488964821035,
+                0.13557959718005208
+              ],
+              "whole_plane_min_feret_mm": 2.4145328011148557,
+              "whole_plane_max_feret_mm": 2.4999956987326355,
+              "loops_sorted_nearest_first": [
+                {
+                  "closed_loop_points": 24,
+                  "min_feret_mm": 2.4145328011148557,
+                  "max_feret_mm": 2.4999956987326364,
+                  "contains_station_center": true,
+                  "nearest_filled_loop_distance_to_center_mm": 0.0
+                }
+              ]
+            },
+            {
+              "s": 0.75,
+              "center_gltf_m": [
+                -0.012734837486169492,
+                0.021691786909801874,
+                0.021301237280816336
+              ],
+              "normal_xyz": [
+                -0.8252756590271396,
+                0.5632730967151922,
+                0.04054016692366075
+              ],
+              "whole_plane_min_feret_mm": 2.4142725667840943,
+              "whole_plane_max_feret_mm": 2.4999924976793952,
+              "loops_sorted_nearest_first": [
+                {
+                  "closed_loop_points": 24,
+                  "min_feret_mm": 2.414272566784095,
+                  "max_feret_mm": 2.4999924976793952,
+                  "contains_station_center": true,
+                  "nearest_filled_loop_distance_to_center_mm": 0.0
+                }
+              ]
+            },
+            {
+              "s": 0.9583268437464498,
+              "center_gltf_m": [
+                -0.01640314981341362,
+                0.023758500814437866,
+                0.021333716809749603
+              ],
+              "normal_xyz": [
+                -0.8786310860091995,
+                0.4774907712298296,
+                0.003158811269649272
+              ],
+              "whole_plane_min_feret_mm": 2.415020009167911,
+              "whole_plane_max_feret_mm": 2.509051714741768,
+              "loops_sorted_nearest_first": [
+                {
+                  "closed_loop_points": 24,
+                  "min_feret_mm": 2.415020009167911,
+                  "max_feret_mm": 2.509051714741768,
+                  "contains_station_center": true,
+                  "nearest_filled_loop_distance_to_center_mm": 0.0
+                }
+              ]
+            },
+            {
+              "s": 0.902446143074439,
+              "center_gltf_m": [
+                -0.015405261668590032,
+                0.023226514312477468,
+                0.021333979762241276
+              ],
+              "normal_xyz": [
+                -0.8931931082684198,
+                0.44955825644354347,
+                -0.01017081143469913
+              ],
+              "whole_plane_min_feret_mm": 2.4148191217901687,
+              "whole_plane_max_feret_mm": 2.500142139750438,
+              "loops_sorted_nearest_first": [
+                {
+                  "closed_loop_points": 23,
+                  "min_feret_mm": 2.4148191217901687,
+                  "max_feret_mm": 2.5001421397504373,
+                  "contains_station_center": true,
+                  "nearest_filled_loop_distance_to_center_mm": 0.0
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "case_004/cystic_duct": {
+      "watertight": true,
+      "consistent_winding": true,
+      "positive_volume": true,
+      "interior_planes_checked_against_continuous_bound": 288,
+      "greatest_interior_D_minus_bound_mm": -0.011190278589319202,
+      "greatest_interior_R_minus_bound_mm": -0.016689432333476528,
+      "max_difference_at_any_extremal_witness_mm": 8.881784197001252e-16,
+      "by_family": {
+        "authored_ring_centroid_polyline": {
+          "section_loop_diagnostics": [
+            {
+              "s": 0.25,
+              "center_gltf_m": [
+                -0.0030010295892306874,
+                0.039199496248676226,
+                0.01406671583021706
+              ],
+              "normal_xyz": [
+                -0.601375985008795,
+                0.7815919487652186,
+                0.16571345835534795
+              ],
+              "whole_plane_min_feret_mm": 3.8560235129710407,
+              "whole_plane_max_feret_mm": 3.9998615418228627,
+              "loops_sorted_nearest_first": [
+                {
+                  "closed_loop_points": 24,
+                  "min_feret_mm": 3.856023512971041,
+                  "max_feret_mm": 3.9998615418228614,
+                  "contains_station_center": true,
+                  "nearest_filled_loop_distance_to_center_mm": 0.0
+                }
+              ]
+            },
+            {
+              "s": 0.5,
+              "center_gltf_m": [
+                -0.008540380926206416,
+                0.04152841524015039,
+                0.013685976533499856
+              ],
+              "normal_xyz": [
+                -0.9664449065193349,
+                -0.06116575346426914,
+                -0.24948545702301436
+              ],
+              "whole_plane_min_feret_mm": 3.859637693609216,
+              "whole_plane_max_feret_mm": 3.999916906711793,
+              "loops_sorted_nearest_first": [
+                {
+                  "closed_loop_points": 24,
+                  "min_feret_mm": 3.859637693609216,
+                  "max_feret_mm": 3.999916906711795,
+                  "contains_station_center": true,
+                  "nearest_filled_loop_distance_to_center_mm": 0.0
+                }
+              ]
+            },
+            {
+              "s": 0.75,
+              "center_gltf_m": [
+                -0.014343191414386924,
+                0.03994999050978924,
+                0.011713728055696012
+              ],
+              "normal_xyz": [
+                -0.8695555212540301,
+                -0.3559494645256442,
+                -0.34230567357340025
+              ],
+              "whole_plane_min_feret_mm": 3.863691099440131,
+              "whole_plane_max_feret_mm": 4.000138981388892,
+              "loops_sorted_nearest_first": [
+                {
+                  "closed_loop_points": 26,
+                  "min_feret_mm": 3.8636910994401292,
+                  "max_feret_mm": 4.000138981388893,
+                  "contains_station_center": true,
+                  "nearest_filled_loop_distance_to_center_mm": 0.0
+                }
+              ]
+            },
+            {
+              "s": 0.32833959075364066,
+              "center_gltf_m": [
+                -0.004413570684846491,
+                0.04057327006012201,
+                0.014275016263127327
+              ],
+              "normal_xyz": [
+                -0.8673652472518877,
+                0.49761471398255747,
+                -0.007558061109118392
+              ],
+              "whole_plane_min_feret_mm": 3.864276618934266,
+              "whole_plane_max_feret_mm": 4.0111892938933265,
+              "loops_sorted_nearest_first": [
+                {
+                  "closed_loop_points": 26,
+                  "min_feret_mm": 3.864276618934266,
+                  "max_feret_mm": 4.0111892938933265,
+                  "contains_station_center": true,
+                  "nearest_filled_loop_distance_to_center_mm": 0.0
+                }
+              ]
+            },
+            {
+              "s": 0.32833959075364066,
+              "center_gltf_m": [
+                -0.004413570684846491,
+                0.04057327006012201,
+                0.014275016263127327
+              ],
+              "normal_xyz": [
+                -0.8673652472518877,
+                0.49761471398255747,
+                -0.007558061109118392
+              ],
+              "whole_plane_min_feret_mm": 3.864276618934266,
+              "whole_plane_max_feret_mm": 4.0111892938933265,
+              "loops_sorted_nearest_first": [
+                {
+                  "closed_loop_points": 26,
+                  "min_feret_mm": 3.864276618934266,
+                  "max_feret_mm": 4.0111892938933265,
+                  "contains_station_center": true,
+                  "nearest_filled_loop_distance_to_center_mm": 0.0
+                }
+              ]
+            }
+          ]
+        },
+        "runtime_fit_float64": {
+          "section_loop_diagnostics": [
+            {
+              "s": 0.25,
+              "center_gltf_m": [
+                -0.0031840809185316983,
+                0.03918827213014038,
+                0.014020209489855247
+              ],
+              "normal_xyz": [
+                -0.4536494106261259,
+                0.859030052195056,
+                0.23721210269361906
+              ],
+              "whole_plane_min_feret_mm": 3.865363329129032,
+              "whole_plane_max_feret_mm": 4.066409440451692,
+              "loops_sorted_nearest_first": [
+                {
+                  "closed_loop_points": 26,
+                  "min_feret_mm": 3.865363329129032,
+                  "max_feret_mm": 4.0664094404516895,
+                  "contains_station_center": true,
+                  "nearest_filled_loop_distance_to_center_mm": 0.0
+                }
+              ]
+            },
+            {
+              "s": 0.5,
+              "center_gltf_m": [
+                -0.009037120003242853,
+                0.04147905709719583,
+                0.0135505197623351
+              ],
+              "normal_xyz": [
+                -0.970456145704391,
+                -0.029294930913549583,
+                -0.23949253910581034
+              ],
+              "whole_plane_min_feret_mm": 3.864071985907499,
+              "whole_plane_max_feret_mm": 4.011821193824593,
+              "loops_sorted_nearest_first": [
+                {
+                  "closed_loop_points": 26,
+                  "min_feret_mm": 3.8640719859074997,
+                  "max_feret_mm": 4.011821193824593,
+                  "contains_station_center": true,
+                  "nearest_filled_loop_distance_to_center_mm": 0.0
+                }
+              ]
+            },
+            {
+              "s": 0.75,
+              "center_gltf_m": [
+                -0.015127917623277323,
+                0.03972315643151225,
+                0.01144576950452002
+              ],
+              "normal_xyz": [
+                -0.9258600688917319,
+                -0.22786417721772362,
+                -0.3014316665061704
+              ],
+              "whole_plane_min_feret_mm": 3.8649854492213414,
+              "whole_plane_max_feret_mm": 4.069474524072447,
+              "loops_sorted_nearest_first": [
+                {
+                  "closed_loop_points": 24,
+                  "min_feret_mm": 3.864985449221341,
+                  "max_feret_mm": 4.069474524072447,
+                  "contains_station_center": true,
+                  "nearest_filled_loop_distance_to_center_mm": 0.0
+                }
+              ]
+            },
+            {
+              "s": 0.9180207094354931,
+              "center_gltf_m": [
+                -0.018253852448096658,
+                0.037426137074925904,
+                0.00976644473266555
+              ],
+              "normal_xyz": [
+                -0.9396740658658909,
+                0.3420707142393294,
+                -0.0005257364935489333
+              ],
+              "whole_plane_min_feret_mm": 3.9229535965316007,
+              "whole_plane_max_feret_mm": 5.802945075098757,
+              "loops_sorted_nearest_first": [
+                {
+                  "closed_loop_points": 27,
+                  "min_feret_mm": 3.9229535965316007,
+                  "max_feret_mm": 5.802945075098757,
+                  "contains_station_center": true,
+                  "nearest_filled_loop_distance_to_center_mm": 0.0
+                }
+              ]
+            },
+            {
+              "s": 0.9180207094354931,
+              "center_gltf_m": [
+                -0.018253852448096658,
+                0.037426137074925904,
+                0.00976644473266555
+              ],
+              "normal_xyz": [
+                -0.9396740658658909,
+                0.3420707142393294,
+                -0.0005257364935489333
+              ],
+              "whole_plane_min_feret_mm": 3.9229535965316007,
+              "whole_plane_max_feret_mm": 5.802945075098757,
+              "loops_sorted_nearest_first": [
+                {
+                  "closed_loop_points": 27,
+                  "min_feret_mm": 3.9229535965316007,
+                  "max_feret_mm": 5.802945075098757,
+                  "contains_station_center": true,
+                  "nearest_filled_loop_distance_to_center_mm": 0.0
+                }
+              ]
+            }
+          ]
+        },
+        "runtime_fit_float32_replay": {
+          "section_loop_diagnostics": [
+            {
+              "s": 0.25,
+              "center_gltf_m": [
+                -0.0031840791334084998,
+                0.03918826940742792,
+                0.014020215865226476
+              ],
+              "normal_xyz": [
+                -0.4536478755763599,
+                0.8590303900283843,
+                0.2372138149280883
+              ],
+              "whole_plane_min_feret_mm": 3.865363490093281,
+              "whole_plane_max_feret_mm": 4.066411400658704,
+              "loops_sorted_nearest_first": [
+                {
+                  "closed_loop_points": 26,
+                  "min_feret_mm": 3.8653634900932827,
+                  "max_feret_mm": 4.066411400658704,
+                  "contains_station_center": true,
+                  "nearest_filled_loop_distance_to_center_mm": 0.0
+                }
+              ]
+            },
+            {
+              "s": 0.5,
+              "center_gltf_m": [
+                -0.009037109258772503,
+                0.041479051001668,
+                0.013550523801839949
+              ],
+              "normal_xyz": [
+                -0.9704558841344306,
+                -0.029336987668097968,
+                -0.2394884508769108
+              ],
+              "whole_plane_min_feret_mm": 3.864072435552285,
+              "whole_plane_max_feret_mm": 4.011809651370984,
+              "loops_sorted_nearest_first": [
+                {
+                  "closed_loop_points": 26,
+                  "min_feret_mm": 3.8640724355522846,
+                  "max_feret_mm": 4.011809651370984,
+                  "contains_station_center": true,
+                  "nearest_filled_loop_distance_to_center_mm": 0.0
+                }
+              ]
+            },
+            {
+              "s": 0.75,
+              "center_gltf_m": [
+                -0.015127901064225622,
+                0.0397231655278821,
+                0.011445777519074473
+              ],
+              "normal_xyz": [
+                -0.9258628915587968,
+                -0.22784047883564143,
+                -0.30144091002770224
+              ],
+              "whole_plane_min_feret_mm": 3.8649840689147075,
+              "whole_plane_max_feret_mm": 4.069487792423147,
+              "loops_sorted_nearest_first": [
+                {
+                  "closed_loop_points": 24,
+                  "min_feret_mm": 3.8649840689147075,
+                  "max_feret_mm": 4.069487792423147,
+                  "contains_station_center": true,
+                  "nearest_filled_loop_distance_to_center_mm": 0.0
+                }
+              ]
+            },
+            {
+              "s": 0.9180207435651322,
+              "center_gltf_m": [
+                -0.018253850936889648,
+                0.037426136016845704,
+                0.009766446113586427
+              ],
+              "normal_xyz": [
+                -0.9396749676905495,
+                0.34206823888534993,
+                -0.0005244441247016226
+              ],
+              "whole_plane_min_feret_mm": 3.9229550150301407,
+              "whole_plane_max_feret_mm": 5.8029398979814,
+              "loops_sorted_nearest_first": [
+                {
+                  "closed_loop_points": 27,
+                  "min_feret_mm": 3.9229550150301407,
+                  "max_feret_mm": 5.8029398979814,
+                  "contains_station_center": true,
+                  "nearest_filled_loop_distance_to_center_mm": 0.0
+                }
+              ]
+            },
+            {
+              "s": 0.9180207435651322,
+              "center_gltf_m": [
+                -0.018253850936889648,
+                0.037426136016845704,
+                0.009766446113586427
+              ],
+              "normal_xyz": [
+                -0.9396749676905495,
+                0.34206823888534993,
+                -0.0005244441247016226
+              ],
+              "whole_plane_min_feret_mm": 3.9229550150301407,
+              "whole_plane_max_feret_mm": 5.8029398979814,
+              "loops_sorted_nearest_first": [
+                {
+                  "closed_loop_points": 27,
+                  "min_feret_mm": 3.9229550150301407,
+                  "max_feret_mm": 5.8029398979814,
+                  "contains_station_center": true,
+                  "nearest_filled_loop_distance_to_center_mm": 0.0
+                }
+              ]
+            }
+          ]
+        },
+        "runtime_pinned_CSharp_method": {
+          "section_loop_diagnostics": [
+            {
+              "s": 0.25,
+              "center_gltf_m": [
+                -0.0031840736657648087,
+                0.03918827414228523,
+                0.014020210030809154
+              ],
+              "normal_xyz": [
+                -0.4536426389480226,
+                0.8590340584168782,
+                0.23721054489229962
+              ],
+              "whole_plane_min_feret_mm": 3.865362932016494,
+              "whole_plane_max_feret_mm": 4.0664154611079155,
+              "loops_sorted_nearest_first": [
+                {
+                  "closed_loop_points": 26,
+                  "min_feret_mm": 3.865362932016494,
+                  "max_feret_mm": 4.0664154611079155,
+                  "contains_station_center": true,
+                  "nearest_filled_loop_distance_to_center_mm": 0.0
+                }
+              ]
+            },
+            {
+              "s": 0.5,
+              "center_gltf_m": [
+                -0.009037114247256148,
+                0.04147906320236309,
+                0.013550530256056086
+              ],
+              "normal_xyz": [
+                -0.9704572771532599,
+                -0.0293224336716436,
+                -0.23948458844746734
+              ],
+              "whole_plane_min_feret_mm": 3.864072486885612,
+              "whole_plane_max_feret_mm": 4.011814360202012,
+              "loops_sorted_nearest_first": [
+                {
+                  "closed_loop_points": 26,
+                  "min_feret_mm": 3.864072486885612,
+                  "max_feret_mm": 4.011814360202012,
+                  "contains_station_center": true,
+                  "nearest_filled_loop_distance_to_center_mm": 0.0
+                }
+              ]
+            },
+            {
+              "s": 0.75,
+              "center_gltf_m": [
+                -0.015127915685131036,
+                0.03972317970744164,
+                0.01144577346776408
+              ],
+              "normal_xyz": [
+                -0.925859510925157,
+                -0.22785747144509924,
+                -0.30143844933265385
+              ],
+              "whole_plane_min_feret_mm": 3.8649846348497827,
+              "whole_plane_max_feret_mm": 4.069476630527922,
+              "loops_sorted_nearest_first": [
+                {
+                  "closed_loop_points": 24,
+                  "min_feret_mm": 3.8649846348497823,
+                  "max_feret_mm": 4.069476630527922,
+                  "contains_station_center": true,
+                  "nearest_filled_loop_distance_to_center_mm": 0.0
+                }
+              ]
+            },
+            {
+              "s": 0.9180206407093333,
+              "center_gltf_m": [
+                -0.018253866583108902,
+                0.03742613643407822,
+                0.009766440838575363
+              ],
+              "normal_xyz": [
+                -0.939672201569585,
+                0.3420758456618777,
+                -0.0005190492082764966
+              ],
+              "whole_plane_min_feret_mm": 3.922956625221156,
+              "whole_plane_max_feret_mm": 5.802954158920217,
+              "loops_sorted_nearest_first": [
+                {
+                  "closed_loop_points": 27,
+                  "min_feret_mm": 3.922956625221156,
+                  "max_feret_mm": 5.802954158920217,
+                  "contains_station_center": true,
+                  "nearest_filled_loop_distance_to_center_mm": 0.0
+                }
+              ]
+            },
+            {
+              "s": 0.9180206407093333,
+              "center_gltf_m": [
+                -0.018253866583108902,
+                0.03742613643407822,
+                0.009766440838575363
+              ],
+              "normal_xyz": [
+                -0.939672201569585,
+                0.3420758456618777,
+                -0.0005190492082764966
+              ],
+              "whole_plane_min_feret_mm": 3.922956625221156,
+              "whole_plane_max_feret_mm": 5.802954158920217,
+              "loops_sorted_nearest_first": [
+                {
+                  "closed_loop_points": 27,
+                  "min_feret_mm": 3.922956625221156,
+                  "max_feret_mm": 5.802954158920217,
+                  "contains_station_center": true,
+                  "nearest_filled_loop_distance_to_center_mm": 0.0
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "case_004/cystic_artery": {
+      "watertight": true,
+      "consistent_winding": true,
+      "positive_volume": true,
+      "interior_planes_checked_against_continuous_bound": 288,
+      "greatest_interior_D_minus_bound_mm": -0.0025662337165854865,
+      "greatest_interior_R_minus_bound_mm": -0.003845297236030998,
+      "max_difference_at_any_extremal_witness_mm": 1.7763568394002505e-15,
+      "by_family": {
+        "authored_ring_centroid_polyline": {
+          "section_loop_diagnostics": [
+            {
+              "s": 0.25,
+              "center_gltf_m": [
+                0.005340602108460408,
+                0.03519782557262412,
+                0.010602360610058597
+              ],
+              "normal_xyz": [
+                0.1836082716072373,
+                0.9742764517276397,
+                -0.13066521421710933
+              ],
+              "whole_plane_min_feret_mm": 2.4140989010691376,
+              "whole_plane_max_feret_mm": 2.4999989103004916,
+              "loops_sorted_nearest_first": [
+                {
+                  "closed_loop_points": 24,
+                  "min_feret_mm": 2.4140989010691376,
+                  "max_feret_mm": 2.499998910300491,
+                  "contains_station_center": true,
+                  "nearest_filled_loop_distance_to_center_mm": 0.0
+                }
+              ]
+            },
+            {
+              "s": 0.5,
+              "center_gltf_m": [
+                0.005330950927672473,
+                0.03840957934983562,
+                0.0100551904585963
+              ],
+              "normal_xyz": [
+                -0.19456656621181925,
+                0.9603054043587748,
+                -0.1998934257845215
+              ],
+              "whole_plane_min_feret_mm": 2.412996415086292,
+              "whole_plane_max_feret_mm": 2.4999954939910687,
+              "loops_sorted_nearest_first": [
+                {
+                  "closed_loop_points": 24,
+                  "min_feret_mm": 2.412996415086293,
+                  "max_feret_mm": 2.4999954939910687,
+                  "contains_station_center": true,
+                  "nearest_filled_loop_distance_to_center_mm": 0.0
+                }
+              ]
+            },
+            {
+              "s": 0.75,
+              "center_gltf_m": [
+                0.0037184501153643885,
+                0.04109792663815805,
+                0.009293423865517082
+              ],
+              "normal_xyz": [
+                -0.7137134977318917,
+                0.65564743863521,
+                -0.24645380777419
+              ],
+              "whole_plane_min_feret_mm": 2.412848506897392,
+              "whole_plane_max_feret_mm": 2.499992680143469,
+              "loops_sorted_nearest_first": [
+                {
+                  "closed_loop_points": 24,
+                  "min_feret_mm": 2.4128485068973915,
+                  "max_feret_mm": 2.4999926801434684,
+                  "contains_station_center": true,
+                  "nearest_filled_loop_distance_to_center_mm": 0.0
+                }
+              ]
+            },
+            {
+              "s": 0.6479427805572257,
+              "center_gltf_m": [
+                0.004586253839079291,
+                0.04013676041116317,
+                0.00962092773988843
+              ],
+              "normal_xyz": [
+                -0.5110136026956644,
+                0.82624176328245,
+                -0.23704355394717117
+              ],
+              "whole_plane_min_feret_mm": 2.415168398234222,
+              "whole_plane_max_feret_mm": 2.5025660161817456,
+              "loops_sorted_nearest_first": [
+                {
+                  "closed_loop_points": 26,
+                  "min_feret_mm": 2.4151683982342202,
+                  "max_feret_mm": 2.5025660161817456,
+                  "contains_station_center": true,
+                  "nearest_filled_loop_distance_to_center_mm": 0.0
+                }
+              ]
+            },
+            {
+              "s": 0.6479427805572257,
+              "center_gltf_m": [
+                0.004586253839079291,
+                0.04013676041116317,
+                0.00962092773988843
+              ],
+              "normal_xyz": [
+                -0.5110136026956644,
+                0.82624176328245,
+                -0.23704355394717117
+              ],
+              "whole_plane_min_feret_mm": 2.415168398234222,
+              "whole_plane_max_feret_mm": 2.5025660161817456,
+              "loops_sorted_nearest_first": [
+                {
+                  "closed_loop_points": 26,
+                  "min_feret_mm": 2.4151683982342202,
+                  "max_feret_mm": 2.5025660161817456,
+                  "contains_station_center": true,
+                  "nearest_filled_loop_distance_to_center_mm": 0.0
+                }
+              ]
+            }
+          ]
+        },
+        "runtime_fit_float64": {
+          "section_loop_diagnostics": [
+            {
+              "s": 0.25,
+              "center_gltf_m": [
+                0.005429702899837398,
+                0.03464027436797959,
+                0.010715862003598895
+              ],
+              "normal_xyz": [
+                0.2062815455673632,
+                0.9708790921820168,
+                -0.12182656656970539
+              ],
+              "whole_plane_min_feret_mm": 2.4147179973858317,
+              "whole_plane_max_feret_mm": 2.500114345425082,
+              "loops_sorted_nearest_first": [
+                {
+                  "closed_loop_points": 24,
+                  "min_feret_mm": 2.4147179973858313,
+                  "max_feret_mm": 2.5001143454250796,
+                  "contains_station_center": true,
+                  "nearest_filled_loop_distance_to_center_mm": 0.0
+                }
+              ]
+            },
+            {
+              "s": 0.5,
+              "center_gltf_m": [
+                0.005346938658244426,
+                0.03870915067643494,
+                0.010007952129045017
+              ],
+              "normal_xyz": [
+                -0.48994702141798907,
+                0.8389472390826415,
+                -0.23689543313296177
+              ],
+              "whole_plane_min_feret_mm": 2.418141051715118,
+              "whole_plane_max_feret_mm": 2.5865741138223344,
+              "loops_sorted_nearest_first": [
+                {
+                  "closed_loop_points": 26,
+                  "min_feret_mm": 2.418141051715118,
+                  "max_feret_mm": 2.5865741138223375,
+                  "contains_station_center": true,
+                  "nearest_filled_loop_distance_to_center_mm": 0.0
+                }
+              ]
+            },
+            {
+              "s": 0.75,
+              "center_gltf_m": [
+                0.0031750642681655883,
+                0.041413514391930736,
+                0.00911629646353662
+              ],
+              "normal_xyz": [
+                -0.911876108689273,
+                -0.39307728024806393,
+                -0.1182041207170636
+              ],
+              "whole_plane_min_feret_mm": 2.497959366070222,
+              "whole_plane_max_feret_mm": 10.634513663543357,
+              "loops_sorted_nearest_first": [
+                {
+                  "closed_loop_points": 100,
+                  "min_feret_mm": 2.49795936607022,
+                  "max_feret_mm": 10.634513663543357,
+                  "contains_station_center": true,
+                  "nearest_filled_loop_distance_to_center_mm": 0.0
+                }
+              ]
+            },
+            {
+              "s": 0.7899693308117489,
+              "center_gltf_m": [
+                0.0025690340223692666,
+                0.041152276359158836,
+                0.009037738344018316
+              ],
+              "normal_xyz": [
+                -0.911876108689273,
+                -0.39307728024806393,
+                -0.1182041207170636
+              ],
+              "whole_plane_min_feret_mm": 2.4980787106693083,
+              "whole_plane_max_feret_mm": 12.089932940113531,
+              "loops_sorted_nearest_first": [
+                {
+                  "closed_loop_points": 38,
+                  "min_feret_mm": 2.448622359307051,
+                  "max_feret_mm": 3.9345603422402977,
+                  "contains_station_center": true,
+                  "nearest_filled_loop_distance_to_center_mm": 0.0
+                },
+                {
+                  "closed_loop_points": 40,
+                  "min_feret_mm": 2.4637871945109833,
+                  "max_feret_mm": 4.651560845115486,
+                  "contains_station_center": false,
+                  "nearest_filled_loop_distance_to_center_mm": 4.714844783471151
+                }
+              ]
+            },
+            {
+              "s": 0.7085680733605679,
+              "center_gltf_m": [
+                0.00383382276597165,
+                0.04156574157008712,
+                0.009244142074056654
+              ],
+              "normal_xyz": [
+                -0.9591356251713725,
+                -0.20966506462631093,
+                -0.1899984557894228
+              ],
+              "whole_plane_min_feret_mm": 2.5002153419022877,
+              "whole_plane_max_feret_mm": 11.419462561616404,
+              "loops_sorted_nearest_first": [
+                {
+                  "closed_loop_points": 97,
+                  "min_feret_mm": 2.5002153419022903,
+                  "max_feret_mm": 11.419462561616404,
+                  "contains_station_center": true,
+                  "nearest_filled_loop_distance_to_center_mm": 0.0
+                }
+              ]
+            }
+          ]
+        },
+        "runtime_fit_float32_replay": {
+          "section_loop_diagnostics": [
+            {
+              "s": 0.25,
+              "center_gltf_m": [
+                0.005429699078139161,
+                0.034640252918840646,
+                0.010715868933638734
+              ],
+              "normal_xyz": [
+                0.20628206117957604,
+                0.9708814025669422,
+                -0.12180727968866617
+              ],
+              "whole_plane_min_feret_mm": 2.4147174865686107,
+              "whole_plane_max_feret_mm": 2.5001148848395216,
+              "loops_sorted_nearest_first": [
+                {
+                  "closed_loop_points": 24,
+                  "min_feret_mm": 2.4147174865686107,
+                  "max_feret_mm": 2.5001148848395207,
+                  "contains_station_center": true,
+                  "nearest_filled_loop_distance_to_center_mm": 0.0
+                }
+              ]
+            },
+            {
+              "s": 0.5,
+              "center_gltf_m": [
+                0.005346945098163152,
+                0.03870913293725624,
+                0.010007965084878707
+              ],
+              "normal_xyz": [
+                -0.4899191943021399,
+                0.838960205493993,
+                -0.236907063321926
+              ],
+              "whole_plane_min_feret_mm": 2.4181420623799372,
+              "whole_plane_max_feret_mm": 2.5865540614442586,
+              "loops_sorted_nearest_first": [
+                {
+                  "closed_loop_points": 26,
+                  "min_feret_mm": 2.4181420623799372,
+                  "max_feret_mm": 2.58655406144426,
+                  "contains_station_center": true,
+                  "nearest_filled_loop_distance_to_center_mm": 0.0
+                }
+              ]
+            },
+            {
+              "s": 0.75,
+              "center_gltf_m": [
+                0.0031750828226224893,
+                0.04141349569957862,
+                0.009116288464800669
+              ],
+              "normal_xyz": [
+                -0.9118950884682177,
+                -0.3930436931805273,
+                -0.11816938215355524
+              ],
+              "whole_plane_min_feret_mm": 2.497958102089481,
+              "whole_plane_max_feret_mm": 10.634753724615944,
+              "loops_sorted_nearest_first": [
+                {
+                  "closed_loop_points": 100,
+                  "min_feret_mm": 2.4979581020894814,
+                  "max_feret_mm": 10.634753724615942,
+                  "contains_station_center": true,
+                  "nearest_filled_loop_distance_to_center_mm": 0.0
+                }
+              ]
+            },
+            {
+              "s": 0.7899694715851694,
+              "center_gltf_m": [
+                0.002569037437438965,
+                0.041152278900146486,
+                0.009037753105163575
+              ],
+              "normal_xyz": [
+                -0.9118950884682177,
+                -0.3930436931805273,
+                -0.11816938215355524
+              ],
+              "whole_plane_min_feret_mm": 2.4980774410823248,
+              "whole_plane_max_feret_mm": 12.090175167868527,
+              "loops_sorted_nearest_first": [
+                {
+                  "closed_loop_points": 38,
+                  "min_feret_mm": 2.4486044887554295,
+                  "max_feret_mm": 3.93441338116368,
+                  "contains_station_center": true,
+                  "nearest_filled_loop_distance_to_center_mm": 0.0
+                },
+                {
+                  "closed_loop_points": 40,
+                  "min_feret_mm": 2.463766253367761,
+                  "max_feret_mm": 4.651558648147747,
+                  "contains_station_center": false,
+                  "nearest_filled_loop_distance_to_center_mm": 4.715166092670669
+                }
+              ]
+            },
+            {
+              "s": 0.7085771618226692,
+              "center_gltf_m": [
+                0.003833697164579229,
+                0.04156569757305498,
+                0.009244097664038959
+              ],
+              "normal_xyz": [
+                -0.9591349627650139,
+                -0.20967690762729896,
+                -0.1899887302173699
+              ],
+              "whole_plane_min_feret_mm": 2.5002145559935016,
+              "whole_plane_max_feret_mm": 11.419612664940255,
+              "loops_sorted_nearest_first": [
+                {
+                  "closed_loop_points": 97,
+                  "min_feret_mm": 2.5002145559935003,
+                  "max_feret_mm": 11.419612664940255,
+                  "contains_station_center": true,
+                  "nearest_filled_loop_distance_to_center_mm": 0.0
+                }
+              ]
+            }
+          ]
+        },
+        "runtime_pinned_CSharp_method": {
+          "section_loop_diagnostics": [
+            {
+              "s": 0.25,
+              "center_gltf_m": [
+                0.005429701447041611,
+                0.034640270297477696,
+                0.010715865726038437
+              ],
+              "normal_xyz": [
+                0.20626837845006976,
+                0.970883484948831,
+                -0.12181385268183456
+              ],
+              "whole_plane_min_feret_mm": 2.41471787282408,
+              "whole_plane_max_feret_mm": 2.5001150801091043,
+              "loops_sorted_nearest_first": [
+                {
+                  "closed_loop_points": 24,
+                  "min_feret_mm": 2.4147178728240792,
+                  "max_feret_mm": 2.500115080109106,
+                  "contains_station_center": true,
+                  "nearest_filled_loop_distance_to_center_mm": 0.0
+                }
+              ]
+            },
+            {
+              "s": 0.5,
+              "center_gltf_m": [
+                0.005346947736839636,
+                0.038709157049354834,
+                0.010007964485012868
+              ],
+              "normal_xyz": [
+                -0.4899531307246001,
+                0.8389432493308483,
+                -0.23689692715474617
+              ],
+              "whole_plane_min_feret_mm": 2.4181413726968173,
+              "whole_plane_max_feret_mm": 2.5865799264300335,
+              "loops_sorted_nearest_first": [
+                {
+                  "closed_loop_points": 26,
+                  "min_feret_mm": 2.4181413726968195,
+                  "max_feret_mm": 2.5865799264300335,
+                  "contains_station_center": true,
+                  "nearest_filled_loop_distance_to_center_mm": 0.0
+                }
+              ]
+            },
+            {
+              "s": 0.75,
+              "center_gltf_m": [
+                0.003175066558799376,
+                0.041413497255539944,
+                0.009116313121995892
+              ],
+              "normal_xyz": [
+                -0.9118806069495575,
+                -0.3930632330585607,
+                -0.11821613040045746
+              ],
+              "whole_plane_min_feret_mm": 2.497959649684642,
+              "whole_plane_max_feret_mm": 10.634675429151839,
+              "loops_sorted_nearest_first": [
+                {
+                  "closed_loop_points": 100,
+                  "min_feret_mm": 2.4979596496846423,
+                  "max_feret_mm": 10.634675429151839,
+                  "contains_station_center": true,
+                  "nearest_filled_loop_distance_to_center_mm": 0.0
+                }
+              ]
+            },
+            {
+              "s": 0.7899692681692092,
+              "center_gltf_m": [
+                0.002569033531472087,
+                0.04115226864814758,
+                0.009037747047841549
+              ],
+              "normal_xyz": [
+                -0.9118806069495575,
+                -0.3930632330585607,
+                -0.11821613040045746
+              ],
+              "whole_plane_min_feret_mm": 2.4980789831466623,
+              "whole_plane_max_feret_mm": 12.090090581057321,
+              "loops_sorted_nearest_first": [
+                {
+                  "closed_loop_points": 38,
+                  "min_feret_mm": 2.4486248212973947,
+                  "max_feret_mm": 3.9344744584243747,
+                  "contains_station_center": true,
+                  "nearest_filled_loop_distance_to_center_mm": 0.0
+                },
+                {
+                  "closed_loop_points": 40,
+                  "min_feret_mm": 2.463790433221818,
+                  "max_feret_mm": 4.651557769219497,
+                  "contains_station_center": false,
+                  "nearest_filled_loop_distance_to_center_mm": 4.7150341696877955
+                }
+              ]
+            },
+            {
+              "s": 0.708574498024221,
+              "center_gltf_m": [
+                0.0038337261702719116,
+                0.041565705673560854,
+                0.0092441213770172
+              ],
+              "normal_xyz": [
+                -0.9591397773833037,
+                -0.209670693404423,
+                -0.18997128143068118
+              ],
+              "whole_plane_min_feret_mm": 2.500212530064486,
+              "whole_plane_max_feret_mm": 11.419574237900157,
+              "loops_sorted_nearest_first": [
+                {
+                  "closed_loop_points": 97,
+                  "min_feret_mm": 2.500212530064486,
+                  "max_feret_mm": 11.419574237900157,
+                  "contains_station_center": true,
+                  "nearest_filled_loop_distance_to_center_mm": 0.0
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  }
+}

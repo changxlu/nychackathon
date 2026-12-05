@@ -1,0 +1,23 @@
+{
+  "branch_parent": "ffee2b904f1d0d367354ca3eb38b1cf09a3a2db8",
+  "frozen_Studio_head": "de47fd13383f274d5a57c39c8e377d2e4d3b521b",
+  "main_observed": "7a53d4e0b0b7ef15d08aa10d0f5d77575fe7c5ca",
+  "new_main": "https://github.com/changxlu/nychackathon/commit/7a53d4e0b0b7ef15d08aa10d0f5d77575fe7c5ca",
+  "new_main_case004_artery_sha256": "93383e142d7b0f863ceea47f26fb4b85b58bd1993d00c43ec55f92008978bbf5",
+  "new_main_geometry_validated": false,
+  "optional_Studio_PR": "https://github.com/changxlu/nychackathon/pull/110",
+  "parent_url": "https://github.com/changxlu/nychackathon/commit/ffee2b904f1d0d367354ca3eb38b1cf09a3a2db8",
+  "pinned_case004_artery_sha256": "4fa059655179f9c20163143750807a6e0e607eddc1f0facbd876708c6f019d43",
+  "policy": "No runtime auto-selection or Unity integration. Leave draft unmerged; select the pinned originals for local comparison. No main or shared ref reset.",
+  "previous_full_objects": {
+    "clip_applier": {
+      "member": "clip_applier.glb",
+      "path": "assets/instruments/clip_applier/clip_applier.glb.zip",
+      "sha256": "7fa6c49bf0c430ec24d50fabdc72cac9dbc2a776a47b82979679977ad011b9b5"
+    },
+    "grasper": {
+      "path": "assets/instruments/grasper/grasper_closed.glb",
+      "sha256": "742323c70b0350ac61045e561854599f7ca0724a432688e70e6b00025bbc195e"
+    }
+  }
+}

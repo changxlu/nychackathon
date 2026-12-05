@@ -1,0 +1,549 @@
+{
+  "visual_sha256": "cb07db253de5092560ab8da08990a166f0a64d0ca382c1f09224e939a725f6c1",
+  "proxy_sha256": "174b9f325c1e050aef0eed17f6b6153fd1c7cf5d9f429cdeec8ffefbee60dec7",
+  "visible_triangles": 6276,
+  "visible_primitives": 6,
+  "proxy_triangles_separate": 1674,
+  "grasper_file_sha256": "742323c70b0350ac61045e561854599f7ca0724a432688e70e6b00025bbc195e",
+  "grasper_reference_mesh": {
+    "straight_shaft_mm": [
+      0.0,
+      325.4999816417694
+    ],
+    "axial_length_mm": 325.4999816417694,
+    "shaft_OD_mm": 4.999999888241291,
+    "shaft_ring_vertices": 58,
+    "closed_extreme_root_z_mm": 353.199999704957,
+    "hinge_root_m": [
+      0.0,
+      0.0,
+      0.33
+    ]
+  },
+  "scissors_mesh": {
+    "straight_shaft_mm": [
+      0.0,
+      325.5000114440918
+    ],
+    "axial_length_mm": 325.5000114440918,
+    "shaft_OD_mm": 4.999999888241291,
+    "shaft_ring_vertices": 58,
+    "closed_extreme_root_z_mm": 353.199999704957,
+    "hinge_root_m": [
+      0.0,
+      0.0,
+      0.33
+    ]
+  },
+  "physical_pin_axis_center_by_endcap_fit_root_mm": [
+    0.0,
+    9.143838505034029e-16,
+    329.9999986353657
+  ],
+  "parts": {
+    "scissors_shaft": {
+      "triangles": 232,
+      "local_bbox_mm": [
+        [
+          -2.4999999441206455,
+          -2.496333559975028,
+          0.0
+        ],
+        [
+          2.4999999441206455,
+          2.496333559975028,
+          325.5000114440918
+        ]
+      ],
+      "min_triangle_area_mm2": 0.33787177011831315,
+      "watertight": true,
+      "consistent_winding": true,
+      "components": 1,
+      "volume_mm3": 6378.684357419338
+    },
+    "scissors_clevis": {
+      "triangles": 1056,
+      "local_bbox_mm": [
+        [
+          -2.0600000862032175,
+          -1.2799999676644802,
+          -4.4999998062849045
+        ],
+        [
+          2.0600000862032175,
+          1.2799999676644802,
+          1.2799999676644802
+        ]
+      ],
+      "min_triangle_area_mm2": 0.00727271151933822,
+      "watertight": true,
+      "consistent_winding": true,
+      "components": 2,
+      "volume_mm3": 27.011051668984138
+    },
+    "scissors_hinge": {
+      "triangles": 176,
+      "local_bbox_mm": [
+        [
+          -2.3799999617040157,
+          -0.697973242495209,
+          -0.6967025110498071
+        ],
+        [
+          2.3799999617040157,
+          0.697973242495209,
+          0.6984000210650265
+        ]
+      ],
+      "min_triangle_area_mm2": 0.0006598963433287648,
+      "watertight": true,
+      "consistent_winding": true,
+      "components": 1,
+      "volume_mm3": 7.270305761056235
+    },
+    "scissors_jaw_left": {
+      "triangles": 516,
+      "local_bbox_mm": [
+        [
+          0.029999999242136255,
+          -2.1466000471264124,
+          -1.5385299921035767
+        ],
+        [
+          0.8699999889358878,
+          1.5379800461232662,
+          23.19999970495701
+        ]
+      ],
+      "min_triangle_area_mm2": 1.7188175362170544e-05,
+      "watertight": true,
+      "consistent_winding": true,
+      "components": 1,
+      "volume_mm3": 26.964645593665935
+    },
+    "scissors_jaw_right": {
+      "triangles": 496,
+      "local_bbox_mm": [
+        [
+          -0.8699999889358878,
+          -2.302230102941394,
+          -1.5390700427815318
+        ],
+        [
+          -0.029999999242136255,
+          1.5397099778056145,
+          23.134533315896988
+        ]
+      ],
+      "min_triangle_area_mm2": 1.9811470172714785e-05,
+      "watertight": true,
+      "consistent_winding": true,
+      "components": 1,
+      "volume_mm3": 28.7872328611011
+    },
+    "scissors_handle": {
+      "triangles": 3800,
+      "local_bbox_mm": [
+        [
+          -7.763789966702461,
+          -65.38423895835876,
+          -84.8354920744896
+        ],
+        [
+          7.7657499350607395,
+          7.351180072873831,
+          0.0
+        ]
+      ],
+      "min_triangle_area_mm2": 0.0005278162814416301,
+      "watertight": true,
+      "consistent_winding": true,
+      "components": 1,
+      "volume_mm3": 13750.760272859261
+    }
+  },
+  "blade_bound_datums": {
+    "scissors_cutting_point": {
+      "node": "scissors_cutting_point",
+      "parent_path": "scissors_root/scissors_jaw_left",
+      "parent_local_m": [
+        0.00011999999999999999,
+        -0.0006454535604429668,
+        0.0125
+      ],
+      "source_triangle": 191,
+      "barycentric": [
+        0.28602094449056903,
+        0.21397906224535082,
+        0.49999999326408034
+      ]
+    },
+    "scissors_opposing_edge_point": {
+      "node": "scissors_opposing_edge_point",
+      "parent_path": "scissors_root/scissors_jaw_right",
+      "parent_local_m": [
+        -0.00012,
+        -0.00014702112275216211,
+        0.0125
+      ],
+      "source_triangle": 191,
+      "barycentric": [
+        0.3594299948017755,
+        0.14056999846230456,
+        0.5000000067359199
+      ]
+    }
+  },
+  "datum_root_m_closed_half_open": {
+    "0": {
+      "scissors_cutting_point": [
+        0.00011999999999999999,
+        -0.0006454535604429668,
+        0.3425
+      ],
+      "scissors_opposing_edge_point": [
+        -0.00012,
+        -0.00014702112275216211,
+        0.3425
+      ],
+      "scissors_distal_tip": [
+        2.9999999242136255e-05,
+        -0.002020440064370632,
+        0.353199999704957
+      ],
+      "scissors_hinge_center": [
+        0.0,
+        0.0,
+        0.33
+      ],
+      "scissors_closed_tip_ref": [
+        0.0,
+        0.0,
+        0.3532
+      ]
+    },
+    "11": {
+      "scissors_cutting_point": [
+        0.00012000000000000002,
+        0.001751517681622914,
+        0.34239349813852615
+      ],
+      "scissors_opposing_edge_point": [
+        -0.00012000000000000003,
+        -0.0025294323728413284,
+        0.34224228684036434
+      ],
+      "scissors_distal_tip": [
+        2.999999924213626e-05,
+        0.0024434497467260216,
+        0.3531592685052647
+      ],
+      "scissors_hinge_center": [
+        0.0,
+        0.0,
+        0.33
+      ],
+      "scissors_closed_tip_ref": [
+        0.0,
+        0.0,
+        0.3532
+      ]
+    },
+    "22": {
+      "scissors_cutting_point": [
+        0.00011999999999999999,
+        0.004084128297583534,
+        0.3418315893415706
+      ],
+      "scissors_opposing_edge_point": [
+        -0.00012,
+        -0.004818898028994987,
+        0.3415347231001305
+      ],
+      "scissors_distal_tip": [
+        2.9999999242136255e-05,
+        0.006817553449919778,
+        0.3522675353221053
+      ],
+      "scissors_hinge_center": [
+        0.0,
+        0.0,
+        0.33
+      ],
+      "scissors_closed_tip_ref": [
+        0.0,
+        0.0,
+        0.3532
+      ]
+    }
+  },
+  "active_areas_mm2": {
+    "left_finite_land": 3.441127391987752,
+    "right_finite_land": 3.449989343626631
+  },
+  "pose_gaps": [
+    {
+      "jaw": 0.0,
+      "per_blade_deg": 0.0,
+      "signed_station_gap_mm": -0.4984324376908048,
+      "signed_primary_band_gap_mm": -0.8729096712541906,
+      "clear_primary_band_gap_mm": 0
+    },
+    {
+      "jaw": 0.25,
+      "per_blade_deg": 5.5,
+      "signed_station_gap_mm": 1.9154604555587322,
+      "signed_primary_band_gap_mm": 1.4257377947144283,
+      "clear_primary_band_gap_mm": 1.4257377947144283
+    },
+    {
+      "jaw": 0.5,
+      "per_blade_deg": 11.0,
+      "signed_station_gap_mm": 4.376731980807744,
+      "signed_primary_band_gap_mm": 3.487784461760328,
+      "clear_primary_band_gap_mm": 3.487784461760328
+    },
+    {
+      "jaw": 0.75,
+      "per_blade_deg": 16.5,
+      "signed_station_gap_mm": 6.935663152354026,
+      "signed_primary_band_gap_mm": 5.629703309136556,
+      "clear_primary_band_gap_mm": 5.629703309136556
+    },
+    {
+      "jaw": 1.0,
+      "per_blade_deg": 22.0,
+      "signed_station_gap_mm": 9.651043417822837,
+      "signed_primary_band_gap_mm": 7.900459472617952,
+      "clear_primary_band_gap_mm": 7.900459472617952
+    }
+  ],
+  "finite_aperture_open": {
+    "center_root_z_y_mm": [
+      342.5,
+      -0.523258194888971
+    ],
+    "active_overlapping_root_z_mm": [
+      332.9549209323842,
+      349.7421874102001
+    ],
+    "radius_limits_mm": {
+      "proximal_active_end": 9.545079067615802,
+      "distal_active_end": 7.242187410200074,
+      "left_solid": 4.587412902045958,
+      "right_solid": 4.230085752728183,
+      "other_solids": 11.232194792832233
+    },
+    "radius_mm": 4.230085752728183,
+    "angle_each_deg": 22,
+    "central_station_mm": 342.5,
+    "primary_band_root_z_mm": [
+      340.5,
+      344.5
+    ],
+    "gaps": {
+      "central": {
+        "z_root_mm": [
+          342.5,
+          342.5
+        ],
+        "upper_inner_floor_y_mm": 4.302263514022448,
+        "lower_inner_ceiling_y_mm": -5.34877990380039,
+        "signed_edge_gap_y_mm": 9.651043417822837,
+        "mid_y_mm": -0.523258194888971,
+        "finite_land_witness_discrepancy_mm": 0.0
+      },
+      "primary": {
+        "z_root_mm": [
+          340.5,
+          344.5
+        ],
+        "upper_inner_floor_y_mm": 3.6495653151293865,
+        "lower_inner_ceiling_y_mm": -4.250894157488565,
+        "signed_edge_gap_y_mm": 7.900459472617952,
+        "mid_y_mm": -0.30066442117958925,
+        "finite_land_witness_discrepancy_mm": 0.0
+      },
+      "wide": {
+        "z_root_mm": [
+          339,
+          345
+        ],
+        "upper_inner_floor_y_mm": 3.1600416659595902,
+        "lower_inner_ceiling_y_mm": -3.4769396635206085,
+        "signed_edge_gap_y_mm": 6.636981329480198,
+        "mid_y_mm": -0.1584489987805091,
+        "finite_land_witness_discrepancy_mm": 1.3322676295501878e-15
+      }
+    }
+  },
+  "blade_wall_fixtures": [
+    {
+      "jaw": 0.0,
+      "per_blade_deg": 0.0,
+      "blade_pair_closed_or_posed_bbox_root_mm": [
+        [
+          -0.8699999889358878,
+          -2.302230102941394,
+          328.46092995721847
+        ],
+        [
+          0.8699999889358878,
+          1.5397099778056145,
+          353.199999704957
+        ]
+      ],
+      "across_x_mm": 1.7399999778717756,
+      "across_y_mm": 3.8419400807470083,
+      "fixtures": {
+        "4.9": {
+          "positive_margin_angle_sample_runs_deg": [
+            [
+              0.0,
+              180.0
+            ]
+          ],
+          "X_total_margin_mm": 3.1600000221282247,
+          "Y_total_margin_mm": 1.058059919252992
+        },
+        "5.7": {
+          "positive_margin_angle_sample_runs_deg": [
+            [
+              0.0,
+              180.0
+            ]
+          ],
+          "X_total_margin_mm": 3.9600000221282246,
+          "Y_total_margin_mm": 1.8580599192529919
+        }
+      },
+      "shaft_port_distal_diameter_mm": 5.000000195447113
+    },
+    {
+      "jaw": 0.5,
+      "per_blade_deg": 11.0,
+      "blade_pair_closed_or_posed_bbox_root_mm": [
+        [
+          -0.869999988935888,
+          -6.621052061738173,
+          328.4608228218879
+        ],
+        [
+          0.869999988935888,
+          3.32811945324942,
+          353.1608997338571
+        ]
+      ],
+      "across_x_mm": 1.739999977871776,
+      "across_y_mm": 9.949171514987594,
+      "fixtures": {
+        "4.9": {
+          "positive_margin_angle_sample_runs_deg": [
+            [
+              0.0,
+              19.0
+            ],
+            [
+              150.25,
+              180.0
+            ]
+          ],
+          "X_total_margin_mm": 3.1600000221282243,
+          "Y_total_margin_mm": -5.049171514987593
+        },
+        "5.7": {
+          "positive_margin_angle_sample_runs_deg": [
+            [
+              0.0,
+              24.25
+            ],
+            [
+              144.75,
+              180.0
+            ]
+          ],
+          "X_total_margin_mm": 3.960000022128224,
+          "Y_total_margin_mm": -4.2491715149875935
+        }
+      },
+      "shaft_port_distal_diameter_mm": 13.355932073052147
+    },
+    {
+      "jaw": 1.0,
+      "per_blade_deg": 22.0,
+      "blade_pair_closed_or_posed_bbox_root_mm": [
+        [
+          -0.8699999889358878,
+          -10.722886693066869,
+          328.4600593476428
+        ],
+        [
+          0.8699999889358878,
+          7.046976493452245,
+          352.2741301938661
+        ]
+      ],
+      "across_x_mm": 1.7399999778717756,
+      "across_y_mm": 17.769863186519114,
+      "fixtures": {
+        "4.9": {
+          "positive_margin_angle_sample_runs_deg": [
+            [
+              0.0,
+              10.25
+            ],
+            [
+              164.0,
+              180.0
+            ]
+          ],
+          "X_total_margin_mm": 3.1600000221282247,
+          "Y_total_margin_mm": -12.869863186519114
+        },
+        "5.7": {
+          "positive_margin_angle_sample_runs_deg": [
+            [
+              0.0,
+              13.0
+            ],
+            [
+              161.25,
+              180.0
+            ]
+          ],
+          "X_total_margin_mm": 3.9600000221282246,
+          "Y_total_margin_mm": -12.069863186519115
+        }
+      },
+      "shaft_port_distal_diameter_mm": 21.516244933826066
+    }
+  ],
+  "wall_definition": "Full pair of blades, including bearing lobes; exact vertex projections at each stated pose/direction. Roll from wall normal +X toward +Y about +Z, 0.25\u00b0 sampled, intervals inclusive sampled values; strict positive clearance. Tangent planes alone are not anatomical clearance. Full 5 mm shaft is assessed separately; do not insert into 4.9 mm.",
+  "interference": {
+    "angular_samples": 89,
+    "range_deg_each": [
+      0,
+      22
+    ],
+    "step_deg_each": 0.25,
+    "pairwise_minimum_signed_clearance_mm": {
+      "scissors_clevis/scissors_shaft": -1.125037670135498e-05,
+      "scissors_hinge/scissors_shaft": 3.803286044858396,
+      "scissors_jaw_left/scissors_shaft": 2.9599880744863185,
+      "scissors_jaw_right/scissors_shaft": 2.9599869910243797,
+      "scissors_handle/scissors_shaft": -9.992007221626409e-16,
+      "scissors_clevis/scissors_hinge": 0.060688629072057576,
+      "scissors_clevis/scissors_jaw_left": 0.08999998681247212,
+      "scissors_clevis/scissors_jaw_right": 0.08999998681247212,
+      "scissors_clevis/scissors_handle": 325.50000019371504,
+      "scissors_hinge/scissors_jaw_left": 0.05974067236365933,
+      "scissors_hinge/scissors_jaw_right": 0.059740672363659326,
+      "scissors_handle/scissors_hinge": 329.3032974889502,
+      "scissors_jaw_left/scissors_jaw_right": 0.05999999848427249,
+      "scissors_handle/scissors_jaw_left": 328.45999951857806,
+      "scissors_handle/scissors_jaw_right": 328.4599984351162
+    },
+    "expected_contacts": "handle/shaft butt at root, clevis ears/shaft butt at 325.5 mm (1.2e-5 mm quantization); all other measured pairs separated. The pin resides in clevis and blade bores, not fused to them.",
+    "continuity": "X coordinates do not change with jaw-local X rotation, so 0.06 mm opposing blade bypass and >=0.09 mm blade-to-clevis separation hold continuously; other pair values are sampled geometry, not physics."
+  }
+}

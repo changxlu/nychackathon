@@ -1,0 +1,189 @@
+{
+  "schema": "nychackathon/147-case-only-binding/1",
+  "original_historical_case_pin": "e21b5d95a5b56d4ba3bc5237fa20c300ad6312ea",
+  "original_review_commit": "759708f4aec2a2b7e97b97acbeb28f33fddf5df2",
+  "case_pin": "1a3191f2f9a827593aa061f896d4e989dba5c05e",
+  "case_url": "https://github.com/changxlu/nychackathon/commit/1a3191f2f9a827593aa061f896d4e989dba5c05e",
+  "cohort_includes_merged_prs": [
+    151,
+    152
+  ],
+  "applies_to_later_observed_main": false,
+  "sampled_main": "022329e8b68292cb21cda15ffbb95b5f36e4437c",
+  "main_comparison_sha256": "789759e538815e3cd956529b33956d4f9cea610efcb34182c855a284b9f960bf",
+  "selected_model": "#147 full and matching 2498-triangle LOD",
+  "inputs": [
+    {
+      "role": "original_four_tool_immutable",
+      "transfer_path": "original/four-tool-loader-pickup-final.zip",
+      "sha256": "58af2921b907f70292c828037074c72dece68d819091cbe41429de6e26ed2138",
+      "bytes": 7081461,
+      "members": 350,
+      "inner_checksum_list": "ARCHIVE_SHA256SUMS.txt",
+      "in_regular_git": false
+    },
+    {
+      "role": "final_clip_cases",
+      "transfer_path": "cases/action-handoff-current.zip",
+      "sha256": "cb73a1a32030734e263a3440bbc84a0cac7116a5b58ffa0c91ef20fb52c1327f",
+      "bytes": 132845,
+      "members": 37,
+      "inner_checksum_list": "MANIFEST.sha256",
+      "in_regular_git": true
+    },
+    {
+      "role": "final_scissors_cases",
+      "transfer_path": "cases/scissors_147_current_1a3191f2_qa.zip",
+      "sha256": "6dc61c179e2f60406e05401e5517924bcdc4e2c3e045165b7436a2c1e35fff66",
+      "bytes": 245893,
+      "members": 48,
+      "inner_checksum_list": "SHA256SUMS.txt",
+      "in_regular_git": true
+    }
+  ],
+  "base_binary_manifest_sha256": "2daf27388afc411b311e9d16cb81fd48620c2cb426e42f13dbd0b8e7698d5ee2",
+  "base_rollback_sha256": "9c11212939328a0266dbef204edf8e5dd796c0024adb985aa9b538f597b813d2",
+  "all_14_model_payloads_checked": true,
+  "shared_seed_sha256": "95dcaa4d73c14795a13dc90a199c3c09bd25ef7e862fc6dbd23aeed385e46b5d",
+  "sealed_peer_actions_interface_sha256": "3672c101814587007af95dad075943dd4f229132c0ae432bd99f4f1a104760f9",
+  "scissors_machine_roots_member": "cases/scissors_147_current_1a3191f2_qa.zip!POSES_CURRENT.json",
+  "scissors_machine_roots_sha256": "3f7f7424ab5eaca65e0de4762d25e52828d531e646c7221b8d928faf14a3876b",
+  "scope": "Target, opposite-tube and formed-clip clearance on simulated geometry at the named fixed roots. Six-chain stock forecasts only. All roots collide with non-fat scene anatomy. No Unity, clinical, gameplay, trajectory, or later-main pass.",
+  "targets": {
+    "case_001/cystic_duct": {
+      "fitted_s": 0.307700436432196,
+      "root_case_t_mm": [
+        -146.19806465938086,
+        -165.72123144517317,
+        -239.25625227610686
+      ],
+      "root_case_quat_xyzw": [
+        0.13439612537673687,
+        0.30860989471299055,
+        0.9213667386841962,
+        0.19437321630154042
+      ],
+      "clip_span_lower_mm": 8.11154431477323,
+      "intact_fat_guarded_upper_mm": 0,
+      "clip_stock_both": true,
+      "clip_probe_gap_at_second_mm": -4.684254311126023,
+      "jaw_open_each_deg": 22,
+      "opposite_tube": "cystic_artery",
+      "opposite_lower_mm": 1.6273259656108134,
+      "retained_clips_lower_mm": [
+        0.08355424083598272,
+        0.7463723813236
+      ],
+      "stock_scissors_gap_mm": 1.0272306396119948,
+      "stock_other_overlaps_mm": {},
+      "nonfat_context_contacts": [
+        "colon at 22°, 11°, 0°",
+        "duodenum at 22°, 11°, 0°",
+        "liver at 11°"
+      ],
+      "whole_scene_clear": false,
+      "unity_event_observed": false
+    },
+    "case_001/cystic_artery": {
+      "fitted_s": 0.5237816747412329,
+      "root_case_t_mm": [
+        -31.317160949756744,
+        61.11922385318759,
+        -318.2518517064466
+      ],
+      "root_case_quat_xyzw": [
+        0.05996473256621539,
+        -0.036004348905339885,
+        0.8432735134723917,
+        0.5329143450725388
+      ],
+      "clip_span_lower_mm": 6.351807000159423,
+      "intact_fat_guarded_upper_mm": 0,
+      "clip_stock_both": false,
+      "clip_probe_gap_at_second_mm": 2.089969593337827,
+      "jaw_open_each_deg": 11,
+      "opposite_tube": "cystic_duct",
+      "opposite_lower_mm": 5.7540138409744594,
+      "retained_clips_lower_mm": [
+        0.17231646412709964,
+        0.39052130324980255
+      ],
+      "stock_scissors_gap_mm": 1.6861825518651408,
+      "stock_other_overlaps_mm": {},
+      "nonfat_context_contacts": [
+        "cystic_plate at 11°, 5°, 0°",
+        "liver at 11°, 5°, 0°"
+      ],
+      "whole_scene_clear": false,
+      "unity_event_observed": false
+    },
+    "case_004/cystic_duct": {
+      "fitted_s": 0.36304393785210126,
+      "root_case_t_mm": [
+        29.323077646101936,
+        -109.10016715893028,
+        -292.4898010971177
+      ],
+      "root_case_quat_xyzw": [
+        -0.2058200449249345,
+        -0.10913236062206241,
+        -0.250184199519218,
+        0.9397532140317916
+      ],
+      "clip_span_lower_mm": 10.501418356230385,
+      "intact_fat_guarded_upper_mm": 0,
+      "clip_stock_both": true,
+      "clip_probe_gap_at_second_mm": -3.980637905734013,
+      "jaw_open_each_deg": 11,
+      "opposite_tube": "cystic_artery",
+      "opposite_lower_mm": 2.669027669196276,
+      "retained_clips_lower_mm": [
+        0.6217282001164876,
+        0.2229994222620518
+      ],
+      "stock_scissors_gap_mm": 0.9466957321134113,
+      "stock_other_overlaps_mm": {},
+      "nonfat_context_contacts": [
+        "cystic_plate at 11°, 5°, 0°",
+        "liver at 11°, 5°, 0°"
+      ],
+      "whole_scene_clear": false,
+      "unity_event_observed": false
+    },
+    "case_004/cystic_artery": {
+      "fitted_s": 0.4478524770572515,
+      "root_case_t_mm": [
+        -211.00020493670826,
+        -38.52420886392467,
+        -243.84616670701584
+      ],
+      "root_case_quat_xyzw": [
+        0.20278239075128457,
+        0.2980603407357938,
+        0.7537794254587901,
+        0.5494141543832596
+      ],
+      "clip_span_lower_mm": 8.636731792327076,
+      "intact_fat_guarded_upper_mm": 0,
+      "clip_stock_both": true,
+      "clip_probe_gap_at_second_mm": -1.3377002770685442,
+      "jaw_open_each_deg": 22,
+      "opposite_tube": "cystic_duct",
+      "opposite_lower_mm": 1.0081044396536423,
+      "retained_clips_lower_mm": [
+        0.9176828449083033,
+        0.15286680663356547
+      ],
+      "stock_scissors_gap_mm": 1.622936917862603,
+      "stock_other_overlaps_mm": {
+        "right_hepatic_artery": -0.37395343301467765
+      },
+      "nonfat_context_contacts": [
+        "cystic_plate at 22°, 11°, 0°",
+        "liver at 22°, 11°, 0°"
+      ],
+      "whole_scene_clear": false,
+      "unity_event_observed": false
+    }
+  }
+}

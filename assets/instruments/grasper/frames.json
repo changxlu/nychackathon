@@ -1,42 +1,115 @@
 {
-  "schema_version": 1,
-  "model": "grasper_closed",
+  "action_geometry": {
+    "audience": "@B-William, @A-devin; offline simulation recommendations. Additive sidecar only; not tool.json or a change to stock behavior.",
+    "full_visual_source_sha256": "742323c70b0350ac61045e561854599f7ca0724a432688e70e6b00025bbc195e",
+    "grasp": {
+      "alternative_closed_only": {
+        "center_root_mm": [
+          0,
+          0,
+          342.77
+        ],
+        "max_required_radius_by_angle_mm": {
+          "0": 9.99803342735882
+        },
+        "radius_mm": 10.0,
+        "residual_uncovered_patch_axial_length_mm": 0,
+        "verified_range_each_jaw_deg": [
+          0,
+          0
+        ],
+        "worst_radial_margin_mm": 0.0019665726411801643
+      },
+      "candidate_center_relative_to_host_tip_mm": [
+        0,
+        0,
+        -9.11
+      ],
+      "candidate_role": "all-gold-patch broad-phase only; NOT physical tissue capture or a replacement for tip/contact probe",
+      "closed_compact_covers_all_through_deg_per_jaw": 1.0625399946608614,
+      "contacts_closed_reference_root_mm": [
+        0.0,
+        0.0,
+        352.4
+      ],
+      "finite_opposing_patch_id_pairs": [
+        [
+          "inner_left_rail_xpos",
+          "inner_right_rail_xpos"
+        ],
+        [
+          "inner_left_rail_xneg",
+          "inner_right_rail_xneg"
+        ],
+        [
+          "inner_left_heel",
+          "inner_right_heel"
+        ],
+        [
+          "inner_left_nose",
+          "inner_right_nose"
+        ]
+      ],
+      "gold_patch_input_repo_path": "assets/instruments/grasper/companion-v2/grasper_contact_reference.json",
+      "gold_patch_input_sha256": "b3796907859d0dd52921fc3cf91206f06666372d0570c625d446e39e67888a14",
+      "hinge_axis_local": [
+        1,
+        0,
+        0
+      ],
+      "left_and_right_sign": [
+        1,
+        -1
+      ],
+      "min_full_range_corner_margin_mm": 0.06313776027899642,
+      "narrow_phase": "Require an eligible target with contacts on compatible opposed finite polygons from different jaws; pose-transform the candidate into each actual jaw local frame, check finite polygon, outward material normal pointing into the inter-jaw gap, and bilateral nature. A sphere hit alone is never sufficient. No force or deformation model.",
+      "old_grab": {
+        "closed_tip_root_mm": [
+          0.0,
+          0.0,
+          353.2
+        ],
+        "radius_mm": 10,
+        "separate_probe_radius_mm": 3
+      },
+      "pose_each_jaw_open_deg": [
+        0,
+        25
+      ],
+      "radius_mm": 11.7,
+      "residual_uncovered_gold_patch_axial_mm": 0,
+      "rigid_root_center_mm": [
+        0,
+        0,
+        344.09
+      ]
+    },
+    "physical_shaft": {
+      "class_field": "ShaftLengthAdultM",
+      "class_length_mm": 360,
+      "class_point_delta_mm": -34.50001835823059,
+      "comparison": "inside sourced adult family interval, not at 360 mm class point; 450 mm is separate bariatric variant",
+      "diameter_across_x_mm": 4.999999888241291,
+      "diameter_delta_mm": -1.1175870895385742e-07,
+      "entire_shaft_named_node_max_x_span_mm_not_used": 4.999999888241291,
+      "family_310_to_370_low_high_margins_mm": [
+        15.49998164176941,
+        44.50001835823059
+      ],
+      "gltf_root_z_mm": [
+        0.0,
+        325.4999816417694
+      ],
+      "length_mm": 325.4999816417694,
+      "node": "grasper_shaft",
+      "nominal_diameter_mm": 5,
+      "side_triangles": 116
+    },
+    "schema_version": 1,
+    "source_frames_url": "https://github.com/changxlu/nychackathon/blob/e21b5d95a5b56d4ba3bc5237fa20c300ad6312ea/assets/instruments/grasper/frames.json",
+    "space": "right-handed glTF root; mm unless explicitly named _m; root +Z distal"
+  },
   "cad_unit": "mm",
-  "glb_unit": "m",
-  "frame": "right-handed XYZ; +Z distal, +Y up; shaft x=y=0",
-  "hinge_center_mm": [
-    0,
-    0,
-    330.0
-  ],
-  "hinge_axis": [
-    1,
-    0,
-    0
-  ],
-  "closed_tip_ref_mm": [
-    0,
-    0,
-    353.2
-  ],
-  "contact_ref_jaw_local_mm": [
-    0,
-    0,
-    22.4
-  ],
-  "left_range_x_deg": [
-    0,
-    25.0
-  ],
-  "right_range_x_deg": [
-    0,
-    -25.0
-  ],
-  "closed_assembly_size_mm": [
-    17.200000199999998,
-    77.96982036641303,
-    446.0806270300832
-  ],
   "closed_assembly_bounds_mm": [
     [
       -8.600000099999999,
@@ -49,46 +122,77 @@
       353.2000001
     ]
   ],
-  "triangles": 9008,
+  "closed_assembly_size_mm": [
+    17.200000199999998,
+    77.96982036641303,
+    446.0806270300832
+  ],
+  "closed_tip_ref_mm": [
+    0,
+    0,
+    353.2
+  ],
+  "contact_ref_jaw_local_mm": [
+    0,
+    0,
+    22.4
+  ],
+  "frame": "right-handed XYZ; +Z distal, +Y up; shaft x=y=0",
+  "glb_unit": "m",
+  "hinge_axis": [
+    1,
+    0,
+    0
+  ],
+  "hinge_center_mm": [
+    0,
+    0,
+    330.0
+  ],
+  "left_range_x_deg": [
+    0,
+    25.0
+  ],
+  "model": "grasper_closed",
   "parts": {
-    "grasper_shaft": {
+    "grasper_handle": {
+      "local_max_mm": [
+        8.600000099999999,
+        8.600000099999999,
+        0.0
+      ],
+      "local_min_mm": [
+        -8.600000099999999,
+        -69.36982026641303,
+        -92.88062693008317
+      ],
       "origin_mm": [
         0,
         0,
         0
       ],
-      "local_min_mm": [
-        -2.5,
-        -2.5,
-        0.0
+      "size_mm": [
+        17.200000199999998,
+        77.96982036641303,
+        92.88062693008317
       ],
+      "triangles": 3600
+    },
+    "grasper_hinge": {
       "local_max_mm": [
         2.5,
         2.5,
-        325.5
-      ],
-      "size_mm": [
-        5.0,
-        5.0,
-        325.5
-      ],
-      "triangles": 228
-    },
-    "grasper_hinge": {
-      "origin_mm": [
-        0,
-        0,
-        330.0
+        1.45
       ],
       "local_min_mm": [
         -2.5,
         -2.5,
         -4.5
       ],
-      "local_max_mm": [
-        2.5,
-        2.5,
-        1.45
+      "origin_mm": [
+        0,
+        0,
+        330.0
       ],
       "size_mm": [
         5.0,
@@ -98,20 +202,20 @@
       "triangles": 720
     },
     "grasper_jaw_left": {
-      "origin_mm": [
-        0,
-        0,
-        330.0
+      "local_max_mm": [
+        2.3000001000000014,
+        1.3300001000000004,
+        23.2000001
       ],
       "local_min_mm": [
         -2.300000099999998,
         -1.9530210904807135,
         -1.4955364876686246
       ],
-      "local_max_mm": [
-        2.3000001000000014,
-        1.3300001000000004,
-        23.2000001
+      "origin_mm": [
+        0,
+        0,
+        330.0
       ],
       "size_mm": [
         4.600000199999999,
@@ -121,20 +225,20 @@
       "triangles": 2230
     },
     "grasper_jaw_right": {
-      "origin_mm": [
-        0,
-        0,
-        330.0
+      "local_max_mm": [
+        2.300000099999998,
+        1.9530210904807135,
+        23.2000001
       ],
       "local_min_mm": [
         -2.3000001000000014,
         -1.3300001000000001,
         -1.4955364876686246
       ],
-      "local_max_mm": [
-        2.300000099999998,
-        1.9530210904807135,
-        23.2000001
+      "origin_mm": [
+        0,
+        0,
+        330.0
       ],
       "size_mm": [
         4.600000199999999,
@@ -143,28 +247,34 @@
       ],
       "triangles": 2230
     },
-    "grasper_handle": {
+    "grasper_shaft": {
+      "local_max_mm": [
+        2.5,
+        2.5,
+        325.5
+      ],
+      "local_min_mm": [
+        -2.5,
+        -2.5,
+        0.0
+      ],
       "origin_mm": [
         0,
         0,
         0
       ],
-      "local_min_mm": [
-        -8.600000099999999,
-        -69.36982026641303,
-        -92.88062693008317
-      ],
-      "local_max_mm": [
-        8.600000099999999,
-        8.600000099999999,
-        0.0
-      ],
       "size_mm": [
-        17.200000199999998,
-        77.96982036641303,
-        92.88062693008317
+        5.0,
+        5.0,
+        325.5
       ],
-      "triangles": 3600
+      "triangles": 228
     }
-  }
+  },
+  "right_range_x_deg": [
+    0,
+    -25.0
+  ],
+  "schema_version": 1,
+  "triangles": 9008
 }

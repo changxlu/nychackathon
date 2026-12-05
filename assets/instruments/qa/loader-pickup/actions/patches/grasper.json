@@ -1,0 +1,141 @@
+{
+  "accepted_base_frames_sha256": [
+    "0cca64ee26d36833cc8a22cc3655ad99477ca766fbc732018c8cfb37a18ff4aa"
+  ],
+  "canonical_repo_path": "assets/instruments/grasper/frames.json",
+  "canonical_source_url": "https://github.com/changxlu/nychackathon/blob/e21b5d95a5b56d4ba3bc5237fa20c300ad6312ea/assets/instruments/grasper/frames.json",
+  "ops": [
+    {
+      "op": "test",
+      "path": "/model",
+      "value": "grasper_closed"
+    },
+    {
+      "op": "test",
+      "path": "/schema_version",
+      "value": 1
+    },
+    {
+      "op": "add",
+      "path": "/action_geometry",
+      "value": {
+        "audience": "@B-William, @A-devin; offline simulation recommendations. Additive sidecar only; not tool.json or a change to stock behavior.",
+        "full_visual_source_sha256": "742323c70b0350ac61045e561854599f7ca0724a432688e70e6b00025bbc195e",
+        "grasp": {
+          "alternative_closed_only": {
+            "center_root_mm": [
+              0,
+              0,
+              342.77
+            ],
+            "max_required_radius_by_angle_mm": {
+              "0": 9.99803342735882
+            },
+            "radius_mm": 10.0,
+            "residual_uncovered_patch_axial_length_mm": 0,
+            "verified_range_each_jaw_deg": [
+              0,
+              0
+            ],
+            "worst_radial_margin_mm": 0.0019665726411801643
+          },
+          "candidate_center_relative_to_host_tip_mm": [
+            0,
+            0,
+            -9.11
+          ],
+          "candidate_role": "all-gold-patch broad-phase only; NOT physical tissue capture or a replacement for tip/contact probe",
+          "closed_compact_covers_all_through_deg_per_jaw": 1.0625399946608614,
+          "contacts_closed_reference_root_mm": [
+            0.0,
+            0.0,
+            352.4
+          ],
+          "finite_opposing_patch_id_pairs": [
+            [
+              "inner_left_rail_xpos",
+              "inner_right_rail_xpos"
+            ],
+            [
+              "inner_left_rail_xneg",
+              "inner_right_rail_xneg"
+            ],
+            [
+              "inner_left_heel",
+              "inner_right_heel"
+            ],
+            [
+              "inner_left_nose",
+              "inner_right_nose"
+            ]
+          ],
+          "gold_patch_input_repo_path": "assets/instruments/grasper/companion-v2/grasper_contact_reference.json",
+          "gold_patch_input_sha256": "b3796907859d0dd52921fc3cf91206f06666372d0570c625d446e39e67888a14",
+          "hinge_axis_local": [
+            1,
+            0,
+            0
+          ],
+          "left_and_right_sign": [
+            1,
+            -1
+          ],
+          "min_full_range_corner_margin_mm": 0.06313776027899642,
+          "narrow_phase": "Require an eligible target with contacts on compatible opposed finite polygons from different jaws; pose-transform the candidate into each actual jaw local frame, check finite polygon, outward material normal pointing into the inter-jaw gap, and bilateral nature. A sphere hit alone is never sufficient. No force or deformation model.",
+          "old_grab": {
+            "closed_tip_root_mm": [
+              0.0,
+              0.0,
+              353.2
+            ],
+            "radius_mm": 10,
+            "separate_probe_radius_mm": 3
+          },
+          "pose_each_jaw_open_deg": [
+            0,
+            25
+          ],
+          "radius_mm": 11.7,
+          "residual_uncovered_gold_patch_axial_mm": 0,
+          "rigid_root_center_mm": [
+            0,
+            0,
+            344.09
+          ]
+        },
+        "physical_shaft": {
+          "class_field": "ShaftLengthAdultM",
+          "class_length_mm": 360,
+          "class_point_delta_mm": -34.50001835823059,
+          "comparison": "inside sourced adult family interval, not at 360 mm class point; 450 mm is separate bariatric variant",
+          "diameter_across_x_mm": 4.999999888241291,
+          "diameter_delta_mm": -1.1175870895385742e-07,
+          "entire_shaft_named_node_max_x_span_mm_not_used": 4.999999888241291,
+          "family_310_to_370_low_high_margins_mm": [
+            15.49998164176941,
+            44.50001835823059
+          ],
+          "gltf_root_z_mm": [
+            0.0,
+            325.4999816417694
+          ],
+          "length_mm": 325.4999816417694,
+          "node": "grasper_shaft",
+          "nominal_diameter_mm": 5,
+          "side_triangles": 116
+        },
+        "schema_version": 1,
+        "source_frames_url": "https://github.com/changxlu/nychackathon/blob/e21b5d95a5b56d4ba3bc5237fa20c300ad6312ea/assets/instruments/grasper/frames.json",
+        "space": "right-handed glTF root; mm unless explicitly named _m; root +Z distal"
+      }
+    }
+  ],
+  "primary_visual_source_local": "/home/adam/workspace/loader-pickup/actions/inputs/models/grasper_closed.glb",
+  "primary_visual_source_relative": "inputs/models/grasper_closed.glb",
+  "primary_visual_source_repo": "assets/instruments/grasper/grasper_closed.glb",
+  "schema": "loader-pickup/add-only-sidecar-envelope/1",
+  "tool": "grasper",
+  "verified_visual_sha256": [
+    "742323c70b0350ac61045e561854599f7ca0724a432688e70e6b00025bbc195e"
+  ]
+}

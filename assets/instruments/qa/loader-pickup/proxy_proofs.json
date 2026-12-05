@@ -1,0 +1,257 @@
+{
+  "clip_applier": {
+    "source_proxy_glb_sha256": "bb10c7caa2aa78fc79b0f1de7b97b3cf7ebf7dce03f0be047294387ea6f3baee",
+    "source_proxy_spec_sha256": "1efcc2d1c67106d591018481dd5944b7d77de17cd229909f95d1661b24d3969f",
+    "adapter_sha256": "c3228ab972a96d8c08900d7a0adc985d2b9e7dea368a568872dc3507b9b65c04",
+    "bodies": 15,
+    "source_volumes": [
+      {
+        "source_node": "clip_applier_proxy_shaft_tube",
+        "source_volume_m3": 6.131388315093384e-06,
+        "union_of_hulls_m3": 6.131388315093384e-06,
+        "relative_volume_error": 0.0,
+        "source_role": "gross candidate only; not an active face"
+      },
+      {
+        "source_node": "clip_applier_proxy_housing",
+        "source_volume_m3": 1.0812408156403528e-07,
+        "union_of_hulls_m3": 1.0812408247617846e-07,
+        "relative_volume_error": 8.43607783629352e-09,
+        "source_role": "gross candidate only; not an active face"
+      },
+      {
+        "source_node": "clip_applier_proxy_fork_stub_neg",
+        "source_volume_m3": 1.3182887727100929e-08,
+        "union_of_hulls_m3": 1.3182887727100927e-08,
+        "relative_volume_error": 1.1102230246251565e-16,
+        "source_role": "gross candidate only; not an active face"
+      },
+      {
+        "source_node": "clip_applier_proxy_pin_cap_neg",
+        "source_volume_m3": 7.841460100023435e-10,
+        "union_of_hulls_m3": 7.841460100023436e-10,
+        "relative_volume_error": 2.220446049250313e-16,
+        "source_role": "gross candidate only; not an active face"
+      },
+      {
+        "source_node": "clip_applier_proxy_fork_stub_pos",
+        "source_volume_m3": 1.3182887727100929e-08,
+        "union_of_hulls_m3": 1.3182887727100927e-08,
+        "relative_volume_error": 1.1102230246251565e-16,
+        "source_role": "gross candidate only; not an active face"
+      },
+      {
+        "source_node": "clip_applier_proxy_pin_cap_pos",
+        "source_volume_m3": 7.841460100023435e-10,
+        "union_of_hulls_m3": 7.841460100023436e-10,
+        "relative_volume_error": 2.220446049250313e-16,
+        "source_role": "gross candidate only; not an active face"
+      },
+      {
+        "source_node": "clip_applier_proxy_handle_body",
+        "source_volume_m3": 4.2986702627193605e-06,
+        "union_of_hulls_m3": 4.298670262719361e-06,
+        "relative_volume_error": 2.220446049250313e-16,
+        "source_role": "gross candidate only; not an active face"
+      },
+      {
+        "source_node": "clip_applier_proxy_left_backing",
+        "source_volume_m3": 1.1799548568335956e-08,
+        "union_of_hulls_m3": 1.179954856833596e-08,
+        "relative_volume_error": 2.220446049250313e-16,
+        "source_role": "gross candidate only; not an active face"
+      },
+      {
+        "source_node": "clip_applier_proxy_left_guide_tang_side",
+        "source_volume_m3": 7.634106959298616e-09,
+        "union_of_hulls_m3": 7.634106959298616e-09,
+        "relative_volume_error": 0.0,
+        "source_role": "gross candidate only; not an active face"
+      },
+      {
+        "source_node": "clip_applier_proxy_left_guide_free_side",
+        "source_volume_m3": 7.634106959298616e-09,
+        "union_of_hulls_m3": 7.634106959298616e-09,
+        "relative_volume_error": 0.0,
+        "source_role": "gross candidate only; not an active face"
+      },
+      {
+        "source_node": "clip_applier_proxy_left_tang_stub",
+        "source_volume_m3": 7.248150079593659e-09,
+        "union_of_hulls_m3": 7.248150079593659e-09,
+        "relative_volume_error": 0.0,
+        "source_role": "gross candidate only; not an active face"
+      },
+      {
+        "source_node": "clip_applier_proxy_right_backing",
+        "source_volume_m3": 1.179954856833596e-08,
+        "union_of_hulls_m3": 1.179954856833596e-08,
+        "relative_volume_error": 0.0,
+        "source_role": "gross candidate only; not an active face"
+      },
+      {
+        "source_node": "clip_applier_proxy_right_guide_tang_side",
+        "source_volume_m3": 7.634106959298616e-09,
+        "union_of_hulls_m3": 7.634106959298614e-09,
+        "relative_volume_error": 2.220446049250313e-16,
+        "source_role": "gross candidate only; not an active face"
+      },
+      {
+        "source_node": "clip_applier_proxy_right_guide_free_side",
+        "source_volume_m3": 7.634106959298616e-09,
+        "union_of_hulls_m3": 7.634106959298614e-09,
+        "relative_volume_error": 2.220446049250313e-16,
+        "source_role": "gross candidate only; not an active face"
+      },
+      {
+        "source_node": "clip_applier_proxy_right_tang_stub",
+        "source_volume_m3": 7.248150079593659e-09,
+        "union_of_hulls_m3": 7.24815007959366e-09,
+        "relative_volume_error": 2.220446049250313e-16,
+        "source_role": "gross candidate only; not an active face"
+      }
+    ]
+  },
+  "hook": {
+    "source_proxy_glb_sha256": "47508479f7e51f2c0da7e166ff3e19fe90a3bfa5e039a9017ba34de4a821a3f7",
+    "source_proxy_spec_sha256": "3c5eea6c74b0af690611f82e930443367fceebd89944dc47d3a9418eaa83e769",
+    "adapter_sha256": "67e8f350f9ca9c0c87deae9f97ec258dfcf51d8f2f1c1fc70df0c32c20bae99f",
+    "bodies": 30,
+    "source_volumes": [
+      {
+        "source_node": "px_insulated_shaft",
+        "source_volume_m3": 6.228173128876745e-06,
+        "union_of_hulls_m3": 6.2281731288767425e-06,
+        "relative_volume_error": 4.440892098500626e-16,
+        "source_role": "incidental_only"
+      },
+      {
+        "source_node": "px_insulator_1",
+        "source_volume_m3": 6.132425474341044e-08,
+        "union_of_hulls_m3": 6.132425548858324e-08,
+        "relative_volume_error": 1.2151355255340945e-08,
+        "source_role": "incidental_only"
+      },
+      {
+        "source_node": "px_insulator_2",
+        "source_volume_m3": 6.22332648931649e-08,
+        "union_of_hulls_m3": 6.223326517139887e-08,
+        "relative_volume_error": 4.470823933289125e-09,
+        "source_role": "incidental_only"
+      },
+      {
+        "source_node": "px_insulator_3",
+        "source_volume_m3": 5.557738061164999e-09,
+        "union_of_hulls_m3": 5.557738116818389e-09,
+        "relative_volume_error": 1.0013676554621043e-08,
+        "source_role": "incidental_only"
+      },
+      {
+        "source_node": "px_electrode_stem",
+        "source_volume_m3": 7.130922815570515e-09,
+        "union_of_hulls_m3": 7.130922815570516e-09,
+        "relative_volume_error": 2.220446049250313e-16,
+        "source_role": "candidate_only; test authored finite visual patch"
+      },
+      {
+        "source_node": "px_electrode_heel_a",
+        "source_volume_m3": 7.157847018476085e-10,
+        "union_of_hulls_m3": 7.15784686915611e-10,
+        "relative_volume_error": 2.086101802412088e-08,
+        "source_role": "candidate_only; test authored finite visual patch"
+      },
+      {
+        "source_node": "px_electrode_heel_b",
+        "source_volume_m3": 7.157846400350069e-10,
+        "union_of_hulls_m3": 7.157846359473662e-10,
+        "relative_volume_error": 5.710713013584723e-09,
+        "source_role": "candidate_only; test authored finite visual patch"
+      },
+      {
+        "source_node": "px_electrode_heel_c",
+        "source_volume_m3": 7.15784513941804e-10,
+        "union_of_hulls_m3": 7.157845239784193e-10,
+        "relative_volume_error": 1.4021839023214966e-08,
+        "source_role": "candidate_only; test authored finite visual patch"
+      },
+      {
+        "source_node": "px_electrode_limb",
+        "source_volume_m3": 1.9544467143522245e-09,
+        "union_of_hulls_m3": 1.954446734256573e-09,
+        "relative_volume_error": 1.0184134646706866e-08,
+        "source_role": "candidate_only; test authored finite visual patch"
+      }
+    ]
+  },
+  "scissors": {
+    "source_proxy_glb_sha256": "174b9f325c1e050aef0eed17f6b6153fd1c7cf5d9f429cdeec8ffefbee60dec7",
+    "source_proxy_spec_sha256": "08e88006c6748df46c5316905353a3de3587159107c42da4f9be2e3b43d5de2a",
+    "adapter_sha256": "707dae12ed18b8f32a0f87503ba3ca9d1982e3ac194ad494e1b12c59f5963d1b",
+    "bodies": 140,
+    "source_volumes": [
+      {
+        "source_node": "scissors_proxy_distal_shaft",
+        "source_volume_m3": 4.209520478363899e-07,
+        "union_of_hulls_m3": 4.2095204783639007e-07,
+        "relative_volume_error": 4.440892098500626e-16,
+        "source_role": "gross candidate only; not an active face"
+      },
+      {
+        "source_node": "scissors_proxy_clevis",
+        "source_volume_m3": 2.7011051668984126e-08,
+        "union_of_hulls_m3": 2.7011051668984136e-08,
+        "relative_volume_error": 4.440892098500626e-16,
+        "source_role": "gross candidate only; not an active face"
+      },
+      {
+        "source_node": "scissors_proxy_pin",
+        "source_volume_m3": 7.140566498458578e-09,
+        "union_of_hulls_m3": 7.140566498458579e-09,
+        "relative_volume_error": 2.220446049250313e-16,
+        "source_role": "gross candidate only; not an active face"
+      },
+      {
+        "source_node": "scissors_proxy_left_heel",
+        "source_volume_m3": 1.0164490591357e-08,
+        "union_of_hulls_m3": 1.0164490591357002e-08,
+        "relative_volume_error": 2.220446049250313e-16,
+        "source_role": "gross candidate only; not an active face"
+      },
+      {
+        "source_node": "scissors_proxy_left_working",
+        "source_volume_m3": 1.2110076387933946e-08,
+        "union_of_hulls_m3": 1.2110076387933943e-08,
+        "relative_volume_error": 2.220446049250313e-16,
+        "source_role": "gross candidate only; not an active face"
+      },
+      {
+        "source_node": "scissors_proxy_left_end",
+        "source_volume_m3": 9.52814035698376e-09,
+        "union_of_hulls_m3": 9.528140356983757e-09,
+        "relative_volume_error": 3.3306690738754696e-16,
+        "source_role": "gross candidate only; not an active face"
+      },
+      {
+        "source_node": "scissors_proxy_right_heel",
+        "source_volume_m3": 1.0295362009648412e-08,
+        "union_of_hulls_m3": 1.0295362009648408e-08,
+        "relative_volume_error": 3.3306690738754696e-16,
+        "source_role": "gross candidate only; not an active face"
+      },
+      {
+        "source_node": "scissors_proxy_right_working",
+        "source_volume_m3": 1.2811506689166286e-08,
+        "union_of_hulls_m3": 1.2811506689166286e-08,
+        "relative_volume_error": 0.0,
+        "source_role": "gross candidate only; not an active face"
+      },
+      {
+        "source_node": "scissors_proxy_right_end",
+        "source_volume_m3": 8.3685815604265e-09,
+        "union_of_hulls_m3": 8.368581560426498e-09,
+        "relative_volume_error": 2.220446049250313e-16,
+        "source_role": "gross candidate only; not an active face"
+      }
+    ]
+  }
+}

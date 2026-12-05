@@ -1,0 +1,74 @@
+{
+  "accepted_base_frames_sha256": [
+    "d8aded02958861fef344a0e0663e1f33422b8b4ad5c7a8cef3234ec6e8793123"
+  ],
+  "canonical_repo_path": "assets/instruments/hook/frames.json",
+  "canonical_source_url": "https://github.com/changxlu/nychackathon/blob/e1c856726d9413df1dada0e4bc88343ac898a79a/assets/instruments/hook/frames.json",
+  "ops": [
+    {
+      "op": "test",
+      "path": "/model",
+      "value": "hook"
+    },
+    {
+      "op": "test",
+      "path": "/schema_version",
+      "value": 1
+    },
+    {
+      "op": "test",
+      "path": "/asset_sha256",
+      "value": "7b47ea4c072eca259ae7d6bf1fef5c3a02a370ef9d04b8638804702bb410ee85"
+    },
+    {
+      "op": "add",
+      "path": "/action_geometry",
+      "value": {
+        "active_reference": {
+          "existing_node": "hook_root/hook_active_tip",
+          "meaning": "existing fixed electrode datum, not shaft length; no geometry edits",
+          "position_root_mm": [
+            0.0,
+            -1.9,
+            353.2
+          ],
+          "unchanged": true
+        },
+        "audience": "@B-William, @A-devin; offline simulation recommendations. Additive sidecar only; not tool.json or a change to stock behavior.",
+        "full_visual_source_sha256": "7b47ea4c072eca259ae7d6bf1fef5c3a02a370ef9d04b8638804702bb410ee85",
+        "physical_shaft": {
+          "class_field": "ShaftLengthAdultM",
+          "class_length_mm": 360,
+          "class_point_delta_mm": -34.4999885559082,
+          "comparison": "inside sourced adult family interval, not at 360 mm class point; 450 mm is separate bariatric variant",
+          "diameter_across_x_mm": 4.999999888241291,
+          "diameter_delta_mm": -1.1175870895385742e-07,
+          "entire_shaft_named_node_max_x_span_mm_not_used": 4.999999888241291,
+          "family_310_to_370_low_high_margins_mm": [
+            15.500011444091797,
+            44.4999885559082
+          ],
+          "gltf_root_z_mm": [
+            0.0,
+            325.5000114440918
+          ],
+          "length_mm": 325.5000114440918,
+          "node": "hook_shaft",
+          "nominal_diameter_mm": 5,
+          "side_triangles": 96
+        },
+        "schema_version": 1,
+        "source_frames_url": "https://github.com/changxlu/nychackathon/blob/e1c856726d9413df1dada0e4bc88343ac898a79a/assets/instruments/hook/frames.json",
+        "space": "right-handed glTF root; mm unless explicitly named _m; root +Z distal"
+      }
+    }
+  ],
+  "primary_visual_source_local": "/home/adam/workspace/loader-pickup/actions/inputs/models/hook.glb",
+  "primary_visual_source_relative": "inputs/models/hook.glb",
+  "primary_visual_source_repo": "assets/instruments/hook/hook.glb",
+  "schema": "loader-pickup/add-only-sidecar-envelope/1",
+  "tool": "hook",
+  "verified_visual_sha256": [
+    "7b47ea4c072eca259ae7d6bf1fef5c3a02a370ef9d04b8638804702bb410ee85"
+  ]
+}

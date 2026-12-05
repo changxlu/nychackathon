@@ -1,0 +1,162 @@
+{
+  "schema_version": 1,
+  "profile_id": "hook.physics_alignment.v1",
+  "scope": "Asset-side offline adapter, not auto-loaded. Simulation only; no clinical or electrical model.",
+  "tool_ids": [
+    "hook"
+  ],
+  "reference_code": {
+    "main_commit": "64de7dae8d29b2a7648f5bee1cd248928729036e",
+    "runtime_class": "SurgSim.Hook (L-shaped); not the separate JHookCautery library variant"
+  },
+  "assets": {
+    "default": "hook.glb",
+    "variants": [
+      {
+        "file": "hook.glb",
+        "sha256": "7b47ea4c072eca259ae7d6bf1fef5c3a02a370ef9d04b8638804702bb410ee85",
+        "authored_rest": "fixed",
+        "default_controller": "rigid",
+        "embedded_jaw_animation": null
+      }
+    ],
+    "loose_frames": "frames.json",
+    "loose_frames_sha256": "44163a16b5b4cc31ceda49302231460bf14bb885c473ec2cd4d14aaa3ca1b4b4",
+    "companion_directory": "companion",
+    "full_frames_member": "hook_frames.json",
+    "contact_member": "hook_contact_reference.json",
+    "proxy_spec_member": "proxy_spec.json",
+    "proxy_visual_member": "proxy_reference.glb",
+    "loader_document": "tool.json",
+    "optional_render_lod": {
+      "file": "lod/hook_lod.glb",
+      "sha256": "3b633c50a722291a34cca67e80562f5c72ca10a3ec266ac7e1b4db395e3c4e59",
+      "not_automatically_selected": true
+    },
+    "stock_proxy_adapter": "loader-v2/contact_reference.json",
+    "physical_source_sidecars": "The original companion directory is a preserved authoring fixture. Root frames/profile + tool.json are authoritative for this pickup. Never let an old companion ZIP replace them."
+  },
+  "mount": {
+    "imported_semantic_root": "hook_root",
+    "parent_space": "B tip frame, metres, +Z distal; use one pose driver",
+    "tracking_anchor": "hook_active_tip: fixed off-axis point on the rendered terminal rim",
+    "authored_root_to_closed_tip_m": [
+      0.0,
+      -0.0019,
+      0.3532
+    ],
+    "tip_from_imported_visual_root": {
+      "position_m": [
+        0,
+        0.0019,
+        -0.3532
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "hinge_in_tip_m": null,
+    "local_hinge_rotation_axis": null,
+    "raw_gltf_to_unity_position_diagonal": [
+      -1,
+      1,
+      1
+    ],
+    "raw_gltf_to_unity_quaternion_xyzw_component_factors": [
+      1,
+      -1,
+      -1,
+      1
+    ],
+    "rigid_composition": "Unity mount t=-H*tip, R=identity; H=diag(-1,1,1) only for raw glTF numbers, never apply another flip to an imported Transform."
+  },
+  "input": {
+    "telemetry": "Shipped fixed L-hook reports jaw=0 while simulated activation is held; jaw=1 otherwise. Not a degree of freedom.",
+    "range": [
+      0,
+      1
+    ],
+    "reset_jaw": 1,
+    "drive": "no geometry animation; preserve B-owned simulated state and existing telemetry",
+    "linear_deg_at_jaw_0_then_1": {}
+  },
+  "registration": {
+    "root_from_asset_grip": {
+      "position_m": [
+        0.0,
+        -0.001,
+        -0.07
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    "asset_grip_from_closed_tip": {
+      "position_m": [
+        0.0,
+        -0.0009,
+        0.4232
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    "world_from_root": "Use a calibrated device-to-grip solve OR the desktop tip solve, never both.",
+    "scene_port": {
+      "default_shaft_station_m": 0.16275,
+      "straight_interval_m": [
+        0,
+        0.3255
+      ],
+      "override": "Fixed scenario port is authoritative; reject out-of-span."
+    }
+  },
+  "contact": {
+    "finite_region": "active_inner_limb_and_terminal",
+    "finite_contact_member": "hook_contact_reference.json",
+    "candidate_only_proxy_meshes": true,
+    "inactive_shafts": [
+      "hook_shaft",
+      "hook_neck"
+    ],
+    "shipped_probe_not_asset_geometry": {
+      "radius_m": 0.0015,
+      "center_tip_m": [
+        0,
+        -0.002,
+        0
+      ],
+      "note": "Procedural L-hook overlap query is not equivalent to the finite face set. Do not reuse it as proof of active patch contact."
+    },
+    "contact_offset_m": null,
+    "force": null,
+    "thermal_model": null
+  },
+  "binding_status": {
+    "main": "Unintegrated offline asset. B owns instrument import, runtime contact filtering and all events; no animation binding required. Does not replace the J-hook.",
+    "proxy_attachment": "Only graft the three documented carriers at identity. Do not render proxy, add an active solid, or attach duplicate bodies.",
+    "release_gate": "Check native scale, off-axis tip mapping, inactive shaft rejection and UI/telemetry unchanged in Unity. No runtime results claimed."
+  },
+  "sources": {
+    "asset_spec": "../TOOL_SPEC.md",
+    "review": "../TOOL_REVIEW.md",
+    "reference": "../grasper/frames.json",
+    "physics_template": "../grasper/physics_profile.json",
+    "shaft_source": "../grasper/companion-v2/motion-render/raw/shaft_step.json",
+    "runtime": "unity/Assets/Scripts/Runtime/Instruments/Hook.cs (repository root)"
+  }
+}

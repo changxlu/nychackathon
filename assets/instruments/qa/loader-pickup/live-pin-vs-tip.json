@@ -1,0 +1,251 @@
+{
+  "acceptance_pin": "e21b5d95a5b56d4ba3bc5237fa20c300ad6312ea",
+  "observed_main": "1a3191f2f9a827593aa061f896d4e989dba5c05e",
+  "observed_main_url": "https://github.com/changxlu/nychackathon/commit/1a3191f2f9a827593aa061f896d4e989dba5c05e",
+  "observed_utc": "2026-12-05T08:29:38.016891+00:00",
+  "proposed_PR": "https://github.com/changxlu/nychackathon/pull/151",
+  "PR151_is_merged": true,
+  "PR151_state": "closed",
+  "PR151_head": "317c367552a7eaee86d1c84d53ed926f7c8391e6",
+  "pr_head_refs": {
+    "refs/heads/main": "1a3191f2f9a827593aa061f896d4e989dba5c05e",
+    "refs/pull/139/head": "d1006894c552e162aa882533dd9725361b71065e",
+    "refs/pull/144/head": "e1c856726d9413df1dada0e4bc88343ac898a79a",
+    "refs/pull/147/head": "b27de44ca0d016393e5ab42699399162446a753b",
+    "refs/pull/151/head": "317c367552a7eaee86d1c84d53ed926f7c8391e6"
+  },
+  "checked_paths": 35,
+  "differences_tip_vs_pin": [
+    "assets/case_001/centerlines.json",
+    "assets/case_001/common_bile_duct.glb",
+    "assets/case_001/manifest.json",
+    "assets/case_004/centerlines.json",
+    "assets/case_004/common_bile_duct.glb",
+    "assets/case_004/cystic_artery.glb",
+    "assets/case_004/cystic_duct.glb",
+    "assets/case_004/hepatocystic_fat.glb",
+    "assets/case_004/manifest.json",
+    "unity/docs/instruments/grasper-model-hook.md"
+  ],
+  "differences_proposal_vs_pin": [
+    "assets/case_001/manifest.json",
+    "assets/case_004/centerlines.json",
+    "assets/case_004/common_bile_duct.glb",
+    "assets/case_004/cystic_artery.glb",
+    "assets/case_004/cystic_duct.glb",
+    "assets/case_004/hepatocystic_fat.glb",
+    "assets/case_004/manifest.json"
+  ],
+  "entries": {
+    "assets/case_001/centerlines.json": {
+      "acceptance": "67e11590f2c1fdb83f5dcac7464194423049d9d6",
+      "current_main": "da17aaa3b876a9ef81f0d42c4e76dde454916246",
+      "PR151": "67e11590f2c1fdb83f5dcac7464194423049d9d6"
+    },
+    "assets/case_001/colon.glb": {
+      "acceptance": "3e7b3224c5df22e7994d412c42d756df662cb3d8",
+      "current_main": "3e7b3224c5df22e7994d412c42d756df662cb3d8",
+      "PR151": "3e7b3224c5df22e7994d412c42d756df662cb3d8"
+    },
+    "assets/case_001/common_bile_duct.glb": {
+      "acceptance": "49cb7e792e0dca3fa35fed47818db45a1edf5253",
+      "current_main": "fdcbdcb39fcaef53cf6c215bfc9ab86c2ef5aa2e",
+      "PR151": "49cb7e792e0dca3fa35fed47818db45a1edf5253"
+    },
+    "assets/case_001/cystic_artery.glb": {
+      "acceptance": "f252a6962ac34b82eb870b9372e10639f87ac2fa",
+      "current_main": "f252a6962ac34b82eb870b9372e10639f87ac2fa",
+      "PR151": "f252a6962ac34b82eb870b9372e10639f87ac2fa"
+    },
+    "assets/case_001/cystic_duct.glb": {
+      "acceptance": "c282227a166cef36fef4c0fca6bdc5e2b0be9b0b",
+      "current_main": "c282227a166cef36fef4c0fca6bdc5e2b0be9b0b",
+      "PR151": "c282227a166cef36fef4c0fca6bdc5e2b0be9b0b"
+    },
+    "assets/case_001/cystic_plate.glb": {
+      "acceptance": "a10f7ef4ed74a8ee1d0f06c8053ee9be64f9e914",
+      "current_main": "a10f7ef4ed74a8ee1d0f06c8053ee9be64f9e914",
+      "PR151": "a10f7ef4ed74a8ee1d0f06c8053ee9be64f9e914"
+    },
+    "assets/case_001/duodenum.glb": {
+      "acceptance": "3c762d385faaee139684148cc3f4879730843ba9",
+      "current_main": "3c762d385faaee139684148cc3f4879730843ba9",
+      "PR151": "3c762d385faaee139684148cc3f4879730843ba9"
+    },
+    "assets/case_001/gallbladder.glb": {
+      "acceptance": "f0c3e87764a78cd6d235ca1d2b7eb3d7db7f14cf",
+      "current_main": "f0c3e87764a78cd6d235ca1d2b7eb3d7db7f14cf",
+      "PR151": "f0c3e87764a78cd6d235ca1d2b7eb3d7db7f14cf"
+    },
+    "assets/case_001/hepatocystic_fat.glb": {
+      "acceptance": "27eb157fea12bcf756a95a6db512276df591335c",
+      "current_main": "27eb157fea12bcf756a95a6db512276df591335c",
+      "PR151": "27eb157fea12bcf756a95a6db512276df591335c"
+    },
+    "assets/case_001/liver.glb": {
+      "acceptance": "e7b837e12ad16b8312da0d3cb86f6b439618353a",
+      "current_main": "e7b837e12ad16b8312da0d3cb86f6b439618353a",
+      "PR151": "e7b837e12ad16b8312da0d3cb86f6b439618353a"
+    },
+    "assets/case_001/manifest.json": {
+      "acceptance": "519a72447e5098167cef29c3e5832c1f9263498d",
+      "current_main": "cf52602edae0d7a33a2787674db6bdb9c24914f5",
+      "PR151": "42eabdf482aa42d8fc20d377dfa01d83977fe84d"
+    },
+    "assets/case_001/pancreas.glb": {
+      "acceptance": "97450bf56fc9999b96e1f2800795c5bc8a1daa49",
+      "current_main": "97450bf56fc9999b96e1f2800795c5bc8a1daa49",
+      "PR151": "97450bf56fc9999b96e1f2800795c5bc8a1daa49"
+    },
+    "assets/case_001/portal_vein_and_splenic_vein.glb": {
+      "acceptance": "94dae3d2e24c5c6f896e552a9521a0b54020c862",
+      "current_main": "94dae3d2e24c5c6f896e552a9521a0b54020c862",
+      "PR151": "94dae3d2e24c5c6f896e552a9521a0b54020c862"
+    },
+    "assets/case_001/stomach.glb": {
+      "acceptance": "503372f50d50c778c48d9dd40376b295c6049ac6",
+      "current_main": "503372f50d50c778c48d9dd40376b295c6049ac6",
+      "PR151": "503372f50d50c778c48d9dd40376b295c6049ac6"
+    },
+    "assets/case_004/centerlines.json": {
+      "acceptance": "c80594498f440c70278a19f5c2c0d5018cdb5c33",
+      "current_main": "e02c2d82cb558b859450dfd759310c273874ad2f",
+      "PR151": "771df549d0a759c69aecba9f86f701b1622985ef"
+    },
+    "assets/case_004/colon.glb": {
+      "acceptance": "78b2ece16e8eb978fc494c323f518baf2433bee7",
+      "current_main": "78b2ece16e8eb978fc494c323f518baf2433bee7",
+      "PR151": "78b2ece16e8eb978fc494c323f518baf2433bee7"
+    },
+    "assets/case_004/common_bile_duct.glb": {
+      "acceptance": "54d32761e99cc7c3488ea7a2a9a5dc645c6e3648",
+      "current_main": "3d2828cc7e411c0ee0eb946e0874163f27dd2ca9",
+      "PR151": "4c22bfb6964e81fb1be40c14bf918151373bd1e5"
+    },
+    "assets/case_004/cystic_artery.glb": {
+      "acceptance": "3ae83ab4db336a964b1585bd4b153b6fa9b1accb",
+      "current_main": "58146f1b191a728adbebc44ffe36507ef0ce552d",
+      "PR151": "58146f1b191a728adbebc44ffe36507ef0ce552d"
+    },
+    "assets/case_004/cystic_duct.glb": {
+      "acceptance": "bc22c5462aa1375d74485ce1b84de0f096839555",
+      "current_main": "b7f102b0f6d0ed4bd62ce6815b2f49152ff2f6b6",
+      "PR151": "b7f102b0f6d0ed4bd62ce6815b2f49152ff2f6b6"
+    },
+    "assets/case_004/cystic_plate.glb": {
+      "acceptance": "dd3b127d285b430ba28689268f61c22b7b481a31",
+      "current_main": "dd3b127d285b430ba28689268f61c22b7b481a31",
+      "PR151": "dd3b127d285b430ba28689268f61c22b7b481a31"
+    },
+    "assets/case_004/duodenum.glb": {
+      "acceptance": "1464a9e88a094c35349d5e5f085704a375488c7f",
+      "current_main": "1464a9e88a094c35349d5e5f085704a375488c7f",
+      "PR151": "1464a9e88a094c35349d5e5f085704a375488c7f"
+    },
+    "assets/case_004/gallbladder.glb": {
+      "acceptance": "9a687e2e259fdcad770d064da788c36a7cb7cf2e",
+      "current_main": "9a687e2e259fdcad770d064da788c36a7cb7cf2e",
+      "PR151": "9a687e2e259fdcad770d064da788c36a7cb7cf2e"
+    },
+    "assets/case_004/hepatocystic_fat.glb": {
+      "acceptance": "27e2255905d417feafe7865bae041b0ab0a27a7e",
+      "current_main": "d664a17ab1e398b2855ddc9f9cef11791fc134c5",
+      "PR151": "d664a17ab1e398b2855ddc9f9cef11791fc134c5"
+    },
+    "assets/case_004/liver.glb": {
+      "acceptance": "9e38462ed54033e489546f643ebb0c3c259d81fc",
+      "current_main": "9e38462ed54033e489546f643ebb0c3c259d81fc",
+      "PR151": "9e38462ed54033e489546f643ebb0c3c259d81fc"
+    },
+    "assets/case_004/manifest.json": {
+      "acceptance": "e22722a12fa506006edfa3eac92303177b33bb74",
+      "current_main": "c64d4e1316a77e9112a1b5af460a7aa390256b6c",
+      "PR151": "cf5803ca60d170dde1cccd2a368266822a1b5bf4"
+    },
+    "assets/case_004/pancreas.glb": {
+      "acceptance": "1536d26012f9f0ee06dc0e1539c509d844f7e241",
+      "current_main": "1536d26012f9f0ee06dc0e1539c509d844f7e241",
+      "PR151": "1536d26012f9f0ee06dc0e1539c509d844f7e241"
+    },
+    "assets/case_004/portal_vein_and_splenic_vein.glb": {
+      "acceptance": "b403c5809206fa30b30b1ff9e0abc40cd695360c",
+      "current_main": "b403c5809206fa30b30b1ff9e0abc40cd695360c",
+      "PR151": "b403c5809206fa30b30b1ff9e0abc40cd695360c"
+    },
+    "assets/case_004/stomach.glb": {
+      "acceptance": "5515754e7e09eac88afffdfe7268b99407839c8c",
+      "current_main": "5515754e7e09eac88afffdfe7268b99407839c8c",
+      "PR151": "5515754e7e09eac88afffdfe7268b99407839c8c"
+    },
+    "unity/Assets/Scripts/Runtime/Instruments/ToolModelLoader.cs": {
+      "acceptance": "9282ac315402888a0c61bc7175f1aa56bb81c768",
+      "current_main": "9282ac315402888a0c61bc7175f1aa56bb81c768",
+      "PR151": "9282ac315402888a0c61bc7175f1aa56bb81c768"
+    },
+    "unity/Assets/Scripts/Runtime/Instruments/ToolSpec.cs": {
+      "acceptance": "00ee4ab2e2c07ce81cf7b1ae73585330fce06eca",
+      "current_main": "00ee4ab2e2c07ce81cf7b1ae73585330fce06eca",
+      "PR151": "00ee4ab2e2c07ce81cf7b1ae73585330fce06eca"
+    },
+    "unity/docs/instruments/grasper-model-hook.md": {
+      "acceptance": "cf0468d0a7ab6acf8a040ffd3d865e1f45355878",
+      "current_main": "3e03c0013eae45a8788cda5fa5e60160bf0d12bf",
+      "PR151": "cf0468d0a7ab6acf8a040ffd3d865e1f45355878"
+    },
+    "unity/Assets/Scripts/Runtime/Chole/CholeConfig.cs": {
+      "acceptance": "02450e5b36e0b286963bfcdc528a7cd73f505757",
+      "current_main": "02450e5b36e0b286963bfcdc528a7cd73f505757",
+      "PR151": "02450e5b36e0b286963bfcdc528a7cd73f505757"
+    },
+    "unity/Assets/Scripts/Runtime/Chole/CholeScene.cs": {
+      "acceptance": "1fc524cde5e3d2bcbf5a28c7f71c94ded76359e8",
+      "current_main": "1fc524cde5e3d2bcbf5a28c7f71c94ded76359e8",
+      "PR151": "1fc524cde5e3d2bcbf5a28c7f71c94ded76359e8"
+    },
+    "unity/Assets/Scripts/Runtime/Chole/TubeModel.cs": {
+      "acceptance": "37cf5696b872c3b5a181143202e18032fe0c71f2",
+      "current_main": "37cf5696b872c3b5a181143202e18032fe0c71f2",
+      "PR151": "37cf5696b872c3b5a181143202e18032fe0c71f2"
+    },
+    "unity/Assets/Scripts/Runtime/Instruments/Scissors.cs": {
+      "acceptance": "9b2fddba2a9d574c0f8da916785508da988b6c2a",
+      "current_main": "9b2fddba2a9d574c0f8da916785508da988b6c2a",
+      "PR151": "9b2fddba2a9d574c0f8da916785508da988b6c2a"
+    }
+  },
+  "qualification": "Pinned case results are NOT current-main acceptance. PR151 rerouted case_004; PR152 changes both case inventories, CBD and centerlines. Repeat both cases against new input hashes; new bite/contact behavior needs an actual scene check.",
+  "additional_tip_paths": {
+    "assets/case_001/common_hepatic_duct.glb": {
+      "acceptance": null,
+      "observed_main": "69088b7dd5bda45a653e8baa1846e861a7f5050f"
+    },
+    "assets/case_001/right_hepatic_artery.glb": {
+      "acceptance": null,
+      "observed_main": "fa1848c74c322e18d00d51f0a94d7b8551370ebf"
+    },
+    "assets/case_001/step_targets.json": {
+      "acceptance": null,
+      "observed_main": "0aedf8551d3e520b4ac506961c129e56de04882f"
+    },
+    "assets/case_004/common_hepatic_duct.glb": {
+      "acceptance": null,
+      "observed_main": "daafe8ce1d304b63e4c6b09849eae19023223f26"
+    },
+    "assets/case_004/right_hepatic_artery.glb": {
+      "acceptance": null,
+      "observed_main": "6b659b13e2f84c8e23b8d51e78e66e0bcea90d36"
+    },
+    "assets/case_004/step_targets.json": {
+      "acceptance": null,
+      "observed_main": "c48d1b68d453c1babeb2dc3c623af74b5c600acf"
+    }
+  },
+  "stock_source_changes_versus_pinned": {
+    "ToolModel.cs": {
+      "path": "unity/Assets/Scripts/Runtime/Instruments/ToolModel.cs",
+      "acceptance_sha256": "21f5eecfd332c7eabd854c915421ae55ce65a30f9ea655baae96f6f83b3891ea",
+      "observed_sha256": "5414fb27b6869c7983c72a5fd49899813c6c97d8f9a127842a18e8c1573b815a"
+    }
+  },
+  "observed_main_merge_subject": "Merge pull request #152 from changxlu/a/hepatic-duct-artery"
+}

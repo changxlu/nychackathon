@@ -1,0 +1,15 @@
+{
+  "base_sha256": "7fa6c49bf0c430ec24d50fabdc72cac9dbc2a776a47b82979679977ad011b9b5",
+  "output_sha256": "6ed9b86e047492de38d3901625a9043c4a4ba42d2048b1a3837dc920f155acfa",
+  "unchanged_bin_chunk_sha256": "8d3d976dfe0e1c6c41a835be15f5a85b99525753ac9c9d0df0921915e831d453",
+  "original_nodes": 8,
+  "added_root_child": {
+    "name": "clip_applier_tip_ref_closed",
+    "translation": [
+      0.0,
+      0.0,
+      0.348074072223
+    ]
+  },
+  "unchanged_after_removing_single_node_and_child_index": true
+}

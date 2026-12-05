@@ -1,0 +1,113 @@
+{
+  "schema_version": 1,
+  "asset": "hook.glb",
+  "asset_sha256": "7b47ea4c072eca259ae7d6bf1fef5c3a02a370ef9d04b8638804702bb410ee85",
+  "reference_root": "hook_root",
+  "coordinate_system": "Right-handed glTF: +Z distal, +Y up, +X transverse. Model root at shaft centre/handle junction. Unity importer converts handedness once.",
+  "rest_pose": "fixed",
+  "frame_count": 6,
+  "frames": [
+    {
+      "name": "hook_active_tip",
+      "role": "sample on cap/terminal-band boundary; +Z distal-most rim",
+      "source_node_path": "hook_root/hook_active_tip",
+      "position_root_m": [
+        0.0,
+        -0.0019,
+        0.3532
+      ],
+      "rotation_local_to_root_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "name": "hook_distal_datum",
+      "role": "fixed station only; not a pivot",
+      "source_node_path": "hook_root/hook_distal_datum",
+      "position_root_m": [
+        0.0,
+        0.0,
+        0.33
+      ],
+      "rotation_local_to_root_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "name": "hook_shaft_origin",
+      "role": "shaft centre at handle junction",
+      "source_node_path": "hook_root/hook_shaft_origin",
+      "position_root_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_local_to_root_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "name": "hook_controller_grip",
+      "role": "illustrative fixed grip datum, device override required",
+      "source_node_path": null,
+      "position_root_m": [
+        0.0,
+        -0.001,
+        -0.07
+      ],
+      "rotation_local_to_root_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "name": "hook_trocar",
+      "role": "nominal straight-shaft registration, not a world-space port",
+      "source_node_path": null,
+      "position_root_m": [
+        0.0,
+        0.0,
+        0.16275
+      ],
+      "rotation_local_to_root_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "name": "hook_axial_reach",
+      "role": "shaft-axis projection only; not a contact point",
+      "source_node_path": null,
+      "position_root_m": [
+        0.0,
+        0.0,
+        0.3532
+      ],
+      "rotation_local_to_root_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ]
+    }
+  ],
+  "hinge_root_m": null,
+  "joint": null,
+  "straight_station_interval_m": [
+    0,
+    0.3255
+  ]
+}

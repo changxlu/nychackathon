@@ -1,0 +1,131 @@
+{
+  "schema_version": 1,
+  "profile_id": "scissors.physics_alignment.v1",
+  "scope": "Asset-side adapter metadata, no Unity code or change to gameplay/Contract 2. Training only.",
+  "tool_ids": [
+    "scissors"
+  ],
+  "reference_code": {
+    "main_commit": "459f0895a377e6a042e22318d7dc1ab4e6e5bc86",
+    "historical_evidence_pr139": "d44d9b2c31fcc0b1abb7d7878572e3f41baaa367"
+  },
+  "assets": {
+    "default": "scissors.glb",
+    "variants": [
+      {
+        "file": "scissors.glb",
+        "sha256": "cb07db253de5092560ab8da08990a166f0a64d0ca382c1f09224e939a725f6c1",
+        "authored_rest": "closed",
+        "default_controller": "manual_absolute_local_rotation",
+        "embedded_jaw_animation": null
+      }
+    ],
+    "loose_frames": "frames.json",
+    "loose_frames_sha256": "b3371c840fe62e5db7a861060daee015da34c8ada5f579b0c9d6d41bfaa82e74",
+    "companion_directory": "companion",
+    "full_frames_member": "scissors_frames.json",
+    "contact_member": "scissors_contact_reference.json",
+    "proxy_spec_member": "proxy_spec.json",
+    "proxy_visual_member": "proxy_reference.glb",
+    "loader_document": "tool.json",
+    "optional_render_lod": {
+      "file": "lod/scissors_lod.glb",
+      "sha256": "c73c1f54d28f44d52c1797bbc3f5875ed60cd9b6ba3fe9d35f566085bd2efcb7",
+      "not_automatically_selected": true
+    },
+    "stock_proxy_adapter": "loader-v2/contact_reference.json",
+    "physical_source_sidecars": "The original companion directory is a preserved authoring fixture. Root frames/profile + tool.json are authoritative for this pickup. Never let an old companion ZIP replace them."
+  },
+  "mount": {
+    "parent_space": "controller tip, imported Unity metres",
+    "imported_semantic_root": "scissors_root",
+    "tracking_anchor": "fixed axial closed tip plane (not a contact point)",
+    "authored_root_to_closed_tip_m": [
+      0,
+      0,
+      0.3532
+    ],
+    "tip_from_imported_visual_root": {
+      "position_m": [
+        0,
+        0,
+        -0.3532
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "hinge_in_tip_m": [
+      0,
+      0,
+      -0.0232
+    ],
+    "raw_gltf_to_unity_position_diagonal": [
+      -1,
+      1,
+      1
+    ],
+    "raw_gltf_to_unity_quaternion_xyzw_component_factors": [
+      1,
+      -1,
+      -1,
+      1
+    ],
+    "rule": "Importer converts once, do not mirror, rotate or translate the hinge twice."
+  },
+  "input": {
+    "telemetry": "j=0 closed, 1 open. Absolute rotation about authored local +X; never additive.",
+    "range": [
+      0,
+      1
+    ],
+    "linear_deg_at_jaw_0_then_1": {
+      "scissors_jaw_left": [
+        0,
+        -22
+      ],
+      "scissors_jaw_right": [
+        0,
+        22
+      ]
+    },
+    "upper_node": "scissors_jaw_left",
+    "lower_node": "scissors_jaw_right",
+    "bounds_policy": "reject nonfinite, clamp finite to [0,1]"
+  },
+  "registration": {
+    "scene_port": {
+      "default_shaft_station_m": 0.16275,
+      "straight_interval_m": [
+        0,
+        0.3255
+      ]
+    },
+    "grip": "No calibrated XR hand grip is claimed."
+  },
+  "contact": {
+    "marked_cutting_point": "scissors_root/scissors_jaw_left/scissors_cutting_point",
+    "other_land_point": "scissors_root/scissors_jaw_right/scissors_opposing_edge_point",
+    "eligible_regions": [
+      "left_finite_land",
+      "right_finite_land"
+    ],
+    "region_source": "companion/scissors_contact_reference.json",
+    "inactive": "backs, flats outside patches, rounded tips, pin, yoke, shaft and handle",
+    "binding": "candidate geometry only; require opposing eligible edges, same target and closing stroke. Do not invent force, margins or gameplay events from these references."
+  },
+  "binding_status": "No Unity import/play, collider binding, scoring, behavior or clinical validation. Keep procedural fallback until B accepts.",
+  "sources": {
+    "tool_contract": "https://github.com/changxlu/nychackathon/blob/459f0895a377e6a042e22318d7dc1ab4e6e5bc86/assets/instruments/TOOL_SPEC.md",
+    "grasper_profile": "https://github.com/changxlu/nychackathon/blob/459f0895a377e6a042e22318d7dc1ab4e6e5bc86/assets/instruments/grasper/physics_profile.json",
+    "historical_scissors": "https://github.com/changxlu/nychackathon/pull/139"
+  }
+}

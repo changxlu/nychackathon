@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "model": "scissors",
+  "asset_sha256": "f862a747ae9c7b9088bdabc75c95bc7f2d3b3e8f38e4eb8e4832119ad7f0270f",
+  "lod_sha256": "430acce59dd99e6daf6a0a13dde8230a7ea5096be84a09291c721a2f71907d31",
+  "cad_unit": "mm",
+  "glb_unit": "m",
+  "frame": "right-handed glTF; metres; root +X transverse, +Y up, +Z distal. Quaternion XYZW frame-local to root; neutral scale 1.",
+  "hinge_center_mm": [
+    0,
+    0,
+    330
+  ],
+  "hinge_axis": [
+    1,
+    0,
+    0
+  ],
+  "closed_tip_ref_mm": [
+    0,
+    0,
+    348.5900293290615
+  ],
+  "open_tip_ref_mm": [
+    0,
+    0,
+    348.0015712386073
+  ],
+  "rest_pose": "closed",
+  "left_range_x_deg": [
+    0,
+    -22
+  ],
+  "right_range_x_deg": [
+    0,
+    22
+  ],
+  "ranges_from_rest": "Opening from closed; upper=left, both sibling pivots coincide; tip points lie on shaft axis in the actual farthest-vertex plane, not on an edge.",
+  "detailed_frames_member": "scissors_frames.json"
+}

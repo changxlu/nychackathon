@@ -1,0 +1,14 @@
+{
+  "input_sha256": "3bfdf3215ce00dba778900b590578387c81b8b8872149a1f80cf1b5bacb986f8",
+  "output_sha256": "dc1de99c9768687e19aa34a80bc246f9b80e4d7d0ee0210bc42257b652ff7d66",
+  "preserved_entire_original_json_with_only_one_child_and_marker_added": true,
+  "binary_chunk_sha256_unchanged": "d2952f0d7369a8752614839926c194ef9f7b39e98510d707edb4ef0da8ebd1b6",
+  "added": {
+    "name": "clip_applier_tip_ref_closed",
+    "translation": [
+      0.0,
+      0.0,
+      0.348074072223
+    ]
+  }
+}

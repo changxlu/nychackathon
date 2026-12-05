@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "visual_sha256": "cb07db253de5092560ab8da08990a166f0a64d0ca382c1f09224e939a725f6c1",
+  "proxy_sha256": "174b9f325c1e050aef0eed17f6b6153fd1c7cf5d9f429cdeec8ffefbee60dec7",
+  "units": "metres",
+  "preview_pose": "closed",
+  "proxies": [
+    {
+      "proxy_node": "scissors_proxy_distal_shaft",
+      "visual_parent": "scissors_root/scissors_shaft",
+      "local_vertices": "already in visual parent coordinates; discard proxy preview pivot translation when attaching",
+      "active_for_cut": false,
+      "usage": "query geometry reference, not preset Unity Collider"
+    },
+    {
+      "proxy_node": "scissors_proxy_clevis",
+      "visual_parent": "scissors_root/scissors_clevis",
+      "local_vertices": "already in visual parent coordinates; discard proxy preview pivot translation when attaching",
+      "active_for_cut": false,
+      "usage": "query geometry reference, not preset Unity Collider"
+    },
+    {
+      "proxy_node": "scissors_proxy_pin",
+      "visual_parent": "scissors_root/scissors_hinge",
+      "local_vertices": "already in visual parent coordinates; discard proxy preview pivot translation when attaching",
+      "active_for_cut": false,
+      "usage": "query geometry reference, not preset Unity Collider"
+    },
+    {
+      "proxy_node": "scissors_proxy_left_heel",
+      "visual_parent": "scissors_root/scissors_jaw_left",
+      "local_vertices": "already in visual parent coordinates; discard proxy preview pivot translation when attaching",
+      "active_for_cut": false,
+      "usage": "query geometry reference, not preset Unity Collider"
+    },
+    {
+      "proxy_node": "scissors_proxy_left_working",
+      "visual_parent": "scissors_root/scissors_jaw_left",
+      "local_vertices": "already in visual parent coordinates; discard proxy preview pivot translation when attaching",
+      "active_for_cut": false,
+      "usage": "query geometry reference, not preset Unity Collider"
+    },
+    {
+      "proxy_node": "scissors_proxy_left_end",
+      "visual_parent": "scissors_root/scissors_jaw_left",
+      "local_vertices": "already in visual parent coordinates; discard proxy preview pivot translation when attaching",
+      "active_for_cut": false,
+      "usage": "query geometry reference, not preset Unity Collider"
+    },
+    {
+      "proxy_node": "scissors_proxy_right_heel",
+      "visual_parent": "scissors_root/scissors_jaw_right",
+      "local_vertices": "already in visual parent coordinates; discard proxy preview pivot translation when attaching",
+      "active_for_cut": false,
+      "usage": "query geometry reference, not preset Unity Collider"
+    },
+    {
+      "proxy_node": "scissors_proxy_right_working",
+      "visual_parent": "scissors_root/scissors_jaw_right",
+      "local_vertices": "already in visual parent coordinates; discard proxy preview pivot translation when attaching",
+      "active_for_cut": false,
+      "usage": "query geometry reference, not preset Unity Collider"
+    },
+    {
+      "proxy_node": "scissors_proxy_right_end",
+      "visual_parent": "scissors_root/scissors_jaw_right",
+      "local_vertices": "already in visual parent coordinates; discard proxy preview pivot translation when attaching",
+      "active_for_cut": false,
+      "usage": "query geometry reference, not preset Unity Collider"
+    }
+  ],
+  "caution": "Working proxies are convex over-approximations, never labels or proof of contact. Clevis includes two separate nonconvex ears; do not auto-convexify into a solid across the slot. Do not apply reference geometry, rigidbodies or physics settings automatically."
+}

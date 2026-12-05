@@ -1,0 +1,426 @@
+{
+  "full_sha256": "cb07db253de5092560ab8da08990a166f0a64d0ca382c1f09224e939a725f6c1",
+  "lod_sha256": "c73c1f54d28f44d52c1797bbc3f5875ed60cd9b6ba3fe9d35f566085bd2efcb7",
+  "normalization": "Pose six visible closed solids from serialized GLB, union full orthographic silhouettes preserving holes. Symmetric directed nearest-boundary Hausdorff sampling; maximum sampling pitch 0.040 mm, 1-Lipschitz distance certificate +0.020 mm for the snapped projected contours. Snap grid 1e-7 mm. Same six directions each pose. No all-view, shading or runtime claim. Numeric threshold <=1.0 mm on tested views.",
+  "views": [
+    {
+      "degree_each": 0,
+      "view": "X",
+      "axis_tool_root": [
+        1,
+        0,
+        0
+      ],
+      "full_to_lod_mm": 0.41013956350702546,
+      "lod_to_full_mm": 0.4074260780028966,
+      "max_sample_mm": 0.41013956350702546,
+      "sampled_view_upper_bound_mm": 0.4301395635070255,
+      "witness_uv_mm": [
+        [
+          -45.7033105,
+          -47.0999293
+        ],
+        [
+          -45.29999245384615,
+          -47.01732661692308
+        ]
+      ]
+    },
+    {
+      "degree_each": 0,
+      "view": "Y",
+      "axis_tool_root": [
+        0,
+        1,
+        0
+      ],
+      "full_to_lod_mm": 0.31576646893267535,
+      "lod_to_full_mm": 0.30828836751921884,
+      "max_sample_mm": 0.31576646893267535,
+      "sampled_view_upper_bound_mm": 0.33576646893267537,
+      "witness_uv_mm": [
+        [
+          -18.7500808,
+          7.1317102
+        ],
+        [
+          -18.910252805263156,
+          7.445633515789474
+        ]
+      ]
+    },
+    {
+      "degree_each": 0,
+      "view": "Z",
+      "axis_tool_root": [
+        0,
+        0,
+        1
+      ],
+      "full_to_lod_mm": 0.38306537113605227,
+      "lod_to_full_mm": 0.3739023153793473,
+      "max_sample_mm": 0.38306537113605227,
+      "sampled_view_upper_bound_mm": 0.4030653711360523,
+      "witness_uv_mm": [
+        [
+          3.4564568,
+          -37.7827013
+        ],
+        [
+          3.8299336784313724,
+          -37.95193423202614
+        ]
+      ]
+    },
+    {
+      "degree_each": 0,
+      "view": "111",
+      "axis_tool_root": [
+        1,
+        1,
+        1
+      ],
+      "full_to_lod_mm": 0.45133259873022546,
+      "lod_to_full_mm": 0.4469989041058482,
+      "max_sample_mm": 0.45133259873022546,
+      "sampled_view_upper_bound_mm": 0.4713325987302255,
+      "witness_uv_mm": [
+        [
+          4.5533938,
+          -40.1315622
+        ],
+        [
+          4.373989655555556,
+          -39.70986240277778
+        ]
+      ]
+    },
+    {
+      "degree_each": 0,
+      "view": "m112",
+      "axis_tool_root": [
+        -1,
+        1,
+        2
+      ],
+      "full_to_lod_mm": 0.4114495574371527,
+      "lod_to_full_mm": 0.41040043723391256,
+      "max_sample_mm": 0.4114495574371527,
+      "sampled_view_upper_bound_mm": 0.43144955743715274,
+      "witness_uv_mm": [
+        [
+          15.1766497,
+          -36.7529911
+        ],
+        [
+          14.888155136842105,
+          -37.048398161403505
+        ]
+      ]
+    },
+    {
+      "degree_each": 0,
+      "view": "21m1",
+      "axis_tool_root": [
+        2,
+        1,
+        -1
+      ],
+      "full_to_lod_mm": 0.4052167135155088,
+      "lod_to_full_mm": 0.4031455242881221,
+      "max_sample_mm": 0.4052167135155088,
+      "sampled_view_upper_bound_mm": 0.4252167135155088,
+      "witness_uv_mm": [
+        [
+          -34.6753147,
+          -51.882391
+        ],
+        [
+          -34.80440766666667,
+          -51.495966800000005
+        ]
+      ]
+    },
+    {
+      "degree_each": 11,
+      "view": "X",
+      "axis_tool_root": [
+        1,
+        0,
+        0
+      ],
+      "full_to_lod_mm": 0.41013956350702546,
+      "lod_to_full_mm": 0.4074260780028966,
+      "max_sample_mm": 0.41013956350702546,
+      "sampled_view_upper_bound_mm": 0.4301395635070255,
+      "witness_uv_mm": [
+        [
+          -45.7033105,
+          -47.0999293
+        ],
+        [
+          -45.29999245384615,
+          -47.01732661692308
+        ]
+      ]
+    },
+    {
+      "degree_each": 11,
+      "view": "Y",
+      "axis_tool_root": [
+        0,
+        1,
+        0
+      ],
+      "full_to_lod_mm": 0.31576646893267535,
+      "lod_to_full_mm": 0.30828836751921884,
+      "max_sample_mm": 0.31576646893267535,
+      "sampled_view_upper_bound_mm": 0.33576646893267537,
+      "witness_uv_mm": [
+        [
+          -18.7500808,
+          7.1317102
+        ],
+        [
+          -18.910252805263156,
+          7.445633515789474
+        ]
+      ]
+    },
+    {
+      "degree_each": 11,
+      "view": "Z",
+      "axis_tool_root": [
+        0,
+        0,
+        1
+      ],
+      "full_to_lod_mm": 0.38306537113605227,
+      "lod_to_full_mm": 0.3739023153793473,
+      "max_sample_mm": 0.38306537113605227,
+      "sampled_view_upper_bound_mm": 0.4030653711360523,
+      "witness_uv_mm": [
+        [
+          3.4564568,
+          -37.7827013
+        ],
+        [
+          3.8299336784313724,
+          -37.95193423202614
+        ]
+      ]
+    },
+    {
+      "degree_each": 11,
+      "view": "111",
+      "axis_tool_root": [
+        1,
+        1,
+        1
+      ],
+      "full_to_lod_mm": 0.45133259873022546,
+      "lod_to_full_mm": 0.4469989041058482,
+      "max_sample_mm": 0.45133259873022546,
+      "sampled_view_upper_bound_mm": 0.4713325987302255,
+      "witness_uv_mm": [
+        [
+          4.5533938,
+          -40.1315622
+        ],
+        [
+          4.373989655555556,
+          -39.70986240277778
+        ]
+      ]
+    },
+    {
+      "degree_each": 11,
+      "view": "m112",
+      "axis_tool_root": [
+        -1,
+        1,
+        2
+      ],
+      "full_to_lod_mm": 0.4114495574371527,
+      "lod_to_full_mm": 0.41040043723391256,
+      "max_sample_mm": 0.4114495574371527,
+      "sampled_view_upper_bound_mm": 0.43144955743715274,
+      "witness_uv_mm": [
+        [
+          15.1766497,
+          -36.7529911
+        ],
+        [
+          14.888155136842105,
+          -37.048398161403505
+        ]
+      ]
+    },
+    {
+      "degree_each": 11,
+      "view": "21m1",
+      "axis_tool_root": [
+        2,
+        1,
+        -1
+      ],
+      "full_to_lod_mm": 0.4052167135155088,
+      "lod_to_full_mm": 0.4031455242881221,
+      "max_sample_mm": 0.4052167135155088,
+      "sampled_view_upper_bound_mm": 0.4252167135155088,
+      "witness_uv_mm": [
+        [
+          -34.6753147,
+          -51.882391
+        ],
+        [
+          -34.80440766666667,
+          -51.495966800000005
+        ]
+      ]
+    },
+    {
+      "degree_each": 22,
+      "view": "X",
+      "axis_tool_root": [
+        1,
+        0,
+        0
+      ],
+      "full_to_lod_mm": 0.41013956350702546,
+      "lod_to_full_mm": 0.4074260780028966,
+      "max_sample_mm": 0.41013956350702546,
+      "sampled_view_upper_bound_mm": 0.4301395635070255,
+      "witness_uv_mm": [
+        [
+          -45.7033105,
+          -47.0999293
+        ],
+        [
+          -45.29999245384615,
+          -47.01732661692308
+        ]
+      ]
+    },
+    {
+      "degree_each": 22,
+      "view": "Y",
+      "axis_tool_root": [
+        0,
+        1,
+        0
+      ],
+      "full_to_lod_mm": 0.31576646893267535,
+      "lod_to_full_mm": 0.30828836751921884,
+      "max_sample_mm": 0.31576646893267535,
+      "sampled_view_upper_bound_mm": 0.33576646893267537,
+      "witness_uv_mm": [
+        [
+          -18.7500808,
+          7.1317102
+        ],
+        [
+          -18.910252805263156,
+          7.445633515789474
+        ]
+      ]
+    },
+    {
+      "degree_each": 22,
+      "view": "Z",
+      "axis_tool_root": [
+        0,
+        0,
+        1
+      ],
+      "full_to_lod_mm": 0.38306537113605227,
+      "lod_to_full_mm": 0.3739023153793473,
+      "max_sample_mm": 0.38306537113605227,
+      "sampled_view_upper_bound_mm": 0.4030653711360523,
+      "witness_uv_mm": [
+        [
+          3.4564568,
+          -37.7827013
+        ],
+        [
+          3.8299336784313724,
+          -37.95193423202614
+        ]
+      ]
+    },
+    {
+      "degree_each": 22,
+      "view": "111",
+      "axis_tool_root": [
+        1,
+        1,
+        1
+      ],
+      "full_to_lod_mm": 0.45133259873022546,
+      "lod_to_full_mm": 0.4469989041058482,
+      "max_sample_mm": 0.45133259873022546,
+      "sampled_view_upper_bound_mm": 0.4713325987302255,
+      "witness_uv_mm": [
+        [
+          4.5533938,
+          -40.1315622
+        ],
+        [
+          4.373989655555556,
+          -39.70986240277778
+        ]
+      ]
+    },
+    {
+      "degree_each": 22,
+      "view": "m112",
+      "axis_tool_root": [
+        -1,
+        1,
+        2
+      ],
+      "full_to_lod_mm": 0.4114495574371527,
+      "lod_to_full_mm": 0.41040043723391256,
+      "max_sample_mm": 0.4114495574371527,
+      "sampled_view_upper_bound_mm": 0.43144955743715274,
+      "witness_uv_mm": [
+        [
+          15.1766497,
+          -36.7529911
+        ],
+        [
+          14.888155136842105,
+          -37.048398161403505
+        ]
+      ]
+    },
+    {
+      "degree_each": 22,
+      "view": "21m1",
+      "axis_tool_root": [
+        2,
+        1,
+        -1
+      ],
+      "full_to_lod_mm": 0.4052167135155088,
+      "lod_to_full_mm": 0.4031455242881221,
+      "max_sample_mm": 0.4052167135155088,
+      "sampled_view_upper_bound_mm": 0.4252167135155088,
+      "witness_uv_mm": [
+        [
+          -34.6753147,
+          -51.882391
+        ],
+        [
+          -34.80440766666667,
+          -51.495966800000005
+        ]
+      ]
+    }
+  ],
+  "per_pose_max_upper_bound_mm": {
+    "0": 0.4713325987302255,
+    "11": 0.4713325987302255,
+    "22": 0.4713325987302255
+  }
+}
