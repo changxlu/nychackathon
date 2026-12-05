@@ -20,7 +20,17 @@ import random
 import sys
 
 import gen_peg_session as g
-from gen_peg_session import HZ, N_OBJECTS, PEGS_L, PEGS_R, MID, HOME_L, HOME_R, Track, Sway, above, dumps
+from gen_peg_session import HZ, N_OBJECTS, HOME_L, HOME_R, Track, Sway, dumps
+
+# Board layout from gen_peg_session (pegs are (x, z) pairs there). Grasp points sit at the grip
+# height on each peg; approach, hand-off and placement heights follow the same module.
+PEGS_L = [(x, g.GRIP_Y, z) for (x, z) in g.PEGS_L]
+PEGS_R = [(x, g.GRIP_Y, z) for (x, z) in g.PEGS_R]
+MID = g.MEET
+
+
+def above(p):
+    return (p[0], g.APPROACH_Y, p[2])
 
 SCENARIOS = ["clean", "one_unretrievable_drop", "slip_recovered", "assessed"]
 
@@ -78,7 +88,7 @@ def build(seed, mode, scenario):
             return
         if fault == "slip":
             # Slips onto the board; the taker re-grasps it there. Not a drop.
-            floor = (tm[0], 0.012, tm[2] + 0.01)
+            floor = (tm[0], g.GRIP_Y, tm[2] + 0.01)
             t6 = t5 + d(0.2, 0.3)
             taker.to(t6, tm, 1.0)
             t6 += d(0.7, 0.9)
@@ -89,7 +99,7 @@ def build(seed, mode, scenario):
         taker.to(t8, above(dst), 0.15)
         giver.to(t8, home_g, 1.0)
         t9 = t8 + d(0.35, 0.5)
-        on_peg = (dst[0], dst[1] + 0.008, dst[2])
+        on_peg = (dst[0], g.PLACE_Y, dst[2])
         taker.to(t9, on_peg, 0.15)
         t10 = t9 + d(0.2, 0.3)
         taker.to(t10, on_peg, 1.0)
