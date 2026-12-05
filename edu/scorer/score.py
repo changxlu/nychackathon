@@ -38,6 +38,7 @@ CASE_ID = re.compile(r"case_[0-9]{3,}")
 # B's convention (unity/tools/README.md): box-trainer tasks have no anatomy and
 # carry this case ID, which has no manifest. `null` is not a valid case ID.
 NO_ANATOMY_CASE = "case_000"
+PLAIN_ID = re.compile(r"[a-z0-9_]{1,64}")  # task IDs and step names (AGENTS.md 2.3)
 
 # metric id -> (label, unit, decimals shown). All are lower-is-better.
 METRICS = {
@@ -79,6 +80,8 @@ def load_task(path: Path) -> dict:
         for limit in ("target", "max"):
             if limit in spec and not _is_number(spec[limit]):
                 raise ScoringError(f"task file {path}: {name}.{limit} must be a number")
+        if "source" in spec and not isinstance(spec["source"], str):
+            raise ScoringError(f"task file {path}: {name}.source must be text naming the published source")
     return task
 
 
@@ -132,6 +135,10 @@ def load_overlay_log(path: Path):
         if not isinstance(obj, dict):
             raise ScoringError(f"overlay log {path}:{lineno}: expected a JSON object")
         if "cmd" not in obj and "session_id" in obj:
+            if session_id is not None:
+                raise ScoringError(f"overlay log {path}:{lineno}: a second session line")
+            if not _is_version(obj.get("schema_version")) or not isinstance(obj["session_id"], str):
+                raise ScoringError(f"overlay log {path}:{lineno}: session line needs schema_version {SCHEMA_VERSION} and a text session_id")
             session_id = obj["session_id"]
             continue
         if obj.get("cmd") != "overlay_show":
@@ -163,15 +170,23 @@ def _read_json(path, what: str):
 
 
 def _id_list(items, what: str = "ID list") -> list:
+    if not isinstance(items, list):
+        raise ScoringError(f"{what}: expected a list of IDs, got {items!r}")
     ids = []
     for item in items:
-        if isinstance(item, dict):
-            if not isinstance(item.get("id"), str):
-                raise ScoringError(f"{what}: every structure needs a string 'id', got {item!r}")
+        if isinstance(item, dict) and isinstance(item.get("id"), str):
             ids.append(item["id"])
+        elif isinstance(item, str):
+            ids.append(item)
         else:
-            ids.append(str(item))
+            raise ScoringError(f"{what}: every entry needs a string ID, got {item!r}")
     return ids
+
+
+def _has_source(spec: dict) -> bool:
+    """AGENTS.md 2.6: a limit counts only if it names its published source."""
+    source = spec.get("source")
+    return isinstance(source, str) and bool(source.strip())
 
 
 def _is_int(value) -> bool:
@@ -224,6 +239,8 @@ class SessionScorer:
             raise ScoringError(f"{where}: expected a JSON object")
         if self.header is None:
             self._read_header(obj, where)
+        elif "event" in obj and "pos" in obj:
+            raise ScoringError(f"{where}: a line cannot be both an event and a pose")
         elif "event" in obj:
             self._read_event(obj, where)
         elif "tool" in obj and "pos" in obj:
@@ -253,7 +270,7 @@ class SessionScorer:
         return float(t)
 
     def _check_structure(self, sid, where):
-        if sid not in self.structure_ids:
+        if not isinstance(sid, str) or sid not in self.structure_ids:
             raise ScoringError(
                 f"{where}: unknown structure ID {sid!r}. It must be listed in this session's case manifest "
                 f"(assets/<case_id>/manifest.json), spelled exactly the same."
@@ -262,7 +279,7 @@ class SessionScorer:
     def _read_pose(self, obj, where):
         t = self._time(obj, where)
         tool = obj["tool"]
-        if tool not in self.tool_ids:
+        if not isinstance(tool, str) or tool not in self.tool_ids:
             raise ScoringError(f"{where}: unknown tool ID {tool!r}. Known: {sorted(self.tool_ids)}")
         pos = obj["pos"]
         if not (isinstance(pos, list) and len(pos) == 3 and all(_is_number(v) for v in pos)):
@@ -287,8 +304,8 @@ class SessionScorer:
         event = obj["event"]
         if not isinstance(event, str):
             raise ScoringError(f"{where}: 'event' must be a string")
-        name, _, arg = event.partition(":")
-        if name in PLAIN_EVENTS and not arg:
+        name, colon, arg = event.partition(":")
+        if name in PLAIN_EVENTS and not colon:
             pass
         elif name == STEP_EVENT:
             if arg not in self.steps:
@@ -297,7 +314,7 @@ class SessionScorer:
             self._check_structure(arg, where)
         else:
             raise ScoringError(f"{where}: unknown event {event!r}. The event list in AGENTS.md 2.3 is closed.")
-        if "tool" in obj and obj["tool"] not in self.tool_ids:
+        if "tool" in obj and (not isinstance(obj["tool"], str) or obj["tool"] not in self.tool_ids):
             raise ScoringError(f"{where}: unknown tool ID {obj['tool']!r}. Known: {sorted(self.tool_ids)}")
         if name == "overlay_answer" and not (isinstance(obj.get("id"), str) and _is_int(obj.get("choice"))):
             raise ScoringError(f"{where}: overlay_answer needs a string 'id' and an integer 'choice'")
@@ -349,6 +366,8 @@ class SessionScorer:
             "path_m": self._path_length(t0, t1),
             "critical_contacts": sum(1 for _, name, _, _ in in_window if name == "critical_contact"),
         }
+        if not all(math.isfinite(value) for value in raw.values()):
+            raise ScoringError("times or positions in this recording are too large to measure")
         # Round first, then compare, so the number shown is the number judged.
         metrics = {}
         for name in self.task["metrics"]:
@@ -356,28 +375,25 @@ class SessionScorer:
             metrics[name] = round(raw[name], decimals) if decimals else int(raw[name])
 
         checks = []
-        for name, spec in self.task["metrics"].items():
-            label, unit, decimals = METRICS[name]
-            value = metrics[name]
-            limits = [(kind, spec[kind]) for kind in ("target", "max") if kind in spec]
-            if limits and not str(spec.get("source", "")).strip():
+        for row in metric_rows(self.task, metrics):
+            name, label, unit, decimals = row["id"], row["label"], row["unit"], row["decimals"]
+            shown = row["display"]
+            if row["unsourced"]:
                 flags.append(f"unsourced_target:{name}")
-                limits = []
+            limits = [(kind, row[kind], row[f"{kind}_met"]) for kind in ("target", "max") if row[kind] is not None]
             if not limits:
-                feedback.append(f"{label}: {_fmt(value, decimals)}{unit} (no published target, so no pass line).")
+                feedback.append(f"{label}: {shown}{unit} (no published target, so no pass line).")
                 continue
-            for kind, limit in limits:
-                met = value <= limit
+            for kind, limit, met in limits:
                 checks.append(met)
                 if kind == "max" and not met:
                     flags.append(f"over_max:{name}")
                 if kind == "target" or len(limits) == 1 or not met:
-                    shown = _fmt(value, decimals)
                     bound = f"{limit:g}{unit} target" if kind == "target" else f"limit of {limit:g}{unit}"
                     if met:
                         feedback.append(f"{label}: {shown}{unit}, within the {bound}.")
                     else:
-                        over = _fmt(round(value - limit, decimals), decimals)
+                        over = _fmt(round(row["value"] - limit, decimals), decimals)
                         feedback.append(f"{label}: {shown}{unit}, {over}{unit} over the {bound}.")
 
         if not complete:
@@ -445,17 +461,12 @@ class SessionScorer:
             elif log_session != self.header["session_id"]:
                 raise ScoringError(f"overlay log is for session {log_session!r}, "
                                    f"not {self.header['session_id']!r}")
-            # Cards shown outside the task window are not part of the attempt.
-            commands = [cmd for cmd in commands if "t" not in cmd or t0 <= cmd["t"] <= t1]
+            commands = cards_in_window(commands, t0, t1)
             hints = sum(1 for cmd in commands if cmd["kind"] == "hint")
-            key = {cmd["id"]: cmd["answer"] for cmd in commands if cmd["kind"] == "quiz"}
-            first_choice = {}
-            for answer in answers:
-                if answer["id"] not in key:
-                    flags.append(f"overlay_answer_unknown_id:{answer['id']}")
-                else:
-                    first_choice.setdefault(answer["id"], answer["choice"])
-            quiz = {"asked": len(key), "correct": sum(1 for qid, choice in first_choice.items() if choice == key[qid])}
+            marks = quiz_marks(answers, commands)
+            flags.extend(f"overlay_answer_unknown_id:{mark['id']}" for mark in marks if not mark["known"])
+            quiz = {"asked": sum(1 for cmd in commands if cmd["kind"] == "quiz"),
+                    "correct": sum(1 for mark in marks if mark["counted"] and mark["correct"])}
 
         if mode == "assessed":
             # Contract 4: no hints and no quiz cards in assessed mode. Questions
@@ -470,6 +481,57 @@ class SessionScorer:
         if quiz["asked"] and quiz["correct"] is not None:
             feedback.append(f"Quiz: {quiz['correct']} of {quiz['asked']} correct.")
         return assists, quiz
+
+
+def cards_in_window(commands: list, t0: float, t1: float) -> list:
+    """Cards shown outside the task window are not part of the attempt."""
+    return [cmd for cmd in commands if "t" not in cmd or t0 <= cmd["t"] <= t1]
+
+
+def quiz_marks(answers: list, commands: list) -> list:
+    """Mark each recorded `overlay_answer` against the cards C showed.
+
+    The one place a quiz answer is marked. Only the first answer to a card
+    counts toward the score; later ones are marked but not counted.
+    """
+    cards = {cmd["id"]: cmd for cmd in commands if cmd["kind"] == "quiz"}
+    seen, marks = set(), []
+    for answer in answers:
+        card = cards.get(answer["id"])
+        if card is None:
+            marks.append({"id": answer["id"], "known": False, "counted": False, "correct": None})
+            continue
+        marks.append({"id": answer["id"], "known": True, "counted": answer["id"] not in seen,
+                      "correct": answer["choice"] == card["answer"], "choice": answer["choice"],
+                      "text": card.get("text"), "options": card.get("options"), "answer": card["answer"]})
+        seen.add(answer["id"])
+    return marks
+
+
+def metric_rows(task: dict, metrics: dict) -> list:
+    """Each metric of a task beside its sourced limits and whether it met them.
+
+    The one place a metric is compared with a target. The scorer's pass
+    decision and any screen that shows "met" or "not met" both read this, so
+    they cannot disagree. A limit without a source is dropped (AGENTS.md 2.6).
+    """
+    rows = []
+    for name, spec in task["metrics"].items():
+        if name not in metrics:
+            continue
+        label, unit, decimals = METRICS[name]
+        value = metrics[name]
+        sourced = _has_source(spec)
+        has_limit = "target" in spec or "max" in spec
+        row = {"id": name, "label": label, "unit": unit, "decimals": decimals, "value": value,
+               "display": _fmt(value, decimals), "source": spec.get("source") if sourced else None,
+               "unsourced": has_limit and not sourced}
+        for kind in ("target", "max"):
+            limit = spec.get(kind) if sourced else None
+            row[kind] = limit
+            row[f"{kind}_met"] = None if limit is None else value <= limit
+        rows.append(row)
+    return rows
 
 
 def entrustment_level(passes) -> int | None:
@@ -519,6 +581,8 @@ def score_file(session_path, task=None, *, contracts_dir=None, assets_dir=None,
         raise ScoringError(f"{session_path}:1: header is not valid JSON ({err.msg})") from None
     if not isinstance(header, dict) or "task_id" not in header:
         raise ScoringError(f"{session_path}:1: first line is not a session header")
+    if not (isinstance(header["task_id"], str) and PLAIN_ID.fullmatch(header["task_id"])):
+        raise ScoringError(f"{session_path}:1: task_id {header['task_id']!r} is not a task ID such as 'fls_peg_transfer'")
     if task is None:
         task = load_task(contracts_dir / "tasks" / f"{header['task_id']}.json")
     elif not isinstance(task, dict):
@@ -533,13 +597,20 @@ def score_file(session_path, task=None, *, contracts_dir=None, assets_dir=None,
         try:
             obj = json.loads(line)
         except json.JSONDecodeError as err:
-            if index == len(lines) - 1 and index > 0 and not text.endswith("\n"):
+            if index == len(lines) - 1 and index > 0 and not text.rstrip(" \t").endswith("\n"):
                 # A crash can cut the last line short: it then has no newline.
                 # Score what was recorded. A complete bad line is still an error.
                 scorer._flag("truncated_last_line")
                 break
             raise ScoringError(f"{where}: not valid JSON ({err.msg})") from None
-        scorer.feed(obj, where)
+        except RecursionError:
+            raise ScoringError(f"{where}: line is nested too deeply to read") from None
+        try:
+            scorer.feed(obj, where)
+        except ScoringError:
+            raise
+        except (TypeError, ValueError, OverflowError, KeyError) as err:
+            raise ScoringError(f"{where}: malformed line ({type(err).__name__}: {err})") from None
 
     overlay_log = load_overlay_log(overlay_log_path) if overlay_log_path else None
     if history_dir and not Path(history_dir).is_dir():
@@ -563,7 +634,7 @@ def _history_passes(history_dir, header, task, contracts_dir, assets_dir):
                     and other.get("session_id") != header.get("session_id"))
             if same:
                 passes.append(score_file(path, task, contracts_dir=contracts_dir, assets_dir=assets_dir)["pass"])
-        except (ScoringError, json.JSONDecodeError, OSError, UnicodeDecodeError):
+        except Exception:  # one unreadable neighbour must never stop this score
             skipped.append(path.name)
     return passes, skipped
 
@@ -581,15 +652,15 @@ def main(argv=None) -> int:
     try:
         result = score_file(args.session, args.task, contracts_dir=args.contracts, assets_dir=args.assets,
                             overlay_log_path=args.overlay_log, history_dir=args.history)
-    except (ScoringError, OSError, UnicodeDecodeError, json.JSONDecodeError) as err:
+        text = json.dumps(result, indent=2, allow_nan=False) + "\n"
+        if args.out:
+            args.out.parent.mkdir(parents=True, exist_ok=True)
+            args.out.write_text(text, encoding="utf-8")
+        else:
+            sys.stdout.write(text)
+    except (ScoringError, OSError, ValueError, RecursionError) as err:
         print(f"scorer: {err}", file=sys.stderr)
         return 2
-    text = json.dumps(result, indent=2) + "\n"
-    if args.out:
-        args.out.parent.mkdir(parents=True, exist_ok=True)
-        args.out.write_text(text, encoding="utf-8")
-    else:
-        sys.stdout.write(text)
     return 0
 
 
