@@ -202,3 +202,18 @@ python pipeline/build_tissue_textures.py DSAD_DIR assets/materials/tissue
 - The photos are of other patients. They give an organ a real surface pattern, not that case's appearance. The normal maps are estimated from photo brightness, not measured. The dataset has no gallbladder, duct or vessel class.
 - The structure GLBs carry no UVs. Apply these by projecting along the three world axes (triplanar) in the shader. Not tested in Unity.
 - The dataset is 2D photos, so it cannot replace the CT cases as a source of anatomy.
+
+## Segment a CT on Modal
+
+`segment_modal.py` runs TotalSegmentator's `total` task (Apache-2.0 weights) on [Modal](https://modal.com) and returns a multilabel mask that `build_case.py` reads. It is optional: the committed cases need no GPU.
+
+```bash
+pip install modal nibabel && python3 -m modal setup   # once; local Python 3.11 or later, or pin as the script does
+modal run pipeline/segment_modal.py --ct CT.nii.gz --out MASK.nii.gz
+python pipeline/build_case.py MASK.nii.gz OUTPUT/case_901 --source "dataset and case attribution"
+```
+
+- Public de-identified scans only (AGENTS.md 2.8). The script rebuilds the NIfTI header locally, so only voxels and the affine are uploaded.
+- The default is a T4 GPU, which needs a payment method on the Modal account. `SEGMENT_GPU= modal run ... --fast` runs the 3 mm model on CPU instead.
+- Checked on CPU with `--fast` on s0306 (case_001's scan): 48 s; Dice against the dataset mask 0.97 liver, 0.93 gallbladder, 0.92 stomach, 0.76 pancreas; `build_case.py` built a bundle from it. The GPU path and the full-resolution model are untested.
+- Not wired to the upload viewer. A local service can call the deployed function with `modal.Function.from_name("surgsim-segment", "segment")` after `modal deploy pipeline/segment_modal.py`, which keeps the Modal token on the PC.
