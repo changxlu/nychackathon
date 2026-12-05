@@ -1,7 +1,8 @@
 // Run in Play mode with: unity command script eval --file cs-tests/playmode/CameraPan.cs
 // Checks ScopeCamera (right-drag pan, right+scroll zoom, Backspace reset) on the peg board without a mouse:
 // pan direction and scale, rotation never changes, zoom, limits, reset, standing aside while the anatomy
-// view drives the camera, keeping the pan across that trip, and re-homing when other code moves the camera.
+// view drives the camera, keeping the pan across that trip, re-homing when other code moves the camera,
+// and the same in the chole_cvs task scene.
 // Prints one "PASS name" or "FAIL name: detail" line per check, then "camera pan: passed=N failed=M".
 using System.Globalization;
 using SurgSim;
@@ -89,5 +90,29 @@ scope.ResetView();
 Check((t.position - moveTo).magnitude < 1e-5f, "reset goes to the new home", V(t.position - moveTo));
 t.position = home;
 await Frames(2);
+
+// chole_cvs places its own camera on the case: the scope re-homes there and pans the same way.
+CholeCvsTask chole = CholeCvsTask.Instance;
+if (chole != null)
+{
+    bool entered = await chole.Enter();
+    await Frames(5);
+    Check(entered, "chole_cvs scene opens", "Enter returned false");
+    Vector3 cholHome = t.position;
+    float cd = scope.FocusDistance;
+    Check(scope.Offset == Vector3.zero, "chole camera placement re-homes the scope", V(scope.Offset));
+    Check(cd > 0.02f && cd < 0.6f, "focus distance hits the anatomy in chole_cvs", "d=" + cd);
+    Quaternion cholRot = t.rotation;
+    scope.Pan(new Vector2(80f, 40f), 2f);
+    Check((t.position - cholHome).magnitude > 1e-4f, "pan and zoom work in chole_cvs", V(t.position - cholHome));
+    Check(Quaternion.Angle(t.rotation, cholRot) < 1e-3f, "pan never turns the chole camera", "angle " + Quaternion.Angle(t.rotation, cholRot));
+    await Frames(3);
+    Check(scope.Offset != Vector3.zero, "chole scene does not fight the pan", V(scope.Offset));
+    scope.ResetView();
+    Check((t.position - cholHome).magnitude < 1e-5f, "reset in chole_cvs returns to the task camera", V(t.position - cholHome));
+    chole.Leave();
+    await Frames(5);
+}
+else Check(false, "chole_cvs task available", "CholeCvsTask.Instance is null");
 
 return log.ToString() + "camera pan: passed=" + passed + " failed=" + failed;
