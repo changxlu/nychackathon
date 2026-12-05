@@ -31,6 +31,13 @@
       "critical": true,
       "tissue": "vessel",
       "origin": "hand_modeled"
+    },
+    {
+      "id": "common_bile_duct",
+      "mesh": "common_bile_duct.glb",
+      "critical": true,
+      "tissue": "duct",
+      "origin": "hand_modeled"
     }
   ]
 }

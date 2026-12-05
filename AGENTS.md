@@ -1,6 +1,6 @@
 # AGENTS.md: rules between agents and shared conventions
 
-Three people and their AI agents work at the same time on separate computers. This file holds only what all of them must agree on: who owns what, formats, names, contracts, and how agents coordinate. If your work disagrees with this file, this file wins until its owner changes it.
+Four people and their AI agents work at the same time on separate computers. This file holds only what all of them must agree on: who owns what, formats, names, contracts, and how agents coordinate. If your work disagrees with this file, this file wins until its owner changes it.
 
 - **What we are building, for whom, and the build order:** `PLAN.md`.
 - **Who is doing what right now:** `TASKS.md`.
@@ -17,6 +17,7 @@ Two commonalities that apply to every line of code:
 | **A** | Scan to 3D pipeline, asset bundles, upload viewer | `/assets`, `/pipeline` | Contract 1, spatial rules |
 | **B** | The Unity project, physics, instruments, haptics, VR input | `/unity` | Contract 2, event vocabulary |
 | **C** | Scoring engine, AI judge, quiz and voice attending logic, web app, dashboards, demo flow | `/edu` | Contracts 3 and 4, scoring output |
+| **D** | UI wireframes, business model, pricing and go-to-market docs | `/docs` | Nothing binding: reference material, not a spec |
 
 Nobody edits another owner's folder. Need a change there? Ask the owner in chat.
 

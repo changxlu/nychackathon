@@ -14,13 +14,20 @@ from pathlib import Path
 import nibabel as nib
 import numpy as np
 import trimesh
+from scipy import ndimage
 
 from build_case import export_glb
 
-GALLBLADDER, PORTAL_VEIN = 4, 64
+GALLBLADDER, LIVER, PORTAL_VEIN = 4, 5, 64
 # id, tissue, radius in meters
-TUBES = (("cystic_duct", "duct", 0.002), ("cystic_artery", "vessel", 0.00125))
-MAX_DUCT_M = 0.035
+TUBES = (("cystic_duct", "duct", 0.002), ("cystic_artery", "vessel", 0.00125),
+         ("common_bile_duct", "duct", 0.003))
+TRUNK_RADIUS_MM = 5
+BILE_DUCT_OFFSET_M = 0.014
+# Distances along the portal vein, measured from the point level with the gallbladder neck.
+JUNCTION_BELOW_NECK_M = 0.015
+ARTERY_ABOVE_JUNCTION_M = 0.020
+BILE_DUCT_BELOW_M, BILE_DUCT_ABOVE_M = 0.050, 0.012
 SIDES, SEGMENTS = 12, 24
 
 
@@ -62,36 +69,64 @@ def tube(path, radius):
     return mesh
 
 
+def portal_trunk(data, affine, origin, spacing_mm):
+    """Center and hilum-ward direction of the main portal vein, its widest straight part."""
+    depth = ndimage.distance_transform_edt(data == PORTAL_VEIN) * spacing_mm
+    labels, count = ndimage.label(depth >= TRUNK_RADIUS_MM)
+    if not count:
+        raise ValueError("Missing portal vein trunk; cannot place the bile duct")
+    largest = 1 + np.argmax(ndimage.sum(labels > 0, labels, range(1, count + 1)))
+    points = to_gltf(affine, np.argwhere(labels == largest), origin)
+    center = points.mean(axis=0)
+    axis = np.linalg.eigh(np.cov((points - center).T))[1][:, -1]
+    liver = to_gltf(affine, np.argwhere(data == LIVER), origin).mean(axis=0)
+    return center, axis if (liver - center) @ axis > 0 else -axis
+
+
 def model_cystic(mask_path, case_dir):
     manifest_path = case_dir / "manifest.json"
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
-    present = {entry["id"] for entry in manifest["structures"]}
-    if present & {name for name, _, _ in TUBES}:
-        raise FileExistsError(f"{case_dir} already has cystic structures")
+    names = {name for name, _, _ in TUBES}
+    manifest["structures"] = [entry for entry in manifest["structures"]
+                              if entry["id"] not in names]
     image = nib.as_closest_canonical(nib.load(mask_path))
     data = np.asanyarray(image.dataobj)
     origin = nib.affines.apply_affine(image.affine, np.argwhere(data == GALLBLADDER).mean(axis=0))
-    portal = to_gltf(image.affine, np.argwhere(data == PORTAL_VEIN), origin)
-    if not len(portal):
-        raise ValueError("Missing portal vein label; cannot orient the gallbladder neck")
+    center, hilumward = portal_trunk(data, image.affine, origin,
+                                     float(image.header.get_zooms()[0]))
     gallbladder = trimesh.load(case_dir / "gallbladder.glb", force="mesh", process=False)
-    center = gallbladder.vertices.mean(axis=0)
-    axis = np.linalg.eigh(np.cov((gallbladder.vertices - center).T))[1][:, -1]
-    ends = [gallbladder.vertices[((gallbladder.vertices - center) @ (sign * axis)).argmax()]
+    middle = gallbladder.vertices.mean(axis=0)
+    axis = np.linalg.eigh(np.cov((gallbladder.vertices - middle).T))[1][:, -1]
+    ends = [gallbladder.vertices[((gallbladder.vertices - middle) @ (sign * axis)).argmax()]
             for sign in (1, -1)]
-    gaps = [np.linalg.norm(portal - end, axis=1).min() for end in ends]
-    neck = ends[int(np.argmin(gaps))]
-    outward = (neck - center) / np.linalg.norm(neck - center)
-    target = portal[np.linalg.norm(portal - neck, axis=1).argmin()]
-    reach = np.linalg.norm(target - neck)
-    junction = neck + (target - neck) / reach * min(reach - 0.006, MAX_DUCT_M)
-    up = np.array([0.0, 1.0, 0.0])
+
+    def off_trunk(point):
+        along = (point - center) @ hilumward
+        return along, point - center - along * hilumward
+
+    neck = min(ends, key=lambda end: np.linalg.norm(off_trunk(end)[1]))
+    outward = (neck - middle) / np.linalg.norm(neck - middle)
+    neck_along, side = off_trunk(neck)
+    # The bile duct lies in front of the portal vein, on the gallbladder's side of it.
+    front = np.array([0.0, 0.0, -1.0])
+    front -= (front @ hilumward) * hilumward
+    side = side / np.linalg.norm(side) + 0.27 * front / np.linalg.norm(front)
+    side /= np.linalg.norm(side)
+
+    def bile_duct(along):
+        return center + along * hilumward + side * BILE_DUCT_OFFSET_M
+
+    junction = bile_duct(neck_along - JUNCTION_BELOW_NECK_M)
+    artery_origin = bile_duct(neck_along - JUNCTION_BELOW_NECK_M + ARTERY_ABOVE_JUNCTION_M)
+    artery_origin = artery_origin + side * 0.007
+    artery_entry = neck - outward * 0.008 + hilumward * 0.006
     paths = {
         # Start inside the neck so each tube joins the gallbladder surface.
-        "cystic_duct": bezier(neck - outward * 0.003, neck + outward * 0.010, junction),
-        "cystic_artery": bezier(neck - outward * 0.008 + up * 0.002,
-                                (neck + junction) / 2 + up * 0.012,
-                                junction + up * 0.012),
+        "cystic_duct": bezier(neck - outward * 0.003, neck + outward * 0.012, junction),
+        "cystic_artery": bezier(artery_entry, (artery_entry + artery_origin) / 2
+                                + hilumward * 0.006, artery_origin),
+        "common_bile_duct": np.linspace(bile_duct(neck_along - BILE_DUCT_BELOW_M),
+                                        bile_duct(neck_along + BILE_DUCT_ABOVE_M), SEGMENTS + 1),
     }
     for name, tissue, radius in TUBES:
         mesh = tube(paths[name], radius)
@@ -102,6 +137,7 @@ def model_cystic(mask_path, case_dir):
         print(f"{name}: {len(mesh.faces)} triangles, {length * 1000:.1f} mm long, "
               f"{radius * 2000:.1f} mm wide")
     manifest_path.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
+    return paths
 
 
 if __name__ == "__main__":
