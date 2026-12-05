@@ -13,9 +13,10 @@
     "asked": 0,
     "correct": 0
   },
-  "pass": true,
-  "entrustment_level": 3,
+  "pass": null,
+  "entrustment_level": null,
   "flags": [
+    "no_sourced_targets",
     "hints_uncounted_no_overlay_log"
   ],
   "feedback": [
@@ -23,7 +24,6 @@
     "Critical contacts: 0 (no published target, so no pass line).",
     "Path length: 5.658 m (no published target, so no pass line).",
     "Rule followed: Confirm the critical view of safety before clipping or cutting any structure.",
-    "Rule followed: Clip and cut only the cystic duct and the cystic artery.",
-    "Simulated entrustment level 3, from the pass rate over 1 attempt in assessed mode. Not an official assessment."
+    "Rule followed: Clip and cut only the cystic duct and the cystic artery."
   ]
 }
