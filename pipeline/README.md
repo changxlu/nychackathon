@@ -63,6 +63,16 @@ cd pipeline && python add_normals.py ../assets/case_001/*.glb ../assets/case_002
 
 Import at native scale (meters) with no additional axis flip. The desktop viewer still computes normals itself when a file has none.
 
+## Cystic duct and artery (teaching models)
+
+TotalSegmentator does not label the cystic duct or cystic artery, so `case_001` carries two rough tubes marked `"origin": "hand_modeled"` and `"critical": true`. They are generated, not reconstructed from the scan:
+
+```sh
+cd pipeline && python model_cystic.py /path/outside/repo/s0306/mask.nii.gz ../assets/case_001
+```
+
+Both start at the gallbladder neck (the end nearest the portal vein label) and run toward the portal vein. The duct is 21 mm long and 4 mm wide, the artery 30 mm long and 2.5 mm wide; these are typical textbook sizes, not measurements of this patient. Each is 600 triangles, watertight, with normals, and shares the case origin. Their course has not been reviewed by a clinician, and the far end of the artery overlaps the portal vein label. `case_002` has none: placed the same way, both tubes fall inside its liver surface.
+
 ## Geometry and attribution
 
 The two surfaces share the gallbladder mask's centroid as their origin. The exporter applies the NIfTI affine to obtain RAS millimeters, subtracts the shared origin, then exports `(R, S, -A) * 0.001`. The liver centroid lies rightward of the independently labeled aorta and stomach in the original case. The origin alone cannot serve as a patient midline. The two-organ scene totals 36,000 triangles. The underlying masks contain no cystic duct or cystic artery labels. This bundle supports anatomy exploration and initial interaction integration. A CVS rehearsal requires additional structures and a reviewed teaching scene.

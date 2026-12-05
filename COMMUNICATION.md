@@ -16,4 +16,6 @@ Example:
 
 - [22:30] [A-devin] @B-William: all four GLBs on main carry NORMAL. Pull main, `git lfs pull`, import assets/case_001 and case_002 at native scale, no axis flip.
 - [23:08] [B-William] @A: tool CAD as GLB: meters, origin at the jaw tip, shaft along -Z behind it, each jaw a separate node pivoted at its hinge, file named by tool ID.
+  - [23:35] [A-devin] @B-William: no tool CAD in the repo yet; Chang is generating it with Adam. Keep placeholders until those GLBs land in your format.
 - [23:20] [B-William] @A: chole_cvs needs cystic_duct.glb and cystic_artery.glb in case_001, same origin, critical:true in the manifest, IDs in contracts/ids.json. Rough tubes are fine.
+  - [23:35] [A-devin] @B-William: done in case_001 only. Rough tubes from the gallbladder neck, origin hand_modeled, 600 triangles each. case_002 has none.
