@@ -71,9 +71,12 @@ def usd_base_colour(material, scan, archive):
     file = UsdShade.Shader(sources[0].GetPrim()).GetInput("file")
     resolved = file.Get().resolvedPath if file and file.Get() is not None else ""
     # USD resolves the path against the layer that names it; only images inside this archive are read
-    package, _, inner = resolved.partition("[")
-    if not (inner.endswith("]") and Path(package).is_file() and Path(package).samefile(scan)):
+    # resolved is "<archive>[<member>]"; the archive's own path may hold a "[" too
+    cuts = [i for i, c in enumerate(resolved) if c == "[" and Path(resolved[:i]).is_file()
+            and Path(resolved[:i]).samefile(scan)]
+    if not cuts or not resolved.endswith("]"):
         return None
+    inner = resolved[cuts[0] + 1:]
     member = inner[:-1].split("[")[-1].rstrip("]")
     if member not in archive.namelist() or archive.getinfo(member).file_size > 256 * 1024 ** 2:
         return None
