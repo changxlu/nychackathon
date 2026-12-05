@@ -305,6 +305,11 @@ async function attemptPage(sessionId) {
     el('div', {}, el('dt', {}, 'Learner'), el('dd', {}, a.user_id)),
     el('div', {}, el('dt', {}, 'Recording'), el('dd', {}, a.session_id)));
 
+  // Anatomy from a scan always carries the training-only line; MRI adds the low-confidence one.
+  const caseNotice = a.case ? el('p', { class: 'notice' },
+    el('strong', {}, 'Not for clinical use.'), ` Anatomy for ${a.case.case_id} comes from a de-identified ${a.case.modality || ''} scan (${a.case.source || 'source not recorded'}).`,
+    a.case.low_confidence ? el('strong', {}, ' Low confidence: this case comes from MRI, where automatic outlines are less reliable than on CT.') : null) : null;
+
   // Coaching arrives after the page: a slow or missing model never delays the score.
   const coach = el('section', { 'aria-label': 'Coaching', class: 'coaching' });
   getJSON(`/api/attempts/${encodeURIComponent(a.session_id)}/coaching`).then((c) => {
@@ -354,6 +359,7 @@ async function attemptPage(sessionId) {
 
   show(
     crumb,
+    caseNotice,
     el('h1', {}, a.task_title),
     facts,
     a.note ? el('p', { class: 'note' }, a.note) : null,
@@ -685,13 +691,70 @@ async function learnerPage(id) {
         el('td', {}, modeName(a.mode)), el('td', { class: 'num' }, dash(a.metrics.time_s, ' s')), el('td', { class: 'num' }, a.assists), el('td', {}, verdict(a.pass))))))));
 }
 
+// ---------- Your OR: upload a room scan (built by A's pipeline/build_site.py) ----------
+
+async function sitePage() {
+  const { sites } = await getJSON('/api/sites');
+  const status = el('p', { role: 'status' });
+  const file = el('input', { type: 'file', accept: '.glb,.obj,.ply', required: true, id: 'scan-file' });
+  const id = el('input', { type: 'text', required: true, pattern: 'site_[a-z0-9_]{1,40}', placeholder: 'site_my_or3', id: 'scan-id' });
+  const source = el('input', { type: 'text', required: true, minlength: 3, maxlength: 200, size: 40, placeholder: 'Dr. Lee, OR 3, Polycam LiDAR', id: 'scan-source' });
+  const up = el('select', { id: 'scan-up' }, el('option', { value: 'y' }, 'Y (most phone apps)'), el('option', { value: 'z' }, 'Z'));
+  const empty = el('input', { type: 'checkbox', required: true, id: 'scan-empty' });
+  const button = el('button', { type: 'submit' }, 'Upload and convert');
+  const form = el('form', { class: 'upload' },
+    el('p', {}, el('label', { for: 'scan-file' }, 'Scan file (.glb, .obj or .ply mesh)'), file),
+    el('p', {}, el('label', { for: 'scan-id' }, 'Room ID'), id),
+    el('p', {}, el('label', { for: 'scan-source' }, 'Who scanned which room, with what'), source),
+    el('p', {}, el('label', { for: 'scan-up' }, 'Up axis of the scan'), up),
+    el('p', {}, empty, ' ', el('label', { for: 'scan-empty', class: 'inline' }, 'This scan shows an empty room: no people and no patient information on screens or boards.')),
+    button, status);
+  form.onsubmit = async (event) => {
+    event.preventDefault();
+    const scan = file.files[0];
+    if (!scan) return;
+    button.disabled = true;
+    status.textContent = 'Converting the scan. This can take a few minutes.';
+    const query = new URLSearchParams({ site_id: id.value, source: source.value, up: up.value, name: scan.name, empty_room: empty.checked ? 'yes' : 'no' });
+    try {
+      const response = await fetch(`/api/sites?${query}`, { method: 'POST', headers: { 'Content-Type': 'application/octet-stream' }, body: scan });
+      const body = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(body.error || `The server answered ${response.status}.`);
+      await sitePage();
+      view.querySelector('[role=status]').textContent = `Room ${body.site.site_id} is ready. Choose it in the simulator.`;
+      return;
+    } catch (error) {
+      status.textContent = error.message;
+    }
+    button.disabled = false;
+  };
+  const size = (s) => (Array.isArray(s.size_m) ? `${s.size_m.map((v) => Number(v).toFixed(1)).join(' × ')} m` : '—');
+  show(
+    el('h1', {}, 'Your OR'),
+    el('p', { class: 'lede' }, 'Rehearse in your own operating room. Scan the empty room with a phone, upload the mesh here, and the simulator can load it.'),
+    el('p', { class: 'notice' }, el('strong', {}, 'Not for clinical use.'), ' Scan an empty room only. A private scan stays on this computer in a folder that is never committed, and notes or comments stored inside the file are removed before it is saved.'),
+    el('h2', {}, `Rooms (${sites.length})`),
+    sites.length
+      ? el('div', { class: 'table-wrap' }, el('table', { class: 'attempts' },
+          el('thead', {}, el('tr', {}, el('th', {}, 'Room'), el('th', {}, 'Kept'), el('th', {}, 'Size'), el('th', { class: 'num' }, 'Triangles'), el('th', {}, 'Source'))),
+          el('tbody', {}, sites.map((s) => el('tr', {},
+            el('td', {}, s.site_id),
+            el('td', {}, s.private ? 'Private, this computer only' : 'Shared'),
+            el('td', {}, size(s), s.scale_verified ? '' : el('div', { class: 'small quiet' }, 'Size not measured')),
+            el('td', { class: 'num' }, dash(s.triangles)),
+            el('td', { class: 'small' }, s.source || '—', s.credit ? el('div', { class: 'quiet' }, s.credit) : null))))))
+      : el('p', {}, 'No rooms yet.'),
+    el('h2', {}, 'Add a room'),
+    form);
+}
+
 async function route() {
   stopReplay(); stopReplay = () => {};
   stopLive();
   const hash = location.hash.replace(/^#/, '') || '/';
   const attempt = hash.match(/^\/attempt\/([A-Za-z0-9_-]+)$/);
   const learner = hash.match(/^\/learner\/([A-Za-z0-9_-]+)$/);
-  const page = learner ? 'program' : hash === '/courses' ? 'courses' : hash === '/program' ? 'program' : hash === '/insurer' ? 'insurer' : 'home';
+  const page = learner ? 'program' : hash === '/courses' ? 'courses' : hash === '/program' ? 'program' : hash === '/insurer' ? 'insurer' : hash === '/site' ? 'site' : 'home';
   document.querySelectorAll('[data-nav]').forEach((link) => {
     if (link.dataset.nav === page && !attempt) link.setAttribute('aria-current', 'page'); else link.removeAttribute('aria-current');
   });
@@ -700,6 +763,7 @@ async function route() {
     else if (learner) await learnerPage(learner[1]);
     else if (hash === '/courses') await coursesPage();
     else if (hash === '/program') await programPage();
+    else if (hash === '/site') await sitePage();
     else if (hash === '/insurer') await insurerPage();
     else if (hash === '/') await homePage();
     else show(el('h1', {}, 'Page not found'), el('p', {}, 'That address does not match a page. ', el('a', { href: '#/' }, 'Go to Practice'), '.'));
