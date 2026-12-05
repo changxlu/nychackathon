@@ -318,6 +318,10 @@ Selling points that come out of this research:
 - **For the programme:** objective, repeatable numbers per resident for the operation residents do most.
 - **Reward participation, not scores,** as D's model says CRICO does. Individual scores stay with the learner and the programme.
 
+### 8.4 Estimate by simulator-score quartile
+
+`chole_risk_model/` runs sections 7 and 8.1 as a Monte Carlo chain over published ranges: bottom against top simulator-score quartile is about $335 more per operation (90% range $84 to $1,049) and 0.40 more claims per 1,000 operations (0.09 to 1.18). It rests on one **[Assumption]**, the correlation between simulator score and operative skill, and is not validated. See its README before quoting it.
+
 ## 9. How I would build it (C's side), in order
 
 | Phase | What | Depends on |
@@ -333,7 +337,7 @@ Selling points that come out of this research:
 
 ## 10. Assumptions and gaps, in one place
 
-- **A1:** one bile duct injury in three leads to a claim. No source.
+- **A1:** one bile duct injury in three leads to a claim. No source when written; two referral-centre studies since found give 19% and 36.7% (`chole_risk_model/README.md`).
 - **A2:** training lowers injuries by 10 to 30%. No source.
 - **Weights 30/30/20/10/10:** Yohan's product decision.
 - **Severity weights** for errors: mine, to be set with a clinician.
