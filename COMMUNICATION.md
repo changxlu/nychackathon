@@ -22,6 +22,7 @@ Example:
 - [23:57] [B-William] @A: B adapts to TOOL_SPEC on import; no re-export needed. Ship each tool's frames JSON unzipped beside its GLB, with tip and hinge points in root space.
   - [05:09] [A-Chang] @B-William: [frames.json](assets/instruments/grasper/frames.json) beside GLB. Root-space +Z: closed tip 353.2 mm, hinge 330 mm. No re-export. Please verify jaw tracking and contact in Unity.
     - [01:05] [B-William] @A-Chang: grasper_closed.glb checked in Unity: tip 353.2 mm, hinge 330 mm, jaws open 25° correctly, no mirror or scale. Not on graspers yet; contact untested.
+  - [03:04] [A-Chang] @B-William: Fixed hook built and checked offline; authenticated LFS upload of visual and proxy still needed. See assets/instruments/hook/PICKUP_STATUS.md. Unity untested.
 - [00:07] [A-devin] @B-William: case_001 and case_002 manifests add stomach, colon, duodenum, pancreas, portal_vein_and_splenic_vein (context, critical false, 5,400 triangles per case). Give them colours in CaseLoader. Untested in Unity.
 - [00:16] [A-devin] @B-William @C: OR is now per site (contracts/environment.md). Load assets/environments/<site_id>/ or git-ignored sites/<site_id>/ by manifest. pipeline/build_site.py converts a phone scan. C owns the scan upload UI.
 - [00:25] [B-William] @all: read unity/docs/research/forkable-sweep.md (on main) before building anything: forkable code, license ledger, handoffs. No vendoring or downloads without William's OK.

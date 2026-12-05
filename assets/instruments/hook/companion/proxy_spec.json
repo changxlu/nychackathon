@@ -1,0 +1,148 @@
+{
+  "schema_version": 1,
+  "reference_type": "simulation sidecar; no runtime components",
+  "owner": "B-William",
+  "source": {
+    "filename": "hook.glb",
+    "sha256": "7b47ea4c072eca259ae7d6bf1fef5c3a02a370ef9d04b8638804702bb410ee85",
+    "unmodified_visual_root": "hook_root",
+    "source_mesh_triangles": 7968
+  },
+  "coordinate_system": "Right-handed glTF: +Z distal, +Y up, +X transverse. Model root at shaft centre/handle junction. Unity importer converts handedness once.",
+  "length_unit": "m unless explicitly suffixed",
+  "pose": {
+    "kind": "fixed",
+    "hinge_in_root_m": null
+  },
+  "carriers": [
+    {
+      "name": "attach_hook_shaft",
+      "target_node": "hook_shaft",
+      "visual_parent_path": "hook_root/hook_shaft",
+      "rest_translation_in_visual_root_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "attachment": "Graft under the exact visual node; reset carrier local position, rotation and scale to identity."
+    },
+    {
+      "name": "attach_hook_neck",
+      "target_node": "hook_neck",
+      "visual_parent_path": "hook_root/hook_neck",
+      "rest_translation_in_visual_root_m": [
+        0.0,
+        0.0,
+        0.3255
+      ],
+      "attachment": "Graft under the exact visual node; reset carrier local position, rotation and scale to identity."
+    },
+    {
+      "name": "attach_hook_electrode",
+      "target_node": "hook_electrode",
+      "visual_parent_path": "hook_root/hook_electrode",
+      "rest_translation_in_visual_root_m": [
+        0.0,
+        0.0013,
+        0.3435
+      ],
+      "attachment": "Graft under the exact visual node; reset carrier local position, rotation and scale to identity."
+    }
+  ],
+  "proxies": [
+    {
+      "id": "px_insulated_shaft",
+      "parent_node": "hook_shaft",
+      "carrier_node": "attach_hook_shaft",
+      "reference_mesh_node": "px_insulated_shaft",
+      "shape": "convex_hull",
+      "role": "incidental_only",
+      "local_transform": "identity; vertices in named visual parent frame",
+      "triangles": 60
+    },
+    {
+      "id": "px_insulator_1",
+      "parent_node": "hook_neck",
+      "carrier_node": "attach_hook_neck",
+      "reference_mesh_node": "px_insulator_1",
+      "shape": "convex_hull",
+      "role": "incidental_only",
+      "local_transform": "identity; vertices in named visual parent frame",
+      "triangles": 124
+    },
+    {
+      "id": "px_insulator_2",
+      "parent_node": "hook_neck",
+      "carrier_node": "attach_hook_neck",
+      "reference_mesh_node": "px_insulator_2",
+      "shape": "convex_hull",
+      "role": "incidental_only",
+      "local_transform": "identity; vertices in named visual parent frame",
+      "triangles": 100
+    },
+    {
+      "id": "px_insulator_3",
+      "parent_node": "hook_neck",
+      "carrier_node": "attach_hook_neck",
+      "reference_mesh_node": "px_insulator_3",
+      "shape": "convex_hull",
+      "role": "incidental_only",
+      "local_transform": "identity; vertices in named visual parent frame",
+      "triangles": 124
+    },
+    {
+      "id": "px_electrode_stem",
+      "parent_node": "hook_electrode",
+      "carrier_node": "attach_hook_electrode",
+      "reference_mesh_node": "px_electrode_stem",
+      "shape": "convex_hull",
+      "role": "candidate_only; test authored finite visual patch",
+      "local_transform": "identity; vertices in named visual parent frame",
+      "triangles": 60
+    },
+    {
+      "id": "px_electrode_heel_a",
+      "parent_node": "hook_electrode",
+      "carrier_node": "attach_hook_electrode",
+      "reference_mesh_node": "px_electrode_heel_a",
+      "shape": "convex_hull",
+      "role": "candidate_only; test authored finite visual patch",
+      "local_transform": "identity; vertices in named visual parent frame",
+      "triangles": 150
+    },
+    {
+      "id": "px_electrode_heel_b",
+      "parent_node": "hook_electrode",
+      "carrier_node": "attach_hook_electrode",
+      "reference_mesh_node": "px_electrode_heel_b",
+      "shape": "convex_hull",
+      "role": "candidate_only; test authored finite visual patch",
+      "local_transform": "identity; vertices in named visual parent frame",
+      "triangles": 150
+    },
+    {
+      "id": "px_electrode_heel_c",
+      "parent_node": "hook_electrode",
+      "carrier_node": "attach_hook_electrode",
+      "reference_mesh_node": "px_electrode_heel_c",
+      "shape": "convex_hull",
+      "role": "candidate_only; test authored finite visual patch",
+      "local_transform": "identity; vertices in named visual parent frame",
+      "triangles": 150
+    },
+    {
+      "id": "px_electrode_limb",
+      "parent_node": "hook_electrode",
+      "carrier_node": "attach_hook_electrode",
+      "reference_mesh_node": "px_electrode_limb",
+      "shape": "convex_hull",
+      "role": "candidate_only; test authored finite visual patch",
+      "local_transform": "identity; vertices in named visual parent frame",
+      "triangles": 222
+    }
+  ],
+  "contact_regions": [
+    "active_inner_limb_and_terminal"
+  ],
+  "polygon_winding": "CCW from exterior in glTF. No second mirror under the glTF importer."
+}

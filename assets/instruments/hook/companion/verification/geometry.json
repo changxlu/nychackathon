@@ -1,0 +1,655 @@
+{
+  "scope": "Independent serialized GLB geometry and sidecar readback. Fixed static training asset; not Unity, haptic, clinical or thermal testing.",
+  "sha256": {
+    "hook.glb": "7b47ea4c072eca259ae7d6bf1fef5c3a02a370ef9d04b8638804702bb410ee85",
+    "proxy_reference.glb": "47508479f7e51f2c0da7e166ff3e19fe90a3bfa5e039a9017ba34de4a821a3f7"
+  },
+  "visible_triangles": 7968,
+  "unbatched_visual_primitive_submissions_per_applicable_pass": 7,
+  "proxy_triangles": 1140,
+  "proxy_bodies": 9,
+  "triangles_and_topology": {
+    "hook_handle": {
+      "triangles": 5280,
+      "bounds_mm": [
+        [
+          -10.937692,
+          -12.8,
+          -126.000002
+        ],
+        [
+          10.937692,
+          10.4,
+          0.0
+        ]
+      ],
+      "volume_mm3": 32243.447062,
+      "min_face_area_mm2": 0.046256745,
+      "welded_one_closed_outward_shell": true,
+      "convex": false
+    },
+    "hook_shaft": {
+      "triangles": 192,
+      "bounds_mm": [
+        [
+          -2.5,
+          -2.5,
+          0.0
+        ],
+        [
+          2.5,
+          2.5,
+          325.500011
+        ]
+      ],
+      "volume_mm3": 6372.941599,
+      "min_face_area_mm2": 0.407894284,
+      "welded_one_closed_outward_shell": true,
+      "convex": true
+    },
+    "hook_neck": {
+      "triangles": 704,
+      "bounds_mm": [
+        [
+          -2.5,
+          -2.5,
+          325.5
+        ],
+        [
+          2.5,
+          2.5,
+          343.499999
+        ]
+      ],
+      "volume_mm3": 129.383917,
+      "min_face_area_mm2": 0.035513459,
+      "welded_one_closed_outward_shell": true,
+      "convex": false
+    },
+    "hook_electrode": {
+      "triangles": 1792,
+      "bounds_mm": [
+        [
+          -0.55,
+          -2.45,
+          343.5
+        ],
+        [
+          0.55,
+          1.85,
+          353.2
+        ]
+      ],
+      "volume_mm3": 11.41128,
+      "min_face_area_mm2": 0.00199382,
+      "welded_one_closed_outward_shell": true,
+      "convex": false
+    },
+    "px_insulated_shaft": {
+      "triangles": 60,
+      "bounds_mm": [
+        [
+          -2.5,
+          -2.5,
+          0.0
+        ],
+        [
+          2.5,
+          2.5,
+          325.500011
+        ]
+      ],
+      "volume_mm3": 6228.173129,
+      "min_face_area_mm2": 0.182062692,
+      "welded_one_closed_outward_shell": true,
+      "convex": true
+    },
+    "px_insulator_1": {
+      "triangles": 124,
+      "bounds_mm": [
+        [
+          -2.5,
+          -2.5,
+          325.5
+        ],
+        [
+          2.5,
+          2.5,
+          330.0
+        ]
+      ],
+      "volume_mm3": 61.324255,
+      "min_face_area_mm2": 0.074572925,
+      "welded_one_closed_outward_shell": true,
+      "convex": true
+    },
+    "px_insulator_2": {
+      "triangles": 100,
+      "bounds_mm": [
+        [
+          -1.6,
+          -1.6,
+          330.0
+        ],
+        [
+          1.6,
+          2.205416,
+          341.400001
+        ]
+      ],
+      "volume_mm3": 62.233265,
+      "min_face_area_mm2": 0.028550353,
+      "welded_one_closed_outward_shell": true,
+      "convex": true
+    },
+    "px_insulator_3": {
+      "triangles": 124,
+      "bounds_mm": [
+        [
+          -0.99,
+          0.225416,
+          341.400001
+        ],
+        [
+          0.99,
+          2.225514,
+          343.499999
+        ]
+      ],
+      "volume_mm3": 5.557738,
+      "min_face_area_mm2": 0.017722712,
+      "welded_one_closed_outward_shell": true,
+      "convex": true
+    },
+    "px_electrode_stem": {
+      "triangles": 60,
+      "bounds_mm": [
+        [
+          -0.55,
+          0.75,
+          343.5
+        ],
+        [
+          0.55,
+          1.85,
+          351.2
+        ]
+      ],
+      "volume_mm3": 7.130923,
+      "min_face_area_mm2": 0.008811836,
+      "welded_one_closed_outward_shell": true,
+      "convex": true
+    },
+    "px_electrode_heel_a": {
+      "triangles": 150,
+      "bounds_mm": [
+        [
+          -0.55,
+          0.629423,
+          351.2
+        ],
+        [
+          0.55,
+          1.85,
+          352.2
+        ]
+      ],
+      "volume_mm3": 0.715785,
+      "min_face_area_mm2": 0.000697286,
+      "welded_one_closed_outward_shell": true,
+      "convex": true
+    },
+    "px_electrode_heel_b": {
+      "triangles": 150,
+      "bounds_mm": [
+        [
+          -0.55,
+          0.3,
+          351.65
+        ],
+        [
+          0.55,
+          1.582051,
+          352.93205
+        ]
+      ],
+      "volume_mm3": 0.715785,
+      "min_face_area_mm2": 0.000697322,
+      "welded_one_closed_outward_shell": true,
+      "convex": true
+    },
+    "px_electrode_heel_c": {
+      "triangles": 150,
+      "bounds_mm": [
+        [
+          -0.55,
+          -0.15,
+          351.979423
+        ],
+        [
+          0.55,
+          0.85,
+          353.2
+        ]
+      ],
+      "volume_mm3": 0.715785,
+      "min_face_area_mm2": 0.000697236,
+      "welded_one_closed_outward_shell": true,
+      "convex": true
+    },
+    "px_electrode_limb": {
+      "triangles": 222,
+      "bounds_mm": [
+        [
+          -0.55,
+          -2.45,
+          352.1
+        ],
+        [
+          0.55,
+          -0.15,
+          353.2
+        ]
+      ],
+      "volume_mm3": 1.954447,
+      "min_face_area_mm2": 0.003912033,
+      "welded_one_closed_outward_shell": true,
+      "convex": true
+    }
+  },
+  "visual_pairwise_axial_interval_sweep": {
+    "pairs_checked": 6,
+    "absolute_seam_tolerance_mm": 3e-05,
+    "unintended_overlap_over_tolerance": false,
+    "adjacent": [
+      {
+        "pair": [
+          "hook_handle",
+          "hook_shaft"
+        ],
+        "nominal_joint": "butt, zero intended overlap",
+        "signed_axial_gap_mm": 0.0,
+        "overlapping_endface_footprint_mm2": 19.578929
+      },
+      {
+        "pair": [
+          "hook_shaft",
+          "hook_neck"
+        ],
+        "nominal_joint": "butt, zero intended overlap",
+        "signed_axial_gap_mm": -1.1444e-05,
+        "overlapping_endface_footprint_mm2": 19.504378
+      },
+      {
+        "pair": [
+          "hook_neck",
+          "hook_electrode"
+        ],
+        "nominal_joint": "butt, zero intended overlap",
+        "signed_axial_gap_mm": 7.75e-07,
+        "overlapping_endface_footprint_mm2": 0.944237
+      }
+    ]
+  },
+  "active_patch": {
+    "measured_serialized_area_mm2": 5.41571789,
+    "triangles": 640,
+    "connected": true,
+    "off_axis_rim_to_patch_distance_mm": 2.72e-07,
+    "active_fraction_of_electrode_triangles": 0.357143,
+    "inactive_stem_sample_faces": 96,
+    "eligible_free_dome_sample_faces": 160
+  },
+  "bend": {
+    "inner_circle_fit_radius_mm": 0.8999998,
+    "minimum_inner_segment_apothem_mm": 0.8991428,
+    "measurement_meridian_vertices": 19,
+    "inner_circle_center_yz_mm": [
+      -0.1499998,
+      351.2000003
+    ],
+    "nominal_centerline_radius_mm": 1.45,
+    "nominal_wire_diameter_mm": 1.1
+  },
+  "fixed_frames_root_m": {
+    "hook_active_tip": [
+      0.0,
+      -0.0019,
+      0.3532
+    ],
+    "hook_distal_datum": [
+      0.0,
+      0.0,
+      0.33
+    ],
+    "hook_shaft_origin": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "hook_controller_grip": [
+      0.0,
+      -0.001,
+      -0.07
+    ],
+    "hook_trocar": [
+      0.0,
+      0.0,
+      0.16275
+    ],
+    "hook_axial_reach": [
+      0.0,
+      0.0,
+      0.3532
+    ]
+  },
+  "envelopes": {
+    "metal_only": {
+      "bounds_mm": [
+        [
+          -0.55,
+          -2.45,
+          343.5
+        ],
+        [
+          0.55,
+          1.85,
+          353.2
+        ]
+      ],
+      "rolls": [
+        {
+          "wall_normal_roll_deg": 0,
+          "projected_width_mm": 1.1,
+          "center_of_support_interval_mm": 0.0,
+          "centered_width_about_shaft_axis_mm": 1.1,
+          "total_margin_mm": {
+            "4.9": 3.8,
+            "5.7": 4.6
+          }
+        },
+        {
+          "wall_normal_roll_deg": 30,
+          "projected_width_mm": 2.698822,
+          "center_of_support_interval_mm": -0.150589,
+          "centered_width_about_shaft_axis_mm": 3.0,
+          "total_margin_mm": {
+            "4.9": 2.201178,
+            "5.7": 3.001178
+          }
+        },
+        {
+          "wall_normal_roll_deg": 45,
+          "projected_width_mm": 3.362742,
+          "center_of_support_interval_mm": -0.212132,
+          "centered_width_about_shaft_axis_mm": 3.787006,
+          "total_margin_mm": {
+            "4.9": 1.537258,
+            "5.7": 2.337258
+          }
+        },
+        {
+          "wall_normal_roll_deg": 60,
+          "projected_width_mm": 3.870104,
+          "center_of_support_interval_mm": -0.260396,
+          "centered_width_about_shaft_axis_mm": 4.390896,
+          "total_margin_mm": {
+            "4.9": 1.029896,
+            "5.7": 1.829896
+          }
+        },
+        {
+          "wall_normal_roll_deg": 90,
+          "projected_width_mm": 4.3,
+          "center_of_support_interval_mm": -0.3,
+          "centered_width_about_shaft_axis_mm": 4.9,
+          "total_margin_mm": {
+            "4.9": 0.6,
+            "5.7": 1.4
+          }
+        },
+        {
+          "wall_normal_roll_deg": 120,
+          "projected_width_mm": 3.870104,
+          "center_of_support_interval_mm": -0.260396,
+          "centered_width_about_shaft_axis_mm": 4.390896,
+          "total_margin_mm": {
+            "4.9": 1.029896,
+            "5.7": 1.829896
+          }
+        },
+        {
+          "wall_normal_roll_deg": 135,
+          "projected_width_mm": 3.362742,
+          "center_of_support_interval_mm": -0.212132,
+          "centered_width_about_shaft_axis_mm": 3.787006,
+          "total_margin_mm": {
+            "4.9": 1.537258,
+            "5.7": 2.337258
+          }
+        },
+        {
+          "wall_normal_roll_deg": 150,
+          "projected_width_mm": 2.698822,
+          "center_of_support_interval_mm": -0.150589,
+          "centered_width_about_shaft_axis_mm": 3.0,
+          "total_margin_mm": {
+            "4.9": 2.201178,
+            "5.7": 3.001178
+          }
+        }
+      ],
+      "worst_all_roll_translated_span_mm": 4.3,
+      "worst_all_roll_axis_centered_span_mm": 4.9,
+      "minimum_total_margin_over_roll_mm": {
+        "4.9": 0.6,
+        "5.7": 1.4
+      }
+    },
+    "working_end_from_330mm": {
+      "bounds_mm": [
+        [
+          -1.6,
+          -2.45,
+          330.0
+        ],
+        [
+          1.6,
+          2.225514,
+          353.2
+        ]
+      ],
+      "rolls": [
+        {
+          "wall_normal_roll_deg": 0,
+          "projected_width_mm": 3.2,
+          "center_of_support_interval_mm": 0.0,
+          "centered_width_about_shaft_axis_mm": 3.2,
+          "total_margin_mm": {
+            "4.9": 1.7,
+            "5.7": 2.5
+          }
+        },
+        {
+          "wall_normal_roll_deg": 30,
+          "projected_width_mm": 3.193148,
+          "center_of_support_interval_mm": 0.0,
+          "centered_width_about_shaft_axis_mm": 3.193148,
+          "total_margin_mm": {
+            "4.9": 1.706852,
+            "5.7": 2.506852
+          }
+        },
+        {
+          "wall_normal_roll_deg": 45,
+          "projected_width_mm": 3.745427,
+          "center_of_support_interval_mm": -0.020789,
+          "centered_width_about_shaft_axis_mm": 3.787006,
+          "total_margin_mm": {
+            "4.9": 1.154573,
+            "5.7": 1.954573
+          }
+        },
+        {
+          "wall_normal_roll_deg": 60,
+          "projected_width_mm": 4.248041,
+          "center_of_support_interval_mm": -0.071428,
+          "centered_width_about_shaft_axis_mm": 4.390896,
+          "total_margin_mm": {
+            "4.9": 0.651959,
+            "5.7": 1.451959
+          }
+        },
+        {
+          "wall_normal_roll_deg": 90,
+          "projected_width_mm": 4.675513,
+          "center_of_support_interval_mm": -0.112243,
+          "centered_width_about_shaft_axis_mm": 4.9,
+          "total_margin_mm": {
+            "4.9": 0.224487,
+            "5.7": 1.024487
+          }
+        },
+        {
+          "wall_normal_roll_deg": 120,
+          "projected_width_mm": 4.248041,
+          "center_of_support_interval_mm": -0.071428,
+          "centered_width_about_shaft_axis_mm": 4.390896,
+          "total_margin_mm": {
+            "4.9": 0.651959,
+            "5.7": 1.451959
+          }
+        },
+        {
+          "wall_normal_roll_deg": 135,
+          "projected_width_mm": 3.745427,
+          "center_of_support_interval_mm": -0.020789,
+          "centered_width_about_shaft_axis_mm": 3.787006,
+          "total_margin_mm": {
+            "4.9": 1.154573,
+            "5.7": 1.954573
+          }
+        },
+        {
+          "wall_normal_roll_deg": 150,
+          "projected_width_mm": 3.193148,
+          "center_of_support_interval_mm": 0.0,
+          "centered_width_about_shaft_axis_mm": 3.193148,
+          "total_margin_mm": {
+            "4.9": 1.706852,
+            "5.7": 2.506852
+          }
+        }
+      ],
+      "worst_all_roll_translated_span_mm": 4.675513,
+      "worst_all_roll_axis_centered_span_mm": 4.9,
+      "minimum_total_margin_over_roll_mm": {
+        "4.9": 0.224487,
+        "5.7": 1.024487
+      }
+    },
+    "straight_shaft": {
+      "bounds_mm": [
+        [
+          -2.5,
+          -2.5,
+          0.0
+        ],
+        [
+          2.5,
+          2.5,
+          325.500011
+        ]
+      ],
+      "rolls": [
+        {
+          "wall_normal_roll_deg": 0,
+          "projected_width_mm": 5.0,
+          "center_of_support_interval_mm": 0.0,
+          "centered_width_about_shaft_axis_mm": 5.0,
+          "total_margin_mm": {
+            "4.9": -0.1,
+            "5.7": 0.7
+          }
+        },
+        {
+          "wall_normal_roll_deg": 30,
+          "projected_width_mm": 5.0,
+          "center_of_support_interval_mm": 0.0,
+          "centered_width_about_shaft_axis_mm": 5.0,
+          "total_margin_mm": {
+            "4.9": -0.1,
+            "5.7": 0.7
+          }
+        },
+        {
+          "wall_normal_roll_deg": 45,
+          "projected_width_mm": 5.0,
+          "center_of_support_interval_mm": 0.0,
+          "centered_width_about_shaft_axis_mm": 5.0,
+          "total_margin_mm": {
+            "4.9": -0.1,
+            "5.7": 0.7
+          }
+        },
+        {
+          "wall_normal_roll_deg": 60,
+          "projected_width_mm": 5.0,
+          "center_of_support_interval_mm": 0.0,
+          "centered_width_about_shaft_axis_mm": 5.0,
+          "total_margin_mm": {
+            "4.9": -0.1,
+            "5.7": 0.7
+          }
+        },
+        {
+          "wall_normal_roll_deg": 90,
+          "projected_width_mm": 5.0,
+          "center_of_support_interval_mm": 0.0,
+          "centered_width_about_shaft_axis_mm": 5.0,
+          "total_margin_mm": {
+            "4.9": -0.1,
+            "5.7": 0.7
+          }
+        },
+        {
+          "wall_normal_roll_deg": 120,
+          "projected_width_mm": 5.0,
+          "center_of_support_interval_mm": 0.0,
+          "centered_width_about_shaft_axis_mm": 5.0,
+          "total_margin_mm": {
+            "4.9": -0.1,
+            "5.7": 0.7
+          }
+        },
+        {
+          "wall_normal_roll_deg": 135,
+          "projected_width_mm": 5.0,
+          "center_of_support_interval_mm": 0.0,
+          "centered_width_about_shaft_axis_mm": 5.0,
+          "total_margin_mm": {
+            "4.9": -0.1,
+            "5.7": 0.7
+          }
+        },
+        {
+          "wall_normal_roll_deg": 150,
+          "projected_width_mm": 5.0,
+          "center_of_support_interval_mm": 0.0,
+          "centered_width_about_shaft_axis_mm": 5.0,
+          "total_margin_mm": {
+            "4.9": -0.1,
+            "5.7": 0.7
+          }
+        }
+      ],
+      "worst_all_roll_translated_span_mm": 5.0,
+      "worst_all_roll_axis_centered_span_mm": 5.0,
+      "minimum_total_margin_over_roll_mm": {
+        "4.9": -0.1,
+        "5.7": 0.7
+      }
+    }
+  },
+  "slab_method": "Two parallel tangent walls; normal (cos roll,sin roll,0) in tool space. Translation allowed to the support-interval midpoint. Continuous all-roll maximum is the 2D convex-hull diameter, not the largest discrete roll sample. These are total widths/slack (per-wall half only when centered). No path, compliance, dynamic contact offset, organ access or anatomical all-poses claim."
+}

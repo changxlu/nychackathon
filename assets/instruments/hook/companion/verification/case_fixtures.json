@@ -1,0 +1,157 @@
+{
+  "scope": "Two immutable teaching tubes only, one static pose per case. No anatomy meshes or imagery emitted. Not a path, collision margin, force, ablation, port, organ-access, Unity or clinical result. For closed connected surfaces, FCL triangle BVH verifies no intersection; one vertex per direction excludes containment in the disjoint case.",
+  "fixture": "Each +X is the local actual (or reconstructed) nearest-wall direction. Align the active tip marker with the midpoint; +Z is perpendicular to local duct tangent and +X. Compare both directions; report larger minimum separation. Matrix rows are listed; its columns are the tool axes in case space. Coordinates in mm.",
+  "model_sha256": "7b47ea4c072eca259ae7d6bf1fef5c3a02a370ef9d04b8638804702bb410ee85",
+  "cases": {
+    "case_001": {
+      "geometry_fidelity": "exact_sha256_pinned_repo_glb",
+      "expected_sha256": {
+        "centerlines.json": "129b58b118dd46869a7ce8fc4344215f12e442052ebae3de174d856fb96801ae",
+        "cystic_duct.glb": "c614f336776329df20be966d65df89c8d5bd667ee85e250cfc9fd6b62fe01e55",
+        "cystic_artery.glb": "3ab0668edcc57867328af6428d1f9271f8e2fcdd7e9fc163323cdd382251c9a7"
+      },
+      "reconstruction_to_actual_bidirectional_max_vertex_distance_mm": {
+        "cystic_duct": 0.001652,
+        "cystic_artery": 0.003269
+      },
+      "diameters_design_mm": [
+        4,
+        2.5
+      ],
+      "requested_parallel_wall_gap_mm": 4.9,
+      "centerline_sample_gap_minus_nominal_radii_mm": 4.8742,
+      "measured_nearest_surface_pair_mm": 5.49974,
+      "gap_witness_points_case_mm": [
+        [
+          -11.933472,
+          9.178628,
+          21.111383
+        ],
+        [
+          -6.975739,
+          10.495623,
+          19.128063
+        ]
+      ],
+      "active_rim_midpoint_case_mm": [
+        -9.454605,
+        9.837125,
+        20.119723
+      ],
+      "chosen_fixture": {
+        "transverse_axis_sign": -1,
+        "rotation_root_to_case_columns": [
+          [
+            0.901448425,
+            -0.096329145,
+            -0.422032502
+          ],
+          [
+            0.239465038,
+            -0.701205928,
+            0.671540573
+          ],
+          [
+            -0.360620621,
+            -0.706421221,
+            -0.609033518
+          ]
+        ],
+        "translation_root_to_case_mm": [
+          139.424249,
+          -228.683296,
+          233.888161
+        ],
+        "distance_to_tube_mesh_mm": {
+          "neck_from_330": {
+            "cystic_duct": 8.735612,
+            "cystic_artery": 8.56941
+          },
+          "fixed_electrode": {
+            "cystic_duct": 2.213632,
+            "cystic_artery": 2.175831
+          }
+        },
+        "surface_intersection": false,
+        "containment_without_surface_intersection": false,
+        "min_mm": 2.175831
+      },
+      "alternate_fixture_minimum_mm": 1.68222
+    },
+    "case_004": {
+      "geometry_fidelity": "reconstructed_rounded_centerline",
+      "expected_sha256": {
+        "centerlines.json": "22709c6a748491c0a2eb875fd04d60d6eadafe4e36ec58110b42d36bca45beed",
+        "cystic_duct.glb": "0bf8a9221e684c6cccac6a0f59aa64a0855866f024d01de0651c9b179692db19",
+        "cystic_artery.glb": "93383e142d7b0f863ceea47f26fb4b85b58bd1993d00c43ec55f92008978bbf5"
+      },
+      "reconstruction_to_actual_bidirectional_max_vertex_distance_mm": {
+        "cystic_duct": null,
+        "cystic_artery": null
+      },
+      "diameters_design_mm": [
+        4,
+        2.5
+      ],
+      "requested_parallel_wall_gap_mm": 5.7,
+      "centerline_sample_gap_minus_nominal_radii_mm": 5.6741,
+      "measured_nearest_surface_pair_mm": 5.743629,
+      "gap_witness_points_case_mm": [
+        [
+          -1.414388,
+          39.943583,
+          12.982769
+        ],
+        [
+          2.129119,
+          42.924034,
+          9.584279
+        ]
+      ],
+      "active_rim_midpoint_case_mm": [
+        0.357366,
+        41.433808,
+        11.283524
+      ],
+      "chosen_fixture": {
+        "transverse_axis_sign": -1,
+        "rotation_root_to_case_columns": [
+          [
+            0.61694567,
+            0.533230843,
+            -0.57882891
+          ],
+          [
+            0.518914414,
+            -0.828575031,
+            -0.210217147
+          ],
+          [
+            -0.591697449,
+            -0.170670106,
+            -0.787886948
+          ]
+        ],
+        "translation_root_to_case_mm": [
+          205.812875,
+          114.108212,
+          289.240921
+        ],
+        "distance_to_tube_mesh_mm": {
+          "neck_from_330": {
+            "cystic_duct": 8.984876,
+            "cystic_artery": 7.222291
+          },
+          "fixed_electrode": {
+            "cystic_duct": 2.373914,
+            "cystic_artery": 2.374024
+          }
+        },
+        "surface_intersection": false,
+        "containment_without_surface_intersection": false,
+        "min_mm": 2.373914
+      },
+      "alternate_fixture_minimum_mm": 2.37269
+    }
+  }
+}
