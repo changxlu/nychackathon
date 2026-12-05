@@ -16,6 +16,29 @@ namespace SurgSim.Core
         public const string FlsPatternCut = "fls_pattern_cut";
         public const string CholeCvs = "chole_cvs";
 
+        // Structure IDs: contracts/ids.json (schema_version 1). Keep this list in step with that file.
+        public const string Liver = "liver";
+        public const string Gallbladder = "gallbladder";
+        public const string CysticDuct = "cystic_duct";
+        public const string CysticArtery = "cystic_artery";
+        public const string CommonBileDuct = "common_bile_duct";
+        public const string Stomach = "stomach";
+        public const string Colon = "colon";
+        public const string Duodenum = "duodenum";
+        public const string Pancreas = "pancreas";
+        public const string PortalVeinAndSplenicVein = "portal_vein_and_splenic_vein";
+
+        public static readonly string[] Structures =
+        {
+            Liver, Gallbladder, CysticDuct, CysticArtery, CommonBileDuct,
+            Stomach, Colon, Duodenum, Pancreas, PortalVeinAndSplenicVein,
+        };
+
+        public static bool IsValidStructure(string id)
+        {
+            return !string.IsNullOrEmpty(id) && System.Array.IndexOf(Structures, id) >= 0;
+        }
+
         // Events (closed list)
         public const string TaskStart = "task_start";
         public const string TaskEnd = "task_end";
@@ -38,14 +61,39 @@ namespace SurgSim.Core
         public static string ClipPlaced(string structureId) { return ClipPlacedPrefix + structureId; }
         public static string Cut(string structureId) { return CutPrefix + structureId; }
 
+        /// <summary>
+        /// True for exactly the five tool IDs of AGENTS.md 2.3 (the tool_id enum in
+        /// contracts/telemetry.schema.json). Case-sensitive, no trimming; null is false.
+        /// </summary>
         public static bool IsValidTool(string tool)
         {
             return tool == GrasperL || tool == GrasperR || tool == Scissors || tool == ClipApplier || tool == Hook;
         }
 
         /// <summary>
-        /// Closed-list check. Fixed events must match exactly; parameterised events need a
-        /// known prefix followed by a non-empty identifier of [A-Za-z0-9_].
+        /// Structure ID as contracts/telemetry.schema.json defines it: ^[a-z][a-z0-9_]*$
+        /// (AGENTS.md 2.3: lowercase with underscores). ASCII only, the whole string must match.
+        /// </summary>
+        public static bool IsValidStructureId(string structureId)
+        {
+            return structureId != null && IsLowerId(structureId, 0);
+        }
+
+        /// <summary>
+        /// Step name as the schema allows it after "step_complete:": ^[a-z][a-z0-9_]*$,
+        /// the same shape as a structure ID.
+        /// </summary>
+        public static bool IsValidStepName(string step)
+        {
+            return step != null && IsLowerId(step, 0);
+        }
+
+        /// <summary>
+        /// Closed-list check, the same language as the "event" pattern in contracts/telemetry.schema.json:
+        /// ^(task_start|task_end|drop|overlay_answer|talk_start|talk_end|step_complete:[a-z][a-z0-9_]*|
+        ///   (critical_contact|clip_placed|cut):[a-z][a-z0-9_]*)$
+        /// Fixed events must match exactly; parameterised events need a known prefix followed by a
+        /// step name or structure ID (lowercase letter first, then lowercase letters, digits, underscores).
         /// </summary>
         public static bool IsValidEvent(string evt)
         {
@@ -68,12 +116,19 @@ namespace SurgSim.Core
 
         private static bool HasIdSuffix(string evt, string prefix)
         {
-            if (!evt.StartsWith(prefix, System.StringComparison.Ordinal)) return false;
-            if (evt.Length == prefix.Length) return false;
-            for (int i = prefix.Length; i < evt.Length; i++)
+            return evt.StartsWith(prefix, System.StringComparison.Ordinal) && IsLowerId(evt, prefix.Length);
+        }
+
+        // s[start..] matches [a-z][a-z0-9_]* to the end of the string. No allocation.
+        private static bool IsLowerId(string s, int start)
+        {
+            if (start >= s.Length) return false;
+            char first = s[start];
+            if (first < 'a' || first > 'z') return false;
+            for (int i = start + 1; i < s.Length; i++)
             {
-                char c = evt[i];
-                bool ok = (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') || (c >= '0' && c <= '9') || c == '_';
+                char c = s[i];
+                bool ok = (c >= 'a' && c <= 'z') || (c >= '0' && c <= '9') || c == '_';
                 if (!ok) return false;
             }
             return true;

@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "session_id": "s_peg_slip_recovered_synthetic",
+  "task_id": "fls_peg_transfer",
+  "metrics": {
+    "time_s": 57.63,
+    "drops": 0,
+    "path_m": 3.19,
+    "critical_contacts": 0
+  },
+  "mode": "practice",
+  "assists": 1,
+  "quiz": {
+    "asked": 1,
+    "correct": null
+  },
+  "pass": false,
+  "entrustment_level": null,
+  "flags": [
+    "hints_uncounted_no_overlay_log",
+    "quiz_unscored_no_overlay_log"
+  ],
+  "feedback": [
+    "Time: 57.63 s, 9.63 s over the 48 s target.",
+    "Drops: 0, within the limit of 0.",
+    "Path length: 3.19 m (no published target, so no pass line).",
+    "Critical contacts: 0 (no published target, so no pass line).",
+    "Assists used: 1."
+  ]
+}

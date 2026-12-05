@@ -38,6 +38,49 @@
       "critical": true,
       "tissue": "duct",
       "origin": "hand_modeled"
+    },
+    {
+      "id": "stomach",
+      "mesh": "stomach.glb",
+      "critical": false,
+      "tissue": "soft",
+      "origin": "auto"
+    },
+    {
+      "id": "colon",
+      "mesh": "colon.glb",
+      "critical": false,
+      "tissue": "soft",
+      "origin": "auto"
+    },
+    {
+      "id": "duodenum",
+      "mesh": "duodenum.glb",
+      "critical": false,
+      "tissue": "soft",
+      "origin": "auto"
+    },
+    {
+      "id": "pancreas",
+      "mesh": "pancreas.glb",
+      "critical": false,
+      "tissue": "soft",
+      "origin": "auto"
+    },
+    {
+      "id": "portal_vein_and_splenic_vein",
+      "mesh": "portal_vein_and_splenic_vein.glb",
+      "critical": false,
+      "tissue": "vessel",
+      "origin": "auto"
+    }
+  ],
+  "surfaces": [
+    {
+      "id": "body",
+      "mesh": "body.glb",
+      "origin": "auto",
+      "back_z_m": 0.1929
     }
   ]
 }

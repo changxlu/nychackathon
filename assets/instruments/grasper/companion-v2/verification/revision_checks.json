@@ -1,0 +1,128 @@
+{
+  "schema": "companion-v2/revision-acceptance/1",
+  "status": "Verified offline; not run in Unity.",
+  "comparison": {
+    "first_snapshot_status": "prepared and staged, not committed here",
+    "first_index_tree_not_commit": "6656517f0712ea0c09f12867c10800f2ddf009be",
+    "first_archive_sha256": "805d860eede00ed5f6029289dd4383de31761cdf296a889a926367db620e0de6",
+    "first_archive_members": 42,
+    "first_archive_matches_saved_copy_and_real_index_blob": true,
+    "first_semantic_and_physical_index_verified_before_packaging": true,
+    "first_unchanged_payload_members": 40,
+    "original_members_changed_in_second_archive": [
+      "SHA256SUMS.txt",
+      "START_HERE_B-William.md"
+    ],
+    "second_archive_new_members": [
+      "anatomy-regions/README.md",
+      "anatomy-regions/build_regions.py",
+      "anatomy-regions/pose_angles.py",
+      "anatomy-regions/pose_openings.json",
+      "anatomy-regions/registered_evidence.py",
+      "anatomy-regions/segments.csv",
+      "anatomy-regions/stations.csv",
+      "anatomy-regions/validate_regions.py",
+      "anatomy-regions/wedge.py",
+      "contact-refinement/METHOD.md",
+      "contact-refinement/README.md",
+      "contact-refinement/audit.py",
+      "contact-refinement/distance_kernels.py",
+      "contact-refinement/insertion_first.csv",
+      "contact-refinement/opposing_pairs.csv",
+      "contact-refinement/patch_stops.csv",
+      "contact-refinement/refine.py",
+      "contact-refinement/results.json",
+      "contact-refinement/slab_features.csv",
+      "editor-kit/README.md",
+      "editor-kit/ReadSnapshot.cs.txt",
+      "editor-kit/editor_checks.pdf",
+      "editor-kit/expected_values.json",
+      "gallbladder_regions.json",
+      "verification/revision_checks.json"
+    ]
+  },
+  "frozen_inputs": {
+    "accepted_visual": {
+      "file": "grasper_closed.glb",
+      "original_member": "desktop-grasper-handoff.zip::assets/instruments/grasper/grasper_closed.glb",
+      "method": "direct equality of complete bytes",
+      "bytes": 195484,
+      "sha256": "742323c70b0350ac61045e561854599f7ca0724a432688e70e6b00025bbc195e",
+      "equal": true
+    },
+    "original_v1": {
+      "sha256": "72e5c279ee1d9305aa1e1c1fcff994b33aadf253d243d0d221cdba9da003afd6",
+      "bytes": 945351,
+      "all_9_loose_members_equal_archived_bytes": true
+    },
+    "anatomy_4_glbs_and_2_manifests_sha256": {
+      "assets/case_001/gallbladder.glb": "97edde8ede73b9a4b3e42a755aae569d80650cbfdee5d9bea1a46955a3158c4f",
+      "assets/case_001/liver.glb": "eeda4cdc9df26a3c485a22f612636fc2af199c11313464f3797034189ef010eb",
+      "assets/case_001/manifest.json": "38f19494e7540779f77c1dc52bf61388d333598f78491c38a582700e510fb1d4",
+      "assets/case_002/gallbladder.glb": "96c7e74ffd1fbc4cee7889aea0df32f33252155667a4f9355fa46a447b1881cd",
+      "assets/case_002/liver.glb": "179c62c6ce530d0b38457bb9ba6359b9092d0db328c8eea262a7b55f54ed80bd",
+      "assets/case_002/manifest.json": "8151dbbcd9c0488c25a299500936fef38076cf371cadf0fc8b553cfc660f5cb1"
+    },
+    "all_12_regional_input_pins_verified": true,
+    "standalone_proxy_glb_sha256": "f0a0b3f3de877d22a7aa417237e643739b467171c2af7b3741c6a3a12602ce0d"
+  },
+  "data_indexes": {
+    "strict_utf8_json_files_including_this_record": 14,
+    "strict_rectangular_csv_rows_by_member": {
+      "anatomy-regions/segments.csv": 6,
+      "anatomy-regions/stations.csv": 198,
+      "anatomy/bracketed_poses.csv": 16,
+      "anatomy/pose_search.csv": 46,
+      "anatomy/section_calipers.csv": 198,
+      "contact-refinement/insertion_first.csv": 80,
+      "contact-refinement/opposing_pairs.csv": 450,
+      "contact-refinement/patch_stops.csv": 64,
+      "contact-refinement/slab_features.csv": 824,
+      "geometry/contact_offset_margins.csv": 101,
+      "geometry/contact_offset_thresholds.csv": 9,
+      "geometry/inverse_gaps.csv": 37,
+      "geometry/pose_gaps.csv": 101,
+      "slabs/slab_areas_by_patch.csv": 16
+    },
+    "jsonl_unique_shots": 354,
+    "python_sources_compiled_without_writing_bytecode": 20,
+    "revised_markdown_local_links_resolved": 136,
+    "editor_checks": 8,
+    "editor_budget_seconds": 470,
+    "editor_authored_paths_mirrored_centers_inward_labels_and_marker_gaps_verified": true,
+    "original_pose_grid": 101,
+    "retained_regional_pose_families": 16,
+    "retained_regional_angle_trials": 1616
+  },
+  "independent_replays": {
+    "regenerated_contact_json_and_4_csvs_match_bytes": true,
+    "two_independent_regional_builds_match_all_4_numeric_artifacts_byte_for_byte": true,
+    "legacy_mesh_index_arrays_local_fans_and_primitive_face_ids_verified": true,
+    "v1_moving_primitives_with_identical_position_normal_and_index_arrays": 10,
+    "v1_gold_perimeters_preserved": 8,
+    "original_geometry_ray_replay": "PASS: 1,616 first-hit rays; 808 gap cells; max difference from rounded CSV = 4.9454e-11 mm.",
+    "independent_contact_replay": "PASS: 450 opposing pair rows, 8 closure/insertion scenarios, 88 body/slab pairs, 64 patch rows. Analytic opposing gap residual 1.11e-16 mm; lifted threshold witness residual 1.34e-10 mm; independent trapezoid area residual 4.44e-16 mm²; rail analytic onset residual 2.91e-10 degrees. All local SHA-256 pins rechecked.",
+    "independent_regional_replay": "PASS: 12 input hashes; 2 independent tetrahedral axes and 4 closest surface-point pairs; 198 independent native slices; 6 segment maxima; 1616 opening trials.\n0.25-degree yaw grid: max caliper excess 0.026410 mm; max optimised-wedge advantage 0.026478 mm. 18 ideal-angle witnesses verified; widest angle bracket 0.024662 deg.",
+    "old_data_reverified": [
+      "geometry manifest and native primitive indices",
+      "station/offset/inverse grids and slab measures",
+      "case hashes, source pointers, poses and witnesses",
+      "historical probe/confusion and slab replays"
+    ]
+  },
+  "archive_contract": {
+    "members_including_SHA256SUMS": 67,
+    "checksummed_members_excluding_SHA256SUMS": 66,
+    "allowed_pdf": "editor-kit/editor_checks.pdf",
+    "only_glb": "proxy_reference.glb",
+    "regular_member_mode": "100644",
+    "compression": "deflate level 9",
+    "timestamp_for_all_members": "2026-12-05T00:00:00 (DOS timestamp, no zone)",
+    "scope": "No accepted visual, organ mesh, Unity project/code, prior ZIP, Git handoff, cache, or generated HTML is distributed. The optional Editor C# readout is inert .cs.txt. Archive SHA-256 is deliberately not embedded in a self-referential record."
+  },
+  "untested_in_unity": [
+    "Import and actual label binding, cooked hulls, measured transforms/offsets and normals",
+    "Live same-instrument ignores, cross-tool and tissue positive controls, callbacks and CCD",
+    "Contact manifold selection, load, tissue deformation and grasp retention"
+  ]
+}

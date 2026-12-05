@@ -1,0 +1,1809 @@
+{
+  "schema": "gallbladder-geometric-thirds/v1",
+  "annotation_status": "geometric estimate, not anatomically verified",
+  "not_for_clinical_use": true,
+  "verified_anatomical_regions": false,
+  "source_commit": "685fc948f9b03047f36ff7ca0f9298aaa194be36",
+  "coordinate_system": {
+    "space": "native scene/world coordinates of the two registered glTFs within each individual case",
+    "handedness": "right-handed",
+    "axes": [
+      "+X patient right",
+      "+Y superior",
+      "+Z posterior (minus anterior)"
+    ],
+    "position_unit": "metre",
+    "independent_normalization_or_registration": false,
+    "case_builder": "https://github.com/changxlu/nychackathon/blob/685fc948f9b03047f36ff7ca0f9298aaa194be36/pipeline/build_case.py"
+  },
+  "classification": {
+    "precondition": "p is a known point of this case gallbladder (on/in its solid), in native case glTF metres. Classifier assigns axial slabs, does not test organ membership.",
+    "projection_m": "t = dot(p - frame.origin_m, frame.unit_axis)",
+    "normalized_coordinate": "u = t / frame.length_m; S_percent = 100*u",
+    "plane_equation": "dot(plane.unit_normal, p) = plane.dot_normal_point_m; positive side is toward increasing S.",
+    "boundary_rule": "Snap t to the nearest of the four supplied cut offsets if within 1e-12 metre (floating-point roundoff only). If t<0 or t>L: outside_axial_extent, no extrapolation. Otherwise [0,L/3): fundus; [L/3,2L/3): body; [2L/3,L]: neck-side. Both interior ties belong to the higher-S third.",
+    "snap_tolerance_m": 1e-12,
+    "does_not_identify": "true anatomical boundaries, Hartmann pouch, duct, or hilum"
+  },
+  "opening_model": {
+    "max_per_jaw_deg": 25,
+    "symmetric_angles": "glTF local +X; left +theta, right -theta. All reported opening angles per jaw, not total included angle.",
+    "marker_station_mm": 22.4,
+    "eligible_distal_station_mm": 22.765,
+    "eligible_proximal_station_mm": 2.8,
+    "full_open_marker_gap_mm": 18.933298125983335,
+    "full_open_widest_eligible_gap_mm": 19.241809457054046,
+    "simple_equivalent_deg": "degrees(asin(min_feret_mm/(2*d_mm))) at d=22.4 marker or 22.765 farthest eligible. Optimistic necessary span at that station, not section inclusion or a stop recommendation.",
+    "ideal_model": "Whole profile in its transverse plane (tool X=section normal); unrestricted in-plane yaw and translations; 2.8*cos(theta)<=Z<=22.765*cos(theta), abs(Y)<=Z*tan(theta). Ideal is at best a necessary 2D envelope, ignoring lateral finite patch extent and actual 3D solids. Angles above 25 degrees are extrapolation only."
+  },
+  "sampling": {
+    "stations": "S1 through S99 inclusive, 1 percent of projected native length between planes; 33 transverse sections per label; no claim of a continuous maximum.",
+    "surface_evidence": "96 equally arclength-spaced points per contour for S1-20 and S80-99, equal station weighting. Signed nearest liver-triangle distance (negative inside); 2 mm is a descriptive band, not an attachment threshold. Cap volumes are intersection of solids in native registration."
+  },
+  "source_inputs_sha256_before": {
+    "anatomy/assess_cases.py": "1512d1a6021a0696e378a712e8f48e48dcf180f7b3d7e0f494b6294f38957d30",
+    "anatomy/case_fit.json": "255abe356462e8b938f250f7213e475b9d35a31edc700e8b2d527c0c4d5f280b",
+    "anatomy/section_calipers.csv": "c130e7d9f77b49f7c8bb040086cb5e0311ba44ebd56c93b42aa3063ec9faf234",
+    "anatomy/pose_search.csv": "b2562a1fb8496d379b2465d456c7823683c225e619c76c23d15a9a281dc0c365",
+    "proxy_spec.json": "f7b817fd1e6a50afe4c1491ca745aa86903bd6cda23797a3f9ad4570fd984687",
+    "grasper_closed.glb": "742323c70b0350ac61045e561854599f7ca0724a432688e70e6b00025bbc195e",
+    "assets/case_001/gallbladder.glb": "97edde8ede73b9a4b3e42a755aae569d80650cbfdee5d9bea1a46955a3158c4f",
+    "assets/case_001/liver.glb": "eeda4cdc9df26a3c485a22f612636fc2af199c11313464f3797034189ef010eb",
+    "assets/case_001/manifest.json": "38f19494e7540779f77c1dc52bf61388d333598f78491c38a582700e510fb1d4",
+    "assets/case_002/gallbladder.glb": "96c7e74ffd1fbc4cee7889aea0df32f33252155667a4f9355fa46a447b1881cd",
+    "assets/case_002/liver.glb": "179c62c6ce530d0b38457bb9ba6359b9092d0db328c8eea262a7b55f54ed80bd",
+    "assets/case_002/manifest.json": "8151dbbcd9c0488c25a299500936fef38076cf371cadf0fc8b553cfc660f5cb1"
+  },
+  "source_inputs_sha256_after": {
+    "anatomy/assess_cases.py": "1512d1a6021a0696e378a712e8f48e48dcf180f7b3d7e0f494b6294f38957d30",
+    "anatomy/case_fit.json": "255abe356462e8b938f250f7213e475b9d35a31edc700e8b2d527c0c4d5f280b",
+    "anatomy/section_calipers.csv": "c130e7d9f77b49f7c8bb040086cb5e0311ba44ebd56c93b42aa3063ec9faf234",
+    "anatomy/pose_search.csv": "b2562a1fb8496d379b2465d456c7823683c225e619c76c23d15a9a281dc0c365",
+    "proxy_spec.json": "f7b817fd1e6a50afe4c1491ca745aa86903bd6cda23797a3f9ad4570fd984687",
+    "grasper_closed.glb": "742323c70b0350ac61045e561854599f7ca0724a432688e70e6b00025bbc195e",
+    "assets/case_001/gallbladder.glb": "97edde8ede73b9a4b3e42a755aae569d80650cbfdee5d9bea1a46955a3158c4f",
+    "assets/case_001/liver.glb": "eeda4cdc9df26a3c485a22f612636fc2af199c11313464f3797034189ef010eb",
+    "assets/case_001/manifest.json": "38f19494e7540779f77c1dc52bf61388d333598f78491c38a582700e510fb1d4",
+    "assets/case_002/gallbladder.glb": "96c7e74ffd1fbc4cee7889aea0df32f33252155667a4f9355fa46a447b1881cd",
+    "assets/case_002/liver.glb": "179c62c6ce530d0b38457bb9ba6359b9092d0db328c8eea262a7b55f54ed80bd",
+    "assets/case_002/manifest.json": "8151dbbcd9c0488c25a299500936fef38076cf371cadf0fc8b553cfc660f5cb1"
+  },
+  "source_inputs_unchanged": true,
+  "cases": {
+    "case_001": {
+      "case_id": "case_001",
+      "subject": "s0306",
+      "annotation_status": "geometric estimate, not anatomically verified",
+      "gallbladder_connected_components": 1,
+      "liver_connected_components_all_preserved": 1,
+      "sources": {
+        "gallbladder": "https://media.githubusercontent.com/media/changxlu/nychackathon/685fc948f9b03047f36ff7ca0f9298aaa194be36/assets/case_001/gallbladder.glb",
+        "liver": "https://media.githubusercontent.com/media/changxlu/nychackathon/685fc948f9b03047f36ff7ca0f9298aaa194be36/assets/case_001/liver.glb",
+        "manifest": "https://github.com/changxlu/nychackathon/blob/685fc948f9b03047f36ff7ca0f9298aaa194be36/assets/case_001/manifest.json"
+      },
+      "frame": {
+        "shared_case_origin_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "origin_m": [
+          0.014613055929648537,
+          -0.010681123574024627,
+          -0.027361380978961323
+        ],
+        "origin_definition": "Principal line through volume centroid, intersected with the minimum-projection supporting plane; need not lie on the surface.",
+        "unit_axis": [
+          -0.44544562041998437,
+          0.3256862911831842,
+          0.8339704065397031
+        ],
+        "axis_direction": "lower native +Y projection end toward higher; operational fundus-side to neck-side",
+        "length_m": 0.06144659501591548,
+        "volume_centroid_m": [
+          -6.736172650971463e-06,
+          8.095601994725066e-06,
+          1.0027345998970503e-05
+        ],
+        "principal_moments_unit_density_mm5": [
+          4457988.50525941,
+          7706013.552602281,
+          8618016.418478431
+        ],
+        "principal_axis_selection": "unit eigenvector of minimum eigenvalue of uniform solid moment of inertia; flip such that dot(axis, native +Y)>0",
+        "station_basis_u": [
+          0.5902154375057124,
+          0.8072457725686399,
+          -0.0
+        ],
+        "station_basis_v": [
+          -0.6732190851265254,
+          0.4922222083626477,
+          -0.5518091708335433
+        ],
+        "planes": [
+          {
+            "fraction": 0.0,
+            "from_region_origin_m": 0.0,
+            "point_m": [
+              0.014613055929648537,
+              -0.010681123574024627,
+              -0.027361380978961323
+            ],
+            "unit_normal": [
+              -0.44544562041998437,
+              0.3256862911831842,
+              0.8339704065397031
+            ],
+            "dot_normal_point_m": -0.03280659930581966
+          },
+          {
+            "fraction": 0.3333333333333333,
+            "from_region_origin_m": 0.020482198338638492,
+            "point_m": [
+              0.00548935038312854,
+              -0.004010352361835079,
+              -0.010279833703660146
+            ],
+            "unit_normal": [
+              -0.44544562041998437,
+              0.3256862911831842,
+              0.8339704065397031
+            ],
+            "dot_normal_point_m": -0.012324400967181156
+          },
+          {
+            "fraction": 0.6666666666666666,
+            "from_region_origin_m": 0.040964396677276985,
+            "point_m": [
+              -0.003634355163391457,
+              0.0026604188503544686,
+              0.0068017135716410305
+            ],
+            "unit_normal": [
+              -0.44544562041998437,
+              0.3256862911831842,
+              0.8339704065397031
+            ],
+            "dot_normal_point_m": 0.008157797371457345
+          },
+          {
+            "fraction": 1.0,
+            "from_region_origin_m": 0.06144659501591548,
+            "point_m": [
+              -0.012758060709911452,
+              0.009331190062544015,
+              0.023883260846942204
+            ],
+            "unit_normal": [
+              -0.44544562041998437,
+              0.3256862911831842,
+              0.8339704065397031
+            ],
+            "dot_normal_point_m": 0.02863999571009584
+          }
+        ]
+      },
+      "orientation_evidence": {
+        "provisional_fundus_end": "low",
+        "provisional_neck_side_end": "high",
+        "anatomical_landmark_verified": false,
+        "assessment": {
+          "strength": "weak; mixed geometric cues",
+          "for_low": "Lower/anterior end has greater neighborhood clearance and less hugging of the liver.",
+          "against_low": "Opposite end is bulkier at matched 10% and 20% neighborhoods and widens faster inward. Both ends largely outside the liver; the exact high-end extreme is actually farther from liver than the low extreme."
+        },
+        "whole_gallbladder_liver_overlap_mm3": 22.442432843608678,
+        "ends": {
+          "low": {
+            "endpoint": {
+              "gallbladder_surface_m": [
+                0.015962043777108192,
+                -0.01181204617023468,
+                -0.02619919739663601
+              ],
+              "liver_closest_surface_m": [
+                0.019839635205332495,
+                -0.002627583388681096,
+                -0.023560199885153413
+              ],
+              "signed_distance_to_liver_mm": 10.312825982028055,
+              "axis_line_endpoint_m": [
+                0.014613055929648537,
+                -0.010681123574024627,
+                -0.027361380978961323
+              ],
+              "native_extreme_vertex_index_after_weld": 2686
+            },
+            "end_neighborhoods_percent_inward": {
+              "10": {
+                "stations_s_percent": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7,
+                  8,
+                  9,
+                  10
+                ],
+                "mean_min_feret_mm": 10.58592269532843,
+                "mean_section_area_mm2": 100.71227732945013,
+                "width_OLS_slope_mm_per_inward_percentage_point": 1.0381018872205374,
+                "first_section_width_mm": 4.513023012997303,
+                "last_section_width_mm": 14.399931894348335,
+                "first_section_area_mm2": 18.989849268114654,
+                "last_section_area_mm2": 172.16928675745123,
+                "n_equal_station_and_perimeter_samples": 960,
+                "median_signed_liver_distance_mm": 9.786455314387766,
+                "quartiles_signed_liver_distance_mm": [
+                  6.217180838921838,
+                  13.032236218088592
+                ],
+                "fraction_inside_liver": 0.0,
+                "fraction_outside_or_on_liver": 1.0,
+                "fraction_within_2mm_of_liver_surface": 0.0,
+                "fraction_outside_and_over_2mm_from_liver": 1.0,
+                "cap_volume_mm3": 565.5910956308827,
+                "cap_liver_overlap_mm3": 0,
+                "cap_volume_fraction_in_liver": 0.0
+              },
+              "20": {
+                "stations_s_percent": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7,
+                  8,
+                  9,
+                  10,
+                  11,
+                  12,
+                  13,
+                  14,
+                  15,
+                  16,
+                  17,
+                  18,
+                  19,
+                  20
+                ],
+                "mean_min_feret_mm": 14.357750788875626,
+                "mean_section_area_mm2": 187.89599525744606,
+                "width_OLS_slope_mm_per_inward_percentage_point": 0.7795476827329584,
+                "first_section_width_mm": 4.513023012997303,
+                "last_section_width_mm": 21.01759485863466,
+                "first_section_area_mm2": 18.989849268114654,
+                "last_section_area_mm2": 368.01557443305285,
+                "n_equal_station_and_perimeter_samples": 1920,
+                "median_signed_liver_distance_mm": 10.023672665255791,
+                "quartiles_signed_liver_distance_mm": [
+                  5.444734572322968,
+                  14.2994421326738
+                ],
+                "fraction_inside_liver": 0.0,
+                "fraction_outside_or_on_liver": 1.0,
+                "fraction_within_2mm_of_liver_surface": 0.046875,
+                "fraction_outside_and_over_2mm_from_liver": 0.953125,
+                "cap_volume_mm3": 2195.3429312420803,
+                "cap_liver_overlap_mm3": 0,
+                "cap_volume_fraction_in_liver": 0.0
+              }
+            }
+          },
+          "high": {
+            "endpoint": {
+              "gallbladder_surface_m": [
+                -0.01550083328038454,
+                0.010020577348768711,
+                0.02214905060827732
+              ],
+              "liver_closest_surface_m": [
+                -0.013393748551607132,
+                0.019218815490603447,
+                0.015817586332559586
+              ],
+              "signed_distance_to_liver_mm": 11.363750738327562,
+              "axis_line_endpoint_m": [
+                -0.01275806070991145,
+                0.009331190062544016,
+                0.023883260846942207
+              ],
+              "native_extreme_vertex_index_after_weld": 223
+            },
+            "end_neighborhoods_percent_inward": {
+              "10": {
+                "stations_s_percent": [
+                  99,
+                  98,
+                  97,
+                  96,
+                  95,
+                  94,
+                  93,
+                  92,
+                  91,
+                  90
+                ],
+                "mean_min_feret_mm": 14.134138445021296,
+                "mean_section_area_mm2": 207.45216148364983,
+                "width_OLS_slope_mm_per_inward_percentage_point": 1.2792651108983706,
+                "first_section_width_mm": 7.242189352103626,
+                "last_section_width_mm": 19.37504417594907,
+                "first_section_area_mm2": 51.15388537487236,
+                "last_section_area_mm2": 336.29338866284496,
+                "n_equal_station_and_perimeter_samples": 960,
+                "median_signed_liver_distance_mm": 7.155751375600547,
+                "quartiles_signed_liver_distance_mm": [
+                  4.418235696704721,
+                  11.131234039637473
+                ],
+                "fraction_inside_liver": 0.0,
+                "fraction_outside_or_on_liver": 1.0,
+                "fraction_within_2mm_of_liver_surface": 0.08958333333333333,
+                "fraction_outside_and_over_2mm_from_liver": 0.9104166666666667,
+                "cap_volume_mm3": 1171.8456984977827,
+                "cap_liver_overlap_mm3": 0,
+                "cap_volume_fraction_in_liver": 0.0
+              },
+              "20": {
+                "stations_s_percent": [
+                  99,
+                  98,
+                  97,
+                  96,
+                  95,
+                  94,
+                  93,
+                  92,
+                  91,
+                  90,
+                  89,
+                  88,
+                  87,
+                  86,
+                  85,
+                  84,
+                  83,
+                  82,
+                  81,
+                  80
+                ],
+                "mean_min_feret_mm": 18.850947954864505,
+                "mean_section_area_mm2": 345.48800232641327,
+                "width_OLS_slope_mm_per_inward_percentage_point": 0.9385769219170902,
+                "first_section_width_mm": 7.242189352103626,
+                "last_section_width_mm": 26.06050494393625,
+                "first_section_area_mm2": 51.15388537487236,
+                "last_section_area_mm2": 606.2174712964306,
+                "n_equal_station_and_perimeter_samples": 1920,
+                "median_signed_liver_distance_mm": 5.945833946879385,
+                "quartiles_signed_liver_distance_mm": [
+                  2.7813113757727486,
+                  11.166027148079895
+                ],
+                "fraction_inside_liver": 0.027083333333333334,
+                "fraction_outside_or_on_liver": 0.9729166666666667,
+                "fraction_within_2mm_of_liver_surface": 0.165625,
+                "fraction_outside_and_over_2mm_from_liver": 0.834375,
+                "cap_volume_mm3": 4059.9049512736533,
+                "cap_liver_overlap_mm3": 1.2789154305004617,
+                "cap_volume_fraction_in_liver": 0.00031501117534765114
+              }
+            }
+          }
+        }
+      },
+      "regions": [
+        {
+          "id": "fundus",
+          "annotation_status": "geometric estimate, not anatomically verified",
+          "fraction_bounds": [
+            0.0,
+            0.3333333333333333
+          ],
+          "offset_bounds_m": [
+            0.0,
+            0.020482198338638492
+          ],
+          "low_inclusive": true,
+          "high_inclusive": false,
+          "sampled_stations_percent": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33
+          ],
+          "peak_width_requirement": {
+            "s_percent": 33,
+            "contour_centroid_m": [
+              0.005419764102027244,
+              -0.004299488835651633,
+              -0.010449685176362765
+            ],
+            "maximum_sampled_min_feret_mm": 27.636846818553014,
+            "equivalent_marker_per_jaw_deg": 38.08966385424256,
+            "equivalent_max_eligible_per_jaw_deg": 37.37311476398428,
+            "exceeds_25_deg": true,
+            "peak_ideal_wedge_status": "impossible_any_angle_width_depth"
+          },
+          "ideal_planar_stations": {
+            "witness_at_or_below_25": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "mathematical_witness_only_above_25": [
+              8,
+              9
+            ],
+            "no_angle_even_extrapolated": [
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23,
+              24,
+              25,
+              26,
+              27,
+              28,
+              29,
+              30,
+              31,
+              32,
+              33
+            ]
+          },
+          "original_25deg_searches": {
+            "full_section": {
+              "all_five_parts_both_organs_continuous_clear": [
+                1,
+                2,
+                3
+              ],
+              "endpoint_clear_entry_not_certified": [
+                4
+              ],
+              "jaws_clear_gallbladder_liver_overlaps": [
+                5
+              ],
+              "no_finite_bracket_found_in_budget": [
+                6,
+                7
+              ],
+              "no_planar_candidate": [
+                10,
+                15,
+                20,
+                25
+              ]
+            },
+            "local_margin": {
+              "all_five_parts_both_organs_continuous_clear": [
+                10,
+                25
+              ]
+            }
+          },
+          "retained_placement_angle_sweep": {
+            "full_section": {
+              "jaws_vs_gallbladder": {
+                "min_demonstrated_per_jaw_deg": 21.25,
+                "stations_at_this_minimum": [
+                  1,
+                  2
+                ],
+                "successful_station_minima_deg": {
+                  "1": 21.25,
+                  "2": 21.25,
+                  "3": 24.0,
+                  "4": 24.75,
+                  "5": 25.0
+                }
+              },
+              "all_parts_both_organs_static": {
+                "min_demonstrated_per_jaw_deg": 21.25,
+                "stations_at_this_minimum": [
+                  1,
+                  2
+                ],
+                "successful_station_minima_deg": {
+                  "1": 21.25,
+                  "2": 21.25,
+                  "3": 24.0,
+                  "4": 24.75
+                }
+              },
+              "all_parts_both_organs_entry": {
+                "min_demonstrated_per_jaw_deg": 21.25,
+                "stations_at_this_minimum": [
+                  1,
+                  2
+                ],
+                "successful_station_minima_deg": {
+                  "1": 21.25,
+                  "2": 21.25,
+                  "3": 24.0
+                }
+              }
+            },
+            "local_margin": {
+              "jaws_vs_gallbladder": {
+                "min_demonstrated_per_jaw_deg": 20.0,
+                "stations_at_this_minimum": [
+                  10
+                ],
+                "successful_station_minima_deg": {
+                  "10": 20.0,
+                  "25": 21.25
+                }
+              },
+              "all_parts_both_organs_static": {
+                "min_demonstrated_per_jaw_deg": 20.0,
+                "stations_at_this_minimum": [
+                  10
+                ],
+                "successful_station_minima_deg": {
+                  "10": 20.0,
+                  "25": 21.25
+                }
+              },
+              "all_parts_both_organs_entry": {
+                "min_demonstrated_per_jaw_deg": 20.0,
+                "stations_at_this_minimum": [
+                  10
+                ],
+                "successful_station_minima_deg": {
+                  "10": 20.0,
+                  "25": 21.25
+                }
+              }
+            }
+          }
+        },
+        {
+          "id": "body",
+          "annotation_status": "geometric estimate, not anatomically verified",
+          "fraction_bounds": [
+            0.3333333333333333,
+            0.6666666666666666
+          ],
+          "offset_bounds_m": [
+            0.020482198338638492,
+            0.040964396677276985
+          ],
+          "low_inclusive": true,
+          "high_inclusive": false,
+          "sampled_stations_percent": [
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41,
+            42,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            50,
+            51,
+            52,
+            53,
+            54,
+            55,
+            56,
+            57,
+            58,
+            59,
+            60,
+            61,
+            62,
+            63,
+            64,
+            65,
+            66
+          ],
+          "peak_width_requirement": {
+            "s_percent": 56,
+            "contour_centroid_m": [
+              -0.0006095444010666266,
+              0.0010421104976403692,
+              0.0011901788222020901
+            ],
+            "maximum_sampled_min_feret_mm": 30.965233419199862,
+            "equivalent_marker_per_jaw_deg": 43.72424258448106,
+            "equivalent_max_eligible_per_jaw_deg": 42.851939239095934,
+            "exceeds_25_deg": true,
+            "peak_ideal_wedge_status": "impossible_any_angle_width_depth"
+          },
+          "ideal_planar_stations": {
+            "witness_at_or_below_25": [],
+            "mathematical_witness_only_above_25": [],
+            "no_angle_even_extrapolated": [
+              34,
+              35,
+              36,
+              37,
+              38,
+              39,
+              40,
+              41,
+              42,
+              43,
+              44,
+              45,
+              46,
+              47,
+              48,
+              49,
+              50,
+              51,
+              52,
+              53,
+              54,
+              55,
+              56,
+              57,
+              58,
+              59,
+              60,
+              61,
+              62,
+              63,
+              64,
+              65,
+              66
+            ]
+          },
+          "original_25deg_searches": {
+            "full_section": {
+              "no_planar_candidate": [
+                50
+              ]
+            },
+            "local_margin": {
+              "all_five_parts_both_organs_continuous_clear": [
+                50
+              ]
+            }
+          },
+          "retained_placement_angle_sweep": {
+            "full_section": {
+              "jaws_vs_gallbladder": {
+                "min_demonstrated_per_jaw_deg": null,
+                "stations_at_this_minimum": [],
+                "successful_station_minima_deg": {}
+              },
+              "all_parts_both_organs_static": {
+                "min_demonstrated_per_jaw_deg": null,
+                "stations_at_this_minimum": [],
+                "successful_station_minima_deg": {}
+              },
+              "all_parts_both_organs_entry": {
+                "min_demonstrated_per_jaw_deg": null,
+                "stations_at_this_minimum": [],
+                "successful_station_minima_deg": {}
+              }
+            },
+            "local_margin": {
+              "jaws_vs_gallbladder": {
+                "min_demonstrated_per_jaw_deg": 24.5,
+                "stations_at_this_minimum": [
+                  50
+                ],
+                "successful_station_minima_deg": {
+                  "50": 24.5
+                }
+              },
+              "all_parts_both_organs_static": {
+                "min_demonstrated_per_jaw_deg": 24.5,
+                "stations_at_this_minimum": [
+                  50
+                ],
+                "successful_station_minima_deg": {
+                  "50": 24.5
+                }
+              },
+              "all_parts_both_organs_entry": {
+                "min_demonstrated_per_jaw_deg": 24.5,
+                "stations_at_this_minimum": [
+                  50
+                ],
+                "successful_station_minima_deg": {
+                  "50": 24.5
+                }
+              }
+            }
+          }
+        },
+        {
+          "id": "neck-side",
+          "annotation_status": "geometric estimate, not anatomically verified",
+          "fraction_bounds": [
+            0.6666666666666666,
+            1.0
+          ],
+          "offset_bounds_m": [
+            0.040964396677276985,
+            0.06144659501591548
+          ],
+          "low_inclusive": true,
+          "high_inclusive": true,
+          "sampled_stations_percent": [
+            67,
+            68,
+            69,
+            70,
+            71,
+            72,
+            73,
+            74,
+            75,
+            76,
+            77,
+            78,
+            79,
+            80,
+            81,
+            82,
+            83,
+            84,
+            85,
+            86,
+            87,
+            88,
+            89,
+            90,
+            91,
+            92,
+            93,
+            94,
+            95,
+            96,
+            97,
+            98,
+            99
+          ],
+          "peak_width_requirement": {
+            "s_percent": 67,
+            "contour_centroid_m": [
+              -0.0034407617005393636,
+              0.0027331504861048453,
+              0.007122312054225003
+            ],
+            "maximum_sampled_min_feret_mm": 30.26269849228494,
+            "equivalent_marker_per_jaw_deg": 42.49350784556052,
+            "equivalent_max_eligible_per_jaw_deg": 41.65747415532628,
+            "exceeds_25_deg": true,
+            "peak_ideal_wedge_status": "impossible_any_angle_width_depth"
+          },
+          "ideal_planar_stations": {
+            "witness_at_or_below_25": [
+              98,
+              99
+            ],
+            "mathematical_witness_only_above_25": [
+              97
+            ],
+            "no_angle_even_extrapolated": [
+              67,
+              68,
+              69,
+              70,
+              71,
+              72,
+              73,
+              74,
+              75,
+              76,
+              77,
+              78,
+              79,
+              80,
+              81,
+              82,
+              83,
+              84,
+              85,
+              86,
+              87,
+              88,
+              89,
+              90,
+              91,
+              92,
+              93,
+              94,
+              95,
+              96
+            ]
+          },
+          "original_25deg_searches": {
+            "full_section": {
+              "no_planar_candidate": [
+                75,
+                90,
+                95,
+                97
+              ],
+              "no_finite_bracket_found_in_budget": [
+                98,
+                99
+              ]
+            },
+            "local_margin": {
+              "all_five_parts_both_organs_continuous_clear": [
+                75,
+                90
+              ]
+            }
+          },
+          "retained_placement_angle_sweep": {
+            "full_section": {
+              "jaws_vs_gallbladder": {
+                "min_demonstrated_per_jaw_deg": null,
+                "stations_at_this_minimum": [],
+                "successful_station_minima_deg": {}
+              },
+              "all_parts_both_organs_static": {
+                "min_demonstrated_per_jaw_deg": null,
+                "stations_at_this_minimum": [],
+                "successful_station_minima_deg": {}
+              },
+              "all_parts_both_organs_entry": {
+                "min_demonstrated_per_jaw_deg": null,
+                "stations_at_this_minimum": [],
+                "successful_station_minima_deg": {}
+              }
+            },
+            "local_margin": {
+              "jaws_vs_gallbladder": {
+                "min_demonstrated_per_jaw_deg": 23.25,
+                "stations_at_this_minimum": [
+                  90
+                ],
+                "successful_station_minima_deg": {
+                  "75": 23.5,
+                  "90": 23.25
+                }
+              },
+              "all_parts_both_organs_static": {
+                "min_demonstrated_per_jaw_deg": 23.25,
+                "stations_at_this_minimum": [
+                  90
+                ],
+                "successful_station_minima_deg": {
+                  "75": 23.5,
+                  "90": 23.25
+                }
+              },
+              "all_parts_both_organs_entry": {
+                "min_demonstrated_per_jaw_deg": 23.25,
+                "stations_at_this_minimum": [
+                  90
+                ],
+                "successful_station_minima_deg": {
+                  "75": 23.5,
+                  "90": 23.25
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "case_002": {
+      "case_id": "case_002",
+      "subject": "s0325",
+      "annotation_status": "geometric estimate, not anatomically verified",
+      "gallbladder_connected_components": 1,
+      "liver_connected_components_all_preserved": 3,
+      "sources": {
+        "gallbladder": "https://media.githubusercontent.com/media/changxlu/nychackathon/685fc948f9b03047f36ff7ca0f9298aaa194be36/assets/case_002/gallbladder.glb",
+        "liver": "https://media.githubusercontent.com/media/changxlu/nychackathon/685fc948f9b03047f36ff7ca0f9298aaa194be36/assets/case_002/liver.glb",
+        "manifest": "https://github.com/changxlu/nychackathon/blob/685fc948f9b03047f36ff7ca0f9298aaa194be36/assets/case_002/manifest.json"
+      },
+      "frame": {
+        "shared_case_origin_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "origin_m": [
+          0.0058167556425523445,
+          -0.028747572448987985,
+          -1.6455679224653478e-05
+        ],
+        "origin_definition": "Principal line through volume centroid, intersected with the minimum-projection supporting plane; need not lie on the surface.",
+        "unit_axis": [
+          -0.1972900304565393,
+          0.9803443293462568,
+          0.0012805471860186637
+        ],
+        "axis_direction": "lower native +Y projection end toward higher; operational fundus-side to neck-side",
+        "length_m": 0.05475631213720117,
+        "volume_centroid_m": [
+          2.264781044786037e-05,
+          4.3647987645540096e-05,
+          2.1152042071352685e-05
+        ],
+        "principal_moments_unit_density_mm5": [
+          4849722.520263672,
+          7960019.521330522,
+          8815167.235855427
+        ],
+        "principal_axis_selection": "unit eigenvector of minimum eigenvalue of uniform solid moment of inertia; flip such that dot(axis, native +Y)>0",
+        "station_basis_u": [
+          0.980345133132098,
+          0.19729019221494232,
+          -0.0
+        ],
+        "station_basis_v": [
+          -0.00025263940046992564,
+          0.0012553782015594004,
+          -0.999999180099116
+        ],
+        "planes": [
+          {
+            "fraction": 0.0,
+            "from_region_origin_m": 0.0,
+            "point_m": [
+              0.0058167556425523445,
+              -0.028747572448987985,
+              -1.6455679224653478e-05
+            ],
+            "unit_normal": [
+              -0.1972900304565393,
+              0.9803443293462568,
+              0.0012805471860186637
+            ],
+            "dot_normal_point_m": -0.029330128602987178
+          },
+          {
+            "fraction": 0.3333333333333333,
+            "from_region_origin_m": 0.01825210404573372,
+            "point_m": [
+              0.0022157974794736143,
+              -0.01085422574911506,
+              6.917001250030707e-06
+            ],
+            "unit_normal": [
+              -0.1972900304565393,
+              0.9803443293462568,
+              0.0012805471860186637
+            ],
+            "dot_normal_point_m": -0.011078024557253463
+          },
+          {
+            "fraction": 0.6666666666666666,
+            "from_region_origin_m": 0.03650420809146744,
+            "point_m": [
+              -0.001385160683605116,
+              0.007039120950757864,
+              3.028968172471489e-05
+            ],
+            "unit_normal": [
+              -0.1972900304565393,
+              0.9803443293462568,
+              0.0012805471860186637
+            ],
+            "dot_normal_point_m": 0.007174079488480256
+          },
+          {
+            "fraction": 1.0,
+            "from_region_origin_m": 0.05475631213720117,
+            "point_m": [
+              -0.0049861188466838475,
+              0.0249324676506308,
+              5.366236219939908e-05
+            ],
+            "unit_normal": [
+              -0.1972900304565393,
+              0.9803443293462568,
+              0.0012805471860186637
+            ],
+            "dot_normal_point_m": 0.025426183534213984
+          }
+        ]
+      },
+      "orientation_evidence": {
+        "provisional_fundus_end": "low",
+        "provisional_neck_side_end": "high",
+        "anatomical_landmark_verified": false,
+        "assessment": {
+          "strength": "strong relative exposure asymmetry; moderate geometric orientation heuristic only",
+          "for_low": "Low end is inferior and substantially more exposed; the entire sampled upper 20% contour population is within 2 mm of liver. Terminal S1 is bulkier than S99 by both area and minimum width.",
+          "against_low": "The upper end widens much faster inward and is bulkier averaged over the end 10% and 20%; simple broad-end labeling would reverse the result. High-end submillimetre signed overlap is a property of the uncorrected source segmentation; it does not locate a duct or hilum."
+        },
+        "whole_gallbladder_liver_overlap_mm3": 186.0565129451644,
+        "ends": {
+          "low": {
+            "endpoint": {
+              "gallbladder_surface_m": [
+                0.010455173440277576,
+                -0.027815168723464012,
+                0.0007932634907774627
+              ],
+              "liver_closest_surface_m": [
+                0.015907344863692763,
+                -0.026211686843218323,
+                -0.0007958611797046903
+              ],
+              "signed_distance_to_liver_mm": 5.901071478038243,
+              "axis_line_endpoint_m": [
+                0.0058167556425523445,
+                -0.028747572448987985,
+                -1.6455679224653478e-05
+              ],
+              "native_extreme_vertex_index_after_weld": 2127
+            },
+            "end_neighborhoods_percent_inward": {
+              "10": {
+                "stations_s_percent": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7,
+                  8,
+                  9,
+                  10
+                ],
+                "mean_min_feret_mm": 13.146095947941916,
+                "mean_section_area_mm2": 243.34778019727327,
+                "width_OLS_slope_mm_per_inward_percentage_point": 1.1997569673422228,
+                "first_section_width_mm": 6.261081216395148,
+                "last_section_width_mm": 17.88730249821615,
+                "first_section_area_mm2": 63.57332952338579,
+                "last_section_area_mm2": 379.64549199407196,
+                "n_equal_station_and_perimeter_samples": 960,
+                "median_signed_liver_distance_mm": 5.669834934995757,
+                "quartiles_signed_liver_distance_mm": [
+                  1.72180215314848,
+                  10.16946716580511
+                ],
+                "fraction_inside_liver": 0.017708333333333333,
+                "fraction_outside_or_on_liver": 0.9822916666666667,
+                "fraction_within_2mm_of_liver_surface": 0.2708333333333333,
+                "fraction_outside_and_over_2mm_from_liver": 0.7291666666666666,
+                "cap_volume_mm3": 1230.7944931888603,
+                "cap_liver_overlap_mm3": 0.2636756004281758,
+                "cap_volume_fraction_in_liver": 0.00021423202808213722
+              },
+              "20": {
+                "stations_s_percent": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7,
+                  8,
+                  9,
+                  10,
+                  11,
+                  12,
+                  13,
+                  14,
+                  15,
+                  16,
+                  17,
+                  18,
+                  19,
+                  20
+                ],
+                "mean_min_feret_mm": 17.10146733926079,
+                "mean_section_area_mm2": 361.84749982410847,
+                "width_OLS_slope_mm_per_inward_percentage_point": 0.7983834977394418,
+                "first_section_width_mm": 6.261081216395148,
+                "last_section_width_mm": 22.804954025363365,
+                "first_section_area_mm2": 63.57332952338579,
+                "last_section_area_mm2": 537.5047487540882,
+                "n_equal_station_and_perimeter_samples": 1920,
+                "median_signed_liver_distance_mm": 5.057211546804632,
+                "quartiles_signed_liver_distance_mm": [
+                  0.7113673374349341,
+                  9.318926775406734
+                ],
+                "fraction_inside_liver": 0.10729166666666666,
+                "fraction_outside_or_on_liver": 0.8927083333333333,
+                "fraction_within_2mm_of_liver_surface": 0.33645833333333336,
+                "fraction_outside_and_over_2mm_from_liver": 0.6635416666666667,
+                "cap_volume_mm3": 3818.4599353800486,
+                "cap_liver_overlap_mm3": 13.073747633493118,
+                "cap_volume_fraction_in_liver": 0.0034238273688190204
+              }
+            }
+          },
+          "high": {
+            "endpoint": {
+              "gallbladder_surface_m": [
+                -0.00041698713903315365,
+                0.02584909088909626,
+                0.002269699238240719
+              ],
+              "liver_closest_surface_m": [
+                -0.00033983702412982217,
+                0.025637774239777755,
+                0.0023050579893785896
+              ],
+              "signed_distance_to_liver_mm": -0.2277215575891466,
+              "axis_line_endpoint_m": [
+                -0.0049861188466838475,
+                0.0249324676506308,
+                5.366236219939908e-05
+              ],
+              "native_extreme_vertex_index_after_weld": 1240
+            },
+            "end_neighborhoods_percent_inward": {
+              "10": {
+                "stations_s_percent": [
+                  99,
+                  98,
+                  97,
+                  96,
+                  95,
+                  94,
+                  93,
+                  92,
+                  91,
+                  90
+                ],
+                "mean_min_feret_mm": 16.418974997373894,
+                "mean_section_area_mm2": 265.6195496476113,
+                "width_OLS_slope_mm_per_inward_percentage_point": 2.1740902873482737,
+                "first_section_width_mm": 5.583023022738928,
+                "last_section_width_mm": 25.100038216521572,
+                "first_section_area_mm2": 27.51560387254006,
+                "last_section_area_mm2": 533.406802858171,
+                "n_equal_station_and_perimeter_samples": 960,
+                "median_signed_liver_distance_mm": -0.041911401349586104,
+                "quartiles_signed_liver_distance_mm": [
+                  -0.11686974684400228,
+                  0.034094634659042555
+                ],
+                "fraction_inside_liver": 0.634375,
+                "fraction_outside_or_on_liver": 0.365625,
+                "fraction_within_2mm_of_liver_surface": 1.0,
+                "fraction_outside_and_over_2mm_from_liver": 0.0,
+                "cap_volume_mm3": 1306.9148438901816,
+                "cap_liver_overlap_mm3": 40.50276872418116,
+                "cap_volume_fraction_in_liver": 0.03099113068730632
+              },
+              "20": {
+                "stations_s_percent": [
+                  99,
+                  98,
+                  97,
+                  96,
+                  95,
+                  94,
+                  93,
+                  92,
+                  91,
+                  90,
+                  89,
+                  88,
+                  87,
+                  86,
+                  85,
+                  84,
+                  83,
+                  82,
+                  81,
+                  80
+                ],
+                "mean_min_feret_mm": 22.852529518383925,
+                "mean_section_area_mm2": 499.8562458227305,
+                "width_OLS_slope_mm_per_inward_percentage_point": 1.3056734702795796,
+                "first_section_width_mm": 5.583023022738928,
+                "last_section_width_mm": 31.309249147505582,
+                "first_section_area_mm2": 27.51560387254006,
+                "last_section_area_mm2": 853.7931553119723,
+                "n_equal_station_and_perimeter_samples": 1920,
+                "median_signed_liver_distance_mm": -0.019829852992467478,
+                "quartiles_signed_liver_distance_mm": [
+                  -0.09481225432521855,
+                  0.03855563786998395
+                ],
+                "fraction_inside_liver": 0.5833333333333334,
+                "fraction_outside_or_on_liver": 0.4166666666666667,
+                "fraction_within_2mm_of_liver_surface": 1.0,
+                "fraction_outside_and_over_2mm_from_liver": 0.0,
+                "cap_volume_mm3": 5240.168113660444,
+                "cap_liver_overlap_mm3": 69.68988938483959,
+                "cap_volume_fraction_in_liver": 0.013299170536755684
+              }
+            }
+          }
+        }
+      },
+      "regions": [
+        {
+          "id": "fundus",
+          "annotation_status": "geometric estimate, not anatomically verified",
+          "fraction_bounds": [
+            0.0,
+            0.3333333333333333
+          ],
+          "offset_bounds_m": [
+            0.0,
+            0.01825210404573372
+          ],
+          "low_inclusive": true,
+          "high_inclusive": false,
+          "sampled_stations_percent": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33
+          ],
+          "peak_width_requirement": {
+            "s_percent": 31,
+            "contour_centroid_m": [
+              0.0018694163530389545,
+              -0.012229171194983915,
+              0.0015181028863915512
+            ],
+            "maximum_sampled_min_feret_mm": 25.71439249512584,
+            "equivalent_marker_per_jaw_deg": 35.0283704377287,
+            "equivalent_max_eligible_per_jaw_deg": 34.38695313635913,
+            "exceeds_25_deg": true,
+            "peak_ideal_wedge_status": "impossible_any_angle_width_depth"
+          },
+          "ideal_planar_stations": {
+            "witness_at_or_below_25": [
+              1,
+              2
+            ],
+            "mathematical_witness_only_above_25": [
+              3
+            ],
+            "no_angle_even_extrapolated": [
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23,
+              24,
+              25,
+              26,
+              27,
+              28,
+              29,
+              30,
+              31,
+              32,
+              33
+            ]
+          },
+          "original_25deg_searches": {
+            "full_section": {
+              "no_finite_bracket_found_in_budget": [
+                1,
+                2
+              ],
+              "no_planar_candidate": [
+                3,
+                4,
+                5,
+                6,
+                7,
+                10,
+                15,
+                20,
+                25
+              ]
+            },
+            "local_margin": {
+              "all_five_parts_both_organs_continuous_clear": [
+                10,
+                25
+              ]
+            }
+          },
+          "retained_placement_angle_sweep": {
+            "full_section": {
+              "jaws_vs_gallbladder": {
+                "min_demonstrated_per_jaw_deg": null,
+                "stations_at_this_minimum": [],
+                "successful_station_minima_deg": {}
+              },
+              "all_parts_both_organs_static": {
+                "min_demonstrated_per_jaw_deg": null,
+                "stations_at_this_minimum": [],
+                "successful_station_minima_deg": {}
+              },
+              "all_parts_both_organs_entry": {
+                "min_demonstrated_per_jaw_deg": null,
+                "stations_at_this_minimum": [],
+                "successful_station_minima_deg": {}
+              }
+            },
+            "local_margin": {
+              "jaws_vs_gallbladder": {
+                "min_demonstrated_per_jaw_deg": 20.5,
+                "stations_at_this_minimum": [
+                  10
+                ],
+                "successful_station_minima_deg": {
+                  "10": 20.5,
+                  "25": 24.75
+                }
+              },
+              "all_parts_both_organs_static": {
+                "min_demonstrated_per_jaw_deg": 20.5,
+                "stations_at_this_minimum": [
+                  10
+                ],
+                "successful_station_minima_deg": {
+                  "10": 20.5,
+                  "25": 24.75
+                }
+              },
+              "all_parts_both_organs_entry": {
+                "min_demonstrated_per_jaw_deg": 20.5,
+                "stations_at_this_minimum": [
+                  10
+                ],
+                "successful_station_minima_deg": {
+                  "10": 20.5,
+                  "25": 24.75
+                }
+              }
+            }
+          }
+        },
+        {
+          "id": "body",
+          "annotation_status": "geometric estimate, not anatomically verified",
+          "fraction_bounds": [
+            0.3333333333333333,
+            0.6666666666666666
+          ],
+          "offset_bounds_m": [
+            0.01825210404573372,
+            0.03650420809146744
+          ],
+          "low_inclusive": true,
+          "high_inclusive": false,
+          "sampled_stations_percent": [
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41,
+            42,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            50,
+            51,
+            52,
+            53,
+            54,
+            55,
+            56,
+            57,
+            58,
+            59,
+            60,
+            61,
+            62,
+            63,
+            64,
+            65,
+            66
+          ],
+          "peak_width_requirement": {
+            "s_percent": 64,
+            "contour_centroid_m": [
+              -0.0012685617328152853,
+              0.005574851493595986,
+              -0.0012787242780083515
+            ],
+            "maximum_sampled_min_feret_mm": 32.26749329025124,
+            "equivalent_marker_per_jaw_deg": 46.07566546716907,
+            "equivalent_max_eligible_per_jaw_deg": 45.12992385051804,
+            "exceeds_25_deg": true,
+            "peak_ideal_wedge_status": "impossible_any_angle_width_depth"
+          },
+          "ideal_planar_stations": {
+            "witness_at_or_below_25": [],
+            "mathematical_witness_only_above_25": [],
+            "no_angle_even_extrapolated": [
+              34,
+              35,
+              36,
+              37,
+              38,
+              39,
+              40,
+              41,
+              42,
+              43,
+              44,
+              45,
+              46,
+              47,
+              48,
+              49,
+              50,
+              51,
+              52,
+              53,
+              54,
+              55,
+              56,
+              57,
+              58,
+              59,
+              60,
+              61,
+              62,
+              63,
+              64,
+              65,
+              66
+            ]
+          },
+          "original_25deg_searches": {
+            "full_section": {
+              "no_planar_candidate": [
+                50
+              ]
+            },
+            "local_margin": {
+              "jaws_clear_gallbladder_liver_overlaps": [
+                50
+              ]
+            }
+          },
+          "retained_placement_angle_sweep": {
+            "full_section": {
+              "jaws_vs_gallbladder": {
+                "min_demonstrated_per_jaw_deg": null,
+                "stations_at_this_minimum": [],
+                "successful_station_minima_deg": {}
+              },
+              "all_parts_both_organs_static": {
+                "min_demonstrated_per_jaw_deg": null,
+                "stations_at_this_minimum": [],
+                "successful_station_minima_deg": {}
+              },
+              "all_parts_both_organs_entry": {
+                "min_demonstrated_per_jaw_deg": null,
+                "stations_at_this_minimum": [],
+                "successful_station_minima_deg": {}
+              }
+            },
+            "local_margin": {
+              "jaws_vs_gallbladder": {
+                "min_demonstrated_per_jaw_deg": 17.5,
+                "stations_at_this_minimum": [
+                  50
+                ],
+                "successful_station_minima_deg": {
+                  "50": 17.5
+                }
+              },
+              "all_parts_both_organs_static": {
+                "min_demonstrated_per_jaw_deg": null,
+                "stations_at_this_minimum": [],
+                "successful_station_minima_deg": {}
+              },
+              "all_parts_both_organs_entry": {
+                "min_demonstrated_per_jaw_deg": null,
+                "stations_at_this_minimum": [],
+                "successful_station_minima_deg": {}
+              }
+            }
+          }
+        },
+        {
+          "id": "neck-side",
+          "annotation_status": "geometric estimate, not anatomically verified",
+          "fraction_bounds": [
+            0.6666666666666666,
+            1.0
+          ],
+          "offset_bounds_m": [
+            0.03650420809146744,
+            0.05475631213720117
+          ],
+          "low_inclusive": true,
+          "high_inclusive": true,
+          "sampled_stations_percent": [
+            67,
+            68,
+            69,
+            70,
+            71,
+            72,
+            73,
+            74,
+            75,
+            76,
+            77,
+            78,
+            79,
+            80,
+            81,
+            82,
+            83,
+            84,
+            85,
+            86,
+            87,
+            88,
+            89,
+            90,
+            91,
+            92,
+            93,
+            94,
+            95,
+            96,
+            97,
+            98,
+            99
+          ],
+          "peak_width_requirement": {
+            "s_percent": 71,
+            "contour_centroid_m": [
+              -0.0018871250814338758,
+              0.009359100902663302,
+              -0.0004681186899540904
+            ],
+            "maximum_sampled_min_feret_mm": 32.31117126019666,
+            "equivalent_marker_per_jaw_deg": 46.15624928563778,
+            "equivalent_max_eligible_per_jaw_deg": 45.20788648733336,
+            "exceeds_25_deg": true,
+            "peak_ideal_wedge_status": "impossible_any_angle_width_depth"
+          },
+          "ideal_planar_stations": {
+            "witness_at_or_below_25": [
+              97,
+              98,
+              99
+            ],
+            "mathematical_witness_only_above_25": [],
+            "no_angle_even_extrapolated": [
+              67,
+              68,
+              69,
+              70,
+              71,
+              72,
+              73,
+              74,
+              75,
+              76,
+              77,
+              78,
+              79,
+              80,
+              81,
+              82,
+              83,
+              84,
+              85,
+              86,
+              87,
+              88,
+              89,
+              90,
+              91,
+              92,
+              93,
+              94,
+              95,
+              96
+            ]
+          },
+          "original_25deg_searches": {
+            "full_section": {
+              "no_planar_candidate": [
+                75,
+                90,
+                95
+              ],
+              "no_finite_bracket_found_in_budget": [
+                97,
+                98
+              ],
+              "jaws_clear_gallbladder_liver_overlaps": [
+                99
+              ]
+            },
+            "local_margin": {
+              "jaws_clear_gallbladder_liver_overlaps": [
+                75,
+                90
+              ]
+            }
+          },
+          "retained_placement_angle_sweep": {
+            "full_section": {
+              "jaws_vs_gallbladder": {
+                "min_demonstrated_per_jaw_deg": 25.0,
+                "stations_at_this_minimum": [
+                  99
+                ],
+                "successful_station_minima_deg": {
+                  "99": 25.0
+                }
+              },
+              "all_parts_both_organs_static": {
+                "min_demonstrated_per_jaw_deg": null,
+                "stations_at_this_minimum": [],
+                "successful_station_minima_deg": {}
+              },
+              "all_parts_both_organs_entry": {
+                "min_demonstrated_per_jaw_deg": null,
+                "stations_at_this_minimum": [],
+                "successful_station_minima_deg": {}
+              }
+            },
+            "local_margin": {
+              "jaws_vs_gallbladder": {
+                "min_demonstrated_per_jaw_deg": 20.5,
+                "stations_at_this_minimum": [
+                  90
+                ],
+                "successful_station_minima_deg": {
+                  "75": 21.25,
+                  "90": 20.5
+                }
+              },
+              "all_parts_both_organs_static": {
+                "min_demonstrated_per_jaw_deg": null,
+                "stations_at_this_minimum": [],
+                "successful_station_minima_deg": {}
+              },
+              "all_parts_both_organs_entry": {
+                "min_demonstrated_per_jaw_deg": null,
+                "stations_at_this_minimum": [],
+                "successful_station_minima_deg": {}
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "files": {
+    "stations": "anatomy-regions/stations.csv",
+    "segment_table": "anatomy-regions/segments.csv",
+    "retained_pose_sweep": "anatomy-regions/pose_openings.json",
+    "methods": "anatomy-regions/README.md"
+  },
+  "general_anatomy_reference_not_case_labels": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11229944/",
+  "verified_offline": [
+    "Registered projection boundaries and endpoints; sampled contour widths and native liver relation.",
+    "Finite visual geometry and witnessed positive bracket; static endpoint and separate 100 mm straight-entry tests where noted."
+  ],
+  "untested_in_unity": [
+    "Importer/reflection, world pose, cooked colliders, margins, CCD, contacts, forces, retention, and any closure under load; no play-mode or engine verification."
+  ],
+  "other_limits": [
+    "Only two rigid native organ segmentations; no reviewed region, cystic duct junction, wall, fold, or clinical annotation.",
+    "Positive chord is not bilateral contact. No whole third is captured. Finite searches do not rule out other poses or trajectories."
+  ],
+  "library_versions": {
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "trimesh": "5.2.2",
+    "manifold3d": "3.5.5",
+    "shapely": "2.2.0",
+    "vtk": "9.7.2"
+  }
+}
