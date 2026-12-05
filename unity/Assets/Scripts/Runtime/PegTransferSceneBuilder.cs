@@ -7,6 +7,10 @@ namespace SurgSim
     /// Builds the FLS peg board from primitives at real scale (meters, +Y up, board top at y = 0,
     /// origin at the board centre). 6 pegs on the learner's left (x &lt; 0), 6 on the right, and
     /// 6 transfer objects starting on the left pegs. Not anatomy: no structure IDs here.
+    ///
+    /// Every dimension of the board is a constant in this class. The field the tips can reach
+    /// (PegObject.ReachX, ReachZ) and the height below which an object is lost (PegObject.FallenY)
+    /// are in PegObject, next to the rule that uses them.
     /// </summary>
     public class PegTransferSceneBuilder : MonoBehaviour
     {
@@ -149,7 +153,20 @@ namespace SurgSim
             return n;
         }
 
-        /// <summary>Puts all objects back on the left pegs. Raises no Seated events.</summary>
+        /// <summary>
+        /// Where a lost object is put back (PegObject.Recover): on the board along its front edge
+        /// (the camera side, -z), one slot per object index, the row centred on x = 0. Inside the
+        /// reachable field and clear of every peg seat zone.
+        /// </summary>
+        public static Vector3 RecoverPosition(int index, int objectCount)
+        {
+            const float slot = ObjectDiameter + 0.002f;
+            float x = (index - (Mathf.Max(1, objectCount) - 1) * 0.5f) * slot;
+            float z = -BoardDepth * 0.5f + ObjectDiameter * 0.5f - 0.0005f;
+            return new Vector3(x, PegObject.HalfHeight + 0.0005f, z);
+        }
+
+        /// <summary>Puts all objects back on the left pegs and discards any open release. Raises no events.</summary>
         public void ResetObjects()
         {
             foreach (Peg peg in Pegs) peg.Occupant = null;
