@@ -48,7 +48,6 @@ public static class States
 
     public static string Playback(string path)
     {
-        var view = Find<CaseView>();
         var pb = Find<SessionPlayback>();
         if (pb == null) return "no playback";
         bool ok = pb.Play(path);
