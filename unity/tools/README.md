@@ -44,6 +44,8 @@ The motion is synthetic, not recorded from Unity. Hand sway is smooth and well u
 
 `samples/s_sample_peg.jsonl` is the output of the first command (seed 1, practice). The tests fail if the two drift apart.
 
+`samples/s_20261205_040314.jsonl` is different: it was recorded by the Unity build in Play mode (real scene, real physics, 30 Hz poses), with the two graspers moved by a script instead of a person. About 41 s, practice mode: 12 transfers with a hand-off each, one deliberate `drop`, one `talk_start`/`talk_end`, one `overlay_answer`. Use it to test a scorer against what Unity really writes. It is not a human attempt, so do not present its metrics as anyone's performance.
+
 ## Replay a session over WebSocket
 
 ```

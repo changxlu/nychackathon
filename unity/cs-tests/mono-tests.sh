@@ -67,13 +67,13 @@ FAILED=0
 echo
 echo "== unit tests on Unity Mono"
 "$MONO" "$OUT/Tests.exe" > "$OUT/unit.log" 2>&1 || FAILED=1
-grep -E "^FAIL|^ +(expected|actual):|^passed=|Exception" "$OUT/unit.log" || true
+grep -E "^FAIL|^ +(expected|actual):|^passed=|^Unhandled|^\[ERROR\]" "$OUT/unit.log" || true
 [ "$FAILED" = 0 ] || echo "(full output: $OUT/unit.log)"
 
 echo
 echo "== ws_test.py against WsServer on Unity Mono"
 WS_TEST_SERVER_CMD="\"$MONO\" \"$OUT/Tests.exe\"" python3 "$HERE/ws_test.py" > "$OUT/ws.log" 2>&1 || FAILED=1
-grep -E "^FAIL|^passed=|Traceback|Error" "$OUT/ws.log" || true
+grep -E "^FAIL|^passed=|^Traceback|^Unhandled" "$OUT/ws.log" || true
 [ "$FAILED" = 0 ] || echo "(full output: $OUT/ws.log)"
 
 echo
