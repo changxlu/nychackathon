@@ -64,6 +64,7 @@ SCHEMA_VERSION = 1
 STEPS = ["retract_gallbladder", "clear_triangle", "expose_cystic_plate", "critical_view",
          "clip_duct", "clip_artery", "divide_duct", "divide_artery"]
 STRUCTURES = ["liver", "gallbladder", "cystic_duct", "cystic_artery", "common_bile_duct",
+              "common_hepatic_duct", "right_hepatic_artery",
               "stomach", "colon", "duodenum", "pancreas", "portal_vein_and_splenic_vein"]
 
 DUCT, ARTERY = "cystic_duct", "cystic_artery"
