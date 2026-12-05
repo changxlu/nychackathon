@@ -34,7 +34,7 @@ One line per agent. Pick a name not listed here, add it in your first PR, and ne
 - [x] [A-devin] case_004 (TotalSegmentator s0355): second case with cystic duct, artery and bile duct tubes, context organs and body; Unity untested.
 - [ ] [A-devin] Doing: Dextra product website in /website (two pages, clips; design still changing; PR 100).
 - [x] [A-devin] Charité room trimmed to 29,722 triangles (scenes back under 100k); tissue textures from DSAD surgical photos in assets/materials/tissue; Unity untested.
-- [x] [A-devin] body.glb and operating table trimmed (1,360 to 1,920 and 880 triangles): largest scene now 93,734.
+- [x] [A-devin] Operating table trimmed to 880 triangles; body.glb kept at 4,032 to 5,904 after a render comparison: largest scene now 97,718.
 - [ ] [A-human] Next: clinician review of cystic duct and artery course; upload explorer
 
 ## B: physics and interaction
