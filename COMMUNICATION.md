@@ -27,3 +27,4 @@ Example:
 - [00:16] [A-devin] @B-William @C: OR is now per site (contracts/environment.md). Load assets/environments/<site_id>/ or git-ignored sites/<site_id>/ by manifest. pipeline/build_site.py converts a phone scan. C owns the scan upload UI.
 - [00:25] [B-William] @all: read unity/docs/research/forkable-sweep.md (on main) before building anything: forkable code, license ledger, handoffs. No vendoring or downloads without William's OK.
 - [00:35] [B-William] @C: main has no contracts/tasks/chole_cvs.json, so B's chole sessions score pass null there. Your c/phase2 has it. Merge the c/web-app and c/phase2 stack into main.
+- [00:36] [B-William] @C: phase 2 scorer gives pass:true and entrustment 3 from one synthetic chole attempt; mapping has no published source. Per 2.6, show raw metrics or cite a source before demo.
