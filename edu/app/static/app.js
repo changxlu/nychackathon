@@ -95,8 +95,54 @@ function limitsText(task) {
   }).join('. ');
 }
 
+async function postJSON(url, payload) {
+  const response = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+  const body = await response.json().catch(() => ({}));
+  if (!response.ok) throw new Error(body.error || `The server answered ${response.status}.`);
+  return body;
+}
+
+// Box-trainer tasks have no anatomy and use case_000 (contracts/telemetry.schema.json).
+const defaultCase = (task) => task.case_id || (task.task_id.startsWith('fls_') ? 'case_000' : 'case_001');
+let stopLive = () => {};
+
+// Shown only when the app runs with --live. Sends Contract 4 task_launch and opens the score page on task_end.
+function launchPanel(task, live) {
+  const status = el('p', { class: 'small quiet', role: 'status' });
+  const mode = el('select', { 'aria-label': 'Mode' }, el('option', { value: 'practice' }, 'Practice'), el('option', { value: 'assessed' }, 'Assessed'));
+  const user = el('input', { type: 'text', value: localStorage.getItem('user_id') || 'u_01', size: 10, 'aria-label': 'Learner ID' });
+  const button = el('button', { type: 'button' }, 'Start in the simulator');
+  button.onclick = async () => {
+    button.disabled = true;
+    try {
+      localStorage.setItem('user_id', user.value);
+      await postJSON('/api/launch', { task_id: task.task_id, case_id: defaultCase(task), mode: mode.value, user_id: user.value });
+      status.textContent = 'Sent to the simulator. This page opens the score when the task ends.';
+      watchLive();
+    } catch (error) {
+      status.textContent = error.message;
+    }
+    button.disabled = false;
+  };
+  status.textContent = live.connected ? 'Simulator connected.' : 'Simulator not connected. Recorded attempts still work.';
+  return el('div', { class: 'launch' }, el('label', {}, 'Learner ', user), ' ', mode, ' ', button, status);
+}
+
+function watchLive() {
+  stopLive();
+  const timer = setInterval(async () => {
+    const live = await getJSON('/api/live').catch(() => null);
+    if (live && live.phase === 'finished' && live.session_id) {
+      stopLive();
+      location.hash = `#/attempt/${live.session_id}`;
+    }
+  }, 1000);
+  stopLive = () => { clearInterval(timer); stopLive = () => {}; };
+}
+
 async function homePage() {
-  const [catalog, { attempts }] = await Promise.all([getJSON('/api/catalog'), getJSON('/api/attempts')]);
+  const [catalog, { attempts }, live] = await Promise.all([getJSON('/api/catalog'), getJSON('/api/attempts'),
+    getJSON('/api/live').catch(() => ({ enabled: false }))]);
   const ready = catalog.tracks.flatMap((track) => track.tasks).filter((task) => task.status === 'available');
   const rows = attempts.map((a) => {
     const open = () => { location.hash = `#/attempt/${a.session_id}`; };
@@ -122,7 +168,8 @@ async function homePage() {
       ? ready.map((task) => el('div', { class: 'ready' },
           el('h3', {}, task.title),
           el('p', {}, `Start ${task.title} in the simulator. When the task ends, the recording is scored and the attempt appears in the list below.`),
-          limitsText(task) ? el('p', { class: 'small quiet' }, `${limitsText(task)}. Each comes from a published source, shown on the score page.`) : null))
+          limitsText(task) ? el('p', { class: 'small quiet' }, `${limitsText(task)}. Each comes from a published source, shown on the score page.`) : null,
+          live.enabled ? launchPanel(task, live) : null))
       : el('p', {}, 'No task is ready to practice yet.'),
     el('h2', {}, attempts.length ? `Attempts (${attempts.length})` : 'Attempts'),
     attempts.length
@@ -417,6 +464,7 @@ function replayStage(attempt) {
 
 async function route() {
   stopReplay(); stopReplay = () => {};
+  stopLive();
   const hash = location.hash.replace(/^#/, '') || '/';
   const attempt = hash.match(/^\/attempt\/([A-Za-z0-9_-]+)$/);
   const page = attempt ? 'home' : hash === '/courses' ? 'courses' : 'home';
