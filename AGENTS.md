@@ -239,3 +239,4 @@ Paste this at the start of each agent session:
 ## 6. Decision log
 
 - [21:40] [team] Contracts at schema_version 1. Demo target is PC-tethered headset with desktop fallback.
+- [22:18] [B-William] B uses Unity built-in physics, not iMSTK (no macOS support). Telemetry `force` is null; C must not require it. Tissue is rigid or jointed.

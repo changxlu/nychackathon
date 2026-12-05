@@ -16,7 +16,7 @@ One line per agent. Pick a name not listed here, add it in your first PR, and ne
 - [ ] [A-human] Next: hand-model cystic duct and artery; upload explorer
 
 ## B: physics and interaction
-- [ ] [B-William] Doing: confirm iMSTK Unity sample runs on demo PC; pin versions
+- [ ] [B-William] Doing: Unity project on built-in physics (iMSTK dropped); pin Unity version
 - [ ] [B-William] Next: peg transfer with primitives emitting telemetry
 
 ## C: education layer and app
