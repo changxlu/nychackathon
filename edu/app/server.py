@@ -98,6 +98,7 @@ class Library:
                 if task.get("status") != "available" or not path.is_file():
                     continue
                 task["cases"] = self.cases_for(task.get("task_id"))
+                task.pop("untested_cases", None)  # carried on each case instead
                 spec = load_task(path)
                 zero = {name: 0 for name in spec["metrics"]}
                 task["limits"] = [
@@ -118,7 +119,7 @@ class Library:
                 have = {s.get("id") for s in manifest.get("structures", []) if isinstance(s, dict)}
             except (OSError, ValueError, AttributeError):
                 continue
-            info = self.case_info(folder.name)
+            info = self.case_info(folder.name, task_id)
             if needs <= have and info:
                 found.append(info)
         return found
@@ -157,9 +158,11 @@ class Library:
         return score_file(path, contracts_dir=self.contracts_dir, assets_dir=self.assets_dir,
                           overlay_log_path=self.overlay_for(session_id, path), history_dir=path.parent)
 
-    def case_info(self, case_id):
+    def case_info(self, case_id, task_id=None):
         """Where a case's anatomy comes from, or None for a case with no scan
-        (the box trainer). MR scans are flagged low confidence (AGENTS.md 4.6)."""
+        (the box trainer). MR scans are flagged low confidence (AGENTS.md 4.6).
+        `untested` is the catalog's reason when the simulator's owner has not
+        verified this task on this case, else None."""
         if not isinstance(case_id, str) or not re.fullmatch(r"case_[0-9]{3,}", case_id):
             return None
         try:
@@ -167,8 +170,10 @@ class Library:
         except (OSError, ValueError):
             return None
         modality = manifest.get("modality") if isinstance(manifest, dict) else None
+        untested = next((task.get("untested_cases", {}).get(case_id) for track in self.catalog["tracks"]
+                         for task in track["tasks"] if task_id and task.get("task_id") == task_id), None)
         return {"case_id": case_id, "modality": modality, "source": manifest.get("source"),
-                "low_confidence": str(modality).upper() in ("MR", "MRI")}
+                "low_confidence": str(modality).upper() in ("MR", "MRI"), "untested": untested}
 
     def summary(self, session_id: str, path: Path) -> dict:
         """One row of the attempts list. A session that cannot be scored is
@@ -180,7 +185,7 @@ class Library:
             entry.update(user_id=header.get("user_id"), task_id=header.get("task_id"),
                          case_id=header.get("case_id"), mode=header.get("mode"),
                          task_title=self.task_title(header.get("task_id")))
-            entry["case"] = self.case_info(header.get("case_id"))
+            entry["case"] = self.case_info(header.get("case_id"), header.get("task_id"))
             score = self.score(session_id, path)
         except Exception as err:  # one bad recording must never take the list down
             entry["error"] = self._clean(str(err) or type(err).__name__)
