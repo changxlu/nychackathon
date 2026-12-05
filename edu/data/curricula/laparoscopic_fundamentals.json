@@ -3,7 +3,7 @@
   "id": "laparoscopic_fundamentals",
   "title": "Fundamentals of laparoscopic surgery",
   "surgery_type": "laparoscopic_fundamentals",
-  "framework_reference": null,
+  "framework_reference": "ACGME Surgery Milestones, second revision, January 2019 (https://www.acgme.org/globalassets/pdfs/milestones/surgerymilestones.pdf). Listed for a program's own mapping; this record does not assign a Milestone level.",
   "requirements": [
     {
       "task_id": "fls_peg_transfer",

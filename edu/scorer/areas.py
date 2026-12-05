@@ -244,6 +244,7 @@ def _with_history(base, history):
 
 def _total(header, score, bench, src, log, met, groups):
     areas, total, weight_used = [], 0.0, 0
+    framework = bench.get("framework") or {}
     for area_id, label in AREAS:
         points = _area(groups[area_id])
         weight = bench["weights"][area_id]
@@ -251,7 +252,8 @@ def _total(header, score, bench, src, log, met, groups):
             total += points * weight
             weight_used += weight
         areas.append({"id": area_id, "label": label, "weight": weight, "points": points,
-                      "measures": groups[area_id], "not_measured": bench.get("not_measured", {}).get(area_id, [])})
+                      "measures": groups[area_id], "not_measured": bench.get("not_measured", {}).get(area_id, []),
+                      "relates_to": framework.get("areas", {}).get(area_id, [])})
     return {
         "schema_version": SCHEMA_VERSION, "session_id": header["session_id"], "task_id": score["task_id"],
         "mode": score["mode"], "assists": score["assists"], "complete": not any(
@@ -261,6 +263,7 @@ def _total(header, score, bench, src, log, met, groups):
         "weights_basis": bench["weights_basis"], "points_basis": bench["points_basis"],
         "severity": bench.get("severity"), "context": [dict(c, source=src(c["source"])) for c in bench.get("context", [])],
         "benchmark_met": met, "benchmark_met_basis": bench.get("benchmark_met", {}).get("basis"),
+        "framework": {k: framework[k] for k in ("reference", "source", "notice", "basis")} if framework else None,
         "settings": log["settings"], "recorded_at": log["at"], "areas": areas,
     }
 

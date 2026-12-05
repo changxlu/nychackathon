@@ -55,6 +55,13 @@ class Series(unittest.TestCase):
         # A generated assessed attempt in sessions/ would be counted in the insurer report.
         self.assertFalse(list((REPO / "sessions").glob("generated_chole_assessed*")))
 
+    def test_areas_name_related_acgme_subcompetencies_without_a_level(self):
+        found = self.found["generated_chole"]
+        self.assertIn("ACGME Surgery Milestones", found["framework"]["reference"])
+        self.assertIn("Nothing here assigns", found["framework"]["notice"])
+        self.assertTrue(all(a["relates_to"] for a in found["areas"]))
+        self.assertNotIn("level", json.dumps([a["relates_to"] for a in found["areas"]]).lower())
+
     def test_same_files_give_the_same_assessment(self):  # also: the kept-between-calls path changes nothing
         again = assess_with_history("generated_chole_1", self.files, self.overlay)
         self.assertEqual(json.dumps(again, sort_keys=True), json.dumps(self.found["generated_chole_1"], sort_keys=True))
