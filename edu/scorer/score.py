@@ -35,6 +35,9 @@ STRUCTURE_EVENTS = frozenset({"critical_contact", "clip_placed", "cut"})
 STEP_EVENT = "step_complete"
 OVERLAY_KINDS = frozenset({"quiz", "hint", "label", "caption"})
 CASE_ID = re.compile(r"case_[0-9]{3,}")
+# B's convention (unity/tools/README.md): box-trainer tasks have no anatomy and
+# carry this case ID, which has no manifest. `null` is not a valid case ID.
+NO_ANATOMY_CASE = "case_000"
 
 # metric id -> (label, unit, decimals shown). All are lower-is-better.
 METRICS = {
@@ -90,10 +93,11 @@ def load_known_ids(case_id, assets_dir: Path, contracts_dir: Path):
             tools.update(_id_list(data.get("tools", [])))
         else:
             structures.update(_id_list(data))
-    if case_id is not None:
+    if not (isinstance(case_id, str) and CASE_ID.fullmatch(case_id)):
+        raise ScoringError(f"session header: case_id {case_id!r} is not a case ID such as 'case_001' "
+                           f"(tasks without anatomy use '{NO_ANATOMY_CASE}')")
+    if case_id != NO_ANATOMY_CASE:
         # A session that names a case must name a real one (AGENTS.md 4.9).
-        if not (isinstance(case_id, str) and CASE_ID.fullmatch(case_id)):
-            raise ScoringError(f"session header: case_id {case_id!r} is not a case ID such as 'case_001', or null")
         manifest = Path(assets_dir) / case_id / "manifest.json"
         if not manifest.is_file():
             raise ScoringError(f"session header: no manifest for case {case_id!r} at {manifest}")
