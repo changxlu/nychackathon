@@ -19,6 +19,8 @@ namespace SurgSim.Overlay
         public Color highlightColor = new Color(1f, 0.85f, 0.2f, 1f);
         public float pulseHz = 1.5f;
         public float outlinePixels = 4f;
+        /// <summary>When true the highlight stops pulsing and holds at its middle brightness (pulse 0.5). Set by OverlayRenderer every frame.</summary>
+        public bool reducedMotion;
 
         const string OutlineShaderResource = "OverlayOutline";
         const string OutlineShaderName = "Hidden/SurgSim/OverlayOutline";
@@ -124,7 +126,7 @@ namespace SurgSim.Overlay
         {
             if (targets.Count == 0) return;
 
-            float pulse = 0.5f + 0.5f * Mathf.Sin(Time.unscaledTime * pulseHz * 2f * Mathf.PI);
+            float pulse = reducedMotion ? 0.5f : 0.5f + 0.5f * Mathf.Sin(Time.unscaledTime * pulseHz * 2f * Mathf.PI);
             float k = 0.20f + 0.40f * pulse;
             if (outlineMaterial != null)
             {

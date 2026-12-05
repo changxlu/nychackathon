@@ -44,6 +44,17 @@ namespace SurgSim
         public Vector3 LeftPivotOffset = new Vector3(-0.10f, -0.04f, -0.12f);
         /// <summary>Right-hand port pivot minus Target, world meters.</summary>
         public Vector3 RightPivotOffset = new Vector3(0.10f, -0.02f, -0.12f);
+        /// <summary>
+        /// Place the two ports beside the camera instead of at the fixed offsets above: each side takes
+        /// the widest spread in PortSpreadM (with each lift in PortLiftM) whose line to the cystic tubes
+        /// and Target the liver does not block, so a shaft never has to pass through the liver. The fixed
+        /// offsets are used when every candidate is blocked.
+        /// </summary>
+        public bool PortsBesideCamera = true;
+        /// <summary>Sideways distance of a port from the camera, meters, widest first.</summary>
+        public float[] PortSpreadM = { 0.10f, 0.08f, 0.06f, 0.045f, 0.03f };
+        /// <summary>Up (+) or down (-) offset of a port from the camera, meters, tried in this order.</summary>
+        public float[] PortLiftM = { -0.01f, 0.02f, -0.04f };
         /// <summary>Half-size of the box the tips can reach, centred on Target, world axes, meters.</summary>
         public Vector3 ReachHalfExtents = new Vector3(0.06f, 0.05f, 0.06f);
         /// <summary>Start position of the left tip minus Target, in camera axes (x right, y up, z away from the camera), meters.</summary>

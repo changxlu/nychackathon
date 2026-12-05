@@ -122,10 +122,62 @@ namespace SurgSim
         void Apply(Vector3 offset)
         {
             offset = Clamp(offset, _focusDistance);
+            offset = Unblock(offset);
             if (offset == _offset && (transform.position - _expected).sqrMagnitude <= 1e-10f) return;
             _offset = offset;
             transform.position = _home + _homeRot * _offset;
             _expected = transform.position;
+        }
+
+        /// <summary>Clearance kept between the lens and a surface it was moved toward, meters.</summary>
+        public const float SurfaceClearance = 0.002f;
+        static readonly RaycastHit[] CastHits = new RaycastHit[32];
+        static readonly Collider[] OverlapHits = new Collider[16];
+
+        // The camera never passes into tissue, the board or the table: a sphere the size of the near
+        // plane is swept from home to the wanted position and the move stops SurfaceClearance short of
+        // the first solid that is not an instrument. If the lens would still overlap something there,
+        // the last good offset is kept. Home itself is always allowed (the owner placed it), and so is
+        // any offset when home already overlaps a collider. Scenes without colliders (the -site room)
+        // are unaffected.
+        Vector3 Unblock(Vector3 offset)
+        {
+            if (offset == Vector3.zero) return offset;
+            float near = _cam != null ? _cam.nearClipPlane : 0.01f;
+            float radius = near * 1.2f;
+            Vector3 world = _homeRot * offset;
+            float len = world.magnitude;
+            if (len < 1e-7f) return offset;
+            if (Overlaps(_home, near)) return offset; // home already inside something: cannot judge
+
+            float best = float.MaxValue;
+            int n = Physics.SphereCastNonAlloc(_home, radius, world / len, CastHits, len, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore);
+            for (int i = 0; i < n; i++)
+            {
+                Collider c = CastHits[i].collider;
+                if (c == null || c.GetComponentInParent<ITelemetryTool>() != null) continue;
+                // Distance 0 is a collider the swept sphere already touches at home (within the
+                // 1.2 x margin, since home passed the near-radius test): not in the way of the move.
+                if (CastHits[i].distance <= 0f) continue;
+                if (CastHits[i].distance < best) best = CastHits[i].distance;
+            }
+            if (best < float.MaxValue)
+                offset *= Mathf.Max(0f, best - SurfaceClearance) / len;
+
+            if (offset != Vector3.zero && Overlaps(_home + _homeRot * offset, near)) return _offset;
+            return offset;
+        }
+
+        // True when a sphere of the given radius at pos touches a solid collider that is not an instrument.
+        static bool Overlaps(Vector3 pos, float radius)
+        {
+            int n = Physics.OverlapSphereNonAlloc(pos, radius, OverlapHits, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore);
+            for (int i = 0; i < n; i++)
+            {
+                Collider c = OverlapHits[i];
+                if (c != null && c.GetComponentInParent<ITelemetryTool>() == null) return true;
+            }
+            return false;
         }
 
         /// <summary>Limits an offset to the pan and zoom range for a focus distance.</summary>
@@ -150,7 +202,8 @@ namespace SurgSim
             _focusDistance = MeasureFocus(t.position, t.forward);
         }
 
-        // Nearest hit straight ahead that is not an instrument (a tool tip in front of the lens is not the field).
+        // Nearest hit straight ahead that is not an instrument (a tool tip in front of the lens is not the field)
+        // or an organ drawn see-through (ContextOrganClearance).
         static float MeasureFocus(Vector3 origin, Vector3 forward)
         {
             RaycastHit[] hits = Physics.RaycastAll(origin, forward, MaxFocusRay, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore);
@@ -159,6 +212,7 @@ namespace SurgSim
             {
                 if (hits[i].collider == null) continue;
                 if (hits[i].collider.GetComponentInParent<ITelemetryTool>() != null) continue;
+                if (ContextOrganClearance.IsSeeThrough(hits[i].collider.GetComponentInParent<AnatomyStructure>())) continue; // drawn see-through
                 if (hits[i].distance > 0.01f && hits[i].distance < best) best = hits[i].distance;
             }
             return best < float.MaxValue ? best : FallbackFocusDistance;

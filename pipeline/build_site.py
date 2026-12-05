@@ -192,10 +192,29 @@ def wall_turn(mesh):
     return float(np.angle(grid) / 4)  # rotating by +angle about Y takes normal angle theta to theta - angle
 
 
+def copy_site(preset, site_dir, site_id):
+    """Use an existing site bundle (e.g. assets/environments/charite_or) as this site: the fallback
+    when a scan cannot be converted. Source, licence and credit stay those of the preset."""
+    manifest = json.loads((preset / "manifest.json").read_text(encoding="utf-8"))
+    mesh = preset / manifest["mesh"]
+    if mesh.name != "environment.glb" or not mesh.is_file():
+        raise ValueError(f"{preset} is not a site bundle (contracts/environment.md)")
+    if mesh.read_bytes()[:4] != b"glTF":
+        raise ValueError(f"{mesh} is not a GLB; run `git lfs pull` first")
+    site_dir.mkdir(parents=True, exist_ok=True)
+    if mesh.resolve() != (site_dir / "environment.glb").resolve():
+        shutil.copyfile(mesh, site_dir / "environment.glb")
+    manifest["site_id"] = site_id
+    (site_dir / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
+    print(json.dumps(manifest, indent=2))
+
+
 def build_site(scan, site_dir, site_id, source, license_name, credit, up, scale, table, max_triangles,
                square_walls=True, turn=0.0):
     if not re.fullmatch(r"[a-z0-9_]+", site_id):
         raise ValueError(f"site_id {site_id!r} must use only a-z, 0-9 and _ (contracts/environment.md)")
+    if scan.is_dir():
+        return copy_site(scan, site_dir, site_id)
     if scan.resolve() == (site_dir / "environment.glb").resolve():
         raise ValueError("The scan is this site's environment.glb; keep the original scan somewhere else")
     site_dir.mkdir(parents=True, exist_ok=True)
@@ -292,7 +311,8 @@ def build_site(scan, site_dir, site_id, source, license_name, credit, up, scale,
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("scan", type=Path, help="Room scan export: .glb, .gltf, .obj, .ply or .usdz mesh, or a .zip of one")
+    parser.add_argument("scan", type=Path, help="Room scan export: .glb, .gltf, .obj, .ply or .usdz mesh, or a .zip of one; "
+                        "or an existing site folder to reuse as this site (fallback room)")
     parser.add_argument("site_dir", type=Path, help="Output folder, e.g. sites/site_brown_or3")
     parser.add_argument("--site-id", help="Defaults to the output folder name")
     parser.add_argument("--source", required=True, help="Who scanned which room, with what app")

@@ -4,6 +4,7 @@ using System.Globalization;
 using System.IO;
 using System.Threading.Tasks;
 using SurgSim.Core;
+using SurgSim.Shell;
 using UnityEngine;
 
 namespace SurgSim
@@ -149,10 +150,12 @@ namespace SurgSim
         {
             TelemetryHub hub = TelemetryHub.Instance;
             bool sessionOpen = hub != null && hub.TaskRunning;
+            // A shell screen (Home, menu, debrief, controls, a confirm) has the keyboard: F1/F2/V/M/Return/R are its keys then.
+            bool keysBlocked = ShellState.BlockWorldInput;
 
             if (!Active)
             {
-                if (Busy || _overlayDebug || sessionOpen) return;
+                if (Busy || _overlayDebug || sessionOpen || keysBlocked) return;
                 if (Input.GetKeyDown(Config.EnterSceneKey)) { var _ = Enter(); }
                 else if (Input.GetKeyDown(Config.LeaveSceneKey) && View != null && View.Showing && !View.TaskMode && !View.Busy) { var _ = View.Show(null); }
                 return;
@@ -167,13 +170,16 @@ namespace SurgSim
 
             if (_equipPending) TryEquipStartTool();
 
+            if (keysBlocked) return;
+
             if (!sessionOpen && !Busy)
             {
                 if (!_overlayDebug && Input.GetKeyDown(Config.LeaveSceneKey)) { Leave(); return; }
                 if (Input.GetKeyDown(Config.ExploreKey) && View != null) { Leave(); var _ = View.Next(); return; }
             }
 
-            if (Input.GetKeyDown(Config.ModeKey)) ToggleMode();
+            // Mode is chosen before the session opens; never mid-task (spec section 6).
+            if (!sessionOpen && Input.GetKeyDown(Config.ModeKey)) ToggleMode();
             if (Input.GetKeyDown(Config.EndTaskKey) || Input.GetKeyDown(KeyCode.KeypadEnter)) EndTask();
             if (Input.GetKeyDown(Config.RestartKey)) Restart();
         }
@@ -366,6 +372,11 @@ namespace SurgSim
                 Retraction = new GallbladderRetraction();
                 Retraction.Build(scene, this);
                 BuildParts(scene);
+                if (scene.ChoosePorts()) // parts may hide context organs or draw one see-through
+                {
+                    if (Left != null) { Left.Pivot = scene.LeftPivot; Left.ResetTool(); }
+                    if (Right != null) { Right.Pivot = scene.RightPivot; Right.ResetTool(); }
+                }
 
                 if (_hud == null) _hud = gameObject.AddComponent<CholeHud>();
                 _hud.Task = this;
