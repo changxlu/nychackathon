@@ -49,6 +49,18 @@ class InstructorViewTest(unittest.TestCase):
         self.assertEqual([r["value"] for r in rows], ["Broken", "Followed"])
         self.assertIn("broken: 1 of 2", view["dex"])
 
+    def test_untested_run_is_not_called_followed_or_failed(self):
+        assessed = json.loads(json.dumps(self.assessed))
+        assessed["benchmark_met"] = None
+        for area in assessed["areas"]:
+            for m in area["measures"]:
+                if m["id"] == "rules_followed":
+                    m["points"] = None
+        view = instructor_view(assessed, draws=DRAWS)
+        self.assertEqual({r["value"] for r in self.section("Rubric: sourced safety rules", view)["rows"]}, {"Not tested"})
+        bench = self.section("Simulated performance index", view)["rows"][1]
+        self.assertEqual((bench["value"], bench.get("flag")), ("not judged", None))
+
     def test_liability_carries_its_limits(self):
         s = self.section("Liability estimate")
         self.assertIn("not a basis for a premium", s["note"])

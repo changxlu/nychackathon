@@ -43,13 +43,20 @@ def _row(label, value, note=None, flag=None):
     return row
 
 
-def _rules(task_id, broken, rubrics_dir):
+def _rules(task_id, broken, judged, rubrics_dir):
     path = rubrics_dir / f"{task_id}.json"
     if not path.is_file():
         return []
     rules = json.loads(path.read_text(encoding="utf-8")).get("rules", [])
-    return [_row(r["text"], "Broken" if r["id"] in broken else "Followed", r.get("source"),
-                 "bad" if r["id"] in broken else "ok") for r in rules]
+    rows = []
+    for r in rules:
+        if r["id"] in broken:
+            rows.append(_row(r["text"], "Broken", r.get("source"), "bad"))
+        elif judged:
+            rows.append(_row(r["text"], "Followed", r.get("source"), "ok"))
+        else:  # no clip or cut was recorded: the scorer does not call the rule followed
+            rows.append(_row(r["text"], "Not tested", r.get("source")))
+    return rows
 
 
 def _liability_rows(assessed, draws, seed, reference):
@@ -84,12 +91,13 @@ def instructor_view(assessed: dict, *, draws=liability.model.DRAWS, seed=liabili
     """`assessed` is the output of edu.scorer.areas.assess for one recording."""
     areas = {a["id"]: a for a in assessed["areas"]}
     index = assessed["index"]
-    broken = next((m.get("broken") or [] for m in areas.get("safety", {}).get("measures", [])
-                   if m["id"] == "rules_followed"), [])
+    rule_measure = next((m for m in areas.get("safety", {}).get("measures", []) if m["id"] == "rules_followed"), {})
+    broken = rule_measure.get("broken") or []
+    met = assessed.get("benchmark_met")  # None when a timed step or the rules could not be judged
 
     summary = [_row(assessed["label"], "no index" if index is None else f"{index:g} of 100", assessed["notice"]),
-               _row("Benchmark on this attempt", "met" if assessed.get("benchmark_met") else "not met",
-                    assessed.get("benchmark_met_basis"), "ok" if assessed.get("benchmark_met") else "bad"),
+               _row("Benchmark on this attempt", "not judged" if met is None else "met" if met else "not met",
+                    assessed.get("benchmark_met_basis"), None if met is None else "ok" if met else "bad"),
                _row("Help used", _num(assessed.get("assists")))]
     for area in assessed["areas"]:
         points = area["points"]
@@ -110,7 +118,7 @@ def instructor_view(assessed: dict, *, draws=liability.model.DRAWS, seed=liabili
                 value += f" (reference {_num(m['reference'], m.get('unit') or '')})"
             measures.append(_row(m["label"], value, m.get("not_scored") or m.get("reference_kind")))
 
-    rules = _rules(assessed["task_id"], broken, rubrics_dir)
+    rules = _rules(assessed["task_id"], broken, rule_measure.get("points") is not None, rubrics_dir)
     sections = [{"title": "Simulated performance index", "rows": summary}]
     if rules:
         sections.append({"title": "Rubric: sourced safety rules", "rows": rules})
@@ -121,9 +129,11 @@ def instructor_view(assessed: dict, *, draws=liability.model.DRAWS, seed=liabili
     if index is None:
         dex = "I watched this run. It has no index, so I have no summary."
     else:
-        dex = (f"I watched this run. Simulated performance index {index:g} of 100. "
-               f"Safety rules broken: {len(broken)} of {len(rules)}." if rules else
-               f"I watched this run. Simulated performance index {index:g} of 100.")
+        dex = f"I watched this run. Simulated performance index {index:g} of 100."
+        if rules and rule_measure.get("points") is None and not broken:
+            dex += " The safety rules were not tested."
+        elif rules:
+            dex += f" Safety rules broken: {len(broken)} of {len(rules)}."
     return {"schema_version": SCHEMA_VERSION, "view": "instructor", "session_id": assessed["session_id"],
             "task_id": assessed["task_id"], "mode": assessed["mode"], "notice": NOTICE, "dex": dex,
             "sections": sections}
