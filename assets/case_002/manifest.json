@@ -53,5 +53,13 @@
       "tissue": "vessel",
       "origin": "auto"
     }
+  ],
+  "surfaces": [
+    {
+      "id": "body",
+      "mesh": "body.glb",
+      "origin": "auto",
+      "back_z_m": 0.1895
+    }
   ]
 }
