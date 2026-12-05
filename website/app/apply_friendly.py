@@ -1,10 +1,13 @@
 """Apply the friendly layer to William's two exported prototypes.
    python3 apply_friendly.py original/student.html student.html
-   Appends friendly.css after the design-package styles and, for the student app, puts the next task first on Home."""
+   Swaps the font import, appends friendly.css after the design-package styles and, for the student app, puts the next task first on Home."""
 import sys
 src, out = sys.argv[1], sys.argv[2]
 s = open(src).read()
 css = open('friendly.css').read()
+inter = '@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap");'
+assert inter in s
+s = s.replace(inter, '@import url("https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Source+Serif+4:opsz,wght@8..60,600&display=swap");')
 i = s.index('</style>')
 s = s[:i] + '\n' + css + s[i:]
 top = '        h("div", { className: "sp-top" }, h(Todo), h(Calendar)),\n'
