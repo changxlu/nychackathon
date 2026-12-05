@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "session_id": "s_peg_unretrievable_drop_synthetic",
+  "task_id": "fls_peg_transfer",
+  "metrics": {
+    "time_s": 50.61,
+    "drops": 1,
+    "path_m": 4.964,
+    "critical_contacts": 0
+  },
+  "mode": "practice",
+  "assists": 1,
+  "quiz": {
+    "asked": 1,
+    "correct": null
+  },
+  "pass": false,
+  "entrustment_level": 1,
+  "flags": [
+    "over_max:drops",
+    "hints_uncounted_no_overlay_log",
+    "quiz_unscored_no_overlay_log"
+  ],
+  "feedback": [
+    "Time: 50.61 s, 2.61 s over the 48 s target.",
+    "Drops: 1, 1 over the limit of 0.",
+    "Path length: 4.964 m (no published target, so no pass line).",
+    "Critical contacts: 0 (no published target, so no pass line).",
+    "Assists used: 1.",
+    "Simulated entrustment level 1, from the pass rate over 1 attempt in practice mode. Not an official assessment."
+  ]
+}
