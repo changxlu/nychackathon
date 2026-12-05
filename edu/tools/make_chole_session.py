@@ -63,7 +63,7 @@ def _points(value):
     if isinstance(value, list) and len(value) == 3 and all(isinstance(v, (int, float)) for v in value):
         return [tuple(value)]
     if isinstance(value, dict):
-        value = [v for k, v in value.items() if k not in ("pull_dir", "view_dirs", "normal")]
+        value = [v for k, v in value.items() if k not in ("pull_dir", "view_dirs", "normal", "tangent", "approach")]
     return [p for item in value for p in _points(item)] if isinstance(value, list) else []
 
 
@@ -83,7 +83,7 @@ def make(session_id, mode, scale, problem):
     total = round(ends[-1] + 3.0, 2)
 
     # Keyframes per tool: (t, position). An idle tool waits in front of the triangle.
-    keys = {}
+    keys, acts = {}, []
     for n, tool in enumerate(TOOLS):
         park = tuple(c + 0.05 * f + 0.012 * (n - 1.5) * (i == 0) for i, (c, f) in enumerate(zip(centre, front)))
         keys[tool] = [(0.0, park)]
@@ -94,6 +94,9 @@ def make(session_id, mode, scale, problem):
         track = keys[spec["tool"]]
         for i, point in enumerate(way):
             track.append((begin + (end - begin) * (i + 1) / (len(way) + 1), point))
+            if "structure" in spec:  # a clip or a cut happens where and when the tool reaches A's point
+                acts.append((round(track[-1][0], 2), ("clip_placed:" if "clips" in spec else "cut:") + spec["structure"],
+                             spec["tool"]))
         if spec["tool"] != "grasper_L":  # the grasper keeps holding the gallbladder; the others withdraw
             track.append((end, track[0][1]))
         begin = end
@@ -107,12 +110,8 @@ def make(session_id, mode, scale, problem):
 
     events = [{"t": 0.0, "event": "task_start"}]
     events += [{"t": end, "event": f"step_complete:{step}"} for step, end in zip(STEPS, ends)]
-    cvs, clip_d, clip_a, cut_d, cut_a = ends[3], ends[4], ends[5], ends[6], ends[7]
-    for when, name in ((clip_d - 6, "clip_placed:cystic_duct"), (clip_d - 1, "clip_placed:cystic_duct"),
-                       (clip_a - 5, "clip_placed:cystic_artery"), (clip_a - 1, "clip_placed:cystic_artery"),
-                       (cut_d - 1, "cut:cystic_duct"), (cut_a - 1, "cut:cystic_artery")):
-        events.append({"t": round(when, 2), "event": name,
-                       "tool": "clip_applier" if name.startswith("clip") else "scissors"})
+    cvs = ends[3]
+    events += [{"t": when, "event": name, "tool": tool} for when, name, tool in acts]
     if problem == "stalls":
         # The bail-out card appears after 240 s with no step completed; the learner calls for help.
         events.append({"t": round(ends[0] + 247, 2), "event": "overlay_answer", "id": "d_bailout", "choice": 2})
@@ -152,7 +151,12 @@ def make(session_id, mode, scale, problem):
 def overlay_log(lines, level, started_at):
     """Run the real attending over the recording and return its log, with the saved start time."""
     attending = attending_for(lines[0], level=level, started_at=started_at)
+    # Before each cut the made-up learner says what they are about to do. Kept only if the transcript is on.
+    cuts = [(line["t"] - 2.0, line["event"].split(":")[1].replace("_", " ")) for line in lines
+            if str(line.get("event", "")).startswith("cut:")]
     for line in lines:
+        while cuts and line.get("t", 0.0) >= cuts[0][0]:
+            attending.heard(f"I'm going to divide the {cuts.pop(0)[1]} between the clips.")
         attending.feed(line)
     return attending.log_text()
 

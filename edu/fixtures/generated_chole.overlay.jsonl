@@ -3,3 +3,5 @@
 {"cmd":"overlay_show","id":"q_cvs_plate","kind":"quiz","text":"How much gallbladder comes off the liver bed?","options":["The lower third","The upper third","All of it"],"anchor":"gallbladder","highlight":["gallbladder","liver"],"ttl_s":18,"t":138.7,"answer":0}
 {"cmd":"overlay_show","id":"q_cvs_two_structures","kind":"quiz","text":"How many structures should enter the gallbladder?","options":["Two","One","Three"],"anchor":"cystic_duct","highlight":["cystic_duct","cystic_artery"],"ttl_s":18,"t":209.0,"answer":0}
 {"cmd":"overlay_show","id":"d_pause","kind":"quiz","text":"Pause. Are all three criteria met?","options":["Yes, all three","Not yet"],"anchor":"gallbladder","highlight":["cystic_duct","cystic_artery"],"ttl_s":20,"t":239.4,"answer":0,"role":"pause","accept":[0],"source":["sages_scp"]}
+{"t":294.367,"said":{"card":null,"choice":null,"tags":["names_structure","states_plan"],"text":"I'm going to divide the cystic duct between the clips."}}
+{"t":317.167,"said":{"card":null,"choice":null,"tags":["names_structure","states_plan"],"text":"I'm going to divide the cystic artery between the clips."}}

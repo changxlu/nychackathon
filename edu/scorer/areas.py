@@ -25,6 +25,7 @@ from pathlib import Path
 from .score import REPO, ScoringError, _read_json, _read_text, read_header, score_file
 from .smoothness import motion
 from edu.attending.tags import TAGS
+from edu.scorer.actions import actions
 
 SCHEMA_VERSION = 1
 AREAS = (("technical", "Technical skill"), ("safety", "Errors and safety"),
@@ -223,8 +224,10 @@ def assess(session_path, *, overlay_log_path=None, contracts_dir=None, assets_di
         learning.append(_measure("history", "Attempt history", None,
                                  why="Not computed for a single recording; see edu/reports/history.py."))
 
-    return _total(header, score, bench, src, log, met, dict(technical=technical, safety=safety, decisions=decisions,
-                                                            communication=communication, learning=learning))
+    out = _total(header, score, bench, src, log, met, dict(technical=technical, safety=safety, decisions=decisions,
+                                                           communication=communication, learning=learning))
+    out["clips_and_cuts"] = actions(dict(header, task_id=score["task_id"]), events, samples, log, assets_dir=assets_dir)
+    return out
 
 
 def _with_history(base, history):
