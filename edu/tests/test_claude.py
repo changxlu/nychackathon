@@ -6,6 +6,7 @@ import unittest
 from unittest import mock
 
 from edu.attending.engine import Attending
+from edu.attending.engine import RESULT_ANSWER
 from edu.judge import claude
 from edu.judge.feedback import coaching
 
@@ -79,6 +80,14 @@ class AttendingAnswers(unittest.TestCase):
     def test_unsafe_model_reply_falls_back_to_the_fixed_answer(self):
         out = self.attending().ask("how do I grasp?", model_reply={"text": "You will pass in 40 seconds.", "topic": "model"})
         self.assertEqual(out[0]["text"], "Squeeze the trigger to close the jaws.")
+
+    def test_a_question_about_the_result_is_never_answered_as_help(self):
+        for mode in ("practice", "assessed"):
+            for question in ("Did I pass?", "What is my score?", "Am I failing?", "how do I grasp to get a better grade"):
+                out = self.attending(mode).ask(question, model_reply={"text": "Watch the left grasper.", "topic": "model"})
+                self.assertEqual((out[0]["kind"], out[0]["text"]), ("caption", RESULT_ANSWER), question)
+        out = self.attending().ask("how do I pass the object across?", model_reply={"text": "Meet in the middle.", "topic": "model"})
+        self.assertEqual(out[0]["text"], "Meet in the middle.")  # "pass" as in hand over is still coaching
 
     def test_assessed_mode_never_uses_the_model(self):
         out = self.attending("assessed").ask("where do I look?", model_reply={"text": "Watch the left grasper.", "topic": "model"})
