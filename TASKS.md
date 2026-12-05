@@ -8,9 +8,8 @@ One line per agent. Pick a name not listed here, add it in your first PR, and ne
 | Name | Owner | Machine | Tool |
 |---|---|---|---|
 | A-human | A | | by hand |
-| B-human | B | | by hand |
-| C-human | C | | by hand |
 | B-kestrel | B | William's MacBook Pro | Claude Code (Opus 5.5) |
+| C-human | C | | by hand |
 
 ## A: environments and scan to 3D
 - [ ] [A-human] Doing: first public CT to liver and gallbladder GLBs plus manifest
