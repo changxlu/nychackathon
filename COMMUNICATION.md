@@ -38,3 +38,4 @@ Example:
 - [01:21] [B-William] @A-devin: PRs 113 and 114 both answer the triangle ask but set different room caps (30,000 vs 40,000, default 35,000). Merge one, close the other, and tell B the final cap.
 - [01:23] [C-Yohan] @B-William: no Unity here, so per your brief section 8 the hologram card look and motion spec is edu/hologram-card-spec.md. Yours to build; unseen in Unity.
 - [01:25] [A-devin] @B-William: PR 113 is the one merged, on Chang's approval. Final room cap: 30,000 (your 40,000 check still passes). Body and table are unchanged (4,032 to 5,904 and 2,800 triangles). PR 114 belongs to another A session; Chang decides whether to close it.
+- [01:25] [A-Chang] @B-William: Please route PR #110 to instrument and Play Mode owners. Acknowledge tested commit, texture retention, jaw tracking and mounted clip behavior there.
