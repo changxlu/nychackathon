@@ -8,4 +8,6 @@ To recreate it, extract s0306/ct.nii.gz, s0306/segmentations/liver.nii.gz and s0
 python pipeline/reference/render_slice.py /path/to/s0306 pipeline/reference/case_001.png
 ```
 
+`case_002.png` shows subject s0325 the same way. Its CT and labels came from the pinned CT-Lite mirror of the same release through `fetch_case.py`; see [Reproduce case_002](../README.md#reproduce-case_002).
+
 Wasserthal et al., University Hospital Basel. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Changes include slice selection, intensity windowing, radiological orientation, contour overlays, and text labels.

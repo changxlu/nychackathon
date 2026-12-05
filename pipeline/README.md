@@ -1,6 +1,6 @@
-# Curated gallbladder case
+# Curated gallbladder cases
 
-From the repository root, run `git lfs pull --include="assets/case_001/*.glb"`. Load [the manifest](../assets/case_001/manifest.json) and resolve each mesh path relative to it. The two meshes are in meters with shared coordinates. Display **Not for clinical use** in any scan-derived view.
+From the repository root, run `git lfs pull --include="assets/case_*/*.glb"`. Load a case manifest such as [case_001](../assets/case_001/manifest.json) or [case_002](../assets/case_002/manifest.json) and resolve each mesh path relative to it. The two meshes are in meters with shared coordinates. Display **Not for clinical use** in any scan-derived view.
 
 ## Build from a local segmentation
 
@@ -28,6 +28,30 @@ Path("s0306.nii.gz").write_bytes(mask)
 ```
 
 The bundled meshes are the original team exports. Rebuilding from this case mask with the pinned libraries produced the same triangle counts and surface centroids within 0.001 mm of the originals. Mesh serialization and simplification can vary across environments.
+
+## Reproduce case_002
+
+case_002 is subject s0325 (65-year-old female, CT abdomen-pelvis, 1.5 mm isotropic voxels) from the same dataset release, read from the CT-Lite mirror pinned at revision `6f14b84ecf8ad7592fd7ad06c57c26d34ee61067`. `fetch_case.py` range-reads only that subject's CT (35,080,392 bytes, SHA-256 `95e04c341bcb7f4b860dee547635bd79e7e5c5c09072c8e1437d663c21cf20cf`) and multilabel mask (1,035,279 bytes, SHA-256 `4d68586ccc4f07ad6307dc400d90400798d2a38aebb40ec1a8704a52e021fb7a`). Keep the working folder outside the repository.
+
+```sh
+python -m pip install -r pipeline/requirements.txt remotezip==0.12.6 "pillow>=10.1"
+python pipeline/fetch_case.py s0325 /tmp/tsg
+python pipeline/build_case.py /tmp/tsg/s0325/mask.nii.gz assets/case_002 \
+    --source "TotalSegmentator CT s0325, Wasserthal et al., https://doi.org/10.5281/zenodo.10047292"
+python pipeline/reference/render_slice.py /tmp/tsg/s0325 pipeline/reference/case_002.png --case-id case_002
+```
+
+The builder refuses to overwrite, so delete `assets/case_002` before rebuilding. Checks made on this bundle with CPython 3.12.16 and the pinned packages:
+
+| Check | Liver | Gallbladder |
+|---|---|---|
+| Triangles (scene total 36,000) | 30,000 | 6,000 |
+| Mesh extent R × S × A, mm | 182.7 × 175.6 × 152.0 | 35.2 × 54.2 × 39.9 |
+| Label extent R × S × A, mm | 186.0 × 177.0 × 153.0 | 36.0 × 55.5 × 40.5 |
+| Mesh volume / label volume, ml | 1253 / 1257 | 36.2 / 37.1 |
+| Mean CT value under the label, HU | 98 | 11 |
+
+The liver label centroid lies 64 mm to the patient's right of the CT body centroid, 72 mm right of the aorta and 104 mm right of the stomach, and the reference slice shows the liver on the side marked R. Both meshes are watertight. The gallbladder label has two connected components and the builder keeps the larger one. The mask's NIfTI header leaves spatial units unspecified; the 1.5 mm spacing and the dimensions above confirm millimeters.
 
 ## Geometry and attribution
 
