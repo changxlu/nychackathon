@@ -12,7 +12,7 @@ const picker = document.querySelector('#case-select');
 const layers = document.querySelector('#layers');
 const reset = document.querySelector('#reset');
 const sourceSlice = document.querySelector('#source-slice');
-const colors = { liver: 0xbb655e, gallbladder: 0x9bbf68 };
+const colors = { liver: 0xbb655e, gallbladder: 0x9bbf68, cystic_duct: 0xe0c341, cystic_artery: 0xd92c2c };
 
 function addLayer(entry, object, material) {
   const name = entry.id.replaceAll('_', ' ');
@@ -46,8 +46,6 @@ function addLayer(entry, object, material) {
   layers.append(row);
 }
 
-const renderer = new THREE.WebGLRenderer({ antialias: true });
-renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
 const scene = new THREE.Scene();
 scene.background = new THREE.Color(0x10232b);
 scene.add(new THREE.HemisphereLight(0xffffff, 0xb4b8bc, 2));
@@ -55,8 +53,9 @@ const key = new THREE.DirectionalLight(0xffffff, 2.1);
 key.position.set(1, 1, -2);
 scene.add(key);
 const camera = new THREE.PerspectiveCamera(35, 1, 0.001, 10);
-const controls = new OrbitControls(camera, renderer.domElement);
 const loader = new GLTFLoader();
+let renderer = null;
+let controls = null;
 let group = null;
 let request = 0;
 
@@ -75,14 +74,24 @@ function clearCase() {
   reset.disabled = true;
 }
 
+// The 2D reference does not depend on WebGL, so it is filled in before any 3D work.
+function showSource(manifest) {
+  const slice = slices['../reference/' + manifest.case_id + '.png'];
+  if (!slice) throw new Error('Missing source slice for ' + manifest.case_id);
+  document.querySelector('#case').textContent = manifest.case_id + ' · ' + manifest.modality;
+  document.querySelector('#source').textContent = manifest.source;
+  sourceSlice.querySelector('img').src = slice;
+  sourceSlice.href = slice;
+}
+
 async function showCase(manifest) {
   const current = ++request;
   clearCase();
   status.hidden = false;
   status.textContent = 'Loading case…';
   if (manifest.schema_version !== 1) throw new Error('Unsupported case manifest version.');
-  const slice = slices['../reference/' + manifest.case_id + '.png'];
-  if (!slice) throw new Error('Missing source slice for ' + manifest.case_id);
+  showSource(manifest);
+  if (!renderer) throw new Error('WebGL is unavailable in this browser.');
   const loaded = [];
   for (const entry of manifest.structures) {
     const asset = meshes['../../assets/' + manifest.case_id + '/' + entry.mesh];
@@ -90,10 +99,6 @@ async function showCase(manifest) {
     loaded.push([entry, (await loader.loadAsync(asset)).scene]);
   }
   if (current !== request) return;
-  document.querySelector('#case').textContent = manifest.case_id + ' · ' + manifest.modality;
-  document.querySelector('#source').textContent = manifest.source;
-  sourceSlice.querySelector('img').src = slice;
-  sourceSlice.href = slice;
   group = new THREE.Group();
   group.name = manifest.case_id;
   for (const [entry, object] of loaded) {
@@ -130,6 +135,16 @@ function report(error) {
 }
 
 function start() {
+  if (!cases.length) throw new Error('No case manifests found.');
+  for (const manifest of cases) picker.add(new Option(manifest.case_id, manifest.case_id));
+  picker.addEventListener('change', () => {
+    showCase(cases.find(manifest => manifest.case_id === picker.value)).catch(report);
+  });
+  picker.disabled = false;
+  showSource(cases[0]);
+  renderer = new THREE.WebGLRenderer({ antialias: true });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  controls = new OrbitControls(camera, renderer.domElement);
   viewport.append(renderer.domElement);
   reset.addEventListener('click', () => controls.reset());
   new ResizeObserver(() => {
@@ -139,12 +154,6 @@ function start() {
     camera.updateProjectionMatrix();
   }).observe(viewport);
   renderer.setAnimationLoop(() => renderer.render(scene, camera));
-  for (const manifest of cases) picker.add(new Option(manifest.case_id, manifest.case_id));
-  picker.addEventListener('change', () => {
-    showCase(cases.find(manifest => manifest.case_id === picker.value)).catch(report);
-  });
-  picker.disabled = false;
-  if (!cases.length) throw new Error('No case manifests found.');
   return showCase(cases[0]);
 }
 

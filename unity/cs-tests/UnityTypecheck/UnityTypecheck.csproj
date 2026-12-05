@@ -1,0 +1,41 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    Type-check only: compiles every script under unity/Assets/Scripts the way Unity builds Assembly-CSharp
+    (C# 9, .NET Standard 2.1 API profile), against the installed editor's own engine assemblies.
+    Do not build this directly: run ../typecheck.sh, which writes obj/UnityRefs.props (engine DLL list,
+    scripting defines, UnityEngine.UI location) from the editor at $UNITY_APP and then builds this project.
+  -->
+  <Import Project="obj/UnityRefs.props" Condition="Exists('obj/UnityRefs.props')" />
+
+  <PropertyGroup>
+    <TargetFramework>netstandard2.1</TargetFramework>
+    <LangVersion>9.0</LangVersion>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <AllowUnsafeBlocks>false</AllowUnsafeBlocks>
+    <AssemblyName>Assembly-CSharp</AssemblyName>
+    <RootNamespace></RootNamespace>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <GenerateTargetFrameworkAttribute>false</GenerateTargetFrameworkAttribute>
+    <DisableImplicitFrameworkDefines>true</DisableImplicitFrameworkDefines>
+    <DefineConstants>$(UnityDefines)</DefineConstants>
+    <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
+    <!-- Unity itself silences these two (fields set by the Inspector look unassigned to the compiler). -->
+    <NoWarn>$(NoWarn);CS0169;CS0649</NoWarn>
+    <DebugType>none</DebugType>
+    <ProduceReferenceAssembly>false</ProduceReferenceAssembly>
+    <ScriptsDir Condition="'$(ScriptsDir)' == ''">$(MSBuildThisFileDirectory)../../Assets/Scripts</ScriptsDir>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Editor folders belong to Assembly-CSharp-Editor in Unity, not to this assembly. -->
+    <Compile Include="$(ScriptsDir)/**/*.cs" Exclude="$(ScriptsDir)/**/Editor/**/*.cs" LinkBase="Scripts" />
+    <Reference Include="@(UnityRef)" Private="false" />
+    <Reference Include="$(UnityUiDll)" Private="false" Condition="'$(UnityUiDll)' != ''" />
+  </ItemGroup>
+
+  <Target Name="RequireUnityRefs" BeforeTargets="CoreCompile" Condition="'@(UnityRef)' == ''">
+    <Error Text="No Unity engine references. Run unity/cs-tests/typecheck.sh instead of building this project directly." />
+  </Target>
+</Project>

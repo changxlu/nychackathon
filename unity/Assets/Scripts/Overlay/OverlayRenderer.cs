@@ -1,0 +1,1204 @@
+using System;
+using System.Collections.Concurrent;
+using System.Collections.Generic;
+using System.Reflection;
+using UnityEngine;
+using UnityEngine.EventSystems;
+using UnityEngine.UI;
+
+namespace SurgSim.Overlay
+{
+    /// <summary>
+    /// Generic overlay renderer for Contract 4 (AGENTS.md section 3). Draws what C sends and reports
+    /// answers and push-to-talk. Contains no quiz content, no grading and no LLM or speech code.
+    ///
+    /// Wiring: feed each raw JSON command line from the WebSocket to HandleCommand (any thread),
+    /// set ResolveStructure to map a structure ID to its Transform, subscribe to Answered and
+    /// TalkChanged and turn them into overlay_answer / talk_start / talk_end telemetry events.
+    /// Optional: set ToolTipPositions; if it is left null the instrument tips are found through
+    /// SurgSim.ITelemetryTool.Position (see autoFindToolTips).
+    ///
+    /// All UI is built from code under a child Canvas. Coordinates are canvas-local with the origin
+    /// at the canvas centre, so the same layout code serves Screen Space Overlay and the
+    /// camera-attached World Space mode; switch with <see cref="mode"/>.
+    ///
+    /// Mouse: quiz, hint and label cards, their buttons and the mic button are raycast targets, so
+    /// EventSystem.current.IsPointerOverGameObject() is true over them. Captions, the notice, the
+    /// listening pill, leader lines and markers are not, and nothing full-screen ever is.
+    /// </summary>
+    public class OverlayRenderer : MonoBehaviour
+    {
+        // ---- Public surface used by Runtime (found by reflection in Bootstrap; do not rename) ----
+
+        /// <summary>One Contract 4 command as a JSON object. Any thread. Never throws (AGENTS.md 4.18).</summary>
+        public void HandleCommand(string json)
+        {
+            try
+            {
+                if (json == null) { WarnOnce("null", "Ignored a null command."); return; }
+                if (disabled) { WarnOnce("disabled", "Ignored a command while the overlay is disabled."); return; }
+                if (inbox.Count >= MaxInbox)
+                {
+                    string dropped;
+                    inbox.TryDequeue(out dropped); // a flooding sender loses its oldest commands
+                }
+                inbox.Enqueue(json); // drained on the main thread in Update
+            }
+            catch (Exception) { }
+        }
+
+        /// <summary>(overlay id, zero-based choice). Raised once per quiz card.</summary>
+        public event Action<string, int> Answered;
+
+        /// <summary>true when push-to-talk goes down (key or on-screen button), false when it is released.</summary>
+        public event Action<bool> TalkChanged;
+
+        /// <summary>Structure ID to Transform, or null if unknown.</summary>
+        public Func<string, Transform> ResolveStructure;
+
+        // ---- Additional public members ----
+
+        /// <summary>World-space instrument tips that cards must not cover. Null: see autoFindToolTips.</summary>
+        public Func<IEnumerable<Vector3>> ToolTipPositions;
+
+        /// <summary>True while an unanswered quiz card is on screen. Number keys 1..9 are read only then.</summary>
+        public bool QuizActive { get { return ActiveQuiz() != null; } }
+
+        /// <summary>True while a card with "pause":true holds Time.timeScale at 0.</summary>
+        public bool IsPausing { get { return pauseCount > 0; } }
+
+        /// <summary>Removes every card, restores highlights and releases any pause. Main thread.</summary>
+        public void ClearAll()
+        {
+            for (int i = cards.Count - 1; i >= 0; i--) RemoveAt(i);
+        }
+
+        // ---- Settings ----
+        public enum CanvasMode { ScreenSpaceOverlay, CameraAttachedWorldSpace }
+
+        [Tooltip("Desktop: ScreenSpaceOverlay. VR: CameraAttachedWorldSpace. Call ApplyCanvasMode() after changing at runtime.")]
+        public CanvasMode mode = CanvasMode.ScreenSpaceOverlay;
+        [Tooltip("Camera for anchoring and for VR mode. Null means Camera.main.")]
+        public Camera targetCamera;
+        [Tooltip("VR mode: distance of the panel in front of the camera, meters.")]
+        public float worldDistance = 1.5f;
+        [Tooltip("VR mode: width of the panel, meters.")]
+        public float worldWidth = 1.6f;
+        [Tooltip("Fraction of the view, centred, that cards must not cover (x = width, y = height).")]
+        public Vector2 keepOutFraction = new Vector2(0.4f, 0.4f);
+        [Tooltip("Half-size, in canvas units, of the square around each instrument tip that cards must not cover.")]
+        public float tipClearance = 70f;
+        [Tooltip("When ToolTipPositions is null, use the Position of every component that implements SurgSim.ITelemetryTool.")]
+        public bool autoFindToolTips = true;
+        [Tooltip("Screen pixels at the bottom reserved for a host HUD bar, if any. Screen space mode only.")]
+        public float bottomInsetPixels = 0f;
+        [Tooltip("Seconds an answered quiz card stays, showing the chosen option, before it removes itself. 0: remove at once. Negative: stay until overlay_clear or ttl_s.")]
+        public float answeredHoldSeconds = 1f;
+        public KeyCode talkKey = KeyCode.T;
+
+        // ---- Look (our own palette; see unity/docs/ui-reference.md) ----
+        static readonly Color PanelColor = new Color(0.07f, 0.09f, 0.12f, 0.72f);
+        static readonly Color TextColor = new Color(0.95f, 0.96f, 0.97f, 1f);
+        static readonly Color ButtonColor = new Color(1f, 1f, 1f, 0.12f);
+        static readonly Color LeaderColor = new Color(1f, 1f, 1f, 0.55f);
+        static readonly Color QuizAccent = new Color(0.36f, 0.62f, 0.98f, 0.95f);
+        static readonly Color HintAccent = new Color(0.98f, 0.74f, 0.25f, 0.95f);
+        static readonly Color LabelAccent = new Color(0.45f, 0.85f, 0.65f, 0.95f);
+        static readonly Color ListenColor = new Color(0.90f, 0.25f, 0.25f, 0.85f);
+
+        const float RefW = 1920f, RefH = 1080f;
+        const float Margin = 16f;
+        const int UiLayer = 5;
+
+        const float ChromeY = 12f;                  // notice and mic button sit this far above the bottom inset
+        const float NoticeW = 236f, NoticeH = 34f;
+        const float MicW = 170f, MicH = 52f;
+        const float PillW = 420f, PillH = 48f;
+        const float CaptionBase = 16f;              // lowest caption sits this far above the bottom inset
+        const int CaptionFont = 36, CaptionMinFont = 22;
+        const float AnchorGap = 60f;                // card edge to anchored structure
+        const float LeaderStop = 26f;               // leader line ends this far short of the structure
+
+        const int MaxInbox = 512;
+        const int MaxTextChars = 1200;
+        const int MaxOptionChars = 200;
+        const int MaxTips = 16;
+        const int MaxWarnKeys = 48;
+        const string ToolInterfaceName = "SurgSim.ITelemetryTool";
+
+        class Card
+        {
+            public string id, kind;
+            public RectTransform rt;
+            public float expiry; // unscaled time; <= 0 means no expiry
+            public bool pause;   // this card currently holds a pause
+            public string anchorId;
+            public Transform anchor;
+            public Renderer[] anchorRenderers;
+            public float nextResolve;
+            public RectTransform leader, dot;
+            public int optionCount;
+            public bool answered;
+            public readonly List<Button> buttons = new List<Button>();
+            public CanvasGroup group; // captions: faded while an instrument tip is under them
+        }
+
+        readonly ConcurrentQueue<string> inbox = new ConcurrentQueue<string>();
+        readonly List<Card> cards = new List<Card>();
+        readonly OverlayHighlighter highlighter = new OverlayHighlighter();
+
+        // Rebuilt every LateUpdate, canvas units. The first hardBlockers entries are the keep-out
+        // centre and the instrument tips; the rest are this overlay's own furniture and placed cards.
+        readonly List<Rect> blockers = new List<Rect>(32);
+        readonly List<Vector2> tips = new List<Vector2>(MaxTips);
+        int hardBlockers;
+
+        readonly HashSet<string> warned = new HashSet<string>();
+        bool warnOverflow;
+        volatile bool disabled;
+
+        // Fallback tip source: SurgSim.ITelemetryTool.Position, bound by name so this folder
+        // does not compile against Runtime.
+        readonly List<Func<Vector3>> toolGetters = new List<Func<Vector3>>();
+        readonly List<MonoBehaviour> toolOwners = new List<MonoBehaviour>();
+        Type toolInterface;
+        MethodInfo toolPositionGetter;
+        bool toolTypeSearched;
+        float nextToolScan;
+
+        Canvas canvas;
+        RectTransform canvasRt;
+        CanvasScaler scaler;
+        Font font;
+        RectTransform noticeRt, micRt;
+        Image micImage;
+        GameObject listenPill;
+        Image listenImage;
+        float chromeInset = -1f;
+
+        int pauseCount;
+        float savedTimeScale = 1f;
+        bool keyHeld, buttonHeld, talking;
+
+        // ------------------------------------------------------------------ lifecycle
+
+        void Awake()
+        {
+            try
+            {
+#if UNITY_2022_2_OR_NEWER
+                font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+#else
+                font = Resources.GetBuiltinResource<Font>("Arial.ttf");
+#endif
+            }
+            catch (Exception) { font = null; }
+            if (font == null)
+            {
+                try { font = Font.CreateDynamicFontFromOSFont("Arial", 16); }
+                catch (Exception) { font = null; }
+            }
+            BuildCanvas();
+            BuildChrome();
+            ApplyCanvasMode();
+        }
+
+        void Start()
+        {
+            // Checked in Start so an EventSystem already in the scene has had its OnEnable.
+            if (EventSystem.current == null)
+            {
+                var es = new GameObject("EventSystem");
+                es.AddComponent<EventSystem>();
+#if ENABLE_LEGACY_INPUT_MANAGER
+                es.AddComponent<StandaloneInputModule>();
+#else
+                Debug.LogWarning("[Overlay] Legacy Input Manager is disabled; overlay buttons and keys need Active Input Handling = Both or Old.");
+#endif
+            }
+        }
+
+        void OnEnable()
+        {
+            disabled = false;
+            SyncTalkVisuals();
+        }
+
+        void Update()
+        {
+            string json;
+            int budget = 256;
+            while (budget-- > 0 && inbox.TryDequeue(out json)) Process(json);
+
+            float now = Time.unscaledTime;
+            for (int i = cards.Count - 1; i >= 0; i--)
+                if (cards[i].expiry > 0f && now >= cards[i].expiry) RemoveAt(i);
+
+            ReadKeys();
+
+            try { highlighter.Tick(); }
+            catch (Exception e) { WarnOnce("tick", "Highlight update failed: " + e.Message); }
+
+            if (listenPill != null && listenPill.activeSelf && listenImage != null)
+            {
+                var c = ListenColor;
+                c.a = 0.55f + 0.35f * Mathf.PingPong(now * 2f, 1f);
+                listenImage.color = c;
+            }
+        }
+
+        void LateUpdate()
+        {
+            try { LayoutCards(); }
+            catch (Exception e) { WarnOnce("layout", "Card layout failed: " + e); }
+        }
+
+        void OnDisable()
+        {
+            // Nothing updates while disabled, so nothing may stay paused, highlighted or "talking".
+            disabled = true;
+            string dropped;
+            while (inbox.TryDequeue(out dropped)) { }
+            ClearAll();
+            highlighter.Clear();
+            if (pauseCount > 0)
+            {
+                pauseCount = 0;
+                Time.timeScale = savedTimeScale;
+            }
+            keyHeld = false;
+            buttonHeld = false;
+            UpdateTalk();
+        }
+
+        void OnDestroy()
+        {
+            highlighter.Dispose();
+        }
+
+        void OnApplicationFocus(bool hasFocus)
+        {
+            if (!hasFocus) buttonHeld = false; // the pointer-up may never arrive
+        }
+
+        // ------------------------------------------------------------------ commands
+
+        void Process(string json)
+        {
+            if (string.IsNullOrWhiteSpace(json))
+            {
+                WarnOnce("empty", "Ignored an empty command.");
+                return;
+            }
+            OverlayCommand c;
+            try
+            {
+                c = JsonUtility.FromJson<OverlayCommand>(json);
+            }
+            catch (Exception e)
+            {
+                WarnOnce("json:" + Clip(json, 60), "Ignored malformed JSON (" + e.Message + "): " + Clip(json, 120));
+                return;
+            }
+            if (c == null || string.IsNullOrEmpty(c.cmd))
+            {
+                WarnOnce("nocmd", "Ignored a message without cmd: " + Clip(json, 120));
+                return;
+            }
+            try
+            {
+                switch (c.cmd)
+                {
+                    case "overlay_show": Show(c); break;
+                    case "overlay_clear":
+                        // Extension beyond Contract 4: a clear without id clears every card.
+                        if (string.IsNullOrEmpty(c.id)) ClearAll(); else Remove(c.id);
+                        break;
+                    default:
+                        WarnOnce("cmd:" + Clip(c.cmd, 40), "Ignored unknown cmd '" + Clip(c.cmd, 40) + "'.");
+                        break;
+                }
+            }
+            catch (Exception e)
+            {
+                // Never let a bad command take down the task.
+                WarnOnce("error:" + e.GetType().Name, "Ignored command after error: " + e);
+            }
+        }
+
+        void Show(OverlayCommand c)
+        {
+            if (string.IsNullOrEmpty(c.id))
+            {
+                WarnOnce("noid", "Ignored overlay_show without id.");
+                return;
+            }
+            if (c.kind != "quiz" && c.kind != "hint" && c.kind != "label" && c.kind != "caption")
+            {
+                string kind = string.IsNullOrEmpty(c.kind) ? "<none>" : Clip(c.kind, 40);
+                WarnOnce("kind:" + kind, "Ignored overlay_show with unknown kind '" + kind + "'.");
+                return;
+            }
+
+            Remove(c.id); // same id replaces the card
+
+            var card = new Card { id = c.id, kind = c.kind };
+            card.expiry = c.ttl_s > 0f ? Time.unscaledTime + c.ttl_s : 0f;
+            if (!string.IsNullOrEmpty(c.anchor) && c.kind != "caption")
+            {
+                card.anchorId = c.anchor;
+                ResolveAnchor(card);
+            }
+
+            try
+            {
+                BuildCard(card, c);
+            }
+            catch (Exception)
+            {
+                DestroyObjects(card); // no half-built card may stay on screen
+                throw;
+            }
+            cards.Add(card);
+
+            if (c.highlight != null)
+                for (int i = 0; i < c.highlight.Length; i++)
+                    highlighter.Add(card.id, Resolve(c.highlight[i])); // unresolved IDs are skipped
+
+            if (c.pause)
+            {
+                card.pause = true;
+                if (pauseCount == 0)
+                {
+                    savedTimeScale = Time.timeScale;
+                    Time.timeScale = 0f;
+                }
+                pauseCount++;
+            }
+
+            // Place it now, not a frame late, so it is never drawn over the centre or a tip.
+            try { LayoutCards(); }
+            catch (Exception e) { WarnOnce("layout", "Card layout failed: " + e); }
+        }
+
+        Transform Resolve(string structureId)
+        {
+            if (string.IsNullOrEmpty(structureId) || ResolveStructure == null) return null;
+            try
+            {
+                Transform t = ResolveStructure(structureId);
+                return t != null ? t : null; // a destroyed object becomes a real null
+            }
+            catch (Exception e)
+            {
+                WarnOnce("resolve", "ResolveStructure threw: " + e.Message);
+                return null;
+            }
+        }
+
+        void ResolveAnchor(Card card)
+        {
+            card.nextResolve = Time.unscaledTime + 1f;
+            card.anchor = Resolve(card.anchorId);
+            card.anchorRenderers = card.anchor != null ? card.anchor.GetComponentsInChildren<Renderer>(false) : null;
+        }
+
+        void Remove(string id)
+        {
+            for (int i = cards.Count - 1; i >= 0; i--)
+                if (cards[i].id == id) RemoveAt(i);
+        }
+
+        void RemoveAt(int index)
+        {
+            var card = cards[index];
+            cards.RemoveAt(index);
+            highlighter.Remove(card.id);
+            ReleasePause(card);
+            DestroyObjects(card);
+        }
+
+        void ReleasePause(Card card)
+        {
+            if (!card.pause) return;
+            card.pause = false;
+            pauseCount--;
+            if (pauseCount <= 0)
+            {
+                pauseCount = 0;
+                Time.timeScale = savedTimeScale;
+            }
+        }
+
+        void DestroyObjects(Card card)
+        {
+            // Destroy is deferred to the end of the frame: hide now so raycasts drop the card at once.
+            // Not while this component is being disabled: Unity refuses SetActive during deactivation.
+            bool hide = !disabled;
+            if (card.rt != null) { if (hide) card.rt.gameObject.SetActive(false); Destroy(card.rt.gameObject); }
+            if (card.leader != null) { if (hide) card.leader.gameObject.SetActive(false); Destroy(card.leader.gameObject); }
+            if (card.dot != null) { if (hide) card.dot.gameObject.SetActive(false); Destroy(card.dot.gameObject); }
+        }
+
+        void Choose(Card card, int choice)
+        {
+            if (card.answered) return; // one answer per quiz card
+            int index = cards.IndexOf(card);
+            if (index < 0) return; // already cleared or expired
+            if (choice < 0 || choice >= card.optionCount) return;
+            card.answered = true;
+            string id = card.id;
+
+            ReleasePause(card); // answering ends this card's pause
+            if (answeredHoldSeconds == 0f)
+            {
+                RemoveAt(index);
+            }
+            else
+            {
+                // Show which option was taken, in a neutral colour: B never knows if it was right.
+                MarkChosen(card, choice);
+                if (answeredHoldSeconds > 0f)
+                {
+                    float until = Time.unscaledTime + answeredHoldSeconds;
+                    if (card.expiry <= 0f || until < card.expiry) card.expiry = until;
+                }
+            }
+
+            var handler = Answered;
+            if (handler == null) return;
+            try { handler(id, choice); }
+            catch (Exception e) { Debug.LogException(e); }
+        }
+
+        static void MarkChosen(Card card, int choice)
+        {
+            for (int i = 0; i < card.buttons.Count; i++)
+            {
+                Button button = card.buttons[i];
+                if (button == null) continue;
+                var colors = button.colors;
+                colors.disabledColor = i == choice ? QuizAccent : new Color(1f, 1f, 1f, 0.05f);
+                button.colors = colors;
+                button.interactable = false;
+            }
+        }
+
+        /// <summary>The most recently shown quiz card that can still be answered, or null.</summary>
+        Card ActiveQuiz()
+        {
+            for (int i = cards.Count - 1; i >= 0; i--)
+                if (cards[i].kind == "quiz" && !cards[i].answered && cards[i].optionCount > 0) return cards[i];
+            return null;
+        }
+
+        // ------------------------------------------------------------------ input
+
+        void ReadKeys()
+        {
+#if ENABLE_LEGACY_INPUT_MANAGER
+            keyHeld = Input.GetKey(talkKey);
+
+            // Number keys answer the most recently shown quiz card, and are not read at all
+            // unless an unanswered quiz card is on screen.
+            Card quiz = ActiveQuiz();
+            if (quiz != null)
+            {
+                int n = Mathf.Min(quiz.optionCount, 9);
+                for (int i = 0; i < n; i++)
+                {
+                    if (Input.GetKeyDown(KeyCode.Alpha1 + i) || Input.GetKeyDown(KeyCode.Keypad1 + i))
+                    {
+                        Choose(quiz, i);
+                        break;
+                    }
+                }
+            }
+#endif
+            UpdateTalk();
+        }
+
+        void UpdateTalk()
+        {
+            bool want = keyHeld || buttonHeld;
+            if (want == talking) return;
+            talking = want;
+            if (!disabled) SyncTalkVisuals();
+            var handler = TalkChanged;
+            if (handler == null) return;
+            try { handler(talking); }
+            catch (Exception e) { Debug.LogException(e); }
+        }
+
+        void SyncTalkVisuals()
+        {
+            if (listenPill != null && listenPill.activeSelf != talking) listenPill.SetActive(talking);
+            if (micImage != null) micImage.color = talking ? ListenColor : PanelColor;
+        }
+
+        // ------------------------------------------------------------------ canvas
+
+        void BuildCanvas()
+        {
+            var go = new GameObject("OverlayCanvas", typeof(RectTransform));
+            go.layer = UiLayer;
+            go.transform.SetParent(transform, false);
+            canvas = go.AddComponent<Canvas>();
+            canvas.sortingOrder = 100;
+            scaler = go.AddComponent<CanvasScaler>();
+            go.AddComponent<GraphicRaycaster>();
+            canvasRt = (RectTransform)go.transform;
+        }
+
+        /// <summary>The single switch between desktop and VR presentation.</summary>
+        public void ApplyCanvasMode()
+        {
+            if (canvas == null) return;
+            var cam = Cam();
+            if (mode == CanvasMode.CameraAttachedWorldSpace && cam != null)
+            {
+                canvas.renderMode = RenderMode.WorldSpace;
+                canvas.worldCamera = cam;
+                scaler.uiScaleMode = CanvasScaler.ScaleMode.ConstantPixelSize;
+                scaler.dynamicPixelsPerUnit = 2f;
+                canvasRt.SetParent(cam.transform, false);
+                canvasRt.sizeDelta = new Vector2(RefW, RefH);
+                canvasRt.localPosition = new Vector3(0f, 0f, worldDistance);
+                canvasRt.localRotation = Quaternion.identity;
+                canvasRt.localScale = Vector3.one * (worldWidth / RefW);
+            }
+            else
+            {
+                if (mode == CanvasMode.CameraAttachedWorldSpace)
+                    Debug.LogWarning("[Overlay] No camera for world space mode; using screen space overlay.");
+                canvasRt.SetParent(transform, false);
+                canvas.renderMode = RenderMode.ScreenSpaceOverlay;
+                scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
+                scaler.referenceResolution = new Vector2(RefW, RefH);
+                scaler.screenMatchMode = CanvasScaler.ScreenMatchMode.MatchWidthOrHeight;
+                scaler.matchWidthOrHeight = 0.5f;
+            }
+            chromeInset = -1f; // re-place the notice and mic button for the new mode
+        }
+
+        Camera Cam()
+        {
+            return targetCamera != null ? targetCamera : Camera.main;
+        }
+
+        void BuildChrome()
+        {
+            // "Not for clinical use", bottom-left, always visible.
+            noticeRt = NewPanel("ClinicalNotice", canvasRt, new Color(0f, 0f, 0f, 0.45f));
+            Corner(noticeRt, new Vector2(0f, 0f), new Vector2(Margin, ChromeY), new Vector2(NoticeW, NoticeH));
+            Stretch(NewText(noticeRt, "Not for clinical use", 20, FontStyle.Bold, new Color(1f, 1f, 1f, 0.85f), TextAnchor.MiddleCenter).rectTransform);
+
+            // Mic button, bottom-right. Hold to talk. B reports the button only; C owns the microphone.
+            micRt = NewPanel("MicButton", canvasRt, PanelColor);
+            Corner(micRt, new Vector2(1f, 0f), new Vector2(-Margin, ChromeY), new Vector2(MicW, MicH));
+            micImage = micRt.GetComponent<Image>();
+            micImage.raycastTarget = true;
+            Stretch(NewText(micRt, "MIC  (hold " + talkKey + ")", 20, FontStyle.Bold, TextColor, TextAnchor.MiddleCenter).rectTransform);
+            var trigger = micRt.gameObject.AddComponent<EventTrigger>();
+            AddTrigger(trigger, EventTriggerType.PointerDown, true);
+            AddTrigger(trigger, EventTriggerType.PointerUp, false);
+            AddTrigger(trigger, EventTriggerType.PointerExit, false);
+
+            // Listening indicator, top-centre, only while talking (key or button).
+            var pillRt = NewPanel("Listening", canvasRt, ListenColor);
+            Corner(pillRt, new Vector2(0.5f, 1f), new Vector2(0f, -Margin), new Vector2(PillW, PillH));
+            listenImage = pillRt.GetComponent<Image>();
+            Stretch(NewText(pillRt, "LISTENING  -  release to send", 22, FontStyle.Bold, Color.white, TextAnchor.MiddleCenter).rectTransform);
+            listenPill = pillRt.gameObject;
+            listenPill.SetActive(false);
+        }
+
+        void AddTrigger(EventTrigger trigger, EventTriggerType type, bool held)
+        {
+            var entry = new EventTrigger.Entry();
+            entry.eventID = type;
+            entry.callback.AddListener(_ => { buttonHeld = held; });
+            trigger.triggers.Add(entry);
+        }
+
+        /// <summary>Canvas units reserved at the bottom for the host HUD (screen space mode only).</summary>
+        float BottomInset()
+        {
+            if (canvas == null || canvas.renderMode != RenderMode.ScreenSpaceOverlay) return 0f;
+            float scale = canvas.scaleFactor;
+            return bottomInsetPixels > 0f && scale > 0.01f ? bottomInsetPixels / scale : 0f;
+        }
+
+        void LayoutChrome(float inset)
+        {
+            if (Mathf.Abs(inset - chromeInset) < 0.5f) return;
+            chromeInset = inset;
+            if (noticeRt != null) noticeRt.anchoredPosition = new Vector2(Margin, inset + ChromeY);
+            if (micRt != null) micRt.anchoredPosition = new Vector2(-Margin, inset + ChromeY);
+        }
+
+        // ------------------------------------------------------------------ card building
+
+        void BuildCard(Card card, OverlayCommand c)
+        {
+            bool caption = c.kind == "caption";
+            float canvasW = canvasRt.rect.width > 1f ? canvasRt.rect.width : RefW;
+            float canvasH = canvasRt.rect.height > 1f ? canvasRt.rect.height : RefH;
+            float width;
+            int fontSize;
+            Color accent;
+            switch (c.kind)
+            {
+                case "caption": width = Mathf.Clamp(canvasW - 520f, 480f, 1100f); fontSize = CaptionFont; accent = Color.clear; break;
+                case "quiz": width = 430f; fontSize = 24; accent = QuizAccent; break;
+                case "hint": width = 380f; fontSize = 22; accent = HintAccent; break;
+                default: width = 280f; fontSize = 20; accent = LabelAccent; break;
+            }
+
+            var rt = NewPanel("Card_" + c.kind + "_" + Clip(c.id, 40), canvasRt, PanelColor);
+            card.rt = rt;
+            rt.anchorMin = rt.anchorMax = new Vector2(0.5f, 0.5f);
+            rt.pivot = new Vector2(0.5f, 0.5f);
+            rt.sizeDelta = new Vector2(width, 60f);
+            if (caption)
+            {
+                // Captions never take the mouse; the group lets the layout fade them over a tip.
+                card.group = rt.gameObject.AddComponent<CanvasGroup>();
+                card.group.interactable = false;
+                card.group.blocksRaycasts = false;
+            }
+            else
+            {
+                // Cards block clicks to the scene: the host checks EventSystem.IsPointerOverGameObject().
+                rt.GetComponent<Image>().raycastTarget = true;
+            }
+
+            var layout = rt.gameObject.AddComponent<VerticalLayoutGroup>();
+            layout.padding = caption ? new RectOffset(24, 24, 12, 12) : new RectOffset(22, 16, 14, 14);
+            layout.spacing = 8f;
+            layout.childAlignment = TextAnchor.UpperLeft;
+            layout.childControlWidth = true;
+            layout.childControlHeight = true;
+            layout.childForceExpandWidth = true;
+            layout.childForceExpandHeight = false;
+            var fitter = rt.gameObject.AddComponent<ContentSizeFitter>();
+            fitter.horizontalFit = ContentSizeFitter.FitMode.Unconstrained;
+            fitter.verticalFit = ContentSizeFitter.FitMode.PreferredSize;
+
+            if (!caption)
+            {
+                var stripe = NewPanel("Accent", rt, accent);
+                stripe.gameObject.AddComponent<LayoutElement>().ignoreLayout = true;
+                stripe.anchorMin = new Vector2(0f, 0f);
+                stripe.anchorMax = new Vector2(0f, 1f);
+                stripe.pivot = new Vector2(0f, 0.5f);
+                stripe.sizeDelta = new Vector2(6f, 0f);
+                stripe.anchoredPosition = Vector2.zero;
+            }
+
+            var body = NewText(rt, Clip(c.text, MaxTextChars), fontSize, caption ? FontStyle.Bold : FontStyle.Normal, TextColor,
+                caption ? TextAnchor.MiddleCenter : TextAnchor.UpperLeft);
+            if (caption)
+            {
+                var outline = body.gameObject.AddComponent<Outline>();
+                outline.effectColor = new Color(0f, 0f, 0f, 0.9f);
+                outline.effectDistance = new Vector2(2f, -2f);
+            }
+
+            if (c.kind == "quiz" && c.options != null)
+            {
+                card.optionCount = c.options.Length;
+                for (int i = 0; i < c.options.Length; i++) BuildOption(card, rt, i, c.options[i]);
+            }
+
+            if (card.anchorId != null)
+            {
+                // Hidden until the layout has an on-screen point for the structure.
+                card.leader = NewPanel("Leader_" + Clip(c.id, 40), canvasRt, LeaderColor);
+                card.leader.anchorMin = card.leader.anchorMax = card.leader.pivot = new Vector2(0.5f, 0.5f);
+                card.leader.SetAsFirstSibling();
+                card.leader.gameObject.SetActive(false);
+                card.dot = NewPanel("Marker_" + Clip(c.id, 40), canvasRt, accent);
+                card.dot.anchorMin = card.dot.anchorMax = card.dot.pivot = new Vector2(0.5f, 0.5f);
+                card.dot.sizeDelta = new Vector2(12f, 12f);
+                card.dot.localRotation = Quaternion.Euler(0f, 0f, 45f);
+                card.dot.SetAsFirstSibling();
+                card.dot.gameObject.SetActive(false);
+            }
+
+            LayoutRebuilder.ForceRebuildLayoutImmediate(rt);
+
+            if (caption)
+            {
+                // A long reply steps the font down so the band stays below the keep-out centre.
+                float room = canvasH * 0.5f * (1f - Mathf.Clamp01(keepOutFraction.y)) - BottomInset() - CaptionBase - 8f;
+                float maxHeight = Mathf.Max(120f, room);
+                int size = fontSize;
+                while (rt.rect.height > maxHeight && size > CaptionMinFont)
+                {
+                    size = Mathf.Max(CaptionMinFont, size - 4);
+                    body.fontSize = size;
+                    LayoutRebuilder.ForceRebuildLayoutImmediate(rt);
+                }
+            }
+        }
+
+        void BuildOption(Card card, RectTransform parent, int index, string label)
+        {
+            var rt = NewPanel("Option" + (index + 1), parent, ButtonColor);
+            var image = rt.GetComponent<Image>();
+            image.raycastTarget = true;
+            var element = rt.gameObject.AddComponent<LayoutElement>();
+            element.minHeight = 46f;
+            element.preferredHeight = 46f;
+
+            var button = rt.gameObject.AddComponent<Button>();
+            button.targetGraphic = image;
+            var colors = button.colors;
+            // The tint multiplies the image colour, so the image is white and the states carry the alpha.
+            image.color = Color.white;
+            colors.normalColor = ButtonColor;
+            colors.highlightedColor = new Color(1f, 1f, 1f, 0.28f);
+            colors.pressedColor = new Color(1f, 1f, 1f, 0.42f);
+            colors.selectedColor = ButtonColor;
+            colors.disabledColor = new Color(1f, 1f, 1f, 0.05f);
+            colors.colorMultiplier = 1f;
+            colors.fadeDuration = 0.05f;
+            button.colors = colors;
+            var nav = button.navigation;
+            nav.mode = Navigation.Mode.None; // keep keyboard focus off the cards
+            button.navigation = nav;
+            button.onClick.AddListener(() => Choose(card, index));
+            card.buttons.Add(button);
+
+            string prefix = index < 9 ? (index + 1) + "   " : "";
+            var text = NewText(rt, prefix + Clip(label, MaxOptionChars), 22, FontStyle.Normal, TextColor, TextAnchor.MiddleLeft);
+            text.resizeTextForBestFit = true;
+            text.resizeTextMinSize = 12;
+            text.resizeTextMaxSize = 22;
+            var trt = text.rectTransform;
+            trt.anchorMin = Vector2.zero;
+            trt.anchorMax = Vector2.one;
+            trt.offsetMin = new Vector2(12f, 2f);
+            trt.offsetMax = new Vector2(-8f, -2f);
+        }
+
+        // ------------------------------------------------------------------ layout
+        // Recomputed from scratch every frame, without smoothing, so the keep-clear rules hold on
+        // every frame; a card slides continuously as an instrument tip pushes it.
+
+        void LayoutCards()
+        {
+            if (canvasRt == null) return;
+            Rect area = canvasRt.rect;
+            if (area.width < 2f || area.height < 2f) return;
+            float halfW = area.width * 0.5f, halfH = area.height * 0.5f;
+            float inset = BottomInset();
+            LayoutChrome(inset);
+            if (cards.Count == 0) return;
+
+            var cam = Cam();
+
+            // Hard blockers: the centre of the operative field, then a square round each instrument tip.
+            blockers.Clear();
+            tips.Clear();
+            float kx = Mathf.Clamp01(keepOutFraction.x), ky = Mathf.Clamp01(keepOutFraction.y);
+            blockers.Add(new Rect(-halfW * kx, -halfH * ky, area.width * kx, area.height * ky));
+            CollectTips(cam);
+            hardBlockers = blockers.Count;
+
+            // Soft blockers: this overlay's own furniture, then captions and cards as they are placed.
+            float chromeY = -halfH + inset + ChromeY;
+            blockers.Add(new Rect(-halfW + Margin, chromeY, NoticeW, NoticeH));
+            blockers.Add(new Rect(halfW - Margin - MicW, chromeY, MicW, MicH));
+            if (talking) blockers.Add(new Rect(-PillW * 0.5f, halfH - Margin - PillH, PillW, PillH));
+
+            // Captions stack upwards from the bottom, newest lowest. They are exempt from the
+            // centre rule (their height is limited when built) and fade while a tip is under them.
+            float captionY = -halfH + inset + CaptionBase;
+            for (int i = cards.Count - 1; i >= 0; i--)
+            {
+                var card = cards[i];
+                if (card.kind != "caption" || card.rt == null) continue;
+                Vector2 size = card.rt.rect.size;
+                var rect = new Rect(-size.x * 0.5f, captionY, size.x, size.y);
+                SetPosition(card.rt, rect.center);
+                if (card.group != null)
+                {
+                    float alpha = TipNear(rect, 20f) ? 0.3f : 1f;
+                    if (Mathf.Abs(card.group.alpha - alpha) > 0.001f) card.group.alpha = alpha;
+                }
+                blockers.Add(rect);
+                captionY += size.y + 8f;
+            }
+
+            Rect bounds = Rect.MinMaxRect(-halfW + Margin, -halfH + inset + Margin, halfW - Margin, halfH - Margin);
+            float dockTop = bounds.yMax; // unanchored cards stack down the top-right corner
+
+            for (int i = 0; i < cards.Count; i++)
+            {
+                var card = cards[i];
+                if (card.kind == "caption" || card.rt == null) continue;
+                Vector2 size = card.rt.rect.size;
+
+                Rect rect;
+                Vector2 a;
+                bool anchored = TryAnchorPoint(card, cam, out a);
+                if (anchored)
+                {
+                    // Beside the structure, on the side away from the middle of the view.
+                    float x = a.x >= 0f ? a.x + AnchorGap : a.x - AnchorGap - size.x;
+                    if (x + size.x > bounds.xMax) x = a.x - AnchorGap - size.x;
+                    else if (x < bounds.xMin) x = a.x + AnchorGap;
+                    rect = new Rect(x, a.y + 40f - size.y * 0.5f, size.x, size.y);
+                }
+                else
+                {
+                    rect = new Rect(bounds.xMax - size.x, dockTop - size.y, size.x, size.y);
+                    dockTop -= size.y + 10f;
+                }
+
+                rect = ClampInto(rect, bounds);
+                rect = PushClear(rect, bounds);
+                SetPosition(card.rt, rect.center);
+                blockers.Add(rect);
+                UpdateLeader(card, anchored, a, rect, halfW, halfH);
+            }
+        }
+
+        /// <summary>
+        /// Moves rect out of every blocker it overlaps. For each overlap it tries the four straight
+        /// moves that clear that blocker (left, right, down, up) and takes the shortest one that
+        /// stays on screen and lands clear of the other blockers. Hard blockers (centre, tips)
+        /// outweigh soft ones (other cards, own furniture). A card too large to fit anywhere clear
+        /// stays where it overlaps least.
+        /// </summary>
+        Rect PushClear(Rect rect, Rect bounds)
+        {
+            for (int pass = 0; pass < 6; pass++)
+            {
+                int hit = -1;
+                for (int i = 0; i < blockers.Count; i++)
+                    if (blockers[i].Overlaps(rect)) { hit = i; break; }
+                if (hit < 0) break;
+
+                Rect blocker = blockers[hit];
+                Rect best = rect;
+                float bestCost = OverlapCost(rect); // staying put is the baseline
+                for (int k = 0; k < 4; k++)
+                {
+                    Rect candidate = rect;
+                    if (k == 0) candidate.x = blocker.xMin - rect.width - 0.5f;
+                    else if (k == 1) candidate.x = blocker.xMax + 0.5f;
+                    else if (k == 2) candidate.y = blocker.yMin - rect.height - 0.5f;
+                    else candidate.y = blocker.yMax + 0.5f;
+
+                    float cost = Mathf.Abs(candidate.x - rect.x) + Mathf.Abs(candidate.y - rect.y);
+                    Rect clamped = ClampInto(candidate, bounds);
+                    cost += OverlapCost(clamped);
+                    if (cost < bestCost)
+                    {
+                        bestCost = cost;
+                        best = clamped;
+                    }
+                }
+                if (best.x == rect.x && best.y == rect.y) break; // nowhere better
+                rect = best;
+            }
+            return rect;
+        }
+
+        float OverlapCost(Rect rect)
+        {
+            float cost = 0f;
+            for (int i = 0; i < blockers.Count; i++)
+                if (blockers[i].Overlaps(rect)) cost += i < hardBlockers ? 100000f : 3000f;
+            return cost;
+        }
+
+        static Rect ClampInto(Rect rect, Rect bounds)
+        {
+            if (rect.width >= bounds.width) rect.x = bounds.xMin;
+            else rect.x = Mathf.Clamp(rect.x, bounds.xMin, bounds.xMax - rect.width);
+            if (rect.height >= bounds.height) rect.y = bounds.yMax - rect.height;
+            else rect.y = Mathf.Clamp(rect.y, bounds.yMin, bounds.yMax - rect.height);
+            return rect;
+        }
+
+        static void SetPosition(RectTransform rt, Vector2 position)
+        {
+            Vector2 current = rt.anchoredPosition;
+            if (Mathf.Abs(current.x - position.x) > 0.05f || Mathf.Abs(current.y - position.y) > 0.05f)
+                rt.anchoredPosition = position;
+        }
+
+        /// <summary>Canvas point of the anchored structure, or false if the card belongs in the corner.</summary>
+        bool TryAnchorPoint(Card card, Camera cam, out Vector2 point)
+        {
+            point = Vector2.zero;
+            if (card.anchorId == null || cam == null) return false;
+            if (card.anchor == null)
+            {
+                // Not loaded yet, or destroyed since: ask again at most once a second.
+                if (Time.unscaledTime < card.nextResolve) return false;
+                ResolveAnchor(card);
+                if (card.anchor == null) return false;
+            }
+            return WorldToCanvas(cam, AnchorWorldPosition(card), out point);
+        }
+
+        /// <summary>
+        /// Centre of the structure's renderer bounds. Not transform.position: every mesh of a case
+        /// shares one origin (AGENTS.md 2.1), so that would be the same point for all structures.
+        /// </summary>
+        static Vector3 AnchorWorldPosition(Card card)
+        {
+            Renderer[] renderers = card.anchorRenderers;
+            bool any = false;
+            var bounds = new Bounds();
+            if (renderers != null)
+            {
+                for (int i = 0; i < renderers.Length; i++)
+                {
+                    Renderer r = renderers[i];
+                    if (r == null || !r.enabled) continue;
+                    if (!any) { bounds = r.bounds; any = true; }
+                    else bounds.Encapsulate(r.bounds);
+                }
+            }
+            return any ? bounds.center : card.anchor.position;
+        }
+
+        /// <summary>World point to canvas-local units (origin at the canvas centre), in either canvas mode.</summary>
+        bool WorldToCanvas(Camera cam, Vector3 world, out Vector2 point)
+        {
+            point = Vector2.zero;
+            Vector3 screen = cam.WorldToScreenPoint(world);
+            if (!(screen.z > 0f)) return false; // behind the camera, or NaN
+            Camera uiCamera = canvas.renderMode == RenderMode.ScreenSpaceOverlay ? null : cam;
+            return RectTransformUtility.ScreenPointToLocalPointInRectangle(canvasRt, new Vector2(screen.x, screen.y), uiCamera, out point);
+        }
+
+        void UpdateLeader(Card card, bool anchored, Vector2 a, Rect rect, float halfW, float halfH)
+        {
+            if (card.leader == null && card.dot == null) return;
+            if (!anchored)
+            {
+                SetActive(card.leader, false);
+                SetActive(card.dot, false);
+                return;
+            }
+
+            a.x = Mathf.Clamp(a.x, -halfW, halfW);
+            a.y = Mathf.Clamp(a.y, -halfH, halfH);
+            var edge = new Vector2(Mathf.Clamp(a.x, rect.xMin, rect.xMax), Mathf.Clamp(a.y, rect.yMin, rect.yMax));
+            Vector2 d = edge - a;
+            float length = d.magnitude;
+
+            // The line stops short of the structure and the marker hides while an instrument tip
+            // is on it, so neither is drawn over a tip.
+            bool showLine = length > LeaderStop + 24f;
+            SetActive(card.leader, showLine);
+            if (showLine && card.leader != null)
+            {
+                Vector2 start = a + d / length * LeaderStop;
+                card.leader.anchoredPosition = (start + edge) * 0.5f;
+                card.leader.sizeDelta = new Vector2(length - LeaderStop, 2f);
+                card.leader.localRotation = Quaternion.Euler(0f, 0f, Mathf.Atan2(d.y, d.x) * Mathf.Rad2Deg);
+            }
+
+            bool showDot = !TipNear(new Rect(a.x, a.y, 0f, 0f), tipClearance);
+            SetActive(card.dot, showDot);
+            if (showDot && card.dot != null) card.dot.anchoredPosition = a;
+        }
+
+        static void SetActive(RectTransform rt, bool active)
+        {
+            if (rt != null && rt.gameObject.activeSelf != active) rt.gameObject.SetActive(active);
+        }
+
+        // ------------------------------------------------------------------ instrument tips
+
+        void CollectTips(Camera cam)
+        {
+            if (cam == null) return;
+            try
+            {
+                Func<IEnumerable<Vector3>> source = ToolTipPositions;
+                if (source != null)
+                {
+                    IEnumerable<Vector3> positions = source();
+                    if (positions == null) return;
+                    var indexed = positions as IList<Vector3>; // arrays and List<T>: no enumerator allocation
+                    if (indexed != null)
+                    {
+                        for (int i = 0; i < indexed.Count; i++) AddTip(cam, indexed[i]);
+                    }
+                    else
+                    {
+                        foreach (Vector3 p in positions) AddTip(cam, p);
+                    }
+                    return;
+                }
+
+                if (!autoFindToolTips) return;
+                float now = Time.unscaledTime;
+                if (now >= nextToolScan)
+                {
+                    nextToolScan = now + 2f;
+                    ScanTools();
+                }
+                for (int i = 0; i < toolGetters.Count; i++)
+                {
+                    MonoBehaviour owner = toolOwners[i];
+                    if (owner == null || !owner.isActiveAndEnabled) continue;
+                    AddTip(cam, toolGetters[i]());
+                }
+            }
+            catch (Exception e)
+            {
+                WarnOnce("tips", "Instrument tip lookup failed: " + e.Message);
+            }
+        }
+
+        void AddTip(Camera cam, Vector3 world)
+        {
+            if (tips.Count >= MaxTips) return;
+            Vector2 p;
+            if (!WorldToCanvas(cam, world, out p)) return;
+            tips.Add(p);
+            blockers.Add(new Rect(p.x - tipClearance, p.y - tipClearance, tipClearance * 2f, tipClearance * 2f));
+        }
+
+        /// <summary>True if any instrument tip is inside rect grown by margin.</summary>
+        bool TipNear(Rect rect, float margin)
+        {
+            for (int i = 0; i < tips.Count; i++)
+            {
+                Vector2 t = tips[i];
+                if (t.x > rect.xMin - margin && t.x < rect.xMax + margin &&
+                    t.y > rect.yMin - margin && t.y < rect.yMax + margin) return true;
+            }
+            return false;
+        }
+
+        /// <summary>
+        /// Every two seconds while cards are shown: finds the components that implement
+        /// SurgSim.ITelemetryTool and binds their Position getter (the jaw tip) to a delegate, so
+        /// reading the tips each frame allocates nothing.
+        /// </summary>
+        void ScanTools()
+        {
+            toolGetters.Clear();
+            toolOwners.Clear();
+            if (!toolTypeSearched)
+            {
+                toolTypeSearched = true;
+                foreach (Assembly asm in AppDomain.CurrentDomain.GetAssemblies())
+                {
+                    Type found = null;
+                    try { found = asm.GetType(ToolInterfaceName, false); }
+                    catch (Exception) { found = null; }
+                    if (found != null && found.IsInterface) { toolInterface = found; break; }
+                }
+                if (toolInterface != null)
+                {
+                    PropertyInfo position = toolInterface.GetProperty("Position");
+                    if (position != null && position.PropertyType == typeof(Vector3)) toolPositionGetter = position.GetGetMethod();
+                }
+            }
+            if (toolInterface == null || toolPositionGetter == null) return;
+
+            MonoBehaviour[] all = FindObjectsByType<MonoBehaviour>(FindObjectsSortMode.None);
+            for (int i = 0; i < all.Length; i++)
+            {
+                MonoBehaviour b = all[i];
+                if (b == null || !toolInterface.IsInstanceOfType(b)) continue;
+                try
+                {
+                    toolGetters.Add((Func<Vector3>)Delegate.CreateDelegate(typeof(Func<Vector3>), b, toolPositionGetter));
+                    toolOwners.Add(b);
+                }
+                catch (Exception) { }
+            }
+        }
+
+        // ------------------------------------------------------------------ UI helpers
+
+        static RectTransform NewPanel(string name, Transform parent, Color color)
+        {
+            var go = new GameObject(name, typeof(RectTransform));
+            go.layer = UiLayer;
+            go.transform.SetParent(parent, false);
+            var image = go.AddComponent<Image>();
+            image.color = color;
+            image.raycastTarget = false; // opt in per element: cards, buttons and the mic button only
+            return (RectTransform)go.transform;
+        }
+
+        Text NewText(Transform parent, string content, int size, FontStyle style, Color color, TextAnchor align)
+        {
+            var go = new GameObject("Text", typeof(RectTransform));
+            go.layer = UiLayer;
+            go.transform.SetParent(parent, false);
+            var text = go.AddComponent<Text>();
+            text.font = font;
+            text.text = content;
+            text.fontSize = size;
+            text.fontStyle = style;
+            text.color = color;
+            text.alignment = align;
+            text.supportRichText = false; // text comes from outside; show it literally
+            text.raycastTarget = false;
+            text.horizontalOverflow = HorizontalWrapMode.Wrap;
+            text.verticalOverflow = VerticalWrapMode.Overflow;
+            return text;
+        }
+
+        static void Stretch(RectTransform rt)
+        {
+            rt.anchorMin = Vector2.zero;
+            rt.anchorMax = Vector2.one;
+            rt.offsetMin = Vector2.zero;
+            rt.offsetMax = Vector2.zero;
+        }
+
+        static void Corner(RectTransform rt, Vector2 corner, Vector2 offset, Vector2 size)
+        {
+            rt.anchorMin = rt.anchorMax = rt.pivot = corner;
+            rt.anchoredPosition = offset;
+            rt.sizeDelta = size;
+        }
+
+        static string Clip(string value, int max)
+        {
+            if (value == null) return "";
+            return value.Length <= max ? value : value.Substring(0, max) + "...";
+        }
+
+        /// <summary>
+        /// One warning per distinct key and a bounded number of keys, so a bad sender cannot flood
+        /// the log. Safe from any thread.
+        /// </summary>
+        void WarnOnce(string key, string message)
+        {
+            bool overflow = false;
+            lock (warned)
+            {
+                if (warned.Contains(key)) return;
+                if (warned.Count >= MaxWarnKeys)
+                {
+                    if (warnOverflow) return;
+                    warnOverflow = true;
+                    overflow = true;
+                }
+                else
+                {
+                    warned.Add(key);
+                }
+            }
+            if (overflow) Debug.LogWarning("[Overlay] Too many distinct warnings; further ones are suppressed.");
+            else Debug.LogWarning("[Overlay] " + message);
+        }
+    }
+}

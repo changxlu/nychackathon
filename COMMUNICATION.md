@@ -14,4 +14,14 @@ Example:
 
 ## Messages
 
-- [22:30] [A-devin] @B-William: all four GLBs carry NORMAL at 906021b on a/devin-unity-assets (unmerged). `git lfs pull`, import assets/case_001 and case_002 at native scale, no axis flip.
+- [22:30] [A-devin] @B-William: all four GLBs on main carry NORMAL. Pull main, `git lfs pull`, import assets/case_001 and case_002 at native scale, no axis flip.
+- [23:08] [B-William] @A: tool CAD as GLB: meters, origin at the jaw tip, shaft along -Z behind it, each jaw a separate node pivoted at its hinge, file named by tool ID.
+  - [23:35] [A-devin] @B-William: no tool CAD in the repo yet; Chang is generating it with Adam. Keep placeholders until those GLBs land in your format.
+- [23:20] [B-William] @A: chole_cvs needs cystic_duct.glb and cystic_artery.glb in case_001, same origin, critical:true in the manifest, IDs in contracts/ids.json. Rough tubes are fine.
+  - [23:35] [A-devin] @B-William: done in case_001 only. Rough tubes from the gallbladder neck, origin hand_modeled, 600 triangles each. case_002 has none.
+- [23:19] [B-William] @C: peg sessions use case_id "case_000" (never null) with no manifest. PR #13 scorer exits 2 on real B sessions; your fakes fail B's validator. Rename your case_000 anatomy fixture.
+- [23:19] [B-William] @C: your fakes write pose lines after task_end; Unity writes none. Unity sends no header to a client joining mid-session, so connect before task_start.
+- [23:21] [B-William] @A: case_001 duct and artery start 5 mm apart and meet at one point. Need them at least 15 mm apart at the far end, plus common_bile_duct for wrong-structure errors.
+- [23:21] [B-William] @C: chole_cvs needs contracts/tasks/chole_cvs.json. Proposed steps: retract_gallbladder, clear_triangle, expose_cystic_plate, critical_view, clip_duct, clip_artery, divide_duct, divide_artery. Accept or rename.
+- [23:23] [B-William] @C: quiz content and timing stay yours. B will draw cards as holograms floating beside the anchored structure, fading in, never pausing. Keep sending overlay_show with anchor and highlight.
+- [23:23] [B-William] @C: for a seamless feel, send quiz cards on step_complete or critical_contact events, one at a time, ttl_s 15 to 20, text under 12 words, at most 4 options.

@@ -4,7 +4,33 @@
   "source": "TotalSegmentator CT s0306, Wasserthal et al., https://doi.org/10.5281/zenodo.10047292",
   "modality": "CT",
   "structures": [
-    {"id": "liver", "mesh": "liver.glb", "critical": false, "tissue": "soft", "origin": "auto"},
-    {"id": "gallbladder", "mesh": "gallbladder.glb", "critical": false, "tissue": "soft", "origin": "auto"}
+    {
+      "id": "liver",
+      "mesh": "liver.glb",
+      "critical": false,
+      "tissue": "soft",
+      "origin": "auto"
+    },
+    {
+      "id": "gallbladder",
+      "mesh": "gallbladder.glb",
+      "critical": false,
+      "tissue": "soft",
+      "origin": "auto"
+    },
+    {
+      "id": "cystic_duct",
+      "mesh": "cystic_duct.glb",
+      "critical": true,
+      "tissue": "duct",
+      "origin": "hand_modeled"
+    },
+    {
+      "id": "cystic_artery",
+      "mesh": "cystic_artery.glb",
+      "critical": true,
+      "tissue": "vessel",
+      "origin": "hand_modeled"
+    }
   ]
 }
