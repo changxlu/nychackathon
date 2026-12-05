@@ -90,7 +90,7 @@ Each owner fills in their line in their first PR and keeps it true.
 - A, pipeline: `python pipeline/build_case.py MASK.nii.gz OUTPUT/case_001 --source "dataset and case attribution"` ([setup](pipeline/README.md))
 - A, upload viewer: curated-case milestone via `cd pipeline/viewer && npm ci && npm run dev` ([setup](pipeline/viewer/README.md)).
 - C, scorer on a recorded session: `python -m edu.scorer sessions/fake_peg.jsonl --overlay-log edu/fixtures/fake_peg.overlay.jsonl` ([setup](edu/README.md))
-- B, Unity scene: Unity 6000.3.30f1, open the `unity` folder from Unity Hub, open `Assets/Scenes/PegTransfer.unity`, press Play. Mouse and keyboard, no headset ([setup and controls](unity/README.md)). Without Unity: `python3 unity/tools/replay_server.py unity/tools/samples/s_sample_peg.jsonl`.
+- B, Unity scene: Unity 6000.3.30f1. `git lfs pull`, open the `unity` folder from Unity Hub, open `Assets/Scenes/PegTransfer.unity`, press Play. Mouse and keyboard, no headset: the first grasp starts peg transfer, V shows A's cases ([setup and controls](unity/README.md)). Without Unity: `pip install websockets`, then `python3 unity/tools/replay_server.py unity/tools/samples/s_20261205_052700.jsonl` (recorded in Unity; port 8765).
 - C, web app: `python -m edu.app` then open http://localhost:3000 (recorded sessions only). Add `--live` to launch tasks in the simulator and run the attending; needs `pip install -r edu/requirements.txt` ([setup](edu/README.md))
 
 ## 3. Contracts
