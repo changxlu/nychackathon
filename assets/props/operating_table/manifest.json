@@ -9,9 +9,9 @@
   "patient_surface_y_m": 0.8,
   "head_direction": "+Z",
   "size_m": [
-    1.751,
-    0.12,
-    1.948
+    1.75,
+    0.116,
+    1.946
   ],
-  "triangles": 2800
+  "triangles": 880
 }

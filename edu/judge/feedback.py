@@ -25,26 +25,34 @@ from __future__ import annotations
 
 import json
 import re
+import unicodedata
 
 MAX_CHARS = 700
-COUNT_WORDS = ("zero two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen "
+COUNT_WORDS = ("zero none one once single couple dozen dozens two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen "
                "seventeen eighteen nineteen twenty thirty forty fifty sixty seventy eighty ninety hundred thousand "
                "million half halve halved twice thrice double doubled triple tripled percent percentage").split()
 COUNT = re.compile(r"\b(" + "|".join(COUNT_WORDS) + r")\b")
 # The verdict is the scorer's and is shown by the page; model text may not speak of it at all.
 VERDICT = re.compile(r"\b(pass\w*|fail\w*|flunk\w*|(un)?success\w*|made it|nailed it|"
-                     r"(met|hit|missed|beat) (every|all|each|the|your|both)\b)")
+                     r"(met|hit|missed|beat|cleared|achieved|reached) (every|all|each|the|your|both)\b|"
+                     r"(within|under|over|above|below|inside|outside) (every|all|each|the|your|both) (limit|target)s?\b|"
+                     r"scor\w*|exam\w*|good enough|no (error|drop|mistake|contact)s?\b)")
 # Wording the product must never use about a learner (AGENTS.md 2.6, 4.13, 4.14).
 OFFICIAL = re.compile(r"(certif|accredit|licen[sc]|credential|competen|qualif|proficien|privileg|entrust|official|"
                       r"\bboard\b|\bboards\b|\bcleared (to|for)\b|\bclearance\b|\babs\b|\bacgme\b|\blevel\b|\bgrade\w*|"
                       r"sign(ed)?[ -]off|real patient|patients|operating room|operate on|independent|unsupervised|"
-                      r"\bready (to|for)\b|\bsafe to\b|requirement)")
+                      r"\bready (to|for)\b|\bsafe to\b|requirement|surgeon|real (case|surgery|operation|procedure))")
 
 
 def unsafe_wording(text: str) -> list:
     """Why a sentence may not be shown to a learner as model-written coaching
     or as an attending answer. Empty list: nothing found."""
-    found, lowered = [], text.lower()
+    found = []
+    # Fold look-alike forms (full-width letters, accents, odd spaces) so they cannot slip past the word lists.
+    plain = "".join(ch for ch in unicodedata.normalize("NFKD", text) if not unicodedata.combining(ch))
+    if any(ch.isalpha() and not ch.isascii() for ch in plain):
+        found.append("holds letters from another alphabet, which the word lists cannot check")
+    lowered = " ".join(plain.lower().split())
     if any(ch.isnumeric() for ch in text):
         found.append("holds a numeral; numbers come from the scorer, not from model text")
     hit = COUNT.search(lowered)
@@ -99,8 +107,10 @@ def prompt_for(score: dict, rows: list, rubric: dict) -> str:
         "You are a surgical attending giving feedback on one SIMULATED training attempt.\n"
         "Write two or three short sentences of coaching for the learner.\n"
         "Rules you must follow:\n"
-        "- Write no numbers at all, in digits or in words. The page shows the measured numbers beside your text.\n"
-        "- Do not mention the result: no pass, fail, success or target met. The page shows it.\n"
+        "- Write no numbers at all, in digits or in words. That includes one, once, single, both is fine, "
+        "no 'one hand' (say 'a hand'), no 'three criteria' (say 'the criteria'). The page shows the measured numbers.\n"
+        "- Do not mention the result or how many errors there were: no pass, fail, success, score, target or limit, "
+        "and never 'no drops' or 'no errors'. The page shows it.\n"
         "- Do not say or imply the learner is certified, licensed, cleared, competent, qualified or ready to operate.\n"
         "- Coach on technique only. Plain words, second person, no lists. Say 'transfer', not 'pass', for handing over an object.\n\n"
         "Result:\n" + json.dumps(facts, indent=1)

@@ -37,6 +37,7 @@ from pathlib import Path
 from edu.judge import claude
 from edu.judge.feedback import coaching
 from edu.reports import collect, curriculum_progress, insurer_report, load_curriculum, program_grid, to_markdown
+from edu.scorer.smoothness import motion
 from edu.scorer import cards_in_window, load_overlay_log, load_rubric, load_task, metric_rows, quiz_marks, score_file
 
 APP = Path(__file__).resolve().parent
@@ -58,6 +59,7 @@ class Library:
         self.contracts_dir = Path(contracts_dir)
         self._coaching = {}
         self._collected = None
+        self._scores = (None, {})
         self.assets_dir = Path(assets_dir)
         self.catalog = json.loads((APP / "catalog.json").read_text(encoding="utf-8"))
 
@@ -95,6 +97,7 @@ class Library:
                 path = self.contracts_dir / "tasks" / f"{task.get('task_id')}.json"
                 if task.get("status") != "available" or not path.is_file():
                     continue
+                task["cases"] = self.cases_for(task.get("task_id"))
                 spec = load_task(path)
                 zero = {name: 0 for name in spec["metrics"]}
                 task["limits"] = [
@@ -102,6 +105,23 @@ class Library:
                     for row in metric_rows(spec, zero) if row["target"] is not None or row["max"] is not None
                 ]
         return view
+
+    def cases_for(self, task_id) -> list:
+        """Cases a task can run on: those whose manifest holds every structure
+        the catalog says the task needs. Empty for a task with no anatomy."""
+        needs = next((set(task.get("needs", [])) for track in self.catalog["tracks"] for task in track["tasks"]
+                      if task.get("task_id") == task_id), set())
+        found = []
+        for folder in sorted(self.assets_dir.glob("case_*")) if needs else []:
+            try:
+                manifest = json.loads((folder / "manifest.json").read_text(encoding="utf-8"))
+                have = {s.get("id") for s in manifest.get("structures", []) if isinstance(s, dict)}
+            except (OSError, ValueError, AttributeError):
+                continue
+            info = self.case_info(folder.name)
+            if needs <= have and info:
+                found.append(info)
+        return found
 
     def task_ids(self) -> list:
         """Tasks that have a Contract 3 file, so they can be launched and scored."""
@@ -116,7 +136,24 @@ class Library:
 
     # -- scoring ------------------------------------------------------------
 
+    def _stamp(self) -> tuple:
+        """Changes whenever a recording, an overlay log or a task file changes."""
+        folders = [d for d in self.session_dirs + self.overlay_dirs if d.is_dir()]
+        files = [p for d in folders for p in sorted(d.glob("*.jsonl"))] + sorted((self.contracts_dir / "tasks").glob("*.json"))
+        return tuple((str(p), p.stat().st_mtime_ns) for p in files if p.is_file())
+
     def score(self, session_id: str, path: Path) -> dict:
+        """Scored once and kept until a file changes: a score also reads the
+        learner's other recordings, so rescoring every row on every page load is slow."""
+        stamp = self._stamp()
+        if self._scores[0] != stamp:
+            self._scores = (stamp, {})
+        kept = self._scores[1]
+        if str(path) not in kept:
+            kept[str(path)] = self._score(session_id, path)
+        return json.loads(json.dumps(kept[str(path)]))  # a copy, so no caller can change the kept score
+
+    def _score(self, session_id: str, path: Path) -> dict:
         return score_file(path, contracts_dir=self.contracts_dir, assets_dir=self.assets_dir,
                           overlay_log_path=self.overlay_for(session_id, path), history_dir=path.parent)
 
@@ -178,7 +215,7 @@ class Library:
                                      "right_answer": pick(mark["answer"]), "correct": mark["correct"],
                                      "counted": mark["counted"]}
         detail.update(score=score, steps=task["steps"], rows=metric_rows(task, score["metrics"]),
-                      events=events, paths=paths, start=start, end=end,
+                      events=events, paths=paths, start=start, end=end, motion=motion(paths, start, end),
                       has_overlay_log=overlay_path is not None)
         return detail
 
@@ -205,8 +242,7 @@ class Library:
     def collected(self) -> dict:
         """Every recording scored once for the report pages; rescored only when a file changes."""
         folders = [d for d in self.session_dirs if d.is_dir()]
-        stamp = tuple((str(p), p.stat().st_mtime_ns) for d in folders + [d for d in self.overlay_dirs if d.is_dir()]
-                      for p in sorted(d.glob("*.jsonl")))
+        stamp = self._stamp()
         if self._collected is None or self._collected[0] != stamp:
             self._collected = (stamp, collect(folders, contracts_dir=self.contracts_dir, assets_dir=self.assets_dir,
                                               overlay_dirs=self.overlay_dirs))
@@ -372,6 +408,9 @@ class Handler(BaseHTTPRequestHandler):
                                          body.get("user_id"), self.library.task_ids())
             except LaunchError as err:
                 return self._json({"error": str(err)}, 400)
+            cases = [case["case_id"] for case in self.library.cases_for(command["task_id"])]
+            if cases and command["case_id"] not in cases:
+                return self._json({"error": f"{command['task_id']} needs a case with the structures it uses: {', '.join(cases)}."}, 400)
             if not self.live.launch(command):
                 return self._json({"error": "The simulator is not connected. Start it, then try again."}, 503)
             self._json({"sent": command})

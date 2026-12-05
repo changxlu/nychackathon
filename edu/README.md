@@ -11,7 +11,7 @@ From the repo root:
 python -m edu.scorer sessions/fake_peg.jsonl --overlay-log edu/fixtures/fake_peg.overlay.jsonl
 python -m edu.scorer sessions/fake_peg_assessed.jsonl --overlay-log edu/fixtures/fake_peg_assessed.overlay.jsonl --history sessions --out /tmp/fake_peg_assessed.score.json
 
-# Web app on http://localhost:3000 (Practice, Courses, score page with replay)
+# Web app server on http://localhost:3000 (API only for now; the pages were removed for a rebuild)
 python -m edu.app
 
 # Tests
@@ -43,6 +43,8 @@ Exit code 0 means scored (pass or fail). Exit code 2 means an input broke a cont
 | `edu/tests/` | 105 tests covering the rules in AGENTS.md 2.6 and section 4, unreadable inputs, the web app, and Phase 2. |
 
 ## Web app
+
+**The pages were removed for a rebuild.** `edu/app/static/` holds only a placeholder `index.html`. The server and every `/api/...` route below still work; the page descriptions in this file (Practice, score page, Program, Insurer report, Skill record, Your OR, voice panel) describe the old pages and say what the new ones must cover.
 
 `python -m edu.app` serves three screens. There is no quiz tab: quizzes live in the task overlay (AGENTS.md 4.15).
 
@@ -118,7 +120,7 @@ Nothing here touches another owner's folder. The placeholder case sits under `/e
     pip install -r edu/requirements.txt
     python -m edu.app --live            # simulator at ws://localhost:8765; --sim-url to change
 
-Off by default. With `--live` the Practice page shows "Start in the simulator" for each ready task. It sends the Contract 4 `task_launch` command, the attending runs on the incoming telemetry and writes `sessions/<session_id>.overlay.jsonl`, and the score page opens when `task_end` arrives. The score is still computed from the session file the simulator wrote, so the app and the simulator must share the `sessions` folder. With no simulator the button reports "not connected" and recorded attempts work as before. Tested against a stand-in socket server only (`edu/tests/test_live.py`); not yet run against Unity.
+Off by default. With `--live` the Practice page shows "Start in the simulator" for each ready task. It sends the Contract 4 `task_launch` command, the attending runs on the incoming telemetry and writes `sessions/<session_id>.overlay.jsonl`, and the score page opens when `task_end` arrives. The score is still computed from the session file the simulator wrote, so the app and the simulator must share the `sessions` folder. With no simulator the button reports "not connected" and recorded attempts work as before. A task that needs anatomy (the catalog's `needs` list, for example the cystic duct and artery for `chole_cvs`) offers only the cases whose manifest holds those structures, and a launch with any other case is refused. Tested against a stand-in socket server only (`edu/tests/test_live.py`); not yet run against Unity.
 
 ## Claude for coaching and questions
 
@@ -169,3 +171,11 @@ The score page shows "Not for clinical use" with the scan's source whenever the 
 Both open http://localhost:3000 with the live link on. `--no-headset` loops `unity/tools/samples/s_20261205_052700.jsonl` through B's replay server, so the attending still runs; recorded attempts can be scored and replayed either way. A mock cohort (learner IDs start with `mock_`, generated motion) fills the Program and Insurer report pages; `--no-mock` leaves it out.
 
 Fallback order if something fails on the day: no headset → `--no-headset`; no network or key → fixed coaching and answers, typed questions; no microphone → typed questions; nothing live at all → `python -m edu.app` and open a recorded attempt.
+
+## Smoothness
+
+The score page also shows how smooth each tool's movement was, as spectral arc length (SPARC, Balasubramanian et al. 2015, https://doi.org/10.1186/s12984-015-0090-9), computed by `edu/scorer/smoothness.py` from the positions in the recording with the paper's parameters. Values are negative; closer to zero is smoother.
+
+- It has no pass line and is not in the score file: nothing published sets a target for it on these tasks, so it never affects pass or the simulated level.
+- It covers the whole attempt, pauses included, and assumes the steady 30 Hz of Contract 2. A tool with under two seconds of samples, an unsteady rate or no movement is shown as not measured, with the reason.
+- It measures whatever point `pos` records. B: say if that is not the tool tip.

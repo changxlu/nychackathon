@@ -59,6 +59,11 @@ class Routes(unittest.TestCase):
         self.assertEqual(call(port, "/api/launch", ok)[0], 503)
         self.assertEqual(call(port, "/api/launch", dict(ok, mode="exam"))[0], 400)
         self.assertEqual(call(port, "/api/launch", [1])[0], 400)
+        chole = dict(ok, task_id="chole_cvs")  # case_002 has no cystic duct or artery
+        self.assertEqual(call(port, "/api/launch", dict(chole, case_id="case_001"))[0], 503)
+        status, body = call(port, "/api/launch", dict(chole, case_id="case_002"))
+        self.assertEqual(status, 400)
+        self.assertIn("case_001, case_004", body["error"])
         self.assertEqual(call(port, "/api/nope", ok)[0], 404)
 
 

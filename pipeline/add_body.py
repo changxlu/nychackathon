@@ -23,7 +23,7 @@ from build_case import LABEL_SETS, export_glb
 SKIN_HU = -300
 SKIN_RGB = np.array([0.80, 0.62, 0.53])
 TEXTURE = (1024, 512)  # around the body, along it
-COLUMNS, ROW_MM = 72, 12.0
+COLUMNS, ROW_MM = 40, 20.0
 COARSE_MM = 6.0  # detail finer than this goes to the normal map
 MAX_RELIEF_MM = 4.0  # larger steps are scan ends, cables or the couch
 MIN_STAR_OVERLAP = 0.99

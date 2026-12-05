@@ -147,6 +147,7 @@ Only sources whose license allows commercial use with attribution are built into
 | [PANORAMA](https://doi.org/10.5281/zenodo.13715870) | 2,238 CT | Common bile duct, arteries, veins (machine-generated) | CC BY-NC 4.0 | Not usable: non-commercial |
 | TotalSegmentator MRI | 298 MRI | 56 structures | CC BY-NC-SA 2.0 | Not usable: non-commercial |
 | CHAOS | 40 CT and MRI | Liver, kidneys, spleen | CC BY-NC-SA 4.0 | Not usable: non-commercial |
+| [Dresden Surgical Anatomy Dataset](https://doi.org/10.6084/m9.figshare.21702600.v1) | 13,195 laparoscopic photos (2D, no volumes) | 11 organ masks | CC BY 4.0 | Used for tissue textures only; cannot give 3D anatomy |
 
 Gaps no checked dataset fills under a usable license: cystic duct and cystic artery labels (none found anywhere), common bile duct labels (PANORAMA only), and MRI with a portal vein label. Those structures stay hand-modeled.
 
@@ -179,11 +180,25 @@ python pipeline/build_table.py assets/props/operating_table --column-top 0.68
 ```
 
 - `body.glb` is listed under `surfaces` in the case manifest, not under `structures`. It is for display only: give it no collider and report no contact with it, or it will block the instruments.
-- It is an open sleeve covering only the part of the torso the scan covers (about 33 cm of case_001, 43 cm of case_002), same origin and axes as the organs: 4,032 triangles in case_001 and 5,328 in case_002. Its material is double-sided so it also shows from inside.
+- It is an open sleeve covering only the part of the torso the scan covers (about 33 cm of case_001, 43 cm of case_002), same origin and axes as the organs: 1,360 triangles in case_001, 1,760 in case_002 and 1,920 in case_004. Its material is double-sided so it also shows from inside.
 - The mesh is a coarse grid of the skin's distance from the body's long axis. Relief finer than 6 mm and up to 4 mm deep (navel, folds) is read from the CT values and baked into a 1024 x 512 normal map, so it costs no triangles. The back also carries the imprint of the scanner couch and clothing; it faces the table. Skin colour and pores are generated, not taken from the scan. The builder refuses a scan whose outline folds back on itself, such as arms beside the torso.
 - Both GLBs carry `TEXCOORD_0` and embedded PNG textures (base colour and normal map on the skin; normal and roughness maps on the table's steel and pads, tiled every 25 cm). They carry no tangents: the importer must derive them, as glTFast does.
-- `operating_table.glb` is in room space (`contracts/environment.md`): origin on the floor under the table centre, head toward +Z, 2,800 triangles, nodes `table_frame` and `table_pads`. It is modeled from typical dimensions, not a scan and not a product. Its `manifest.json` gives `patient_surface_y_m`, the top of the mattress (0.80 m by default).
+- `operating_table.glb` is in room space (`contracts/environment.md`): origin on the floor under the table centre, head toward +Z, 880 triangles, nodes `table_frame` and `table_pads`. It is modeled from typical dimensions, not a scan and not a product. Its `manifest.json` gives `patient_surface_y_m`, the top of the mattress (0.80 m by default).
 - To lay a case on the table, in glTF space before the importer's handedness change: rotate the case +90 degrees about X (anterior becomes up, head toward +Z), then raise it by `patient_surface_y_m + back_z_m`. Rotate about Y to turn the table and patient together in the room.
 - The table sits on the Charité room's column (top at 0.673 m). Which way the table should face in that room is B's choice.
 - Checked: stored normals are unit length; offline renders that apply the normal maps by the glTF rules show the relief the right way out. Not tested in Unity.
-- Triangle budget: case_001, the Charité room, the table and two `grasper_closed.glb` total about 106,500, over the 100k scene limit in AGENTS.md 2.2. Without the body and table the same scene is about 99,600.
+- Triangle budget: the body is a 40-column grid with a row every 20 mm (within 4.4 mm of the earlier 72-column mesh), and the Charité room is reduced to 29,722 triangles. Each case with its body, the room, the table and two `grasper_closed.glb` (9,008 each) stays under the 100k scene limit in AGENTS.md 2.2: case_001 93,176; case_004, the largest, 93,734.
+
+## Tissue textures from surgical photos
+
+`build_tissue_textures.py` cuts a glare-free patch of each organ from laparoscopic photos in the Dresden Surgical Anatomy Dataset (Carstens et al. 2023, [doi:10.6084/m9.figshare.21702600.v1](https://doi.org/10.6084/m9.figshare.21702600.v1), CC BY 4.0), evens out the scope lighting and makes it tile.
+
+```
+python pipeline/build_tissue_textures.py DSAD_DIR assets/materials/tissue
+```
+
+- `DSAD_DIR` holds the six photos and masks named in the script, at their paths inside `DSAD.zip` (21 GB; the files can be read out of the zip with HTTP range requests).
+- Output: 512 px `<name>_basecolor.png` and `<name>_normal.png` for liver, stomach, colon, pancreas, small_intestine and abdominal_wall, and a `manifest.json` that maps them to structure IDs, gives the tile size (5 cm) and the credit line. The credit must be shown wherever the textures are.
+- The photos are of other patients. They give an organ a real surface pattern, not that case's appearance. The normal maps are estimated from photo brightness, not measured. The dataset has no gallbladder, duct or vessel class.
+- The structure GLBs carry no UVs. Apply these by projecting along the three world axes (triplanar) in the shader. Not tested in Unity.
+- The dataset is 2D photos, so it cannot replace the CT cases as a source of anatomy.
