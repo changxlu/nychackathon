@@ -15,6 +15,7 @@ Routes
     GET /api/attempts/<id>        one attempt: score, metric rows, events, tool paths
     GET /api/attempts/<id>/score  the score output object alone (AGENTS.md section 3)
     GET /api/attempts/<id>/raw    the session .jsonl exactly as recorded
+    GET /api/attempts/<id>/coaching  coaching text for the attempt (model if a key is set, else fixed tips)
     GET /api/live                 live link status ({"enabled": false} without --live)
     POST /api/launch              send Contract 4 task_launch to the simulator (--live only)
     POST /api/ask                 typed question for the attending (--live only)
@@ -28,7 +29,9 @@ import sys
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
-from edu.scorer import cards_in_window, load_overlay_log, load_task, metric_rows, quiz_marks, score_file
+from edu.judge import claude
+from edu.judge.feedback import coaching
+from edu.scorer import cards_in_window, load_overlay_log, load_rubric, load_task, metric_rows, quiz_marks, score_file
 
 APP = Path(__file__).resolve().parent
 REPO = APP.parents[1]
@@ -47,6 +50,7 @@ class Library:
         self.session_dirs = [Path(d) for d in session_dirs]
         self.overlay_dirs = [Path(d) for d in overlay_dirs]
         self.contracts_dir = Path(contracts_dir)
+        self._coaching = {}
         self.assets_dir = Path(assets_dir)
         self.catalog = json.loads((APP / "catalog.json").read_text(encoding="utf-8"))
 
@@ -157,6 +161,24 @@ class Library:
                       has_overlay_log=overlay_path is not None)
         return detail
 
+    def coaching(self, session_id: str):
+        """Coaching in words for one attempt. The score is computed first, in
+        code; a model only words it, and its text is used only if the judge's
+        filter passes it. Kept per recording so a reload does not ask again."""
+        path = self.session_files().get(session_id)
+        if path is None:
+            return None
+        key = (str(path), path.stat().st_mtime_ns)
+        if key not in self._coaching:
+            score = self.score(session_id, path)
+            task = load_task(self.contracts_dir / "tasks" / f"{score['task_id']}.json")
+            rubric = load_rubric(REPO / "edu" / "data" / "rubrics" / f"{score['task_id']}.json", task)
+            result = coaching(score, metric_rows(task, score["metrics"]), rubric, claude.text_provider())
+            if result["source"] != "model" and result["rejected"] and any("provider failed" in r for r in result["rejected"]):
+                return result  # an outage is not remembered: the next visit asks again
+            self._coaching[key] = result
+        return self._coaching[key]
+
     def raw(self, session_id: str):
         path = self.session_files().get(session_id)
         return path.read_bytes() if path else None
@@ -234,7 +256,7 @@ class Handler(BaseHTTPRequestHandler):
                 return self._json({"attempts": self.library.attempts()})
             if route == "/api/live":
                 return self._json(self.live.status() if self.live else {"enabled": False})
-            match = re.fullmatch(r"/api/attempts/([^/]+)(/score|/raw)?", route)
+            match = re.fullmatch(r"/api/attempts/([^/]+)(/score|/raw|/coaching)?", route)
             if match:
                 return self._attempt(match.group(1), match.group(2))
             self._json({"error": "No such page."}, 404)
@@ -284,6 +306,14 @@ class Handler(BaseHTTPRequestHandler):
             if data is None:
                 return self._json({"error": f"No recorded session named {session_id}."}, 404)
             return self._send(200, "application/x-ndjson; charset=utf-8", data)
+        if part == "/coaching":
+            try:
+                result = self.library.coaching(session_id)
+            except Exception as err:
+                return self._json({"error": Library._clean(str(err) or type(err).__name__)}, 422)
+            if result is None:
+                return self._json({"error": f"No recorded session named {session_id}."}, 404)
+            return self._json({"lines": result["lines"], "source": result["source"]})
         detail = self.library.attempt(session_id)
         if detail is None:
             return self._json({"error": f"No recorded session named {session_id}."}, 404)

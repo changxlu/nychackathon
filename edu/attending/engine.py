@@ -259,7 +259,7 @@ class Attending:
             "structure_under_tool": self.last_contact,
         }
 
-    def ask(self, question: str, spoken: bool = False) -> list:
+    def ask(self, question: str, spoken: bool = False, model_reply=None) -> list:
         """Answer a learner's question with a card. Returns commands to send.
 
         A spoken question is already counted as an assist through B's
@@ -278,9 +278,10 @@ class Attending:
         practice = self.mode == "practice"
         context = self.context()
         reply = None
-        if practice and self.responder is not self.fixed:
+        if practice and (model_reply is not None or self.responder is not self.fixed):
             try:
-                reply = self.responder.answer(question.strip(), context)
+                # `model_reply` lets a caller fetch the model's answer without holding up telemetry.
+                reply = model_reply if model_reply is not None else self.responder.answer(question.strip(), context)
                 text = reply.get("text") if isinstance(reply, dict) else None
                 if not isinstance(text, str) or not text.strip() or len(text) > 400 or unsafe_wording(text):
                     reply = None

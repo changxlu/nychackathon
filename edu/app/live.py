@@ -78,10 +78,28 @@ class LiveBridge:
             self._state["phase"] = "launched"  # so a finished earlier task is not mistaken for this one
         return True
 
-    def ask(self, question: str) -> list:
-        """A typed question for the attending; returns the commands sent."""
+    def ask(self, question: str, spoken: bool = False) -> list:
+        """A question for the attending; returns the commands sent.
+
+        The model is asked outside the lock so telemetry and quiz cards keep
+        flowing while it thinks (AGENTS.md 4.17). Its text is still filtered
+        by the attending, which falls back to the fixed answer.
+        """
+        question = str(question)[:500]
         with self._lock:
-            commands = self.session.ask(str(question)[:500])
+            attending = self.session.attending
+            context = attending.context() if attending and attending.mode == "practice" else None
+            faq = attending.fixed.faq if attending else []
+        reply = None
+        if context is not None and question.strip():
+            try:
+                from edu.judge.claude import responder
+                model = responder(faq)
+                reply = model.answer(question.strip(), context) if model else None
+            except Exception:
+                reply = None
+        with self._lock:
+            commands = self.session.ask(question, spoken=spoken, model_reply=reply)
         return commands if self._send(commands) else []
 
     def _send(self, commands) -> bool:

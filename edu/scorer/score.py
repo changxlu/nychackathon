@@ -478,7 +478,9 @@ class SessionScorer:
                         over = _fmt(round(row["value"] - limit, decimals), decimals)
                         feedback.append(f"{label}: {shown}{unit}, {over}{unit} over the {bound}.")
 
-        # Sourced rubric rules count toward the verdict exactly like sourced limits.
+        # A sourced rule that was broken fails the attempt. Following the rules is not, on its own,
+        # a published pass line: with no sourced limit on any measure the verdict stays null.
+        measured = len(checks)
         for rule in rule_results(self.rubric, [(t, name, arg) for t, name, arg, _ in in_window]):
             if rule["broken"] is None:
                 flags.append(f"unsourced_rule:{rule['id']}")
@@ -494,7 +496,7 @@ class SessionScorer:
 
         if not complete:
             passed = False
-        elif not checks:
+        elif not measured and all(checks):
             passed = None
             flags.append("no_sourced_targets")
         else:
@@ -509,7 +511,8 @@ class SessionScorer:
         if level is not None:
             attempts = "1 attempt" if len(passes) == 1 else f"{len(passes)} attempts"
             feedback.append(f"Simulated entrustment level {level}, from the pass rate over {attempts} "
-                            f"in {self.header['mode']} mode. Not an official assessment.")
+                            f"in {self.header['mode']} mode. The mapping is this simulator's own, with no published "
+                            "source. Not an official assessment.")
 
         return {
             "schema_version": SCHEMA_VERSION,
@@ -630,22 +633,27 @@ def metric_rows(task: dict, metrics: dict) -> list:
     return rows
 
 
+MIN_ATTEMPTS_FOR_LEVEL = 3  # one or two attempts say nothing about a rate
+
+
 def entrustment_level(passes) -> int | None:
     """SIMULATED level from pass rate on one task (AGENTS.md section 4, point 14).
 
-    A placeholder mapping for the demo. It is not an ABS assessment and the UI
-    must label it "simulated". `passes` is the pass/fail of each attempt by one
+    A placeholder mapping for the demo. The cut points are this project's own
+    and have no published source; the feedback line says so. It is not an ABS
+    assessment and the UI must label it "simulated". Fewer than three judged
+    attempts give no level. `passes` is the pass/fail of each attempt by one
     learner on one task in one mode; practice and assessed are never mixed.
     """
     passes = list(passes)
-    if not passes:
+    if len(passes) < MIN_ATTEMPTS_FOR_LEVEL:
         return None
     rate = sum(1 for p in passes if p) / len(passes)
     if rate == 0:
         return 1
     if rate < 0.5:
         return 2
-    if rate < 0.8 or len(passes) < 3:
+    if rate < 0.8:
         return 3
     return 4
 

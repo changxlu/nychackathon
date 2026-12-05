@@ -55,11 +55,14 @@ class CholeTask(Tmp):
             for rule in load_rubric(path)["rules"]:
                 self.assertTrue(rule.get("source", "").strip(), f"{path.name}: {rule['id']}")
 
-    def test_clean_attempt_passes_on_the_sourced_rules(self):
+    def test_following_the_rules_is_not_a_pass(self):
+        """No measure of this task has a published limit, so a clean attempt gets no verdict."""
         good = [{"t": 45.0, "event": "clip_placed:cystic_duct", "tool": "clip_applier"},
                 {"t": 75.0, "event": "cut:cystic_duct", "tool": "scissors"}]
         result = score_file(self.write(chole(good)), assets_dir=FIXTURE_ASSETS)
-        self.assertIs(result["pass"], True)
+        self.assertIsNone(result["pass"])
+        self.assertIsNone(result["entrustment_level"])
+        self.assertIn("no_sourced_targets", result["flags"])
         self.assertEqual([f for f in result["flags"] if f.startswith("rule_broken")], [])
 
     def test_clip_before_critical_view_fails(self):
@@ -295,7 +298,7 @@ class AttendingEngine(Tmp):
                             overlay_log_path=self.tmp / "s_c.overlay.jsonl")
         self.assertEqual(result["quiz"], {"asked": 3, "correct": 1})
         self.assertEqual(result["assists"], 0)
-        self.assertEqual(result["flags"], [])
+        self.assertEqual(result["flags"], ["no_sourced_targets"])
 
 
 class JudgeGate(Tmp):

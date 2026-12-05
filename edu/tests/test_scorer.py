@@ -405,17 +405,26 @@ class Honesty(ScorerCase):
 
     def test_entrustment_feedback_says_simulated(self):
         result = score_file(REPO / "sessions" / "fake_peg_assessed.jsonl")
-        self.assertTrue(any("Simulated entrustment level 3" in line and "Not an official assessment" in line
-                            for line in result["feedback"]), result["feedback"])
+        self.assertIsNone(result["entrustment_level"])  # one attempt is not a rate
+        self.assertFalse(any("entrustment" in line for line in result["feedback"]), result["feedback"])
+        history = self.tmp / "history"
+        history.mkdir()
+        for n in range(2):
+            head = dict(HEADER, session_id=f"s_h{n}", mode="assessed")
+            (history / f"s_h{n}.jsonl").write_text("".join(json.dumps(x) + "\n" for x in [head] + COMPLETE))
+        result = score_file(self.write(COMPLETE, mode="assessed", session_id="s_now"), history_dir=history)
+        self.assertTrue(any("Simulated entrustment level 4" in line and "no published source" in line
+                            and "Not an official assessment" in line for line in result["feedback"]), result["feedback"])
 
 
 class Entrustment(ScorerCase):
     def test_mapping(self):
         self.assertIsNone(entrustment_level([]))
-        self.assertEqual(entrustment_level([False, False]), 1)
+        self.assertIsNone(entrustment_level([False, False]))  # fewer than three attempts: no level
+        self.assertIsNone(entrustment_level([True]))
+        self.assertEqual(entrustment_level([False, False, False]), 1)
         self.assertEqual(entrustment_level([True, False, False]), 2)
         self.assertEqual(entrustment_level([True, True, False]), 3)
-        self.assertEqual(entrustment_level([True]), 3)  # one pass is not enough for the top level
         self.assertEqual(entrustment_level([True, True, True, True, False]), 4)
 
     def test_history_never_mixes_practice_and_assessed(self):
