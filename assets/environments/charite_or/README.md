@@ -13,7 +13,7 @@ Show the credit line wherever the room is shown.
 ## Format
 - glTF 2.0 binary, meters, right-handed, +Y up. Import with no extra flip or scale.
 - Origin: on the floor at the operating-table column (floor is y = 0 within about 5 cm).
-- Size about 6.7 x 3.1 x 7.3 m. 38,423 triangles in 5 meshes, four 2048 px JPEG textures, 3.0 MB.
+- Size about 6.7 x 3.1 x 7.3 m. 29,722 triangles in 5 meshes, four 2048 px JPEG textures, 2.7 MB.
 - Materials use `KHR_materials_unlit` (lighting is baked into the photos). POSITION, NORMAL and TEXCOORD_0 are present.
 - The table has only its base column; there is no table top or patient. The room is not aligned to any case: B places the case relative to the table.
 
