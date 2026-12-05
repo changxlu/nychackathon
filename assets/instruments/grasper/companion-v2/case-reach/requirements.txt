@@ -1,0 +1,7 @@
+# Tested versions, Python 3.13; no engine, CAD application or graphics required.
+numpy==2.5.5
+scipy==1.18.1
+trimesh==5.2.2
+manifold3d==3.5.5
+nibabel==5.5.0
+remotezip==0.12.6

@@ -1,0 +1,342 @@
+{
+  "schema_version": 1,
+  "asset": "grasper_closed.glb",
+  "asset_sha256": "742323c70b0350ac61045e561854599f7ca0724a432688e70e6b00025bbc195e",
+  "reference_root": "grasper_root",
+  "coordinate_system": "Authored right-handed glTF: +Z distal, +Y tool-up, +X transverse. Positions in metres. Rotations are unit [x,y,z,w], local-to-root, in the closed pose. Scale is one. Basis vectors are columns expressed in root coordinates. No Unity handedness conversion applied.",
+  "rest_pose": "Both jaws closed. Four records bind existing GLB nodes; two null source_node_path records are sidecar-only. Never add these transforms twice.",
+  "frame_count": 6,
+  "frames": [
+    {
+      "name": "tip_ref_closed",
+      "role": "closed_tip_point",
+      "source_node_path": "grasper_root/tip_ref_closed",
+      "position_root_m": [
+        0.0,
+        0.0,
+        0.3532
+      ],
+      "rotation_local_to_root_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "basis_root": {
+        "+X": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "+Y": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "+Z": [
+          0.0,
+          0.0,
+          1.0
+        ]
+      },
+      "basis_meaning": "+X transverse / pin axis; +Y tool-up; +Z distal along the shaft.",
+      "use": "Use this fixed nose-plane centre for closed reach, never as a physical contact point."
+    },
+    {
+      "name": "shaft_axis_origin",
+      "role": "shaft_axis",
+      "source_node_path": "grasper_root/shaft_axis_origin",
+      "position_root_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_local_to_root_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "basis_root": {
+        "+X": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "+Y": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "+Z": [
+          0.0,
+          0.0,
+          1.0
+        ]
+      },
+      "basis_meaning": "+X transverse / pin axis; +Y tool-up; +Z distal along the shaft.",
+      "use": "Use the line origin + s·(+Z) for insertion, axial alignment and roll.",
+      "axis_local": [
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "name": "grasper_jaw_left",
+      "role": "left_jaw_pivot",
+      "source_node_path": "grasper_root/grasper_jaw_left",
+      "position_root_m": [
+        0.0,
+        0.0,
+        0.33
+      ],
+      "rotation_local_to_root_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "basis_root": {
+        "+X": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "+Y": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "+Z": [
+          0.0,
+          0.0,
+          1.0
+        ]
+      },
+      "basis_meaning": "At rest +X transverse / pin axis; +Y tool-up; +Z distal along the shaft. A positive opening command uses +X.",
+      "use": "Rotate the left jaw about its own pin origin; positive X sends the nose toward −Y.",
+      "joint": {
+        "axis_local": [
+          1,
+          0,
+          0
+        ],
+        "axis_root_closed": [
+          1,
+          0,
+          0
+        ],
+        "opening_axis_root_closed": [
+          1,
+          0,
+          0
+        ],
+        "command_magnitude_range_deg": [
+          0,
+          25
+        ],
+        "opening_sign": 1,
+        "closed_angle_deg": 0,
+        "closed_to_open_signed_deg": [
+          0,
+          25
+        ],
+        "signed_min_deg": 0,
+        "signed_max_deg": 25
+      }
+    },
+    {
+      "name": "grasper_jaw_right",
+      "role": "right_jaw_pivot",
+      "source_node_path": "grasper_root/grasper_jaw_right",
+      "position_root_m": [
+        0.0,
+        0.0,
+        0.33
+      ],
+      "rotation_local_to_root_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "basis_root": {
+        "+X": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "+Y": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "+Z": [
+          0.0,
+          0.0,
+          1.0
+        ]
+      },
+      "basis_meaning": "At rest +X transverse / pin axis; +Y tool-up; +Z distal along the shaft. A positive opening command uses −X.",
+      "use": "Rotate the right jaw about its own pin origin; negative X sends the nose toward +Y.",
+      "joint": {
+        "axis_local": [
+          1,
+          0,
+          0
+        ],
+        "axis_root_closed": [
+          1,
+          0,
+          0
+        ],
+        "opening_axis_root_closed": [
+          -1,
+          0,
+          0
+        ],
+        "command_magnitude_range_deg": [
+          0,
+          25
+        ],
+        "opening_sign": -1,
+        "closed_angle_deg": 0,
+        "closed_to_open_signed_deg": [
+          0,
+          -25
+        ],
+        "signed_min_deg": -25,
+        "signed_max_deg": 0
+      }
+    },
+    {
+      "name": "grasper_trocar_pivot",
+      "role": "default_trocar_point",
+      "source_node_path": null,
+      "position_root_m": [
+        0.0,
+        0.0,
+        0.16275
+      ],
+      "rotation_local_to_root_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "basis_root": {
+        "+X": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "+Y": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "+Z": [
+          0.0,
+          0.0,
+          1.0
+        ]
+      },
+      "basis_meaning": "+X transverse / pin axis; +Y tool-up; +Z distal along the shaft.",
+      "use": "Initialize the virtual port station here; recompute its root coordinate from the current insertion and scene port.",
+      "site": "Sidecar assumption: midpoint of the nominal straight shaft, not the distal collision proxy; no authored trocar node, anatomy site or fixed world location."
+    },
+    {
+      "name": "grasper_vr_grip",
+      "role": "handle_grip",
+      "source_node_path": null,
+      "position_root_m": [
+        0.0,
+        -0.051,
+        -0.076
+      ],
+      "rotation_local_to_root_xyzw": [
+        0.275637355817,
+        0.0,
+        0.0,
+        0.961261695938
+      ],
+      "basis_root": {
+        "+X": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "+Y": [
+          0.0,
+          0.848048096156,
+          0.529919264233
+        ],
+        "+Z": [
+          0.0,
+          -0.529919264233,
+          0.848048096156
+        ]
+      },
+      "basis_meaning": "+X aperture normal toward +root X; +Z proximal-ring major axis toward distal; +Y = +Z × +X (ring minor axis).",
+      "use": "Use as a handle-side attachment; calibrate a separate controller-to-grip offset for each runtime/device.",
+      "site": "Sidecar assumption: centre of the proximal handle aperture, in air, not a skin/metal contact point or calibrated OpenXR grip pose."
+    }
+  ],
+  "moving_contact_witnesses": [
+    {
+      "name": "left_contact_ref",
+      "source_node_path": "grasper_root/grasper_jaw_left/left_contact_ref",
+      "parent_jaw_path": "grasper_root/grasper_jaw_left",
+      "position_jaw_local_m": [
+        0.0,
+        0.0,
+        0.0224
+      ],
+      "position_root_at_rest_m": [
+        0.0,
+        0.0,
+        0.3524
+      ],
+      "use": "Follow the parent jaw; this is one moving distal face witness, not the whole eligible surface or a collision event."
+    },
+    {
+      "name": "right_contact_ref",
+      "source_node_path": "grasper_root/grasper_jaw_right/right_contact_ref",
+      "parent_jaw_path": "grasper_root/grasper_jaw_right",
+      "position_jaw_local_m": [
+        0.0,
+        0.0,
+        0.0224
+      ],
+      "position_root_at_rest_m": [
+        0.0,
+        0.0,
+        0.3524
+      ],
+      "use": "Follow the parent jaw; this is one moving distal face witness, not the whole eligible surface or a collision event."
+    }
+  ],
+  "trocar_kinematics": {
+    "nominal_straight_shaft_station_interval_m": [
+      0.0,
+      0.3255
+    ],
+    "default_station_m": 0.16275,
+    "formula": "s = s0 − Δi, where positive Δi advances the root in +Z through a held scene port from the default pose; p_port_root = [0,0,s].",
+    "external_port": "For any current scene port P, use u = R_root_to_scene^T (P − t_root_in_scene); s = u.z. Check |u.xy| against your alignment tolerance instead of silently snapping or clamping. P belongs to the scenario and can change.",
+    "reach_test": "If an external port lies on the axis and a distal target equals the closed tip, s = z_tip − distance(port,target). Reject s outside the straight shaft span; do not substitute the default station for a case-specific one.",
+    "scope": "No physical body-wall fixation, port trajectory, or anatomy location is inferred."
+  },
+  "grip_convention": {
+    "basis_evidence": "Actual handle STEP proximal aperture: ELLIPSE #7928 → placement #7929 → centre #7930, plane normal #7931, major direction #7932. Use the normal pointing +root X and major direction pointing +root Z.",
+    "attachment_math": "T_scene_root = T_scene_grip · inverse(T_root_grip). Apply the device/controller profile offset before this equation; it is not supplied.",
+    "scope": "Geometry-based registration choice for either instance; not a measured controller pose, hand pose, handedness conversion or OpenXR grip/aim calibration."
+  },
+  "source_links": {
+    "visual": "https://github.com/changxlu/nychackathon/blob/005ee1f61af5ace7f665e88eb42f02e9efda2db1/assets/instruments/grasper/grasper_closed.glb",
+    "contact_contract": "https://github.com/changxlu/nychackathon/blob/fc1b5d9e0d22ee17271599a5fc1e53ba6f5d0aba/assets/instruments/grasper/companion-v2/grasper_contact_reference.json",
+    "instrument_spec_commit": "https://github.com/changxlu/nychackathon/commit/1122879cd850a1900951158c5926c84d1d949bde"
+  },
+  "validation": "tool-frames/validation.json"
+}

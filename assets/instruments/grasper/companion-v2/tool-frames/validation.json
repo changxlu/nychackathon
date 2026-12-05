@@ -1,0 +1,203 @@
+{
+  "result": "PASS",
+  "scope": "Offline frozen GLB + handle STEP + legacy datums + v2 contact manifest and physical gap table. No Unity/OpenXR, anatomy reach, port-fit or clinical validation.",
+  "input_sha256": {
+    "grasper_closed.glb": "742323c70b0350ac61045e561854599f7ca0724a432688e70e6b00025bbc195e",
+    "parts/grasper_handle.step": "ead621e06b22769b2866d767b71d912a078b6abe6de926fb3b2ce46bba589e4f",
+    "frames.json": "0cca64ee26d36833cc8a22cc3655ad99477ca766fbc732018c8cfb37a18ff4aa",
+    "grasper_contact_reference.json": "b3796907859d0dd52921fc3cf91206f06666372d0570c625d446e39e67888a14",
+    "geometry/pose_gaps.csv": "a89a85bd1b349fb8d25eb9c204ed3f13b80311eb981a076f51389f2e68419da2"
+  },
+  "frozen_visual_bytes": 195484,
+  "mesh_triangle_count": {
+    "grasper_shaft": 228,
+    "grasper_hinge": 720,
+    "grasper_jaw_left": 2230,
+    "grasper_jaw_right": 2230,
+    "grasper_handle": 3600
+  },
+  "frames_checked": 6,
+  "new_glb_nodes": 0,
+  "rotation_checks": {
+    "max_abs_quaternion_length_minus_one": 3.06e-13,
+    "max_abs_basis_orthonormality_residual": 9.4e-13,
+    "max_abs_quaternion_vs_basis_entry_residual": 3.55e-13,
+    "minimum_basis_determinant": 0.99999999999906,
+    "required_error_below": 1e-10
+  },
+  "tip_and_jaws": {
+    "pivot_coincidence_error_m": 0.0,
+    "jaw_pivot_root_m": [
+      0.0,
+      0.0,
+      0.33
+    ],
+    "fixed_reach_tip_root_m": [
+      0.0,
+      0.0,
+      0.3532
+    ],
+    "tip_minus_closed_witness_axial_m": 0.0008,
+    "nearest_triangle_distances_at_rest": {
+      "left": {
+        "witness_to_visual_surface_m": 0.0,
+        "fixed_tip_to_visual_surface_m": 0.000168200566,
+        "jaw_distal_plane_error_m": 2.95e-10
+      },
+      "right": {
+        "witness_to_visual_surface_m": 0.0,
+        "fixed_tip_to_visual_surface_m": 0.000168200566,
+        "jaw_distal_plane_error_m": 2.95e-10
+      }
+    },
+    "samples": [
+      {
+        "per_jaw_deg": 0.0,
+        "included_deg": 0.0,
+        "left_witness_root_m": [
+          0.0,
+          0.0,
+          0.3524
+        ],
+        "right_witness_root_m": [
+          0.0,
+          0.0,
+          0.3524
+        ],
+        "witness_separation_m": 0.0
+      },
+      {
+        "per_jaw_deg": 12.5,
+        "included_deg": 25.0,
+        "left_witness_root_m": [
+          0.0,
+          -0.004848247352,
+          0.351869030559
+        ],
+        "right_witness_root_m": [
+          0.0,
+          0.004848247352,
+          0.351869030559
+        ],
+        "witness_separation_m": 0.009696494704
+      },
+      {
+        "per_jaw_deg": 25.0,
+        "included_deg": 50.0,
+        "left_witness_root_m": [
+          0.0,
+          -0.009466649063,
+          0.35030129443
+        ],
+        "right_witness_root_m": [
+          0.0,
+          0.009466649063,
+          0.35030129443
+        ],
+        "witness_separation_m": 0.018933298126
+      }
+    ],
+    "poses_checked": 101,
+    "max_witness_separation_vs_v2_distal_visual_gap_error_m": 4.9e-14,
+    "gap_tolerance_m": 1e-10,
+    "interpretation": "Distances are to triangles on the frozen visual; a face witness on each jaw is not a contact event. Only v2 finite patches qualify as active surfaces."
+  },
+  "shaft_and_trocar": {
+    "glb_axis_unit": [
+      0.0,
+      0.0,
+      1.0
+    ],
+    "glb_end_ring_centres_root_m": [
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.325499981642
+      ]
+    ],
+    "glb_end_ring_radii_m": [
+      0.002499999984,
+      0.002499999984
+    ],
+    "cad_straight_tube_envelope_m": [
+      0.0,
+      0.3255
+    ],
+    "assumed_default_root_m": [
+      0.0,
+      0.0,
+      0.16275
+    ],
+    "oblique_pose_slide_examples": [
+      {
+        "insertion_delta_m": -0.04,
+        "current_port_station_root_z_m": 0.20275,
+        "port_to_closed_tip_m": 0.15045
+      },
+      {
+        "insertion_delta_m": 0.0,
+        "current_port_station_root_z_m": 0.16275,
+        "port_to_closed_tip_m": 0.19045
+      },
+      {
+        "insertion_delta_m": 0.04,
+        "current_port_station_root_z_m": 0.12275,
+        "port_to_closed_tip_m": 0.23045
+      }
+    ],
+    "max_scene_or_reach_roundtrip_error_m": 1e-16,
+    "roundtrip_tolerance_m": 1e-12
+  },
+  "handle_section_vs_cad": {
+    "method": "STEP #7928 (also #8061, #8418; outer #1458, #1713). Independently cut frozen handle triangles in plane X=0, discard exterior loop by area, fit ellipse to the more proximal of two interior loops. Initialise using only mesh section PCA, not CAD.",
+    "other_aperture_centre_root_m": [
+      0.0,
+      -0.053,
+      -0.0275
+    ],
+    "cad_grip_origin_root_m": [
+      0.0,
+      -0.051,
+      -0.076
+    ],
+    "cad_inner_major_minor_semi_axes_m": [
+      0.0135,
+      0.0094
+    ],
+    "cad_normal_root": [
+      1.0,
+      0.0,
+      0.0
+    ],
+    "cad_major_axis_toward_distal_root": [
+      0.0,
+      -0.529919264233,
+      0.848048096156
+    ],
+    "cad_angle_about_X_deg": 32.0,
+    "section_vertices": 63,
+    "mesh_fitted_centre_root_m": [
+      0.0,
+      -0.051006061905,
+      -0.075991860312
+    ],
+    "mesh_fitted_major_minor_semi_axes_m": [
+      0.013511339345,
+      0.009408633645
+    ],
+    "mesh_fitted_angle_about_X_deg": 32.0106318,
+    "centre_error_m": 1.0148952e-05,
+    "angle_error_deg": 0.0106318,
+    "max_semi_axis_error_m": 1.1339345e-05,
+    "gates": {
+      "centre_and_semi_axis_errors_below_m": 0.0001,
+      "angle_error_below_deg": 0.25
+    }
+  },
+  "operational_limit": "Offline geometry validated; device alignment, tracking, import conversion, interaction and comfort are untested."
+}
