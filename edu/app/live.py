@@ -75,6 +75,7 @@ class LiveBridge:
             return False
         with self._lock:
             self._state["launch_sent"] = {k: command[k] for k in ("task_id", "case_id", "mode", "user_id")}
+            self._state["phase"] = "launched"  # so a finished earlier task is not mistaken for this one
         return True
 
     def ask(self, question: str) -> list:
