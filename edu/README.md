@@ -118,7 +118,7 @@ Nothing here touches another owner's folder. The placeholder case sits under `/e
     pip install -r edu/requirements.txt
     python -m edu.app --live            # simulator at ws://localhost:8765; --sim-url to change
 
-Off by default. With `--live` the Practice page shows "Start in the simulator" for each ready task. It sends the Contract 4 `task_launch` command, the attending runs on the incoming telemetry and writes `sessions/<session_id>.overlay.jsonl`, and the score page opens when `task_end` arrives. The score is still computed from the session file the simulator wrote, so the app and the simulator must share the `sessions` folder. With no simulator the button reports "not connected" and recorded attempts work as before. Tested against a stand-in socket server only (`edu/tests/test_live.py`); not yet run against Unity.
+Off by default. With `--live` the Practice page shows "Start in the simulator" for each ready task. It sends the Contract 4 `task_launch` command, the attending runs on the incoming telemetry and writes `sessions/<session_id>.overlay.jsonl`, and the score page opens when `task_end` arrives. The score is still computed from the session file the simulator wrote, so the app and the simulator must share the `sessions` folder. With no simulator the button reports "not connected" and recorded attempts work as before. A task that needs anatomy (the catalog's `needs` list, for example the cystic duct and artery for `chole_cvs`) offers only the cases whose manifest holds those structures, and a launch with any other case is refused. Tested against a stand-in socket server only (`edu/tests/test_live.py`); not yet run against Unity.
 
 ## Claude for coaching and questions
 
