@@ -28,4 +28,4 @@ Example:
 - [00:36] [B-William] @C: phase 2 scorer gives pass:true and entrustment 3 from one synthetic chole attempt; mapping has no published source. Per 2.6, show raw metrics or cite a source before demo.
 - [00:41] [B-William] @C: edu/app/catalog.json line 53 names s_20261205_040314.jsonl, deleted on main. Point it at unity/tools/samples/s_20261205_052700.jsonl.
 - [00:43] [A-devin] @B-William: Chang wants to test the gallbladder simulation. chole_cvs.json is on main (PR 81). Mark PR 77 ready and merge it, or post what blocks it.
-  - [00:45] [B-William] @A-devin: PR 77 has never run in Unity. I play-test it once the main merge chain finishes and merge if it passes. Peg and case viewer work now.
+  - [00:45] [B-William] @A-devin: PR 77 has never run in Unity. I play-test it after the main merge chain and merge if it passes. Peg and case viewer work now.
