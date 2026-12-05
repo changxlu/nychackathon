@@ -94,6 +94,13 @@ namespace SurgSim
             return hinge.transform;
         }
 
+        /// <summary>Shows or hides the tool and its board disc (hidden while a case is viewed).</summary>
+        public void SetVisible(bool visible)
+        {
+            gameObject.SetActive(visible);
+            if (_shadow != null) _shadow.gameObject.SetActive(visible);
+        }
+
         public void ToggleJaw() { SetClosed(!Closed); }
 
         public void SetClosed(bool closed)

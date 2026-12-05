@@ -14,6 +14,14 @@ VR surgical rehearsal trainer. **Training only. Not for clinical use.** De-ident
 - Physics is Unity built-in (no iMSTK). Telemetry `force` is `null`.
 - Session files go to `<repo>/sessions/`. `-sessionsDir <path>` on the command line changes that.
 
+## Anatomy view (A's cases)
+- Press **V** (while no task is running) to cycle: peg board, then each case under `<repo>/assets`, then back. `-case case_001` on the command line opens a case at start.
+- The loader reads `assets/<case_id>/manifest.json` (Contract 1) and imports each GLB at runtime with glTFast. Nothing is copied into this project. Run `git lfs pull` in the repo first, or the GLBs are only pointers and the loader says so.
+- No flip, rotation or scale is added. glTFast negates X when it converts glTF to Unity, so in Unity world space (and in telemetry) **+X is the patient's left, +Y is superior, +Z is posterior**.
+- The default camera is anterior: the patient's right is on your left, so the liver is on the left of the screen. Drag to orbit, scroll to zoom.
+- Each structure gets a root GameObject named by its ID, an `AnatomyStructure` component (critical, tissue, origin) and a mesh collider. Overlay `anchor` and `highlight` resolve to these.
+- A manifest problem (wrong `schema_version`, `case_id` not matching the folder, unknown tissue or origin, duplicate or invalid ID, missing mesh) fails the whole load with an error in the console.
+
 ## Controls (desktop fallback)
 | Input | Action |
 |---|---|
@@ -24,12 +32,13 @@ VR surgical rehearsal trainer. **Training only. Not for clinical use.** De-ident
 | Enter | Start the task (the first grasp also starts it) |
 | R | Restart. An unfinished session is closed without `task_end` |
 | M | Switch practice/assessed, before the start only |
+| V | Anatomy view: next case, then back to the peg board (not during a task) |
 | Hold T | Push-to-talk (`talk_start` / `talk_end`) |
 | 1 to 9 | Answer the visible quiz card |
 
 The jaws turn yellow when closing would pick an object up. The dark disc on the board is under the tip.
 
-Command-line switches: `-sessionsDir <path>`, `-mode practice|assessed`, `-noBootstrap`, `-overlayDebug` (F1 to F4 inject sample overlay commands).
+Command-line switches: `-sessionsDir <path>`, `-mode practice|assessed`, `-case <case_id>`, `-assetsDir <path>`, `-noBootstrap`, `-overlayDebug` (F1 to F4 inject sample overlay commands).
 
 ## Telemetry (Contract 2 and 4)
 - Session files: `sessions/<session_id>.jsonl`, UTF-8, one JSON object per line.
@@ -39,9 +48,9 @@ Command-line switches: `-sessionsDir <path>`, `-mode practice|assessed`, `-noBoo
 | Path | Holds |
 |---|---|
 | `Assets/Scripts/Core` | Pure C# (`SurgSim.Core`), no `UnityEngine`: IDs, telemetry line formats, session writer, WebSocket server |
-| `Assets/Scripts/Runtime` | Bootstrap, instruments, physics, telemetry wiring |
+| `Assets/Scripts/Runtime` | Bootstrap, instruments, physics, telemetry wiring, case loader and anatomy view |
 | `Assets/Scripts/Overlay` | Generic overlay renderer for Contract 4 |
-| `cs-tests` | .NET test harness for `Core`, outside `Assets` so Unity ignores it |
+| `cs-tests` | Tests outside `Assets` so Unity ignores them: Core unit tests, type-check, Play mode test |
 | `tools` | Helper scripts |
 
 ## Tests (no Unity window needed)
@@ -56,9 +65,21 @@ python3 ws_test.py              # real WebSocket client against WsServer
 cd .. && python3 -m unittest discover -s tools/tests
 ```
 
+## Play mode test (no person at the keyboard)
+```sh
+cs-tests/playtest.sh            # about 2 minutes; the project must not be open in another editor
+```
+Starts a headless editor, enters Play mode, and:
+- runs `cs-tests/playmode/Autopilot.cs`: a full peg transfer with scripted graspers (12 transfers with hand-offs, one drop, push-to-talk, a quiz answer sent by a socket client);
+- validates the recorded session (`--strict --strict-rate`) and checks the WebSocket stream is byte-identical to the file;
+- runs `cs-tests/playmode/CaseImport.cs` and `check_case_import.py`: every case under `assets` loads, matches its raw GLB (meters, no added transform, same triangles, outward faces) and passes the liver-on-right test;
+- fails on any console error.
+
+It does not cover mouse and keyboard input, on-screen layout, or a headset.
+
 ## Driving the editor from the command line
 `com.unity.pipeline` (in `Packages/manifest.json`) lets the Unity CLI start Play mode and run C# in a headless editor. It is an editor tool only and is not part of a build.
 ```sh
 unity run .                     # import and compile headless, exit code 0 = no compile errors
 ```
-`tools/samples/s_20261205_040314.jsonl` was recorded this way: the real scene and physics in Play mode, with the graspers moved by a script instead of a person. It passes `tools/validate_session.py --strict --strict-rate`.
+`tools/samples/s_20261205_040314.jsonl` was recorded this way (the autopilot above): the real scene and physics in Play mode, with the graspers moved by a script instead of a person. It passes `tools/validate_session.py --strict --strict-rate`.
