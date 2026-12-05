@@ -17,6 +17,9 @@ HERE=$(cd "$(dirname "$0")" && pwd)
 PROJECT=$(cd "$HERE/.." && pwd)
 REPO=$(cd "$PROJECT/.." && pwd)
 OUT=${1:-$(mktemp -d)}
+# WS_PORT: socket port for this run. Default 8765 (the contract port). Set another one only to run
+# beside a second Unity editor on the same machine.
+WS_PORT=${WS_PORT:-8765}
 mkdir -p "$OUT/sessions"
 OUT=$(cd "$OUT" && pwd)
 UNITY_APP=${UNITY_APP:-/Applications/Unity/Hub/Editor/$(sed -n 's/^m_EditorVersion: //p' "$PROJECT/ProjectSettings/ProjectVersion.txt")/Unity.app}
@@ -30,7 +33,7 @@ cmd() { unity command "$@" --project-path "$PROJECT"; }
 fail=0
 note() { echo "== $*"; }
 
-"$BIN" -batchmode -projectPath "$PROJECT" -logFile "$OUT/editor.log" -sessionsDir "$OUT/sessions" >/dev/null 2>&1 &
+"$BIN" -batchmode -projectPath "$PROJECT" -logFile "$OUT/editor.log" -sessionsDir "$OUT/sessions" -wsPort "$WS_PORT" >/dev/null 2>&1 &
 EDITOR_PID=$!
 quit_editor() {
   cmd editor.playmode stop >/dev/null 2>&1
@@ -50,7 +53,7 @@ cmd editor.playmode start >/dev/null 2>&1 || { echo "FAIL: could not enter Play 
 unity status --until-ready --project-path "$PROJECT" --timeout 900 >/dev/null 2>&1 || { echo "FAIL: Play mode did not become ready within 15 minutes (machine too busy? see the log)"; exit 1; }
 
 note "peg transfer autopilot"
-python3 "$PROJECT/tools/ws_client.py" --events-only --send-quiz --send-after 8 --duration 75 --out "$OUT/ws-capture.jsonl" >"$OUT/ws-client.log" 2>&1 &
+python3 "$PROJECT/tools/ws_client.py" --url "ws://localhost:$WS_PORT" --events-only --send-quiz --send-after 8 --duration 75 --out "$OUT/ws-capture.jsonl" >"$OUT/ws-client.log" 2>&1 &
 WS_PID=$!
 sleep 1
 unity command script eval --timeout 200 --project-path "$PROJECT" -- --file "$HERE/playmode/Autopilot.cs" --timeout 180 >"$OUT/autopilot.txt" 2>&1

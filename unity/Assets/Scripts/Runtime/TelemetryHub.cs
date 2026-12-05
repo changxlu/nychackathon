@@ -26,6 +26,24 @@ namespace SurgSim
     public class TelemetryHub : MonoBehaviour
     {
         public const int Port = 8765;
+
+        /// <summary>
+        /// Port the server listens on: 8765 (AGENTS.md 4.11) unless the command line has -wsPort N.
+        /// The switch exists only so a test editor can run beside another one on the same machine;
+        /// the demo and every other owner always use 8765.
+        /// </summary>
+        public static int ListenPort
+        {
+            get
+            {
+                int port;
+                string arg = RepoPaths.Arg("-wsPort");
+                if (arg != null && int.TryParse(arg, System.Globalization.NumberStyles.None,
+                        System.Globalization.CultureInfo.InvariantCulture, out port) && port > 0 && port < 65536)
+                    return port;
+                return Port;
+            }
+        }
         public const double PoseHz = 30.0;
         const string UserId = "u_01";
 
@@ -67,14 +85,14 @@ namespace SurgSim
             Instance = this;
             try
             {
-                _ws = new WsServer(Port);
+                _ws = new WsServer(ListenPort);
                 _ws.Start();
             }
             catch (Exception e)
             {
                 if (_ws != null) { try { _ws.Dispose(); } catch { } }
                 _ws = null;
-                Debug.LogError("[TelemetryHub] WebSocket server failed to start on port " + Port +
+                Debug.LogError("[TelemetryHub] WebSocket server failed to start on port " + ListenPort +
                                " (already in use?). Telemetry goes to the session file only. " + e.Message);
             }
         }
