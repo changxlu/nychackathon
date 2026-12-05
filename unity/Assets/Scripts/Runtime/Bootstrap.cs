@@ -77,6 +77,13 @@ namespace SurgSim
             chole.Right = right;
             chole.Cam = cam;
 
+            // Contract 4 task_launch from the web app, behind "-taskLaunch" until B and C have tested it together.
+            var launch = root.AddComponent<TaskLaunch>();
+            launch.Hub = hub;
+            launch.Peg = task;
+            launch.Chole = chole;
+            launch.View = view;
+
             // Operating room around any loaded case ("-site <site_id>", contracts/environment.md). Display only.
             root.AddComponent<SurgSim.Room.SiteRoomStage>();
         }

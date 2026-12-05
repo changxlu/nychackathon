@@ -67,7 +67,38 @@ namespace SurgSim
             }
         }
         public const double PoseHz = 30.0;
-        const string UserId = "u_01";
+        /// <summary>user_id written into the next session header when nobody set one.</summary>
+        public const string DefaultUserId = "u_01";
+        /// <summary>user_id for the next session header (Contract 2). Set by task_launch; "-userId &lt;id&gt;" on the command line.</summary>
+        public string UserId { get; private set; } = ValidUserId(RepoPaths.Arg("-userId")) ? RepoPaths.Arg("-userId") : DefaultUserId;
+
+        /// <summary>True for 1 to 40 of [A-Za-z0-9_-] (contracts/commands.schema.json user_id).</summary>
+        public static bool ValidUserId(string id)
+        {
+            if (string.IsNullOrEmpty(id) || id.Length > 40) return false;
+            foreach (char ch in id)
+                if (!((ch >= 'a' && ch <= 'z') || (ch >= 'A' && ch <= 'Z') || (ch >= '0' && ch <= '9') || ch == '_' || ch == '-')) return false;
+            return true;
+        }
+
+        /// <summary>Sets the user_id for the next session header. False (unchanged) when the id is not valid.</summary>
+        public bool SetUserId(string id)
+        {
+            if (!ValidUserId(id)) return false;
+            UserId = id;
+            return true;
+        }
+
+        /// <summary>
+        /// One line to the socket clients only, never to the session file (the task_launch reply, Contract 4).
+        /// Not kept for clients that connect later. Never throws.
+        /// </summary>
+        public void SendSocketOnly(string line)
+        {
+            if (string.IsNullOrEmpty(line) || _ws == null) return;
+            try { _ws.Broadcast(line); }
+            catch (Exception e) { Debug.LogWarning("[TelemetryHub] socket send failed: " + e.Message); }
+        }
 
         public static TelemetryHub Instance;
 
