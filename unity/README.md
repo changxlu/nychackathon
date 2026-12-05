@@ -96,8 +96,8 @@ Every switch the code reads (`RepoPaths.Arg` / `RepoPaths.HasFlag`), as of this 
 | `-replayLoop` | Loop the replay | off |
 | `-noBootstrap` | Build nothing (tests) | off |
 | `-overlayDebug` | Hand test only: F1 quiz, F2 caption, F3 hint and label, F4 clear, Shift+F4 bad input. Ignores the mode, and turns off F1/F2 for chole: never in an assessed attempt or the demo | off |
-| `-hologramCards` | Quiz, hint and label cards fade and scale in and out (0.25 s / 0.15 s), and an anchored card docks top-right while its structure is off screen ([edu/hologram-card-spec.md](../edu/hologram-card-spec.md), motion and dock only) | off |
-| `-reducedMotion` | With `-hologramCards`: no scale, 0.1 s fades. Also stops the highlight pulse | off |
+| `-hologramCards` | Hologram cards ([edu/hologram-card-spec.md](../edu/hologram-card-spec.md)): quiz, hint and label cards get rounded corners, an accent rim, an outer glow and scanlines, and fade and scale in and out (0.25 s / 0.15 s); an anchored card docks top-right while its structure is off screen. Captions only fade | off |
+| `-reducedMotion` | With `-hologramCards`: no scale, 0.1 s fades, no scanlines. Also stops the highlight pulse | off |
 
 ## Telemetry (Contract 2 and 4)
 - Session files: `sessions/<session_id>.jsonl`, UTF-8, one JSON object per line.

@@ -167,6 +167,8 @@ namespace SurgSim.Overlay
             public CanvasGroup group; // captions: faded while an instrument tip is under them; hologram cards: motion alpha
             public CardMotion motion; // hologram cards only (quiz, hint, label with hologramCards on); null otherwise
             public bool docked, dockKnown; // hologram cards with an anchor: current dock state (CardDock)
+            public float tipAlpha = 1f;    // captions: 0.3 while an instrument tip is under them
+            public CanvasGroup leaderGroup, dotGroup; // hologram cards: leader and marker fade with the card
         }
 
         readonly ConcurrentQueue<string> inbox = new ConcurrentQueue<string>();
@@ -521,7 +523,7 @@ namespace SurgSim.Overlay
                 DestroyObjects(card); // no half-built card may stay on screen
                 throw;
             }
-            if (hologramCards && card.kind != "caption") StartMotion(card, replacing);
+            if (hologramCards) StartMotion(card, replacing); // captions included: they gain the fades only
             cards.Add(card);
 
             if (c.highlight != null)
@@ -610,6 +612,8 @@ namespace SurgSim.Overlay
         void StartMotion(Card card, bool replacing)
         {
             if (card.group == null) card.group = card.rt.gameObject.AddComponent<CanvasGroup>(); // stays clickable
+            if (card.leader != null) card.leaderGroup = card.leader.gameObject.AddComponent<CanvasGroup>();
+            if (card.dot != null) card.dotGroup = card.dot.gameObject.AddComponent<CanvasGroup>();
             card.motion = replacing ? CardMotion.StartShown() : CardMotion.StartEntering(Time.unscaledTime, reducedMotion);
             ApplyMotion(card, Time.unscaledTime); // the first drawn frame already has the start alpha
         }
@@ -618,10 +622,16 @@ namespace SurgSim.Overlay
         {
             float alpha, scale;
             card.motion.Evaluate(now, out alpha, out scale);
-            if (card.group != null && card.group.alpha != alpha) card.group.alpha = alpha; // exact: the end values are exactly 1 and 0
+            bool caption = card.kind == "caption";
+            if (caption) scale = 1f; // captions gain the fades only (spec section 2)
+            // Exact compares: the end values are exactly 1 and 0, and Vector3 != is approximate.
+            float cardAlpha = alpha * card.tipAlpha;
+            if (card.group != null && card.group.alpha != cardAlpha) card.group.alpha = cardAlpha;
+            if (card.leaderGroup != null && card.leaderGroup.alpha != alpha) card.leaderGroup.alpha = alpha;
+            if (card.dotGroup != null && card.dotGroup.alpha != alpha) card.dotGroup.alpha = alpha;
             if (card.rt != null)
             {
-                Vector3 current = card.rt.localScale; // exact compare: Vector3 != is approximate
+                Vector3 current = card.rt.localScale;
                 if (current.x != scale || current.y != scale || current.z != 1f) card.rt.localScale = new Vector3(scale, scale, 1f);
             }
         }
@@ -659,7 +669,7 @@ namespace SurgSim.Overlay
 
         /// <summary>
         /// overlay_clear, ttl_s and the end of an answered card's hold. A hologram card leaves the
-        /// card list now (highlight, pause and clicks end at once, as with RemoveAt) and fades out;
+        /// card list now (highlight, pause and answers end at once, as with RemoveAt) and fades out;
         /// any other card, or any card while the overlay is being disabled, goes at once.
         /// </summary>
         void RetireAt(int index)
@@ -669,13 +679,116 @@ namespace SurgSim.Overlay
             cards.RemoveAt(index);
             highlighter.Remove(card.id);
             ReleasePause(card);
+            // Buttons stop answering (Choose also ignores a card that left the list), but the card keeps
+            // blocking raycasts while it fades, so a click on it never reaches the grasper (spec section 3).
+            // Leader and marker stay where they are and fade with it.
             card.group.interactable = false;
-            card.group.blocksRaycasts = false;
-            // Leader and marker are not part of the card's group: they go now, the panel fades.
-            if (card.leader != null) { card.leader.gameObject.SetActive(false); Destroy(card.leader.gameObject); card.leader = null; }
-            if (card.dot != null) { card.dot.gameObject.SetActive(false); Destroy(card.dot.gameObject); card.dot = null; }
             card.motion.Exit(Time.unscaledTime, reducedMotion);
             exiting.Add(card);
+        }
+
+        // ------------------------------------------------------------------ hologram surface
+        // edu/hologram-card-spec.md section 2, quiz, hint and label only: rounded fill (radius 8), a 2-wide
+        // rim in the accent at 0.85, an outer glow from the edge to 12 outside with alpha
+        // 0.35 * (1 - d / 12)^2 (zero inside the card), and static scanlines on the fill unless reduced
+        // motion. All from small generated 9-sliced sprites: 1 sprite pixel = 1 canvas unit (100 PPU on
+        // the canvas default reference of 100). Fill colour, text and buttons are unchanged.
+
+        const float HoloRadius = 8f, HoloRim = 2f, HoloGlow = 12f, HoloGlowPeak = 0.35f;
+        const float HoloRimAlpha = 0.85f, HoloScanAlpha = 0.06f; // scan: black lines, 6 percent darker at most
+        const int HoloScanPitch = 3;
+        static Sprite holoFillSprite, holoRimSprite, holoGlowSprite, holoScanSprite;
+
+        void BuildSurface(RectTransform card, Color accent)
+        {
+            EnsureHoloSprites();
+            var fill = card.GetComponent<Image>();
+            fill.sprite = holoFillSprite;
+            fill.type = Image.Type.Sliced;
+            fill.pixelsPerUnitMultiplier = 1f;
+
+            Color solid = accent; solid.a = 1f; // the glow texture carries the alpha profile
+            var glow = HoloLayer("HoloGlow", card, holoGlowSprite, Image.Type.Sliced, solid);
+            glow.offsetMin = new Vector2(-HoloGlow, -HoloGlow);
+            glow.offsetMax = new Vector2(HoloGlow, HoloGlow);
+            glow.SetSiblingIndex(0);
+
+            if (!reducedMotion)
+            {
+                var scan = HoloLayer("HoloScan", card, holoScanSprite, Image.Type.Tiled, Color.white);
+                scan.offsetMin = new Vector2(HoloRim, HoloRadius); // inside the rim and the corners
+                scan.offsetMax = new Vector2(-HoloRim, -HoloRadius);
+                scan.SetSiblingIndex(1); // under the stripe and the text
+            }
+
+            Color rimColor = accent; rimColor.a = HoloRimAlpha;
+            HoloLayer("HoloRim", card, holoRimSprite, Image.Type.Sliced, rimColor).SetSiblingIndex(reducedMotion ? 1 : 2);
+        }
+
+        static RectTransform HoloLayer(string name, RectTransform parent, Sprite sprite, Image.Type type, Color color)
+        {
+            var rt = NewPanel(name, parent, color);
+            rt.gameObject.AddComponent<LayoutElement>().ignoreLayout = true;
+            rt.anchorMin = Vector2.zero;
+            rt.anchorMax = Vector2.one;
+            rt.offsetMin = rt.offsetMax = Vector2.zero;
+            var image = rt.GetComponent<Image>();
+            image.sprite = sprite;
+            image.type = type;
+            image.pixelsPerUnitMultiplier = 1f;
+            return rt;
+        }
+
+        static void EnsureHoloSprites()
+        {
+            if (holoFillSprite != null && holoRimSprite != null && holoGlowSprite != null && holoScanSprite != null) return;
+            int r = (int)HoloRadius, g = (int)HoloGlow;
+            // Fill and rim: 24 square, corners of radius 8, sliced at 8.
+            holoFillSprite = RoundedSprite("HoloFill", 3 * r, 0, r, d => Mathf.Clamp01(0.5f - d));
+            holoRimSprite = RoundedSprite("HoloRim", 3 * r, 0, r, d => Mathf.Clamp01(0.5f - d) * Mathf.Clamp01(HoloRim + 0.5f + d));
+            // Glow: the card rect inset 12 in a 48 square, sliced at 20; alpha only outside the edge.
+            holoGlowSprite = RoundedSprite("HoloGlow", 2 * (g + r) + r, g, g + r, d =>
+            {
+                if (d <= 0f) return 0f;
+                float k = 1f - Mathf.Min(d, HoloGlow) / HoloGlow;
+                return HoloGlowPeak * k * k;
+            });
+            var scan = new Texture2D(1, HoloScanPitch, TextureFormat.RGBA32, false);
+            scan.name = "HoloScan";
+            scan.hideFlags = HideFlags.DontSave;
+            scan.wrapMode = TextureWrapMode.Repeat;
+            scan.filterMode = FilterMode.Point;
+            for (int y = 0; y < HoloScanPitch; y++) scan.SetPixel(0, y, y == 0 ? new Color(0f, 0f, 0f, HoloScanAlpha) : Color.clear);
+            scan.Apply(false, false);
+            holoScanSprite = Sprite.Create(scan, new Rect(0, 0, 1, HoloScanPitch), new Vector2(0.5f, 0.5f), 100f, 0, SpriteMeshType.FullRect);
+            holoScanSprite.hideFlags = HideFlags.DontSave;
+        }
+
+        /// <summary>White square texture of side size whose alpha is f(signed distance to a rounded rect inset by margin, corner radius HoloRadius), 9-sliced at border.</summary>
+        static Sprite RoundedSprite(string name, int size, int margin, int border, Func<float, float> alphaAt)
+        {
+            var tex = new Texture2D(size, size, TextureFormat.RGBA32, false);
+            tex.name = name;
+            tex.hideFlags = HideFlags.DontSave;
+            tex.wrapMode = TextureWrapMode.Clamp;
+            tex.filterMode = FilterMode.Bilinear;
+            float half = size * 0.5f - margin, rad = HoloRadius;
+            var pixels = new Color[size * size];
+            for (int y = 0; y < size; y++)
+                for (int x = 0; x < size; x++)
+                {
+                    float qx = Mathf.Abs(x + 0.5f - size * 0.5f) - (half - rad);
+                    float qy = Mathf.Abs(y + 0.5f - size * 0.5f) - (half - rad);
+                    float outside = new Vector2(Mathf.Max(qx, 0f), Mathf.Max(qy, 0f)).magnitude;
+                    float d = outside + Mathf.Min(Mathf.Max(qx, qy), 0f) - rad; // < 0 inside
+                    pixels[y * size + x] = new Color(1f, 1f, 1f, alphaAt(d));
+                }
+            tex.SetPixels(pixels);
+            tex.Apply(false, false);
+            var sprite = Sprite.Create(tex, new Rect(0, 0, size, size), new Vector2(0.5f, 0.5f), 100f, 0, SpriteMeshType.FullRect,
+                new Vector4(border, border, border, border));
+            sprite.hideFlags = HideFlags.DontSave;
+            return sprite;
         }
 
         void Choose(Card card, int choice)
@@ -939,8 +1052,9 @@ namespace SurgSim.Overlay
                 stripe.anchorMin = new Vector2(0f, 0f);
                 stripe.anchorMax = new Vector2(0f, 1f);
                 stripe.pivot = new Vector2(0f, 0.5f);
-                stripe.sizeDelta = new Vector2(6f, 0f);
+                stripe.sizeDelta = new Vector2(6f, hologramCards ? -2f * HoloRadius : 0f); // hologram: inset 8 top and bottom, inside the corners
                 stripe.anchoredPosition = Vector2.zero;
+                if (hologramCards) BuildSurface(rt, accent);
             }
 
             var body = NewText(rt, Clip(c.text, MaxTextChars), fontSize, caption ? FontStyle.Bold : FontStyle.Normal, TextColor,
@@ -1021,7 +1135,7 @@ namespace SurgSim.Overlay
             string prefix = index < 9 ? (index + 1) + "   " : "";
             var text = NewText(rt, prefix + Clip(label, MaxOptionChars), 22, FontStyle.Normal, TextColor, TextAnchor.MiddleLeft);
             text.resizeTextForBestFit = true;
-            text.resizeTextMinSize = 12;
+            text.resizeTextMinSize = hologramCards ? 16 : 12; // hologram spec: option best-fit floor 16
             text.resizeTextMaxSize = 22;
             var trt = text.rectTransform;
             trt.anchorMin = Vector2.zero;
@@ -1079,8 +1193,8 @@ namespace SurgSim.Overlay
                 SetPosition(card.rt, rect.center);
                 if (card.group != null)
                 {
-                    float alpha = TipNear(rect, 20f) ? 0.3f : 1f;
-                    if (Mathf.Abs(card.group.alpha - alpha) > 0.001f) card.group.alpha = alpha;
+                    card.tipAlpha = TipNear(rect, 20f) ? 0.3f : 1f;
+                    if (card.motion == null && Mathf.Abs(card.group.alpha - card.tipAlpha) > 0.001f) card.group.alpha = card.tipAlpha;
                 }
                 blockers.Add(rect);
                 captionY += size.y + 8f;

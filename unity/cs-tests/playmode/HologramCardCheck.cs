@@ -17,7 +17,12 @@ using UnityEngine.UI;
 //     a same-id replacement is at full alpha at once; overlay_clear takes the card out of IsShown at
 //     once, leaves it unclickable while it fades, then destroys it; an answered card fades after its hold;
 //     reduced motion keeps scale 1; an anchored card whose structure goes from behind the camera to in view
-//     makes a fresh entrance (alpha back near 0) instead of sliding.
+//     makes a fresh entrance (alpha back near 0) instead of sliding;
+//   - surface (spec section 2): off draws none of it; on draws a rounded fill, a 2-wide rim in the accent at
+//     0.85, a glow from the edge to 12 outside with alpha 0.35 * (1 - d / 12)^2 and zero inside, static
+//     scanlines (not under reduced motion), the stripe inset 8, option floor 16; captions only fade;
+//     a fading card blocks clicks to the scene but answers nothing.
+// Set HCC_SHOT=/path/shot.png in the editor's environment to save a screenshot of the quiz card (switch on).
 // Side effects: calls PegTransferTask.Restart(), writes two short practice session files closed without
 // task_end (validate_session.py --strict rejects them by design). Restores the switch and settings it changed.
 // A check that does not hold writes a line starting with "FAILED". The returned log ends with PASS or FAIL.
@@ -75,6 +80,29 @@ static bool Clickable(GameObject card)
     if (card == null) return false;
     CanvasGroup g = card.GetComponent<CanvasGroup>();
     return g == null || (g.interactable && g.blocksRaycasts);
+}
+
+static Transform Child(GameObject card, string name) { return card != null ? card.transform.Find(name) : null; }
+
+static int SiblingOf(GameObject card, System.Type type)
+{
+    if (card == null) return -1;
+    for (int i = 0; i < card.transform.childCount; i++)
+        if (card.transform.GetChild(i).GetComponent(type) != null) return i;
+    return -1;
+}
+
+static float GlowAlphaAt(Image glow, int x, int y)
+{
+    Texture2D tex = glow != null && glow.sprite != null ? glow.sprite.texture : null;
+    return tex != null && tex.isReadable ? tex.GetPixel(x, y).a : -1f;
+}
+
+static System.Collections.IEnumerator Shot(string path, System.Action done)
+{
+    yield return new WaitForEndOfFrame();
+    Texture2D t = ScreenCapture.CaptureScreenshotAsTexture();
+    if (t != null) { System.IO.File.WriteAllBytes(path, t.EncodeToPNG()); UnityEngine.Object.Destroy(t); done(); }
 }
 
 static string F(float v) { return v.ToString("F3", System.Globalization.CultureInfo.InvariantCulture); }
@@ -140,6 +168,57 @@ try
         await Hold(0.35f);
         await Frames(1);
         Check(log, Alpha(card) == 1f && Scale(card) == 1f && OnScreen("[" + q + "]"), tag + " after the entrance: alpha=" + F(Alpha(card)) + " scale=" + F(Scale(card)));
+        // Surface look (spec section 2).
+        Image fill = card != null ? card.GetComponent<Image>() : null;
+        Text optionText = OptionButton(q + "-1") != null ? OptionButton(q + "-1").GetComponentInChildren<Text>() : null;
+        Transform stripe = Child(card, "Accent");
+        if (!on)
+        {
+            Check(log, Child(card, "HoloGlow") == null && Child(card, "HoloRim") == null && Child(card, "HoloScan") == null
+                && fill != null && fill.sprite == null && optionText != null && optionText.resizeTextMinSize == 12
+                && stripe != null && ((RectTransform)stripe).sizeDelta.y == 0f,
+                tag + " surface: none of glow, rim, scanlines, rounded fill; option floor 12; stripe full height (look as before)");
+        }
+        else
+        {
+            Transform glowT = Child(card, "HoloGlow"), rimT = Child(card, "HoloRim"), scanT = Child(card, "HoloScan");
+            Image glow = glowT != null ? glowT.GetComponent<Image>() : null;
+            Image rim = rimT != null ? rimT.GetComponent<Image>() : null;
+            Check(log, fill != null && fill.sprite != null && fill.type == Image.Type.Sliced && fill.sprite.border.x == 8f
+                && Mathf.Abs(fill.color.a - 0.72f) < 0.001f,
+                tag + " surface: rounded fill, radius 8 slice, fill alpha 0.72 (" + (fill != null ? F(fill.color.a) : "none") + ")");
+            Vector2 cardSize = ((RectTransform)card.transform).rect.size;
+            Vector2 glowSize = glowT != null ? ((RectTransform)glowT).rect.size : Vector2.zero;
+            float edge = GlowAlphaAt(glow, 11, 24), inside = GlowAlphaAt(glow, 24, 24), outer = GlowAlphaAt(glow, 0, 24);
+            float wantEdge = 0.35f * Mathf.Pow(1f - 0.5f / 12f, 2f);
+            Check(log, glow != null && !glow.raycastTarget && glowSize == cardSize + new Vector2(24f, 24f)
+                && Mathf.Abs(edge - wantEdge) < 0.01f && inside == 0f && outer < 0.01f && outer >= 0f,
+                tag + " surface: glow reaches 12 outside (" + cardSize + " -> " + glowSize + "), alpha just outside "
+                + F(edge) + " (want " + F(wantEdge) + "), inside " + F(inside) + ", at 12 out " + F(outer));
+            Check(log, rim != null && !rim.raycastTarget && Mathf.Abs(rim.color.a - 0.85f) < 0.001f
+                && Mathf.Abs(rim.color.b - 0.98f) < 0.001f && rim.sprite != null && rim.sprite.texture.GetPixel(12, 0).a > 0.9f
+                && rim.sprite.texture.GetPixel(12, 4).a == 0f,
+                tag + " surface: 2-wide rim in the quiz accent at alpha 0.85 (" + (rim != null ? rim.color.ToString() : "none") + ")");
+            Check(log, stripe != null && ((RectTransform)stripe).sizeDelta.y == -16f, tag + " surface: accent stripe inset 8 top and bottom");
+            Image scan = scanT != null ? scanT.GetComponent<Image>() : null;
+            Color line = scan != null ? scan.sprite.texture.GetPixel(0, 0) : Color.white;
+            Check(log, scan != null && scan.type == Image.Type.Tiled && !scan.raycastTarget && line.a <= 0.06f && line.r == 0f
+                && scan.sprite.texture.height == 3,
+                tag + " surface: static scanlines 3 apart, at most 6 percent darker (line alpha " + F(line.a) + ")");
+            int textIndex = SiblingOf(card, typeof(Text)), rimIndex = rimT != null ? rimT.GetSiblingIndex() : 99;
+            int scanIndex = scanT != null ? scanT.GetSiblingIndex() : 99;
+            Check(log, textIndex > rimIndex && textIndex > scanIndex && glowT != null && glowT.GetSiblingIndex() == 0,
+                tag + " surface: glow first, scanlines and rim under the text (glow 0, scan " + scanIndex + ", rim " + rimIndex + ", text " + textIndex + ")");
+            Check(log, optionText != null && optionText.resizeTextMinSize == 16, tag + " surface: option best-fit floor 16");
+            string shot = System.Environment.GetEnvironmentVariable("HCC_SHOT");
+            if (!string.IsNullOrEmpty(shot))
+            {
+                bool saved = false;
+                overlay.StartCoroutine(Shot(shot, () => saved = true));
+                await Frames(4);
+                log.AppendLine("info    screenshot " + shot + " saved=" + saved);
+            }
+        }
         Button option = OptionButton(q + "-2");
         if (option != null) option.onClick.Invoke();
         await Frames(1);
@@ -164,8 +243,13 @@ try
         await Hold(0.07f); // mid-fade (0.15 s, ease-in cubic): one batchmode frame is too short to move alpha off 1
         await Frames(1);
         if (on)
-            Check(log, !overlay.IsShown(c) && unclickableAtOnce && cleared != null && Alpha(cleared) < 1f && Alpha(cleared) > 0f,
-                tag + " overlay_clear: out of IsShown at once, still fading and unclickable (alpha=" + F(Alpha(cleared)) + ")");
+        {
+            CanvasGroup cg = cleared != null ? cleared.GetComponent<CanvasGroup>() : null;
+            Check(log, !overlay.IsShown(c) && unclickableAtOnce && cleared != null && Alpha(cleared) < 1f && Alpha(cleared) > 0f
+                && cg != null && cg.blocksRaycasts,
+                tag + " overlay_clear: out of IsShown at once, fading, does not answer but still blocks clicks to the scene (alpha="
+                + F(Alpha(cleared)) + " blocksRaycasts=" + (cg != null && cg.blocksRaycasts) + ")");
+        }
         else
             Check(log, !overlay.IsShown(c) && cleared == null, tag + " overlay_clear: removed at once");
         await Hold(0.2f);
@@ -173,6 +257,29 @@ try
         Check(log, CardObject("hint", c) == null, tag + " cleared card is destroyed");
 
         if (!on) continue;
+
+        // A click on a quiz card that is fading out answers nothing.
+        overlay.HandleCommand(J("{'cmd':'overlay_show','id':'hcc_x','kind':'quiz','text':'[hcc-x]','options':['hcc-x-1','hcc-x-2']}"));
+        await Hold(0.3f);
+        overlay.HandleCommand(J("{'cmd':'overlay_clear','id':'hcc_x'}"));
+        await Frames(1);
+        int before = answers.Count;
+        Button fading = OptionButton("hcc-x-1");
+        if (fading != null) fading.onClick.Invoke();
+        Check(log, fading != null && answers.Count == before, tag + " a click on a fading quiz card answers nothing (answers " + before + " -> " + answers.Count + ")");
+        await Hold(0.25f);
+
+        // Captions gain the fades only: no surface, no scale.
+        overlay.HandleCommand(J("{'cmd':'overlay_show','id':'hcc_cap','kind':'caption','text':'[hcc-cap]'}"));
+        await Frames(1);
+        GameObject cap = CardObject("caption", "hcc_cap");
+        float capA0 = Alpha(cap);
+        Check(log, cap != null && capA0 < 0.6f && Scale(cap) == 1f && Child(cap, "HoloGlow") == null && Child(cap, "HoloRim") == null,
+            tag + " caption: fades in (alpha=" + F(capA0) + "), scale 1, no glow or rim");
+        await Hold(0.35f);
+        await Frames(1);
+        Check(log, Alpha(cap) == 1f || Alpha(cap) == 0.3f, tag + " caption: full alpha after the entrance (or 0.3 under a tip): " + F(Alpha(cap)));
+        overlay.ClearAll();
 
         // Same-id replacement: full alpha at once.
         overlay.HandleCommand(J("{'cmd':'overlay_show','id':'hcc_r','kind':'label','text':'[hcc-r-1]'}"));
@@ -190,6 +297,8 @@ try
         await Frames(1);
         GameObject rm = CardObject("hint", "hcc_rm");
         Check(log, rm != null && Scale(rm) == 1f && Alpha(rm) < 1f, tag + " reduced motion: scale 1 while fading in (alpha=" + F(Alpha(rm)) + " scale=" + F(Scale(rm)) + ")");
+        Check(log, rm != null && Child(rm, "HoloScan") == null && Child(rm, "HoloGlow") != null && Child(rm, "HoloRim") != null,
+            tag + " reduced motion: no scanlines, glow and rim stay");
         await Hold(0.15f);
         await Frames(1);
         Check(log, Alpha(rm) == 1f, tag + " reduced motion: full alpha after 0.1 s (alpha=" + F(Alpha(rm)) + ")");
