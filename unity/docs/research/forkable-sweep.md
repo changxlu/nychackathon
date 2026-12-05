@@ -282,3 +282,31 @@ Paraphrased by the watching agent from frames. 'saw-it' means seen in a frame; '
 - Surgical Theater, FundamentalVR, Touch Surgery and Medical Realities videos were not watched.
 - No audio or motion over time was observed (muted, paused-frame sampling). Fulcrum behaviour is inferred from stills.
 - Candidates beyond the cap of five per lane were dropped before verification: lap-sim-code: jhu-dvrk/sawIntuitiveResearchKit (dVRK PSM kinematics and teleop), fls-and-metrics: med-air/SurRoL (peg transfer in a dVRK-compatible PyBullet simulator), fls-and-metrics: Yang, Lyu, Song 2022, 'Application of an Optical Tracking System for Motor Skill Assessment in Laparoscopic Surgery', fls-and-metrics: Oropesa et al., EVA laparoscopic instrument tracking (Surg Endosc 2013) and the related 'motion-related metrics' papers, xr-interaction-ui: chrisnolet/QuickOutline, xr-interaction-ui: MRTK3 (MixedRealityToolkit-Unity), spatial manipulation and UX packages, models-assets: Children's Hospital HDRI (Poly Haven, Oliksiy Yakovlyev), models-assets: Freesound CC0 sound set (ratchet click, arc buzz, sizzle, tray clink, metal tap), models-assets: Kenney Interface Sounds and Impact Sounds (CC0), medical-training-oss: PerkTutor/PythonMetrics and PerkTutor/PerkTutor (SkillAssessment), medical-training-oss: medical-tr-AI-ning/vr-runtime (with authoring-tool), medical-training-oss: chrislarkee/VR-Neuroanatomy, other-fields: XR Interaction Toolkit MovementType docs and Game Developer post on FixedJoint grabbing, other-fields: CRESSim (Unity surgical simulator for the da Vinci Research Kit, PhysX 5 plugin), gap1: Cholec80-CVS annotations (Rios et al. 2023, Sci Data) + COLENET baseline code, gap2: Unity ConfigurableJoint (drives, projection, mass scale) for a bone-chain organ, gap3: Unity Physics manager and contactOffset docs (6000.3), gap3: Unity XR Interaction Toolkit (XRGrabInteractable, kinematic grab).
+
+## Appendix: haptics and voice sweep (partial, from the "New Teams" research fork)
+
+Stopped at 28 of 36 agents when sessions were consolidated; nothing was downloaded or vendored and nothing from it is in the repo. Raw agent results (JSON lines): `/Users/williamshiu/.claude/projects/-Users-williamshiu-Projects-nychackathon/4a7b0d62-16fd-49dd-9c3d-d1dd3138ad0b/subagents/workflows/wf_130f3980-18d/journal.jsonl`. Not finished: verifiers for Pipecat and LiveKit Agents, the haptics and audio candidates, both doc writers, the critic. Verdicts below come from 20 skeptic results (license read from the LICENSE file, fit scored 1 to 5); the fork extracted them from journal rows and did not re-read every evidence URL, so **re-check any license before vendoring**. Downloads need William's OK.
+
+| Area | Item | License as reported | Use | Fit |
+|---|---|---|---|---|
+| Voice | whisper.cpp | MIT | fork | 4 |
+| Voice | faster-whisper | MIT | fork | 4 |
+| Voice | Silero VAD | MIT | vendor a file | 4 |
+| Voice | Moonshine | MIT | fork | 3.5 |
+| Voice | Transformers.js | Apache-2.0 | vendor a file | 3 |
+| Voice | Pocket TTS (Kyutai), code | MIT | fork | 4 |
+| Voice | sherpa-onnx | Apache-2.0 | fork | 3 |
+| Voice | Kokoro | code Apache-2.0, weights and voices unclear | reference only | 3 |
+| Voice | OS and browser built-in voices | n/a | reference only | 3 |
+| Voice | Piper (piper1-gpl) | GPL-3.0 | no, reference only | n/a |
+| Controller | Surgical-Foundations-VR (FulcrumSolver) | NO license | reference only | n/a |
+| Controller | casiez/OneEuroFilter (C#) | unclear | reference only | n/a |
+| Controller | Unity XR Interaction Toolkit | Unity Companion License | reference only | n/a |
+| Controller | surgical-robot-testbed (rcm) | MIT | reference only | 2 |
+| Controller | dVRK teleop (CISST) | unclear | reference only | n/a |
+| Controller | LapSim-AI | Apache-2.0 | reference only | 2 |
+| Hardware | ESP32-BLE-Gamepad | MIT | reference only | 2 |
+| Hardware | Pecs peg-transfer kit | CC BY 4.0 | reference only | 2 |
+| Hardware | OpenTrainer | license: no | reference only | n/a |
+| Hardware | Haply Inverse SDK | unclear | reference only | n/a |
+
