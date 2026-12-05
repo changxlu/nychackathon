@@ -59,11 +59,11 @@ class Session:
             self.save()
         return commands
 
-    def ask(self, question: str) -> list:
+    def ask(self, question: str, spoken: bool = False, model_reply=None) -> list:
         if self.attending is None:
             self.echo("# no session yet: start the task first")
             return []
-        commands = self.attending.ask(question)
+        commands = self.attending.ask(question, spoken=spoken, model_reply=model_reply)
         self.save()
         return commands
 
