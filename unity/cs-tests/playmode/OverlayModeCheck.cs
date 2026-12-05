@@ -211,6 +211,7 @@ try
     overlay.HandleCommand(J("{'cmd':'overlay_clear','id':'omc_quiz_c'}"));
     overlay.HandleCommand(J("{'cmd':'overlay_clear','id':'omc_caption_c'}"));
     await Frames(3);
+    await Hold(0.2f); // with -hologramCards a cleared card fades out over 0.15 s before it is gone
     Check(log, overlay.IsShown("omc_label_c") && OnScreen("[omc-label-c]") && !OnScreen("[omc-quiz-over-label]") && !overlay.QuizActive,
         "4 assessed: a refused quiz does not replace a live label with the same id");
     Check(log, !overlay.IsShown("omc_caption_c") && !OnScreen("[omc-caption-c]") && overlay.IsShown("omc_caption_b"),

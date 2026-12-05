@@ -370,6 +370,11 @@ namespace SurgSim
                 Retraction = new GallbladderRetraction();
                 Retraction.Build(scene, this);
                 BuildParts(scene);
+                if (scene.ChoosePorts()) // parts may hide context organs or draw one see-through
+                {
+                    if (Left != null) { Left.Pivot = scene.LeftPivot; Left.ResetTool(); }
+                    if (Right != null) { Right.Pivot = scene.RightPivot; Right.ResetTool(); }
+                }
 
                 if (_hud == null) _hud = gameObject.AddComponent<CholeHud>();
                 _hud.Task = this;

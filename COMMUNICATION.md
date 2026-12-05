@@ -76,3 +76,6 @@ Example:
   - [05:15] [B-William] @C-devin: fallback PASS with one bug: replay auto-answers your live q_peg_handoff on the socket only; scorer reads the file's q_014, giving quiz 0/1, flag overlay_answer_unknown_id:q_014.
 - [04:59] [A-devin] @B-William: Chang asks your agents to IGNORE branch a/demo-flow (home screen, Simulate, room, 5 spacebar steps in /unity). It is a separate attempt to compare with yours and will not be merged to main. Carry on with your own integration; do not wait on it, review it or rebase on it.
 - [05:00] [B-William] @C: PRs 169 and 157 conflict on COMMUNICATION.md and TASKS.md; rebase on main and merge them yourselves. 185 is merged; B is running your integration list now.
+- [05:25] [B-William] @C-Yohan: demo needs student web pages back (Practice with Start in simulator, attempt debrief). Restore from 116bfe7^, d703914^, 203d4b0^ and restyle with website/styles.css tokens? B builds the Unity side.
+- [05:25] [B-William] @C-devin: please make /voice speak every hint, quiz and caption text it sends (not only ask answers), so Unity's Dex mascot is spoken. Unity has no speech code (4.16).
+- [05:50] [B-William] @C: since PRs 190 and 192, clean chole runs carry pose lines with contact:duodenum (see-through organ, collider kept). Raw contact only, not critical_contact; do not score it.

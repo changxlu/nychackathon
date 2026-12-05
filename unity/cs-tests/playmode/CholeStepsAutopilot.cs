@@ -88,8 +88,20 @@ static async Task MoveTool(InstrumentBase inst, Vector3 to, float secs)
 
 // Puts the instrument's TipPosition (its probe centre) on 'want'. The probe sits off the transform
 // origin and the shaft turns with TargetPosition, so the offset is read again after each move.
+// Like a hand: pull back toward the port, line up 25 mm out from the target along the port-to-target
+// line, then go in along the shaft, so the tip does not drag across tissue between targets.
 static async Task PlaceTip(InstrumentBase inst, Vector3 want, float secs)
 {
+    Vector3 toPort = inst.Pivot - want;
+    if (toPort.sqrMagnitude > 1e-8f)
+    {
+        Vector3 standoff = want + toPort.normalized * 0.025f;
+        Vector3 off0 = inst.TipPosition - inst.transform.position;
+        Vector3 back = inst.TipPosition + (inst.Pivot - inst.TipPosition).normalized * 0.015f;
+        await MoveTool(inst, back - off0, secs * 0.25f);
+        await MoveTool(inst, standoff - off0, secs * 0.35f);
+        secs *= 0.4f;
+    }
     for (int k = 0; k < 3; k++)
     {
         Vector3 offset = inst.TipPosition - inst.transform.position;
@@ -227,6 +239,44 @@ static bool ChooseHookPoint(Vector3 centre, float radius, Camera cam, List<Anato
     return false;
 }
 
+// Places the de-energised hook at candidate points around a patch and returns the first one where the tip
+// really landed (instrument tips stop on solid organs, the see-through duodenum included) within reach of the
+// patch and touching no critical structure, so energising there writes no critical_contact. Candidates: the
+// six directions of ChooseHookPoint plus the four camera-plane diagonals, at 0.75, 0.95 and 0.5 of the patch
+// radius. Returns null if none qualifies; the hook is then left at the last candidate.
+static async Task<string> PlaceHookClear(InstrumentBase hook, Vector3 centre, float radius, float reach, Camera cam, List<AnatomyStructure> scratch)
+{
+    Transform ct = cam != null ? cam.transform : null;
+    Vector3 toCam = ct != null && (ct.position - centre).sqrMagnitude > 1e-12f ? (ct.position - centre).normalized : Vector3.back;
+    Vector3 right = ct != null ? ct.right : Vector3.right;
+    Vector3 up = ct != null ? ct.up : Vector3.up;
+    Vector3[] dirs = { toCam, right, -right, up, -up, (right + up).normalized, (right - up).normalized, (-right + up).normalized, (-right - up).normalized, -toCam };
+    string[] names = { "camera", "right", "left", "up", "down", "right-up", "right-down", "left-up", "left-down", "away" };
+    float[] factors = { 0.75f, 0.95f, 0.5f };
+    for (int f = 0; f < factors.Length; f++)
+        for (int d = 0; d < dirs.Length; d++)
+        {
+            Vector3 p = centre + dirs[d] * (factors[f] * radius);
+            Physics.SyncTransforms();
+            ContactProbe.Nearest(p, Hook.TipRadiusM, scratch);
+            bool critical = false;
+            for (int i = 0; i < scratch.Count; i++) if (scratch[i] != null && scratch[i].Critical) critical = true;
+            if (critical) continue;
+            hook.ActionHeld = false;
+            await Frames(1);
+            await PlaceTip(hook, p, 0.35f);
+            await Frames(1);
+            bool touchesCritical = false;
+            Physics.SyncTransforms();
+            ContactProbe.Nearest(hook.TipPosition, hook.TipRadius, scratch); // the hook's own probe: everything inside it
+            for (int i = 0; i < scratch.Count; i++) if (scratch[i] != null && scratch[i].Critical) touchesCritical = true;
+            float toCentre = (hook.TipPosition - centre).magnitude;
+            if (!touchesCritical && toCentre <= reach - 0.0005f)
+                return names[d] + " x" + factors[f].ToString("0.##", CultureInfo.InvariantCulture) + " tipErr=" + F((hook.TipPosition - p).magnitude);
+        }
+    return null;
+}
+
 static async Task<InstrumentBase> EquipRight(CholeCvsTask task, InstrumentRack rack, string toolId, StringBuilder log)
 {
     rack.enabled = true;
@@ -261,13 +311,17 @@ static async Task<bool> Dissect(CholeCvsTask task, InstrumentRack rack, Dissecti
             if (task.Retraction == null || !task.Retraction.IsRetracted)
                 log.AppendLine("RETRACTION FAILED before patch " + i + ": angle=" + (task.Retraction != null ? F(task.Retraction.AngleDeg) : "none"));
             Vector3 centre = dp.PatchCentre(i);
-            Vector3 point;
-            string how;
-            bool clear = ChooseHookPoint(centre, dp.PatchRadius, cam, scratch, out point, out how);
-            if (!clear) log.AppendLine("HOOK POINT FAILED patch " + i + ": every candidate touches a critical structure; using the camera side (expect critical_contact)");
-            hook.ActionHeld = false;
-            await Frames(1);
-            await PlaceTip(hook, point, 0.35f);
+            string how = await PlaceHookClear(hook, centre, dp.PatchRadius, dp.PatchRadius + hook.TipRadius, cam, scratch);
+            if (how == null)
+            {
+                Vector3 point;
+                ChooseHookPoint(centre, dp.PatchRadius, cam, scratch, out point, out how);
+                how += " (no clear landed point)";
+                log.AppendLine("HOOK POINT FAILED patch " + i + ": no candidate landed within reach without touching a critical structure; using " + how + " (expect critical_contact)");
+                hook.ActionHeld = false;
+                await Frames(1);
+                await PlaceTip(hook, point, 0.35f);
+            }
             float t0 = Time.unscaledTime;
             hook.ActionHeld = true;
             bool removed = await WaitFor(() => !dp.IsLive(idx), 4f);
@@ -276,7 +330,7 @@ static async Task<bool> Dissect(CholeCvsTask task, InstrumentRack rack, Dissecti
             await Frames(1);
             if (!removed) stuck++;
             log.AppendLine((removed ? "" : "PATCH FAILED ") + "patch " + i + " " + g + " " + (dp.CoveredTubeId(i) ?? "plate") + " via " + how
-                + " tipErr=" + F((hook.TipPosition - point).magnitude) + " energised=" + F(on) + "s live=" + dp.IsLive(i) + " dwell=" + F(dp.Dwell(i)));
+                + " toCentre=" + F((hook.TipPosition - centre).magnitude) + " energised=" + F(on) + "s live=" + dp.IsLive(i) + " dwell=" + F(dp.Dwell(i)));
         }
     }
     await Frames(2);
@@ -672,7 +726,8 @@ static async Task Phase1(CholeCvsTask task, InstrumentRack rack, Vector3[] dirs,
     bool frame = Ev(ev, Ids.TaskStart) == 1 && Ev(ev, Ids.TaskEnd) == 1;
     log.AppendLine((frame ? "" : "FILE FAILED ") + "clean task_start=" + Ev(ev, Ids.TaskStart) + " task_end=" + Ev(ev, Ids.TaskEnd));
     int crit = EvPrefix(ev, Ids.CriticalContactPrefix), drops = Ev(ev, Ids.Drop);
-    if (crit > 0) log.AppendLine("note: clean run touched critical structures: " + EvList(ev, Ids.CriticalContactPrefix));
+    // The scripted clean run must touch nothing critical: sample sessions and C's scoring tests depend on it.
+    if (crit > 0) log.AppendLine("CRITICAL FAILED clean run touched critical structures: " + EvList(ev, Ids.CriticalContactPrefix));
     if (drops > 0) log.AppendLine("DROPS FAILED clean run wrote drop: " + EvList(ev, Ids.Drop));
     log.AppendLine("end1: steps=" + once + "/8 file=" + path + " critical_contacts=" + crit + " drops=" + drops);
     outv[0] = path;

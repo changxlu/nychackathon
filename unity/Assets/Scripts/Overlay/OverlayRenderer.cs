@@ -91,6 +91,7 @@ namespace SurgSim.Overlay
         public void ClearAll()
         {
             for (int i = cards.Count - 1; i >= 0; i--) RemoveAt(i);
+            DropExiting();
         }
 
         // ---- Dextra shell hooks (unity/docs/demo-shell-spec.md section 5). Main thread. ----
@@ -210,12 +211,22 @@ namespace SurgSim.Overlay
         [Tooltip("Seconds an answered quiz card stays, showing the chosen option, before it removes itself. 0: remove at once. Negative: stay until overlay_clear or ttl_s.")]
         public float answeredHoldSeconds = 1f;
         public KeyCode talkKey = KeyCode.T;
+        [Tooltip("Hologram card motion (edu/hologram-card-spec.md): quiz, hint and label cards fade and scale in and out, and an anchored card docks top-right while its structure is off screen. Command line: -hologramCards. Off by default.")]
+        public bool hologramCards;
+        [Tooltip("Reduced motion: hologram cards keep scale 1 and fade in 0.1 s, highlights stop pulsing. Command line: -reducedMotion. Off by default.")]
+        public bool reducedMotion;
 
         // ---- Look: Dextra glass (DextraTheme, demo-shell-spec section 2) for cards; captions keep their band ----
         static readonly Color PanelColor = new Color(0.07f, 0.09f, 0.12f, 0.72f);
         static readonly Color TextColor = new Color(0.95f, 0.96f, 0.97f, 1f);
         static readonly Color LeaderColor = DextraTheme.A(DextraTheme.Ink, 0.55f);
         static readonly Color OptionRest = new Color(1f, 1f, 1f, 0.06f);
+        // Hologram cards only (-hologramCards).
+        static readonly Color ButtonColor = new Color(1f, 1f, 1f, 0.12f);
+        static readonly Color HoloLeaderColor = new Color(1f, 1f, 1f, 0.55f);
+        static readonly Color QuizAccent = new Color(0.36f, 0.62f, 0.98f, 0.95f);
+        static readonly Color HintAccent = new Color(0.98f, 0.74f, 0.25f, 0.95f);
+        static readonly Color LabelAccent = new Color(0.45f, 0.85f, 0.65f, 0.95f);
         static readonly Color ListenColor = new Color(0.90f, 0.25f, 0.25f, 0.85f);
 
         const float RefW = 1920f, RefH = 1080f;
@@ -256,14 +267,22 @@ namespace SurgSim.Overlay
             public readonly List<RectTransform> optionKeycaps = new List<RectTransform>();
             public readonly List<CanvasGroup> optionGroups = new List<CanvasGroup>();
             public Button skip;
-            public CanvasGroup group; // captions: faded while an instrument tip is under them
+            public CanvasGroup group; // captions: faded while an instrument tip is under them; hologram cards: motion alpha
             public CanvasGroup fade;  // glass cards: enter animation
             public bool external;     // ExternalSpeech hint or caption: tracked here, drawn by the host
             public bool announced;    // SpeechShown was raised; SpeechCleared is owed
+            public CardMotion motion; // hologram cards only (-hologramCards); null otherwise
+            public bool docked, dockKnown; // hologram cards with an anchor: current dock state (CardDock)
+            public float tipAlpha = 1f;    // captions: 0.3 while an instrument tip is under them
+            public CanvasGroup leaderGroup, dotGroup; // hologram cards: leader and marker fade with the card
         }
 
         readonly ConcurrentQueue<string> inbox = new ConcurrentQueue<string>();
         readonly List<Card> cards = new List<Card>();
+        // Hologram cards that were cleared, expired or answered and are fading out. Already out of
+        // cards: not shown (IsShown false), not clickable, no highlight, no pause. Destroyed when Gone.
+        readonly List<Card> exiting = new List<Card>();
+        const float HologramKeepClearGrow = 12f; // the card glow reaches this far outside the panel
         readonly OverlayHighlighter highlighter = new OverlayHighlighter();
 
         // Rebuilt every LateUpdate, canvas units. The first hardBlockers entries are the keep-out
@@ -333,6 +352,8 @@ namespace SurgSim.Overlay
                 try { font = Font.CreateDynamicFontFromOSFont("Arial", 16); }
                 catch (Exception) { font = null; }
             }
+            if (RepoPaths.HasFlag("-hologramCards")) hologramCards = true;
+            if (RepoPaths.HasFlag("-reducedMotion")) reducedMotion = true;
             BuildCanvas();
             BuildChrome();
             ApplyCanvasMode();
@@ -370,10 +391,11 @@ namespace SurgSim.Overlay
 
             float now = Time.unscaledTime;
             for (int i = cards.Count - 1; i >= 0; i--)
-                if (cards[i].expiry > 0f && now >= cards[i].expiry) RemoveAt(i);
+                if (cards[i].expiry > 0f && now >= cards[i].expiry) RetireAt(i);
 
             ReadKeys();
 
+            highlighter.reducedMotion = reducedMotion;
             try { highlighter.Tick(); }
             catch (Exception e) { WarnOnce("tick", "Highlight update failed: " + e.Message); }
 
@@ -390,6 +412,8 @@ namespace SurgSim.Overlay
             RemoveRefusedCards(); // an assessed task that started during this frame: gone before it is drawn
             try { LayoutCards(); }
             catch (Exception e) { WarnOnce("layout", "Card layout failed: " + e); }
+            try { AnimateCards(Time.unscaledTime); }
+            catch (Exception e) { WarnOnce("animate", "Card animation failed: " + e); }
         }
 
         void OnDisable()
@@ -554,7 +578,7 @@ namespace SurgSim.Overlay
                     case "task_launch": break; // handled by WsServer (Contract 4); nothing to draw
                     case "overlay_clear":
                         // Extension beyond Contract 4: a clear without id clears every card.
-                        if (string.IsNullOrEmpty(c.id)) ClearAll(); else Remove(c.id);
+                        if (string.IsNullOrEmpty(c.id)) RetireAll(); else Retire(c.id);
                         break;
                     default:
                         WarnOnce("cmd:" + Clip(c.cmd, 40), "Ignored unknown cmd '" + Clip(c.cmd, 40) + "'.");
@@ -589,7 +613,8 @@ namespace SurgSim.Overlay
                 return;
             }
 
-            Remove(c.id); // same id replaces the card
+            bool replacing = IsShown(c.id);
+            Remove(c.id); // same id replaces the card, at once (hologram: at full alpha, no fade)
 
             var card = new Card { id = c.id, kind = c.kind };
             card.expiry = c.ttl_s > 0f ? Time.unscaledTime + c.ttl_s : 0f;
@@ -612,6 +637,7 @@ namespace SurgSim.Overlay
                     throw;
                 }
             }
+            if (hologramCards && card.rt != null) StartMotion(card, replacing); // captions included: they gain the fades only
             cards.Add(card);
 
             if (c.highlight != null)
@@ -721,6 +747,192 @@ namespace SurgSim.Overlay
             if (card.dot != null) { if (hide) card.dot.gameObject.SetActive(false); Destroy(card.dot.gameObject); }
         }
 
+        // ------------------------------------------------------------------ hologram motion
+        // edu/hologram-card-spec.md, motion and dock only. Off unless hologramCards. The surface look
+        // (rim, glow, corner radius, scanlines) is not drawn here yet.
+
+        void StartMotion(Card card, bool replacing)
+        {
+            if (card.group == null) card.group = card.rt.gameObject.AddComponent<CanvasGroup>(); // stays clickable
+            if (card.leader != null) card.leaderGroup = card.leader.gameObject.AddComponent<CanvasGroup>();
+            if (card.dot != null) card.dotGroup = card.dot.gameObject.AddComponent<CanvasGroup>();
+            card.motion = replacing ? CardMotion.StartShown() : CardMotion.StartEntering(Time.unscaledTime, reducedMotion);
+            ApplyMotion(card, Time.unscaledTime); // the first drawn frame already has the start alpha
+        }
+
+        static void ApplyMotion(Card card, float now)
+        {
+            float alpha, scale;
+            card.motion.Evaluate(now, out alpha, out scale);
+            bool caption = card.kind == "caption";
+            if (caption) scale = 1f; // captions gain the fades only (spec section 2)
+            // Exact compares: the end values are exactly 1 and 0, and Vector3 != is approximate.
+            float cardAlpha = alpha * card.tipAlpha;
+            if (card.group != null && card.group.alpha != cardAlpha) card.group.alpha = cardAlpha;
+            if (card.leaderGroup != null && card.leaderGroup.alpha != alpha) card.leaderGroup.alpha = alpha;
+            if (card.dotGroup != null && card.dotGroup.alpha != alpha) card.dotGroup.alpha = alpha;
+            if (card.rt != null)
+            {
+                Vector3 current = card.rt.localScale;
+                if (current.x != scale || current.y != scale || current.z != 1f) card.rt.localScale = new Vector3(scale, scale, 1f);
+            }
+        }
+
+        void AnimateCards(float now)
+        {
+            for (int i = 0; i < cards.Count; i++)
+                if (cards[i].motion != null) ApplyMotion(cards[i], now);
+            for (int i = exiting.Count - 1; i >= 0; i--)
+            {
+                Card card = exiting[i];
+                ApplyMotion(card, now);
+                if (card.motion.Phase != CardPhase.Gone) continue;
+                exiting.RemoveAt(i);
+                DestroyObjects(card);
+            }
+        }
+
+        void DropExiting()
+        {
+            for (int i = 0; i < exiting.Count; i++) DestroyObjects(exiting[i]);
+            exiting.Clear();
+        }
+
+        void Retire(string id)
+        {
+            for (int i = cards.Count - 1; i >= 0; i--)
+                if (cards[i].id == id) RetireAt(i);
+        }
+
+        void RetireAll()
+        {
+            for (int i = cards.Count - 1; i >= 0; i--) RetireAt(i);
+        }
+
+        /// <summary>
+        /// overlay_clear, ttl_s and the end of an answered card's hold. A hologram card leaves the
+        /// card list now (highlight, pause and answers end at once, as with RemoveAt) and fades out;
+        /// any other card, or any card while the overlay is being disabled, goes at once.
+        /// </summary>
+        void RetireAt(int index)
+        {
+            Card card = cards[index];
+            if (card.motion == null || disabled || card.rt == null) { RemoveAt(index); return; }
+            cards.RemoveAt(index);
+            highlighter.Remove(card.id);
+            ReleasePause(card);
+            // Buttons stop answering (Choose also ignores a card that left the list), but the card keeps
+            // blocking raycasts while it fades, so a click on it never reaches the grasper (spec section 3).
+            // Leader and marker stay where they are and fade with it.
+            card.group.interactable = false;
+            card.motion.Exit(Time.unscaledTime, reducedMotion);
+            exiting.Add(card);
+        }
+
+        // ------------------------------------------------------------------ hologram surface
+        // edu/hologram-card-spec.md section 2, quiz, hint and label only: rounded fill (radius 8), a 2-wide
+        // rim in the accent at 0.85, an outer glow from the edge to 12 outside with alpha
+        // 0.35 * (1 - d / 12)^2 (zero inside the card), and static scanlines on the fill unless reduced
+        // motion. All from small generated 9-sliced sprites: 1 sprite pixel = 1 canvas unit (100 PPU on
+        // the canvas default reference of 100). Fill colour, text and buttons are unchanged.
+
+        const float HoloRadius = 8f, HoloRim = 2f, HoloGlow = 12f, HoloGlowPeak = 0.35f;
+        const float HoloRimAlpha = 0.85f, HoloScanAlpha = 0.06f; // scan: black lines, 6 percent darker at most
+        const int HoloScanPitch = 3;
+        static Sprite holoFillSprite, holoRimSprite, holoGlowSprite, holoScanSprite;
+
+        void BuildSurface(RectTransform card, Color accent)
+        {
+            EnsureHoloSprites();
+            var fill = card.GetComponent<Image>();
+            fill.sprite = holoFillSprite;
+            fill.type = Image.Type.Sliced;
+            fill.pixelsPerUnitMultiplier = 1f;
+
+            Color solid = accent; solid.a = 1f; // the glow texture carries the alpha profile
+            var glow = HoloLayer("HoloGlow", card, holoGlowSprite, Image.Type.Sliced, solid);
+            glow.offsetMin = new Vector2(-HoloGlow, -HoloGlow);
+            glow.offsetMax = new Vector2(HoloGlow, HoloGlow);
+            glow.SetSiblingIndex(0);
+
+            if (!reducedMotion)
+            {
+                var scan = HoloLayer("HoloScan", card, holoScanSprite, Image.Type.Tiled, Color.white);
+                scan.offsetMin = new Vector2(HoloRim, HoloRadius); // inside the rim and the corners
+                scan.offsetMax = new Vector2(-HoloRim, -HoloRadius);
+                scan.SetSiblingIndex(1); // under the stripe and the text
+            }
+
+            Color rimColor = accent; rimColor.a = HoloRimAlpha;
+            HoloLayer("HoloRim", card, holoRimSprite, Image.Type.Sliced, rimColor).SetSiblingIndex(reducedMotion ? 1 : 2);
+        }
+
+        static RectTransform HoloLayer(string name, RectTransform parent, Sprite sprite, Image.Type type, Color color)
+        {
+            var rt = NewPanel(name, parent, color);
+            rt.gameObject.AddComponent<LayoutElement>().ignoreLayout = true;
+            rt.anchorMin = Vector2.zero;
+            rt.anchorMax = Vector2.one;
+            rt.offsetMin = rt.offsetMax = Vector2.zero;
+            var image = rt.GetComponent<Image>();
+            image.sprite = sprite;
+            image.type = type;
+            image.pixelsPerUnitMultiplier = 1f;
+            return rt;
+        }
+
+        static void EnsureHoloSprites()
+        {
+            if (holoFillSprite != null && holoRimSprite != null && holoGlowSprite != null && holoScanSprite != null) return;
+            int r = (int)HoloRadius, g = (int)HoloGlow;
+            // Fill and rim: 24 square, corners of radius 8, sliced at 8.
+            holoFillSprite = RoundedSprite("HoloFill", 3 * r, 0, r, d => Mathf.Clamp01(0.5f - d));
+            holoRimSprite = RoundedSprite("HoloRim", 3 * r, 0, r, d => Mathf.Clamp01(0.5f - d) * Mathf.Clamp01(HoloRim + 0.5f + d));
+            // Glow: the card rect inset 12 in a 48 square, sliced at 20; alpha only outside the edge.
+            holoGlowSprite = RoundedSprite("HoloGlow", 2 * (g + r) + r, g, g + r, d =>
+            {
+                if (d <= 0f) return 0f;
+                float k = 1f - Mathf.Min(d, HoloGlow) / HoloGlow;
+                return HoloGlowPeak * k * k;
+            });
+            var scan = new Texture2D(1, HoloScanPitch, TextureFormat.RGBA32, false);
+            scan.name = "HoloScan";
+            scan.hideFlags = HideFlags.DontSave;
+            scan.wrapMode = TextureWrapMode.Repeat;
+            scan.filterMode = FilterMode.Point;
+            for (int y = 0; y < HoloScanPitch; y++) scan.SetPixel(0, y, y == 0 ? new Color(0f, 0f, 0f, HoloScanAlpha) : Color.clear);
+            scan.Apply(false, false);
+            holoScanSprite = Sprite.Create(scan, new Rect(0, 0, 1, HoloScanPitch), new Vector2(0.5f, 0.5f), 100f, 0, SpriteMeshType.FullRect);
+            holoScanSprite.hideFlags = HideFlags.DontSave;
+        }
+
+        /// <summary>White square texture of side size whose alpha is f(signed distance to a rounded rect inset by margin, corner radius HoloRadius), 9-sliced at border.</summary>
+        static Sprite RoundedSprite(string name, int size, int margin, int border, Func<float, float> alphaAt)
+        {
+            var tex = new Texture2D(size, size, TextureFormat.RGBA32, false);
+            tex.name = name;
+            tex.hideFlags = HideFlags.DontSave;
+            tex.wrapMode = TextureWrapMode.Clamp;
+            tex.filterMode = FilterMode.Bilinear;
+            float half = size * 0.5f - margin, rad = HoloRadius;
+            var pixels = new Color[size * size];
+            for (int y = 0; y < size; y++)
+                for (int x = 0; x < size; x++)
+                {
+                    float qx = Mathf.Abs(x + 0.5f - size * 0.5f) - (half - rad);
+                    float qy = Mathf.Abs(y + 0.5f - size * 0.5f) - (half - rad);
+                    float outside = new Vector2(Mathf.Max(qx, 0f), Mathf.Max(qy, 0f)).magnitude;
+                    float d = outside + Mathf.Min(Mathf.Max(qx, qy), 0f) - rad; // < 0 inside
+                    pixels[y * size + x] = new Color(1f, 1f, 1f, alphaAt(d));
+                }
+            tex.SetPixels(pixels);
+            tex.Apply(false, false);
+            var sprite = Sprite.Create(tex, new Rect(0, 0, size, size), new Vector2(0.5f, 0.5f), 100f, 0, SpriteMeshType.FullRect,
+                new Vector4(border, border, border, border));
+            sprite.hideFlags = HideFlags.DontSave;
+            return sprite;
+        }
+
         void Choose(Card card, int choice)
         {
             if (card.answered) return; // one answer per quiz card
@@ -741,7 +953,7 @@ namespace SurgSim.Overlay
             ReleasePause(card); // answering ends this card's pause
             if (answeredHoldSeconds == 0f)
             {
-                RemoveAt(index);
+                RetireAt(index);
             }
             else
             {
@@ -962,7 +1174,8 @@ namespace SurgSim.Overlay
         {
             if (c.kind != "caption")
             {
-                BuildGlassCard(card, c);
+                // -hologramCards keeps origin/main's hologram cards (edu/hologram-card-spec.md); default is Dextra glass.
+                if (hologramCards) BuildHologramCard(card, c); else BuildGlassCard(card, c);
                 return;
             }
 
@@ -1155,6 +1368,121 @@ namespace SurgSim.Overlay
             card.optionLabels.Add(text);
         }
 
+        /// <summary>
+        /// Quiz, hint and label cards with -hologramCards: origin/main's flat card (accent stripe, numbered options)
+        /// with the hologram surface (BuildSurface). Motion and dock are added by StartMotion. Not the default.
+        /// </summary>
+        void BuildHologramCard(Card card, OverlayCommand c)
+        {
+            float width;
+            int fontSize;
+            Color accent;
+            switch (c.kind)
+            {
+                case "quiz": width = 430f; fontSize = 24; accent = QuizAccent; break;
+                case "hint": width = 380f; fontSize = 22; accent = HintAccent; break;
+                default: width = 280f; fontSize = 20; accent = LabelAccent; break;
+            }
+
+            var rt = NewPanel("Card_" + c.kind + "_" + Clip(c.id, 40), canvasRt, PanelColor);
+            card.rt = rt;
+            rt.anchorMin = rt.anchorMax = new Vector2(0.5f, 0.5f);
+            rt.pivot = new Vector2(0.5f, 0.5f);
+            rt.sizeDelta = new Vector2(width, 60f);
+            // Cards block clicks to the scene: the host checks EventSystem.IsPointerOverGameObject().
+            rt.GetComponent<Image>().raycastTarget = true;
+
+            var layout = rt.gameObject.AddComponent<VerticalLayoutGroup>();
+            layout.padding = new RectOffset(22, 16, 14, 14);
+            layout.spacing = 8f;
+            layout.childAlignment = TextAnchor.UpperLeft;
+            layout.childControlWidth = true;
+            layout.childControlHeight = true;
+            layout.childForceExpandWidth = true;
+            layout.childForceExpandHeight = false;
+            var fitter = rt.gameObject.AddComponent<ContentSizeFitter>();
+            fitter.horizontalFit = ContentSizeFitter.FitMode.Unconstrained;
+            fitter.verticalFit = ContentSizeFitter.FitMode.PreferredSize;
+
+            var stripe = NewPanel("Accent", rt, accent);
+            stripe.gameObject.AddComponent<LayoutElement>().ignoreLayout = true;
+            stripe.anchorMin = new Vector2(0f, 0f);
+            stripe.anchorMax = new Vector2(0f, 1f);
+            stripe.pivot = new Vector2(0f, 0.5f);
+            stripe.sizeDelta = new Vector2(6f, -2f * HoloRadius); // inset 8 top and bottom, inside the corners
+            stripe.anchoredPosition = Vector2.zero;
+            BuildSurface(rt, accent);
+
+            NewText(rt, Clip(c.text, MaxTextChars), fontSize, FontStyle.Normal, TextColor, TextAnchor.UpperLeft);
+
+            if (c.kind == "quiz" && c.options != null)
+            {
+                card.optionCount = c.options.Length;
+                for (int i = 0; i < c.options.Length; i++) BuildHologramOption(card, rt, i, c.options[i]);
+            }
+
+            if (card.anchorId != null)
+            {
+                // Hidden until the layout has an on-screen point for the structure.
+                card.leader = NewPanel("Leader_" + Clip(c.id, 40), canvasRt, HoloLeaderColor);
+                card.leader.anchorMin = card.leader.anchorMax = card.leader.pivot = new Vector2(0.5f, 0.5f);
+                card.leader.SetAsFirstSibling();
+                card.leader.gameObject.SetActive(false);
+                card.dot = NewPanel("Marker_" + Clip(c.id, 40), canvasRt, accent);
+                card.dot.anchorMin = card.dot.anchorMax = card.dot.pivot = new Vector2(0.5f, 0.5f);
+                card.dot.sizeDelta = new Vector2(12f, 12f);
+                card.dot.localRotation = Quaternion.Euler(0f, 0f, 45f);
+                card.dot.SetAsFirstSibling();
+                card.dot.gameObject.SetActive(false);
+            }
+
+            LayoutRebuilder.ForceRebuildLayoutImmediate(rt);
+        }
+
+        void BuildHologramOption(Card card, RectTransform parent, int index, string label)
+        {
+            var rt = NewPanel("Option" + (index + 1), parent, ButtonColor);
+            var image = rt.GetComponent<Image>();
+            image.raycastTarget = true;
+            var element = rt.gameObject.AddComponent<LayoutElement>();
+            element.minHeight = 46f;
+            element.preferredHeight = 46f;
+
+            var button = rt.gameObject.AddComponent<Button>();
+            button.targetGraphic = image;
+            var colors = button.colors;
+            // The tint multiplies the image colour, so the image is white and the states carry the alpha.
+            image.color = Color.white;
+            colors.normalColor = ButtonColor;
+            colors.highlightedColor = new Color(1f, 1f, 1f, 0.28f);
+            colors.pressedColor = new Color(1f, 1f, 1f, 0.42f);
+            colors.selectedColor = ButtonColor;
+            colors.disabledColor = new Color(1f, 1f, 1f, 0.05f);
+            colors.colorMultiplier = 1f;
+            colors.fadeDuration = 0.05f;
+            button.colors = colors;
+            var nav = button.navigation;
+            nav.mode = Navigation.Mode.None; // keep keyboard focus off the cards
+            button.navigation = nav;
+            button.onClick.AddListener(() => Choose(card, index));
+            card.buttons.Add(button);
+
+            string prefix = index < 9 ? (index + 1) + "   " : "";
+            var text = NewText(rt, prefix + Clip(label, MaxOptionChars), 22, FontStyle.Normal, TextColor, TextAnchor.MiddleLeft);
+            text.resizeTextForBestFit = true;
+            text.resizeTextMinSize = 16; // hologram spec: option best-fit floor 16
+            text.resizeTextMaxSize = 22;
+            var trt = text.rectTransform;
+            trt.anchorMin = Vector2.zero;
+            trt.anchorMax = Vector2.one;
+            trt.offsetMin = new Vector2(12f, 2f);
+            trt.offsetMax = new Vector2(-8f, -2f);
+            // Answered state (Choose) indexes these lists; hologram options have no keycap or group.
+            card.optionLabels.Add(text);
+            card.optionKeycaps.Add(null);
+            card.optionGroups.Add(null);
+        }
+
         // ------------------------------------------------------------------ layout
         // Recomputed from scratch every frame, without smoothing, so the keep-clear rules hold on
         // every frame; a card slides continuously as an instrument tip pushes it.
@@ -1185,6 +1513,13 @@ namespace SurgSim.Overlay
                 blockers.Add(new Rect(r.x - halfW, r.y - halfH, r.width, r.height));
             }
             hardBlockers = blockers.Count;
+            if (hologramCards)
+                for (int i = 0; i < hardBlockers; i++)
+                {
+                    Rect r = blockers[i];
+                    blockers[i] = new Rect(r.x - HologramKeepClearGrow, r.y - HologramKeepClearGrow,
+                        r.width + 2f * HologramKeepClearGrow, r.height + 2f * HologramKeepClearGrow);
+                }
 
             // Soft blockers: this overlay's own furniture, then captions and cards as they are placed.
             float chromeY = -halfH + inset + ChromeY;
@@ -1204,8 +1539,8 @@ namespace SurgSim.Overlay
                 SetPosition(card.rt, rect.center);
                 if (card.group != null)
                 {
-                    float alpha = TipNear(rect, 20f) ? 0.3f : 1f;
-                    if (Mathf.Abs(card.group.alpha - alpha) > 0.001f) card.group.alpha = alpha;
+                    card.tipAlpha = TipNear(rect, 20f) ? 0.3f : 1f;
+                    if (card.motion == null && Mathf.Abs(card.group.alpha - card.tipAlpha) > 0.001f) card.group.alpha = card.tipAlpha;
                 }
                 blockers.Add(rect);
                 captionY += size.y + 8f;
@@ -1224,6 +1559,21 @@ namespace SurgSim.Overlay
                 Rect rect;
                 Vector2 a;
                 bool anchored = TryAnchorPoint(card, cam, out a);
+                if (card.motion != null && card.anchorId != null)
+                {
+                    // Hologram dock rule: top-right once the structure is more than 40 outside the
+                    // canvas, beside it again once more than 40 inside. A change is a fresh entrance
+                    // at the new place, never a slide.
+                    bool docked;
+                    if (!card.dockKnown) { docked = !anchored || !area.Contains(a); card.dockKnown = true; }
+                    else
+                    {
+                        docked = CardDock.Docked(card.docked, anchored, a, area);
+                        if (docked != card.docked) card.motion.Enter(Time.unscaledTime, reducedMotion);
+                    }
+                    card.docked = docked;
+                    anchored = !docked;
+                }
                 if (anchored)
                 {
                     // Beside the structure, on the side away from the middle of the view.

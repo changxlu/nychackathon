@@ -202,7 +202,8 @@ namespace SurgSim
             _focusDistance = MeasureFocus(t.position, t.forward);
         }
 
-        // Nearest hit straight ahead that is not an instrument (a tool tip in front of the lens is not the field).
+        // Nearest hit straight ahead that is not an instrument (a tool tip in front of the lens is not the field)
+        // or an organ drawn see-through (ContextOrganClearance).
         static float MeasureFocus(Vector3 origin, Vector3 forward)
         {
             RaycastHit[] hits = Physics.RaycastAll(origin, forward, MaxFocusRay, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore);
@@ -211,6 +212,7 @@ namespace SurgSim
             {
                 if (hits[i].collider == null) continue;
                 if (hits[i].collider.GetComponentInParent<ITelemetryTool>() != null) continue;
+                if (ContextOrganClearance.IsSeeThrough(hits[i].collider.GetComponentInParent<AnatomyStructure>())) continue; // drawn see-through
                 if (hits[i].distance > 0.01f && hits[i].distance < best) best = hits[i].distance;
             }
             return best < float.MaxValue ? best : FallbackFocusDistance;

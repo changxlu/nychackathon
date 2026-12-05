@@ -328,7 +328,7 @@ namespace SurgSim
                 Collider c = _hits[i].collider;
                 if (c == null) continue;
                 AnatomyStructure s = c.GetComponentInParent<AnatomyStructure>();
-                if (s == null || s == own || s == _scene.Gallbladder) continue;
+                if (s == null || s == own || s == _scene.Gallbladder || ContextOrganClearance.IsSeeThrough(s)) continue;
                 if (_hits[i].distance < nearest) { nearest = _hits[i].distance; hider = s; }
             }
             return hider != null ? "hidden by " + Name(hider) : null;
@@ -344,7 +344,8 @@ namespace SurgSim
 
         // A live patch (trigger) blocks; so does any solid collider of a structure other than the
         // sample's own tube, the gallbladder included. Other triggers and colliders that belong to
-        // no structure (tools, anything else) are ignored.
+        // no structure (tools, anything else) are ignored, and so is an organ drawn see-through
+        // (ContextOrganClearance.IsSeeThrough: the duodenum).
         bool SightClear(AnatomyStructure own, Vector3 cam, Vector3 p)
         {
             Vector3 d = p - cam;
@@ -370,7 +371,7 @@ namespace SurgSim
                 if (patches != null && patches.IsLivePatchCollider(c)) return false;
                 if (c.isTrigger) continue;
                 AnatomyStructure s = c.GetComponentInParent<AnatomyStructure>();
-                if (s != null && s != own) return false;
+                if (s != null && s != own && !ContextOrganClearance.IsSeeThrough(s)) return false; // see-through: drawn, not opaque
             }
             return true;
         }
