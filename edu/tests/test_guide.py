@@ -39,6 +39,23 @@ class Guide(unittest.TestCase):
         with self.assertRaises(GuideError):
             load_guide(REPO / "edu" / "data" / "guides" / "chole_cvs.json", STEPS[::-1])
 
+    def test_every_structure_that_must_not_be_clipped_has_contact_clip_and_cut_warnings(self):
+        guide = load_guide(REPO / "edu" / "data" / "guides" / "chole_cvs.json", STEPS)
+        watched = {item["on"] for item in guide["watch"]}
+        for structure in ("common_bile_duct", "common_hepatic_duct", "right_hepatic_artery"):
+            for event in ("critical_contact", "clip_placed", "cut"):
+                self.assertIn(f"{event}:{structure}", watched)
+        header = {"schema_version": 1, "session_id": "s_w", "user_id": "u", "task_id": "chole_cvs",
+                  "case_id": "case_001", "mode": "practice"}
+        shown = run(attending_for(header), [(0.0, "task_start"),
+                                            (5.0, {"event": "critical_contact:common_hepatic_duct", "tool": "hook"}),
+                                            (40.0, {"event": "critical_contact:right_hepatic_artery", "tool": "hook"})])
+        self.assertIn("w_chd_contact", shown)
+        self.assertIn("w_rha_contact", shown)
+        assessed = run(attending_for(dict(header, mode="assessed")),
+                       [(0.0, "task_start"), (5.0, {"event": "critical_contact:common_hepatic_duct", "tool": "hook"})])
+        self.assertNotIn("w_chd_contact", assessed)  # hints are locked off when assessed
+
     def test_every_switch_exists_at_every_level_and_help_is_locked_off_when_assessed(self):
         for level in LEVELS.values():
             self.assertEqual(set(level), set(SETTING_KEYS))

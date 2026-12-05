@@ -32,6 +32,18 @@
     {"id": "w_cbd_clip", "on": "clip_placed:common_bile_duct",
      "say": "Stop. That is not a cystic structure. Call for help.", "source": ["sages_scp", "multi_society"]},
     {"id": "w_cbd_cut", "on": "cut:common_bile_duct",
+     "say": "Stop. Do not repair this yourself. Call for help.", "source": ["multi_society"]},
+    {"id": "w_chd_contact", "on": "critical_contact:common_hepatic_duct",
+     "say": "That is the common hepatic duct. Stay on the gallbladder surface.", "source": ["tg18", "way_2003"]},
+    {"id": "w_chd_clip", "on": "clip_placed:common_hepatic_duct",
+     "say": "Stop. That is not a cystic structure. Call for help.", "source": ["sages_scp", "multi_society"]},
+    {"id": "w_chd_cut", "on": "cut:common_hepatic_duct",
+     "say": "Stop. Do not repair this yourself. Call for help.", "source": ["multi_society"]},
+    {"id": "w_rha_contact", "on": "critical_contact:right_hepatic_artery",
+     "say": "That is the right hepatic artery. Stay on the gallbladder surface.", "source": ["tg18", "way_2003"]},
+    {"id": "w_rha_clip", "on": "clip_placed:right_hepatic_artery",
+     "say": "Stop. That is not a cystic structure. Call for help.", "source": ["sages_scp", "multi_society"]},
+    {"id": "w_rha_cut", "on": "cut:right_hepatic_artery",
      "say": "Stop. Do not repair this yourself. Call for help.", "source": ["multi_society"]}
   ],
   "decisions": [
