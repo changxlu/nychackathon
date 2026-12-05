@@ -878,4 +878,5 @@ if (ready)
 
 int fails = Occurrences(log.ToString(), "FAILED");
 log.AppendLine("end: clean=" + (path1 ?? "none") + " flawed=" + (path2 ?? "none") + " clean_steps=" + cleanSteps + "/8 flawed_steps=" + flawedSteps + " fails=" + fails);
+log.AppendLine(cleanSteps == "8" && fails == 0 ? "PASS" : "FAIL");
 return log.ToString() + HandLog.ToString();
