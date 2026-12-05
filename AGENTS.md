@@ -172,7 +172,7 @@ Rules:
 3. **The structures that matter are not auto-segmented.** TotalSegmentator gives liver and gallbladder, not cystic duct or cystic artery. For `chole_cvs` those are hand-modeled in Blender by A and marked `"origin":"hand_modeled"`. Do not wait for a model to produce them.
 4. **Surface mesh is not a physics mesh.** Deformables need a tetrahedral or simplified mesh. B makes it. A does not change exports to suit physics.
 5. **Haptics.** iMSTK force feedback targets dedicated haptic devices. With VR controllers we get vibration only. "Haptics" tonight means controller rumble on contact unless B has a device in hand.
-6. **MRI vs CT.** Auto-segmentation is weaker on MRI. Curated cases use CT. The MRI path exists only in the upload explorer and shows a low-confidence notice.
+6. **MRI vs CT.** Auto-segmentation is weaker on MRI. Curated cases use CT by default. A curated MRI case is allowed when its mask is a public expert annotation; its manifest says `"modality":"MR"` and every view of it shows a low-confidence notice, as the upload explorer does for MRI.
 7. **Mesh density.** Marching cubes output is far too dense for VR. A decimates before export, B does not decimate at load.
 8. **Time zero.** `t` starts at `task_start`, not app launch and not wall clock. C must not assume the first pose line is at `t=0`.
 9. **IDs must match exactly.** `cystic_duct` in the manifest, in `contact`, in `critical_contact:` and in the task file is the same string. C's scorer should fail loudly on an unknown ID instead of ignoring it.
@@ -244,3 +244,4 @@ Paste this at the start of each agent session:
 
 - [21:40] [team] Contracts at schema_version 1. Demo target is PC-tethered headset with desktop fallback.
 - [22:18] [B-William] B uses Unity built-in physics, not iMSTK (no macOS support). Telemetry `force` is null; C must not require it. Tissue is rigid or jointed.
+- [23:55] [A-devin] Curated MRI cases now allowed (4.6): case_003 has `"modality":"MR"`. B and C: show a low-confidence notice for any non-CT case.

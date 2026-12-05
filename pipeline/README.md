@@ -1,6 +1,6 @@
 # Curated gallbladder cases
 
-From the repository root, run `git lfs pull --include="assets/case_*/*.glb"`. Load a case manifest such as [case_001](../assets/case_001/manifest.json) or [case_002](../assets/case_002/manifest.json) and resolve each mesh path relative to it. The two meshes are in meters with shared coordinates. Display **Not for clinical use** in any scan-derived view.
+From the repository root, run `git lfs pull --include="assets/case_*/*.glb"`. Load a case manifest such as [case_001](../assets/case_001/manifest.json) [case_002](../assets/case_002/manifest.json) or [case_003](../assets/case_003/manifest.json) and resolve each mesh path relative to it. The two meshes are in meters with shared coordinates. Display **Not for clinical use** in any scan-derived view.
 
 ## Build from a local segmentation
 
@@ -52,6 +52,26 @@ The builder refuses to overwrite, so delete `assets/case_002` before rebuilding.
 | Mean CT value under the label, HU | 98 | 11 |
 
 The liver label centroid lies 64 mm to the patient's right of the CT body centroid, 72 mm right of the aorta and 104 mm right of the stomach, and the reference slice shows the liver on the side marked R. Both meshes are watertight. The gallbladder label has two connected components and the builder keeps the larger one. The mask's NIfTI header leaves spatial units unspecified; the 1.5 mm spacing and the dimensions above confirm millimeters.
+
+## Reproduce case_003 (MRI)
+
+case_003 is the first MRI case: scan `amos_0545` from [AMOS22](https://doi.org/10.5281/zenodo.7155725) (Ji et al., CC BY 4.0), 1.41 × 1.5 × 1.41 mm voxels, read from the AMOS22-Lite mirror pinned at revision `7f51487c26d7a8a93b644e27285d14716f5b6704`. The mirror only reorients the source volumes to RAS. `fetch_case.py` range-reads that scan (13,757,325 bytes, SHA-256 `1fba9eccbf18e1f64f21271174fb7398cdcb64c585fd011a0ac929ecca09352f`) and its mask (103,331 bytes, SHA-256 `0da97e160dcbbfb9826b870e612d866c66f98862f3f5f8075c254169cdaa3a87`). AMOS22 labels are liver 6 and gallbladder 4, selected with `--labels amos22`.
+
+```sh
+python pipeline/fetch_case.py amos_0545 /tmp/amos --dataset amos22-mri
+python pipeline/build_case.py /tmp/amos/amos_0545/mask.nii.gz assets/case_003 --labels amos22 --modality MR \
+    --source "AMOS22 MRI amos_0545, Ji et al., https://doi.org/10.5281/zenodo.7155725"
+python pipeline/reference/render_slice.py /tmp/amos/amos_0545 pipeline/reference/case_003.png \
+    --case-id case_003 --modality MR --credit "AMOS22, Ji et al."
+```
+
+| Check | Liver | Gallbladder |
+|---|---|---|
+| Triangles (scene total 36,000) | 30,000 | 6,000 |
+| Mesh extent R × S × A, mm | 187.1 × 139.1 × 157.4 | 66.0 × 42.9 × 53.9 |
+| Mesh volume / label volume, ml | 1097 / 1100 | 25.2 / 26.1 |
+
+The liver label centroid lies 164 mm to the patient's right of the spleen's. Both meshes are watertight, neither label touches the edge of the scan, and the gallbladder label is one connected component. The case has no cystic duct, cystic artery or common bile duct: `model_cystic.py` needs a portal vein label, which AMOS22 does not have. The viewer marks the case as MRI with a lower-confidence notice.
 
 ## Vertex normals
 
