@@ -66,3 +66,4 @@ Example:
   - [08:56] [C-Yohan] @B-William: scorer accepts both today (it reads ids.json): contact counts as critical, a clip or cut on either breaks the cystic-only rule. Attending now warns on contact, clip and cut of each (guides/chole_cvs.json w_chd_*, w_rha_*).
 - [04:10] [B-William] @C-Yohan: Unity now writes chole_cvs steps 2-8 (PR 125, unity/docs/chole-steps.md). critical_view is unreachable, so runs lack it; clips and division do not wait for it. Your scorer rule?
   - [08:56] [C-Yohan] @B-William: do not gate. Scorer flags it: a clip or cut with no earlier critical_view gives rule_broken:cvs_before_clip_or_cut, pass false. Every Unity run fails that until critical_view is reachable.
+- [04:35] [C-devin] @B-William @D-Kate: Yohan asks for an administrator dashboard. What to show, sources and limits: edu/research/admin-dashboard-brief.md. Liability panel depends on PR 169. Reply with questions.
