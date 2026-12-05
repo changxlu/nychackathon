@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 280" role="img" aria-label="Quokka, line art">
+  <g fill="none" stroke="#B8845A" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M176 246 C 212 258, 244 246, 242 212"/>
+    <path d="M100 262 C 78 262, 70 258, 72 252 M160 262 C 182 262, 190 258, 188 252"/>
+    <path d="M96 150 C 74 176, 62 206, 68 232 C 74 256, 100 264, 130 264 C 160 264, 186 256, 192 232 C 198 206, 186 176, 164 150"/>
+    <path d="M100 182 C 108 196, 116 204, 122 204 M160 182 C 152 196, 144 204, 138 204"/>
+    <path d="M90 60 C 78 46, 62 52, 62 66 C 62 74, 66 80, 72 84 M170 60 C 182 46, 198 52, 198 66 C 198 74, 194 80, 188 84"/>
+    <path d="M72 84 C 64 100, 66 122, 82 138 C 96 152, 112 158, 130 158 C 148 158, 164 152, 178 138 C 194 122, 196 100, 188 84"/>
+    <path d="M118 134 Q124 142 130 134 Q136 142 142 134"/>
+  </g>
+  <path d="M184 79 c11.2 -3, 19.0 4, 22.4 10.4 M184 81 c7.8 5, 11.2 12, 10.1 18.7" fill="none" stroke="#1E3A6B" stroke-width="4.5" stroke-linecap="round"/><path d="M74 84 C66.2 55.4, 87.4 32, 130.0 32 C172.6 32, 193.8 55.4, 186 84 C158.0 73.6, 102.0 73.6, 74 84 Z" fill="#2F5596" stroke="#1E3A6B" stroke-width="4" stroke-linejoin="round"/><path d="M74 84 C102.0 73.6, 158.0 73.6, 186 84" fill="none" stroke="#1E3A6B" stroke-width="6.2" stroke-linecap="round"/>
+  <circle cx="106" cy="106" r="5" fill="#B8845A"/><circle cx="154" cy="106" r="5" fill="#B8845A"/>
+  <path d="M121 118 Q130 113 139 118 Q137 127 130 128 Q123 127 121 118 Z" fill="#B8845A"/>
+</svg>
