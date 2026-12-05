@@ -74,7 +74,6 @@ h1 strong { font-weight: 600; color: var(--ink); }
 .features {
   max-width: var(--width); margin: 0 auto; padding: clamp(4rem, 12vh, 7rem) var(--gutter);
   display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(2rem, 5vw, 4rem);
-  border-top: 1px solid var(--rule);
 }
 .features article { padding-top: 1.25rem; border-top: 1px solid var(--rule); transition: border-color 0.3s var(--ease); }
 .features article:hover { border-top-color: var(--accent); }
