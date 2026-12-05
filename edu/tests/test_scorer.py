@@ -263,6 +263,56 @@ class BadFiles(ScorerCase):
         result = score_file(self.write(COMPLETE), history_dir=history)
         self.assertIn("history_skipped:broken.jsonl", result["flags"])
 
+    def test_task_id_cannot_be_a_path(self):
+        outside = self.tmp / "evil.json"
+        outside.write_text(json.dumps({"schema_version": 1, "task_id": "x", "steps": [], "metrics": {}}))
+        code, message = self.run_cli(self.write(COMPLETE, task_id="../../../../../../../../" + str(outside)[1:-5]))
+        self.assertEqual(code, 2)
+        self.assertIn("is not a task ID", message)
+
+    def test_malformed_lines_and_files_never_raise_a_traceback(self):
+        huge = COMPLETE[:3] + [{"t": 39.5, "tool": "grasper_L", "pos": [1e308, 0, 0]},
+                               {"t": 39.6, "tool": "grasper_L", "pos": [-1e308, 0, 0]}, COMPLETE[3]]
+        lines = {
+            "tool as a list": COMPLETE + [{"t": 1.0, "tool": [1], "pos": [0, 0, 0]}],
+            "contact as an object": COMPLETE + [pose(1.0, contact={})],
+            "event with empty argument": COMPLETE + [{"t": 1.0, "event": "task_start:"}],
+            "event and pose in one line": COMPLETE + [dict(pose(1.0), event="drop")],
+            "positions too large to add": huge,
+        }
+        for name, body in lines.items():
+            code, message = self.run_cli(self.write(body))
+            self.assertEqual(code, 2, name)
+            self.assertTrue(message.startswith("scorer: "), name)
+        contracts = self.tmp / "contracts"
+        (contracts / "tasks").mkdir(parents=True)
+        (contracts / "tasks" / "fls_peg_transfer.json").write_text(PEG_TASK.read_text())
+        (contracts / "ids.json").write_text('{"tools": 5}')
+        self.assertEqual(self.run_cli(self.write(COMPLETE), "--contracts", contracts)[0], 2)
+        self.assertEqual(self.run_cli(self.write(COMPLETE), "--out", self.tmp)[0], 2)
+
+    def test_source_must_be_text(self):
+        task = self.tmp / "t.json"
+        for bad in (None, False, [], 0):
+            task.write_text(json.dumps({"schema_version": 1, "task_id": "fls_peg_transfer",
+                                        "steps": ["transfer_out", "transfer_back"],
+                                        "metrics": {"time_s": {"target": 48, "source": bad}}}))
+            self.assertEqual(self.run_cli(self.write(COMPLETE), "--task", task)[0], 2, repr(bad))
+
+    def test_overlay_log_session_line_is_checked(self):
+        log = self.tmp / "o.jsonl"
+        log.write_text('{"schema_version":2,"session_id":"s_t"}\n')
+        self.assertEqual(self.run_cli(self.write(COMPLETE), "--overlay-log", log)[0], 2)
+        log.write_text('{"schema_version":1,"session_id":"s_t"}\n{"schema_version":1,"session_id":"other"}\n')
+        self.assertEqual(self.run_cli(self.write(COMPLETE), "--overlay-log", log)[0], 2)
+
+    def test_one_malformed_neighbour_does_not_break_history(self):
+        history = self.tmp / "history"; history.mkdir()
+        bad = dict(HEADER, session_id="bad")
+        (history / "bad.jsonl").write_text(json.dumps(bad) + '\n{"t":0,"event":"task_start"}\n{"t":1,"tool":[1],"pos":[0,0,0]}\n')
+        result = score_file(self.write(COMPLETE), history_dir=history)
+        self.assertIn("history_skipped:bad.jsonl", result["flags"])
+
     def test_complete_garbage_last_line_is_an_error_not_a_truncation(self):
         path = self.write(COMPLETE)
         with open(path, "a", encoding="utf-8") as fh:
