@@ -83,16 +83,19 @@ def load_task(path: Path) -> dict:
 
 
 def load_known_ids(case_id, assets_dir: Path, contracts_dir: Path):
-    """Return (structure_ids, tool_ids) from the case manifest and contracts/ids.json."""
+    """Return (structure_ids, tool_ids) valid for a session on this case.
+
+    A structure is valid only if the session's own case manifest lists it.
+    contracts/ids.json is the team's register of ID names, not a list of what
+    a given case contains, so it never widens the set: a `cystic_duct` contact
+    in a case without one is a telemetry error. It may add tool IDs.
+    """
     structures, tools = set(), set(TOOL_IDS)
     ids_file = Path(contracts_dir) / "ids.json"
     if ids_file.is_file():
         data = _read_json(ids_file, "ID list")
         if isinstance(data, dict):
-            structures.update(_id_list(data.get("structures", [])))
             tools.update(_id_list(data.get("tools", [])))
-        else:
-            structures.update(_id_list(data))
     if not (isinstance(case_id, str) and CASE_ID.fullmatch(case_id)):
         raise ScoringError(f"session header: case_id {case_id!r} is not a case ID such as 'case_001' "
                            f"(tasks without anatomy use '{NO_ANATOMY_CASE}')")
@@ -252,8 +255,8 @@ class SessionScorer:
     def _check_structure(self, sid, where):
         if sid not in self.structure_ids:
             raise ScoringError(
-                f"{where}: unknown structure ID {sid!r}. It must be in the case manifest "
-                f"(assets/<case_id>/manifest.json) or in contracts/ids.json, spelled exactly the same."
+                f"{where}: unknown structure ID {sid!r}. It must be listed in this session's case manifest "
+                f"(assets/<case_id>/manifest.json), spelled exactly the same."
             )
 
     def _read_pose(self, obj, where):
