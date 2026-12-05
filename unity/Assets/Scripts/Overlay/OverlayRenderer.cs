@@ -2,6 +2,7 @@ using System;
 using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.Reflection;
+using SurgSim.Core;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
@@ -17,6 +18,10 @@ namespace SurgSim.Overlay
     /// TalkChanged and turn them into overlay_answer / talk_start / talk_end telemetry events.
     /// Optional: set ToolTipPositions; if it is left null the instrument tips are found through
     /// SurgSim.ITelemetryTool.Position (see autoFindToolTips).
+    ///
+    /// Assessed sessions: while a task is running whose session header says "mode":"assessed",
+    /// quiz and hint cards are refused and removed here, whatever C sends (AGENTS.md Contract 4
+    /// and 2.6). The whole rule is <see cref="RefusedInAssessedSession"/>.
     ///
     /// All UI is built from code under a child Canvas. Coordinates are canvas-local with the origin
     /// at the canvas centre, so the same layout code serves Screen Space Overlay and the
@@ -66,6 +71,20 @@ namespace SurgSim.Overlay
 
         /// <summary>True while a card with "pause":true holds Time.timeScale at 0.</summary>
         public bool IsPausing { get { return pauseCount > 0; } }
+
+        /// <summary>
+        /// True while a task is running in an assessed session: overlay_show commands of kind quiz
+        /// and hint are refused (AGENTS.md Contract 4, see RefusedInAssessedSession). Main thread.
+        /// </summary>
+        public bool RefusingQuizAndHints { get { return RefusedInAssessedSession("quiz"); } }
+
+        /// <summary>True while a card with this id is on screen. Main thread.</summary>
+        public bool IsShown(string id)
+        {
+            for (int i = 0; i < cards.Count; i++)
+                if (cards[i].id == id) return true;
+            return false;
+        }
 
         /// <summary>Removes every card, restores highlights and releases any pause. Main thread.</summary>
         public void ClearAll()
@@ -157,8 +176,22 @@ namespace SurgSim.Overlay
         bool warnOverflow;
         volatile bool disabled;
 
-        // Fallback tip source: SurgSim.ITelemetryTool.Position, bound by name so this folder
-        // does not compile against Runtime.
+        // Assessed-session rule (RefusedInAssessedSession): mode of the running task, read once per session.
+        [Serializable]
+        class SessionHeader // the two Contract 2 header fields the rule reads, for JsonUtility
+        {
+            public string session_id;
+            public string mode;
+        }
+        const int MaxRefusedWarnings = 64;
+        string modeHeader;     // the header line runningMode was read from
+        string modeSessionId;  // the session that line belongs to
+        string runningMode;    // Ids.ModePractice or Ids.ModeAssessed
+        readonly HashSet<string> refusedIds = new HashSet<string>(); // card ids already warned about in this session
+        bool refusedOverflow;
+
+        // Fallback tip source: SurgSim.ITelemetryTool.Position, bound by name, not by a
+        // compile-time reference.
         readonly List<Func<Vector3>> toolGetters = new List<Func<Vector3>>();
         readonly List<MonoBehaviour> toolOwners = new List<MonoBehaviour>();
         Type toolInterface;
@@ -226,6 +259,8 @@ namespace SurgSim.Overlay
 
         void Update()
         {
+            RemoveRefusedCards(); // assessed-session rule: before commands are drawn and keys are read
+
             string json;
             int budget = 256;
             while (budget-- > 0 && inbox.TryDequeue(out json)) Process(json);
@@ -249,6 +284,7 @@ namespace SurgSim.Overlay
 
         void LateUpdate()
         {
+            RemoveRefusedCards(); // an assessed task that started during this frame: gone before it is drawn
             try { LayoutCards(); }
             catch (Exception e) { WarnOnce("layout", "Card layout failed: " + e); }
         }
@@ -279,6 +315,108 @@ namespace SurgSim.Overlay
         void OnApplicationFocus(bool hasFocus)
         {
             if (!hasFocus) buttonHeld = false; // the pointer-up may never arrive
+        }
+
+        // ------------------------------------------------------------------ assessed sessions
+
+        /// <summary>
+        /// The assessed-session rule, in one place. AGENTS.md Contract 4:
+        /// "In `assessed` mode the attending answers questions about controls and safety only,
+        /// no hints, and no quiz cards appear."
+        ///
+        /// True when a card of this kind may not be on screen now: a task is running, its session
+        /// is assessed, and the kind is quiz or hint. Captions and labels are never refused. While
+        /// no task is running, and in a practice session, nothing is refused.
+        ///
+        /// Owner C decides what to send. This is B's own second check, because one quiz or hint
+        /// card drawn during an assessed task would invalidate that session's score (AGENTS.md 2.6).
+        /// It is asked before a card is drawn (Show), every frame for the cards already on screen
+        /// (RemoveRefusedCards), before an answer is accepted (Choose) and before number keys are
+        /// read (ActiveQuiz). A refused card sends nothing back: no overlay_answer and no other
+        /// telemetry (AGENTS.md 4.18: "C must tolerate B not answering").
+        /// </summary>
+        bool RefusedInAssessedSession(string kind)
+        {
+            if (kind != "quiz" && kind != "hint") return false;
+            return RunningSessionMode() == Ids.ModeAssessed;
+        }
+
+        /// <summary>
+        /// Mode of the task that is running now, Ids.ModePractice or Ids.ModeAssessed, or null when
+        /// no task is running. Read from the header line of the running session (Contract 2: the
+        /// first line of every session carries "mode"), the line C scores from, once per session.
+        ///
+        /// Fails closed: while a task is running, anything but a header of that same session that
+        /// says "practice" counts as assessed, with one warning.
+        ///
+        /// TelemetryHub is referenced directly, not by name, on purpose: if TaskRunning, HeaderLine
+        /// or SessionId is renamed the build breaks, instead of this rule silently never applying.
+        /// Main thread only.
+        /// </summary>
+        string RunningSessionMode()
+        {
+            TelemetryHub hub = TelemetryHub.Instance;
+            if (hub == null || !hub.TaskRunning) return null;
+
+            string header = hub.HeaderLine, sessionId = hub.SessionId;
+            if (!ReferenceEquals(header, modeHeader) || sessionId != modeSessionId)
+            {
+                // A new session: read its mode once and start its list of refused card ids.
+                modeHeader = header;
+                modeSessionId = sessionId;
+                runningMode = ReadMode(header, sessionId);
+                refusedIds.Clear();
+                refusedOverflow = false;
+            }
+            return runningMode;
+        }
+
+        static string ReadMode(string header, string sessionId)
+        {
+            try
+            {
+                SessionHeader h = string.IsNullOrEmpty(header) ? null : JsonUtility.FromJson<SessionHeader>(header);
+                if (h != null && h.session_id == sessionId && (h.mode == Ids.ModePractice || h.mode == Ids.ModeAssessed))
+                    return h.mode;
+            }
+            catch (Exception) { } // not JSON: same answer as a header without a usable mode
+            Debug.LogWarning("[Overlay] Cannot read \"mode\" of the running session '" + sessionId + "' from its header line; " +
+                             "treating it as assessed, so quiz and hint cards are refused. Header: " + Clip(header, 200));
+            return Ids.ModeAssessed;
+        }
+
+        /// <summary>
+        /// Removes the cards RefusedInAssessedSession refuses: the quiz and hint cards that were on
+        /// screen when an assessed task started. Their highlights and pauses end with them and
+        /// nothing is reported: Answered is not raised. Called at the start of Update, before
+        /// commands are drawn and keys are read, and in LateUpdate, before the frame is drawn.
+        /// </summary>
+        void RemoveRefusedCards()
+        {
+            for (int i = cards.Count - 1; i >= 0; i--)
+            {
+                Card card = cards[i];
+                if (!RefusedInAssessedSession(card.kind)) continue;
+                WarnRefused(card.id, card.kind, "removed when the assessed task started");
+                RemoveAt(i);
+            }
+        }
+
+        /// <summary>One warning per refused card id per session, for a bounded number of ids. Never per frame.</summary>
+        void WarnRefused(string id, string kind, string what)
+        {
+            if (refusedIds.Contains(id)) return;
+            if (refusedIds.Count >= MaxRefusedWarnings)
+            {
+                if (refusedOverflow) return;
+                refusedOverflow = true;
+                Debug.LogWarning("[Overlay] Assessed session " + modeSessionId + ": too many distinct quiz or hint cards refused; " +
+                                 "further ones are refused without a log line.");
+                return;
+            }
+            refusedIds.Add(id);
+            Debug.LogWarning("[Overlay] Assessed session " + modeSessionId + ": " + kind + " card '" + Clip(id, 40) + "' " + what +
+                             ". Contract 4: no hints and no quiz cards in assessed mode.");
         }
 
         // ------------------------------------------------------------------ commands
@@ -337,6 +475,13 @@ namespace SurgSim.Overlay
             {
                 string kind = string.IsNullOrEmpty(c.kind) ? "<none>" : Clip(c.kind, 40);
                 WarnOnce("kind:" + kind, "Ignored overlay_show with unknown kind '" + kind + "'.");
+                return;
+            }
+            if (RefusedInAssessedSession(c.kind))
+            {
+                // Assessed session: not drawn, not highlighted, no pause, nothing sent back. A live
+                // card with the same id (it can only be a caption or a label) stays as it is.
+                WarnRefused(c.id, c.kind, "not drawn");
                 return;
             }
 
@@ -445,6 +590,14 @@ namespace SurgSim.Overlay
             if (card.answered) return; // one answer per quiz card
             int index = cards.IndexOf(card);
             if (index < 0) return; // already cleared or expired
+            if (RefusedInAssessedSession(card.kind))
+            {
+                // An assessed task started after this card was drawn, and the click arrived before
+                // the next RemoveRefusedCards (the EventSystem runs before Update). No answer leaves here.
+                WarnRefused(card.id, card.kind, "removed when the assessed task started");
+                RemoveAt(index);
+                return;
+            }
             if (choice < 0 || choice >= card.optionCount) return;
             card.answered = true;
             string id = card.id;
@@ -487,6 +640,7 @@ namespace SurgSim.Overlay
         /// <summary>The most recently shown quiz card that can still be answered, or null.</summary>
         Card ActiveQuiz()
         {
+            if (RefusedInAssessedSession("quiz")) return null; // assessed session: number keys answer nothing
             for (int i = cards.Count - 1; i >= 0; i--)
                 if (cards[i].kind == "quiz" && !cards[i].answered && cards[i].optionCount > 0) return cards[i];
             return null;

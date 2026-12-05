@@ -18,6 +18,13 @@ VR surgical rehearsal trainer. **Training only. Not for clinical use.** De-ident
 - Physics is Unity built-in (no iMSTK). Telemetry `force` is `null`.
 - Session files go to `<repo>/sessions/s_<UTC yyyyMMdd_HHmmss>.jsonl`, one per attempt. `-sessionsDir <path>` changes the folder; if it cannot be written the file goes to Unity's `persistentDataPath/sessions` and the Console says so. These files are not git-ignored: do not commit them (C's two `fake_peg` fixtures there are tracked).
 
+## Gallbladder task (chole_cvs), first slice
+- From the peg board, with no task running, press **F2**: case_001 opens as the task scene (`-task chole_cvs` on the editor command line does the same). F1 goes back to the peg board.
+- The first tool action (closing a jaw, or a hook, scissors or clip action) starts the session. Enter ends it (`task_end`), R restarts, M switches practice/assessed before the start.
+- Tools for the active hand: G grasper, H hook, X scissors, C clip applier. Hook, scissors and clip applier write `critical_contact:`, `cut:` and `clip_placed:` events for the structure under the tip.
+- **Only step 1 completes today:** `retract_gallbladder` (left grasper holds the gallbladder retracted at least 20 degrees for 1 s). Steps 2 to 8 have no logic yet, so a run never reaches all eight.
+- The step list comes from `contracts/tasks/chole_cvs.json` (C). Case_002 and case_003 have no cystic duct or artery, so the task refuses them.
+
 ## Anatomy view (A's cases)
 - Press **V** (while no task is running) to cycle: peg board, then each case under `<repo>/assets`, then back. `-case case_001` on the command line opens a case at start.
 - The loader reads `assets/<case_id>/manifest.json` (Contract 1) and imports each GLB at runtime with glTFast. Nothing is copied into this project. Run `git lfs pull` in the repo first, or the GLBs are only pointers and the loader says so.

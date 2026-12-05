@@ -15,7 +15,7 @@
     "correct": 0
   },
   "pass": false,
-  "entrustment_level": 1,
+  "entrustment_level": null,
   "flags": [
     "hints_uncounted_no_overlay_log"
   ],
@@ -23,7 +23,6 @@
     "Time: 56.18 s, 8.18 s over the 48 s target.",
     "Drops: 0, within the limit of 0.",
     "Path length: 3.118 m (no published target, so no pass line).",
-    "Critical contacts: 0 (no published target, so no pass line).",
-    "Simulated entrustment level 1, from the pass rate over 1 attempt in assessed mode. Not an official assessment."
+    "Critical contacts: 0 (no published target, so no pass line)."
   ]
 }

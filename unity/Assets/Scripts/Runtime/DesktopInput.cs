@@ -10,6 +10,14 @@ namespace SurgSim
     /// the camera. Each grasper keeps its own jaw state, so a hand-off is: hold with one,
     /// Tab, bring the other tip to the object, close it. The first grasper then opens by itself.
     ///
+    /// Workspace. The reach box (Min, Max), the three movement axes and the mouse scale are
+    /// fields, not constants. Their defaults are the peg board's. A task scene with another camera
+    /// (chole_cvs) sets them with SetWorkspace and puts the peg-board values back with
+    /// ResetWorkspace when it is left. While ShowHud is false the scene draws its own text.
+    ///
+    /// The peg transfer task has no start key (owner B decision 4c): it starts at the first
+    /// successful grasp. R and M act on the peg task only while that task component is enabled.
+    ///
     /// Keys owned by the overlay and deliberately not used here: number keys (quiz answers)
     /// and T (push-to-talk).
     /// </summary>
@@ -19,13 +27,31 @@ namespace SurgSim
             "Tab: switch grasper (Q left, E right)   Mouse or arrows: left/right, up/down   W/S or scroll: away/toward";
         const string Help2 =
             "LMB or Space: close/open jaw (first grasp starts the task)   R: restart   M: practice/assessed (before start)   V: anatomy view   Hold T: talk   1-9: answer quiz";
+        const string Help3 = "F2: chole_cvs task on case_001 (while no task is running)";
+
+        /// <summary>Peg-board reach box, world meters. PegObject.ReachX/ReachZ follow these.</summary>
+        public static readonly Vector3 DefaultMin = new Vector3(-0.09f, -0.004f, -0.06f);
+        public static readonly Vector3 DefaultMax = new Vector3(0.09f, 0.10f, 0.06f);
+        /// <summary>Peg-board mouse scale: tip travel for a mouse move of one screen height, meters.</summary>
+        public const float DefaultMetersPerScreenHeight = 0.22f;
 
         public Grasper Left, Right;
         public PegTransferTask Task;
 
-        // Reachable volume for the tips, world meters. PegObject.ReachX/ReachZ follow these.
-        static readonly Vector3 Min = new Vector3(-0.09f, -0.004f, -0.06f);
-        static readonly Vector3 Max = new Vector3(0.09f, 0.10f, 0.06f);
+        /// <summary>Reachable volume for the tips, world meters, axis-aligned.</summary>
+        public Vector3 Min = DefaultMin;
+        public Vector3 Max = DefaultMax;
+        /// <summary>World directions the tip moves in for: mouse or arrows right, mouse or arrows up, W or scroll up (away).</summary>
+        public Vector3 AxisRight = Vector3.right;
+        public Vector3 AxisUp = Vector3.up;
+        public Vector3 AxisAway = Vector3.forward;
+        /// <summary>Tip travel for a mouse move of one screen height, meters.</summary>
+        public float MetersPerScreenHeight = DefaultMetersPerScreenHeight;
+        /// <summary>Draw the peg-board status and help in the top-left corner. A task scene with its own HUD turns it off.</summary>
+        public bool ShowHud = true;
+
+        /// <summary>The grasper of the hand input is moving now (its hand may hold another instrument).</summary>
+        public Grasper Active { get { return _active; } }
 
         Grasper _active;
         Vector3 _lastMouse;
@@ -34,12 +60,39 @@ namespace SurgSim
 
         void Start() { Select(Left != null ? Left : Right); }
 
+        void OnEnable() { _hasLastMouse = false; } // no jump from where the mouse went while this was off
+
         void Select(Grasper g)
         {
             if (g == null) return;
             _active = g;
             if (Left != null) Left.IsActive = Left == g;
             if (Right != null) Right.IsActive = Right == g;
+        }
+
+        /// <summary>
+        /// Moves the workspace: reach box in world meters, and the directions the tip moves in
+        /// (normally the camera's right, up and forward). metersPerScreenHeight &lt;= 0 keeps the current scale.
+        /// </summary>
+        public void SetWorkspace(Vector3 min, Vector3 max, Vector3 axisRight, Vector3 axisUp, Vector3 axisAway, float metersPerScreenHeight)
+        {
+            Min = Vector3.Min(min, max);
+            Max = Vector3.Max(min, max);
+            if (axisRight.sqrMagnitude > 1e-8f) AxisRight = axisRight.normalized;
+            if (axisUp.sqrMagnitude > 1e-8f) AxisUp = axisUp.normalized;
+            if (axisAway.sqrMagnitude > 1e-8f) AxisAway = axisAway.normalized;
+            if (metersPerScreenHeight > 0f) MetersPerScreenHeight = metersPerScreenHeight;
+        }
+
+        /// <summary>Back to the peg-board reach box, world axes and mouse scale.</summary>
+        public void ResetWorkspace()
+        {
+            Min = DefaultMin;
+            Max = DefaultMax;
+            AxisRight = Vector3.right;
+            AxisUp = Vector3.up;
+            AxisAway = Vector3.forward;
+            MetersPerScreenHeight = DefaultMetersPerScreenHeight;
         }
 
         /// <summary>True while the mouse is over an overlay button (quiz option, mic).</summary>
@@ -56,7 +109,8 @@ namespace SurgSim
             if (Input.GetKeyDown(KeyCode.Q)) Select(Left);
             if (Input.GetKeyDown(KeyCode.E)) Select(Right);
 
-            if (Task != null)
+            // While another task scene is shown the peg task component is disabled and these do nothing.
+            if (Task != null && Task.isActiveAndEnabled)
             {
                 // No start key (owner B decision 4c): the task starts at the first successful grasp.
                 if (Input.GetKeyDown(KeyCode.R)) Task.Restart();
@@ -72,33 +126,36 @@ namespace SurgSim
 
             if (_active == null) return;
 
-            float metersPerPixel = 0.22f / Mathf.Max(1, Screen.height);
+            float metersPerPixel = MetersPerScreenHeight / Mathf.Max(1, Screen.height);
             float dt = Time.unscaledDeltaTime;
             const float keySpeed = 0.06f; // m/s
 
-            Vector3 p = _active.TargetPosition;
-            p.x += delta.x * metersPerPixel;
-            p.y += delta.y * metersPerPixel;
-            if (Input.GetKey(KeyCode.LeftArrow)) p.x -= keySpeed * dt;
-            if (Input.GetKey(KeyCode.RightArrow)) p.x += keySpeed * dt;
-            if (Input.GetKey(KeyCode.UpArrow)) p.y += keySpeed * dt;
-            if (Input.GetKey(KeyCode.DownArrow)) p.y -= keySpeed * dt;
-            if (Input.GetKey(KeyCode.W)) p.z += keySpeed * dt;
-            if (Input.GetKey(KeyCode.S)) p.z -= keySpeed * dt;
-            p.z += Input.mouseScrollDelta.y * 0.004f;
+            float right = delta.x * metersPerPixel;
+            float up = delta.y * metersPerPixel;
+            float away = Input.mouseScrollDelta.y * 0.004f;
+            if (Input.GetKey(KeyCode.LeftArrow)) right -= keySpeed * dt;
+            if (Input.GetKey(KeyCode.RightArrow)) right += keySpeed * dt;
+            if (Input.GetKey(KeyCode.UpArrow)) up += keySpeed * dt;
+            if (Input.GetKey(KeyCode.DownArrow)) up -= keySpeed * dt;
+            if (Input.GetKey(KeyCode.W)) away += keySpeed * dt;
+            if (Input.GetKey(KeyCode.S)) away -= keySpeed * dt;
 
+            Vector3 p = _active.TargetPosition + AxisRight * right + AxisUp * up + AxisAway * away;
             p.x = Mathf.Clamp(p.x, Min.x, Max.x);
             p.y = Mathf.Clamp(p.y, Min.y, Max.y);
             p.z = Mathf.Clamp(p.z, Min.z, Max.z);
             _active.TargetPosition = p;
 
             // A click on an overlay button (quiz option, mic) belongs to the overlay, not the jaw.
+            // A hidden grasper is swapped out for an instrument (InstrumentRack): the action is the
+            // instrument's, and the parked grasper must not bite at its park point.
             bool click = Input.GetMouseButtonDown(0) && !PointerOverUi();
-            if (click || Input.GetKeyDown(KeyCode.Space)) _active.ToggleJaw();
+            if ((click || Input.GetKeyDown(KeyCode.Space)) && _active.gameObject.activeSelf) _active.ToggleJaw();
         }
 
         void OnGUI()
         {
+            if (!ShowHud) return;
             if (_label == null)
             {
                 _label = new GUIStyle(GUI.skin.label);
@@ -126,6 +183,7 @@ namespace SurgSim
             GUILayout.Label(status, _label);
             GUILayout.Label(Help1, _label);
             GUILayout.Label(Help2, _label);
+            GUILayout.Label(Help3, _label);
             if (hub != null && Task != null && Task.Current == PegTransferTask.Phase.Done && hub.SessionPath != null)
                 GUILayout.Label("Saved: " + hub.SessionPath, _label);
 
