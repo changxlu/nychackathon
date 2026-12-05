@@ -46,6 +46,8 @@ namespace SurgSim
         // ---- tuning (simulation parameters that decide a step event, not clinical thresholds) ----
         /// <summary>Most sight samples kept per cystic tube.</summary>
         public int SightSamplesPerTube = 5;
+        /// <summary>Largest frame time counted toward the hold, seconds (a hitch is not a hold).</summary>
+        public const float MaxStepS = 0.05f;
         /// <summary>Spacing of candidate parameters s, from 0.05 to 0.95.</summary>
         public float SightScanStep = 0.05f;
         /// <summary>A tube with fewer usable candidates than this makes proxy 3 unavailable.</summary>
@@ -210,7 +212,8 @@ namespace SurgSim
             Proxy3 = Available && _retracted && _duct.AllClear && _artery.AllClear;
             AllTrue = Proxy1 && Proxy2 && Proxy3;
 
-            if (_task.Running && AllTrue) HeldS += Mathf.Max(0f, dt);
+            // Capped: one slow frame (GC, a load, alt-tab) must not stand in for a hold that was seen once.
+            if (_task.Running && AllTrue) HeldS += Mathf.Clamp(dt, 0f, MaxStepS);
             else HeldS = 0f;
 
             // AllTrue as well, so a HoldS of 0 cannot write the step while the proxies do not hold.

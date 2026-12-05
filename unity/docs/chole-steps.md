@@ -9,7 +9,10 @@ Simulated training. Not for clinical use. Covering tissue, CVS proxies, clips an
 - Steps go only through `CholeCvsTask.Complete`: at most once per session, only while the task runs, in any order.
 - `TubeClips` is the only writer of `clip_placed:<structure_id>`. `TubeDivision` ends the task once both cystic tubes are cut.
 - Play-mode autopilot: `unity/cs-tests/playmode/CholeStepsAutopilot.cs` (clean run, flawed run, assessed-mode HUD check). Recorded-file checker: `unity/tools/check_chole_steps.py`.
-- Written from the team plan and the part files during a hold on Unity: nothing here was compiled or run. Section 7 lists what the Unity check must confirm.
+- Play-tested headless (Unity 6000.3.30f1, case_001, main after PRs 154, 156 and 158): `CholeStepsAutopilot` writes 7 of 8 steps once each in the clean run, and only `retract_gallbladder` in the flawed run. `check_chole_steps.py` finds 0 errors on both sessions.
+- **`critical_view` is unverified: it cannot be reached today.** From the fixed task camera, the gallbladder neck lies about 20 mm in front of every cystic artery sight sample, at rest and at 35 degrees of retraction alike (0 of 4 clear; duct 5 of 5). Retraction pivots about the neck, so the neck never moves out of the line. The step is never written, so this is a missing step, not a false pass. A fix needs neck (infundibulum) traction or a second view.
+- **Steps 5 to 8 (clips, division) do not wait for `critical_view`.** A run can clip and divide with no CVS. Whether that should gate the steps or be flagged by the scorer is a question for C.
+- Hold timers count at most 0.05 s per frame, so one slow frame cannot complete a CVS hold or a patch's hook dwell. A division counts only if the clips on that tube also pass the clip step's gap rule (`HasDivideGap`).
 
 ## 2. Steps and conditions
 

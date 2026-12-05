@@ -408,3 +408,28 @@ class GeneratorSession(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class ReviewRules(unittest.TestCase):
+    """Rules added after the PR 125 review: divide on a later cut, and steps after task_end."""
+
+    HEAD = {"schema_version": 1, "session_id": "s", "user_id": "u", "task_id": "chole_cvs",
+            "case_id": "case_001", "mode": "practice"}
+
+    def errs(self, body):
+        import json as _json
+        r = ccs.check_lines([_json.dumps(x) for x in [self.HEAD] + body])
+        return [m for _, m in r.errors]
+
+    def test_divide_on_a_later_cut_is_an_error(self):
+        e = self.errs([{"t": 1, "event": "clip_placed:cystic_duct", "tool": "clip_applier"},
+                       {"t": 2, "event": "clip_placed:cystic_duct", "tool": "clip_applier"},
+                       {"t": 3, "event": "cut:cystic_duct", "tool": "scissors"},
+                       {"t": 4, "event": "cut:cystic_duct", "tool": "scissors"},
+                       {"t": 4, "event": "step_complete:divide_duct"}])
+        self.assertTrue(any("later scissors cut" in m for m in e), e)
+
+    def test_step_after_task_end_is_an_error(self):
+        e = self.errs([{"t": 1, "event": "step_complete:retract_gallbladder"}, {"t": 2, "event": "task_end"},
+                       {"t": 3, "event": "step_complete:critical_view"}])
+        self.assertTrue(any("after task_end" in m for m in e), e)

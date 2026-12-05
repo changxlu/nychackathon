@@ -185,7 +185,7 @@ namespace SurgSim
         public void Tick(float dt)
         {
             if (_scene == null || _task == null) return;
-            if (dt < 0f) dt = 0f;
+            dt = Mathf.Clamp(dt, 0f, CvsProxies.MaxStepS); // a hitch does not count as hook dwell
 
             AdvanceFades(dt);
             if (!_task.Running) return;

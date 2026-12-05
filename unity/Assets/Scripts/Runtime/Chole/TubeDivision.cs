@@ -240,7 +240,9 @@ namespace SurgSim
                 _warnedNoClips = true;
                 Debug.LogWarning("[TubeDivision] no TubeClips part in this scene; every cut counts as without clips, so no divide step can be written.");
             }
-            bool both = below && above;
+            // The clips must also be far enough apart to divide between (the clip step's own rule), so a
+            // cut between clips too close for clip_duct cannot write divide_duct.
+            bool both = below && above && clips != null && clips.HasDivideGap(id);
 
             TelemetryHub hub = TelemetryHub.Instance;
             var record = new CutRecord

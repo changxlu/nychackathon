@@ -314,6 +314,11 @@ def check_lines(lines, steps=None, hold_s=1.0, structures=None):
     _check_divide_steps(r, clips, cuts)
     _check_critical_view(r, hold_s)
     _check_task_end(r, cuts, task_end)
+    if task_end is not None:
+        for step, st in r.step_times.items():
+            if st > task_end[1]:
+                r.err(r.step_lines[step], f"{step} at {fmt_t(st)} is after task_end at {fmt_t(task_end[1])} "
+                                          f"(line {task_end[0]}); Unity cannot write a step after the session ends")
     _order_notes(r, clips, cuts)
 
     r.errors.sort(key=lambda e: e[0])
@@ -346,6 +351,11 @@ def _check_divide_steps(r, clips, cuts):
             hint = (f"; nearest scissors cut:{sid} is at line {min(other, key=lambda c: abs(c[1] - t))[0]}"
                     if other else f"; no scissors cut:{sid} in the session")
             r.err(ln, f"{step} at {fmt_t(t)} has no cut:{sid} at the same t (it is written in the cut's frame){hint}")
+        elif (_first_scissors_cut(cuts, sid) is not None and any(c[2] == SCISSORS for c in same)
+              and not any(c == _first_scissors_cut(cuts, sid) for c in same)):
+            first = _first_scissors_cut(cuts, sid)
+            r.err(ln, f"{step} at {fmt_t(t)} follows a later scissors cut:{sid}; Unity judges only the first "
+                      f"(line {first[0]}, {fmt_t(first[1])})")
         elif not any(c[2] == SCISSORS for c in same):
             tools = sorted({repr(c[2]) for c in same})
             r.err(ln, f"{step} at {fmt_t(t)}: the cut:{sid} at that t has tool {', '.join(tools)}; "
