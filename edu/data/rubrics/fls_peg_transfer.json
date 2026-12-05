@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "task_id": "fls_peg_transfer",
+  "rules": [],
+  "coaching": {
+    "time_s": "Plan the hand-off before you lift: bring the receiving grasper to the middle while the first one travels.",
+    "drops": "Close the jaws fully and pause a beat at the hand-off before you release.",
+    "path_m": "Move in straight lines between pegs. Extra travel usually comes from searching for depth."
+  }
+}

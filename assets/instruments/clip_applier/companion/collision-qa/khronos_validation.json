@@ -1,0 +1,88 @@
+{
+  "validator": "KhronosGroup/glTF-Validator, npm gltf-validator",
+  "version": "2.0.0-dev.3.10",
+  "reports": [
+    {
+      "file": "clip_applier.glb",
+      "sha256": "7fa6c49bf0c430ec24d50fabdc72cac9dbc2a776a47b82979679977ad011b9b5",
+      "official_report": {
+        "uri": "clip_applier.glb",
+        "mimeType": "model/gltf-binary",
+        "validatorVersion": "2.0.0-dev.3.10",
+        "issues": {
+          "numErrors": 0,
+          "numWarnings": 0,
+          "numInfos": 0,
+          "numHints": 0,
+          "messages": [],
+          "truncated": false
+        },
+        "info": {
+          "version": "2.0",
+          "generator": "Clip applier / tool-spec metadata conversion 1",
+          "resources": [
+            {
+              "pointer": "/buffers/0",
+              "mimeType": "application/gltf-buffer",
+              "storage": "glb",
+              "byteLength": 156396
+            }
+          ],
+          "animationCount": 0,
+          "materialCount": 6,
+          "hasMorphTargets": true,
+          "hasSkins": false,
+          "hasTextures": false,
+          "hasDefaultScene": true,
+          "drawCallCount": 6,
+          "totalVertexCount": 4954,
+          "totalTriangleCount": 5586,
+          "maxUVs": 0,
+          "maxInfluences": 0,
+          "maxAttributes": 2
+        }
+      }
+    },
+    {
+      "file": "proxy_reference.glb",
+      "sha256": "bb10c7caa2aa78fc79b0f1de7b97b3cf7ebf7dce03f0be047294387ea6f3baee",
+      "official_report": {
+        "uri": "proxy_reference.glb",
+        "mimeType": "model/gltf-binary",
+        "validatorVersion": "2.0.0-dev.3.10",
+        "issues": {
+          "numErrors": 0,
+          "numWarnings": 0,
+          "numInfos": 0,
+          "numHints": 0,
+          "messages": [],
+          "truncated": false
+        },
+        "info": {
+          "version": "2.0",
+          "generator": "clip_geometry.py / conservative educational reference",
+          "resources": [
+            {
+              "pointer": "/buffers/0",
+              "mimeType": "application/gltf-buffer",
+              "storage": "glb",
+              "byteLength": 6840
+            }
+          ],
+          "animationCount": 0,
+          "materialCount": 1,
+          "hasMorphTargets": false,
+          "hasSkins": false,
+          "hasTextures": false,
+          "hasDefaultScene": true,
+          "drawCallCount": 15,
+          "totalVertexCount": 300,
+          "totalTriangleCount": 540,
+          "maxUVs": 0,
+          "maxInfluences": 0,
+          "maxAttributes": 1
+        }
+      }
+    }
+  ]
+}

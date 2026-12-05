@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "contracts/telemetry.schema.json",
+  "title": "Contract 2: one telemetry line (B to C), schema_version 1",
+  "description": "Machine-readable form of AGENTS.md section 3, Contract 2, plus the B-to-C lines of Contract 4. A session is JSON Lines: line 1 is a header, every later line is a pose or an event. The same lines are streamed on ws://localhost:8765. `t` is float seconds since task_start. Positions are Unity world space in meters, same origin as the case. Owner: B.",
+  "oneOf": [
+    { "$ref": "#/$defs/header" },
+    { "$ref": "#/$defs/pose" },
+    { "$ref": "#/$defs/event" }
+  ],
+  "$defs": {
+    "tool_id": { "enum": ["grasper_L", "grasper_R", "scissors", "clip_applier", "hook"] },
+    "task_id": { "enum": ["fls_peg_transfer", "fls_pattern_cut", "chole_cvs"] },
+    "structure_id": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" },
+    "header": {
+      "type": "object",
+      "required": ["schema_version", "session_id", "user_id", "task_id", "case_id", "mode"],
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": { "const": 1 },
+        "session_id": { "type": "string", "minLength": 1 },
+        "user_id": { "type": "string", "minLength": 1 },
+        "task_id": { "$ref": "#/$defs/task_id" },
+        "case_id": {
+          "description": "Case the task runs on, e.g. case_001. Box-trainer tasks with no anatomy (fls_peg_transfer, fls_pattern_cut) use case_000, which has no manifest.",
+          "type": "string",
+          "pattern": "^case_[0-9]{3,}$"
+        },
+        "mode": { "enum": ["practice", "assessed"] }
+      }
+    },
+    "pose": {
+      "type": "object",
+      "required": ["t", "tool", "pos", "rot", "jaw", "contact", "force"],
+      "additionalProperties": false,
+      "properties": {
+        "t": { "type": "number", "minimum": 0 },
+        "tool": { "$ref": "#/$defs/tool_id" },
+        "pos": { "description": "Tool tip [x, y, z] in meters.", "type": "array", "items": { "type": "number" }, "minItems": 3, "maxItems": 3 },
+        "rot": { "description": "Tool tip rotation as a unit quaternion [x, y, z, w].", "type": "array", "items": { "type": "number" }, "minItems": 4, "maxItems": 4 },
+        "jaw": { "description": "Jaw opening fraction: 0 closed, 1 fully open.", "type": "number", "minimum": 0, "maximum": 1 },
+        "contact": { "description": "Structure ID under the tool, or null.", "oneOf": [ { "$ref": "#/$defs/structure_id" }, { "type": "null" } ] },
+        "force": { "description": "Newtons, or null when physics cannot report it (AGENTS.md 4.10).", "type": ["number", "null"] }
+      }
+    },
+    "event": {
+      "type": "object",
+      "required": ["t", "event"],
+      "additionalProperties": false,
+      "properties": {
+        "t": { "type": "number", "minimum": 0 },
+        "event": {
+          "description": "Closed list from AGENTS.md 2.3. No free text.",
+          "type": "string",
+          "pattern": "^(task_start|task_end|drop|overlay_answer|talk_start|talk_end|step_complete:[a-z][a-z0-9_]*|(critical_contact|clip_placed|cut):[a-z][a-z0-9_]*)$"
+        },
+        "tool": { "$ref": "#/$defs/tool_id" },
+        "id": { "description": "Overlay id, only on overlay_answer.", "type": "string", "minLength": 1 },
+        "choice": { "description": "Zero-based option index, only on overlay_answer.", "type": "integer", "minimum": 0 }
+      },
+      "if": { "properties": { "event": { "const": "overlay_answer" } } },
+      "then": { "required": ["t", "event", "id", "choice"] },
+      "else": { "properties": { "id": false, "choice": false } }
+    }
+  }
+}

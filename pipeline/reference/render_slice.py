@@ -8,7 +8,10 @@ from PIL import Image, ImageDraw, ImageFont
 from scipy.ndimage import binary_erosion
 
 
-def render(case_dir, output, case_id):
+CREDIT = "TotalSegmentator v2.0.1, Wasserthal et al."
+
+
+def render(case_dir, output, case_id, modality="CT", credit=CREDIT):
     ct = nib.as_closest_canonical(nib.load(case_dir / "ct.nii.gz"))
     masks = {}
     for name in ("liver", "gallbladder"):
@@ -26,7 +29,11 @@ def render(case_dir, output, case_id):
         return array.T[::-1, ::-1]
 
     scan = orient(np.asarray(ct.dataobj[:, :, z]))
-    gray = (np.clip((scan + 150) / 400, 0, 1) * 255).astype("uint8")
+    if modality == "CT":
+        low, high = -150, 250
+    else:  # MR intensities have no fixed scale
+        low, high = np.percentile(scan, (1, 99.5))
+    gray = (np.clip((scan - low) / (high - low), 0, 1) * 255).astype("uint8")
     plain = np.repeat(gray[:, :, None], 3, axis=2)
     overlay = plain.copy()
     colors = {"liver": (255, 173, 82), "gallbladder": (84, 230, 193)}
@@ -41,7 +48,7 @@ def render(case_dir, output, case_id):
     draw = ImageDraw.Draw(panel)
     title = ImageFont.load_default(size=21)
     label = ImageFont.load_default(size=15)
-    for i, (name, pixels) in enumerate([("Source CT", plain), ("Segmentation overlay", overlay)]):
+    for i, (name, pixels) in enumerate([(f"Source {modality}", plain), ("Segmentation overlay", overlay)]):
         x = 12 + i * (width + 12)
         draw.text((x, 7), name, font=title)
         panel.paste(Image.fromarray(pixels).resize((width, height)), (x, 39))
@@ -51,7 +58,7 @@ def render(case_dir, output, case_id):
     draw.text((12, y), f"{case_id}  /  {case_dir.name}  /  axial slice {z} (RAS array, zero-based)", font=label)
     draw.text((504, y), "Liver", fill=colors["liver"], font=label)
     draw.text((571, y), "Gallbladder", fill=colors["gallbladder"], font=label)
-    draw.text((12, y + 24), "TotalSegmentator v2.0.1, Wasserthal et al.  /  CC BY 4.0  /  Not for clinical use", font=label)
+    draw.text((12, y + 24), f"{credit}  /  CC BY 4.0  /  Not for clinical use", font=label)
     panel.save(output)
 
 
@@ -60,5 +67,7 @@ if __name__ == "__main__":
     parser.add_argument("case_dir", type=Path)
     parser.add_argument("output", type=Path)
     parser.add_argument("--case-id", default="case_001")
+    parser.add_argument("--modality", choices=("CT", "MR"), default="CT")
+    parser.add_argument("--credit", default=CREDIT)
     args = parser.parse_args()
-    render(args.case_dir, args.output, args.case_id)
+    render(args.case_dir, args.output, args.case_id, args.modality, args.credit)
