@@ -65,6 +65,17 @@ class AppCase(unittest.TestCase):
         self.assertIn("Simulated training record", body.decode())
         self.assertNotIn("certif", body.decode().lower())
 
+    def test_five_area_assessment_is_served_for_the_generated_recording(self):
+        status, found = self.get_json("/api/attempts/generated_chole/areas")
+        self.assertEqual(status, 200)
+        self.assertEqual([a["weight"] for a in found["areas"]], [30, 30, 20, 10, 10])
+        self.assertIn("Simulated", found["label"])
+        self.assertEqual(found["history"][0]["session_id"], "generated_chole")
+        self.assertEqual(self.get_json("/api/attempts/fake_peg/areas")[0], 422)  # no benchmark file for that task
+        self.assertEqual(self.get_json("/api/attempts/nope/areas")[0], 404)
+        status, attempt = self.get_json("/api/attempts/generated_chole")
+        self.assertIn("not a person's attempt", attempt["note"])
+
     def test_skill_record(self):
         status, record = self.get_json("/api/learners/u_01")
         self.assertEqual(status, 200)

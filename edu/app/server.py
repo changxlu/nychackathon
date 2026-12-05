@@ -15,6 +15,7 @@ Routes
     GET /api/attempts/<id>        one attempt: score, metric rows, events, tool paths
     GET /api/attempts/<id>/score  the score output object alone (AGENTS.md section 3)
     GET /api/attempts/<id>/raw    the session .jsonl exactly as recorded
+    GET /api/attempts/<id>/areas  five-area assessment with the learner's attempt history (simulated)
     GET /api/attempts/<id>/coaching  coaching text for the attempt (model if a key is set, else fixed tips)
     GET /api/program              program director grid and curriculum progress
     GET /api/insurer              insurer report (assessed attempts only); /api/insurer.md is the same as a document
@@ -36,6 +37,7 @@ from pathlib import Path
 
 from edu.judge import claude
 from edu.judge.feedback import coaching
+from edu.reports.history import assess_with_history
 from edu.reports import collect, curriculum_progress, insurer_report, load_curriculum, program_grid, to_markdown
 from edu.scorer.smoothness import motion
 from edu.scorer import cards_in_window, load_overlay_log, load_rubric, load_task, metric_rows, quiz_marks, score_file
@@ -60,6 +62,7 @@ class Library:
         self._coaching = {}
         self._collected = None
         self._scores = (None, {})
+        self._areas = (None, {})
         self.assets_dir = Path(assets_dir)
         self.catalog = json.loads((APP / "catalog.json").read_text(encoding="utf-8"))
 
@@ -224,6 +227,19 @@ class Library:
                       has_overlay_log=overlay_path is not None)
         return detail
 
+    def areas(self, session_id: str):
+        """Five-area assessment with the learner's attempt history. Kept until a file changes."""
+        files = self.session_files()
+        if session_id not in files:
+            return None
+        stamp = self._stamp()
+        if self._areas[0] != stamp:
+            self._areas = (stamp, {})
+        if session_id not in self._areas[1]:
+            self._areas[1][session_id] = assess_with_history(
+                session_id, files, self.overlay_for, self._areas[1].setdefault("", {}), contracts_dir=self.contracts_dir, assets_dir=self.assets_dir)
+        return self._areas[1][session_id]
+
     def coaching(self, session_id: str):
         """Coaching in words for one attempt. The score is computed first, in
         code; a model only words it, and its text is used only if the judge's
@@ -376,7 +392,7 @@ class Handler(BaseHTTPRequestHandler):
                 return self._json({"sites": list_sites(REPO)})
             if route == "/api/live":
                 return self._json(self.live.status() if self.live else {"enabled": False})
-            match = re.fullmatch(r"/api/attempts/([^/]+)(/score|/raw|/coaching)?", route)
+            match = re.fullmatch(r"/api/attempts/([^/]+)(/score|/raw|/coaching|/areas)?", route)
             if match:
                 return self._attempt(match.group(1), match.group(2))
             self._json({"error": "No such page."}, 404)
@@ -459,6 +475,14 @@ class Handler(BaseHTTPRequestHandler):
             if data is None:
                 return self._json({"error": f"No recorded session named {session_id}."}, 404)
             return self._send(200, "application/x-ndjson; charset=utf-8", data)
+        if part == "/areas":
+            try:
+                result = self.library.areas(session_id)
+            except Exception as err:
+                return self._json({"error": Library._clean(str(err) or type(err).__name__)}, 422)
+            if result is None:
+                return self._json({"error": f"No recorded session named {session_id}."}, 404)
+            return self._json(result)
         if part == "/coaching":
             try:
                 result = self.library.coaching(session_id)

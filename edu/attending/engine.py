@@ -32,6 +32,7 @@ that earned that tag (tags.py).
 from __future__ import annotations
 
 import json
+from datetime import datetime, timezone
 import math
 import re
 from pathlib import Path
@@ -174,7 +175,9 @@ class FixedResponder:
 class Attending:
     """One session's attending. Feed telemetry in, get overlay commands out."""
 
-    def __init__(self, bank: dict, structure_ids=(), responder=None, guide=None, level=None, overrides=None):
+    def __init__(self, bank: dict, structure_ids=(), responder=None, guide=None, level=None, overrides=None,
+                 started_at=None):
+        self.started_at = started_at  # ISO time saved with the attempt; the clock is read when the header arrives
         self.cards = bank["cards"]
         self.guide = guide
         self.level, self.overrides = level, overrides
@@ -216,7 +219,10 @@ class Attending:
                 except GuideError:  # a setting the mode does not allow: fall back to the mode's own
                     self.settings = settings_for(line.get("mode"))
                 self.log = [{"schema_version": SCHEMA_VERSION, "session_id": line["session_id"],
-                             "settings": dict(self.settings)}]
+                             "settings": dict(self.settings),
+                             # Wall-clock start, kept by C: telemetry has none, and the 30 and
+                             # 90 day re-tests are counted from saved times, never file dates.
+                             "at": self.started_at or datetime.now(timezone.utc).isoformat(timespec="seconds")}]
             return []
         if self.header is None:
             return []  # joined mid-session: Unity sends no header then, so stay silent
@@ -468,7 +474,7 @@ def _guide_cards(guide) -> list:
 
 
 def attending_for(header: dict, quiz_dir=None, assets_dir=None, responder=None, guide_dir=None,
-                  level=None, overrides=None) -> Attending:
+                  level=None, overrides=None, started_at=None) -> Attending:
     """A fresh Attending for the session this header starts: its task's quiz
     bank and step guide, its case's structures, and the card switches asked for."""
     task_id = str(header.get("task_id", ""))
@@ -480,7 +486,7 @@ def attending_for(header: dict, quiz_dir=None, assets_dir=None, responder=None, 
     except GuideError as err:
         raise BankError(str(err)) from None
     attending = Attending(bank, structures_for(header.get("case_id"), assets_dir), responder,
-                          guide=guide, level=level, overrides=overrides)
+                          guide=guide, level=level, overrides=overrides, started_at=started_at)
     attending.feed(header)
     return attending
 

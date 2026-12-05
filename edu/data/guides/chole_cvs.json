@@ -49,8 +49,8 @@
      "source": ["sages_scp", "tg18", "multi_society"]}
   ],
   "stall": {
-    "after_s": 120,
+    "after_s": 240,
     "during": ["clear_triangle", "expose_cystic_plate", "critical_view"],
-    "basis": "Assumption by C: two minutes with no step completed during the dissection counts as stalled. No published threshold was found."
+    "basis": "Assumption by C: no step completed for four minutes during the dissection counts as stalled. Four minutes is the published benchmark for mobilising the whole triangle in real operations (SAGES 2026 abstract, https://epostersonline.com/sages2026/node/2417?page=1), so one step taking that long is behind. No published stall threshold was found."
   }
 }
