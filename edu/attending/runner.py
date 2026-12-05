@@ -34,6 +34,7 @@ class Session:
     def __init__(self, log_dir: Path, quiz_dir=None, assets_dir=None, echo=print):
         self.log_dir, self.quiz_dir, self.assets_dir, self.echo = Path(log_dir), quiz_dir, assets_dir, echo
         self.attending = None
+        self.level, self.overrides = None, None  # card switches for the next session (guide.settings_for)
 
     def handle(self, text: str) -> list:
         """One received frame in, commands to send out."""
@@ -45,7 +46,8 @@ class Session:
             return []  # a task_launch reply is not telemetry (Contract 4)
         if is_header(line):
             try:
-                self.attending = attending_for(line, self.quiz_dir, self.assets_dir)
+                self.attending = attending_for(line, self.quiz_dir, self.assets_dir,
+                                               level=self.level, overrides=self.overrides)
             except BankError as err:
                 self.attending = None
                 self.echo(f"# {err}")
@@ -61,11 +63,11 @@ class Session:
             self.save()
         return commands
 
-    def ask(self, question: str, spoken: bool = False, model_reply=None) -> list:
+    def ask(self, question: str, spoken: bool = False, model_reply=None, tags=None) -> list:
         if self.attending is None:
             self.echo("# no session yet: start the task first")
             return []
-        commands = self.attending.ask(question, spoken=spoken, model_reply=model_reply)
+        commands = self.attending.ask(question, spoken=spoken, model_reply=model_reply, tags=tags)
         self.save()
         return commands
 
