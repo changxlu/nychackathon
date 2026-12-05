@@ -87,7 +87,8 @@ namespace SurgSim
                 return;
             }
             var all = new Behaviour[] { Chole, Chole != null ? Chole.View : null, DesktopInput, InstrumentRack.Instance,
-                                        Chole != null ? Chole.PegTask : null };
+                                        Chole != null ? Chole.PegTask : null,
+                                        FindAnyObjectByType<SessionPlayback>() }; // F9 would capture the locked states
             foreach (Behaviour b in all)
                 if (b != null && b.enabled && !_homeLocked.Contains(b)) { b.enabled = false; _homeLocked.Add(b); }
         }
