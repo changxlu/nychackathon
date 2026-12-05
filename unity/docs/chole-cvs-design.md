@@ -31,7 +31,7 @@ Desktop: existing mouse and W/S tip control; Tab switches hand; `F` cycles the r
 
 ## 2. Mechanics
 
-Global: set `Physics.defaultContactOffset = 0.0005` (default 0.01 is larger than the tubes). All contact detection is `Physics.OverlapSphere` at the tool tip each `FixedUpdate` (same convention as `Grasper.FindCandidate`), not collision callbacks. No dynamic rigidbodies in the baseline, so it is deterministic.
+Global: set `Physics.defaultContactOffset = 0.0005` (default 0.01 is larger than the tubes). All contact detection is overlap queries, not collision callbacks: `Physics.OverlapSphere` at the tool tip each `FixedUpdate` (same convention as `Grasper.FindCandidate`), and for the grasper's bite, boxes swept with the closing jaw parts (`ContactProbe.InClosingJaws`). No dynamic rigidbodies in the baseline, so it is deterministic.
 
 Colliders (B-generated): liver = static non-convex `MeshCollider` (already added by `CaseLoader`); gallbladder = 3 `CapsuleCollider`s along its long axis on a kinematic `Rigidbody`; each tube = 8 `CapsuleCollider`s along its centreline (centreline = vertices projected on the tube's principal axis, 24 bins, bin centroids). Each collider's parent carries `AnatomyStructure` so a hit resolves to a structure ID.
 
@@ -82,7 +82,7 @@ All through `TelemetryHub.LogEvent(evt, tool)` with `Ids` helpers. No new event 
 |---|---|---|---|
 | `task_start` | `BeginTask(Ids.CholeCvs, "case_001", mode)` | none | once |
 | `step_complete:<step>` | section 3 condition first true | none | once per step per session |
-| `critical_contact:cystic_duct`, `critical_contact:cystic_artery` | energised hook tip overlaps the structure (1.5 mm sphere on the bend); or a grasper jaw closes with the structure inside the closed jaw (a 1.5 mm radius capsule, the blade half-width, from the tip back to the hinge, 10 mm). Every critical structure inside counts, so a jaw spanning two tubes writes two lines and a tube beside the blades writes none | `hook` or `grasper_L` | one per continuous contact per tool and structure; contact ends after 0.25 s without overlap or when the hook is de-energised; so minimum gap 0.25 s |
+| `critical_contact:cystic_duct`, `critical_contact:cystic_artery` | energised hook tip overlaps the structure (1.5 mm sphere on the bend); or a grasper jaw closes on it: the visible jaw parts (owner A's model jaws while shown, 23.2 x 4.6 mm, else B's 10 x 3 mm blades) pass through the structure between their opening when the press came down and closed. Every critical structure in that sweep counts, so a jaw closing over two tubes writes two lines and a tube beside the blades writes none | `hook` or `grasper_L` | one per continuous contact per tool and structure; contact ends after 0.25 s without overlap or when the hook is de-energised; so minimum gap 0.25 s |
 | `clip_placed:<structure_id>` | clip spawned (2.3) | `clip_applier` | one per clip; `MinClipSpacing` prevents doubles |
 | `cut:<structure_id>` | scissors act on a structure (2.4); ID is whatever was under the tip, including `liver` and `gallbladder` | `scissors` | tubes: once ever; liver and gallbladder: one per scissor closure, minimum gap 0.5 s |
 | `drop` | grasp on the gallbladder breaks by slip (2.1) after `task_start` | `grasper_L` | one per slip. Opening the jaw on purpose is not a drop |

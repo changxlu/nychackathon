@@ -4,9 +4,10 @@ using UnityEngine;
 namespace SurgSim
 {
     /// <summary>
-    /// The one contact query every tool uses (design section 5): an overlap sphere at the tip
-    /// against colliders that belong to an AnatomyStructure, triggers ignored. The structure
-    /// reported as contact is the one whose collider surface is nearest the tip.
+    /// The contact queries the tools use (design section 5), against colliders that belong to an
+    /// AnatomyStructure, triggers ignored. Nearest is an overlap sphere at a tool tip; the structure
+    /// reported as contact is the one whose collider surface is nearest the tip. InClosingJaws is the
+    /// grasper's bite: what its visible jaw parts pass through while they close.
     ///
     /// Nearest is by Collider.ClosestPoint where PhysX offers it (box, sphere, capsule, convex
     /// mesh). A non-convex MeshCollider (the liver) has no ClosestPoint, so its distance is found
@@ -70,15 +71,90 @@ namespace SurgSim
             return best;
         }
 
+        const int MaxSweepSteps = 32;
+        static readonly List<MeshFilter> PartMeshes = new List<MeshFilter>();
+
         /// <summary>
-        /// Clears all and fills it with every distinct structure whose solid collider overlaps the
-        /// capsule from a to b with this radius (triggers ignored), in no order. The grasper's bite
-        /// volume: what lies inside the closed jaw.
+        /// The grasper's bite. Clears all and fills it with every distinct structure whose solid
+        /// collider the visible jaw parts pass through while they close from open01 (0 closed, 1
+        /// fully open) to closed, in no order. The parts are owner A's model jaws when a model with
+        /// jaws is given, else B's two blades (each blade's parent is its hinge, turned about local X
+        /// by primitiveOpenDeg * open01, the upper blade upward). Each part is the box around its
+        /// meshes in its hinge's space, turned about the hinge from open to closed; the turn is
+        /// sampled finely enough that neighbouring boxes overlap at the part's far end. open01 = 0
+        /// queries only the closed jaw.
         /// </summary>
-        public static void AllInCapsule(Vector3 a, Vector3 b, float radius, List<AnatomyStructure> all)
+        public static void InClosingJaws(ToolModel model, Renderer upperBlade, Renderer lowerBlade,
+                                         float primitiveOpenDeg, float open01, List<AnatomyStructure> all)
         {
             all.Clear();
-            int n = Physics.OverlapCapsuleNonAlloc(a, b, radius, Hits, ~0, QueryTriggerInteraction.Ignore);
+            open01 = Mathf.Clamp01(open01);
+            if (model != null && model.JawCount > 0)
+            {
+                for (int i = 0; i < model.JawCount; i++)
+                {
+                    Transform node = model.JawNode(i);
+                    if (node != null) SweepPart(node, model.JawLocalRotation(i, open01), model.JawLocalRotation(i, 0f), all);
+                }
+                return;
+            }
+            if (upperBlade != null && upperBlade.transform.parent != null)
+                SweepPart(upperBlade.transform.parent, Quaternion.AngleAxis(-primitiveOpenDeg * open01, Vector3.right), Quaternion.identity, all);
+            if (lowerBlade != null && lowerBlade.transform.parent != null)
+                SweepPart(lowerBlade.transform.parent, Quaternion.AngleAxis(primitiveOpenDeg * open01, Vector3.right), Quaternion.identity, all);
+        }
+
+        // One jaw part turning about its hinge (the node's origin) from the local rotation open to
+        // closed, with its parent where it is now.
+        static void SweepPart(Transform node, Quaternion open, Quaternion closed, List<AnatomyStructure> all)
+        {
+            if (!PartBounds(node, out Bounds box)) return;
+            Vector3 s = node.lossyScale;
+            s = new Vector3(Mathf.Abs(s.x), Mathf.Abs(s.y), Mathf.Abs(s.z));
+            Vector3 centre = Vector3.Scale(box.center, s), half = Vector3.Scale(box.extents, s);
+            Quaternion parent = node.parent != null ? node.parent.rotation : Quaternion.identity;
+            Vector3 hinge = node.position;
+            // Neighbouring samples may move the far end of the box by at most its thinnest width.
+            float reach = centre.magnitude + half.magnitude;
+            float thin = Mathf.Max(2f * Mathf.Min(half.x, Mathf.Min(half.y, half.z)), 1e-4f);
+            float turn = Quaternion.Angle(open, closed) * Mathf.Deg2Rad;
+            int steps = turn < 1e-5f ? 0 : Mathf.Clamp(Mathf.CeilToInt(turn * reach / thin), 1, MaxSweepSteps);
+            for (int k = 0; k <= steps; k++)
+            {
+                Quaternion rot = parent * (steps == 0 ? closed : Quaternion.Slerp(open, closed, k / (float)steps));
+                AddInBox(hinge + rot * centre, half, rot, all);
+            }
+        }
+
+        // Box around every mesh under the node, in the node's own space (its scale not applied).
+        static bool PartBounds(Transform node, out Bounds box)
+        {
+            box = default(Bounds);
+            bool any = false;
+            node.GetComponentsInChildren(true, PartMeshes);
+            Matrix4x4 toNode = node.worldToLocalMatrix;
+            for (int i = 0; i < PartMeshes.Count; i++)
+            {
+                Mesh mesh = PartMeshes[i] != null ? PartMeshes[i].sharedMesh : null;
+                if (mesh == null) continue;
+                Matrix4x4 m = toNode * PartMeshes[i].transform.localToWorldMatrix;
+                Bounds mb = mesh.bounds;
+                for (int c = 0; c < 8; c++)
+                {
+                    Vector3 corner = mb.center + Vector3.Scale(mb.extents, new Vector3((c & 1) == 0 ? -1f : 1f, (c & 2) == 0 ? -1f : 1f, (c & 4) == 0 ? -1f : 1f));
+                    Vector3 p = m.MultiplyPoint3x4(corner);
+                    if (!any) { box = new Bounds(p, Vector3.zero); any = true; }
+                    else box.Encapsulate(p);
+                }
+            }
+            PartMeshes.Clear();
+            return any;
+        }
+
+        // Adds every distinct structure whose solid collider overlaps the box (no clearing).
+        static void AddInBox(Vector3 centre, Vector3 half, Quaternion rotation, List<AnatomyStructure> all)
+        {
+            int n = Physics.OverlapBoxNonAlloc(centre, half, Hits, rotation, ~0, QueryTriggerInteraction.Ignore);
             for (int i = 0; i < n; i++)
             {
                 AnatomyStructure s = Hits[i] != null ? Hits[i].GetComponentInParent<AnatomyStructure>() : null;

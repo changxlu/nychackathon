@@ -14,21 +14,23 @@ using SurgSim;
 // chole_cvs session per case and deletes each file after reading it.
 //
 // Why: the grasper used to decide its bite with a 3 mm sphere at the tip (6 mm across, twice the 3 mm
-// blade width), so a closure beside a tube, or between two close tubes (case_004's duct and artery before
-// A widened the gap), wrote critical_contact for structures the blades did not touch. The bite volume is
-// now the closed jaw: a capsule of Grasper.BiteRadius from the tip back JawLength. Every critical structure
-// inside it counts (a jaw spanning two tubes writes two lines). The energised hook is unchanged: every
-// critical structure in its 1.5 mm sphere.
+// blade width), so a closure beside a tube wrote critical_contact for a structure the blades did not
+// touch, and it missed tubes the visible jaw closed on further back. The bite is now what the visible jaw
+// parts pass through while they close (ContactProbe.InClosingJaws): owner A's model jaws while the model
+// is on the grasper, else B's two blades. Every critical structure in that sweep counts. The energised
+// hook is unchanged: every critical structure in its 1.5 mm sphere.
 //
-// Oracle: expected lines come from analytic geometry (segment-to-capsule distance against the tubes'
-// capsule colliders), not from the code under test. Structures within 0.15 mm of the boundary are reported
-// and not asserted either way.
-// For case_001 (baseline) and case_004, in chole_cvs with the instrument rack paused:
-//   1. grasper_L closes at the narrowest duct-artery midpoint outside the gallbladder, then 1 mm off the
-//      duct toward the artery, then 1 mm off the artery toward the duct, then 2.25 mm off the duct toward
-//      the artery (between the blade half-width and the old 3 mm sphere). Each closure writes exactly the
-//      critical_contact lines the oracle predicts. In each case at least one spot must be one where the old
-//      3 mm tip sphere and the jaw disagree, so the old over-report is exercised whatever A's geometry.
+// Oracle: expected lines come from analytic geometry, not from the code under test. The jaw parts are
+// read from what is drawn (model jaw nodes, or the JawUpper and JawLower blades, whichever renders): a box
+// around each part's meshes, its hinge, and its open and closed rotations captured from one closure at
+// Home. Each part is swept from open to closed in 120 steps against the tubes' capsule colliders (exact
+// segment-to-box distance). Structures within 0.15 mm of touching are reported and not asserted.
+// For case_001 and case_004, in chole_cvs with the instrument rack paused:
+//   1. grasper_L closes, jaw fully open, at the narrowest duct-artery midpoint outside the gallbladder,
+//      1 mm off the duct toward the artery, 1 mm off the artery toward the duct, 2.25 mm off the duct
+//      toward the artery, and at one spot in front of a tube where the old 3 mm tip sphere and the swept
+//      jaw must disagree (found by prediction), so the old rule's error is exercised whatever A's
+//      geometry. Each closure writes exactly the critical_contact lines the oracle predicts.
 //   2. Where the capsule gap is under twice the hook radius, the energised hook at the midpoint writes
 //      exactly the lines the oracle predicts for its sphere; elsewhere the log says it was not testable.
 
@@ -82,6 +84,67 @@ static float SegToStructure(AnatomyStructure s, Vector3 a, Vector3 b)
 {
     float d = float.MaxValue;
     foreach (var c in Solid(s).OfType<CapsuleCollider>()) { Seg(c, out Vector3 c0, out Vector3 c1, out float r); d = Mathf.Min(d, SegSeg(a, b, c0, c1) - r); }
+    return d;
+}
+// Distance from segment p-q to the oriented box (centre c, half extents h, rotation r); 0 when they meet.
+// The distance from a point moving along a segment to a convex box is convex in t: golden-section search.
+static float SegBox(Vector3 p, Vector3 q, Vector3 c, Vector3 h, Quaternion r)
+{
+    Quaternion inv = Quaternion.Inverse(r);
+    Vector3 lp = inv * (p - c), lq = inv * (q - c);
+    float F(float t)
+    {
+        Vector3 x = Vector3.Lerp(lp, lq, t);
+        return new Vector3(Mathf.Max(Mathf.Abs(x.x) - h.x, 0f), Mathf.Max(Mathf.Abs(x.y) - h.y, 0f), Mathf.Max(Mathf.Abs(x.z) - h.z, 0f)).magnitude;
+    }
+    const float G = 0.6180339887f;
+    float lo = 0f, hi = 1f, m1 = hi - G, m2 = G, f1 = F(m1), f2 = F(m2);
+    for (int i = 0; i < 60; i++)
+    {
+        if (f1 <= f2) { hi = m2; m2 = m1; f2 = f1; m1 = hi - G * (hi - lo); f1 = F(m1); }
+        else { lo = m1; m1 = m2; f1 = f2; m2 = lo + G * (hi - lo); f2 = F(m2); }
+    }
+    return Mathf.Min(Mathf.Min(F(0f), F(1f)), Mathf.Min(f1, f2));
+}
+// Box around every mesh under the node, in the node's frame, scaled to meters.
+static bool NodeBox(Transform node, out Vector3 centre, out Vector3 half)
+{
+    var b = new Bounds(); bool any = false;
+    Matrix4x4 toNode = node.worldToLocalMatrix;
+    foreach (var mf in node.GetComponentsInChildren<MeshFilter>(true))
+    {
+        if (mf.sharedMesh == null) continue;
+        Matrix4x4 m = toNode * mf.transform.localToWorldMatrix;
+        Bounds mb = mf.sharedMesh.bounds;
+        for (int k = 0; k < 8; k++)
+        {
+            Vector3 pt = m.MultiplyPoint3x4(mb.center + Vector3.Scale(mb.extents, new Vector3((k & 1) == 0 ? -1f : 1f, (k & 2) == 0 ? -1f : 1f, (k & 4) == 0 ? -1f : 1f)));
+            if (!any) { b = new Bounds(pt, Vector3.zero); any = true; } else b.Encapsulate(pt);
+        }
+    }
+    Vector3 s = node.lossyScale; s = new Vector3(Mathf.Abs(s.x), Mathf.Abs(s.y), Mathf.Abs(s.z));
+    centre = Vector3.Scale(b.center, s); half = Vector3.Scale(b.extents, s);
+    return any;
+}
+// Surface distance from the structure's capsules to the jaw parts swept from open to closed, with the
+// grasper tip at tip and rotation rot. Below zero they meet (the value is not a depth).
+static float SweepDist(AnatomyStructure s, Vector3 tip, Quaternion rot, List<(Vector3 hinge, Vector3 centre, Vector3 half, Quaternion open, Quaternion closed)> parts)
+{
+    float d = float.MaxValue;
+    foreach (var c in Solid(s).OfType<CapsuleCollider>())
+    {
+        Seg(c, out Vector3 c0, out Vector3 c1, out float r);
+        foreach (var part in parts)
+        {
+            Vector3 hinge = tip + rot * part.hinge;
+            for (int k = 0; k <= 120; k++)
+            {
+                Quaternion q = rot * Quaternion.Slerp(part.open, part.closed, k / 120f);
+                d = Mathf.Min(d, SegBox(c0, c1, hinge + q * part.centre, part.half, q) - r);
+                if (d < -0.001f) return d;
+            }
+        }
+    }
     return d;
 }
 static float DistanceTo(List<Collider> cols, Vector3 p)
@@ -142,7 +205,8 @@ foreach (string caseId in new[] { "case_001", "case_004" })
 
     // Narrowest gap between the two capsule chains, overall and with the midpoint outside the gallbladder.
     float bestAll = float.MaxValue, bestOut = float.MaxValue;
-    Vector3 midAll = default, midOut = default, dOut = default, aOut = default;
+    Vector3 midAll = default, midOut = default, dOut = default, aOut = default, dAx = default, aAx = default;
+    float dR = 0f, aR = 0f;
     foreach (var cd in ductCaps) foreach (var ca in artCaps)
     {
         Seg(cd, out Vector3 a0, out Vector3 a1, out float ra);
@@ -157,7 +221,7 @@ foreach (string caseId in new[] { "case_001", "case_004" })
             float gap = (pb - pa).magnitude - ra - rb;
             Vector3 sd = pa + dir * ra, sa = pb - dir * rb, mid = 0.5f * (sd + sa);
             if (gap < bestAll) { bestAll = gap; midAll = mid; }
-            if (gap < bestOut && DistanceTo(gbCols, mid) > 0.0005f) { bestOut = gap; midOut = mid; dOut = sd; aOut = sa; }
+            if (gap < bestOut && DistanceTo(gbCols, mid) > 0.0005f) { bestOut = gap; midOut = mid; dOut = sd; aOut = sa; dAx = pa; aAx = pb; dR = ra; aR = rb; }
         }
     }
     log.AppendLine("     narrowest capsule gap " + Mm(bestAll) + " at " + P(midAll) + "; outside the gallbladder " + Mm(bestOut) + " at " + P(midOut));
@@ -172,37 +236,95 @@ foreach (string caseId in new[] { "case_001", "case_004" })
     Check(caseId + ": session running", hub.TaskRunning);
     string path = hub.SessionPath;
 
-    // 1. Grasper closures; each window is [t0, t1] in task time.
+    var windows = new List<(string name, double t0, double t1, List<string> want, List<string> edge)>();
+    string Expect(Vector3 tip, Quaternion rot, List<(Vector3 hinge, Vector3 centre, Vector3 half, Quaternion open, Quaternion closed)> jp,
+                  List<string> want, List<string> edge, List<string> oldWant, out bool oldEdge)
+    {
+        var dists = new List<string>();
+        oldEdge = false;
+        foreach (var s in critical)
+        {
+            float d = SweepDist(s, tip, rot, jp);
+            dists.Add(s.Id + " " + Mm(d));
+            if (Mathf.Abs(d) < Band) edge.Add(s.Id);
+            else if (d < 0f) want.Add(s.Id);
+            // The old rule: every critical structure within ContactRadius of the tip.
+            float o = SegToStructure(s, tip, tip);
+            if (Mathf.Abs(o - Grasper.ContactRadius) < Band) oldEdge = true;
+            else if (o < Grasper.ContactRadius) oldWant.Add(s.Id);
+        }
+        return "swept jaw surface distance " + string.Join(", ", dists) + " -> expect [" + string.Join(",", want) + "]"
+             + (edge.Count > 0 ? " borderline [" + string.Join(",", edge) + "]" : "") + "; old 3 mm tip sphere [" + string.Join(",", oldWant) + "]";
+    }
+
+    // 0. The visible jaw parts, read from what is drawn: owner A's model jaws while the model is on this
+    //    grasper, else the two blades. Open pose now, closed pose from one closure at Home.
+    ToolModel model = g.GetComponentsInChildren<ToolModel>(true).FirstOrDefault(m => m.JawCount > 0);
+    Transform blade = g.transform.Find("JawUpper/Blade");
+    Renderer bladeR = blade != null ? blade.GetComponent<Renderer>() : null;
+    var nodes = model != null ? Enumerable.Range(0, model.JawCount).Select(i => model.JawNode(i)).ToList()
+                              : new List<Transform> { g.transform.Find("JawUpper"), g.transform.Find("JawLower") };
+    Check(caseId + ": jaw parts are the visible ones (" + (model != null ? "owner A's model, " + model.JawCount + " jaws" : "B's two blades") + ")",
+          nodes.All(n => n != null) && bladeR != null && bladeR.enabled == (model == null));
+    g.TargetPosition = g.Home;
+    await Hold(0.3f);
+    Check(caseId + ": jaw fully open before the calibration closure", g.Jaw > 0.99f);
+    Vector3 calTip = g.TipPosition; Quaternion calRot = g.transform.rotation, calInv = Quaternion.Inverse(calRot);
+    var openRel = nodes.Select(n => calInv * n.rotation).ToList();
+    var hingeRel = nodes.Select(n => calInv * (n.position - calTip)).ToList();
+    double c0 = hub.TaskTime;
+    g.SetClosed(true);
+    await Hold(0.3f);
+    bool calClosed = g.Jaw < 0.01f && (g.TipPosition - calTip).magnitude < 1e-6f && Quaternion.Angle(g.transform.rotation, calRot) < 0.01f;
+    var parts = new List<(Vector3 hinge, Vector3 centre, Vector3 half, Quaternion open, Quaternion closed)>();
+    bool boxesOk = true, hingesStill = true;
+    for (int i = 0; i < nodes.Count; i++)
+    {
+        boxesOk &= NodeBox(nodes[i], out Vector3 ctr, out Vector3 half);
+        hingesStill &= (calInv * (nodes[i].position - calTip) - hingeRel[i]).magnitude < 1e-6f;
+        parts.Add((hingeRel[i], ctr, half, openRel[i], calInv * nodes[i].rotation));
+        log.AppendLine("     jaw part " + nodes[i].name + ": box " + Mm(2f * half.x) + " x " + Mm(2f * half.y) + " x " + Mm(2f * half.z)
+                       + ", hinge " + Mm(hingeRel[i].magnitude) + " behind the tip, turns " + Quaternion.Angle(openRel[i], parts[i].closed).ToString("F1", CultureInfo.InvariantCulture) + " deg to close");
+    }
+    g.SetClosed(false);
+    await Hold(0.4f);
+    Check(caseId + ": calibration closure: jaw closed in place, every part has meshes, hinges did not move", calClosed && boxesOk && hingesStill);
+    {
+        var want = new List<string>(); var edge = new List<string>(); var oldW = new List<string>();
+        log.AppendLine("     calibration at Home: " + Expect(calTip, calRot, parts, want, edge, oldW, out bool _));
+        windows.Add(("calibration closure at Home", c0, hub.TaskTime, want, edge));
+    }
+
+    // 1. Grasper closures; each window is [t0, t1] in task time. The last spot is one in front of a tube
+    //    where the old rule and the swept jaw are predicted to disagree.
     Vector3 towards = (aOut - dOut).normalized;
     var spots = new List<(string name, Vector3 p)> { ("midpoint", midOut), ("1 mm off cystic_duct", dOut + towards * 0.001f), ("1 mm off cystic_artery", aOut - towards * 0.001f), ("2.25 mm off cystic_duct", dOut + towards * 0.00225f) };
+    string chosen = null;
+    foreach (float k in new[] { 0.0020f, 0.0024f, 0.0028f })
+        foreach (var (id, ax, rad) in new[] { ("cystic_duct", dAx, dR), ("cystic_artery", aAx, aR) })
+        {
+            if (chosen != null) break;
+            Vector3 cand = ax - (ax - g.Pivot).normalized * (rad + k);
+            Quaternion candRot = Quaternion.LookRotation((cand - g.Pivot).normalized, Vector3.up);
+            var want = new List<string>(); var edge = new List<string>(); var oldW = new List<string>();
+            string why = Expect(cand, candRot, parts, want, edge, oldW, out bool oldE);
+            string name = (k * 1000f).ToString("F1", CultureInfo.InvariantCulture) + " mm in front of " + id;
+            log.AppendLine("     candidate " + name + ": " + why);
+            if (edge.Count == 0 && !oldE && !oldW.SequenceEqual(want)) { chosen = name; spots.Add(("old rule differs, " + name, cand)); }
+        }
+    if (chosen == null) log.AppendLine("     no candidate where the old rule and the swept jaw disagree");
+
     bool oldDiffers = false;
-    var windows = new List<(string name, double t0, double t1, List<string> want, List<string> edge)>();
     foreach (var spot in spots)
     {
         g.TargetPosition = spot.p;
         await Hold(0.1f);
-        Vector3 tip = g.TipPosition, hinge = tip - g.transform.forward * Grasper.JawLength;
-        g.BiteSegment(out Vector3 bt, out Vector3 bh);
-        bool segOk = (tip - spot.p).magnitude < 0.0001f && (bt - tip).magnitude < 0.00001f && (bh - hinge).magnitude < 0.00001f;
-        Check(caseId + " " + spot.name + ": grasper_L tip placed (error " + Mm((tip - spot.p).magnitude) + "), bite segment is tip to tip - forward * JawLength", segOk);
-        var want = new List<string>(); var edge = new List<string>(); var dists = new List<string>();
-        foreach (var s in critical)
-        {
-            float d = SegToStructure(s, tip, hinge);
-            dists.Add(s.Id + " " + Mm(d));
-            if (Mathf.Abs(d - Grasper.BiteRadius) < Band) edge.Add(s.Id);
-            else if (d < Grasper.BiteRadius) want.Add(s.Id);
-        }
-        // What the old rule (every critical structure within ContactRadius of the tip) would have written here.
-        var oldWant = new List<string>(); bool oldEdge = false;
-        foreach (var s in critical)
-        {
-            float d = SegToStructure(s, tip, tip);
-            if (Mathf.Abs(d - Grasper.ContactRadius) < Band) oldEdge = true;
-            else if (d < Grasper.ContactRadius) oldWant.Add(s.Id);
-        }
+        Vector3 tip = g.TipPosition; Quaternion rot = g.transform.rotation;
+        Check(caseId + " " + spot.name + ": grasper_L tip placed (error " + Mm((tip - spot.p).magnitude) + "), jaw fully open", (tip - spot.p).magnitude < 0.0001f && g.Jaw > 0.99f);
+        var want = new List<string>(); var edge = new List<string>(); var oldWant = new List<string>();
+        string why = Expect(tip, rot, parts, want, edge, oldWant, out bool oldEdge);
         if (edge.Count == 0 && !oldEdge && !oldWant.SequenceEqual(want)) oldDiffers = true;
-        log.AppendLine("     " + spot.name + ": jaw surface distance " + string.Join(", ", dists) + " -> expect [" + string.Join(",", want) + "]" + (edge.Count > 0 ? " borderline [" + string.Join(",", edge) + "]" : "") + "; old 3 mm tip sphere [" + string.Join(",", oldWant) + "]");
+        log.AppendLine("     " + spot.name + ": " + why);
         double t0 = hub.TaskTime;
         g.SetClosed(true);
         await Hold(0.3f);
@@ -212,7 +334,7 @@ foreach (string caseId in new[] { "case_001", "case_004" })
     }
     g.TargetPosition = g.Home;
     await Hold(0.1f);
-    Check(caseId + ": the old 3 mm tip sphere and the jaw disagree at one or more spots (the old over-report is exercised)", oldDiffers);
+    Check(caseId + ": the old 3 mm tip sphere and the swept jaw disagree at one or more spots (the old rule's error is exercised)", oldDiffers);
 
     // 2. Hook in the narrowest pocket, where its sphere can hold both tubes.
     Hook hook = Object.FindObjectsByType<InstrumentBase>(FindObjectsInactive.Include, FindObjectsSortMode.None).OfType<Hook>().FirstOrDefault();
