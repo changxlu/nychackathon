@@ -106,6 +106,9 @@ class AppCase(unittest.TestCase):
         # only cases that hold the cystic duct and artery; an unsourced task shows no limits
         self.assertEqual([case["case_id"] for case in chole["cases"]], ["case_001", "case_004"])
         self.assertEqual((chole["limits"], peg["cases"]), ([], []))
+        # B has not verified the task on case_004: the reason travels with the case
+        self.assertEqual([bool(case["untested"]) for case in chole["cases"]], [False, True])
+        self.assertIn("Untested in the simulator", chole["cases"][1]["untested"])
 
     def test_attempt_list_matches_the_scorer(self):
         status, body = self.get_json("/api/attempts")

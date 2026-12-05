@@ -28,6 +28,9 @@
           "title": "Critical view of safety",
           "status": "available",
           "needs": ["cystic_duct", "cystic_artery"],
+          "untested_cases": {
+            "case_004": "Untested in the simulator: one closure near the gallbladder neck can log a critical contact for both the cystic duct and the cystic artery."
+          },
           "about": "Retract the gallbladder and expose the three criteria before anything is clipped or cut."
         }
       ]
