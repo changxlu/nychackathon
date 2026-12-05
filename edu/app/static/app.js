@@ -118,7 +118,7 @@ function launchPanel(task, live) {
       localStorage.setItem('user_id', user.value);
       await postJSON('/api/launch', { task_id: task.task_id, case_id: defaultCase(task), mode: mode.value, user_id: user.value });
       status.textContent = 'Sent to the simulator. This page opens the score when the task ends.';
-      watchLive(live.session_id);
+      watchLive();
     } catch (error) {
       status.textContent = error.message;
     }
@@ -128,11 +128,11 @@ function launchPanel(task, live) {
   return el('div', { class: 'launch' }, el('label', {}, 'Learner ', user), ' ', mode, ' ', button, status);
 }
 
-function watchLive(previousSession) {
+function watchLive() {
   stopLive();
   const timer = setInterval(async () => {
     const live = await getJSON('/api/live').catch(() => null);
-    if (live && live.phase === 'finished' && live.session_id && live.session_id !== previousSession) {
+    if (live && live.phase === 'finished' && live.session_id) {
       stopLive();
       location.hash = `#/attempt/${live.session_id}`;
     }
