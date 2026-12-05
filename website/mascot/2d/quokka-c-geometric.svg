@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 280" role="img" aria-label="Quokka, geometric">
+  <path d="M168 250 C 210 258, 240 244, 240 214" fill="none" stroke="#7D5638" stroke-width="14" stroke-linecap="round"/>
+  <rect x="68" y="252" width="56" height="16" rx="8" fill="#7D5638"/><rect x="136" y="252" width="56" height="16" rx="8" fill="#7D5638"/>
+  <rect x="68" y="136" width="124" height="128" rx="60" fill="#9E7150"/>
+  <rect x="98" y="170" width="64" height="88" rx="32" fill="#EFE0CB"/>
+  <circle cx="78" cy="66" r="16" fill="#7D5638"/><circle cx="182" cy="66" r="16" fill="#7D5638"/>
+  <circle cx="130" cy="104" r="60" fill="#9E7150"/>
+  <path d="M186 77 c11.6 -3, 19.7 4, 23.2 10.4 M186 79 c8.1 5, 11.6 12, 10.4 18.7" fill="none" stroke="#1E3A6B" stroke-width="4.6" stroke-linecap="round"/><path d="M72 82 C63.9 53.4, 85.9 30, 130.0 30 C174.1 30, 196.1 53.4, 188 82 C159.0 71.6, 101.0 71.6, 72 82 Z" fill="#2F5596"/><path d="M72 82 C101.0 71.6, 159.0 71.6, 188 82" fill="none" stroke="#1E3A6B" stroke-width="7.0" stroke-linecap="round"/>
+  <ellipse cx="130" cy="128" rx="30" ry="21" fill="#EFE0CB"/>
+  <circle cx="106" cy="104" r="5" fill="#2B1D2E"/><circle cx="154" cy="104" r="5" fill="#2B1D2E"/>
+  <ellipse cx="130" cy="120" rx="8" ry="5.500" fill="#2B1D2E"/>
+  <path d="M122 133 Q130 139 138 133" fill="none" stroke="#2B1D2E" stroke-width="3" stroke-linecap="round"/>
+</svg>
