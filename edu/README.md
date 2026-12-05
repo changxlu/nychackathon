@@ -32,7 +32,7 @@ Exit code 0 means scored (pass or fail). Exit code 2 means an input broke a cont
 | `edu/fixtures/assets/case_999/manifest.json` | Placeholder case manifest (liver, gallbladder, cystic duct, cystic artery). Not scan-derived. Use it with `--assets edu/fixtures/assets`. Its four sphere GLBs are not committed, because GLBs go through Git LFS (AGENTS.md 2.7); `python edu/tools/make_placeholder_case.py` writes them. |
 | `edu/scorer/` | The scorer. `SessionScorer` takes lines one at a time, so the WebSocket path can reuse it. |
 | `edu/tools/` | Generators for the fake sessions and the placeholder case. |
-| `edu/tests/` | 48 tests covering the rules in AGENTS.md 2.6 and section 4, and unreadable inputs. |
+| `edu/tests/` | 53 tests covering the rules in AGENTS.md 2.6 and section 4, and unreadable inputs. |
 
 ## How a score is produced
 
