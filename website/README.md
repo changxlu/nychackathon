@@ -1,6 +1,6 @@
 # /website: public product site
 
-A deliberately minimal, static site for Dextra, written for the people who use the product. It says what the product is and does not run the simulation. Business-model detail (insurers, pricing, revenue) stays in `docs/business` and is left off the page on purpose. The simulator is the Unity project in `/unity`, and the trainee web app (scores, replay, attending) is C's app in `/edu`.
+A deliberately minimal, static site for Dextra, written for the people who use the product. It says what the product is and does not run the simulation. The homepage separates recorded simulator events from a proposed prediction for coaching. One closed note describes the proposed program license, unsigned pilot and longer-term research question. Pricing and revenue assumptions stay in `docs/business`. The simulator is the Unity project in `/unity`, and the trainee web app (scores, replay, attending) is C's app in `/edu`.
 
 Plain HTML and CSS, with no JavaScript or build step. Serve locally with `python3 -m http.server 8080 --directory website` and open `http://localhost:8080`.
 
@@ -15,7 +15,7 @@ Plain HTML and CSS, with no JavaScript or build step. Serve locally with `python
 
 ## Rules the copy follows
 
-- Written for users (trainees and surgeons), not buyers. Keep it short; no figures, pricing or insurer material.
+- Write for medical students, residents and educators. Keep the proposed next-unassisted-attempt prediction distinct from current replay; neither is an individual malpractice risk assessment. Do not claim measured clinical or insurance outcomes.
 - Training only, de-identified scans, "Not for clinical use" on the page (AGENTS.md 2.6, PLAN.md 1).
 - No wording that implies certification, a board assessment or clinical clearance. Records are "simulated".
 - No real scores or invented metrics on the site.

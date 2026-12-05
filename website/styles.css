@@ -10,8 +10,8 @@ h1, p, figure { margin: 0; }
 a { color: inherit; }
 img, video { display: block; max-width: 100%; height: auto; }
 .wrap { width: min(100% - 2 * var(--gutter), 76rem); margin-inline: auto; }
-.skip { position: fixed; z-index: 1; top: 1rem; left: 1rem; transform: translateY(-200%); padding: .75rem; background: var(--ink); color: var(--bg); }
-.skip:focus { transform: none; }
+.skip { position: fixed; z-index: 1; top: 1rem; left: 1rem; clip-path: inset(50%); padding: .75rem; background: var(--ink); color: var(--bg); }
+.skip:focus { clip-path: none; }
 :focus-visible { outline: 3px solid var(--mint); outline-offset: 4px; }
 .mast { display: flex; align-items: center; justify-content: space-between; padding-block: 1.25rem; border-bottom: 1px solid var(--rule); }
 .brand, .sim-link { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; }
@@ -26,6 +26,13 @@ main { flex: 1; }
 h1 { font: normal clamp(3.5rem, 5.7vw, 5.5rem)/1 var(--serif); letter-spacing: -.055em; margin-block: 1rem 1.5rem; }
 h1 em { font-weight: normal; color: var(--warm); }
 .lede { max-width: 38ch; color: var(--soft); font-size: clamp(1rem, 1.35vw, 1.1875rem); }
+.home h1 { font-size: clamp(3rem, 4.9vw, 4.8rem); }
+.home .lede, .proposal { max-width: 45ch; }
+.proposal { color: var(--soft); margin-top: 1rem; }
+.program-note { grid-column: 1 / -1; border-top: 1px solid var(--rule); border-bottom: 0; }
+.program-note summary { width: fit-content; min-height: 44px; font: inherit; color: var(--mint); }
+.program-body { max-width: 67ch; color: var(--soft); padding-block: .5rem 1rem; }
+.program-body p + p { margin-top: .75rem; }
 .plate img, video { border-radius: .375rem; width: 100%; }
 figcaption { margin-top: .625rem; color: var(--soft); font-size: .8125rem; }
 .foot { display: flex; justify-content: space-between; flex-wrap: wrap; column-gap: 1.5rem; row-gap: .375rem; border-top: 1px solid var(--rule); padding-block: 1.5rem; color: var(--soft); font-size: .75rem; }
