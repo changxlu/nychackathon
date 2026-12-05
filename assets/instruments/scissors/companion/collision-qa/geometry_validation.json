@@ -1,0 +1,374 @@
+{
+  "schema_version": 1,
+  "units": "mm; volume mm\u00b3 unless a field states otherwise",
+  "full_and_lod_node_trs_and_children_equal": true,
+  "root_to_hinge_m": [
+    0,
+    0,
+    0.33
+  ],
+  "bytes": {
+    "scissors.glb": {
+      "sha256": "f862a747ae9c7b9088bdabc75c95bc7f2d3b3e8f38e4eb8e4832119ad7f0270f",
+      "visible_triangle_instances": 5752,
+      "render_primitives_one_pass": 5,
+      "nodes": 6,
+      "parts": {
+        "scissors_shaft": {
+          "triangles": 764,
+          "bbox_local_mm": [
+            [
+              -2.4999999441206455,
+              -2.4999999441206455,
+              0.0
+            ],
+            [
+              2.4999999441206455,
+              2.4999999441206455,
+              331.8500220775604
+            ]
+          ],
+          "euler_number": -2,
+          "min_triangle_area_mm2": 0.006681400756696342,
+          "max_unit_normal_residual": 4.0409352974890567e-08,
+          "watertight": true,
+          "signed_volume_mm3": 6443.938510571382
+        },
+        "scissors_jaw_left": {
+          "triangles": 516,
+          "bbox_local_mm": [
+            [
+              0.029999999242136255,
+              -2.1466000471264124,
+              -1.5385299921035767
+            ],
+            [
+              0.8699999889358878,
+              1.5379800461232662,
+              18.590029329061508
+            ]
+          ],
+          "euler_number": 0,
+          "min_triangle_area_mm2": 1.3444643185214766e-05,
+          "max_unit_normal_residual": 3.781252611023689e-08,
+          "watertight": true,
+          "signed_volume_mm3": 22.3149811607468
+        },
+        "scissors_jaw_right": {
+          "triangles": 496,
+          "bbox_local_mm": [
+            [
+              -0.8699999889358878,
+              -2.302230102941394,
+              -1.5390700427815318
+            ],
+            [
+              -0.029999999242136255,
+              1.5397099778056145,
+              18.53879913687706
+            ]
+          ],
+          "euler_number": 0,
+          "min_triangle_area_mm2": 1.5497856904050922e-05,
+          "max_unit_normal_residual": 3.498962586334642e-08,
+          "watertight": true,
+          "signed_volume_mm3": 23.825668791698604
+        },
+        "scissors_hinge": {
+          "triangles": 176,
+          "bbox_local_mm": [
+            [
+              -2.3799999617040157,
+              -0.697973242495209,
+              -0.6967025110498071
+            ],
+            [
+              2.3799999617040157,
+              0.697973242495209,
+              0.6984000210650265
+            ]
+          ],
+          "euler_number": 2,
+          "min_triangle_area_mm2": 0.0006598963433287648,
+          "max_unit_normal_residual": 3.038570062230406e-08,
+          "watertight": true,
+          "signed_volume_mm3": 7.270305761056235
+        },
+        "scissors_handle": {
+          "triangles": 3800,
+          "bbox_local_mm": [
+            [
+              -7.763789966702461,
+              -65.38423895835876,
+              -84.8354920744896
+            ],
+            [
+              7.7657499350607395,
+              7.351180072873831,
+              0.0
+            ]
+          ],
+          "euler_number": -2,
+          "min_triangle_area_mm2": 0.0005278162814416301,
+          "max_unit_normal_residual": 4.3930392656932327e-08,
+          "watertight": true,
+          "signed_volume_mm3": 13750.760272859261
+        }
+      }
+    },
+    "scissors_lod.glb": {
+      "sha256": "430acce59dd99e6daf6a0a13dde8230a7ea5096be84a09291c721a2f71907d31",
+      "visible_triangle_instances": 2490,
+      "render_primitives_one_pass": 5,
+      "nodes": 6,
+      "parts": {
+        "scissors_shaft": {
+          "triangles": 542,
+          "bbox_local_mm": [
+            [
+              -2.4999200832098722,
+              -2.4999999441206455,
+              0.0
+            ],
+            [
+              2.4999999441206455,
+              2.4999999441206455,
+              331.84754848480225
+            ]
+          ],
+          "euler_number": -2,
+          "min_triangle_area_mm2": 0.0017349995621753049,
+          "max_unit_normal_residual": 3.6217493448731375e-08,
+          "watertight": true,
+          "signed_volume_mm3": 6441.440342911145
+        },
+        "scissors_jaw_left": {
+          "triangles": 516,
+          "bbox_local_mm": [
+            [
+              0.029999999242136255,
+              -2.1466000471264124,
+              -1.5385299921035767
+            ],
+            [
+              0.8699999889358878,
+              1.5379800461232662,
+              18.590029329061508
+            ]
+          ],
+          "euler_number": 0,
+          "min_triangle_area_mm2": 1.3444643185214766e-05,
+          "max_unit_normal_residual": 3.781252611023689e-08,
+          "watertight": true,
+          "signed_volume_mm3": 22.3149811607468
+        },
+        "scissors_jaw_right": {
+          "triangles": 496,
+          "bbox_local_mm": [
+            [
+              -0.8699999889358878,
+              -2.302230102941394,
+              -1.5390700427815318
+            ],
+            [
+              -0.029999999242136255,
+              1.5397099778056145,
+              18.53879913687706
+            ]
+          ],
+          "euler_number": 0,
+          "min_triangle_area_mm2": 1.5497856904050922e-05,
+          "max_unit_normal_residual": 3.498962586334642e-08,
+          "watertight": true,
+          "signed_volume_mm3": 23.825668791698604
+        },
+        "scissors_hinge": {
+          "triangles": 76,
+          "bbox_local_mm": [
+            [
+              -2.3799999617040157,
+              -0.6945781642571092,
+              -0.6967025110498071
+            ],
+            [
+              2.3799999617040157,
+              0.6945781642571092,
+              0.6984000210650265
+            ]
+          ],
+          "euler_number": 2,
+          "min_triangle_area_mm2": 0.003901102064333902,
+          "max_unit_normal_residual": 2.163868040305772e-08,
+          "watertight": true,
+          "signed_volume_mm3": 7.135642313647101
+        },
+        "scissors_handle": {
+          "triangles": 860,
+          "bbox_local_mm": [
+            [
+              -7.947429083287716,
+              -65.3528943657875,
+              -84.96025949716568
+            ],
+            [
+              7.928852923214436,
+              7.4603864923119545,
+              0.0
+            ]
+          ],
+          "euler_number": -2,
+          "min_triangle_area_mm2": 0.24463492917432672,
+          "max_unit_normal_residual": 4.080199722533706e-08,
+          "watertight": true,
+          "signed_volume_mm3": 13518.415393411336
+        }
+      }
+    },
+    "proxy_reference.glb": {
+      "sha256": "fdd1f62d65ed0c1877b85cf6f424b32c8bb27eff9fb37b0a5cd99f7913ed35ee",
+      "reference_triangle_instances": 972,
+      "mesh_primitives": 45,
+      "nodes": 51,
+      "nonrendering_in_scene": true,
+      "solids": 41,
+      "query_only_surface_labels": 4
+    }
+  },
+  "visual_pair_min_distance_mm_capped_at_0_25": {
+    "scissors.glb": {
+      "scissors_shaft|scissors_jaw_left": 0.08999998681247234,
+      "scissors_shaft|scissors_jaw_right": 0.08999998681247234,
+      "scissors_shaft|scissors_hinge": 0.02013134465278676,
+      "scissors_shaft|scissors_handle": 0.0,
+      "scissors_jaw_left|scissors_jaw_right": 0.059999998484272496,
+      "scissors_jaw_left|scissors_hinge": 0.05974071711294474,
+      "scissors_jaw_left|scissors_handle": 0.25,
+      "scissors_jaw_right|scissors_hinge": 0.059740717112944305,
+      "scissors_jaw_right|scissors_handle": 0.25,
+      "scissors_hinge|scissors_handle": 0.25
+    },
+    "scissors_lod.glb": {
+      "scissors_shaft|scissors_jaw_left": 0.08999998681247234,
+      "scissors_shaft|scissors_jaw_right": 0.08999998681247234,
+      "scissors_shaft|scissors_hinge": 0.007543056271970272,
+      "scissors_shaft|scissors_handle": 0.0,
+      "scissors_jaw_left|scissors_jaw_right": 0.059999998484272496,
+      "scissors_jaw_left|scissors_hinge": 0.05974071711294474,
+      "scissors_jaw_left|scissors_handle": 0.25,
+      "scissors_jaw_right|scissors_hinge": 0.059740717112944305,
+      "scissors_jaw_right|scissors_handle": 0.25,
+      "scissors_hinge|scissors_handle": 0.25
+    }
+  },
+  "proxy_pair_min_distance_mm_capped_at_0_25": {
+    "scissors_shaft|scissors_hinge": 0.25,
+    "scissors_shaft|scissors_handle": 0.02983876380702632,
+    "scissors_shaft|scissors_jaw_left": 0.25,
+    "scissors_shaft|scissors_jaw_right": 0.25,
+    "scissors_hinge|scissors_handle": 0.25,
+    "scissors_hinge|scissors_jaw_left": 0.25,
+    "scissors_hinge|scissors_jaw_right": 0.25,
+    "scissors_handle|scissors_jaw_left": 0.25,
+    "scissors_handle|scissors_jaw_right": 0.25,
+    "scissors_jaw_left|scissors_jaw_right": 0.25
+  },
+  "pose_sweep": {
+    "samples": 101,
+    "inclusive_closing_jaw": [
+      1,
+      0
+    ],
+    "step_deg_per_jaw": 0.22,
+    "pairs_per_pose_per_tier": 10,
+    "tiers": 3,
+    "comparisons_rows": 3030,
+    "fixed_pairs_cached": true,
+    "maximum_absolute_visual_intersection_mm3": 0.0,
+    "maximum_absolute_gross_proxy_intersection_mm3": 0,
+    "volume_gate_mm3": 1e-08,
+    "same_handle_implementation": "Fixed handle pieces are a compound; internal same-parent overlap not a self-collision. Each of 41 gross meshes is closed, oriented and convex. 4 label meshes intentionally have boundary and no volume."
+  },
+  "continuous_visual_symmetric_stroke_bound": {
+    "method": "At every intermediate angle, closest sampled angle differs by at most 0.11 deg. A jaw point moves no farther than 2*R*sin(0.11 deg/2); subtract this from each single-moving/fixed sampled clearance. Opposing moving jaws occupy disjoint X slabs at all angles. Includes full and LOD geometry; gross proxies, contact simulations and tissue are NOT continuous-time validated.",
+    "max_blade_vertex_yz_radius_mm": 18.700105827941258,
+    "half_interval_max_displacement_mm": 0.03590162037488725,
+    "single_moving_fixed_clearance_lower_bound_mm": 0.023839096738057057,
+    "opposed_jaws_invariant_x_separation_mm": 0.05999999848427251
+  },
+  "surface_label_export_checks": [
+    {
+      "region_id": "sc.active_edge.left.v1",
+      "count": 8,
+      "max_plane_residual_mm": 8.601346384293339e-08,
+      "max_visual_triangle_distance_mm": 8.642051040387531e-08,
+      "local_bounds_mm": [
+        [
+          0.029999999242136255,
+          -2.010747091844678,
+          3.000000026077032
+        ],
+        [
+          0.2099999983329326,
+          -0.2845799899660051,
+          17.69999973475933
+        ]
+      ]
+    },
+    {
+      "region_id": "sc.passive_back.left.v1",
+      "count": 24,
+      "max_plane_residual_mm": 1.46043009075303e-07,
+      "max_visual_triangle_distance_mm": 1.736917012736289e-07,
+      "local_bounds_mm": [
+        [
+          0.029999999242136255,
+          -1.338836387731135,
+          3.000000026077032
+        ],
+        [
+          0.8699999889358878,
+          1.3719637645408511,
+          17.69999973475933
+        ]
+      ]
+    },
+    {
+      "region_id": "sc.active_edge.right.v1",
+      "count": 8,
+      "max_plane_residual_mm": 9.596148588060209e-08,
+      "max_visual_triangle_distance_mm": 9.652486594154558e-08,
+      "local_bounds_mm": [
+        [
+          -0.2099999983329326,
+          -1.7636461416259408,
+          3.000000026077032
+        ],
+        [
+          -0.029999999242136255,
+          0.4439257027115673,
+          17.69999973475933
+        ]
+      ]
+    },
+    {
+      "region_id": "sc.passive_back.right.v1",
+      "count": 8,
+      "max_plane_residual_mm": 2.6229839412533883e-08,
+      "max_visual_triangle_distance_mm": 3.661284494989632e-08,
+      "local_bounds_mm": [
+        [
+          -0.8699999889358878,
+          -2.271973993629217,
+          3.000000026077032
+        ],
+        [
+          -0.029999999242136255,
+          -1.4136763056740165,
+          17.69999973475933
+        ]
+      ]
+    }
+  ],
+  "checked_pose_table_rows": 606,
+  "runtime": "Untested in Unity"
+}

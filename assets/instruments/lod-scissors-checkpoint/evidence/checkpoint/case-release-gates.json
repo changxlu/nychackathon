@@ -1,0 +1,105 @@
+{
+  "case_004_two_frozen_graspers_old_new": [
+    99638,
+    97718
+  ],
+  "case_owner_scissors_hashes": {
+    "full_scissors": "f862a747ae9c7b9088bdabc75c95bc7f2d3b3e8f38e4eb8e4832119ad7f0270f",
+    "lod_scissors": "430acce59dd99e6daf6a0a13dde8230a7ea5096be84a09291c721a2f71907d31"
+  },
+  "historical_table_change": "https://github.com/changxlu/nychackathon/commit/e018c7f107bb1e3e76ec159002f3dc57a00d4aa5",
+  "pinned_source": "ffee2b904f1d0d367354ca3eb38b1cf09a3a2db8",
+  "recomputed_extrema_at_all_32_width_and_radius_witnesses": {
+    "case_001/cystic_artery": {
+      "authored_ring_centroid_polyline": {
+        "independent_max_centered_radius_plane_mm": 1.2513040051743478,
+        "independent_max_feret_plane_mm": 2.5008696577927463
+      },
+      "runtime_fit_float32_replay": {
+        "independent_max_centered_radius_plane_mm": 1.306823110869458,
+        "independent_max_feret_plane_mm": 2.5090524329178856
+      },
+      "runtime_fit_float64": {
+        "independent_max_centered_radius_plane_mm": 1.3068236188798998,
+        "independent_max_feret_plane_mm": 2.509052848325461
+      },
+      "runtime_pinned_CSharp_method": {
+        "independent_max_centered_radius_plane_mm": 1.3068184698212,
+        "independent_max_feret_plane_mm": 2.509051714741767
+      }
+    },
+    "case_001/cystic_duct": {
+      "authored_ring_centroid_polyline": {
+        "independent_max_centered_radius_plane_mm": 2.005866975739417,
+        "independent_max_feret_plane_mm": 4.003914278304152
+      },
+      "runtime_fit_float32_replay": {
+        "independent_max_centered_radius_plane_mm": 2.149009554235114,
+        "independent_max_feret_plane_mm": 4.050797238505476
+      },
+      "runtime_fit_float64": {
+        "independent_max_centered_radius_plane_mm": 2.149015003500458,
+        "independent_max_feret_plane_mm": 4.050793838110258
+      },
+      "runtime_pinned_CSharp_method": {
+        "independent_max_centered_radius_plane_mm": 2.1490065932875,
+        "independent_max_feret_plane_mm": 4.050797178188057
+      }
+    },
+    "case_004/cystic_artery": {
+      "authored_ring_centroid_polyline": {
+        "independent_max_centered_radius_plane_mm": 1.2538452187018472,
+        "independent_max_feret_plane_mm": 2.502566016181747
+      },
+      "runtime_fit_float32_replay": {
+        "independent_max_centered_radius_plane_mm": 10.242063287213565,
+        "independent_max_feret_plane_mm": 12.090175167868514
+      },
+      "runtime_fit_float64": {
+        "independent_max_centered_radius_plane_mm": 10.242075328739414,
+        "independent_max_feret_plane_mm": 12.08993294011354
+      },
+      "runtime_pinned_CSharp_method": {
+        "independent_max_centered_radius_plane_mm": 10.242061383960063,
+        "independent_max_feret_plane_mm": 12.090090581057325
+      }
+    },
+    "case_004/cystic_duct": {
+      "authored_ring_centroid_polyline": {
+        "independent_max_centered_radius_plane_mm": 2.0166894336728656,
+        "independent_max_feret_plane_mm": 4.0111892938933265
+      },
+      "runtime_fit_float32_replay": {
+        "independent_max_centered_radius_plane_mm": 4.009550394289873,
+        "independent_max_feret_plane_mm": 5.802939897981406
+      },
+      "runtime_fit_float64": {
+        "independent_max_centered_radius_plane_mm": 4.009556653995129,
+        "independent_max_feret_plane_mm": 5.802945075098759
+      },
+      "runtime_pinned_CSharp_method": {
+        "independent_max_centered_radius_plane_mm": 4.009586268003003,
+        "independent_max_feret_plane_mm": 5.802954158920219
+      }
+    }
+  },
+  "scene_cases": {
+    "case_001": {
+      "base": 77832,
+      "limit_minus_total": 12184,
+      "strictly_under_100000": true,
+      "total": 87816
+    },
+    "case_004": {
+      "base": 79702,
+      "limit_minus_total": 10314,
+      "strictly_under_100000": true,
+      "total": 89686
+    }
+  },
+  "scissors_dependency": "Case owner visual/edge digests rechecked; this record is not final scissors/companion acceptance.",
+  "table_triangles_old_new": [
+    2800,
+    880
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "owner_companion_member_checksums_sha256": "bb8e6f723dcff69c54bc5778279ba727fc04b95e53e26c38f3b3c04a6251d4b0",
+  "owner_counts": {
+    "scissors_full": 5752,
+    "scissors_lod": 2490,
+    "scissors_proxy": 972
+  },
+  "owner_handoff_sha256": "e7f102e2b9fdcb9b56411364e8ea03a363823d29d52bb107d863e4b141ac620c",
+  "owner_manifest_sha256": "400ab00fb38c964b71ba9b652b4194e61eca9cd6eb02ddb642d10023f75db07b",
+  "source_reproducibility_sha256": "0d32b0bffcaf5442abec854a2f29792f987b99bca852de264e552315502d95ff"
+}

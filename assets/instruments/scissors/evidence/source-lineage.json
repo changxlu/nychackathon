@@ -1,0 +1,52 @@
+{
+  "base": "ffee2b904f1d0d367354ca3eb38b1cf09a3a2db8",
+  "immutable_repo_zip": "https://raw.githubusercontent.com/changxlu/nychackathon/ffee2b904f1d0d367354ca3eb38b1cf09a3a2db8/assets/instruments/optional-visuals/laparoscopic-instrument-finishes-v1.zip",
+  "git_blob_sha1": "0a8df06cb071f553f00ab1e4fd06de2b64aa2583",
+  "zip_sha256": "63baf56ec3fa0006cc2aeda3c01debf844698830dd73d28e3f08801ee4c17fc2",
+  "member": "laparoscopic-instrument-finishes-v1/models/scissors.glb",
+  "member_sha256": "4812e4c4188a995e56b363a306f0e6b9619139a0438bdf93d0f8eee9499e6a88",
+  "member_bytes": 217772,
+  "member_triangle_count": 5752,
+  "canonical_asset_before_this_checkpoint": false,
+  "optional_asset_untouched": true,
+  "scissors_full_migration": {
+    "shaft": {
+      "predecessor_node": "scissors_shaft",
+      "triangle_order_equal": true,
+      "normal_accessor_values_equal": true,
+      "max_vertex_displacement_mm": 0.0
+    },
+    "handle": {
+      "predecessor_node": "scissors_handle",
+      "triangle_order_equal": true,
+      "normal_accessor_values_equal": true,
+      "max_vertex_displacement_mm": 0.004150000222580275
+    },
+    "jaw_left": {
+      "predecessor_node": "scissors_upper_blade",
+      "triangle_order_equal": true,
+      "normal_accessor_values_equal": true,
+      "max_vertex_displacement_mm": 0.0
+    },
+    "jaw_right": {
+      "predecessor_node": "scissors_lower_blade",
+      "triangle_order_equal": true,
+      "normal_accessor_values_equal": true,
+      "max_vertex_displacement_mm": 0.0
+    },
+    "hinge": {
+      "predecessor_node": "scissors_hinge",
+      "triangle_order_equal": true,
+      "normal_accessor_values_equal": true,
+      "max_vertex_displacement_mm": 0.02160015321133169
+    }
+  },
+  "notes": "Pinned archive contains render-only finishes; read only existing positions, normals and triangle indices. No optional skin, texture or UV copied. Closed production rest (prior was 10 degrees each); upper/lower mapped to jaw_left/jaw_right. Existing scripts, older asset, frozen PR and case files untouched.",
+  "local_unskinned_prototype": {
+    "sha256": "e9fe9c4adb7846f750cb375dcfe77f91d2a1865bcca93e971c1479e2e41a4da6",
+    "bytes": 151124,
+    "matching_geometry_accessors_of_15": 15,
+    "all_six_nodes_identical_before_migration": true,
+    "local_evidence_only_not_a_build_dependency": true
+  }
+}

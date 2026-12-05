@@ -1,0 +1,749 @@
+{
+  "base": "ffee2b904f1d0d367354ca3eb38b1cf09a3a2db8",
+  "branch": "a/lod-scissors-checkpoint",
+  "cases": {
+    "case_001": {
+      "base": 77832,
+      "limit_minus_total": 12184,
+      "strictly_under_100000": true,
+      "total": 87816
+    },
+    "case_004": {
+      "base": 79702,
+      "limit_minus_total": 10314,
+      "strictly_under_100000": true,
+      "total": 89686
+    }
+  },
+  "observed_base_branch_main": "7a53d4e0b0b7ef15d08aa10d0f5d77575fe7c5ca",
+  "payloads": {
+    "clip_applier_lod": {
+      "Khronos_EWIH": {
+        "numErrors": 0,
+        "numHints": 0,
+        "numInfos": 0,
+        "numWarnings": 0
+      },
+      "archive": "assets/instruments/lod-scissors-checkpoint/clip_applier_lod.glb.zip",
+      "archive_bytes": 39667,
+      "archive_sha256": "eb09f824d045d1937b1a9bc36803f75cba038aa26be2d2adad9bd53b85bfc868",
+      "bytes": 81848,
+      "canonical_target": "assets/instruments/clip_applier/clip_applier_lod.glb",
+      "default_scene": 0,
+      "direct_khronos_report": "assets/instruments/lod-scissors-checkpoint/qa/khronos/clip_applier_lod.glb.json",
+      "frames_or_binding": "assets/instruments/lod-scissors-checkpoint/reference-bindings/clip_applier/frames.json",
+      "independent_property_gate": "assets/instruments/lod-scissors-checkpoint/evidence/checkpoint/lod-release-gates.json",
+      "issues": {
+        "numErrors": 0,
+        "numHints": 0,
+        "numInfos": 0,
+        "numWarnings": 0
+      },
+      "khronos": "assets/instruments/lod-scissors-checkpoint/qa/khronos/clip_applier_lod.glb.json",
+      "member": "clip_applier_lod.glb",
+      "mesh_node_instances": [
+        {
+          "instances": 1,
+          "mesh": 0,
+          "node": "clip_applier_shaft",
+          "primitives": 1,
+          "triangles": 280
+        },
+        {
+          "instances": 1,
+          "mesh": 1,
+          "node": "clip_applier_jaw_left",
+          "primitives": 1,
+          "triangles": 334
+        },
+        {
+          "instances": 1,
+          "mesh": 2,
+          "node": "clip_applier_jaw_right",
+          "primitives": 1,
+          "triangles": 334
+        },
+        {
+          "instances": 1,
+          "mesh": 3,
+          "node": "clip_applier_hinge",
+          "primitives": 1,
+          "triangles": 180
+        },
+        {
+          "instances": 1,
+          "mesh": 4,
+          "node": "clip_applier_handle",
+          "primitives": 1,
+          "triangles": 1218
+        },
+        {
+          "instances": 1,
+          "mesh": 5,
+          "node": "clip_applier_clip",
+          "primitives": 1,
+          "triangles": 152
+        }
+      ],
+      "owner_pose_and_contour_proof": "assets/instruments/lod-scissors-checkpoint/evidence/lod/reports/silhouette.json",
+      "owner_transport_proof": "assets/instruments/lod-scissors-checkpoint/evidence/lod/reports/transport.json",
+      "primitives": 6,
+      "role": "clip_applier_lod",
+      "sha256": "3bfdf3215ce00dba778900b590578387c81b8b8872149a1f80cf1b5bacb986f8",
+      "source_evidence": "assets/instruments/lod-scissors-checkpoint/evidence/lod/reports/khronos/clip_applier_lod.glb.khronos.json",
+      "source_full_sha256": "7fa6c49bf0c430ec24d50fabdc72cac9dbc2a776a47b82979679977ad011b9b5",
+      "source_lock": "assets/instruments/lod-scissors-checkpoint/evidence/lod/build/source-lock.json",
+      "triangles": 2498,
+      "validator": "2.0.0-dev.3.10"
+    },
+    "grasper_lod": {
+      "Khronos_EWIH": {
+        "numErrors": 0,
+        "numHints": 0,
+        "numInfos": 5,
+        "numWarnings": 0
+      },
+      "archive": "assets/instruments/lod-scissors-checkpoint/grasper_closed_lod.glb.zip",
+      "archive_bytes": 26154,
+      "archive_sha256": "540a899faa5afb894345803ba7cefeae55d31c41f8907a464839f02d4f717cb5",
+      "bytes": 50452,
+      "canonical_target": "assets/instruments/grasper/grasper_closed_lod.glb",
+      "default_scene": 0,
+      "direct_khronos_report": "assets/instruments/lod-scissors-checkpoint/qa/khronos/grasper_closed_lod.glb.json",
+      "frames_or_binding": "assets/instruments/lod-scissors-checkpoint/reference-bindings/grasper/frames.json",
+      "independent_property_gate": "assets/instruments/lod-scissors-checkpoint/evidence/checkpoint/lod-release-gates.json",
+      "issues": {
+        "numErrors": 0,
+        "numHints": 0,
+        "numInfos": 5,
+        "numWarnings": 0
+      },
+      "khronos": "assets/instruments/lod-scissors-checkpoint/qa/khronos/grasper_closed_lod.glb.json",
+      "member": "grasper_closed_lod.glb",
+      "mesh_node_instances": [
+        {
+          "instances": 1,
+          "mesh": 0,
+          "node": "grasper_shaft",
+          "primitives": 1,
+          "triangles": 80
+        },
+        {
+          "instances": 1,
+          "mesh": 1,
+          "node": "grasper_hinge",
+          "primitives": 1,
+          "triangles": 168
+        },
+        {
+          "instances": 1,
+          "mesh": 2,
+          "node": "grasper_jaw_left",
+          "primitives": 1,
+          "triangles": 740
+        },
+        {
+          "instances": 1,
+          "mesh": 3,
+          "node": "grasper_jaw_right",
+          "primitives": 1,
+          "triangles": 740
+        },
+        {
+          "instances": 1,
+          "mesh": 4,
+          "node": "grasper_handle",
+          "primitives": 1,
+          "triangles": 770
+        }
+      ],
+      "owner_pose_and_contour_proof": "assets/instruments/lod-scissors-checkpoint/evidence/lod/reports/silhouette.json",
+      "owner_transport_proof": "assets/instruments/lod-scissors-checkpoint/evidence/lod/reports/transport.json",
+      "primitives": 5,
+      "role": "grasper_lod",
+      "sha256": "17f9238e82a254c88e41e828e2489c08c5f0f86e6d36e7af2a4001b491a6f6f5",
+      "source_evidence": "assets/instruments/lod-scissors-checkpoint/evidence/lod/reports/khronos/grasper_closed_lod.glb.khronos.json",
+      "source_full_sha256": "742323c70b0350ac61045e561854599f7ca0724a432688e70e6b00025bbc195e",
+      "source_lock": "assets/instruments/lod-scissors-checkpoint/evidence/lod/build/source-lock.json",
+      "triangles": 2498,
+      "validator": "2.0.0-dev.3.10"
+    },
+    "scissors_full": {
+      "archive": "assets/instruments/lod-scissors-checkpoint/scissors.glb.zip",
+      "archive_bytes": 93398,
+      "archive_sha256": "524e1f4b82de310ce72a6217d6dc70082d11b72ae964bf0cb6fda2d26883d0b0",
+      "bytes": 151012,
+      "canonical_target": "assets/instruments/scissors/scissors.glb",
+      "default_scene": 0,
+      "frames_or_binding": "assets/instruments/scissors/companion/scissors_frames.json",
+      "issues": {
+        "numErrors": 0,
+        "numHints": 0,
+        "numInfos": 0,
+        "numWarnings": 0
+      },
+      "khronos": "assets/instruments/lod-scissors-checkpoint/qa/khronos/scissors.glb.json",
+      "member": "scissors.glb",
+      "mesh_node_instances": [
+        {
+          "instances": 1,
+          "mesh": 0,
+          "node": "scissors_shaft",
+          "primitives": 1,
+          "triangles": 764
+        },
+        {
+          "instances": 1,
+          "mesh": 1,
+          "node": "scissors_jaw_left",
+          "primitives": 1,
+          "triangles": 516
+        },
+        {
+          "instances": 1,
+          "mesh": 2,
+          "node": "scissors_jaw_right",
+          "primitives": 1,
+          "triangles": 496
+        },
+        {
+          "instances": 1,
+          "mesh": 3,
+          "node": "scissors_hinge",
+          "primitives": 1,
+          "triangles": 176
+        },
+        {
+          "instances": 1,
+          "mesh": 4,
+          "node": "scissors_handle",
+          "primitives": 1,
+          "triangles": 3800
+        }
+      ],
+      "primitives": 5,
+      "role": "scissors_full",
+      "sha256": "f862a747ae9c7b9088bdabc75c95bc7f2d3b3e8f38e4eb8e4832119ad7f0270f",
+      "source_evidence": "assets/instruments/scissors/companion/collision-qa/khronos_scissors.json",
+      "triangles": 5752,
+      "validator": "2.0.0-dev.3.10"
+    },
+    "scissors_lod": {
+      "archive": "assets/instruments/lod-scissors-checkpoint/scissors_lod.glb.zip",
+      "archive_bytes": 49449,
+      "archive_sha256": "dc25e1aada882098de03ea60839dbe087bfccb90cb61546ff8ed01777a6c1966",
+      "bytes": 92432,
+      "canonical_target": "assets/instruments/scissors/scissors_lod.glb",
+      "default_scene": 0,
+      "frames_or_binding": "assets/instruments/scissors/companion/scissors_frames.json",
+      "issues": {
+        "numErrors": 0,
+        "numHints": 0,
+        "numInfos": 0,
+        "numWarnings": 0
+      },
+      "khronos": "assets/instruments/lod-scissors-checkpoint/qa/khronos/scissors_lod.glb.json",
+      "member": "scissors_lod.glb",
+      "mesh_node_instances": [
+        {
+          "instances": 1,
+          "mesh": 0,
+          "node": "scissors_shaft",
+          "primitives": 1,
+          "triangles": 542
+        },
+        {
+          "instances": 1,
+          "mesh": 1,
+          "node": "scissors_jaw_left",
+          "primitives": 1,
+          "triangles": 516
+        },
+        {
+          "instances": 1,
+          "mesh": 2,
+          "node": "scissors_jaw_right",
+          "primitives": 1,
+          "triangles": 496
+        },
+        {
+          "instances": 1,
+          "mesh": 3,
+          "node": "scissors_hinge",
+          "primitives": 1,
+          "triangles": 76
+        },
+        {
+          "instances": 1,
+          "mesh": 4,
+          "node": "scissors_handle",
+          "primitives": 1,
+          "triangles": 860
+        }
+      ],
+      "primitives": 5,
+      "role": "scissors_lod",
+      "sha256": "430acce59dd99e6daf6a0a13dde8230a7ea5096be84a09291c721a2f71907d31",
+      "source_evidence": "assets/instruments/scissors/companion/collision-qa/khronos_scissors_lod.json",
+      "triangles": 2490,
+      "validator": "2.0.0-dev.3.10"
+    },
+    "scissors_proxy": {
+      "archive": "assets/instruments/lod-scissors-checkpoint/proxy_reference.glb.zip",
+      "archive_bytes": 19788,
+      "archive_sha256": "e648e5e6403148aee1444d009f377881e1ecf134607d3a2914d67804abb19508",
+      "bytes": 82388,
+      "canonical_target": "assets/instruments/scissors/companion/proxy_reference.glb",
+      "default_scene": 0,
+      "frames_or_binding": "assets/instruments/scissors/companion/scissors_frames.json",
+      "issues": {
+        "numErrors": 0,
+        "numHints": 0,
+        "numInfos": 0,
+        "numWarnings": 0
+      },
+      "khronos": "assets/instruments/lod-scissors-checkpoint/qa/khronos/proxy_reference.glb.json",
+      "member": "proxy_reference.glb",
+      "mesh_node_instances": [
+        {
+          "instances": 1,
+          "mesh": 0,
+          "node": "scissors_proxy_sleeve",
+          "primitives": 1,
+          "triangles": 48
+        },
+        {
+          "instances": 1,
+          "mesh": 1,
+          "node": "scissors_proxy_fork_pos",
+          "primitives": 1,
+          "triangles": 12
+        },
+        {
+          "instances": 1,
+          "mesh": 2,
+          "node": "scissors_proxy_fork_neg",
+          "primitives": 1,
+          "triangles": 12
+        },
+        {
+          "instances": 1,
+          "mesh": 31,
+          "node": "scissors_label_active_edge_left",
+          "primitives": 1,
+          "triangles": 8
+        },
+        {
+          "instances": 1,
+          "mesh": 32,
+          "node": "scissors_label_passive_back_left",
+          "primitives": 1,
+          "triangles": 24
+        },
+        {
+          "instances": 1,
+          "mesh": 33,
+          "node": "scissors_proxy_blade_core_left_00",
+          "primitives": 1,
+          "triangles": 12
+        },
+        {
+          "instances": 1,
+          "mesh": 34,
+          "node": "scissors_proxy_blade_core_left_01",
+          "primitives": 1,
+          "triangles": 12
+        },
+        {
+          "instances": 1,
+          "mesh": 35,
+          "node": "scissors_proxy_blade_core_left_02",
+          "primitives": 1,
+          "triangles": 12
+        },
+        {
+          "instances": 1,
+          "mesh": 36,
+          "node": "scissors_proxy_blade_core_left_03",
+          "primitives": 1,
+          "triangles": 12
+        },
+        {
+          "instances": 1,
+          "mesh": 37,
+          "node": "scissors_proxy_blade_core_left_04",
+          "primitives": 1,
+          "triangles": 12
+        },
+        {
+          "instances": 1,
+          "mesh": 38,
+          "node": "scissors_label_active_edge_right",
+          "primitives": 1,
+          "triangles": 8
+        },
+        {
+          "instances": 1,
+          "mesh": 39,
+          "node": "scissors_label_passive_back_right",
+          "primitives": 1,
+          "triangles": 8
+        },
+        {
+          "instances": 1,
+          "mesh": 40,
+          "node": "scissors_proxy_blade_core_right_00",
+          "primitives": 1,
+          "triangles": 8
+        },
+        {
+          "instances": 1,
+          "mesh": 41,
+          "node": "scissors_proxy_blade_core_right_01",
+          "primitives": 1,
+          "triangles": 12
+        },
+        {
+          "instances": 1,
+          "mesh": 42,
+          "node": "scissors_proxy_blade_core_right_02",
+          "primitives": 1,
+          "triangles": 12
+        },
+        {
+          "instances": 1,
+          "mesh": 43,
+          "node": "scissors_proxy_blade_core_right_03",
+          "primitives": 1,
+          "triangles": 12
+        },
+        {
+          "instances": 1,
+          "mesh": 44,
+          "node": "scissors_proxy_blade_core_right_04",
+          "primitives": 1,
+          "triangles": 12
+        },
+        {
+          "instances": 1,
+          "mesh": 3,
+          "node": "scissors_proxy_pin",
+          "primitives": 1,
+          "triangles": 48
+        },
+        {
+          "instances": 1,
+          "mesh": 4,
+          "node": "scissors_proxy_grip_barrel",
+          "primitives": 1,
+          "triangles": 48
+        },
+        {
+          "instances": 1,
+          "mesh": 5,
+          "node": "scissors_proxy_thumb_arm",
+          "primitives": 1,
+          "triangles": 32
+        },
+        {
+          "instances": 1,
+          "mesh": 6,
+          "node": "scissors_proxy_finger_arm",
+          "primitives": 1,
+          "triangles": 32
+        },
+        {
+          "instances": 1,
+          "mesh": 7,
+          "node": "scissors_proxy_thumb_ring_00",
+          "primitives": 1,
+          "triangles": 24
+        },
+        {
+          "instances": 1,
+          "mesh": 8,
+          "node": "scissors_proxy_thumb_ring_01",
+          "primitives": 1,
+          "triangles": 24
+        },
+        {
+          "instances": 1,
+          "mesh": 9,
+          "node": "scissors_proxy_thumb_ring_02",
+          "primitives": 1,
+          "triangles": 24
+        },
+        {
+          "instances": 1,
+          "mesh": 10,
+          "node": "scissors_proxy_thumb_ring_03",
+          "primitives": 1,
+          "triangles": 24
+        },
+        {
+          "instances": 1,
+          "mesh": 11,
+          "node": "scissors_proxy_thumb_ring_04",
+          "primitives": 1,
+          "triangles": 24
+        },
+        {
+          "instances": 1,
+          "mesh": 12,
+          "node": "scissors_proxy_thumb_ring_05",
+          "primitives": 1,
+          "triangles": 24
+        },
+        {
+          "instances": 1,
+          "mesh": 13,
+          "node": "scissors_proxy_thumb_ring_06",
+          "primitives": 1,
+          "triangles": 24
+        },
+        {
+          "instances": 1,
+          "mesh": 14,
+          "node": "scissors_proxy_thumb_ring_07",
+          "primitives": 1,
+          "triangles": 24
+        },
+        {
+          "instances": 1,
+          "mesh": 15,
+          "node": "scissors_proxy_thumb_ring_08",
+          "primitives": 1,
+          "triangles": 24
+        },
+        {
+          "instances": 1,
+          "mesh": 16,
+          "node": "scissors_proxy_thumb_ring_09",
+          "primitives": 1,
+          "triangles": 24
+        },
+        {
+          "instances": 1,
+          "mesh": 17,
+          "node": "scissors_proxy_thumb_ring_10",
+          "primitives": 1,
+          "triangles": 24
+        },
+        {
+          "instances": 1,
+          "mesh": 18,
+          "node": "scissors_proxy_thumb_ring_11",
+          "primitives": 1,
+          "triangles": 24
+        },
+        {
+          "instances": 1,
+          "mesh": 19,
+          "node": "scissors_proxy_finger_ring_00",
+          "primitives": 1,
+          "triangles": 24
+        },
+        {
+          "instances": 1,
+          "mesh": 20,
+          "node": "scissors_proxy_finger_ring_01",
+          "primitives": 1,
+          "triangles": 24
+        },
+        {
+          "instances": 1,
+          "mesh": 21,
+          "node": "scissors_proxy_finger_ring_02",
+          "primitives": 1,
+          "triangles": 24
+        },
+        {
+          "instances": 1,
+          "mesh": 22,
+          "node": "scissors_proxy_finger_ring_03",
+          "primitives": 1,
+          "triangles": 24
+        },
+        {
+          "instances": 1,
+          "mesh": 23,
+          "node": "scissors_proxy_finger_ring_04",
+          "primitives": 1,
+          "triangles": 24
+        },
+        {
+          "instances": 1,
+          "mesh": 24,
+          "node": "scissors_proxy_finger_ring_05",
+          "primitives": 1,
+          "triangles": 24
+        },
+        {
+          "instances": 1,
+          "mesh": 25,
+          "node": "scissors_proxy_finger_ring_06",
+          "primitives": 1,
+          "triangles": 24
+        },
+        {
+          "instances": 1,
+          "mesh": 26,
+          "node": "scissors_proxy_finger_ring_07",
+          "primitives": 1,
+          "triangles": 24
+        },
+        {
+          "instances": 1,
+          "mesh": 27,
+          "node": "scissors_proxy_finger_ring_08",
+          "primitives": 1,
+          "triangles": 24
+        },
+        {
+          "instances": 1,
+          "mesh": 28,
+          "node": "scissors_proxy_finger_ring_09",
+          "primitives": 1,
+          "triangles": 24
+        },
+        {
+          "instances": 1,
+          "mesh": 29,
+          "node": "scissors_proxy_finger_ring_10",
+          "primitives": 1,
+          "triangles": 24
+        },
+        {
+          "instances": 1,
+          "mesh": 30,
+          "node": "scissors_proxy_finger_ring_11",
+          "primitives": 1,
+          "triangles": 24
+        }
+      ],
+      "primitives": 45,
+      "role": "scissors_proxy",
+      "sha256": "fdd1f62d65ed0c1877b85cf6f424b32c8bb27eff9fb37b0a5cd99f7913ed35ee",
+      "source_evidence": "assets/instruments/scissors/companion/collision-qa/khronos_proxy_reference.json",
+      "triangles": 972,
+      "validator": "2.0.0-dev.3.10"
+    }
+  },
+  "reproduction": {
+    "blade_interface": "assets/instruments/scissors/blade-interface.json",
+    "cutting_regions": "assets/instruments/scissors/companion/scissors_contact_reference.json",
+    "entrypoint": "assets/instruments/lod-scissors-checkpoint/evidence/checkpoint/replay.py",
+    "guide": "assets/instruments/lod-scissors-checkpoint/evidence/checkpoint/PICKUP.md",
+    "owner_scissors_rebuild": "assets/instruments/scissors/REBUILD.md",
+    "scissors_companion_canonical": "assets/instruments/scissors/companion/"
+  },
+  "review_disposition": {
+    "artery_double_loop_witness": {
+      "case_target": "case_004/cystic_artery",
+      "family": "runtime_fit_float32_replay",
+      "fraction": 0.7899694715851694,
+      "loops": [
+        {
+          "closed_loop_points": 38,
+          "contains_station_center": true,
+          "max_feret_mm": 3.93441338116368,
+          "min_feret_mm": 2.4486044887554295,
+          "nearest_filled_loop_distance_to_center_mm": 0.0
+        },
+        {
+          "closed_loop_points": 40,
+          "contains_station_center": false,
+          "max_feret_mm": 4.651558648147747,
+          "min_feret_mm": 2.463766253367761,
+          "nearest_filled_loop_distance_to_center_mm": 4.715166092670669
+        }
+      ],
+      "two_loop_union_width_mm": 12.090175167868527
+    },
+    "authored_transverse_static_geometry": "PASS_4_OF_4",
+    "conservative_runtime_plane_geometry": "HARD_FAIL",
+    "evidence_disposition": "REVIEW_ONLY",
+    "evidence_is_authority_to_publish": false,
+    "merge_eligible": false,
+    "per_target": {
+      "case_001/cystic_artery": {
+        "authored_transverse": {
+          "all_reserves_positive": true,
+          "band_total_mm": 5.57185631757501,
+          "finite_radial_mm": 1.9984807638352986,
+          "station_total_mm": 7.270875087169328,
+          "status": "PASS"
+        },
+        "including_runtime_fitted_normals": {
+          "all_reserves_positive": true,
+          "band_total_mm": 5.56285631757501,
+          "finite_radial_mm": 1.9434807638352987,
+          "station_total_mm": 7.261875087169328,
+          "status": "PASS"
+        }
+      },
+      "case_001/cystic_duct": {
+        "authored_transverse": {
+          "all_reserves_positive": true,
+          "band_total_mm": 4.06885631757501,
+          "finite_radial_mm": 1.2444807638352988,
+          "station_total_mm": 5.767875087169328,
+          "status": "PASS"
+        },
+        "including_runtime_fitted_normals": {
+          "all_reserves_positive": true,
+          "band_total_mm": 4.0218563175750095,
+          "finite_radial_mm": 1.1004807638352987,
+          "station_total_mm": 5.720875087169327,
+          "status": "PASS"
+        }
+      },
+      "case_004/cystic_artery": {
+        "authored_transverse": {
+          "all_reserves_positive": true,
+          "band_total_mm": 5.5698563175750095,
+          "finite_radial_mm": 1.9964807638352986,
+          "station_total_mm": 7.268875087169327,
+          "status": "PASS"
+        },
+        "including_runtime_fitted_normals": {
+          "all_reserves_positive": false,
+          "band_total_mm": -4.01814368242499,
+          "finite_radial_mm": -6.992519236164702,
+          "station_total_mm": -2.319124912830672,
+          "status": "FAIL"
+        }
+      },
+      "case_004/cystic_duct": {
+        "authored_transverse": {
+          "all_reserves_positive": true,
+          "band_total_mm": 4.06085631757501,
+          "finite_radial_mm": 1.2334807638352987,
+          "station_total_mm": 5.759875087169328,
+          "status": "PASS"
+        },
+        "including_runtime_fitted_normals": {
+          "all_reserves_positive": false,
+          "band_total_mm": 2.2698563175750097,
+          "finite_radial_mm": -0.7595192361647012,
+          "station_total_mm": 3.9688750871693275,
+          "status": "FAIL"
+        }
+      }
+    },
+    "permitted_pr_kind_after_separate_go": "DRAFT_ONLY",
+    "runtime_acceptance": "NOT_ACCEPTED",
+    "runtime_failing_targets": [
+      "case_004/cystic_artery",
+      "case_004/cystic_duct"
+    ],
+    "scope_note": "No universal fit claim. For the case_004 artery, the fitted plane intersects the same curved tube twice. The combined span of both loops is not a local arterial diameter. A positive +Y slot alone does not establish finite centered clearance.",
+    "tested_in_unity": false
+  },
+  "schema_version": 2,
+  "scissors_companion_members_sha256": "bb8e6f723dcff69c54bc5778279ba727fc04b95e53e26c38f3b3c04a6251d4b0",
+  "selection": "Pinned medical education geometry; no automatic Unity integration.",
+  "single_communication_entry": "- [07:52] [A-Chang] @A-devin @B-William: review-only tool LODs and scissors. Pinned case_004 fails fitted-plane clearance; do not merge. Untested in Unity",
+  "triangles_pinned_four_visual_instances": 9984,
+  "units": "metres; glTF RH +Z distal, +Y up, +X transverse"
+}

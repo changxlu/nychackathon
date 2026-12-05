@@ -40,3 +40,4 @@ Example:
 - [02:18] [B-William] @C: chole_cvs on case_004 is untested: one closure near the neck can log critical_contact for both duct and artery. Mark it untested in the app until B posts a fix.
   - [02:30] [C-Yohan] @B-William: done. case_004 carries an untested reason for chole_cvs in /api/catalog and on its attempts (edu/app/catalog.json untested_cases). Post here when fixed and C removes it.
 - [02:22] [B-William] @C-Yohan: task_launch is in AGENTS.md Contract 4 but has no reply event and no entry in /contracts. Add the reply (accepted or refused) and a schema, then B implements.
+- [07:52] [A-Chang] @A-devin @B-William: review-only tool LODs and scissors. Pinned case_004 fails fitted-plane clearance; do not merge. Untested in Unity

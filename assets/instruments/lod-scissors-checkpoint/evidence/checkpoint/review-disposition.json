@@ -1,0 +1,103 @@
+{
+  "artery_double_loop_witness": {
+    "case_target": "case_004/cystic_artery",
+    "family": "runtime_fit_float32_replay",
+    "fraction": 0.7899694715851694,
+    "loops": [
+      {
+        "closed_loop_points": 38,
+        "contains_station_center": true,
+        "max_feret_mm": 3.93441338116368,
+        "min_feret_mm": 2.4486044887554295,
+        "nearest_filled_loop_distance_to_center_mm": 0.0
+      },
+      {
+        "closed_loop_points": 40,
+        "contains_station_center": false,
+        "max_feret_mm": 4.651558648147747,
+        "min_feret_mm": 2.463766253367761,
+        "nearest_filled_loop_distance_to_center_mm": 4.715166092670669
+      }
+    ],
+    "two_loop_union_width_mm": 12.090175167868527
+  },
+  "authored_transverse_static_geometry": "PASS_4_OF_4",
+  "conservative_runtime_plane_geometry": "HARD_FAIL",
+  "evidence_disposition": "REVIEW_ONLY",
+  "evidence_is_authority_to_publish": false,
+  "merge_eligible": false,
+  "per_target": {
+    "case_001/cystic_artery": {
+      "authored_transverse": {
+        "all_reserves_positive": true,
+        "band_total_mm": 5.57185631757501,
+        "finite_radial_mm": 1.9984807638352986,
+        "station_total_mm": 7.270875087169328,
+        "status": "PASS"
+      },
+      "including_runtime_fitted_normals": {
+        "all_reserves_positive": true,
+        "band_total_mm": 5.56285631757501,
+        "finite_radial_mm": 1.9434807638352987,
+        "station_total_mm": 7.261875087169328,
+        "status": "PASS"
+      }
+    },
+    "case_001/cystic_duct": {
+      "authored_transverse": {
+        "all_reserves_positive": true,
+        "band_total_mm": 4.06885631757501,
+        "finite_radial_mm": 1.2444807638352988,
+        "station_total_mm": 5.767875087169328,
+        "status": "PASS"
+      },
+      "including_runtime_fitted_normals": {
+        "all_reserves_positive": true,
+        "band_total_mm": 4.0218563175750095,
+        "finite_radial_mm": 1.1004807638352987,
+        "station_total_mm": 5.720875087169327,
+        "status": "PASS"
+      }
+    },
+    "case_004/cystic_artery": {
+      "authored_transverse": {
+        "all_reserves_positive": true,
+        "band_total_mm": 5.5698563175750095,
+        "finite_radial_mm": 1.9964807638352986,
+        "station_total_mm": 7.268875087169327,
+        "status": "PASS"
+      },
+      "including_runtime_fitted_normals": {
+        "all_reserves_positive": false,
+        "band_total_mm": -4.01814368242499,
+        "finite_radial_mm": -6.992519236164702,
+        "station_total_mm": -2.319124912830672,
+        "status": "FAIL"
+      }
+    },
+    "case_004/cystic_duct": {
+      "authored_transverse": {
+        "all_reserves_positive": true,
+        "band_total_mm": 4.06085631757501,
+        "finite_radial_mm": 1.2334807638352987,
+        "station_total_mm": 5.759875087169328,
+        "status": "PASS"
+      },
+      "including_runtime_fitted_normals": {
+        "all_reserves_positive": false,
+        "band_total_mm": 2.2698563175750097,
+        "finite_radial_mm": -0.7595192361647012,
+        "station_total_mm": 3.9688750871693275,
+        "status": "FAIL"
+      }
+    }
+  },
+  "permitted_pr_kind_after_separate_go": "DRAFT_ONLY",
+  "runtime_acceptance": "NOT_ACCEPTED",
+  "runtime_failing_targets": [
+    "case_004/cystic_artery",
+    "case_004/cystic_duct"
+  ],
+  "scope_note": "No universal fit claim. For the case_004 artery, the fitted plane intersects the same curved tube twice. The combined span of both loops is not a local arterial diameter. A positive +Y slot alone does not establish finite centered clearance.",
+  "tested_in_unity": false
+}

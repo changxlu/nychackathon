@@ -1,0 +1,37 @@
+{
+  "info": {
+    "animationCount": 0,
+    "drawCallCount": 6,
+    "generator": "Canonical render LOD; meshoptimizer 1.0.1; original named rig",
+    "hasDefaultScene": true,
+    "hasMorphTargets": true,
+    "hasSkins": false,
+    "hasTextures": false,
+    "materialCount": 6,
+    "maxAttributes": 2,
+    "maxInfluences": 0,
+    "maxUVs": 0,
+    "resources": [
+      {
+        "byteLength": 74796,
+        "mimeType": "application/gltf-buffer",
+        "pointer": "/buffers/0",
+        "storage": "glb"
+      }
+    ],
+    "totalTriangleCount": 2498,
+    "totalVertexCount": 2326,
+    "version": "2.0"
+  },
+  "issues": {
+    "messages": [],
+    "numErrors": 0,
+    "numHints": 0,
+    "numInfos": 0,
+    "numWarnings": 0,
+    "truncated": false
+  },
+  "mimeType": "model/gltf-binary",
+  "uri": "clip_applier_lod.glb",
+  "validatorVersion": "2.0.0-dev.3.10"
+}

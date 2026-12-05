@@ -1,0 +1,967 @@
+{
+  "scope": "Offline nearest-to-finite-triangles classifier sanity probes on BOTH final tiers and three poses; construction is not a shipped contact driver. On neither patch means noncutting, not necessarily named back. No Unity behavior.",
+  "zero_distance_tolerance_mm": 1e-05,
+  "examples_checked": 96,
+  "cases": [
+    {
+      "tier": "scissors.glb",
+      "side": "left",
+      "jaw": 0,
+      "probe": "land_prox",
+      "on_active": true,
+      "on_named_back": false,
+      "distance_to_active_mm": 2.29472537855647e-09,
+      "distance_to_back_mm": 1.7563382825728744
+    },
+    {
+      "tier": "scissors.glb",
+      "side": "left",
+      "jaw": 0,
+      "probe": "land_middle",
+      "on_active": true,
+      "on_named_back": false,
+      "distance_to_active_mm": 9.357752094303944e-09,
+      "distance_to_back_mm": 1.2683986810177397
+    },
+    {
+      "tier": "scissors.glb",
+      "side": "left",
+      "jaw": 0,
+      "probe": "land_distal",
+      "on_active": true,
+      "on_named_back": false,
+      "distance_to_active_mm": 8.306517285469023e-08,
+      "distance_to_back_mm": 0.6610484873779799
+    },
+    {
+      "tier": "scissors.glb",
+      "side": "left",
+      "jaw": 0,
+      "probe": "passive_back",
+      "on_active": false,
+      "on_named_back": true,
+      "distance_to_active_mm": 1.2922247236787436,
+      "distance_to_back_mm": 4.47545209131181e-16
+    },
+    {
+      "tier": "scissors.glb",
+      "side": "left",
+      "jaw": 0,
+      "probe": "proximal_to_strip",
+      "on_active": false,
+      "on_named_back": false,
+      "distance_to_active_mm": 0.8004736208171188,
+      "distance_to_back_mm": 1.9613879384679107
+    },
+    {
+      "tier": "scissors.glb",
+      "side": "left",
+      "jaw": 0,
+      "probe": "rounded_tip_outside_strip",
+      "on_active": false,
+      "on_named_back": false,
+      "distance_to_active_mm": 0.3064955902351394,
+      "distance_to_back_mm": 0.7935665541647928
+    },
+    {
+      "tier": "scissors.glb",
+      "side": "left",
+      "jaw": 0,
+      "probe": "lateral_bevel_beyond_land",
+      "on_active": false,
+      "on_named_back": false,
+      "distance_to_active_mm": 0.45049250779050465,
+      "distance_to_back_mm": 1.045130670973539
+    },
+    {
+      "tier": "scissors.glb",
+      "side": "left",
+      "jaw": 0,
+      "probe": "bypass_sidewall",
+      "on_active": false,
+      "on_named_back": false,
+      "distance_to_active_mm": 0.6404968305726059,
+      "distance_to_back_mm": 0.6341993405088778
+    },
+    {
+      "tier": "scissors.glb",
+      "side": "left",
+      "jaw": 0.5,
+      "probe": "land_prox",
+      "on_active": true,
+      "on_named_back": false,
+      "distance_to_active_mm": 2.2947232975083545e-09,
+      "distance_to_back_mm": 1.7563382825728768
+    },
+    {
+      "tier": "scissors.glb",
+      "side": "left",
+      "jaw": 0.5,
+      "probe": "land_middle",
+      "on_active": true,
+      "on_named_back": false,
+      "distance_to_active_mm": 9.357749949675701e-09,
+      "distance_to_back_mm": 1.2683986810177477
+    },
+    {
+      "tier": "scissors.glb",
+      "side": "left",
+      "jaw": 0.5,
+      "probe": "land_distal",
+      "on_active": true,
+      "on_named_back": false,
+      "distance_to_active_mm": 8.306517142315099e-08,
+      "distance_to_back_mm": 0.6610484873779802
+    },
+    {
+      "tier": "scissors.glb",
+      "side": "left",
+      "jaw": 0.5,
+      "probe": "passive_back",
+      "on_active": false,
+      "on_named_back": true,
+      "distance_to_active_mm": 1.2922247236787425,
+      "distance_to_back_mm": 1.7772239894833365e-15
+    },
+    {
+      "tier": "scissors.glb",
+      "side": "left",
+      "jaw": 0.5,
+      "probe": "proximal_to_strip",
+      "on_active": false,
+      "on_named_back": false,
+      "distance_to_active_mm": 0.8004736208171412,
+      "distance_to_back_mm": 1.9613879384679114
+    },
+    {
+      "tier": "scissors.glb",
+      "side": "left",
+      "jaw": 0.5,
+      "probe": "rounded_tip_outside_strip",
+      "on_active": false,
+      "on_named_back": false,
+      "distance_to_active_mm": 0.30649559023516376,
+      "distance_to_back_mm": 0.7935665541647868
+    },
+    {
+      "tier": "scissors.glb",
+      "side": "left",
+      "jaw": 0.5,
+      "probe": "lateral_bevel_beyond_land",
+      "on_active": false,
+      "on_named_back": false,
+      "distance_to_active_mm": 0.4504925077905072,
+      "distance_to_back_mm": 1.0451306709735413
+    },
+    {
+      "tier": "scissors.glb",
+      "side": "left",
+      "jaw": 0.5,
+      "probe": "bypass_sidewall",
+      "on_active": false,
+      "on_named_back": false,
+      "distance_to_active_mm": 0.6404968305726105,
+      "distance_to_back_mm": 0.6341993405088726
+    },
+    {
+      "tier": "scissors.glb",
+      "side": "left",
+      "jaw": 1,
+      "probe": "land_prox",
+      "on_active": true,
+      "on_named_back": false,
+      "distance_to_active_mm": 2.294725733908922e-09,
+      "distance_to_back_mm": 1.756338282572863
+    },
+    {
+      "tier": "scissors.glb",
+      "side": "left",
+      "jaw": 1,
+      "probe": "land_middle",
+      "on_active": true,
+      "on_named_back": false,
+      "distance_to_active_mm": 9.357748334862348e-09,
+      "distance_to_back_mm": 1.2683986810177488
+    },
+    {
+      "tier": "scissors.glb",
+      "side": "left",
+      "jaw": 1,
+      "probe": "land_distal",
+      "on_active": true,
+      "on_named_back": false,
+      "distance_to_active_mm": 8.306516357226384e-08,
+      "distance_to_back_mm": 0.6610484873779809
+    },
+    {
+      "tier": "scissors.glb",
+      "side": "left",
+      "jaw": 1,
+      "probe": "passive_back",
+      "on_active": false,
+      "on_named_back": true,
+      "distance_to_active_mm": 1.2922247236787447,
+      "distance_to_back_mm": 1.0190492755571723e-15
+    },
+    {
+      "tier": "scissors.glb",
+      "side": "left",
+      "jaw": 1,
+      "probe": "proximal_to_strip",
+      "on_active": false,
+      "on_named_back": false,
+      "distance_to_active_mm": 0.8004736208171231,
+      "distance_to_back_mm": 1.9613879384679065
+    },
+    {
+      "tier": "scissors.glb",
+      "side": "left",
+      "jaw": 1,
+      "probe": "rounded_tip_outside_strip",
+      "on_active": false,
+      "on_named_back": false,
+      "distance_to_active_mm": 0.30649559023513806,
+      "distance_to_back_mm": 0.793566554164779
+    },
+    {
+      "tier": "scissors.glb",
+      "side": "left",
+      "jaw": 1,
+      "probe": "lateral_bevel_beyond_land",
+      "on_active": false,
+      "on_named_back": false,
+      "distance_to_active_mm": 0.45049250779050665,
+      "distance_to_back_mm": 1.045130670973544
+    },
+    {
+      "tier": "scissors.glb",
+      "side": "left",
+      "jaw": 1,
+      "probe": "bypass_sidewall",
+      "on_active": false,
+      "on_named_back": false,
+      "distance_to_active_mm": 0.6404968305726113,
+      "distance_to_back_mm": 0.6341993405088744
+    },
+    {
+      "tier": "scissors.glb",
+      "side": "right",
+      "jaw": 0,
+      "probe": "land_prox",
+      "on_active": true,
+      "on_named_back": false,
+      "distance_to_active_mm": 9.79696965589921e-10,
+      "distance_to_back_mm": 1.854214930054758
+    },
+    {
+      "tier": "scissors.glb",
+      "side": "right",
+      "jaw": 0,
+      "probe": "land_middle",
+      "on_active": true,
+      "on_named_back": false,
+      "distance_to_active_mm": 5.721958498152797e-17,
+      "distance_to_back_mm": 1.4727599800878914
+    },
+    {
+      "tier": "scissors.glb",
+      "side": "right",
+      "jaw": 0,
+      "probe": "land_distal",
+      "on_active": true,
+      "on_named_back": false,
+      "distance_to_active_mm": 9.15592416882852e-08,
+      "distance_to_back_mm": 0.5481606204775689
+    },
+    {
+      "tier": "scissors.glb",
+      "side": "right",
+      "jaw": 0,
+      "probe": "passive_back",
+      "on_active": false,
+      "on_named_back": true,
+      "distance_to_active_mm": 1.4684821627655626,
+      "distance_to_back_mm": 1.0649490397204665e-09
+    },
+    {
+      "tier": "scissors.glb",
+      "side": "right",
+      "jaw": 0,
+      "probe": "proximal_to_strip",
+      "on_active": false,
+      "on_named_back": false,
+      "distance_to_active_mm": 0.8014164614426555,
+      "distance_to_back_mm": 2.0663727855315677
+    },
+    {
+      "tier": "scissors.glb",
+      "side": "right",
+      "jaw": 0,
+      "probe": "rounded_tip_outside_strip",
+      "on_active": false,
+      "on_named_back": false,
+      "distance_to_active_mm": 0.31014263042960616,
+      "distance_to_back_mm": 0.524032179926838
+    },
+    {
+      "tier": "scissors.glb",
+      "side": "right",
+      "jaw": 0,
+      "probe": "lateral_bevel_beyond_land",
+      "on_active": false,
+      "on_named_back": false,
+      "distance_to_active_mm": 0.48120970223947324,
+      "distance_to_back_mm": 1.1881337056344883
+    },
+    {
+      "tier": "scissors.glb",
+      "side": "right",
+      "jaw": 0,
+      "probe": "bypass_sidewall",
+      "on_active": false,
+      "on_named_back": false,
+      "distance_to_active_mm": 0.7293044394822065,
+      "distance_to_back_mm": 0.7363799905764191
+    },
+    {
+      "tier": "scissors.glb",
+      "side": "right",
+      "jaw": 0.5,
+      "probe": "land_prox",
+      "on_active": true,
+      "on_named_back": false,
+      "distance_to_active_mm": 9.796921129018758e-10,
+      "distance_to_back_mm": 1.8542149300547663
+    },
+    {
+      "tier": "scissors.glb",
+      "side": "right",
+      "jaw": 0.5,
+      "probe": "land_middle",
+      "on_active": true,
+      "on_named_back": false,
+      "distance_to_active_mm": 2.6645713989277045e-15,
+      "distance_to_back_mm": 1.4727599800878899
+    },
+    {
+      "tier": "scissors.glb",
+      "side": "right",
+      "jaw": 0.5,
+      "probe": "land_distal",
+      "on_active": true,
+      "on_named_back": false,
+      "distance_to_active_mm": 9.155922633776474e-08,
+      "distance_to_back_mm": 0.5481606204775604
+    },
+    {
+      "tier": "scissors.glb",
+      "side": "right",
+      "jaw": 0.5,
+      "probe": "passive_back",
+      "on_active": false,
+      "on_named_back": true,
+      "distance_to_active_mm": 1.4684821627655544,
+      "distance_to_back_mm": 1.06495243154955e-09
+    },
+    {
+      "tier": "scissors.glb",
+      "side": "right",
+      "jaw": 0.5,
+      "probe": "proximal_to_strip",
+      "on_active": false,
+      "on_named_back": false,
+      "distance_to_active_mm": 0.8014164614426764,
+      "distance_to_back_mm": 2.066372785531563
+    },
+    {
+      "tier": "scissors.glb",
+      "side": "right",
+      "jaw": 0.5,
+      "probe": "rounded_tip_outside_strip",
+      "on_active": false,
+      "on_named_back": false,
+      "distance_to_active_mm": 0.3101426304295898,
+      "distance_to_back_mm": 0.5240321799268345
+    },
+    {
+      "tier": "scissors.glb",
+      "side": "right",
+      "jaw": 0.5,
+      "probe": "lateral_bevel_beyond_land",
+      "on_active": false,
+      "on_named_back": false,
+      "distance_to_active_mm": 0.48120970223947596,
+      "distance_to_back_mm": 1.188133705634488
+    },
+    {
+      "tier": "scissors.glb",
+      "side": "right",
+      "jaw": 0.5,
+      "probe": "bypass_sidewall",
+      "on_active": false,
+      "on_named_back": false,
+      "distance_to_active_mm": 0.7293044394821953,
+      "distance_to_back_mm": 0.7363799905764266
+    },
+    {
+      "tier": "scissors.glb",
+      "side": "right",
+      "jaw": 1,
+      "probe": "land_prox",
+      "on_active": true,
+      "on_named_back": false,
+      "distance_to_active_mm": 9.797017698965076e-10,
+      "distance_to_back_mm": 1.854214930054771
+    },
+    {
+      "tier": "scissors.glb",
+      "side": "right",
+      "jaw": 1,
+      "probe": "land_middle",
+      "on_active": true,
+      "on_named_back": false,
+      "distance_to_active_mm": 1.7764110486817194e-15,
+      "distance_to_back_mm": 1.4727599800878879
+    },
+    {
+      "tier": "scissors.glb",
+      "side": "right",
+      "jaw": 1,
+      "probe": "land_distal",
+      "on_active": true,
+      "on_named_back": false,
+      "distance_to_active_mm": 9.15592483081141e-08,
+      "distance_to_back_mm": 0.5481606204775704
+    },
+    {
+      "tier": "scissors.glb",
+      "side": "right",
+      "jaw": 1,
+      "probe": "passive_back",
+      "on_active": false,
+      "on_named_back": true,
+      "distance_to_active_mm": 1.4684821627655518,
+      "distance_to_back_mm": 1.0649613533838286e-09
+    },
+    {
+      "tier": "scissors.glb",
+      "side": "right",
+      "jaw": 1,
+      "probe": "proximal_to_strip",
+      "on_active": false,
+      "on_named_back": false,
+      "distance_to_active_mm": 0.8014164614426738,
+      "distance_to_back_mm": 2.0663727855315632
+    },
+    {
+      "tier": "scissors.glb",
+      "side": "right",
+      "jaw": 1,
+      "probe": "rounded_tip_outside_strip",
+      "on_active": false,
+      "on_named_back": false,
+      "distance_to_active_mm": 0.31014263042962315,
+      "distance_to_back_mm": 0.5240321799268419
+    },
+    {
+      "tier": "scissors.glb",
+      "side": "right",
+      "jaw": 1,
+      "probe": "lateral_bevel_beyond_land",
+      "on_active": false,
+      "on_named_back": false,
+      "distance_to_active_mm": 0.4812097022394687,
+      "distance_to_back_mm": 1.1881337056344992
+    },
+    {
+      "tier": "scissors.glb",
+      "side": "right",
+      "jaw": 1,
+      "probe": "bypass_sidewall",
+      "on_active": false,
+      "on_named_back": false,
+      "distance_to_active_mm": 0.7293044394822166,
+      "distance_to_back_mm": 0.7363799905764176
+    },
+    {
+      "tier": "scissors_lod.glb",
+      "side": "left",
+      "jaw": 0,
+      "probe": "land_prox",
+      "on_active": true,
+      "on_named_back": false,
+      "distance_to_active_mm": 2.29472537855647e-09,
+      "distance_to_back_mm": 1.7563382825728744
+    },
+    {
+      "tier": "scissors_lod.glb",
+      "side": "left",
+      "jaw": 0,
+      "probe": "land_middle",
+      "on_active": true,
+      "on_named_back": false,
+      "distance_to_active_mm": 9.357752094303944e-09,
+      "distance_to_back_mm": 1.2683986810177397
+    },
+    {
+      "tier": "scissors_lod.glb",
+      "side": "left",
+      "jaw": 0,
+      "probe": "land_distal",
+      "on_active": true,
+      "on_named_back": false,
+      "distance_to_active_mm": 8.306517285469023e-08,
+      "distance_to_back_mm": 0.6610484873779799
+    },
+    {
+      "tier": "scissors_lod.glb",
+      "side": "left",
+      "jaw": 0,
+      "probe": "passive_back",
+      "on_active": false,
+      "on_named_back": true,
+      "distance_to_active_mm": 1.2922247236787436,
+      "distance_to_back_mm": 4.47545209131181e-16
+    },
+    {
+      "tier": "scissors_lod.glb",
+      "side": "left",
+      "jaw": 0,
+      "probe": "proximal_to_strip",
+      "on_active": false,
+      "on_named_back": false,
+      "distance_to_active_mm": 0.8004736208171188,
+      "distance_to_back_mm": 1.9613879384679107
+    },
+    {
+      "tier": "scissors_lod.glb",
+      "side": "left",
+      "jaw": 0,
+      "probe": "rounded_tip_outside_strip",
+      "on_active": false,
+      "on_named_back": false,
+      "distance_to_active_mm": 0.3064955902351394,
+      "distance_to_back_mm": 0.7935665541647928
+    },
+    {
+      "tier": "scissors_lod.glb",
+      "side": "left",
+      "jaw": 0,
+      "probe": "lateral_bevel_beyond_land",
+      "on_active": false,
+      "on_named_back": false,
+      "distance_to_active_mm": 0.45049250779050465,
+      "distance_to_back_mm": 1.045130670973539
+    },
+    {
+      "tier": "scissors_lod.glb",
+      "side": "left",
+      "jaw": 0,
+      "probe": "bypass_sidewall",
+      "on_active": false,
+      "on_named_back": false,
+      "distance_to_active_mm": 0.6404968305726059,
+      "distance_to_back_mm": 0.6341993405088778
+    },
+    {
+      "tier": "scissors_lod.glb",
+      "side": "left",
+      "jaw": 0.5,
+      "probe": "land_prox",
+      "on_active": true,
+      "on_named_back": false,
+      "distance_to_active_mm": 2.2947232975083545e-09,
+      "distance_to_back_mm": 1.7563382825728768
+    },
+    {
+      "tier": "scissors_lod.glb",
+      "side": "left",
+      "jaw": 0.5,
+      "probe": "land_middle",
+      "on_active": true,
+      "on_named_back": false,
+      "distance_to_active_mm": 9.357749949675701e-09,
+      "distance_to_back_mm": 1.2683986810177477
+    },
+    {
+      "tier": "scissors_lod.glb",
+      "side": "left",
+      "jaw": 0.5,
+      "probe": "land_distal",
+      "on_active": true,
+      "on_named_back": false,
+      "distance_to_active_mm": 8.306517142315099e-08,
+      "distance_to_back_mm": 0.6610484873779802
+    },
+    {
+      "tier": "scissors_lod.glb",
+      "side": "left",
+      "jaw": 0.5,
+      "probe": "passive_back",
+      "on_active": false,
+      "on_named_back": true,
+      "distance_to_active_mm": 1.2922247236787425,
+      "distance_to_back_mm": 1.7772239894833365e-15
+    },
+    {
+      "tier": "scissors_lod.glb",
+      "side": "left",
+      "jaw": 0.5,
+      "probe": "proximal_to_strip",
+      "on_active": false,
+      "on_named_back": false,
+      "distance_to_active_mm": 0.8004736208171412,
+      "distance_to_back_mm": 1.9613879384679114
+    },
+    {
+      "tier": "scissors_lod.glb",
+      "side": "left",
+      "jaw": 0.5,
+      "probe": "rounded_tip_outside_strip",
+      "on_active": false,
+      "on_named_back": false,
+      "distance_to_active_mm": 0.30649559023516376,
+      "distance_to_back_mm": 0.7935665541647868
+    },
+    {
+      "tier": "scissors_lod.glb",
+      "side": "left",
+      "jaw": 0.5,
+      "probe": "lateral_bevel_beyond_land",
+      "on_active": false,
+      "on_named_back": false,
+      "distance_to_active_mm": 0.4504925077905072,
+      "distance_to_back_mm": 1.0451306709735413
+    },
+    {
+      "tier": "scissors_lod.glb",
+      "side": "left",
+      "jaw": 0.5,
+      "probe": "bypass_sidewall",
+      "on_active": false,
+      "on_named_back": false,
+      "distance_to_active_mm": 0.6404968305726105,
+      "distance_to_back_mm": 0.6341993405088726
+    },
+    {
+      "tier": "scissors_lod.glb",
+      "side": "left",
+      "jaw": 1,
+      "probe": "land_prox",
+      "on_active": true,
+      "on_named_back": false,
+      "distance_to_active_mm": 2.294725733908922e-09,
+      "distance_to_back_mm": 1.756338282572863
+    },
+    {
+      "tier": "scissors_lod.glb",
+      "side": "left",
+      "jaw": 1,
+      "probe": "land_middle",
+      "on_active": true,
+      "on_named_back": false,
+      "distance_to_active_mm": 9.357748334862348e-09,
+      "distance_to_back_mm": 1.2683986810177488
+    },
+    {
+      "tier": "scissors_lod.glb",
+      "side": "left",
+      "jaw": 1,
+      "probe": "land_distal",
+      "on_active": true,
+      "on_named_back": false,
+      "distance_to_active_mm": 8.306516357226384e-08,
+      "distance_to_back_mm": 0.6610484873779809
+    },
+    {
+      "tier": "scissors_lod.glb",
+      "side": "left",
+      "jaw": 1,
+      "probe": "passive_back",
+      "on_active": false,
+      "on_named_back": true,
+      "distance_to_active_mm": 1.2922247236787447,
+      "distance_to_back_mm": 1.0190492755571723e-15
+    },
+    {
+      "tier": "scissors_lod.glb",
+      "side": "left",
+      "jaw": 1,
+      "probe": "proximal_to_strip",
+      "on_active": false,
+      "on_named_back": false,
+      "distance_to_active_mm": 0.8004736208171231,
+      "distance_to_back_mm": 1.9613879384679065
+    },
+    {
+      "tier": "scissors_lod.glb",
+      "side": "left",
+      "jaw": 1,
+      "probe": "rounded_tip_outside_strip",
+      "on_active": false,
+      "on_named_back": false,
+      "distance_to_active_mm": 0.30649559023513806,
+      "distance_to_back_mm": 0.793566554164779
+    },
+    {
+      "tier": "scissors_lod.glb",
+      "side": "left",
+      "jaw": 1,
+      "probe": "lateral_bevel_beyond_land",
+      "on_active": false,
+      "on_named_back": false,
+      "distance_to_active_mm": 0.45049250779050665,
+      "distance_to_back_mm": 1.045130670973544
+    },
+    {
+      "tier": "scissors_lod.glb",
+      "side": "left",
+      "jaw": 1,
+      "probe": "bypass_sidewall",
+      "on_active": false,
+      "on_named_back": false,
+      "distance_to_active_mm": 0.6404968305726113,
+      "distance_to_back_mm": 0.6341993405088744
+    },
+    {
+      "tier": "scissors_lod.glb",
+      "side": "right",
+      "jaw": 0,
+      "probe": "land_prox",
+      "on_active": true,
+      "on_named_back": false,
+      "distance_to_active_mm": 9.79696965589921e-10,
+      "distance_to_back_mm": 1.854214930054758
+    },
+    {
+      "tier": "scissors_lod.glb",
+      "side": "right",
+      "jaw": 0,
+      "probe": "land_middle",
+      "on_active": true,
+      "on_named_back": false,
+      "distance_to_active_mm": 5.721958498152797e-17,
+      "distance_to_back_mm": 1.4727599800878914
+    },
+    {
+      "tier": "scissors_lod.glb",
+      "side": "right",
+      "jaw": 0,
+      "probe": "land_distal",
+      "on_active": true,
+      "on_named_back": false,
+      "distance_to_active_mm": 9.15592416882852e-08,
+      "distance_to_back_mm": 0.5481606204775689
+    },
+    {
+      "tier": "scissors_lod.glb",
+      "side": "right",
+      "jaw": 0,
+      "probe": "passive_back",
+      "on_active": false,
+      "on_named_back": true,
+      "distance_to_active_mm": 1.4684821627655626,
+      "distance_to_back_mm": 1.0649490397204665e-09
+    },
+    {
+      "tier": "scissors_lod.glb",
+      "side": "right",
+      "jaw": 0,
+      "probe": "proximal_to_strip",
+      "on_active": false,
+      "on_named_back": false,
+      "distance_to_active_mm": 0.8014164614426555,
+      "distance_to_back_mm": 2.0663727855315677
+    },
+    {
+      "tier": "scissors_lod.glb",
+      "side": "right",
+      "jaw": 0,
+      "probe": "rounded_tip_outside_strip",
+      "on_active": false,
+      "on_named_back": false,
+      "distance_to_active_mm": 0.31014263042960616,
+      "distance_to_back_mm": 0.524032179926838
+    },
+    {
+      "tier": "scissors_lod.glb",
+      "side": "right",
+      "jaw": 0,
+      "probe": "lateral_bevel_beyond_land",
+      "on_active": false,
+      "on_named_back": false,
+      "distance_to_active_mm": 0.48120970223947324,
+      "distance_to_back_mm": 1.1881337056344883
+    },
+    {
+      "tier": "scissors_lod.glb",
+      "side": "right",
+      "jaw": 0,
+      "probe": "bypass_sidewall",
+      "on_active": false,
+      "on_named_back": false,
+      "distance_to_active_mm": 0.7293044394822065,
+      "distance_to_back_mm": 0.7363799905764191
+    },
+    {
+      "tier": "scissors_lod.glb",
+      "side": "right",
+      "jaw": 0.5,
+      "probe": "land_prox",
+      "on_active": true,
+      "on_named_back": false,
+      "distance_to_active_mm": 9.796921129018758e-10,
+      "distance_to_back_mm": 1.8542149300547663
+    },
+    {
+      "tier": "scissors_lod.glb",
+      "side": "right",
+      "jaw": 0.5,
+      "probe": "land_middle",
+      "on_active": true,
+      "on_named_back": false,
+      "distance_to_active_mm": 2.6645713989277045e-15,
+      "distance_to_back_mm": 1.4727599800878899
+    },
+    {
+      "tier": "scissors_lod.glb",
+      "side": "right",
+      "jaw": 0.5,
+      "probe": "land_distal",
+      "on_active": true,
+      "on_named_back": false,
+      "distance_to_active_mm": 9.155922633776474e-08,
+      "distance_to_back_mm": 0.5481606204775604
+    },
+    {
+      "tier": "scissors_lod.glb",
+      "side": "right",
+      "jaw": 0.5,
+      "probe": "passive_back",
+      "on_active": false,
+      "on_named_back": true,
+      "distance_to_active_mm": 1.4684821627655544,
+      "distance_to_back_mm": 1.06495243154955e-09
+    },
+    {
+      "tier": "scissors_lod.glb",
+      "side": "right",
+      "jaw": 0.5,
+      "probe": "proximal_to_strip",
+      "on_active": false,
+      "on_named_back": false,
+      "distance_to_active_mm": 0.8014164614426764,
+      "distance_to_back_mm": 2.066372785531563
+    },
+    {
+      "tier": "scissors_lod.glb",
+      "side": "right",
+      "jaw": 0.5,
+      "probe": "rounded_tip_outside_strip",
+      "on_active": false,
+      "on_named_back": false,
+      "distance_to_active_mm": 0.3101426304295898,
+      "distance_to_back_mm": 0.5240321799268345
+    },
+    {
+      "tier": "scissors_lod.glb",
+      "side": "right",
+      "jaw": 0.5,
+      "probe": "lateral_bevel_beyond_land",
+      "on_active": false,
+      "on_named_back": false,
+      "distance_to_active_mm": 0.48120970223947596,
+      "distance_to_back_mm": 1.188133705634488
+    },
+    {
+      "tier": "scissors_lod.glb",
+      "side": "right",
+      "jaw": 0.5,
+      "probe": "bypass_sidewall",
+      "on_active": false,
+      "on_named_back": false,
+      "distance_to_active_mm": 0.7293044394821953,
+      "distance_to_back_mm": 0.7363799905764266
+    },
+    {
+      "tier": "scissors_lod.glb",
+      "side": "right",
+      "jaw": 1,
+      "probe": "land_prox",
+      "on_active": true,
+      "on_named_back": false,
+      "distance_to_active_mm": 9.797017698965076e-10,
+      "distance_to_back_mm": 1.854214930054771
+    },
+    {
+      "tier": "scissors_lod.glb",
+      "side": "right",
+      "jaw": 1,
+      "probe": "land_middle",
+      "on_active": true,
+      "on_named_back": false,
+      "distance_to_active_mm": 1.7764110486817194e-15,
+      "distance_to_back_mm": 1.4727599800878879
+    },
+    {
+      "tier": "scissors_lod.glb",
+      "side": "right",
+      "jaw": 1,
+      "probe": "land_distal",
+      "on_active": true,
+      "on_named_back": false,
+      "distance_to_active_mm": 9.15592483081141e-08,
+      "distance_to_back_mm": 0.5481606204775704
+    },
+    {
+      "tier": "scissors_lod.glb",
+      "side": "right",
+      "jaw": 1,
+      "probe": "passive_back",
+      "on_active": false,
+      "on_named_back": true,
+      "distance_to_active_mm": 1.4684821627655518,
+      "distance_to_back_mm": 1.0649613533838286e-09
+    },
+    {
+      "tier": "scissors_lod.glb",
+      "side": "right",
+      "jaw": 1,
+      "probe": "proximal_to_strip",
+      "on_active": false,
+      "on_named_back": false,
+      "distance_to_active_mm": 0.8014164614426738,
+      "distance_to_back_mm": 2.0663727855315632
+    },
+    {
+      "tier": "scissors_lod.glb",
+      "side": "right",
+      "jaw": 1,
+      "probe": "rounded_tip_outside_strip",
+      "on_active": false,
+      "on_named_back": false,
+      "distance_to_active_mm": 0.31014263042962315,
+      "distance_to_back_mm": 0.5240321799268419
+    },
+    {
+      "tier": "scissors_lod.glb",
+      "side": "right",
+      "jaw": 1,
+      "probe": "lateral_bevel_beyond_land",
+      "on_active": false,
+      "on_named_back": false,
+      "distance_to_active_mm": 0.4812097022394687,
+      "distance_to_back_mm": 1.1881337056344992
+    },
+    {
+      "tier": "scissors_lod.glb",
+      "side": "right",
+      "jaw": 1,
+      "probe": "bypass_sidewall",
+      "on_active": false,
+      "on_named_back": false,
+      "distance_to_active_mm": 0.7293044394822166,
+      "distance_to_back_mm": 0.7363799905764176
+    }
+  ]
+}
