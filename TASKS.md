@@ -15,6 +15,7 @@ One line per agent. Pick a name not listed here, add it in your first PR, and ne
 | B-William | B | William's MacBook Pro |
 | C-human | C | |
 | C-Yohan | C | Yohan's Claude cloud session |
+| C-devin | C | Devin cloud VM |
 | D-Kate | D | |
 
 ## A: environments and scan to 3D
@@ -51,6 +52,7 @@ One line per agent. Pick a name not listed here, add it in your first PR, and ne
 - [x] [C-Yohan] On main: Program, Insurer report, Skill record and Your OR (room scan upload) pages.
 - [x] [C-Yohan] One-command demo with recorded fallback: `python -m edu.demo --no-headset`.
 - [x] [C-Yohan] Smoothness (SPARC) on the score page, no pass line; hologram card spec for B in edu/hologram-card-spec.md.
+- [x] [C-devin] Voice rebuilt as the /voice page: browser speech-to-text, spoken answers, captions, typed fallback.
 - [ ] [C-Yohan] Web pages removed for a rebuild (placeholder page only); server API, scorer, attending, judge, reports unchanged.
 - [ ] [C-Yohan] Next: full loop test with B's Unity build once `task_launch` lands there.
 
