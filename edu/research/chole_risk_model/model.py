@@ -101,6 +101,16 @@ def quartile_risk_multipliers(rho, skill_or):
     return [(_cdf(hi - slope) - _cdf(lo - slope)) / 0.25 for lo, hi in zip(_CUTS, _CUTS[1:])]
 
 
+def score_risk_multiplier(z, rho, skill_or):
+    """Relative risk at a simulator score `z` standard deviations above the reference mean.
+
+    Same assumptions as `quartile_risk_multipliers`, read at one score instead of averaged
+    over a quarter. Averages to 1 over a standard normal spread of scores.
+    """
+    slope = rho * math.log(skill_or) / _QUARTILE_GAP_SD
+    return math.exp(slope * z - slope * slope / 2)
+
+
 def simulate(draws=DRAWS, seed=SEED):
     """Returns (inputs, outputs): inputs[name] is a list of draws, outputs[metric][quartile] too."""
     rng = random.Random(seed)
