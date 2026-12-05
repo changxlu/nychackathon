@@ -58,5 +58,33 @@
   "not_measured": {
     "technical": ["Tissue-handling force has no published safe limit, so it is shown and not scored."],
     "communication": ["Team briefing: no scene for it yet.", "Consent conversation: no scene for it yet.", "No published standard says how many spoken calls a case needs, so the counts are shown and not scored."]
+  },
+  "framework": {
+    "reference": "ACGME Surgery Milestones, second revision, January 2019",
+    "source": "https://www.acgme.org/globalassets/pdfs/milestones/surgerymilestones.pdf",
+    "notice": "Simulated. The areas are listed beside the ACGME subcompetencies they relate to, for a program's own use. ACGME states the Milestones are designed only for evaluating residents in ACGME-accredited programs, and a Milestone level is selected by the program. Nothing here assigns, predicts or implies a Milestone level.",
+    "basis": "Mapping by C. The subcompetency names are ACGME's; which area relates to which is not from ACGME.",
+    "areas": {
+      "technical": [
+        "Patient Care 3: Intra-Operative Patient Care - Technical Skills",
+        "Patient Care 2: Intra-Operative Patient Care - Performance of Procedures"
+      ],
+      "safety": [
+        "Systems-Based Practice 1: Patient Safety and Quality Improvement",
+        "Patient Care 3: Intra-Operative Patient Care - Technical Skills"
+      ],
+      "decisions": [
+        "Patient Care 1: Patient Evaluation and Decision Making",
+        "Medical Knowledge 2: Anatomy"
+      ],
+      "communication": [
+        "Interpersonal and Communication Skills 2: Interprofessional and Team Communication",
+        "Interpersonal and Communication Skills 1: Patient and Family-Centered Communication",
+        "Professionalism 4: Self-Awareness and Help-Seeking"
+      ],
+      "learning": [
+        "Practice-Based Learning and Improvement 2: Reflective Practice and Commitment to Personal Growth"
+      ]
+    }
   }
 }
