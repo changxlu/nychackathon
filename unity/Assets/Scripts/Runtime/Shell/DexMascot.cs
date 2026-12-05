@@ -21,7 +21,8 @@ namespace SurgSim.Shell
     /// after 12 s "No answer yet. Keep going."), Talking (idle/talking sprite swap every 0.18 s for
     /// clamp(0.06 s x chars, 1.5, 6) s). Dimmed to 0.35 while a tool tip is over Dex or the bubble, back 0.5 s after.
     ///
-    /// Fixed Unity strings only; every other word comes from C. Dex never shows a number, pass/fail or praise.
+    /// Fixed Unity strings only; every other word comes from C. Dex never shows a number, pass/fail or praise,
+    /// except C's own summary line in the instructor view (InstructorPanel), which the student view never opens.
     /// Unity plays no audio (C speaks, AGENTS.md 4.16).
     /// </summary>
     public sealed class DexMascot : MonoBehaviour

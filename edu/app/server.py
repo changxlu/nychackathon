@@ -16,6 +16,7 @@ Routes
     GET /api/attempts/<id>/score  the score output object alone (AGENTS.md section 3)
     GET /api/attempts/<id>/raw    the session .jsonl exactly as recorded
     GET /api/attempts/<id>/areas  five-area assessment with the learner's attempt history (simulated)
+    GET /api/attempts/<id>/instructor  instructor view: rubric, index, measures and liability estimate as display rows
     GET /api/attempts/<id>/coaching  coaching text for the attempt (model if a key is set, else fixed tips)
     GET /api/program              program director grid and curriculum progress
     GET /api/insurer              insurer report (assessed attempts only); /api/insurer.md is the same as a document
@@ -38,6 +39,7 @@ from pathlib import Path
 from edu.judge import claude
 from edu.judge.feedback import coaching
 from edu.reports.history import assess_with_history
+from edu.reports.instructor import instructor_view
 from edu.reports import collect, curriculum_progress, insurer_report, load_curriculum, program_grid, to_markdown
 from edu.scorer.smoothness import motion
 from edu.scorer import cards_in_window, load_overlay_log, load_rubric, load_task, metric_rows, quiz_marks, score_file
@@ -394,7 +396,7 @@ class Handler(BaseHTTPRequestHandler):
                 return self._json({"sites": list_sites(REPO)})
             if route == "/api/live":
                 return self._json(self.live.status() if self.live else {"enabled": False})
-            match = re.fullmatch(r"/api/attempts/([^/]+)(/score|/raw|/coaching|/areas)?", route)
+            match = re.fullmatch(r"/api/attempts/([^/]+)(/score|/raw|/coaching|/areas|/instructor)?", route)
             if match:
                 return self._attempt(match.group(1), match.group(2))
             self._json({"error": "No such page."}, 404)
@@ -477,9 +479,11 @@ class Handler(BaseHTTPRequestHandler):
             if data is None:
                 return self._json({"error": f"No recorded session named {session_id}."}, 404)
             return self._send(200, "application/x-ndjson; charset=utf-8", data)
-        if part == "/areas":
+        if part in ("/areas", "/instructor"):
             try:
                 result = self.library.areas(session_id)
+                if result is not None and part == "/instructor":
+                    result = instructor_view(result)
             except Exception as err:
                 return self._json({"error": Library._clean(str(err) or type(err).__name__)}, 422)
             if result is None:

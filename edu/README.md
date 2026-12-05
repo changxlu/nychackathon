@@ -134,6 +134,7 @@ Off by default. With `--live` the Practice page shows "Start in the simulator" f
 
 ## Five-area assessment, attempt history and the generated recording
 
+- **Instructor view** (`edu/reports/instructor.py`, `GET /api/attempts/<id>/instructor`): the five areas, the rubric rules, the measures and the liability estimate for one attempt as rows of text. The simulator's instructor view draws them; the student view never requests it.
 - **Five areas** (`edu/scorer/areas.py`, `GET /api/attempts/<id>/areas`, `python -m edu.scorer.areas SESSION --overlay-log LOG`): technical skill 30, errors and safety 30, decisions 20, communication 10, learning 10. The weights are a product decision, stated in the output.
 - **Benchmark file** (`edu/data/benchmarks/<task_id>.json`): the published reference values, each with its source. Scored today: time to dissect the triangle (240 s, SAGES 2026 abstract, real operations), time to clip and cut (168 s, Cholec80, real operations), the sourced safety rules, the pause and bail-out decisions, and the 30 and 90 day re-tests. Everything else (path, smoothness, force, error counts, spoken tags, decision time) is shown with `points: null` and the reason.
 - **Index:** `index` is the weighted mean over the areas that could be scored, and `scored_weight` says how much of the hundred that is. It is labeled simulated, is not a pass line, and never changes `pass` or the level in the score output.
