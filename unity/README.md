@@ -52,9 +52,50 @@ VR surgical rehearsal trainer. **Training only. Not for clinical use.** De-ident
 
 The jaws turn yellow when closing would pick an object up. The dark disc on the board is under the tip.
 
-Switches are read from the Unity editor's own command line; opening the project from Unity Hub passes none. To use them, close the project and start the editor from a terminal, then press Play. macOS: `/Applications/Unity/Hub/Editor/6000.3.30f1/Unity.app/Contents/MacOS/Unity -projectPath <repo>/unity -case case_001`. Windows: `"C:\Program Files\Unity\Hub\Editor\6000.3.30f1\Editor\Unity.exe" -projectPath <repo>\unity -case case_001`.
+### Command-line switches
 
-Command-line switches: `-sessionsDir <path>`, `-mode practice|assessed` (lowercase), `-case <case_id>`, `-assetsDir <path>`, `-wsPort <n>` (default 8765), `-replay <path or session_id>` (or `-replay` as the last switch for the newest session), `-replayLoop`, `-noBootstrap` (builds nothing), `-taskLaunch` (accept Contract 4 `task_launch` from the web app and answer each with the reply on the socket; off by default until B and C have tested it together), `-userId <id>` (user_id in the session header until a `task_launch` sets another; default `u_01`), `-site <site_id>` (an operating room around any loaded case: `sites/<site_id>` first, then `assets/environments/<site_id>`, e.g. `-site charite_or`; with A's operating table and the patient's skin; display only, no colliders; its credit is shown at the bottom left), `-overlayDebug` (hand test only: F1 quiz, F2 caption, F3 hint and label, F4 clear, Shift+F4 bad input; it ignores the mode, so not in an assessed attempt or the demo).
+**Start the editor from a terminal, not from Unity Hub.** Switches are read from the editor's own command line, and Hub passes none, so a Hub launch silently runs with every default (no room, `task_launch` unanswered, user `u_01`). Close the project, start the editor from a terminal at the repo root, open `Assets/Scenes/PegTransfer.unity`, then press Play. Switch order does not matter; names are case-insensitive, values are not.
+
+- macOS: `/Applications/Unity/Hub/Editor/6000.3.30f1/Unity.app/Contents/MacOS/Unity -projectPath "$PWD/unity" -taskLaunch -site charite_or`
+- Windows: `"C:\Program Files\Unity\Hub\Editor\6000.3.30f1\Editor\Unity.exe" -projectPath "%CD%\unity" -taskLaunch -site charite_or`
+
+Every switch the code reads (`RepoPaths.Arg` / `RepoPaths.HasFlag`), as of this commit:
+
+| Switch | Effect | Default |
+|---|---|---|
+| **Session and web app** | | |
+| `-wsPort <n>` | WebSocket port for telemetry and Contract 4 commands | `8765` |
+| `-sessionsDir <path>` | Where session files are written (F9 also looks here) | `<repo>/sessions` |
+| `-userId <id>` | `user_id` in the session header until a `task_launch` sets another | `u_01` |
+| `-mode practice\|assessed` | Mode at start (lowercase); M toggles it while ready | `practice` |
+| `-taskLaunch` | Accept Contract 4 `task_launch` from C's app and answer each on the socket. Without it a launch gets no reply | off |
+| **Scene** | | |
+| `-task chole_cvs` | Open the chole task at start (same as F2) | peg board |
+| `-case <case_id>` | Open a case at start | none |
+| `-site <site_id>` | Operating room around any loaded case: `sites/<site_id>` first, then `assets/environments/<site_id>` (e.g. `charite_or`); A's operating table and the patient's skin; display only, no colliders; credit bottom left | no room |
+| `-assetsDir <path>` | Another assets folder (cases, instruments, environments) | `<repo>/assets` |
+| `-instrumentsDir <path>` | Another instruments folder for the tool models | `<assets>/instruments` |
+| `-tasksDir <path>` | Another folder of Contract 3 task files | `<repo>/contracts/tasks` |
+| `-idsFile <path>` | Another structure ID list | `<repo>/contracts/ids.json` |
+| `-taskRequirements <path>` | Another task-requirements file for the case catalog | built in |
+| `-structureColours <path>` | Another display colour file | `unity/config/structure_colours.json` |
+| `-profile <file or profile_id>` | Load a site profile (`unity/config/profiles`); nothing applies its values yet (`unity/docs/customization.md`) | none |
+| **Instruments and physics** | | |
+| `-noTipBlock` | Kill switch: tips and shafts pass through solid things again | blocking on |
+| `-toolProxies off\|trigger\|solid` | Built-in collider proxies on the tool models | `off` |
+| `-noCholeSteps` | Leave out the chole step parts (dissection patches, CVS proxies, clips, division): only retraction | parts on |
+| **Look and feedback** (stylised, not validated; `unity/docs/operative-look.md`) | | |
+| `-tissueLook` | Moist-tissue shader; hand-modeled structures striped | off |
+| `-scopeView` | Circular scope vignette | off |
+| `-scopeLight` | Spot light on the camera, scene lights dimmed | off |
+| `-noFeedback` | No sound, rumble or edge flash cues | cues on |
+| `-feedbackMute` | Cues without sound | sound on |
+| `-feedbackConfig <path>` | Another feedback cue file | built in |
+| **Replay and tests** | | |
+| `-replay [path or session_id]` | Replay at start; alone (or before another switch) the newest session | off |
+| `-replayLoop` | Loop the replay | off |
+| `-noBootstrap` | Build nothing (tests) | off |
+| `-overlayDebug` | Hand test only: F1 quiz, F2 caption, F3 hint and label, F4 clear, Shift+F4 bad input. Ignores the mode, and turns off F1/F2 for chole: never in an assessed attempt or the demo | off |
 
 ## Telemetry (Contract 2 and 4)
 - Session files: `sessions/<session_id>.jsonl`, UTF-8, one JSON object per line.
