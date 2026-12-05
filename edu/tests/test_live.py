@@ -66,6 +66,10 @@ class Routes(unittest.TestCase):
         status, body = call(port, "/api/launch", dict(chole, case_id="case_002"))
         self.assertEqual(status, 400)
         self.assertIn("case_001, case_004", body["error"])
+        # card switches travel with the launch; help cannot be switched on for an assessed attempt
+        self.assertEqual(call(port, "/api/launch", dict(ok, level="guided", settings={"quiz": False}))[0], 503)
+        self.assertEqual(call(port, "/api/launch", dict(ok, settings={"nope": True}))[0], 400)
+        self.assertEqual(call(port, "/api/launch", dict(ok, mode="assessed", settings={"hints": True}))[0], 400)
         self.assertEqual(call(port, "/api/nope", ok)[0], 404)
 
 
