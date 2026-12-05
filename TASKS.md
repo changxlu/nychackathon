@@ -44,6 +44,7 @@ One line per agent. Pick a name not listed here, add it in your first PR, and ne
 - [x] [C-Yohan] On main: Claude coaching and answers behind the filter; browser push-to-talk; untested with a real microphone.
 - [x] [C-Yohan] On main: Program, Insurer report, Skill record and Your OR (room scan upload) pages.
 - [x] [C-Yohan] One-command demo with recorded fallback: `python -m edu.demo --no-headset`.
+- [x] [C-Yohan] Smoothness (SPARC) on the score page, no pass line; hologram card spec for B in edu/hologram-card-spec.md.
 - [ ] [C-Yohan] Next: full loop test with B's Unity build once `task_launch` lands there.
 
 ## D: UI wireframes and business docs
