@@ -217,10 +217,23 @@ async function attemptPage(sessionId) {
     el('div', {}, el('dt', {}, 'Learner'), el('dd', {}, a.user_id)),
     el('div', {}, el('dt', {}, 'Recording'), el('dd', {}, a.session_id)));
 
+  // Coaching arrives after the page: a slow or missing model never delays the score.
+  const coach = el('section', { 'aria-label': 'Coaching', class: 'coaching' });
+  getJSON(`/api/attempts/${encodeURIComponent(a.session_id)}/coaching`).then((c) => {
+    if (!c.lines.length) return;
+    coach.replaceChildren(
+      el('h2', {}, 'Coaching'),
+      ...c.lines.map((line) => el('p', {}, line)),
+      el('p', { class: 'small quiet' }, c.source === 'model'
+        ? 'Written by an AI model from the result above. It does not set any number or the result.'
+        : 'Standard tips for what was missed on this attempt.'));
+  }).catch(() => {});
+
   const summary = el('section', { 'aria-label': 'Result' },
     el('p', { class: `result ${score.pass === true ? 'pass' : score.pass === false ? 'fail' : 'none'}` },
       score.pass === true ? 'Passed' : score.pass === false ? 'Not passed' : 'No verdict'),
     el('ul', { class: 'feedback' }, score.feedback.map((line) => el('li', {}, line))),
+    coach,
     el('p', { class: 'downloads' },
       el('a', { href: `/api/attempts/${a.session_id}/score` }, 'Download the score'),
       el('a', { href: `/api/attempts/${a.session_id}/raw` }, 'Download the recorded session')));
