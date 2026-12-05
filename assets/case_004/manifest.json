@@ -82,5 +82,18 @@
       "origin": "auto",
       "back_z_m": 0.175
     }
+  ],
+  "centerlines": "centerlines.json",
+  "dissection": [
+    {
+      "id": "hepatocystic_fat",
+      "mesh": "hepatocystic_fat.glb",
+      "origin": "hand_modeled"
+    },
+    {
+      "id": "cystic_plate",
+      "mesh": "cystic_plate.glb",
+      "origin": "auto"
+    }
   ]
 }

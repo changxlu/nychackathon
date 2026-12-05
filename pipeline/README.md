@@ -1,4 +1,4 @@
-# Curated gallbladder cases
+# Curated cases for laparoscopic cholecystectomy (gallbladder removal)
 
 From the repository root, run `git lfs pull --include="assets/case_*/*.glb"`. Load a case manifest such as [case_001](../assets/case_001/manifest.json) [case_002](../assets/case_002/manifest.json), [case_003](../assets/case_003/manifest.json) or [case_004](../assets/case_004/manifest.json) and resolve each mesh path relative to it. The two meshes are in meters with shared coordinates. Display **Not for clinical use** in any scan-derived view.
 
@@ -95,7 +95,7 @@ python pipeline/add_body.py /tmp/tsg/s0355/ct.nii.gz /tmp/tsg/s0355/mask.nii.gz 
 | Mesh extent R × S × A, mm | 238.6 × 187.3 × 181.6 | 42.6 × 72.9 × 46.5 |
 | Mesh volume / label volume, ml | 2025 / 2028 | 54.9 / 56.1 |
 
-The liver label centroid lies 168 mm to the patient's right of the spleen's. All ten structure meshes are watertight with unit normals, and the gallbladder label is one connected component. Tubes: cystic duct 25 mm (23 mm outside the gallbladder), cystic artery 13 mm (10 mm outside), bile duct 62 mm. Duct and artery centrelines are 6 mm apart where they join the gallbladder, their closest point, and 21 mm apart at their far ends; that leaves a 2.6 mm gap between their walls at the gallbladder, tighter than case_001's 7.4 mm and narrower than the grasper jaw (4.4 mm). Nearest tube wall to the liver mesh: artery and bile duct 2.2 mm, cystic duct 5.6 mm; to the portal vein mesh 2.1 mm. The lower third of the bile duct lies inside the pancreas mesh (up to 7.5 mm deep). The gallbladder is large (56 ml). The tube course has not been reviewed by a clinician.
+The liver label centroid lies 168 mm to the patient's right of the spleen's. All ten structure meshes are watertight with unit normals, and the gallbladder label is one connected component. Tubes: cystic duct 25 mm (23 mm outside the gallbladder), cystic artery 15 mm, bile duct 62 mm. The default artery course left a 2.6 mm gap between the duct and artery walls, narrower than the grasper jaw (4.4 mm), so `model_cystic.py` moved the artery (up to 3.3 mm) until the gap reached 5.7 mm; case_001 has 4.9 mm with the default course. The far ends are 23 mm apart. Nearest tube wall to the liver mesh: artery and bile duct 2.2 mm, cystic duct 5.6 mm; to the portal vein mesh 2.1 mm. The lower third of the bile duct lies inside the pancreas mesh (up to 7.5 mm deep). The gallbladder is large (56 ml). The tube course has not been reviewed by a clinician.
 
 ## Vertex normals
 
@@ -123,7 +123,19 @@ Rerunning replaces the three tubes. They are placed from the case's own labels:
 | `cystic_duct` | From the gallbladder neck to the bile duct. | 31 mm | 4 mm |
 | `cystic_artery` | From a point beside the bile duct, 20 mm above the junction, to the gallbladder neck. | 20 mm | 2.5 mm |
 
-The cystic duct and artery are 8 mm apart at the gallbladder and 21 mm apart at their far ends, so the three tubes and the liver edge bound an open hepatocystic triangle. Sizes are typical textbook values, not measurements of this patient. Each tube is 600 triangles, watertight, with normals, and shares the case origin. No tube vertex lies inside the liver surface. The tubes do touch labels that are not exported as meshes: the cystic duct grazes the duodenum label for about 3 mm, the bile duct wall touches the portal vein label near the hilum, and about 12 mm of the bile duct near its lower end lies in the pancreas label. Also, and the cystic duct and artery start inside the gallbladder so they join its surface. The course has not been reviewed by a clinician. There is no hepatic artery, so the cystic artery's far end is free. `case_004` carries the same three tubes from the same command ([Reproduce case_004](#reproduce-case_004)). `case_002` has none: there the script's tubes pass through the liver.
+The cystic duct and artery are 8 mm apart at the gallbladder and 21 mm apart at their far ends, so the three tubes and the liver edge bound an open hepatocystic triangle. Sizes are typical textbook values, not measurements of this patient. Each tube is 600 triangles, watertight, with normals, and shares the case origin. No tube vertex lies inside the liver surface. The tubes do touch labels that are not exported as meshes: the cystic duct grazes the duodenum label for about 3 mm, the bile duct wall touches the portal vein label near the hilum, and about 12 mm of the bile duct near its lower end lies in the pancreas label. Also, and the cystic duct and artery start inside the gallbladder so they join its surface. The course has not been reviewed by a clinician. There is no hepatic artery, so the cystic artery's far end is free. `case_004` carries the same three tubes from the same command
+
+### What the critical view of safety needs around the tubes
+
+The `chole_cvs` task (laparoscopic cholecystectomy up to the critical view of safety) scores three criteria. The same `model_cystic.py` run writes one piece per criterion for `case_001` and `case_004`:
+
+| File | Criterion | What it is | Triangles (001 / 004) |
+|---|---|---|---|
+| `hepatocystic_fat.glb` | 1, triangle cleared of fat and fibrous tissue | A convex pad spanning the cystic duct, the cystic artery and the bile duct between their far ends. It hides every duct and artery vertex outside the gallbladder under 3.5 mm of cover and half-buries the bile duct. `hand_modeled`: a shape, not this patient's fat. Watertight. | 456 / 512 |
+| `cystic_plate.glb` | 2, lower third of the gallbladder off the liver bed | The liver surface within 3 mm of the third of the gallbladder nearest the neck, lifted 0.3 mm off the liver. `auto`: cut from the case's own liver mesh. An open sheet, not watertight (8 and 24 cm²). | 244 / 585 |
+| `centerlines.json` | 3, two structures enter the gallbladder | For each tube: `radius_m` and 25 `points` in case space (meters, same axes and origin as the GLBs). Duct and artery run from the gallbladder to the bile duct side; the first points lie inside the gallbladder. | |
+
+The two meshes are listed under `dissection` in the manifest and the path file under `centerlines`, not under `structures`, so a loader that reads only `structures` is unchanged. Neither mesh is in `contracts/ids.json`: B and C decide whether contact with them is reported. `model_cystic.py` also keeps at least 4.5 mm between the duct and artery walls, so a 4.4 mm grasper jaw can hold one without the other; where the default artery course is tighter it moves the artery's entry along the gallbladder, then its origin up the trunk. None of this has been reviewed by a clinician or loaded in Unity ([Reproduce case_004](#reproduce-case_004)). `case_002` has none: there the script's tubes pass through the liver.
 
 ## Surrounding organs (context)
 
@@ -202,3 +214,19 @@ python pipeline/build_tissue_textures.py DSAD_DIR assets/materials/tissue
 - The photos are of other patients. They give an organ a real surface pattern, not that case's appearance. The normal maps are estimated from photo brightness, not measured. The dataset has no gallbladder, duct or vessel class.
 - The structure GLBs carry no UVs. Apply these by projecting along the three world axes (triplanar) in the shader. Not tested in Unity.
 - The dataset is 2D photos, so it cannot replace the CT cases as a source of anatomy.
+
+## Segment a CT on Modal
+
+`segment_modal.py` runs TotalSegmentator's `total` task (Apache-2.0 weights) on [Modal](https://modal.com) and returns a multilabel mask that `build_case.py` reads. It is optional: the committed cases need no GPU.
+
+```bash
+pip install modal nibabel && python3 -m modal setup   # once; local Python 3.11 or later, or pin as the script does
+modal run pipeline/segment_modal.py --ct CT.nii.gz --out MASK.nii.gz
+python pipeline/build_case.py MASK.nii.gz OUTPUT/case_901 --source "dataset and case attribution"
+```
+
+- Public de-identified scans only (AGENTS.md 2.8). The script rebuilds the NIfTI header locally, so only voxels and the affine are uploaded.
+- Runs on CPU (16 cores) by default, because Modal credits without a payment method do not allow GPUs. `--fast` uses the 3 mm model. `SEGMENT_GPU=T4 modal run ...` uses a GPU once the account has a payment method; that path is untested.
+- Checked on s0306 (case_001's scan), Dice against the dataset mask. Full resolution, 4 min 26 s: 0.99 liver, 0.97 gallbladder, 0.96 stomach, 0.86 pancreas. `--fast`, 48 s: 0.97, 0.93, 0.92, 0.76. s0306 is from TotalSegmentator's own dataset, so a new scan will likely score lower. `build_case.py` built a bundle from the `--fast` mask.
+- The scan must be in millimeters and the output must be named `*.nii.gz`.
+- Not wired to the upload viewer. A local service can call the deployed function with `modal.Function.from_name("surgsim-segment", "segment")` after `modal deploy pipeline/segment_modal.py`, which keeps the Modal token on the PC.
