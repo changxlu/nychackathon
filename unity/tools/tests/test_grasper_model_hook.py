@@ -65,6 +65,8 @@ LATER_CHANGED_MEMBERS = {
     "Bite": ("ContactProbe.InClosingJaws(", "PR 134: the bite is what the visible jaw parts pass through while closing; "
              "checked by unity/cs-tests/playmode/CholeContactCheck.cs"),
     "KeepBite": ("ContactProbe.InClosingJaws(", "PR 134: the same volume, closed jaw only"),
+    "ApplyPose": ("TipBlocker.Move(", "tip stops at solid anatomy instead of passing through"),
+    "ResetTool": ("TipBlocker.Forget(", "a reset jumps home without sweeping through tissue"),
 }
 
 # ---- baseline facts, computed from HEAD_GRASPER with the helpers below (BaselineTest recomputes them) ----

@@ -162,7 +162,10 @@ namespace SurgSim
             float speed = _held ? SwingSpeedDegPerS : ReturnSpeedDegPerS;
             Quaternion goal = _held ? wanted : Quaternion.identity;
             Quaternion next = Quaternion.RotateTowards(_current, goal, speed * Mathf.Max(0f, dt));
-            if (next != _current)
+            // Exact compare: Quaternion != treats rotations under about 0.1 degree as equal, so at a
+            // high frame rate (headless runs, ~5000 fps) every per-frame step was dropped and the
+            // gallbladder never turned.
+            if (!next.Equals(_current))
             {
                 _current = next;
                 Apply();

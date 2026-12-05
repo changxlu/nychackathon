@@ -30,6 +30,8 @@ namespace SurgSim.Visual
             { "cystic_duct", "#E8C531" },
             { "cystic_artery", "#D93636" },
             { "common_bile_duct", "#3CC0C0" },
+            { "common_hepatic_duct", "#2F7FD0" },
+            { "right_hepatic_artery", "#9E4868" },
             { "stomach", "#C98C98" },
             { "colon", "#8E7A9E" },
             { "duodenum", "#E39A5C" },

@@ -1,0 +1,495 @@
+{
+  "grasper": {
+    "inputSHA256": "99b1452c74a25bff18eec8b6eb65b288510329f2a2f29beb26837f7b45fbdc5e",
+    "skinSHA256": "1a2ac3e17197c3cefee0662000c95dab3e963da4fc47b93c9a61961c6d65c0f4",
+    "bytes": 957668,
+    "nodes": 11,
+    "triangles": 9008,
+    "materials": 5,
+    "indexedCornersEqualRest": true,
+    "morphPositionNormalOrderedCornersEqual": false,
+    "animation": [
+      {
+        "target": {
+          "node": 3,
+          "path": "rotation"
+        },
+        "keyCount": 61,
+        "openAngleDeg": 24.999998092651367
+      },
+      {
+        "target": {
+          "node": 4,
+          "path": "rotation"
+        },
+        "keyCount": 61,
+        "openAngleDeg": -24.999998092651367
+      }
+    ],
+    "parts": {
+      "grasper_shaft": {
+        "renderToReviewedVertexMapSHA256LE32": "2d73c73602c0e1e28c1f8bb7315c97b06a6ad087576a464e3aa5a168b51c465a",
+        "triangles": 228,
+        "vertices": 116,
+        "sourceVertices": 116,
+        "orderedCornerSHA256": "bbff4477c27274a07ac9d2eb2a5367e09ae94d06a74cda39ea07a35c2565b820",
+        "minAbsNormalMapUVJacobian": 1.4005604498379398e-07,
+        "verifiedHandedness": true,
+        "uvSetsForBaseMetalRoughNormal": [
+          0,
+          0,
+          0
+        ],
+        "effectiveMedianMetallic": 0.9723137254901961,
+        "vertexColor": false
+      },
+      "grasper_hinge": {
+        "renderToReviewedVertexMapSHA256LE32": "816212256ef266fb21e81021809957c8ec7803c1fa970e61e631cdb16d21d85e",
+        "triangles": 720,
+        "vertices": 360,
+        "sourceVertices": 360,
+        "orderedCornerSHA256": "c5d40bdea1482012da1b49ce5a11c10f2d0525caaf499e16fd06b431fbc056e4",
+        "minAbsNormalMapUVJacobian": 3.1359726193613824e-07,
+        "verifiedHandedness": true,
+        "uvSetsForBaseMetalRoughNormal": [
+          0,
+          0,
+          0
+        ],
+        "effectiveMedianMetallic": 0.96,
+        "vertexColor": false
+      },
+      "grasper_jaw_left": {
+        "renderToReviewedVertexMapSHA256LE32": "b05696f2c7674fa0943744e1d1e6dbe18a2b8de5a9b2a9620a12bc516a2da7e8",
+        "triangles": 2230,
+        "vertices": 1113,
+        "sourceVertices": 1113,
+        "orderedCornerSHA256": "35ca36457095dc4445141bcd1b585aec023ca79f9abb77e5c43161fba0337024",
+        "minAbsNormalMapUVJacobian": 6.74395423061469e-07,
+        "verifiedHandedness": true,
+        "uvSetsForBaseMetalRoughNormal": [
+          0,
+          0,
+          0
+        ],
+        "effectiveMedianMetallic": 0.9661960784313726,
+        "vertexColor": false
+      },
+      "grasper_jaw_right": {
+        "renderToReviewedVertexMapSHA256LE32": "b05696f2c7674fa0943744e1d1e6dbe18a2b8de5a9b2a9620a12bc516a2da7e8",
+        "triangles": 2230,
+        "vertices": 1113,
+        "sourceVertices": 1113,
+        "orderedCornerSHA256": "e73889fde6621adc30ab92095107ab591dd6b5389cf918f87749682d3166efcb",
+        "minAbsNormalMapUVJacobian": 6.74395423061469e-07,
+        "verifiedHandedness": true,
+        "uvSetsForBaseMetalRoughNormal": [
+          0,
+          0,
+          0
+        ],
+        "effectiveMedianMetallic": 0.9661960784313726,
+        "vertexColor": false
+      },
+      "grasper_handle": {
+        "renderToReviewedVertexMapSHA256LE32": "9f6668eb03a25f858caf1c2fb618ddd6abe956008a8d44b8f2eb6c40855feeaf",
+        "triangles": 3600,
+        "vertices": 1798,
+        "sourceVertices": 1798,
+        "orderedCornerSHA256": "633f529755e370820479baa1fe12b8ce5151db6693718e3752fac7188d0521ad",
+        "minAbsNormalMapUVJacobian": 1.230294088827577e-09,
+        "verifiedHandedness": true,
+        "uvSetsForBaseMetalRoughNormal": [
+          0,
+          0,
+          0
+        ],
+        "effectiveMedianMetallic": 0.001976470588235294,
+        "vertexColor": false
+      }
+    },
+    "contactRegions": {
+      "inner_left_rail_xpos": {
+        "visualFaceOrdinals": [
+          493,
+          494,
+          495,
+          511,
+          512,
+          513,
+          515,
+          518,
+          519,
+          524,
+          526,
+          527
+        ],
+        "planarCoverageRatio": 1.0000000000000002,
+        "proxyOrdinalSpaceSeparate": true
+      },
+      "inner_left_rail_xneg": {
+        "visualFaceOrdinals": [
+          471,
+          477,
+          478,
+          496,
+          497,
+          498,
+          499,
+          500,
+          501,
+          502,
+          503,
+          504
+        ],
+        "planarCoverageRatio": 0.9999999999999999,
+        "proxyOrdinalSpaceSeparate": true
+      },
+      "inner_left_heel": {
+        "visualFaceOrdinals": [
+          468,
+          469,
+          470,
+          471,
+          472,
+          473,
+          474,
+          475,
+          476,
+          477,
+          478,
+          479,
+          480,
+          481,
+          482,
+          483,
+          484,
+          485,
+          486,
+          487,
+          488,
+          489,
+          490,
+          491,
+          492,
+          493,
+          494,
+          495,
+          496,
+          526
+        ],
+        "planarCoverageRatio": 0.9999999999999999,
+        "proxyOrdinalSpaceSeparate": true
+      },
+      "inner_left_nose": {
+        "visualFaceOrdinals": [
+          502,
+          503,
+          504,
+          505,
+          506,
+          507,
+          508,
+          509,
+          510,
+          514,
+          516,
+          517,
+          518,
+          519,
+          520,
+          521,
+          522,
+          523,
+          524,
+          525
+        ],
+        "planarCoverageRatio": 1.0,
+        "proxyOrdinalSpaceSeparate": true
+      },
+      "inner_right_rail_xneg": {
+        "visualFaceOrdinals": [
+          493,
+          494,
+          495,
+          511,
+          512,
+          513,
+          515,
+          518,
+          519,
+          524,
+          526,
+          527
+        ],
+        "planarCoverageRatio": 0.9999999999999999,
+        "proxyOrdinalSpaceSeparate": true
+      },
+      "inner_right_rail_xpos": {
+        "visualFaceOrdinals": [
+          471,
+          477,
+          478,
+          496,
+          497,
+          498,
+          499,
+          500,
+          501,
+          502,
+          503,
+          504
+        ],
+        "planarCoverageRatio": 1.0000000000000002,
+        "proxyOrdinalSpaceSeparate": true
+      },
+      "inner_right_heel": {
+        "visualFaceOrdinals": [
+          468,
+          469,
+          470,
+          471,
+          472,
+          473,
+          474,
+          475,
+          476,
+          477,
+          478,
+          479,
+          480,
+          481,
+          482,
+          483,
+          484,
+          485,
+          486,
+          487,
+          488,
+          489,
+          490,
+          491,
+          492,
+          493,
+          494,
+          495,
+          496,
+          526
+        ],
+        "planarCoverageRatio": 0.9999999999999999,
+        "proxyOrdinalSpaceSeparate": true
+      },
+      "inner_right_nose": {
+        "visualFaceOrdinals": [
+          502,
+          503,
+          504,
+          505,
+          506,
+          507,
+          508,
+          509,
+          510,
+          514,
+          516,
+          517,
+          518,
+          519,
+          520,
+          521,
+          522,
+          523,
+          524,
+          525
+        ],
+        "planarCoverageRatio": 1.0,
+        "proxyOrdinalSpaceSeparate": true
+      }
+    },
+    "uniqueImages": 12,
+    "mipsRGBA8Bytes": 7864320,
+    "baseRGBA8Bytes": 5898240
+  },
+  "clip_applier": {
+    "inputSHA256": "7fa6c49bf0c430ec24d50fabdc72cac9dbc2a776a47b82979679977ad011b9b5",
+    "skinSHA256": "097f18ec78cf2173483a71ea83fa51bc197473facad069080ecd75abd6a3e59e",
+    "bytes": 841972,
+    "nodes": 8,
+    "triangles": 5586,
+    "materials": 6,
+    "indexedCornersEqualRest": true,
+    "morphPositionNormalOrderedCornersEqual": true,
+    "animation": null,
+    "parts": {
+      "clip_applier_shaft": {
+        "renderToReviewedVertexMapSHA256LE32": "ea00f5f1c896c1549f7102f98382a41bfd527763e9e756b14a9d68a259d2ba9d",
+        "triangles": 908,
+        "vertices": 892,
+        "sourceVertices": 792,
+        "orderedCornerSHA256": "258b6d7b5dc09c91d5d71dbb2a67467d1ad2b5b91b39dde2b4793bd5788ba878",
+        "minAbsNormalMapUVJacobian": 3.760579350675641e-05,
+        "verifiedHandedness": true,
+        "uvSetsForBaseMetalRoughNormal": [
+          0,
+          0,
+          0
+        ],
+        "effectiveMedianMetallic": 1.0,
+        "vertexColor": false
+      },
+      "clip_applier_jaw_left": {
+        "renderToReviewedVertexMapSHA256LE32": "899eb02649e5e1e40614d9050d2a755ccbf87a15adab61b94a92528a1e844d57",
+        "triangles": 334,
+        "vertices": 387,
+        "sourceVertices": 351,
+        "orderedCornerSHA256": "3d2a61db3b6207bf1ae778fc27cf1e9f07c5ef5f2a4dd330da14ae810572870c",
+        "minAbsNormalMapUVJacobian": 2.9142660178393953e-05,
+        "verifiedHandedness": true,
+        "uvSetsForBaseMetalRoughNormal": [
+          0,
+          0,
+          0
+        ],
+        "effectiveMedianMetallic": 1.0,
+        "vertexColor": false
+      },
+      "clip_applier_jaw_right": {
+        "renderToReviewedVertexMapSHA256LE32": "b48c9dfb929def4bcdb80acf67a3cd9d240287be5e02d299e23f8826598c3856",
+        "triangles": 334,
+        "vertices": 387,
+        "sourceVertices": 351,
+        "orderedCornerSHA256": "23b3facdbbf513e549f5e76ca43d1c560f63867e5ecb193db35fa217fcb5be81",
+        "minAbsNormalMapUVJacobian": 2.9142660178393953e-05,
+        "verifiedHandedness": true,
+        "uvSetsForBaseMetalRoughNormal": [
+          0,
+          0,
+          0
+        ],
+        "effectiveMedianMetallic": 1.0,
+        "vertexColor": false
+      },
+      "clip_applier_hinge": {
+        "renderToReviewedVertexMapSHA256LE32": "cf03363d6b07dc3122b4b882d12019e9461c42687ccdd8ec37b2055dfba35c51",
+        "triangles": 476,
+        "vertices": 504,
+        "sourceVertices": 480,
+        "orderedCornerSHA256": "ea2cfe55c5d7dc9d78a395a1425e8c6c70b734cadce851addb2e7ef9ef68de02",
+        "minAbsNormalMapUVJacobian": 0.00018708126344080256,
+        "verifiedHandedness": true,
+        "uvSetsForBaseMetalRoughNormal": [
+          0,
+          0,
+          0
+        ],
+        "effectiveMedianMetallic": 1.0,
+        "vertexColor": false
+      },
+      "clip_applier_handle": {
+        "renderToReviewedVertexMapSHA256LE32": "236c6740fa944cf587c497ad49165bfeadaf1d0e2e02aae9ebd864d320592481",
+        "triangles": 3382,
+        "vertices": 3257,
+        "sourceVertices": 2814,
+        "orderedCornerSHA256": "3246885bccfe5617092a7df6e1234198c2b8048aa07e9862ce5425782405cebd",
+        "minAbsNormalMapUVJacobian": 1.6892588519112905e-06,
+        "verifiedHandedness": true,
+        "uvSetsForBaseMetalRoughNormal": [
+          1,
+          1,
+          0
+        ],
+        "effectiveMedianMetallic": 0.0,
+        "vertexColor": false
+      },
+      "clip_applier_clip": {
+        "renderToReviewedVertexMapSHA256LE32": "a68e5ba993d4739536a4e46a418a63ee6f2ce635a91dc5bd34ecf654b65a03b6",
+        "triangles": 152,
+        "vertices": 174,
+        "sourceVertices": 166,
+        "orderedCornerSHA256": "6bd2ec10943781607a14cff1ab6ab2b34529b155ae1ec6f42db7906ea2fe9ca0",
+        "minAbsNormalMapUVJacobian": 7.087728839660912e-05,
+        "verifiedHandedness": true,
+        "uvSetsForBaseMetalRoughNormal": [
+          0,
+          0,
+          0
+        ],
+        "effectiveMedianMetallic": 1.0,
+        "vertexColor": false
+      }
+    },
+    "contactRegions": {
+      "ca.seat.left.v1": {
+        "visualFaceOrdinals": [
+          56,
+          57,
+          58,
+          59
+        ],
+        "group": "seat_regions"
+      },
+      "ca.seat.right.v1": {
+        "visualFaceOrdinals": [
+          56,
+          57,
+          58,
+          59
+        ],
+        "group": "seat_regions"
+      },
+      "ca.clip_arm.left.v1": {
+        "visualFaceOrdinals": [
+          0,
+          1
+        ],
+        "group": "paired_clip_arm_regions"
+      },
+      "ca.clip_arm.right.v1": {
+        "visualFaceOrdinals": [
+          36,
+          37
+        ],
+        "group": "paired_clip_arm_regions"
+      },
+      "ca.inactive_wall.left.x_neg.v1": {
+        "visualFaceOrdinals": [
+          98,
+          99,
+          100,
+          101
+        ],
+        "group": "inactive_channel_walls"
+      },
+      "ca.inactive_wall.left.x_pos.v1": {
+        "visualFaceOrdinals": [
+          92,
+          93,
+          94,
+          95
+        ],
+        "group": "inactive_channel_walls"
+      },
+      "ca.inactive_wall.right.x_neg.v1": {
+        "visualFaceOrdinals": [
+          92,
+          93,
+          94,
+          95
+        ],
+        "group": "inactive_channel_walls"
+      },
+      "ca.inactive_wall.right.x_pos.v1": {
+        "visualFaceOrdinals": [
+          98,
+          99,
+          100,
+          101
+        ],
+        "group": "inactive_channel_walls"
+      }
+    },
+    "uniqueImages": 9,
+    "mipsRGBA8Bytes": 7471100,
+    "baseRGBA8Bytes": 5603328
+  }
+}

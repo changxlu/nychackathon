@@ -19,4 +19,4 @@ One folder per operating room ("site"): `environment.glb` and `manifest.json`.
 - `site_id` uses only `a-z`, `0-9` and `_`. B rejects anything else, and `build_site.py` refuses to write it.
 - Scans show an empty room only: no people and no patient information.
 
-Built by `pipeline/build_site.py` from a phone scan export (.glb, .gltf, .obj, .ply).
+Built by `pipeline/build_site.py` from a phone scan export (.glb, .gltf, .obj, .ply, .usdz, or a .zip of one).

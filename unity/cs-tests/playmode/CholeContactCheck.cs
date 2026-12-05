@@ -266,6 +266,7 @@ foreach (string caseId in new[] { "case_001", "case_004" })
                               : new List<Transform> { g.transform.Find("JawUpper"), g.transform.Find("JawLower") };
     Check(caseId + ": jaw parts are the visible ones (" + (model != null ? "owner A's model, " + model.JawCount + " jaws" : "B's two blades") + ")",
           nodes.All(n => n != null) && bladeR != null && bladeR.enabled == (model == null));
+    TipBlocker.Forget(g.transform); // a scripted placement, not hand motion
     g.TargetPosition = g.Home;
     await Hold(0.3f);
     Check(caseId + ": jaw fully open before the calibration closure", g.Jaw > 0.99f);
@@ -317,6 +318,7 @@ foreach (string caseId in new[] { "case_001", "case_004" })
     bool oldDiffers = false;
     foreach (var spot in spots)
     {
+        TipBlocker.Forget(g.transform); // a scripted placement, not hand motion
         g.TargetPosition = spot.p;
         await Hold(0.1f);
         Vector3 tip = g.TipPosition; Quaternion rot = g.transform.rotation;
@@ -332,6 +334,7 @@ foreach (string caseId in new[] { "case_001", "case_004" })
         await Hold(0.4f);
         windows.Add((spot.name, t0, hub.TaskTime, want, edge));
     }
+    TipBlocker.Forget(g.transform); // a scripted placement, not hand motion
     g.TargetPosition = g.Home;
     await Hold(0.1f);
     Check(caseId + ": the old 3 mm tip sphere and the swept jaw disagree at one or more spots (the old rule's error is exercised)", oldDiffers);
@@ -346,7 +349,8 @@ foreach (string caseId in new[] { "case_001", "case_004" })
         Vector3 hookHome = hook.TargetPosition;
         hook.gameObject.SetActive(true);
         hook.SetVisible(true);
-        for (int k = 0; k < 5; k++) { refresh.Invoke(hook, null); hook.TargetPosition += midAll - hook.TipPosition; }
+        for (int k = 0; k < 5; k++) { TipBlocker.Forget(hook.transform); refresh.Invoke(hook, null); hook.TargetPosition += midAll - hook.TipPosition; }
+        TipBlocker.Forget(hook.transform);
         refresh.Invoke(hook, null);
         Vector3 ht = hook.TipPosition;
         var want = new List<string>(); var edge = new List<string>(); var dists = new List<string>();
@@ -364,6 +368,7 @@ foreach (string caseId in new[] { "case_001", "case_004" })
         hook.ActionHeld = false;
         await Hold(0.4f);
         hookWin = (t0, hub.TaskTime, want, edge);
+        TipBlocker.Forget(hook.transform); // a scripted placement, not hand motion
         hook.TargetPosition = hookHome;
         refresh.Invoke(hook, null);
         hook.SetVisible(hookVisible);
