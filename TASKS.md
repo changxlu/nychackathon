@@ -33,7 +33,10 @@ One line per agent. Pick a name not listed here, add it in your first PR, and ne
 - [x] [A-devin] Patient skin surface (body.glb) for case_001 and case_002, modeled operating-table top in assets/props; skin relief from the CT as a normal map, table textures; Unity untested.
 - [x] [A-devin] case_004 (TotalSegmentator s0355): second case with cystic duct, artery and bile duct tubes, context organs and body; Unity untested.
 - [x] [A-devin] Charité room trimmed to 29,722 triangles (scenes back under 100k); tissue textures from DSAD surgical photos in assets/materials/tissue; Unity untested.
-- [x] [A-devin] body.glb and operating table trimmed (1,360 to 1,920 and 880 triangles): largest scene now 93,734.
+- [x] [A-devin] Operating table trimmed to 880 triangles; body.glb kept at 4,032 to 5,904 after a render comparison: largest scene now 97,718.
+- [x] [A-devin] pipeline/segment_modal.py: TotalSegmentator on Modal, CT in, mask for build_case.py out. Checked on Modal CPU; GPU untested; not wired to the upload viewer.
+- [x] [A-devin] Laparoscopic cholecystectomy cases 001 and 004: fat cover over the hepatocystic triangle, cystic plate, tube centrelines; case_004 artery moved so duct and artery walls are 5.7 mm apart. Unity untested, no clinician review.
+- [x] [A-devin] case_001 step_targets.json: instrument target points per chole_cvs step for B's scripted playback. Unity untested. case_004 blocked: cystic duct too close to the bile duct for clips.
 - [ ] [A-human] Next: clinician review of cystic duct and artery course; upload explorer
 
 ## B: physics and interaction
@@ -47,6 +50,7 @@ One line per agent. Pick a name not listed here, add it in your first PR, and ne
 - [x] [C-Yohan] On main: Program, Insurer report, Skill record and Your OR (room scan upload) pages.
 - [x] [C-Yohan] One-command demo with recorded fallback: `python -m edu.demo --no-headset`.
 - [x] [C-Yohan] Smoothness (SPARC) on the score page, no pass line; hologram card spec for B in edu/hologram-card-spec.md.
+- [ ] [C-Yohan] Web pages removed for a rebuild (placeholder page only); server API, scorer, attending, judge, reports unchanged.
 - [ ] [C-Yohan] Next: full loop test with B's Unity build once `task_launch` lands there.
 
 ## D: UI wireframes and business docs

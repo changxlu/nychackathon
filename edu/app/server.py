@@ -15,6 +15,7 @@ Routes
     GET /api/attempts/<id>        one attempt: score, metric rows, events, tool paths
     GET /api/attempts/<id>/score  the score output object alone (AGENTS.md section 3)
     GET /api/attempts/<id>/raw    the session .jsonl exactly as recorded
+    GET /api/attempts/<id>/areas  five-area assessment with the learner's attempt history (simulated)
     GET /api/attempts/<id>/coaching  coaching text for the attempt (model if a key is set, else fixed tips)
     GET /api/program              program director grid and curriculum progress
     GET /api/insurer              insurer report (assessed attempts only); /api/insurer.md is the same as a document
@@ -36,6 +37,7 @@ from pathlib import Path
 
 from edu.judge import claude
 from edu.judge.feedback import coaching
+from edu.reports.history import assess_with_history
 from edu.reports import collect, curriculum_progress, insurer_report, load_curriculum, program_grid, to_markdown
 from edu.scorer.smoothness import motion
 from edu.scorer import cards_in_window, load_overlay_log, load_rubric, load_task, metric_rows, quiz_marks, score_file
@@ -60,6 +62,7 @@ class Library:
         self._coaching = {}
         self._collected = None
         self._scores = (None, {})
+        self._areas = (None, {})
         self.assets_dir = Path(assets_dir)
         self.catalog = json.loads((APP / "catalog.json").read_text(encoding="utf-8"))
 
@@ -98,6 +101,7 @@ class Library:
                 if task.get("status") != "available" or not path.is_file():
                     continue
                 task["cases"] = self.cases_for(task.get("task_id"))
+                task.pop("untested_cases", None)  # carried on each case instead
                 spec = load_task(path)
                 zero = {name: 0 for name in spec["metrics"]}
                 task["limits"] = [
@@ -118,7 +122,7 @@ class Library:
                 have = {s.get("id") for s in manifest.get("structures", []) if isinstance(s, dict)}
             except (OSError, ValueError, AttributeError):
                 continue
-            info = self.case_info(folder.name)
+            info = self.case_info(folder.name, task_id)
             if needs <= have and info:
                 found.append(info)
         return found
@@ -157,9 +161,11 @@ class Library:
         return score_file(path, contracts_dir=self.contracts_dir, assets_dir=self.assets_dir,
                           overlay_log_path=self.overlay_for(session_id, path), history_dir=path.parent)
 
-    def case_info(self, case_id):
+    def case_info(self, case_id, task_id=None):
         """Where a case's anatomy comes from, or None for a case with no scan
-        (the box trainer). MR scans are flagged low confidence (AGENTS.md 4.6)."""
+        (the box trainer). MR scans are flagged low confidence (AGENTS.md 4.6).
+        `untested` is the catalog's reason when the simulator's owner has not
+        verified this task on this case, else None."""
         if not isinstance(case_id, str) or not re.fullmatch(r"case_[0-9]{3,}", case_id):
             return None
         try:
@@ -167,8 +173,10 @@ class Library:
         except (OSError, ValueError):
             return None
         modality = manifest.get("modality") if isinstance(manifest, dict) else None
+        untested = next((task.get("untested_cases", {}).get(case_id) for track in self.catalog["tracks"]
+                         for task in track["tasks"] if task_id and task.get("task_id") == task_id), None)
         return {"case_id": case_id, "modality": modality, "source": manifest.get("source"),
-                "low_confidence": str(modality).upper() in ("MR", "MRI")}
+                "low_confidence": str(modality).upper() in ("MR", "MRI"), "untested": untested}
 
     def summary(self, session_id: str, path: Path) -> dict:
         """One row of the attempts list. A session that cannot be scored is
@@ -180,7 +188,7 @@ class Library:
             entry.update(user_id=header.get("user_id"), task_id=header.get("task_id"),
                          case_id=header.get("case_id"), mode=header.get("mode"),
                          task_title=self.task_title(header.get("task_id")))
-            entry["case"] = self.case_info(header.get("case_id"))
+            entry["case"] = self.case_info(header.get("case_id"), header.get("task_id"))
             score = self.score(session_id, path)
         except Exception as err:  # one bad recording must never take the list down
             entry["error"] = self._clean(str(err) or type(err).__name__)
@@ -218,6 +226,19 @@ class Library:
                       events=events, paths=paths, start=start, end=end, motion=motion(paths, start, end),
                       has_overlay_log=overlay_path is not None)
         return detail
+
+    def areas(self, session_id: str):
+        """Five-area assessment with the learner's attempt history. Kept until a file changes."""
+        files = self.session_files()
+        if session_id not in files:
+            return None
+        stamp = self._stamp()
+        if self._areas[0] != stamp:
+            self._areas = (stamp, {})
+        if session_id not in self._areas[1]:
+            self._areas[1][session_id] = assess_with_history(
+                session_id, files, self.overlay_for, self._areas[1].setdefault("", {}), contracts_dir=self.contracts_dir, assets_dir=self.assets_dir)
+        return self._areas[1][session_id]
 
     def coaching(self, session_id: str):
         """Coaching in words for one attempt. The score is computed first, in
@@ -371,7 +392,7 @@ class Handler(BaseHTTPRequestHandler):
                 return self._json({"sites": list_sites(REPO)})
             if route == "/api/live":
                 return self._json(self.live.status() if self.live else {"enabled": False})
-            match = re.fullmatch(r"/api/attempts/([^/]+)(/score|/raw|/coaching)?", route)
+            match = re.fullmatch(r"/api/attempts/([^/]+)(/score|/raw|/coaching|/areas)?", route)
             if match:
                 return self._attempt(match.group(1), match.group(2))
             self._json({"error": "No such page."}, 404)
@@ -411,7 +432,13 @@ class Handler(BaseHTTPRequestHandler):
             cases = [case["case_id"] for case in self.library.cases_for(command["task_id"])]
             if cases and command["case_id"] not in cases:
                 return self._json({"error": f"{command['task_id']} needs a case with the structures it uses: {', '.join(cases)}."}, 400)
-            if not self.live.launch(command):
+            from edu.attending.guide import GuideError, settings_for
+            level, overrides = body.get("level"), body.get("settings")
+            try:
+                settings_for(command["mode"], level, overrides)
+            except GuideError as err:
+                return self._json({"error": str(err)}, 400)
+            if not self.live.launch(command, level=level, overrides=overrides):
                 return self._json({"error": "The simulator is not connected. Start it, then try again."}, 503)
             self._json({"sent": command})
         except BrokenPipeError:
@@ -448,6 +475,14 @@ class Handler(BaseHTTPRequestHandler):
             if data is None:
                 return self._json({"error": f"No recorded session named {session_id}."}, 404)
             return self._send(200, "application/x-ndjson; charset=utf-8", data)
+        if part == "/areas":
+            try:
+                result = self.library.areas(session_id)
+            except Exception as err:
+                return self._json({"error": Library._clean(str(err) or type(err).__name__)}, 422)
+            if result is None:
+                return self._json({"error": f"No recorded session named {session_id}."}, 404)
+            return self._json(result)
         if part == "/coaching":
             try:
                 result = self.library.coaching(session_id)

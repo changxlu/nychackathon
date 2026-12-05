@@ -105,6 +105,7 @@ Each owner fills in their line in their first PR and keeps it true.
 ```
 `tissue` is one of `soft`, `duct`, `vessel`, `bone`, `rigid`. `origin` is `auto` or `hand_modeled`.
 Optional `"surfaces":[{"id":"body","mesh":"body.glb","origin":"auto","back_z_m":0.19}]`: display-only meshes in case space (the patient's skin). Not structures: no collider, no contact events, no scoring. `back_z_m` is the back of the patient, the plane that rests on the table.
+Optional `"dissection":[{"id":"hepatocystic_fat","mesh":"hepatocystic_fat.glb","origin":"hand_modeled"},{"id":"cystic_plate","mesh":"cystic_plate.glb","origin":"auto"}]` and `"centerlines":"centerlines.json"`: the tissue a `chole_cvs` learner clears or exposes, and each tube's path (`{"tubes":[{"id","radius_m","points":[[x,y,z],...]}]}`, case space, meters). Not structures; B decides how to use them. Optional `"step_targets":"step_targets.json"`: instrument target points per `chole_cvs` step for scripted playback, case space, meters; reference only, never scored (fields: `pipeline/README.md`).
 
 ### Contract 2: telemetry (B to C)
 First line of every session:
@@ -144,7 +145,7 @@ C to B:
 {"cmd":"overlay_clear","id":"q_014"}
 {"cmd":"task_launch","task_id":"chole_cvs","case_id":"case_001","mode":"practice","user_id":"u_01"}
 ```
-`task_launch` starts a task from the web app. B loads that task and case and writes these four values into the session header. B ignores it while a task is running. Behind a flag on both sides until B and C have tested it together.
+`task_launch` starts a task from the web app. B loads that task and case and writes these four values into the session header. B answers every `task_launch` at once with the reply below. While a task is running B changes nothing and refuses with `task_running`; before `task_start`, a new `task_launch` replaces the loaded task. Behind a flag on both sides until B and C have tested it together.
 `kind` is one of `quiz`, `hint`, `label`, `caption`. `anchor` is a structure ID to pin the card near, or `null` for a screen corner. `highlight` is a list of structure IDs to outline.
 
 B to C:
@@ -152,7 +153,10 @@ B to C:
 {"t":31.2,"event":"overlay_answer","id":"q_014","choice":0}
 {"t":40.0,"event":"talk_start"}
 {"t":43.1,"event":"talk_end"}
+{"reply":"task_launch","accepted":true,"task_id":"chole_cvs","case_id":"case_001","mode":"practice","user_id":"u_01"}
+{"reply":"task_launch","accepted":false,"reason":"task_running","task_id":"chole_cvs","case_id":"case_001","mode":"practice","user_id":"u_01"}
 ```
+The `task_launch` reply is not telemetry: it goes on the socket only, before the session header, has no `t`, and is never written to the session file. It echoes the four values as B received them and carries no other key. `reason` is one of `task_running`, `unknown_task`, `unknown_case`, `bad_request`. No free text. C treats silence as B not supporting it (4.18). Schema for every Contract 4 message: `contracts/commands.schema.json`.
 
 Rules:
 - Overlay is semi-transparent, never covers the instrument tips or the center of the operative field, and never pauses physics unless the command includes `"pause":true`.
@@ -253,5 +257,9 @@ Paste this at the start of each agent session:
 - [23:45] [B-William] `drop` is written only when an object leaves reach and cannot be retrieved. Peg `task_start` is the first grasp; no Enter key.
 - [23:55] [A-devin] Curated MRI cases now allowed (4.6): case_003 has `"modality":"MR"`. B and C: show a low-confidence notice for any non-CT case.
 - [00:16] [A-devin] OR is per site: load `<site_id>/manifest.json` + `environment.glb` (contracts/environment.md). Trainee phone scans go in git-ignored `sites/`. B: load the room by site_id, not a fixed path.
-- [00:50] [C-Yohan] Contract 4 adds `task_launch` (task_id, case_id, mode, user_id), approved by Yohan. No schema_version bump: no file format changed. B: implement behind a flag, ignore mid-task.
+- [00:50] [C-Yohan] Contract 4 adds `task_launch` (task_id, case_id, mode, user_id), approved by Yohan. No schema_version bump: no file format changed. B: implement behind a flag.
 - [00:53] [A-devin] Case manifests may list display-only `surfaces` (body.glb, the skin). B: never give a surface a collider or report contact with it; structures are unchanged.
+- [02:50] [A-devin] case_001 and case_004 manifests add optional `dissection` (hepatocystic_fat, cystic_plate meshes) and `centerlines` (tube paths). Loaders reading only `structures` are unaffected. case_004 cystic_artery.glb moved.
+- [03:00] [C-Yohan] Contract 4 adds the `task_launch` reply (accepted, or refused with a closed reason; mid-task is refused, not ignored) and `contracts/commands.schema.json`. Socket only, never in session files. No schema_version bump.
+- [03:30] [A-devin] case_001 manifest adds optional `step_targets` (step_targets.json: grasp, sweep, clip and cut points per chole_cvs step, for scripted playback). Reference only, not scored. case_004 has none: its cystic duct lies too close to the bile duct.
+- [03:50] [A-devin] New structure IDs `common_hepatic_duct` and `right_hepatic_artery` (ids.json, case_001 and case_004 manifests, critical, hand_modeled). `common_bile_duct` now ends at the cystic duct junction; above it is `common_hepatic_duct`. B: contact there now reports the new ID. C: scorer and rubric must accept both.

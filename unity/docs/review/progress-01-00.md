@@ -3,7 +3,7 @@
 Reviewed by AI agents in reviewer roles (surgeon, product design). Not a clinician sign-off. Not for clinical use. State read from origin at 00:58, updated 01:02; main at 3c68b56. The earlier snapshot is [progress-00-35.md](progress-00-35.md).
 
 ## Headline
-- PR 77 merged: the chole_cvs task on case_001, tool-model loader, replay capture, assessed-mode overlay guard and socket late-join. The Supervisor reports the play test passed.
+- PR 77 merged: the chole_cvs task on case_001, tool-model loader, replay capture, assessed-mode overlay guard and socket late-join. Its PR title says it was play-tested in Unity; this lane did not run it.
 - Everything A and C had open is merged except A's PR 31. The chole_cvs task file is on main (`contracts/tasks/chole_cvs.json`).
 - Merge chain: 61, 62 and 66 merged by 01:02; 68 and 69 still open. PR 67 is held, and PR 91 waits for William.
 

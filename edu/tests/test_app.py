@@ -65,6 +65,17 @@ class AppCase(unittest.TestCase):
         self.assertIn("Simulated training record", body.decode())
         self.assertNotIn("certif", body.decode().lower())
 
+    def test_five_area_assessment_is_served_for_the_generated_recording(self):
+        status, found = self.get_json("/api/attempts/generated_chole/areas")
+        self.assertEqual(status, 200)
+        self.assertEqual([a["weight"] for a in found["areas"]], [30, 30, 20, 10, 10])
+        self.assertIn("Simulated", found["label"])
+        self.assertEqual(found["history"][0]["session_id"], "generated_chole")
+        self.assertEqual(self.get_json("/api/attempts/fake_peg/areas")[0], 422)  # no benchmark file for that task
+        self.assertEqual(self.get_json("/api/attempts/nope/areas")[0], 404)
+        status, attempt = self.get_json("/api/attempts/generated_chole")
+        self.assertIn("not a person's attempt", attempt["note"])
+
     def test_skill_record(self):
         status, record = self.get_json("/api/learners/u_01")
         self.assertEqual(status, 200)
@@ -74,7 +85,7 @@ class AppCase(unittest.TestCase):
         self.assertEqual(self.get_json("/api/learners/..%2Fx")[0], 404)
 
     def test_pages_and_assets_are_served(self):
-        for path, kind in (("/", "text/html"), ("/static/app.js", "text/javascript"), ("/static/style.css", "text/css")):
+        for path, kind in (("/", "text/html"), ("/static/index.html", "text/html")):
             status, content_type, body = self.get(path)
             self.assertEqual(status, 200, path)
             self.assertIn(kind, content_type)
@@ -85,7 +96,7 @@ class AppCase(unittest.TestCase):
         self.assertIn(b"Not for clinical use", body)
 
     def test_no_wording_implies_certification(self):
-        for path in ("/", "/static/app.js", "/api/catalog"):
+        for path in ("/", "/api/catalog"):
             text = self.get(path)[2].decode("utf-8").lower()
             for word in ("certif", "board-ready", "cleared for", "competent to"):
                 self.assertNotIn(word, text, f"{word!r} in {path}")
@@ -106,6 +117,9 @@ class AppCase(unittest.TestCase):
         # only cases that hold the cystic duct and artery; an unsourced task shows no limits
         self.assertEqual([case["case_id"] for case in chole["cases"]], ["case_001", "case_004"])
         self.assertEqual((chole["limits"], peg["cases"]), ([], []))
+        # B has not verified the task on case_004: the reason travels with the case
+        self.assertEqual([bool(case["untested"]) for case in chole["cases"]], [False, True])
+        self.assertIn("Untested in the simulator", chole["cases"][1]["untested"])
 
     def test_attempt_list_matches_the_scorer(self):
         status, body = self.get_json("/api/attempts")

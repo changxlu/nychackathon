@@ -73,6 +73,20 @@
       "critical": true,
       "tissue": "duct",
       "origin": "hand_modeled"
+    },
+    {
+      "id": "common_hepatic_duct",
+      "mesh": "common_hepatic_duct.glb",
+      "critical": true,
+      "tissue": "duct",
+      "origin": "hand_modeled"
+    },
+    {
+      "id": "right_hepatic_artery",
+      "mesh": "right_hepatic_artery.glb",
+      "critical": true,
+      "tissue": "vessel",
+      "origin": "hand_modeled"
     }
   ],
   "surfaces": [
@@ -80,7 +94,21 @@
       "id": "body",
       "mesh": "body.glb",
       "origin": "auto",
-      "back_z_m": 0.1754
+      "back_z_m": 0.175
     }
-  ]
+  ],
+  "centerlines": "centerlines.json",
+  "dissection": [
+    {
+      "id": "hepatocystic_fat",
+      "mesh": "hepatocystic_fat.glb",
+      "origin": "hand_modeled"
+    },
+    {
+      "id": "cystic_plate",
+      "mesh": "cystic_plate.glb",
+      "origin": "auto"
+    }
+  ],
+  "step_targets": "step_targets.json"
 }

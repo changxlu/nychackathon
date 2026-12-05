@@ -20,13 +20,23 @@ namespace SurgSim
     /// Holding tissue is decided by the scene (GallbladderRetraction calls HoldStructure); the
     /// grasper only remembers it and lets go when the jaw opens. A jaw CLOSING on a structure the
     /// manifest marks critical writes critical_contact:&lt;id&gt;, once per continuous contact
-    /// (CriticalContactLatch). A passive touch writes nothing. With no case loaded nothing matches
-    /// and none of this costs more than one overlap query per jaw closure.
+    /// (CriticalContactLatch). What the jaw closes on is what the visible jaw parts pass through,
+    /// from their opening when the press came down to closed (ContactProbe.InClosingJaws): owner A's
+    /// model jaws while the model is shown, else the two blades. Every critical structure in that
+    /// sweep counts. Each part is swept as the bounding box of its meshes, so the volume includes
+    /// the outside of the open jaws and box margin beyond the drawn jaw (model: up to 1.4 mm):
+    /// it over-reports, never under-reports. Holding a closed jaw against a structure writes
+    /// nothing. With no case loaded nothing matches, and a closure costs a few box queries.
+    ///
+    /// Visual. The primitives, or owner A's model through IToolModelHost (ToolModelLoader). Only
+    /// renderers swap: colliders, the grab and contact probes, TipPosition and the jaw value are
+    /// the same either way. The bite is not: its swept volume is the visible jaws, so it differs
+    /// between the model and the blades, and the session does not record which was shown.
     /// </summary>
-    public class Grasper : MonoBehaviour, ITelemetryTool
+    public class Grasper : MonoBehaviour, ITelemetryTool, IToolModelHost
     {
         public const float GrabRadius = 0.010f;
-        /// <summary>Radius of the sphere at the tip that decides Contact and what a closing jaw bites, meters.</summary>
+        /// <summary>Radius of the sphere at the tip that decides the pose line's Contact, meters. The bite (critical_contact) is ContactProbe.InClosingJaws, not this sphere.</summary>
         public const float ContactRadius = 0.003f;
         const float ShaftLength = 0.30f;
         const float JawLength = 0.010f;
@@ -73,6 +83,8 @@ namespace SurgSim
         bool _shadowOnBoard = true;
         readonly CriticalContactLatch _bite = new CriticalContactLatch(); // critical structures the jaw closed on
         readonly List<AnatomyStructure> _under = new List<AnatomyStructure>();
+        readonly List<Renderer> _primitives = new List<Renderer>(); // shaft and blades: hidden while a model is shown
+        ToolModel _model; // owner A's model while it is the visual, else null
 
         // ITelemetryTool
         public string ToolId { get { return _toolId; } }
@@ -119,9 +131,12 @@ namespace SurgSim
             shaft.transform.localRotation = Quaternion.Euler(90f, 0f, 0f);
             shaft.transform.localScale = new Vector3(0.004f, ShaftLength * 0.5f, 0.004f);
             shaft.transform.localPosition = new Vector3(0f, 0f, -JawLength - ShaftLength * 0.5f);
+            _primitives.Add(shaft.GetComponent<Renderer>());
 
             _jawUpper = MakeJaw("JawUpper", color, out _jawUpperR);
             _jawLower = MakeJaw("JawLower", color, out _jawLowerR);
+            _primitives.Add(_jawUpperR);
+            _primitives.Add(_jawLowerR);
 
             // Flat disc on the board under the tip: the only depth cue on a flat screen.
             GameObject shadow = PegTransferSceneBuilder.MakePrimitive(PrimitiveType.Cylinder, toolId + "_shadow", null, new Color(0.05f, 0.05f, 0.05f), false);
@@ -148,6 +163,20 @@ namespace SurgSim
         {
             gameObject.SetActive(visible);
             if (_shadow != null) _shadow.gameObject.SetActive(visible && _shadowOnBoard);
+        }
+
+        /// <summary>
+        /// IToolModelHost: show owner A's model instead of the shaft and blades, or the primitives
+        /// again when model is null. ToolModelLoader owns the model; nothing is destroyed here.
+        /// </summary>
+        public bool AttachToolModel(ToolModel model)
+        {
+            if (_jawUpper == null) return false; // Init has not run: no primitives to swap yet
+            _model = model;
+            if (model != null) model.AttachTo(transform); // tip on this origin, +Z toward the tip
+            for (int i = 0; i < _primitives.Count; i++)
+                if (_primitives[i] != null) _primitives[i].enabled = model == null;
+            return true;
         }
 
         public void ToggleJaw() { SetClosed(!Closed); }
@@ -209,14 +238,17 @@ namespace SurgSim
             Closed = false;
             _jaw = 1f;
             TargetPosition = Home;
+            TipBlocker.Forget(transform); // a reset jumps home, it does not sweep through tissue
             ApplyPose();
         }
 
         // Design section 4: a jaw closing on a critical structure is a critical contact. Runs once per
-        // closure, right after TryGrab (which synced the physics transforms).
+        // closure, right after TryGrab (which synced the physics transforms), while _jaw still holds
+        // the opening the jaw closes from. Every critical structure the closing jaw parts pass through
+        // counts: two tubes between the open blades are two contacts, a tube beside them is none.
         void Bite()
         {
-            ContactProbe.Nearest(transform.position, ContactRadius, _under);
+            ContactProbe.InClosingJaws(_model, _jawUpperR, _jawLowerR, JawOpenAngle, _jaw, _under);
             float now = Time.unscaledTime;
             for (int i = 0; i < _under.Count; i++)
                 if (_under[i] != null && _under[i].Critical) _bite.Touch(_under[i], _toolId, now);
@@ -224,10 +256,10 @@ namespace SurgSim
         }
 
         // While the jaw stays closed on what it bit, the contact continues (no second event). It ends
-        // when the jaw opens, or 0.25 s after the structure left the probe.
+        // when the jaw opens, or 0.25 s after the structure left the closed jaw.
         void KeepBite()
         {
-            ContactProbe.Nearest(transform.position, ContactRadius, _under);
+            ContactProbe.InClosingJaws(_model, _jawUpperR, _jawLowerR, JawOpenAngle, 0f, _under);
             float now = Time.unscaledTime;
             for (int i = 0; i < _under.Count; i++)
                 if (_bite.Contains(_under[i])) _bite.Touch(_under[i], _toolId, now);
@@ -272,6 +304,9 @@ namespace SurgSim
         void Update()
         {
             if (_jawUpper == null) return; // Init has not run yet
+            // The model was destroyed or taken off this tool without a call: show the primitives again.
+            if (!ReferenceEquals(_model, null) && (_model == null || !_model.transform.IsChildOf(transform)))
+                AttachToolModel(null);
 
             // The other grasper took the object (hand-off): this one is empty, so it opens again.
             // Otherwise it would stay closed around nothing and the next press would open, not grab.
@@ -294,10 +329,12 @@ namespace SurgSim
             if (Held == null && !Closed && (GrabHint || FindCandidate() != null)) c = Color.yellow;
             _jawUpperR.material.color = c;
             _jawLowerR.material.color = c;
+            if (_model != null) _model.SetTint(c); // same feedback on owner A's jaws
         }
 
         void ApplyPose()
         {
+            TargetPosition = TipBlocker.Move(transform, TargetPosition, HeldStructure); // stop at solid anatomy
             transform.position = TargetPosition;
             Vector3 dir = TargetPosition - Pivot;
             if (dir.sqrMagnitude > 1e-8f) transform.rotation = Quaternion.LookRotation(dir.normalized, Vector3.up);

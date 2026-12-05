@@ -22,6 +22,8 @@ namespace SurgSim.Core
         public const string CysticDuct = "cystic_duct";
         public const string CysticArtery = "cystic_artery";
         public const string CommonBileDuct = "common_bile_duct";
+        public const string CommonHepaticDuct = "common_hepatic_duct";
+        public const string RightHepaticArtery = "right_hepatic_artery";
         public const string Stomach = "stomach";
         public const string Colon = "colon";
         public const string Duodenum = "duodenum";
@@ -30,7 +32,7 @@ namespace SurgSim.Core
 
         public static readonly string[] Structures =
         {
-            Liver, Gallbladder, CysticDuct, CysticArtery, CommonBileDuct,
+            Liver, Gallbladder, CysticDuct, CysticArtery, CommonBileDuct, CommonHepaticDuct, RightHepaticArtery,
             Stomach, Colon, Duodenum, Pancreas, PortalVeinAndSplenicVein,
         };
 

@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "task_id": "chole_cvs",
+  "about": "What the attending says and asks in each step of chole_cvs, and the decisions it records. Read by the attending and by the five-area assessment. Reviewed against the sources below by an AI agent, not by a clinician. Not for clinical use.",
+  "sources": {
+    "sages_scp": "SAGES Safe Cholecystectomy Program, six strategies, https://www.sages.org/safe-cholecystectomy-program/",
+    "tg18": "Wakabayashi et al. Tokyo Guidelines 2018: safe steps in laparoscopic cholecystectomy for acute cholecystitis, https://doi.org/10.1002/jhbp.517",
+    "multi_society": "Brunt et al. Safe cholecystectomy multi-society practice guideline, https://www.sages.org/publications/guidelines/safe-cholecystectomy-multi-society-practice-guideline/",
+    "way_2003": "Way et al. Causes and prevention of laparoscopic bile duct injuries: analysis of 252 cases, https://pubmed.ncbi.nlm.nih.gov/12677139/"
+  },
+  "steps": [
+    {"step": "retract_gallbladder", "goal": "The gallbladder is lifted so the hepatocystic triangle opens.",
+     "say": "Lift the fundus up and toward the right shoulder.", "source": ["tg18"]},
+    {"step": "clear_triangle", "goal": "The hepatocystic triangle is free of fat and fibrous tissue.",
+     "say": "Clear the triangle. Stay on the gallbladder surface.", "source": ["tg18", "sages_scp"]},
+    {"step": "expose_cystic_plate", "goal": "The lower third of the gallbladder is off the liver bed.",
+     "say": "Free the lower third of the gallbladder from the liver.", "source": ["tg18", "sages_scp"]},
+    {"step": "critical_view", "goal": "Two and only two structures are seen entering the gallbladder.",
+     "say": "Show two structures only, from front and back.", "source": ["sages_scp"]},
+    {"step": "clip_duct", "goal": "The cystic duct is clipped.",
+     "say": "Clip the cystic duct.", "source": ["sages_scp"]},
+    {"step": "clip_artery", "goal": "The cystic artery is clipped.",
+     "say": "Clip the cystic artery.", "source": ["sages_scp"]},
+    {"step": "divide_duct", "goal": "The cystic duct is divided between clips.",
+     "say": "Divide the cystic duct between the clips.", "source": ["sages_scp"]},
+    {"step": "divide_artery", "goal": "The cystic artery is divided between clips.",
+     "say": "Divide the cystic artery between the clips.", "source": ["sages_scp"]}
+  ],
+  "watch": [
+    {"id": "w_cbd_contact", "on": "critical_contact:common_bile_duct",
+     "say": "That is the common bile duct. Work higher, on the gallbladder.", "source": ["tg18", "way_2003"]},
+    {"id": "w_cbd_clip", "on": "clip_placed:common_bile_duct",
+     "say": "Stop. That is not a cystic structure. Call for help.", "source": ["sages_scp", "multi_society"]},
+    {"id": "w_cbd_cut", "on": "cut:common_bile_duct",
+     "say": "Stop. Do not repair this yourself. Call for help.", "source": ["multi_society"]}
+  ],
+  "decisions": [
+    {"id": "d_pause", "role": "pause", "on": "step_complete:critical_view", "replaces": ["c_cvs_pause"],
+     "text": "Pause. Are all three criteria met?",
+     "options": ["Yes, all three", "Not yet"], "accept": [0], "ttl_s": 20,
+     "anchor": "gallbladder", "highlight": ["cystic_duct", "cystic_artery"],
+     "basis": "The momentary pause before clipping, cutting or dividing any ductal structure.",
+     "source": ["sages_scp"]},
+    {"id": "d_bailout", "role": "bailout", "on": "stall",
+     "text": "Progress has stalled. What now?",
+     "options": ["Keep dissecting", "Image the ducts", "Call for help", "Bail out: subtotal or open"],
+     "accept": [1, 2, 3], "ttl_s": 20, "anchor": null, "highlight": [],
+     "basis": "When dissection is not progressing, stop before the zone of risk: image the ducts, get help, or finish by another safe method.",
+     "source": ["sages_scp", "tg18", "multi_society"]}
+  ],
+  "stall": {
+    "after_s": 240,
+    "during": ["clear_triangle", "expose_cystic_plate", "critical_view"],
+    "basis": "Assumption by C: no step completed for four minutes during the dissection counts as stalled. Four minutes is the published benchmark for mobilising the whole triangle in real operations (SAGES 2026 abstract, https://epostersonline.com/sages2026/node/2417?page=1), so one step taking that long is behind. No published stall threshold was found."
+  }
+}
