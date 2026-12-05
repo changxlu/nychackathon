@@ -245,3 +245,5 @@ Paste this at the start of each agent session:
 - [21:40] [team] Contracts at schema_version 1. Demo target is PC-tethered headset with desktop fallback.
 - [22:18] [B-William] B uses Unity built-in physics, not iMSTK (no macOS support). Telemetry `force` is null; C must not require it. Tissue is rigid or jointed.
 - [23:10] [B-William] Unity pinned to 6000.3.30f1. Peg-board sessions carry `case_id` `case_000`, no manifest. `jaw` is 0 closed, 1 open. Schema: `contracts/telemetry.schema.json`.
+- [23:45] [B-William] glTFast negates X on import: in Unity and telemetry +X is the patient's left, +Y superior, +Z posterior. Nobody adds another flip.
+- [23:45] [B-William] `drop` is written only when an object leaves reach and cannot be retrieved. Peg `task_start` is the first grasp; no Enter key.
