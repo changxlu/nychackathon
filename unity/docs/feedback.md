@@ -1,6 +1,6 @@
-# Contact feedback (WORK IN PROGRESS: design only, no code yet)
+# Contact feedback
 
-Status: this file is the agreed design and the binding API for sound, controller rumble and the edge flash. No code has been written or tested. Folders it reserves: `unity/Assets/Scripts/Runtime/Feedback/` and `unity/cs-tests/feedback/`.
+Status: implemented in `unity/Assets/Scripts/Runtime/Feedback/`, tests in `unity/cs-tests/feedback/` (`run.sh`). This file is the design and the API the code follows.
 
 
 Goal: the learner HEARS, FEELS (controller rumble) and SEES (edge flash) what the telemetry record says
@@ -249,7 +249,9 @@ Rules of Feed, in order:
 2. Header -> Reset(), then Mode = "assessed" only if header mode == "assessed", SessionId from the header.
 3. Event -> SplitEvent. Key not in FeedbackConfig.EventKeys (overlay_answer, talk_start, talk_end, anything
    else) -> nothing. Else cue = config.CueForEvent(key). StructureId = arg for critical_contact, clip_placed and
-   cut; null otherwise. For critical_contact remember (structure, T) for rule 4.
+   cut; null otherwise. For critical_contact remember (structure, T) for rule 4, but only when the cue is
+   non-null and allowed in the current mode (an assessed session must not lose the touch sound on a critical
+   structure when no warning plays: the missing sound would be a hint).
 4. Pose -> per tool, compare Contact with that tool's previous Contact. Only a change TO a non-null id (from null
    or from a different id) is a contact start. The first pose line of a tool with a non-null contact counts as a
    start. Contact start on structure X: if a critical_contact:X event was seen with 0 <= T - Tcrit <= CriticalMaskS

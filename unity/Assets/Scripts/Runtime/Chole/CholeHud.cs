@@ -61,6 +61,7 @@ namespace SurgSim
             GUILayout.Label(_sb.ToString(), _label);
             GUILayout.Label(Keys1, _label);
             GUILayout.Label(Keys2, _label);
+            GUILayout.Label(ScopeCamera.HelpText, _label);
 
             if (Task.Mode == Ids.ModePractice)
             {
