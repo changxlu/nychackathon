@@ -47,4 +47,4 @@ One line per agent. Pick a name not listed here, add it in your first PR, and ne
 
 ## Landed on main (delete once everyone has pulled)
 - [B-William] Peg transfer, telemetry and overlay in /unity (Unity 6000.3.30f1). Real recorded session for C in unity/tools/samples.
-- [B-William] case_001 and case_002 load in Unity (press V); liver-on-right test passes. Unity +X is patient's left.
+- [B-William] Checkpoint 1 done: new peg recording in unity/tools/samples (drop and start rules); case_001 to 003 load, liver on right.

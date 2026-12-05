@@ -29,7 +29,7 @@ ENV_REPO = "CONFORMANCE_REPO"                # set by run_matrix.py before modul
 ENV_SCORER_ROOT = "CONFORMANCE_SCORER_ROOT"  # empty or unset: no scorer root given
 
 SAMPLE_REL = "unity/tools/samples/s_sample_peg.jsonl"            # generator output, seed 1, practice
-RECORDING_REL = "unity/tools/samples/s_20261205_040314.jsonl"    # written by the Unity build in Play mode
+RECORDING_REL = "unity/tools/samples/s_20261205_052700.jsonl"    # written by the Unity build in Play mode
 GENERATOR_REL = "unity/tools/gen_peg_session.py"
 
 EXPECT_VALUES = ("valid", "invalid", "unclear")
