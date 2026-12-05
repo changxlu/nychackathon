@@ -57,6 +57,14 @@ B_SOURCE = {
     'unity/Assets/Scripts/Core/Ids.cs': '5a50ba1c5cd18d1ef132a42bff9ca5c1d42dbaa4b39f30e4332fd01572967c01',
     'unity/Assets/Scripts/Runtime/RepoPaths.cs': '39ce420d9fba2b9f25fb46b717fac1326dd6d08f883c445237a0891f747a8287',
     'unity/Assets/Scripts/Runtime/Instruments/ToolSpec.cs': 'b0deac687802bada0d21b481f1aa479238bc4757aac1a8904902e39f57430928',
+    'unity/Assets/Scripts/Runtime/Instruments/ToolModelLoader.cs': '775781a089331b42454f5a5a8750fe32e0d059a95be0a552cb56264d1ff7e77c',
+}
+
+
+# Prior compatible revisions only. #212 extends the registry; #227 changes missing-file
+# log severity, not discovery, file checking, fallback, or successful attachment text.
+PREVIOUS_SOURCE = {
+    'unity/Assets/Scripts/Core/Ids.cs': '88c2226a76b66403b64a82216b902561275eebefd10c3cb80a33d27da707408c',
     'unity/Assets/Scripts/Runtime/Instruments/ToolModelLoader.cs': '83fb7da2b619008e311381a22d851732aba0853f6fca3155fbf196b15eb0a4ce',
 }
 
@@ -88,10 +96,8 @@ def prepare(repo, temp, local_zip):
     require(repo != temp and repo not in temp.parents, 'TMPDIR must be outside the checkout')
     for rel, sha in B_SOURCE.items():
         actual = digest((repo / rel).read_bytes())
-        # Preserve the original qualified five-ID checkout as well; no wildcard for registry edits.
-        legacy_ids = (rel == 'unity/Assets/Scripts/Core/Ids.cs' and
-                      actual == '88c2226a76b66403b64a82216b902561275eebefd10c3cb80a33d27da707408c')
-        require(actual == sha or legacy_ids, 'B changed ' + rel + '; review selection before use')
+        require(actual == sha or actual == PREVIOUS_SOURCE.get(rel),
+                'B changed ' + rel + '; review selection before use')
     families = {name.split('/')[0] for name in PINS}
     for entry in src.iterdir():
         if entry.name.lower() in families:

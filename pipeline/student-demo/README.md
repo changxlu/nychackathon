@@ -1,8 +1,28 @@
 # Student demo with the four full instrument models
 
-**Offline pickup check; not native acceptance or permission to launch.** This opt-in uses [William’s student app](https://github.com/changxlu/nychackathon/pull/201). The [merged launcher](https://github.com/changxlu/nychackathon/pull/204) was written before the [nine-ID registry](https://github.com/changxlu/nychackathon/pull/212) and previously stopped at `Ids.cs` on [the inspected main](https://github.com/changxlu/nychackathon/commit/69e064fd2a35f057c18652b8a8742abb8c47d467). This version accepts those exact bytes in addition to the originally qualified revision. Future registry/loader changes still stop the pickup.
+**Two paths, neither a native acceptance test.** At [ce91cd7](https://github.com/changxlu/nychackathon/commit/ce91cd7d2b351ec4d2d10ca260368fc5197706d5) William [asked A for three absent LFS GLBs or removal of their descriptors](https://github.com/changxlu/nychackathon/blob/ce91cd7d2b351ec4d2d10ca260368fc5197706d5/COMMUNICATION.md#L91). We preserve the accepted descriptors. [#225](https://github.com/changxlu/nychackathon/pull/225) passed its *earlier* host; [#227](https://github.com/changxlu/nychackathon/pull/227) later changed the loader hash by downgrading only missing-file messages to warnings. On ce91cd7 the merged wrapper stops before staging. This version qualifies that exact logging-only revision as well; unknown loader changes still stop.
 
-## Check the files, without Unity
+## Stock catalog in an explicitly designated local checkout
+
+A **fresh stock checkout is still missing all three paths**. This PR contains no new LFS pointers or binary upload. At verification the repository LFS batch reported 404 for all three new full objects; the uploading client lacked Git LFS write authentication. The existing frozen grasper **is** available from remote LFS. Local materialization does not publish anything, fix other checkouts, or replace the long-term [LFS policy](https://github.com/changxlu/nychackathon/blob/ce91cd7d2b351ec4d2d10ca260368fc5197706d5/assets/.gitattributes).
+
+Use the **root of a designated disposable checkout of this change**, not a running demo, to compare the default scanner before/after. No ZIP extraction over the repository, Editor, global config, automatic checkout hook, or `-instrumentsDir` override:
+
+```sh
+python3 -B pipeline/student-demo/materialize_stock.py           # dry run, nothing written
+# If needed: normal Git LFS hydration for ONLY the already tracked grasper (full checkout)
+git lfs pull --include='assets/instruments/grasper/grasper_closed.glb' --exclude='' origin
+python3 -B pipeline/student-demo/verify_stock.py                # incomplete stock: exits 3
+python3 -B pipeline/student-demo/materialize_stock.py --apply   # explicit local writes, 3 missing full GLBs only
+python3 -B pipeline/student-demo/materialize_stock.py --verify # 0 only if all four exact full files match
+python3 -B pipeline/student-demo/verify_stock.py                # independent stock C# discovery + file check + hashes
+```
+
+`materialize_stock.py` reads only the committed [pinned release and full-member hashes](https://github.com/changxlu/nychackathon/blob/ce91cd7d2b351ec4d2d10ca260368fc5197706d5/assets/simulation/portable-physics/model-pins.json), not a user-supplied model. It creates only `clip_applier/clip_applier_loader.glb`, `hook/hook.glb`, and `scissors/scissors.glb` under `assets/instruments`, **never replaces** an existing file, and refuses conflicts, unexpected host revisions, or different/missing descriptors. It never writes the frozen grasper, LODs, frames, adapters, or another stock asset, and does not run Git. Disk-full/collision errors roll back links created in that invocation; a repeated successful run makes no changes. Roll back with the disposable checkout, or remove **only** the new paths listed as `CREATED`, after verifying their hashes. Do not stage these local files for publication without a verified remote LFS upload and clean pull.
+
+`verify_stock.py` needs a .NET 8 SDK (`DOTNET` can point to it); it compiles the checkout’s actual [`ToolSpec.Discover`](https://github.com/changxlu/nychackathon/blob/ce91cd7d2b351ec4d2d10ca260368fc5197706d5/unity/Assets/Scripts/Runtime/Instruments/ToolSpec.cs) and exact [`ToolModelLoader.CheckFile`](https://github.com/changxlu/nychackathon/blob/ce91cd7d2b351ec4d2d10ca260368fc5197706d5/unity/Assets/Scripts/Runtime/Instruments/ToolModelLoader.cs#L544-L563) body without Unity. It reports the default root’s discovery, file state and full SHA-256 for each selected path. Tested stock binding counts: pointer checkout **0/5**, only grasper hydrated **2/5**, three files materialized with grasper still a pointer **3/5**, three materialized plus hydrated grasper **5/5**. None establishes glTFast import, renderer, host attachment, cases, scoring or permission to present.
+
+## Private launcher overlay (different from stock), without Unity
 
 From the repo root on the **fix revision**, use the [archive now on main](https://github.com/changxlu/nychackathon/pull/178); no download, case, web server or Editor is needed:
 

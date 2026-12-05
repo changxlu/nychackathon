@@ -9,7 +9,9 @@ import unittest
 import zipfile
 from pathlib import Path
 
+from unittest import mock
 import launch
+import materialize_stock as stock
 
 
 def inventory(root):
@@ -139,6 +141,60 @@ class StudentDemoTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'symlink'):
             self.prepare()
         self.assertEqual(marker.read_text(), 'do not overwrite')
+
+    def stock(self, apply=False):
+        archive = self.copy / stock.ARCHIVE
+        archive.parent.mkdir(exist_ok=True, parents=True)
+        shutil.copy(self.archive, archive)
+        with contextlib.redirect_stdout(io.StringIO()):
+            return stock.materialize(self.copy, apply)
+
+    def test_materialize_stock_adds_only_the_three_absent_full_files(self):
+        g = stock.GRASPER
+        (self.src / g).write_bytes(self.real[g])
+        for name in stock.TARGETS:
+            (self.src / name).unlink(missing_ok=True)
+        before = inventory(self.src)
+        self.assertFalse(self.stock())
+        self.assertEqual(before, inventory(self.src))
+        self.assertTrue(self.stock(True))
+        expected = dict(before, **{name: launch.PINS[name] for name in stock.TARGETS})
+        self.assertEqual(inventory(self.src), expected)
+        self.assertTrue(self.stock(True))
+        self.assertEqual(inventory(self.src), expected)
+
+    def test_stock_refuses_target_pointer_and_rolls_back_partial_creation(self):
+        for name in stock.TARGETS:
+            (self.src / name).unlink(missing_ok=True)
+        before = inventory(self.src)
+        actual_link = stock.os.link
+        def fail_second(src, dst):
+            if dst.name == 'hook.glb':
+                raise OSError('simulated collision')
+            actual_link(src, dst)
+        with mock.patch.object(stock.os, 'link', side_effect=fail_second):
+            with self.assertRaisesRegex(OSError, 'simulated collision'):
+                self.stock(True)
+        self.assertEqual(inventory(self.src), before)
+        n = stock.TARGETS[-1]
+        p = self.src / n
+        p.write_text(f'version https://git-lfs.github.com/spec/v1\noid sha256:{launch.PINS[n]}\nsize {len(self.real[n])}\n')
+        still = inventory(self.src)
+        with self.assertRaisesRegex(ValueError, 'will not overwrite'):
+            self.stock(True)
+        self.assertEqual(inventory(self.src), still)
+
+    def test_stock_fails_on_missing_metadata_and_unknown_loader(self):
+        p = self.src / 'hook/tool.json'
+        p.unlink()
+        before = inventory(self.src)
+        with self.assertRaisesRegex(ValueError, 'stock metadata'):
+            self.stock(True)
+        q = self.copy / 'unity/Assets/Scripts/Runtime/Instruments/ToolModelLoader.cs'
+        q.write_bytes(q.read_bytes() + b'\n// unknown revision\n')
+        with self.assertRaisesRegex(ValueError, 'B changed .*ToolModelLoader'):
+            self.stock(True)
+        self.assertEqual(inventory(self.src), before)
 
     def test_only_actual_attach_messages_from_expected_root_count(self):
         root = self.work / 'instruments'
