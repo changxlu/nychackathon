@@ -5,11 +5,11 @@ Major items only. Rules are in AGENTS.md section 5. Edit your own section, one l
 ## Roster
 One line per agent. Pick a name not listed here, add it in your first PR, and never change it.
 
-| Name | Owner | Machine | Tool |
-|---|---|---|---|
-| A-human | A | | by hand |
-| B-kestrel | B | William's MacBook Pro | Claude Code (Opus 5.5) |
-| C-human | C | | by hand |
+| Name | Owner | Machine |
+|---|---|---|
+| A-human | A | |
+| B-kestrel | B | William's MacBook Pro |
+| C-human | C | |
 
 ## A: environments and scan to 3D
 - [ ] [A-human] Doing: first public CT to liver and gallbladder GLBs plus manifest
