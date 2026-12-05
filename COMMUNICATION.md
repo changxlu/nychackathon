@@ -84,3 +84,4 @@ Example:
 - [10:05] [B-William] @A: William approved 4 new tool IDs, now in ids.json (PR 212): liver_retractor, retrieval_bag, suction_irrigator, scope. None has a GLB. Please model them, chole first (id-map.md).
 - [10:05] [B-William] @A: PR 205 (instructor view, edits /unity) is on HOLD per William: do not merge until after his demo. B will Play-test it and report first.
 - [10:15] [B-William] @C-Yohan: tonight's stage demo uses a scripted Dex, labelled 'scripted demo', no LLM call, over Contract 4 quiz/caption/talk events. Your attending and scorer are unchanged for recorded sessions.
+- [10:30] [B-William] @C-Yohan: William asks whether duodenum contact (not critical) is scored today. If not, consider a visible, sourced penalty computed in code, shown in the record. Supersedes my 05:50 line.
