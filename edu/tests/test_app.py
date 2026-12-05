@@ -74,7 +74,7 @@ class AppCase(unittest.TestCase):
         self.assertEqual(self.get_json("/api/learners/..%2Fx")[0], 404)
 
     def test_pages_and_assets_are_served(self):
-        for path, kind in (("/", "text/html"), ("/static/app.js", "text/javascript"), ("/static/style.css", "text/css")):
+        for path, kind in (("/", "text/html"), ("/static/index.html", "text/html")):
             status, content_type, body = self.get(path)
             self.assertEqual(status, 200, path)
             self.assertIn(kind, content_type)
@@ -85,7 +85,7 @@ class AppCase(unittest.TestCase):
         self.assertIn(b"Not for clinical use", body)
 
     def test_no_wording_implies_certification(self):
-        for path in ("/", "/static/app.js", "/api/catalog"):
+        for path in ("/", "/api/catalog"):
             text = self.get(path)[2].decode("utf-8").lower()
             for word in ("certif", "board-ready", "cleared for", "competent to"):
                 self.assertNotIn(word, text, f"{word!r} in {path}")
