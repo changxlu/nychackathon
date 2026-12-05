@@ -107,8 +107,10 @@ def prompt_for(score: dict, rows: list, rubric: dict) -> str:
         "You are a surgical attending giving feedback on one SIMULATED training attempt.\n"
         "Write two or three short sentences of coaching for the learner.\n"
         "Rules you must follow:\n"
-        "- Write no numbers at all, in digits or in words. The page shows the measured numbers beside your text.\n"
-        "- Do not mention the result: no pass, fail, success or target met. The page shows it.\n"
+        "- Write no numbers at all, in digits or in words. That includes one, once, single, both is fine, "
+        "no 'one hand' (say 'a hand'), no 'three criteria' (say 'the criteria'). The page shows the measured numbers.\n"
+        "- Do not mention the result or how many errors there were: no pass, fail, success, score, target or limit, "
+        "and never 'no drops' or 'no errors'. The page shows it.\n"
         "- Do not say or imply the learner is certified, licensed, cleared, competent, qualified or ready to operate.\n"
         "- Coach on technique only. Plain words, second person, no lists. Say 'transfer', not 'pass', for handing over an object.\n\n"
         "Result:\n" + json.dumps(facts, indent=1)
