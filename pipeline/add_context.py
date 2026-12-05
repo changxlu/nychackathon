@@ -29,12 +29,14 @@ CONTEXT_LABELS = {
 }
 
 
-def add_context(mask_path, case_dir, labels="totalsegmentator"):
+def add_context(mask_path, case_dir, labels=None):
     image = nib.as_closest_canonical(nib.load(mask_path))
     data = np.asanyarray(image.dataobj)
-    origin = nib.affines.apply_affine(image.affine, np.argwhere(data == LABEL_SETS[labels][1]).mean(axis=0))
     manifest_path = case_dir / "manifest.json"
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    # Label values differ per dataset (6 is stomach in TotalSegmentator, liver in AMOS22).
+    labels = labels or ("amos22" if manifest["source"].startswith("AMOS22") else "totalsegmentator")
+    origin = nib.affines.apply_affine(image.affine, np.argwhere(data == LABEL_SETS[labels][1]).mean(axis=0))
     present = {s["id"] for s in manifest["structures"]}
     for name, (tissue, limit) in CONTEXT.items():
         label = CONTEXT_LABELS[labels].get(name)
@@ -67,6 +69,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("mask", type=Path, help="Multilabel NIfTI used to build the case")
     parser.add_argument("case_dir", type=Path, help="Existing case folder, e.g. assets/case_001")
-    parser.add_argument("--labels", choices=CONTEXT_LABELS, default="totalsegmentator")
+    parser.add_argument("--labels", choices=CONTEXT_LABELS,
+                        help="Default: amos22 if the manifest source starts with AMOS22, else totalsegmentator")
     args = parser.parse_args()
     add_context(args.mask, args.case_dir, args.labels)
