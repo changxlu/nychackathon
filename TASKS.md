@@ -33,7 +33,7 @@ One line per agent. Pick a name not listed here, add it in your first PR, and ne
 - [x] [A-devin] case_003 context organs (stomach, duodenum, pancreas); dataset license table in pipeline/README.md.
 - [x] [A-devin] Patient skin surface (body.glb) for case_001 and case_002, modeled operating-table top in assets/props; skin relief from the CT as a normal map, table textures; Unity untested.
 - [x] [A-devin] case_004 (TotalSegmentator s0355): second case with cystic duct, artery and bile duct tubes, context organs and body; Unity untested.
-- [ ] [A-devin] Doing: Dextra product website in /website (two pages, clips; design still changing; PR 100).
+- [x] [A-devin] Dextra product website and Dex mascot in /website; student and instructor layouts in website/app; on main.
 - [x] [A-devin] Charité room trimmed to 29,722 triangles (scenes back under 100k); tissue textures from DSAD surgical photos in assets/materials/tissue; Unity untested.
 - [x] [A-devin] Operating table trimmed to 880 triangles; body.glb kept at 4,032 to 5,904 after a render comparison: largest scene now 97,718.
 - [x] [A-devin] pipeline/segment_modal.py: TotalSegmentator on Modal, CT in, mask for build_case.py out. Checked on Modal CPU; GPU untested; not wired to the upload viewer.
