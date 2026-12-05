@@ -64,6 +64,7 @@ namespace SurgSim
         readonly List<GameObject> _made = new List<GameObject>();
         readonly List<KeyValuePair<MeshFilter, Mesh>> _swapped = new List<KeyValuePair<MeshFilter, Mesh>>();
         readonly List<Behaviour> _disabled = new List<Behaviour>();
+        readonly List<Behaviour> _homeLocked = new List<Behaviour>();
         GUIStyle _title, _text, _small, _button;
         Coroutine _routine;
 
@@ -73,6 +74,22 @@ namespace SurgSim
             foreach (string f in new[] { "-noHome", "-task", "-case", "-replay", "-taskLaunch", "-overlayDebug", "-executeMethod" })
                 if (RepoPaths.HasFlag(f)) skip = true;
             _phase = skip ? Phase.Off : Phase.Home;
+            LockHome(!skip);
+        }
+
+        // Behind the home screen no task or case key may act (F2, V, Space on the peg board).
+        void LockHome(bool locked)
+        {
+            if (!locked)
+            {
+                foreach (Behaviour b in _homeLocked) if (b != null) b.enabled = true;
+                _homeLocked.Clear();
+                return;
+            }
+            var all = new Behaviour[] { Chole, Chole != null ? Chole.View : null, DesktopInput, InstrumentRack.Instance,
+                                        Chole != null ? Chole.PegTask : null };
+            foreach (Behaviour b in all)
+                if (b != null && b.enabled && !_homeLocked.Contains(b)) { b.enabled = false; _homeLocked.Add(b); }
         }
 
         void Update()
@@ -123,6 +140,7 @@ namespace SurgSim
         {
             if (_phase != Phase.Home && _phase != Phase.Off) return;
             _error = null;
+            LockHome(false);
             _phase = Phase.Loading;
             Run(Open());
         }
@@ -202,6 +220,7 @@ namespace SurgSim
             _error = why;
             Restore();
             _phase = Phase.Home;
+            LockHome(true);
         }
 
         void Stop(bool leaveScene)
@@ -210,6 +229,7 @@ namespace SurgSim
             Restore();
             if (leaveScene && Chole != null && Chole.Active) Chole.Leave();
             _phase = Phase.Home;
+            LockHome(true);
         }
 
         void Restore()
@@ -220,6 +240,7 @@ namespace SurgSim
             _made.Clear();
             if (_body != null)
             {
+                foreach (Transform p in _body) if (p.name.StartsWith("Patch_plate_")) p.gameObject.SetActive(true);
                 _body.gameObject.SetActive(true);
                 _body.SetPositionAndRotation(_bodyRestPos, _bodyRestRot);
             }
@@ -301,6 +322,8 @@ namespace SurgSim
             var patches = new List<Transform>();
             GameObject root = GameObject.Find("CholeDissectionPatches");
             if (root != null) foreach (Transform p in root.transform) if (p.gameObject.activeSelf) patches.Add(p);
+            // The cystic plate patches ride on the gallbladder, not under the patch root.
+            foreach (Transform p in _body) if (p.name.StartsWith("Patch_plate_") && p.gameObject.activeSelf) patches.Add(p);
 
             Sweep[] sweep = _targets.steps.clear_triangle != null ? _targets.steps.clear_triangle.sweep : null;
             int stops = Mathf.Max(patches.Count, sweep != null ? sweep.Length : 0);
@@ -355,19 +378,23 @@ namespace SurgSim
             foreach (ClipStep step in new[] { _targets.steps.clip_duct, _targets.steps.clip_artery })
             {
                 if (step == null || step.clips == null) continue;
+                float cutS = step == _targets.steps.clip_duct ? CutS(_targets.steps.divide_duct) : CutS(_targets.steps.divide_artery);
                 foreach (Mark stop in step.clips)
                 {
                     Vector3 pos = World(stop.pos);
                     if (applier != null) yield return MoveTip(applier, pos, 1.3f);
                     yield return Wait(0.35f);
-                    MakeClip(pos, Dir(stop.tangent), Dir(stop.approach));
+                    // s runs from the gallbladder: a clip before the cut leaves with the specimen.
+                    MakeClip(pos, Dir(stop.tangent), Dir(stop.approach), stop.s < cutS);
                     yield return Wait(0.35f);
                 }
             }
             if (applier != null) yield return MoveTip(applier, applier.Home, 1.2f);
         }
 
-        void MakeClip(Vector3 pos, Vector3 tangent, Vector3 approach)
+        static float CutS(CutStep step) { return step != null && step.cut != null ? step.cut.s : -1f; }
+
+        void MakeClip(Vector3 pos, Vector3 tangent, Vector3 approach, bool onSpecimen)
         {
             GameObject go = GameObject.CreatePrimitive(PrimitiveType.Cube);
             go.name = "DemoClip";
@@ -379,6 +406,7 @@ namespace SurgSim
             go.transform.localScale = new Vector3(0.0016f, 0.0012f, 0.0075f);
             Renderer r = go.GetComponent<Renderer>();
             if (r != null) r.material.color = new Color(0.82f, 0.82f, 0.86f);
+            if (onSpecimen && _body != null) go.transform.SetParent(_body, true);
             _made.Add(go);
         }
 
@@ -550,7 +578,7 @@ namespace SurgSim
         [Serializable] class ViewStep { public float[] look_at; }
         [Serializable] class ClipStep { public string structure; public Mark[] clips; }
         [Serializable] class CutStep { public string structure; public Mark cut; }
-        [Serializable] class Mark { public float[] pos; public float[] tangent; public float[] approach; }
+        [Serializable] class Mark { public float s; public float[] pos; public float[] tangent; public float[] approach; }
 
         // ------------------------------------------------------------------------------------------
         // Screen
@@ -577,7 +605,7 @@ namespace SurgSim
                 else
                 {
                     if (GUI.Button(new Rect(w * 0.5f - 130, h * 0.5f - 10, 260, 60), "Simulate", _button)) Simulate();
-                    if (GUI.Button(new Rect(w * 0.5f - 130, h * 0.5f + 66, 260, 34), "Free practice (peg board)")) _phase = Phase.Off;
+                    if (GUI.Button(new Rect(w * 0.5f - 130, h * 0.5f + 66, 260, 34), "Free practice (peg board)")) { LockHome(false); _phase = Phase.Off; }
                     if (_error != null) GUI.Label(new Rect(w * 0.1f, h * 0.5f + 112, w * 0.8f, 44), "Could not start: " + _error, _small);
                 }
                 GUI.Label(new Rect(0, h - 40, w, 30), Notice, _small);
@@ -609,6 +637,6 @@ namespace SurgSim
             GUI.color = old;
         }
 
-        void OnDestroy() { Restore(); }
+        void OnDestroy() { Restore(); LockHome(false); }
     }
 }
