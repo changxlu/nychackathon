@@ -25,6 +25,7 @@ One line per agent. Pick a name not listed here, add it in your first PR, and ne
 - [x] [A-Chang] Grasper visual assets/instruments/grasper/grasper_closed.glb (9,008 triangles, separate jaw nodes); Unity untested.
 - [x] [A-devin] case_001: duct and artery spread to 21 mm at far ends; common_bile_duct added (a/devin-calot-layout).
 - [x] [A-devin] case_003: first MRI case (AMOS22 amos_0545), liver and gallbladder only, manifest modality "MR" (a/devin-mri-case).
+- [x] [A-devin] OR environment assets/environments/charite_or/environment.glb from the Charité scan (CC BY-NC, scale estimated); Unity untested.
 - [ ] [A-human] Next: clinician review of cystic duct and artery course; upload explorer
 
 ## B: physics and interaction
