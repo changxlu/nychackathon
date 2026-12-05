@@ -31,7 +31,7 @@ python3 -m http.server 8080 --directory website   # then open http://localhost:8
 
 ## Media rules
 
-- Captions say what each picture is. Renders are labelled as renders, never as headset footage.
+- Both clips and their posters carry "Not for clinical use" in the frame, so the notice travels with the file. Captions say what each picture is. Renders are labelled as renders, never as headset footage.
 - The cystic duct and artery in the clips are the hand-modelled teaching tubes; the caption says so.
 - Anatomy is from the TotalSegmentator CT dataset (CC BY 4.0), credited in the footer of both pages. The Charité room is CC BY-NC and is not used on the site.
 - Clips play muted and looped without JavaScript; under `prefers-reduced-motion` the still poster is shown instead.
