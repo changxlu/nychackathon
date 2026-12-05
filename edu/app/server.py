@@ -37,6 +37,7 @@ from pathlib import Path
 from edu.judge import claude
 from edu.judge.feedback import coaching
 from edu.reports import collect, curriculum_progress, insurer_report, load_curriculum, program_grid, to_markdown
+from edu.scorer.smoothness import motion
 from edu.scorer import cards_in_window, load_overlay_log, load_rubric, load_task, metric_rows, quiz_marks, score_file
 
 APP = Path(__file__).resolve().parent
@@ -178,7 +179,7 @@ class Library:
                                      "right_answer": pick(mark["answer"]), "correct": mark["correct"],
                                      "counted": mark["counted"]}
         detail.update(score=score, steps=task["steps"], rows=metric_rows(task, score["metrics"]),
-                      events=events, paths=paths, start=start, end=end,
+                      events=events, paths=paths, start=start, end=end, motion=motion(paths, start, end),
                       has_overlay_log=overlay_path is not None)
         return detail
 
