@@ -65,7 +65,9 @@ class FakeSessions(ScorerCase):
         self.assertEqual(result["flags"], [])
 
     def test_assessed_session_passes(self):
-        result = score_file(REPO / "sessions" / "fake_peg_assessed.jsonl")
+        result = score_file(REPO / "sessions" / "fake_peg_assessed.jsonl",
+                            overlay_log_path=REPO / "edu" / "fixtures" / "fake_peg_assessed.overlay.jsonl")
+        self.assertEqual(result["flags"], [])
         self.assertEqual(result["metrics"]["time_s"], 44.6)
         self.assertIs(result["pass"], True)
         self.assertEqual(result["assists"], 0)
@@ -171,8 +173,89 @@ class FailLoudly(ScorerCase):
         self.assertRejected(COMPLETE, "no task file", task_id="chole_cvs")
 
     def test_wrong_schema_version(self):
+        for bad in (2, "1", 1.0, True):
+            with self.assertRaises(ScoringError, msg=repr(bad)):
+                score_file(self.write(COMPLETE, schema_version=bad), load_task(PEG_TASK))
+
+    def test_case_that_does_not_exist(self):
+        self.assertRejected(COMPLETE, "no manifest for case", case_id="case_999")
+
+    def test_case_id_cannot_point_outside_the_assets_folder(self):
+        self.assertRejected(COMPLETE, "is not a case ID", case_id="../assets/case_000")
+
+    def test_bad_rot_jaw_and_quiz_choice_are_rejected(self):
+        self.assertRejected(COMPLETE + [pose(1.0, rot="nope")], "'rot'")
+        self.assertRejected(COMPLETE + [pose(1.0, jaw="open")], "'jaw'")
+        self.assertRejected(COMPLETE + [{"t": 5.0, "event": "overlay_answer", "id": "q_1", "choice": True}], "overlay_answer")
+
+    def test_incomplete_pose_lines_and_time_going_backwards_are_flagged(self):
+        result = self.score(COMPLETE + [{"t": 1.0, "tool": "grasper_L", "pos": [0, 0, 0]}])
+        self.assertIn("pose_missing_fields", result["flags"])
+        path = self.write(COMPLETE)
+        with open(path, "a", encoding="utf-8") as fh:
+            fh.write(json.dumps(pose(3.0)) + "\n")  # after task_end at 40 s, so t goes backwards
+        self.assertIn("time_out_of_order", score_file(path)["flags"])
+
+    def test_events_after_task_end_are_flagged(self):
+        result = self.score(COMPLETE + [{"t": 45.0, "event": "drop"}])
+        self.assertEqual(result["metrics"]["drops"], 0)
+        self.assertIn("events_outside_task_window", result["flags"])
+
+
+class BadFiles(ScorerCase):
+    """Every unreadable input ends as exit code 2 with a message, never a traceback."""
+
+    def run_cli(self, *args):
+        from edu.scorer.score import main
+        import contextlib, io
+        err = io.StringIO()
+        with contextlib.redirect_stderr(err), contextlib.redirect_stdout(io.StringIO()):
+            code = main([str(a) for a in args])
+        return code, err.getvalue()
+
+    def test_unreadable_inputs_exit_2(self):
+        good = self.write(COMPLETE)
+        junk = self.tmp / "junk.json"; junk.write_text("{not json", encoding="utf-8")
+        binary = self.tmp / "binary.jsonl"; binary.write_bytes(b"\xff\xfe\x00bad")
+        null_metric = self.tmp / "null.json"
+        null_metric.write_text(json.dumps({"schema_version": 1, "task_id": "fls_peg_transfer",
+                                           "steps": ["transfer_out", "transfer_back"], "metrics": {"time_s": None}}))
+        not_object = self.tmp / "list.jsonl"; not_object.write_text("[1, 2]\n", encoding="utf-8")
+        cases = {
+            "bad JSON in --task": (good, "--task", junk),
+            "null metric spec": (good, "--task", null_metric),
+            "bad JSON in overlay log": (good, "--overlay-log", junk),
+            "non-object line in overlay log": (good, "--overlay-log", not_object),
+            "non-UTF-8 session": (binary,),
+            "directory as session": (self.tmp,),
+            "missing session": (self.tmp / "nope.jsonl",),
+            "missing history folder": (good, "--history", self.tmp / "nope"),
+        }
+        for name, args in cases.items():
+            code, message = self.run_cli(*args)
+            self.assertEqual(code, 2, name)
+            self.assertTrue(message.startswith("scorer: "), name)
+
+    def test_bad_manifest_exits_2(self):
+        assets = self.tmp / "assets"
+        (assets / "case_001").mkdir(parents=True)
+        for content in ("{not json", json.dumps({"structures": [{"mesh": "x.glb"}]})):
+            (assets / "case_001" / "manifest.json").write_text(content, encoding="utf-8")
+            code, message = self.run_cli(self.write(COMPLETE, case_id="case_001"), "--assets", assets)
+            self.assertEqual(code, 2, content)
+
+    def test_one_unreadable_history_file_is_skipped_not_fatal(self):
+        history = self.tmp / "history"; history.mkdir()
+        (history / "broken.jsonl").write_bytes(b"\xff\xfe\x00bad")
+        result = score_file(self.write(COMPLETE), history_dir=history)
+        self.assertIn("history_skipped:broken.jsonl", result["flags"])
+
+    def test_complete_garbage_last_line_is_an_error_not_a_truncation(self):
+        path = self.write(COMPLETE)
+        with open(path, "a", encoding="utf-8") as fh:
+            fh.write("garbage line\n")
         with self.assertRaises(ScoringError):
-            score_file(self.write(COMPLETE, schema_version=2), load_task(PEG_TASK))
+            score_file(path)
 
 
 class Honesty(ScorerCase):
@@ -213,9 +296,54 @@ class Honesty(ScorerCase):
         session = self.write(COMPLETE + [{"t": 5.0, "event": "talk_start"}, {"t": 7.0, "event": "talk_end"}])
         self.assertEqual(score_file(session, overlay_log_path=log)["assists"], 2)
 
+    def overlay(self, *lines, session_id="s_t"):
+        path = self.tmp / "overlay.jsonl"
+        head = [] if session_id is None else [{"schema_version": 1, "session_id": session_id}]
+        path.write_text("".join(json.dumps(x) + "\n" for x in head + list(lines)), encoding="utf-8")
+        return path
+
     def test_quiz_card_in_assessed_mode_is_flagged(self):
-        result = score_file(self.write(COMPLETE, mode="assessed"), overlay_log_path=OVERLAY)
+        log = self.overlay({"t": 5.0, "cmd": "overlay_show", "id": "q_1", "kind": "quiz", "text": "x",
+                            "options": ["a", "b"], "answer": 0})
+        result = score_file(self.write(COMPLETE, mode="assessed"), overlay_log_path=log)
         self.assertIn("hint_or_quiz_in_assessed_mode", result["flags"])
+
+    def test_practice_without_overlay_log_says_hints_are_uncounted(self):
+        self.assertIn("hints_uncounted_no_overlay_log", self.score(COMPLETE)["flags"])
+
+    def test_overlay_log_for_another_session_is_rejected(self):
+        with self.assertRaises(ScoringError) as caught:
+            score_file(self.write(COMPLETE), overlay_log_path=OVERLAY)  # that log belongs to fake_peg
+        self.assertIn("overlay log is for session 'fake_peg'", str(caught.exception))
+
+    def test_overlay_log_that_names_no_session_is_flagged(self):
+        log = self.overlay({"t": 5.0, "cmd": "overlay_show", "id": "h_1", "kind": "hint", "text": "x"}, session_id=None)
+        result = score_file(self.write(COMPLETE), overlay_log_path=log)
+        self.assertIn("overlay_log_names_no_session", result["flags"])
+        self.assertEqual(result["assists"], 1)
+
+    def test_cards_shown_outside_the_task_window_are_not_counted(self):
+        log = self.overlay({"t": 5.0, "cmd": "overlay_show", "id": "h_1", "kind": "hint", "text": "x"},
+                           {"t": 500.0, "cmd": "overlay_show", "id": "h_2", "kind": "hint", "text": "x"})
+        self.assertEqual(score_file(self.write(COMPLETE), overlay_log_path=log)["assists"], 1)
+
+    def test_a_question_counts_even_if_the_answer_comes_after_task_end(self):
+        late = COMPLETE + [{"t": 39.5, "event": "talk_start"}, {"t": 41.0, "event": "talk_end"}]
+        self.assertEqual(self.score(late)["assists"], 1)
+        unanswered = COMPLETE + [{"t": 10.0, "event": "talk_start"}]
+        self.assertEqual(self.score(unanswered)["assists"], 1)
+
+    def test_feedback_shows_the_same_number_as_metrics(self):
+        long_run = COMPLETE[:3] + [{"t": 12345.678, "event": "task_end"}, pose(1.0), pose(2.0, pos=(1234.5674, 0, 0))]
+        result = self.score(long_run)
+        self.assertEqual(result["metrics"]["time_s"], 12345.68)
+        self.assertTrue(any(line.startswith("Time: 12345.68 s") for line in result["feedback"]), result["feedback"])
+        self.assertTrue(any(line.startswith("Path length: 1234.567 m") for line in result["feedback"]), result["feedback"])
+
+    def test_entrustment_feedback_says_simulated(self):
+        result = score_file(REPO / "sessions" / "fake_peg_assessed.jsonl")
+        self.assertTrue(any("Simulated entrustment level 3" in line and "Not an official assessment" in line
+                            for line in result["feedback"]), result["feedback"])
 
 
 class Entrustment(ScorerCase):
