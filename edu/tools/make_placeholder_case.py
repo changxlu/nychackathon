@@ -7,7 +7,7 @@ before those structures are hand-modeled. Stdlib only.
 It lives under /edu, not /assets: /assets is A's folder and its GLBs go
 through Git LFS. Pass `--assets edu/fixtures/assets` to the scorer to use it.
 
-    python edu/tools/make_placeholder_case.py     # writes edu/fixtures/assets/case_000/
+    python edu/tools/make_placeholder_case.py     # writes edu/fixtures/assets/case_999/
 
 Meshes follow AGENTS.md 2.1: standard glTF, meters, right-handed, +Y up,
 +X is patient right, and every mesh shares the case origin. Vertex positions
@@ -22,7 +22,7 @@ import sys
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
-CASE_ID = "case_000"
+CASE_ID = "case_999"  # not case_000: that ID means "no anatomy" in B's telemetry
 
 # id, centre (m, case coordinates), radius (m), critical, tissue, RGBA
 STRUCTURES = [

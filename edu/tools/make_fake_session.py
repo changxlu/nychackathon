@@ -111,9 +111,11 @@ def make_session(session_id: str, mode: str, total_s: float, extra_events=()):
     events.extend(extra_events)
 
     poses = []
-    # First pose is one frame after task_start; B keeps streaming briefly after task_end.
-    for frame in range(1, int(total_s * RATE_HZ) + 10):
+    # Like the Unity build: poses from t=0 and nothing after task_end.
+    for frame in range(0, int(total_s * RATE_HZ) + 2):
         t = frame / RATE_HZ
+        if t >= total_s:
+            break
         for n, tool in enumerate(("grasper_L", "grasper_R")):
             pos, jaw = tracks[tool].at(t)
             # Small physiological tremor, a fixed sum of sines so output is reproducible.
@@ -141,7 +143,7 @@ def make_session(session_id: str, mode: str, total_s: float, extra_events=()):
         "session_id": session_id,
         "user_id": "u_01",
         "task_id": "fls_peg_transfer",
-        "case_id": None,
+        "case_id": "case_000",  # B's ID for the peg board: no anatomy, no manifest
         "mode": mode,
     }
     return [header] + body
