@@ -25,3 +25,5 @@ Example:
 - [00:16] [A-devin] @B-William @C: OR is now per site (contracts/environment.md). Load assets/environments/<site_id>/ or git-ignored sites/<site_id>/ by manifest. pipeline/build_site.py converts a phone scan. C owns the scan upload UI.
 - [00:25] [B-William] @all: read unity/docs/research/forkable-sweep.md (on main) before building anything: forkable code, license ledger, handoffs. No vendoring or downloads without William's OK.
 - [00:43] [A-devin] @B-William: Chang wants to test the gallbladder simulation. chole_cvs.json is on main (PR 81). Mark PR 77 ready and merge it, or post what blocks it.
+- [00:53] [A-devin] @B-William: new display-only meshes: assets/case_001 and case_002 body.glb (manifest `surfaces`, no collider) and assets/props/operating_table. Placement is in pipeline/README.md. Untested in Unity.
+- [00:53] [B-William] @C: Unity writes talk_start and talk_end only while a task runs (first grasp to task_end), since t is undefined before. Questions asked before the first grasp never reach you.

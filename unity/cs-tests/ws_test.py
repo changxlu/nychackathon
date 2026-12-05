@@ -3,6 +3,7 @@
 
 Run from unity/cs-tests:  python3 ws_test.py
 Starts `dotnet run --project Tests -- serve <port>` and drives it over stdin/stdout.
+The port is a free one picked by the OS, never 8765.
 Set WS_TEST_SERVER_CMD to drive a prebuilt server on another runtime instead (mono-tests.sh does this).
 """
 import asyncio
@@ -113,6 +114,117 @@ def recv_exact(s, n):
             break
         buf += chunk
     return buf
+
+
+async def nothing_arrives(ws, seconds=0.3):
+    """True when the client receives no message within `seconds`."""
+    try:
+        got = await asyncio.wait_for(ws.recv(), seconds)
+    except asyncio.TimeoutError:
+        return True
+    except websockets.ConnectionClosed:
+        return False
+    print("     unexpected message: %r" % (got[:120],), flush=True)
+    return False
+
+
+async def late_join(srv, url, a):
+    """Late join (WsServer.BeginSession / EndSession). `a` is connected and has nothing unread.
+
+    A client that connects while a session is open gets the session header as its first frame, then the
+    lines broadcast from then on: none earlier, none missing, none twice. Leaves `a` connected with
+    nothing unread and no other client attached.
+    """
+    h1 = '{"schema_version":1,"session_id":"s_late_1","user_id":"u_01","task_id":"fls_peg_transfer","case_id":"case_000","mode":"practice"}'
+    h2 = '{"schema_version":1,"session_id":"s_late_2","user_id":"u_01","task_id":"chole_cvs","case_id":"case_001","mode":"assessed"}'
+    start = '{"t":0,"event":"task_start"}'
+    end = '{"t":9.5,"event":"task_end"}'
+
+    def connect():
+        return websockets.connect(url, max_size=None, max_queue=None, compression=None)
+
+    check("late join: only the first client is attached", await srv.wait_count(1) == 1)
+
+    # --- connected before the task: nothing until it begins, then the header exactly once
+    await srv.cmd("begin " + h1, "BEGAN")
+    await srv.cmd("bcast " + start, "SENT")
+    got = [await asyncio.wait_for(a.recv(), 5) for _ in range(2)]
+    check("late join: client connected before the session gets header, then task_start", got == [h1, start], got)
+
+    # --- connected mid-session, stream idle: header first, no replay
+    j = await connect()
+    got = await asyncio.wait_for(j.recv(), 5)
+    check("late join: first frame of a mid-session client is the header", got == h1, got)
+    check("late join: earlier lines are not replayed", await nothing_arrives(j))
+    await srv.cmd("bcast l1", "SENT")
+    ga = await asyncio.wait_for(a.recv(), 5)
+    gj = await asyncio.wait_for(j.recv(), 5)
+    check("late join: both get the next line, the early client no second header", ga == "l1" and gj == "l1", (ga, gj))
+
+    # --- busy stream: clients connect between two of its lines
+    n, gap_us, every = 4000, 500, 400  # two seconds of lines, a new client every 400 lines
+    srv.proc.stdin.write(("busy %d %d\n" % (n, gap_us)).encode())
+    await srv.proc.stdin.drain()
+    seen_a = []
+    joiners = []  # (client, number of stream lines `a` had received when the connect began)
+    for k in range(1, n // every):
+        while len(seen_a) <= k * every:
+            seen_a.append(await asyncio.wait_for(a.recv(), 10))
+        at = len(seen_a)
+        joiners.append((await connect(), at))
+    await srv.expect("BUSYDONE", timeout=60)
+    await srv.cmd("end " + end, "ENDED")
+    while len(seen_a) < n + 1:
+        seen_a.append(await asyncio.wait_for(a.recv(), 10))
+    want = ["p%d" % i for i in range(n)] + [end]
+    check("late join: client connected all along gets the whole busy stream in order, then task_end", seen_a == want)
+    seen_j = [await asyncio.wait_for(j.recv(), 10) for _ in range(n + 1)]
+    check("late join: so does the client that joined before the stream started", seen_j == want)
+
+    firsts = []
+    all_ok = True
+    for c, at in joiners:
+        msgs = []
+        while not msgs or msgs[-1] != end:
+            try:
+                msgs.append(await asyncio.wait_for(c.recv(), 10))
+            except (asyncio.TimeoutError, websockets.ConnectionClosed):
+                break
+        ok = len(msgs) >= 3 and msgs[0] == h1 and msgs[-1] == end and msgs[1].startswith("p")
+        first = int(msgs[1][1:]) if ok else -1
+        # `a` had `at` lines (p0 .. p<at-1>) before this client even started to connect, so anything
+        # below `at` would be a replay; the rest must run without a gap to the last line.
+        ok = ok and at <= first < n and msgs[1:-1] == ["p%d" % i for i in range(first, n)]
+        firsts.append(first)
+        if not ok:
+            all_ok = False
+            print("     joiner after %d lines: %d messages, head %r, tail %r" % (at, len(msgs), msgs[:3], msgs[-2:]), flush=True)
+    check("late join: %d clients joined mid-stream: header first, then every later line once, in order, then task_end"
+          % len(joiners), all_ok and len(joiners) == n // every - 1, firsts)
+    check("late join: each of them joined between two lines of the stream", all(0 < f < n - 1 for f in firsts), firsts)
+    check("late join: no header or line after task_end", await nothing_arrives(a, 0.2) and await nothing_arrives(joiners[0][0], 0.1))
+
+    # --- after the end: a new client gets nothing until the next session begins
+    after_end = await connect()
+    check("late join: client after task_end is attached", await srv.wait_count(len(joiners) + 3) == len(joiners) + 3)
+    check("late join: a client that connects after task_end receives nothing", await nothing_arrives(after_end))
+    await srv.cmd("begin " + h2, "BEGAN")
+    await srv.cmd("bcast " + start, "SENT")
+    everyone = [a, j, after_end] + [c for c, _ in joiners]
+    got = [[await asyncio.wait_for(c.recv(), 5) for _ in range(2)] for c in everyone]
+    check("late join: next session, every attached client gets the new header once, then its first line",
+          all(g == [h2, start] for g in got), got[:3])
+
+    # --- abort (no final line): same rule
+    await srv.cmd("end", "ENDED")
+    after_abort = await connect()
+    check("late join: client after the abort is attached", await srv.wait_count(len(everyone) + 1) == len(everyone) + 1)
+    check("late join: a client that connects after an abort receives nothing", await nothing_arrives(after_abort))
+    check("late join: an abort sends nothing to the attached clients", await nothing_arrives(a, 0.2))
+
+    for c in everyone[1:] + [after_abort]:
+        await c.close()
+    check("late join: extra clients closed", await srv.wait_count(1) == 1)
 
 
 async def main():
@@ -307,6 +419,8 @@ async def main():
             check("IPv6 loopback (::1) accepted", True)
         except Exception as e:  # noqa: BLE001
             check("IPv6 loopback (::1) accepted", False, repr(e))
+
+        await late_join(srv, url, a)
 
         # --- server shutdown closes clients
         srv.proc.stdin.write(b"quit\n")

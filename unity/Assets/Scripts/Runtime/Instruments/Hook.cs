@@ -6,25 +6,35 @@ namespace SurgSim
 {
     /// <summary>
     /// L-shaped electrocautery hook (tool ID "hook"). Energised while the action input is held.
-    /// While energised and touching a structure it writes cut:&lt;id&gt;, once per structure per
-    /// activation. Jaw is always 0. critical_contact comes from InstrumentBase.
+    ///
+    /// Telemetry (design sections 4 and 5):
+    ///  - jaw is 0 while energised and 1 otherwise, so a pose line tells an energised touch from a
+    ///    passive one (for example energised on the liver: "contact":"liver","jaw":0, no event).
+    ///  - critical_contact:&lt;id&gt; is written while the energised tip overlaps a structure the
+    ///    manifest marks critical: one line per continuous contact per structure. A contact ends
+    ///    0.25 s after the overlap ends, or at once when the hook is de-energised.
+    ///  - The hook writes no cut event. What it removes (covering tissue) is not a manifest structure.
+    /// A passive touch writes nothing. Nothing is written while no task is running.
     /// </summary>
     public class Hook : InstrumentBase
     {
         const float RodLength = 0.014f;
         const float BendLength = 0.004f;
+        /// <summary>Radius of the contact sphere on the bend, meters (design 2.2, HookTipRadius).</summary>
+        public const float TipRadiusM = 0.0015f;
 
         public override string ToolId { get { return Ids.Hook; } }
         public override string DisplayName { get { return "hook"; } }
         public override string ActionHelp { get { return "hold LMB or Space: energise"; } }
+        public override float Jaw { get { return Energised ? 0f : 1f; } }
         protected override float TipLength { get { return RodLength; } }
-        // The bend hangs below the origin; the probe covers the origin and the bend.
+        // The bend hangs below the origin; the probe sits on the middle of the bend.
         protected override Vector3 ProbeCenter { get { return new Vector3(0f, -BendLength * 0.5f, 0f); } }
-        protected override float ProbeRadius { get { return 0.003f; } }
+        protected override float ProbeRadius { get { return TipRadiusM; } }
 
         public bool Energised { get; private set; }
 
-        readonly HashSet<AnatomyStructure> _cutThisActivation = new HashSet<AnatomyStructure>();
+        readonly CriticalContactLatch _burn = new CriticalContactLatch();
 
         protected override void BuildTip(Transform parent, Color color)
         {
@@ -46,18 +56,19 @@ namespace SurgSim
 
         protected override void Tick()
         {
-            bool on = ActionHeld;
-            if (on && !Energised) _cutThisActivation.Clear(); // new activation
-            Energised = on;
-            if (!Energised) return;
-
-            foreach (AnatomyStructure s in Touching)
+            Energised = ActionHeld;
+            if (!Energised)
             {
-                if (s == null || _cutThisActivation.Contains(s)) continue;
-                // Only marked when the line was written, so an activation that began before
-                // task_start still reports its cut once the task runs.
-                if (LogCut(s)) _cutThisActivation.Add(s);
+                _burn.Clear(); // de-energised: every contact is over
+                return;
             }
+
+            float now = Time.unscaledTime;
+            IReadOnlyList<AnatomyStructure> touching = Touching;
+            // Touch ignores structures that are not critical. An overlap that began before task_start
+            // is written as soon as the task runs, while the energised tip is still on the structure.
+            for (int i = 0; i < touching.Count; i++) _burn.Touch(touching[i], ToolId, now);
+            _burn.Expire(now);
         }
 
         protected override Color Tint(Color normal)
@@ -68,7 +79,7 @@ namespace SurgSim
         protected override void OnReset()
         {
             Energised = false;
-            _cutThisActivation.Clear();
+            _burn.Clear();
         }
     }
 }
