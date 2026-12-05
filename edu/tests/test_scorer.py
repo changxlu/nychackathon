@@ -155,6 +155,16 @@ class FailLoudly(ScorerCase):
     def test_structure_is_unknown_without_its_case(self):
         self.assertRejected(COMPLETE + [pose(1.0, contact="cystic_duct")], "unknown structure")
 
+    def test_id_register_does_not_add_structures_to_a_case(self):
+        contracts = self.tmp / "contracts"
+        (contracts / "tasks").mkdir(parents=True)
+        (contracts / "tasks" / "fls_peg_transfer.json").write_text(PEG_TASK.read_text())
+        (contracts / "ids.json").write_text(json.dumps({"schema_version": 1, "structures": ["cystic_duct"]}))
+        with self.assertRaises(ScoringError) as caught:
+            score_file(self.write(COMPLETE + [pose(1.0, contact="cystic_duct")]), contracts_dir=contracts,
+                       assets_dir=FIXTURE_ASSETS)
+        self.assertIn("unknown structure", str(caught.exception))
+
     def test_unknown_event(self):
         self.assertRejected(COMPLETE + [{"t": 5.0, "event": "fumble"}], "unknown event")
 
