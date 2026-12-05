@@ -84,6 +84,42 @@ class StudentDemoTests(unittest.TestCase):
                 else:
                     p.write_bytes(old)
 
+    def test_nested_lod_is_preserved_but_not_a_full_provider(self):
+        full = launch.SLOTS['hook']
+        rel = 'hook/lod/hook_lod.glb'
+        with zipfile.ZipFile(self.archive) as z:
+            lod = z.read('DextraPractice/OptionalVisuals/' + rel)
+        nested = self.src / rel
+        nested.parent.mkdir(exist_ok=True, parents=True)
+        nested.write_bytes(lod)
+        out = self.prepare()
+        self.assertEqual((out / rel).read_bytes(), lod)
+        self.assertEqual((out / full).read_bytes(), self.real[full])
+        shutil.rmtree(out)
+        (self.src / full).write_bytes(lod)
+        with self.assertRaisesRegex(ValueError, 'unrecognized existing bytes'):
+            self.prepare()
+
+    def test_unknown_registry_stops_before_overlay(self):
+        ids = self.copy / 'unity/Assets/Scripts/Core/Ids.cs'
+        ids.write_bytes(ids.read_bytes() + b'\n// unqualified revision\n')
+        with self.assertRaisesRegex(ValueError, 'B changed .*Ids[.]cs'):
+            self.prepare()
+        self.assertFalse((self.work / 'instruments').exists())
+
+    def test_lfs_pointer_must_match_full_oid_and_size(self):
+        name = launch.SLOTS['grasper_R']
+        p = self.src / name
+        size, sha = len(self.real[name]), launch.PINS[name]
+        for oid, length in [('0' * 64, size), (sha, size + 1)]:
+            with self.subTest(oid=oid, length=length):
+                bad = f'version https://git-lfs.github.com/spec/v1\noid sha256:{oid}\nsize {length}\n'.encode()
+                p.write_bytes(bad)
+                with self.assertRaisesRegex(ValueError, 'unrecognized existing bytes'):
+                    self.prepare()
+                self.assertEqual(p.read_bytes(), bad)
+                shutil.rmtree(self.work / 'instruments')
+
     def test_bad_zip_or_forwarder_refused(self):
         bad = self.work / 'wrong.zip'
         bad.write_bytes(b'not the pinned ZIP')
@@ -96,7 +132,10 @@ class StudentDemoTests(unittest.TestCase):
     def test_symlink_cannot_escape_or_clobber_catalog(self):
         marker = self.top / 'marker'
         marker.write_text('do not overwrite')
-        (self.src / 'grasper/tool.json').symlink_to(marker)
+        spec = self.src / 'grasper/tool.json'
+        if spec.exists():  # #147 already ships this descriptor; mutate the sandbox fixture only.
+            spec.unlink()
+        spec.symlink_to(marker)
         with self.assertRaisesRegex(ValueError, 'symlink'):
             self.prepare()
         self.assertEqual(marker.read_text(), 'do not overwrite')

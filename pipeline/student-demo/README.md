@@ -1,30 +1,34 @@
 # Student demo with the four full instrument models
 
-**B-William: use this on your normal macOS student-demo checkout, then accept or reject the visuals in Play.** This is an opt-in launch path for [your student app](https://github.com/changxlu/nychackathon/pull/201), not a new Unity project or a promotion of the [draft loader specs](https://github.com/changxlu/nychackathon/pull/147). Remove the opt-in simply by closing the demo and starting your normal launcher. Nothing is installed in the checkout.
+**Offline pickup check; not native acceptance or permission to launch.** This opt-in uses [William’s student app](https://github.com/changxlu/nychackathon/pull/201). The [merged launcher](https://github.com/changxlu/nychackathon/pull/204) was written before the [nine-ID registry](https://github.com/changxlu/nychackathon/pull/212) and previously stopped at `Ids.cs` on [the inspected main](https://github.com/changxlu/nychackathon/commit/69e064fd2a35f057c18652b8a8742abb8c47d467). This version accepts those exact bytes in addition to the originally qualified revision. Future registry/loader changes still stop the pickup.
 
-## Run on the demo Mac
+## Check the files, without Unity
 
-From the **root of the existing demo checkout** with the editor closed, use its usual [Unity 6000.3.30f1, Git LFS/case and Python prerequisites](https://github.com/changxlu/nychackathon/pull/201) and the normal `edu/requirements.txt` environment. If the feature is checked out:
-
-```sh
-python3 -B pipeline/student-demo/launch.py
-```
-
-**Before merge**, stay on main. Fetch only the feature commit and run its entrypoint against the current directory. In the following commands set `PIN` to the *full commit SHA* printed in this PR / the pickup comment (not the main or #178 SHA). No checkout, cherry-pick, merge or Unity edits:
+From the repo root on the **fix revision**, use the [archive now on main](https://github.com/changxlu/nychackathon/pull/178); no download, case, web server or Editor is needed:
 
 ```sh
-git fetch --no-tags origin "$PIN" && ( set -o pipefail; git show "$PIN:pipeline/student-demo/launch.py" | python3 -B - )
+python3 -B pipeline/student-demo/launch.py --check-only --zip assets/simulation/portable-physics/Dextra-Unity-Physics.zip
 ```
 
-For just the file/binding check, append `--check-only` after the Python command. It does not read cases, need Unity, open the web app, or report runtime success. Both modes support `--zip /absolute/path/Dextra-Unity-Physics.zip` for offline use; otherwise the script retrieves the [immutable 632,594-byte release](https://raw.githubusercontent.com/changxlu/nychackathon/14e1ffecb1cdffa916d29f19c845028757800767/assets/simulation/portable-physics/Dextra-Unity-Physics.zip). No integration SDK or extra Python package for the wrapper.
+For a checkout still on the inspected main, fetch the **fix commit** from this PR and pipe just its entrypoint (set `PIN` to the fix SHA, not #204). This checks the catalog in the current directory without changing branches:
+
+```sh
+git fetch --no-tags origin "$PIN" && ( set -o pipefail; git show "$PIN:pipeline/student-demo/launch.py" | python3 -B - --check-only --zip assets/simulation/portable-physics/Dextra-Unity-Physics.zip )
+```
+
+`--zip` supplies the immutable release locally; without it the wrapper requests the same [pinned archive](https://raw.githubusercontent.com/changxlu/nychackathon/14e1ffecb1cdffa916d29f19c845028757800767/assets/simulation/portable-physics/Dextra-Unity-Physics.zip) by HTTPS. The output is a byte and binding check, not a native rendering result.
+
+## Native owner check — deferred until William releases an Editor slot
+
+For B’s future review only: on the qualified fix checkout with the editor closed, use the normal [demo prerequisites](https://github.com/changxlu/nychackathon/pull/201) and the same local-archive command without `--check-only`. Roll back by closing the demo and using William’s ordinary launcher. Nothing is installed in the checkout.
 
 **Wait for `5/5 stock host mounts reported` in the terminal, then check the two *visible* hands below.** `FILES VERIFIED` alone is not permission to present. If the loader reports a conflicting visual, missing mount, primitive fallback or proxies, do not present. If the terminal is still waiting, enter practice, check the rack and Console locally; a clean editor exit without all five proofs returns status 3. The wrapper warns while waiting but never kills an active session. The full editor log is private, unique per launch and deleted with the temporary catalog on normal exit; the wrapper prints relative tool paths only. Do not send raw editor/session logs.
 
 ## What actually changes
 
-- [B's launcher on inspected main `e9bee742`](https://github.com/changxlu/nychackathon/blob/e9bee742a1295b375bc18bb6fe5916abeacd81d6/unity/tools/demo.sh#L95-L100) forwards extra arguments. We call it with **one** `-instrumentsDir <private absolute directory>` and `-logFile <fresh private file>`. Its web app, voice window, home, cases/room, normal `-autoPlay -taskLaunch`, input, scoring and dock are untouched. No `-assetsDir`, `-noBootstrap`, `-skipHome`, `-noTipBlock`, proxy switches or alternate renderer. No arbitrary passthrough switches.
+- [B's launcher (unchanged from `e9bee742`)](https://github.com/changxlu/nychackathon/blob/e9bee742a1295b375bc18bb6fe5916abeacd81d6/unity/tools/demo.sh#L95-L100) forwards extra arguments. We call it with **one** `-instrumentsDir <private absolute directory>` and `-logFile <fresh private file>`. Its web app, voice window, home, cases/room, normal `-autoPlay -taskLaunch`, input, scoring and dock are untouched. No `-assetsDir`, `-noBootstrap`, `-skipHome`, `-noTipBlock`, proxy switches or alternate renderer. No arbitrary passthrough switches.
 - The [stock loader](https://github.com/changxlu/nychackathon/blob/e9bee742a1295b375bc18bb6fe5916abeacd81d6/unity/Assets/Scripts/Runtime/Instruments/ToolModelLoader.cs#L126-L169) **replaces** its discovery directory. Hence we copy the normal `assets/instruments` tree to a new private directory rather than pointing at a four-folder replacement. Only the 16 [pinned `full` members](https://github.com/changxlu/nychackathon/blob/14e1ffecb1cdffa916d29f19c845028757800767/assets/simulation/portable-physics/model-pins.json) are read from `DextraPractice/PracticeData/instruments/` inside the verified ZIP (SHA-256 `053d0c1d865d28b5ab5535753def926250b2784b99ec0eed69fd7cea8e45abb5`). Four full GLBs, four `tool.json`, four root frames, four adapters; no scene, C# or binaries from the bench are installed. Each staged file is re-hashed.
-- [Current unmodified main](https://github.com/changxlu/nychackathon/tree/e9bee742a1295b375bc18bb6fe5916abeacd81d6/assets/instruments) has a discoverable grasper (works if hydrated), an archived clip, no loose hook/scissors and no four explicit specs. This is *not* a claim that William has never mounted the graspers: [his earlier native tests passed](https://github.com/changxlu/nychackathon/pull/172). In the new temporary folder a grasper pointer is accepted only for the exact full OID/size, or the exact hydrated bytes. The two known main frame files are replaced only in the copy. Unknown existing target bytes, a second discoverable supplier, symlinks and incompatible B forwarding/discovery source stop before launch rather than mask newer owner work. Unselected nested references stay byte-for-byte as found; an unhydrated nested authoring GLB is reported, never expanded, deleted or counted as a working visual.
+- On [plain main at `69e064f`](https://github.com/changxlu/nychackathon/commit/69e064fd2a35f057c18652b8a8742abb8c47d467), [#147](https://github.com/changxlu/nychackathon/pull/147) supplies the four exact specs, frames and adapters. Stock discovery names five explicit slots, **not five loadable models**: in a Git pointer checkout both grasper slots resolve to the same LFS pointer, while the clip loader, hook and scissors full `.glb` paths are absent. Hydrating the exact grasper can supply its two slots, not the other three. The second loose `.glb`, `grasper/companion-v2/proxy_reference.glb`, is a nested authoring pointer and is not selected. Archived unmarked clip/LODs and [#216’s separate role-based support package](https://github.com/changxlu/nychackathon/pull/216) are not substitutes or extra hosts. The private overlay accepts only exact target bytes or the approved full OID/size pointer (plus the two historical frame hashes); conflicts, extra discoverable providers, symlinks and unreviewed B source still stop the launch. Non-target files remain unchanged.
 - The [five slots and bindings](https://github.com/changxlu/nychackathon/blob/45492e3028fa0ebf521ce94ba20833dd250c7af7/assets/instruments/PICKUP_STATUS.md) are: `grasper_L`, `grasper_R` → `grasper/grasper_closed.glb`; `hook` → `hook/hook.glb`; `scissors` → `scissors/scissors.glb`; `clip_applier` → `clip_applier/clip_applier_loader.glb`. The hook is rigid. The original physics profiles and the rest of main’s catalog remain in place. The adapters are copied metadata, **not activated colliders**. No LOD, unmarked clip, baked alternative, #168 sidecar or Studio skin is selected. [Studio v2.1](https://github.com/changxlu/nychackathon/pull/183) was a separate grasper/clip test with a material patch and a hand-colour tradeoff, not approval for this default.
 
 ## B’s native check: mounted is not the same as held
@@ -44,4 +48,4 @@ For just the file/binding check, append `--check-only` after the Python command.
 
 ## Reproduce the data tests
 
-From the feature checkout: `python3 -B pipeline/student-demo/test_launch.py /path/to/the/pinned.zip`. It compares the entire effective file inventory against `original catalog + 16 specified bytes`; checks the five bindings, pre-hydrated and pointer paths, competing providers/different frames, symlinks, incompatible launcher and corrupt ZIP rejection, and the distinction between discovery logs and host attachment logs. The runtime pass remains unclaimed until the owner runs the real Editor and checks the hands.
+From the fix checkout: `python3 -B pipeline/student-demo/test_launch.py /path/to/the/pinned.zip`. It compares the entire effective file inventory against `original catalog + 16 specified bytes`; checks the five bindings, pre-hydrated and pointer paths, competing providers/different frames, symlinks, incompatible launcher and corrupt ZIP rejection, and the distinction between discovery logs and host attachment logs. The runtime pass remains unclaimed until the owner runs the real Editor and checks the hands.

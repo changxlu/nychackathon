@@ -14,7 +14,7 @@ import urllib.request
 import zipfile
 from pathlib import Path
 
-# Keep the entrypoint self-contained so it can run via git show on an unmerged checkout.
+# Keep the entrypoint self-contained so an immutable feature can be checked from main.
 RELEASE = ('https://raw.githubusercontent.com/changxlu/nychackathon/'
            '14e1ffecb1cdffa916d29f19c845028757800767/assets/simulation/portable-physics/Dextra-Unity-Physics.zip')
 ZIP_SIZE = 632594
@@ -53,7 +53,8 @@ OLD_FRAMES = {
 LAUNCHER = 'unity/tools/demo.sh'
 B_SOURCE = {
     LAUNCHER: '7dced853505e3e50b02c57b1f61b8109d1ce996a1eea6f68ab3b91687d0bfb39',
-    'unity/Assets/Scripts/Core/Ids.cs': '88c2226a76b66403b64a82216b902561275eebefd10c3cb80a33d27da707408c',
+    # #212 added four registered support IDs, but no providers in the stock catalog.
+    'unity/Assets/Scripts/Core/Ids.cs': '5a50ba1c5cd18d1ef132a42bff9ca5c1d42dbaa4b39f30e4332fd01572967c01',
     'unity/Assets/Scripts/Runtime/RepoPaths.cs': '39ce420d9fba2b9f25fb46b717fac1326dd6d08f883c445237a0891f747a8287',
     'unity/Assets/Scripts/Runtime/Instruments/ToolSpec.cs': 'b0deac687802bada0d21b481f1aa479238bc4757aac1a8904902e39f57430928',
     'unity/Assets/Scripts/Runtime/Instruments/ToolModelLoader.cs': '83fb7da2b619008e311381a22d851732aba0853f6fca3155fbf196b15eb0a4ce',
@@ -86,7 +87,11 @@ def prepare(repo, temp, local_zip):
     require(src.is_dir() and src.resolve() == src, 'run from the checkout root; expected real assets/instruments')
     require(repo != temp and repo not in temp.parents, 'TMPDIR must be outside the checkout')
     for rel, sha in B_SOURCE.items():
-        require(digest((repo / rel).read_bytes()) == sha, 'B changed ' + rel + '; review selection before use')
+        actual = digest((repo / rel).read_bytes())
+        # Preserve the original qualified five-ID checkout as well; no wildcard for registry edits.
+        legacy_ids = (rel == 'unity/Assets/Scripts/Core/Ids.cs' and
+                      actual == '88c2226a76b66403b64a82216b902561275eebefd10c3cb80a33d27da707408c')
+        require(actual == sha or legacy_ids, 'B changed ' + rel + '; review selection before use')
     families = {name.split('/')[0] for name in PINS}
     for entry in src.iterdir():
         if entry.name.lower() in families:
@@ -101,7 +106,7 @@ def prepare(repo, temp, local_zip):
         require(not p.is_symlink(), 'catalog symlink not qualified: ' + name)
         if not p.is_file():
             continue
-        # At this B pin there are exactly five legal IDs and the four specs claim all of them.
+        # This overlay is qualified for four families/five slots, not every registered tool ID.
         # Never let another discoverable file win ordinal priority or hide a new official provider.
         glb = p.suffix.lower() == '.glb'
         scanned = ((len(rel.parts) <= 2 and glb) or
