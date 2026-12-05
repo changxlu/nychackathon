@@ -9,6 +9,7 @@ Writes:
     sessions/fake_peg.jsonl            practice attempt, 52.1 s, 2 spoken questions, 3 quiz answers
     sessions/fake_peg_assessed.jsonl   assessed attempt, 44.6 s, no assists
     edu/fixtures/fake_peg.overlay.jsonl   C's log of the overlay commands sent during fake_peg
+    edu/fixtures/fake_peg_assessed.overlay.jsonl   the same for fake_peg_assessed (no cards)
 
 Not modelled: `contact` and `force` are null on every pose line, because no
 ID exists yet for the peg objects (AGENTS.md 2.3).
@@ -157,8 +158,10 @@ PRACTICE_EVENTS = [
     {"t": 40.8, "event": "overlay_answer", "id": "q_003", "choice": 2},
 ]
 
-# What C sent during that attempt (Contract 4), plus C's private `answer` key.
+# What C sent during that attempt (Contract 4), plus C's private `t` and `answer`
+# fields. The first line names the session the log belongs to.
 PRACTICE_OVERLAY_LOG = [
+    {"schema_version": 1, "session_id": "fake_peg"},
     {"t": 3.0, "cmd": "overlay_show", "id": "q_001", "kind": "quiz",
      "text": "Where must each object change hands?",
      "options": ["On the pegboard", "In mid-air", "On the floor of the box"],
@@ -181,6 +184,8 @@ SESSIONS = {
     "sessions/fake_peg.jsonl": lambda: make_session("fake_peg", "practice", 52.1, PRACTICE_EVENTS),
     "sessions/fake_peg_assessed.jsonl": lambda: make_session("fake_peg_assessed", "assessed", 44.6),
     "edu/fixtures/fake_peg.overlay.jsonl": lambda: PRACTICE_OVERLAY_LOG,
+    # Assessed mode shows no cards, so its log is the session line alone.
+    "edu/fixtures/fake_peg_assessed.overlay.jsonl": lambda: [{"schema_version": 1, "session_id": "fake_peg_assessed"}],
 }
 
 
