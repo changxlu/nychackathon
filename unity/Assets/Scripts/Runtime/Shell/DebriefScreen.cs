@@ -149,7 +149,7 @@ namespace SurgSim.Shell
             ReadHeader(headerLine);
 
             BuildSteps();
-            _instructor.gameObject.SetActive(ShellState.InstructorView);
+            _instructor.gameObject.SetActive(InstructorAvailable);
             UiKit.SetDisabled(_report, false);
             // SessionPlayback replays on the peg board only: with the chole scene loaded it always refuses.
             CholeCvsTask choleNow = CholeCvsTask.Instance;
@@ -193,7 +193,7 @@ namespace SurgSim.Shell
         {
             if (!IsOpen) return;
             if (InstructorPanel.Showing) { InstructorPanel.Instance.HandleKeys(); return; }
-            if (ShellState.InstructorView && Input.GetKeyDown(KeyCode.I)) { OpenInstructor(); return; }
+            if (InstructorAvailable && Input.GetKeyDown(KeyCode.I)) { OpenInstructor(); return; }
             if (Input.GetKeyDown(KeyCode.Escape)) GoHome();
             else if (Input.GetKeyDown(KeyCode.R)) Retry();
         }
@@ -212,9 +212,12 @@ namespace SurgSim.Shell
 
         // ------------------------------------------------------------------ buttons
 
+        // C's five-area assessment exists for chole_cvs only; peg transfer has no benchmark file.
+        bool InstructorAvailable { get { return ShellState.InstructorView && _taskId == Ids.CholeCvs; } }
+
         void OpenInstructor()
         {
-            if (!ShellState.InstructorView || string.IsNullOrEmpty(SessionId)) return;
+            if (!InstructorAvailable || string.IsNullOrEmpty(SessionId)) return;
             InstructorPanel.EnsureInstance().Open(SessionId);
         }
 
