@@ -1,0 +1,7 @@
+{
+  "name": "Nych.Tissue.Core",
+  "rootNamespace": "Nych.Tissue",
+  "references": [],
+  "noEngineReferences": true,
+  "autoReferenced": true
+}

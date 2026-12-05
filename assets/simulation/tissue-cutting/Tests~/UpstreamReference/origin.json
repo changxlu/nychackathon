@@ -1,0 +1,110 @@
+{
+  "convention": "use k=1/compliance for positive compliance, or k=0 for an exactly hard edge; alpha=compliance/dt^2",
+  "execution": {
+    "calls": 61,
+    "chain_calls": 48,
+    "chain_recorded_sweeps": [
+      0,
+      1,
+      2,
+      4,
+      8,
+      16
+    ],
+    "chain_sweeps": 16,
+    "compile_flags": [
+      "-std=c++17",
+      "-O1",
+      "-DUSE_DOUBLE",
+      "-DEIGEN_MPL2_ONLY",
+      "-DEIGEN_DONT_VECTORIZE",
+      "-ffp-contract=off",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-Wl,--gc-sections"
+    ],
+    "compiler": "c++ (Debian 14.2.0-19) 14.2.0",
+    "driver": "oracle.cpp.txt",
+    "eigen": "3.4.0, from same Git pin",
+    "fresh_fork_replay_max_abs_difference": 0.0,
+    "golden_abs_tolerance_double": 2e-12,
+    "isolated_cases": 13,
+    "offline": "python3 check_reference.py",
+    "precision": "binary64",
+    "python": "3.13.5",
+    "rebuild": "python3 reproduce.py",
+    "recommended_abs_tolerance_float_on_this_dataset": 2e-07,
+    "selected_library_code": "Unmodified XPBD.cpp; discard sections of unrelated upstream routines at link."
+  },
+  "reference_input_units": {
+    "compliance": "m/N = s^2/kg",
+    "dt": "s",
+    "lambda": "kg*m",
+    "p_and_corrections_and_rest": "m",
+    "w": "1/kg"
+  },
+  "schema": "nych-xpbd-origin/v1",
+  "scope": "Synthetic numerical reference only; not calibrated, not empirical, and not clinical. No native runtime code or binary included.",
+  "sha256": {
+    "Fixture-LICENSE.txt": "cf12b74377415ec67b4752084b9d8e375bcf4417e2434ecc96487fded23897eb",
+    "PositionBasedDynamics-LICENSE.txt": "825d46292692c501a88ddd745cddf69e2198b8354f44ae1f192627d79bad2ae7",
+    "chain_convergence.csv": "5f93e47d29c7fb3487573e938fd0a4aae038e3b4378af42db9f10fd5f3b12ac4",
+    "chain_input.json": "4010d774fea1e68967c321ef4e9f2661a72caf59f9209c08bdd8cec53bc0ad4b",
+    "check_reference.py": "8e263c37a741e63b5172c0a905acd2f4c55828b21de1c7e261ea67ce2d4cd80a",
+    "distance_inputs.csv": "0a960e71ecd6adf06acdb25bdbc2641e1c2566a97acf4cdd125ae7bf16744af3",
+    "distance_vectors.csv": "2f635d0bcf8e3becae993b756d14744ea4c0f0b8cae17d7b2e045ab5db4cb967",
+    "oracle.cpp.txt": "d8f55a1e798ca10a8408d244ce30202a3c465daa073255485ebb1463bc5af714",
+    "reproduce.py": "ce202d53216279aaf15ead6ad1acb07ad08628ba2046ff25541a7b4fd838d11f"
+  },
+  "source": {
+    "branch_at_capture": "master",
+    "commit_sha": "10a70bc146a97873dc3c8fef372f5217e010542e",
+    "eigen_notice_url": "https://github.com/InteractiveComputerGraphics/PositionBasedDynamics/blob/10a70bc146a97873dc3c8fef372f5217e010542e/extern/eigen/COPYING.README",
+    "fork": true,
+    "fork_immutable_url": "https://github.com/changxlu/PositionBasedDynamics/commit/10a70bc146a97873dc3c8fef372f5217e010542e",
+    "fork_repo": "https://github.com/changxlu/PositionBasedDynamics",
+    "function": "PBD::XPBD::solve_DistanceConstraint",
+    "git_tree_sha": "30ad4febd63a1fb0de1725f0821e8c805dd26a15",
+    "license_url": "https://github.com/InteractiveComputerGraphics/PositionBasedDynamics/blob/10a70bc146a97873dc3c8fef372f5217e010542e/LICENSE",
+    "objects": {
+      "Common/Common.h": {
+        "git_type": "blob",
+        "object_sha1": "425f023371fb7f276d71fdbdecddeb2a5effc4f5"
+      },
+      "LICENSE": {
+        "git_type": "blob",
+        "object_sha1": "f14280d6e0ebf61ca22541ea915e7aff84e15e9f",
+        "sha256": "825d46292692c501a88ddd745cddf69e2198b8354f44ae1f192627d79bad2ae7"
+      },
+      "PositionBasedDynamics/MathFunctions.h": {
+        "git_type": "blob",
+        "object_sha1": "0f7aad057d35dad2d8a84bc9a428b401e03e36e4"
+      },
+      "PositionBasedDynamics/PositionBasedDynamics.h": {
+        "git_type": "blob",
+        "object_sha1": "4a44377f079b02caabcd13befab3f7923ebfeb69"
+      },
+      "PositionBasedDynamics/XPBD.cpp": {
+        "git_type": "blob",
+        "object_sha1": "1efa560e6caf7e44d2140e9dd6c5717b78b1bf0f",
+        "sha256": "884158fcf17cbc7498f5ca0e8f52f936f1dbc33906d1cb4723807889c671b791"
+      },
+      "PositionBasedDynamics/XPBD.h": {
+        "git_type": "blob",
+        "object_sha1": "17846174ee3bd5fcf98451e46110c036f153b62a"
+      },
+      "extern/eigen/COPYING.README": {
+        "git_type": "blob",
+        "object_sha1": "de5b6321582327d85c88749388edf2576cd242c8"
+      },
+      "extern/eigen/Eigen": {
+        "git_type": "tree",
+        "object_sha1": "c892ec065d7d1422412126fd4caf83117b0df7e5"
+      }
+    },
+    "parent": "InteractiveComputerGraphics/PositionBasedDynamics",
+    "solver_url": "https://github.com/InteractiveComputerGraphics/PositionBasedDynamics/blob/10a70bc146a97873dc3c8fef372f5217e010542e/PositionBasedDynamics/XPBD.cpp",
+    "upstream_immutable_url": "https://github.com/InteractiveComputerGraphics/PositionBasedDynamics/commit/10a70bc146a97873dc3c8fef372f5217e010542e",
+    "upstream_repo": "https://github.com/InteractiveComputerGraphics/PositionBasedDynamics"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "name": "com.nych.tissue-cutting",
+  "version": "0.1.0",
+  "displayName": "NYCH Tissue Tuning Bench",
+  "description": "Opt-in, unscored synthetic tissue rehearsal with hydrated rack or visible locator tools. Training only.",
+  "unity": "6000.3",
+  "dependencies": {"com.unity.modules.imgui":"1.0.0"}
+}

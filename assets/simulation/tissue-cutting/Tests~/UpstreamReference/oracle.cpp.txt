@@ -1,0 +1,32 @@
+// SPDX-License-Identifier: MIT — new synthetic-reference harness, not upstream source.
+// Compile as C++; intentionally .txt to avoid discovery as a native Unity plugin.
+#include "PositionBasedDynamics/XPBD.h"
+#include <cmath>
+#include <iomanip>
+#include <iostream>
+#include <limits>
+#include <sstream>
+#include <string>
+
+int main() {
+    static_assert(sizeof(Real) == 8, "build this reference with -DUSE_DOUBLE");
+    std::cout << std::setprecision(std::numeric_limits<Real>::max_digits10);
+    std::string line;
+    while (std::getline(std::cin, line)) {
+        std::istringstream in(line);
+        Vector3r a, b, da, db;
+        Real wa, wb, rest, compliance, dt, lambda;
+        if (!(in >> a[0] >> a[1] >> a[2] >> b[0] >> b[1] >> b[2]
+                 >> wa >> wb >> rest >> compliance >> dt >> lambda)) return 2;
+        std::string extra;
+        if ((in >> extra) || dt <= 0 || compliance < 0 || rest < 0 || wa < 0 || wb < 0) return 2;
+        // Upstream's zero stiffness is the hard-limit sentinel, not a free spring.
+        const Real stiffness = compliance == 0 ? 0 : 1 / compliance;
+        const bool ok = PBD::XPBD::solve_DistanceConstraint(
+            a, wa, b, wb, rest, stiffness, dt, lambda, da, db);
+        if (!ok || !da.allFinite() || !db.allFinite() || !std::isfinite(lambda)) return 3;
+        std::cout << da[0] << ' ' << da[1] << ' ' << da[2] << ' '
+                  << db[0] << ' ' << db[1] << ' ' << db[2] << ' ' << lambda << std::endl;
+    }
+    return 0;
+}

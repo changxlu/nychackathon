@@ -1,0 +1,210 @@
+{
+  "schema_version": 1,
+  "status": "PASS_AVAILABLE_CHECKS",
+  "product": "com.nych.tissue-cutting",
+  "scope": "synthetic authored-seam sheet and tube; no case, scoring, clinical calibration or safety claim",
+  "provenance": {
+    "base": "ec7a921d7508d8082020beb5c477033e4f94e505",
+    "stock_host_blob_oids": {
+      "unity/Assets/Scripts/Runtime/Instruments/ToolModel.cs": "c88053f8f4c45eb3ebabd2f0fe651f7ab06adf9d",
+      "unity/Assets/Scripts/Runtime/Instruments/ToolModelLoader.cs": "9282ac315402888a0c61bc7175f1aa56bb81c768",
+      "unity/Assets/Scripts/Runtime/Instruments/ToolSpec.cs": "00ee4ab2e2c07ce81cf7b1ae73585330fce06eca",
+      "unity/Assets/Scripts/Runtime/Instruments/Scissors.cs": "9b2fddba2a9d574c0f8da916785508da988b6c2a",
+      "unity/Assets/Scripts/Runtime/Instruments/InstrumentBase.cs": "69a83599b3e5516179fdaf1f2333b31ccacd9a32",
+      "unity/Assets/Scripts/Runtime/Grasper.cs": "25201bcff4f3673bba03ebf0d8572638ea0ffa8e",
+      "unity/Assets/Scripts/Runtime/Bootstrap.cs": "827109b8294ff0a8723066c2f7708197523db0cf",
+      "unity/Assets/Scripts/Runtime/TelemetryHub.cs": "f440f21b77a67a8301921ed7b6976d8d58fa6460",
+      "unity/Assets/Scripts/Runtime/Chole/CholeCvsTask.cs": "4af00078589eb74917809a3c88d1b81c25d9cf86",
+      "unity/Assets/Scripts/Runtime/CaseLoader.cs": "c98947cb7cedc9faf7f1ea2f2abaf4193d56240b",
+      "unity/ProjectSettings/ProjectVersion.txt": "eb6b226c650572083fd16a47cfdcb2220dc7c586",
+      "unity/Packages/manifest.json": "8bcc11383774888af8821b32e68a911898c3daee"
+    },
+    "unchanged_host_baseline": "3938e50b55c0f1e7ab6cf0e9ebe25d5da5b09188",
+    "pr125": {
+      "head": "37b1691b0df1b6c3565553eb735151108741587f",
+      "merged": true,
+      "merge_sha": "e9de155cc45ce9ba3cc2f300e5e374385bafc1c2",
+      "url": "https://github.com/changxlu/nychackathon/pull/125",
+      "chole_sources_match_main": [
+        "CvsProxies",
+        "TubeDivision",
+        "TubeClips",
+        "DissectionPatches"
+      ]
+    },
+    "pr147": {
+      "geometry_pin": "759708f4aec2a2b7e97b97acbeb28f33fddf5df2",
+      "verified_head": "45492e3028fa0ebf521ce94ba20833dd250c7af7",
+      "add_only_qa_count": 7
+    },
+    "no_case_data": true,
+    "b_existing_instruments_physics": {
+      "head": "6c2e0a9a20ebd88a10e3971819f5bc255eb6304a",
+      "use": "existing instrument library draft; no cherry-pick, edits or scoring changes"
+    },
+    "package_exports_verified": {
+      "core": "97dbaad6a2197f89b774b2e581c535e92f0bef572b7b64e4c932781d34bb3a89",
+      "unity_adapter": "4256bf3573242cad7b9e73dc3a76cf7a6fa4dddc2840a332414d7fc8c4328293",
+      "oracle": "75d61c321ec7a7f0408e8fed6b7d99c46f56e1b46c1b92c302c4af6b1396d9c7"
+    }
+  },
+  "upstream": {
+    "fork": "https://github.com/changxlu/PositionBasedDynamics/commit/10a70bc146a97873dc3c8fef372f5217e010542e",
+    "upstream": "https://github.com/InteractiveComputerGraphics/PositionBasedDynamics/commit/10a70bc146a97873dc3c8fef372f5217e010542e",
+    "original_cpp_calls": 61,
+    "fixture_reproduction": {
+      "chain_convergence.csv": {
+        "max_abs_delta": 0.0,
+        "rows": 6,
+        "sha256": "5f93e47d29c7fb3487573e938fd0a4aae038e3b4378af42db9f10fd5f3b12ac4"
+      },
+      "distance_vectors.csv": {
+        "max_abs_delta": 0.0,
+        "rows": 13,
+        "sha256": "2f635d0bcf8e3becae993b756d14744ea4c0f0b8cae17d7b2e045ab5db4cb967"
+      }
+    },
+    "separate_from_csharp": true
+  },
+  "managed_build": {
+    "engine": "6000.3.30f1",
+    "revision": "2fdaaa454674",
+    "cdn": "https://download.unity3d.com/download_unity/2fdaaa454674/LinuxEditorInstaller/Unity-6000.3.30f1.tar.xz",
+    "platform": "Linux x86-64",
+    "sdk": "8.0.428",
+    "profile": "C#9 / netstandard2.1 / each real asmdef separately; no Unity or SurgSim stubs",
+    "unity_coremodule_sha256": "42fef5c47d0c36925b54556ea444ee585bf93182fe5cf59594104e832c201666",
+    "unity_editor_coremodule_sha256": "a0835d63934c871b97238aaf346102fe3419bf315137574fc8cf744088b83670",
+    "nunit": "unity-custom 2.0.5 from official package",
+    "nunit_sha256": "25466626abfea654a068abc579be018d8ef164fbb5415856230de2b8fc4795d5",
+    "input_compilation": "legacy + new-input-only build paths both checked",
+    "test_framework": "1.6.0; built exact 143 official runtime test-runner sources from the same Unity archive",
+    "test_runner_sha256": "13262c69a735602944ab48e6ef268482042c08446ebaed75298806930545e58f",
+    "assemblies": {
+      "Nych.Tissue.Core": {
+        "sources": {
+          "Runtime/Core/DistanceProjection.cs": "261ba5d171a216c2cfec4341bf817a4366930e655b645b049980ae69ba816c2b",
+          "Runtime/Core/TissueFixtures.cs": "e2bc4eff0b4417c8aae2ec59189e152b97d09fe17b1681bcd27607824eaf3575",
+          "Runtime/Core/TissueSettings.cs": "f089a2dd58e416f11caf5793583d530d44ff39ca5d00a8d2a53b377dc61502be",
+          "Runtime/Core/TissueSurface.cs": "c25735eb9154855ae49a589935a964798e5822224c372585d7c369d758ce67d3",
+          "Runtime/Core/TissueTopology.cs": "4a23d22c12b05b9d57256326a636258877fdb179d2c8a9eed8e6f673080acf3a"
+        },
+        "passed": true
+      },
+      "Nych.Tissue.Working": {
+        "sources": {
+          "Runtime/Kernel/Lands.cs": "b0fd91d6107726dacd23215b06623313f2bd8060a8c97947709f5cccc5775cdd",
+          "Runtime/Kernel/LocatorExercise.cs": "f0c8bf5cb75199e904c3c4f9c8a236ad4e970e8ba9ee8026630cf03a89645a8c",
+          "Runtime/Kernel/WorkingInteraction.cs": "595e90e56ae17b209e3d989d4c80612b4c0fa71b4ff86e98c73c3f008c7cb720"
+        },
+        "passed": true
+      },
+      "Nych.Tissue.Unity": {
+        "sources": {
+          "Runtime/Bench/BenchInput.cs": "517b02216948e783a38f22202d7a7760eb3ca1dbaaff7d1583fdfa5d258c4c02",
+          "Runtime/Bench/BenchView.cs": "23a76fe7ada452230cf634cc54d4f5180f941e4143c27b2e19e890364dde3178",
+          "Runtime/Bench/IsolatedStockTools.cs": "fb5b753e153d1454364954c1ba7e4083ce97569e15e83cf8c3332dccaa11d65f",
+          "Runtime/Bench/TissueBench.cs": "d04f393125eb76b41e26af86c47a4849e617c55c2386e765c67d34f88a363158",
+          "Runtime/Bench/TissueFeel.cs": "f606ad37c1d6a04094386985f81d66fc8d94b5239cce4a65ab7fa7dd49c95ac1",
+          "Runtime/Mounts/LoadedRackPort.cs": "8d9c6e951b1bb26c60f1325468ce9f28f00b9a606535e9dbb121226145364876"
+        },
+        "passed": true
+      },
+      "Nych.Tissue.Editor": {
+        "sources": {
+          "Editor/TissueBenchMenu.cs": "39882e7452d5acca944854a54b9c69aeaee3a70b6d5fe2a15089c26f8da1c2c8"
+        },
+        "passed": true
+      },
+      "Nych.Tissue.EditorTests": {
+        "sources": {
+          "Tests/Editor/UnitAndPresetTests.cs": "53bdad89c3629b5d6dd117baec045e82764ed1746f77c5a16494366163912540",
+          "Tests/Editor/WorkingLandTests.cs": "316c116627b304f836f5622f357201adf3ce22799ae19d773f76e5d2720b2992"
+        },
+        "passed": true
+      },
+      "Nych.Tissue.PlayTests": {
+        "sources": {
+          "Tests/PlayMode/LiveMeshTests.cs": "e279ac291f4b2b6e706c312fe98d63914d92f8e189a48a04f4dab39d2397b8bd",
+          "Tests/PlayMode/TissueBenchPlayTests.cs": "e5bed230484c3d5641225e846d5a5aa16a7a496d6fbfdcf56125682bc8f668bb"
+        },
+        "passed": true
+      }
+    }
+  },
+  "cpu": {
+    "dotnet_core_qa": "PASS: 746 assertions including public surface and isolated upstream-reference checks; CPU only, no Unity Play Mode.",
+    "isolated_oracle": "fork distance: all 13 rows; max per-axis correction error 4.3730229E-010 m, max lambda error 3.0882657E-010 kg m; tolerance 2e-7 per quantity",
+    "coupled_chain": "coupled chain: 6 snapshots, max absolute position-component or multiplier error 1.7992843E-009 (m or kg m)",
+    "separated_tube": {
+      "components": 2,
+      "cut_sites": 16,
+      "triangles": 384,
+      "vertices_before": 208,
+      "vertices_after": 224
+    },
+    "production_binding_and_render_emu": {
+      "render_evidence": "Production BenchView.Render with recording Mesh API, not Unity native rendering",
+      "index_uploads": 2,
+      "vertex_uploads": 3,
+      "sites": 16,
+      "components": 2,
+      "left_vertex": 192,
+      "right_vertex": 177,
+      "max_held_displacement_m": 0.0039659655,
+      "unheld_bank_max_motion_m": 0,
+      "closing_samples_per_stroke": 26,
+      "positive_observations": 64
+    },
+    "actual_glb_to_real_binder_with_emulated_host": {
+      "status": "PASS",
+      "mode": "Production LoadedRackPort + production contact kernel on parsed, SHA-verified GLBs in explicitly emulated Unity transforms and public SurgSim scene types; no engine or importer",
+      "slots": 3,
+      "cut_sites": 1
+    },
+    "independent_checks": 85,
+    "raw_tool_tape_rows": 1620
+  },
+  "integration": {
+    "synthetic_locator_tape_measured": true,
+    "real_glb_transforms_byte_verified": true,
+    "negative_raw_model_hash_rejection": true,
+    "tracked_host_mutations": 0,
+    "no_case_pose_or_checkpoint_bundled": true,
+    "metadata_mode": "deterministic generation; sidecars in installable ZIP/writable local checkout, not committed A-side",
+    "local_meta_count": 42
+  },
+  "not_run": {
+    "unity_editor_playmode": {
+      "reason": "No installed Unity Editor or paired desktop. Managed compilation and emulated mesh/host are not Editor execution.",
+      "rerun": "README.md#reproduce-the-verification",
+      "required_tests": [
+        "Nych.Tissue.Tests.TissueBenchPlayTests.LocatorTapeUpdatesTheRenderedTopology",
+        "Nych.Tissue.Tests.TissueBenchPlayTests.HydratedHostFollowsHoldsCutsAndRefusesNearMiss",
+        "Nych.Tissue.PlayModeTests.LiveMeshTests.FullSheetReplayUploadsLiveVerticesAndRemappedIndicesToNativeMesh"
+      ]
+    },
+    "also_unverified": [
+      "glTFast native import/attach",
+      "Unity shader, native mesh upload and visual appearance",
+      "actual operator feel, FPS, device input, XR"
+    ],
+    "not_implemented": [
+      "arbitrary freehand tearing",
+      "volume/pressure/caps",
+      "clinical response or validation",
+      "score or telemetry changes"
+    ]
+  },
+  "results_sha256": {
+    "oracle-comparison.csv": "db0749edc3c23c6b85b3f6221b27ea90962af9c2682a634a2b20f00d43b10698",
+    "tuning-bench.csv": "f5c342ed7c7daef95dfa5b22f562fe2ade8ce8f8b414e7708317480f5f4bb4b1",
+    "adapter-replay.log": "208af20e73b99bbe840cf06202abba8dd810d391763a4747376def6e0bb5120c",
+    "native-oracle-rebuild.json": "e4b1cfb247f94342ce9b4c669e0ad80c2c4c8bbba4e497b0e68103174834e8b2",
+    "raw-glb-tape.log": "5e9b1c10805795628110fc7dc17808d0c5e34b5eaa38c99f9607331648998928",
+    "independent.json": "a389582097ce02db4a44a0a85e600006678330503d4e23a40d10a4f0c2460443",
+    "core-qa.txt": "a14228bd72d087afc20e60493759f9deafd818b83d56760fe648250dc08482a9",
+    "tube-land-check.log": "977ca7ee907255a9d5fb1adb9b8aa76a740f5e7315d0e75286384243421c8c3c",
+    "upstream-offline.json": "a23c522e2704c1aabc31eb6e46f3af4863b95941967a9934a2ba4a15f80cdbd5"
+  }
+}

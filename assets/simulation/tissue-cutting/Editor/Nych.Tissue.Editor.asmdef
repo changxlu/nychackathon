@@ -1,0 +1,1 @@
+{"name":"Nych.Tissue.Editor","rootNamespace":"Nych.Tissue.Editor","references":["Nych.Tissue.Unity","Nych.Tissue.Core"],"includePlatforms":["Editor"],"autoReferenced":false}

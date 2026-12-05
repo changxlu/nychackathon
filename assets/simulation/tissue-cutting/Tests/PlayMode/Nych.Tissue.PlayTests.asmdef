@@ -1,0 +1,1 @@
+{"name":"Nych.Tissue.PlayTests","rootNamespace":"Nych.Tissue.Tests","references":["Nych.Tissue.Core","Nych.Tissue.Working","Nych.Tissue.Unity","UnityEngine.TestRunner"],"optionalUnityReferences":["TestAssemblies"],"defineConstraints":["UNITY_INCLUDE_TESTS"],"autoReferenced":false}

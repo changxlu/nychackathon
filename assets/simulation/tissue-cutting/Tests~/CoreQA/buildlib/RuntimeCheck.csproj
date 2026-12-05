@@ -1,0 +1,8 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><TargetFramework>netstandard2.1</TargetFramework><AssemblyName>Nych.Tissue.Core</AssemblyName><LangVersion>7.3</LangVersion><EnableDefaultCompileItems>false</EnableDefaultCompileItems><TreatWarningsAsErrors>true</TreatWarningsAsErrors></PropertyGroup>
+  <ItemGroup>
+    <Compile Include="$(CoreDir)/*.cs" />
+    <!-- QA-only friend access for exact C++ projection comparison. No attribute is added to Unity source. -->
+    <AssemblyAttribute Include="System.Runtime.CompilerServices.InternalsVisibleToAttribute"><_Parameter1>Nych.Tissue.CoreQA</_Parameter1></AssemblyAttribute>
+  </ItemGroup>
+</Project>

@@ -1,0 +1,24 @@
+{
+  "ok": true,
+  "isolated_rows": 13,
+  "closed_form_anchor_rows": 5,
+  "guard_rows": [
+    "coincident",
+    "below_direction_epsilon",
+    "hard_both_pinned"
+  ],
+  "isolated_max_mass_gradient_error_m": 4.336808689942018e-19,
+  "isolated_max_augmented_equality_error_m": 1.734723475976807e-18,
+  "chain_recorded_sweeps": [
+    0,
+    1,
+    2,
+    4,
+    8,
+    16
+  ],
+  "chain_initial_max_abs_augmented_m": 0.0017046999107196235,
+  "chain_final_max_abs_augmented_m": 4.350949385219065e-07,
+  "chain_final_max_abs_geometric_stretch_m": 0.0007785835657151581,
+  "chain_free_end_total_motion_m": 0.0019631887827315972
+}
