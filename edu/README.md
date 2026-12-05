@@ -137,3 +137,13 @@ With `--live`, the Practice page has an "Ask the attending" panel. Keep that pag
 - A spoken question is counted as an assist by the scorer from `talk_start`. A typed one is counted when its answer is a `hint`.
 
 Tested with a stand-in simulator and a stand-in speech recogniser. Not yet tested with a real microphone or with Unity.
+
+## Program, insurer report and skill record
+
+Three pages in the web app, all built from `edu/reports` and the same recorded sessions as the Practice page:
+
+- **Program** (`#/program`, `GET /api/program`): each learner by task, with assessed and practice attempts in separate columns, then each curriculum's requirements per learner.
+- **Insurer report** (`#/insurer`, `GET /api/insurer`, `GET /api/insurer.md` to download): assessed attempts only, every limit and rule with its published source, and the limits of the record.
+- **Skill record** (`#/learner/<user_id>`, `GET /api/learners/<user_id>`): one learner's tasks, requirements and attempts. Each attempt links to its score page, which is the debrief: result, coaching and replay.
+
+The pages add no figures of their own. A requirement or task with no published source is listed without a met or passed line. The level is labeled simulated and appears only after three judged attempts.
