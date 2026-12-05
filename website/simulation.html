@@ -3,96 +3,46 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#08101D">
-  <title>The simulation | Dextra</title>
-  <meta name="description" content="What happens inside the Dextra simulation, from choosing a case to seeing how it went.">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%277%27 fill=%27%2308101D%27/%3E%3Cpath d=%27M6 21C11 9 16 25 26 11%27 fill=%27none%27 stroke=%27%23F3B79A%27 stroke-width=%272.5%27 stroke-linecap=%27round%27/%3E%3C/svg%3E">
+  <meta name="description" content="Dex’s desktop field guide to practising and reviewing the simulated gallbladder case.">
+  <meta name="theme-color" content="#0c1728">
+  <title>Simulation | Dextra</title>
+  <link rel="icon" href="media/teddy-head.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <header class="top">
-    <a class="wordmark" href="index.html">Dextra</a>
-    <nav aria-label="Main">
-      <a href="index.html">Home</a>
-      <a href="simulation.html" aria-current="page">The simulation</a>
-    </nav>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="mast wrap">
+    <a class="brand" href="index.html" aria-label="Home"><img src="media/teddy-head.svg" width="48" height="36" alt=""></a>
+    <nav aria-label="Main"><a class="sim-link" href="simulation.html" aria-current="page">Simulation <span aria-hidden="true">→</span></a></nav>
   </header>
-
-  <main>
-    <section class="page-head">
-      <p class="hello">The simulation</p>
-      <h1>Step up to the table.</h1>
-      <p class="lede">The simulation runs in its own app, in a headset or on a desktop. This is what happens inside it.</p>
+  <main id="main" class="field wrap" tabindex="-1">
+    <section class="intro" aria-labelledby="hello">
+      <img src="mascot/2d/teddy-1-classic.svg" width="260" height="280" alt="Dex, a brown teddy bear in a blue scrub cap.">
+      <div>
+        <p class="folio">Case 001 / Simulation</p>
+        <h1 id="hello">Hi, I’m <em>Dex.</em></h1>
+        <p class="lede">I’ll walk you through a gallbladder rehearsal. Keep this guide beside the PC simulator as you practise.</p>
+      </div>
     </section>
-
-    <svg class="stitch" viewBox="0 0 600 24" preserveAspectRatio="none" aria-hidden="true">
-      <path pathLength="1" d="M2 13 C 90 7, 170 18, 260 12 S 430 8, 598 13"/>
-      <path class="ticks" d="M70 5 l8 14 M150 7 l8 13 M235 5 l8 14 M320 4 l8 14 M410 4 l8 13 M500 5 l8 14"/>
-    </svg>
-
-    <ol class="steps band" role="list">
-      <li>
-        <h2>Choose your case</h2>
-        <p>Pick a patient. Each one is built from a different de-identified CT scan.</p>
-        <figure class="clip">
-        <video controls autoplay muted loop playsinline preload="metadata" poster="media/anatomy.jpg" aria-label="Liver, gallbladder, ducts and vessels of one case, turning slowly">
-          <source src="media/anatomy.mp4" type="video/mp4">
-        </video>
-        <img class="still" src="media/anatomy.jpg" alt="Liver, gallbladder, ducts and vessels of one case, turning slowly" loading="lazy">
-          <figcaption>One case, built from a CT scan. Rendered from the case files.</figcaption>
-        </figure>
-      </li>
-      <li>
-        <h2>Pick your task</h2>
-        <p>Start with basic skills like peg transfer, then move on to the gallbladder.</p>
-        <figure class="clip">
-        <img src="media/peg-transfer.jpg" alt="Two graspers moving coloured rings between pegs" loading="lazy">
-          <figcaption>Peg transfer in an early build of the simulator.</figcaption>
-        </figure>
-      </li>
-      <li>
-        <h2>Pick up the instruments</h2>
-        <p>Graspers, scissors, hook and clip applier, one in each hand.</p>
-      </li>
-      <li>
-        <h2>Operate</h2>
-        <p>Take your time. The anatomy responds to what your hands do.</p>
-        <figure class="clip">
-        <video controls autoplay muted loop playsinline preload="metadata" poster="media/operate.jpg" aria-label="Two graspers working beside a gallbladder under the liver">
-          <source src="media/operate.mp4" type="video/mp4">
-        </video>
-        <img class="still" src="media/operate.jpg" alt="Two graspers working beside a gallbladder under the liver" loading="lazy">
-          <figcaption>The gallbladder task, rendered from the case files.</figcaption>
-        </figure>
-      </li>
-      <li>
-        <h2>Ask the attending</h2>
-        <p>Hold a button and ask out loud. The answer comes back spoken and on screen.</p>
-        <figure class="clip mascot">
-          <img src="media/teddy.svg" width="260" height="280" alt="Dextra&rsquo;s mascot, a teddy bear in a scrub cap" loading="lazy">
-          <figcaption>Your guide. It coaches and explains; it doesn&rsquo;t grade.</figcaption>
-        </figure>
-      </li>
-      <li>
-        <h2>See how it went</h2>
-        <p>Your time, your movement and anything you touched that you shouldn&rsquo;t have.</p>
-      </li>
-      <li>
-        <h2>Go again</h2>
-        <p>Same case, as many times as you like.</p>
-      </li>
-    </ol>
-
-    <section class="need">
-      <h2>What you need</h2>
-      <p>A PC with a tethered VR headset, or just a mouse and keyboard.</p>
+    <section class="phases" aria-label="Desktop rehearsal guide">
+      <details open>
+        <summary><span class="num" aria-hidden="true">01</span> Before you start</summary>
+        <div class="phase-body"><p>From the idle peg board, press <kbd>F2</kbd> to open the gallbladder case. Check the mode before you touch a tool: if it says Assessed, press <kbd>M</kbd> to switch to Practice.</p></div>
+      </details>
+      <details>
+        <summary><span class="num" aria-hidden="true">02</span> During the rehearsal</summary>
+        <div class="phase-body"><p>Your first tool action starts the attempt. Use <kbd>Tab</kbd> to switch hands. When you want to finish and review the run, press <kbd>Enter</kbd> in the simulator.</p>
+        <figure class="demo"><video controls playsinline preload="none" poster="media/operate.jpg" aria-label="Silent case render showing two graspers beside the gallbladder"><source src="media/operate.mp4" type="video/mp4"></video><figcaption>Silent case render, not a live session. Duct and artery modelled for teaching.</figcaption></figure></div>
+      </details>
+      <details>
+        <summary><span class="num" aria-hidden="true">03</span> Review your attempt</summary>
+        <div class="phase-body"><p>Open the recorded attempt in the trainee app. Choose an event on the replay and follow the tool paths. What would you try differently on your next practice run?</p></div>
+      </details>
     </section>
   </main>
-
-  <footer class="foot">
+  <footer class="foot wrap">
     <p>Simulated training only. Not for clinical use.</p>
-    <p>Anatomy from the <a href="https://doi.org/10.5281/zenodo.10047292">TotalSegmentator CT dataset</a> (Wasserthal et al., CC BY 4.0).</p>
+    <p>CT anatomy: <a href="https://doi.org/10.5281/zenodo.10047292">TotalSegmentator</a> · Wasserthal et al., CC BY 4.0</p>
   </footer>
-  <script src="motion.js"></script>
 </body>
 </html>
