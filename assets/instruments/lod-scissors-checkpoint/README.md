@@ -1,5 +1,35 @@
 # Instrument LODs and scissors · draft review only
 
+## William: choose the fixture and the blade center
+
+**At `64de7da`, all four active fitted targets pass at the shared 11.633 mm blade center; only three pass at the original 12.500 mm center.** The limiting newer duct reserve is **+0.107 mm** at the shared center versus **−0.760 mm** at the original center. Authored mesh-transverse targets pass 4/4 at both centers on both pins; the newer authored sidecar also passes 4/4 and is not the active fitted line.
+
+At full opening (22° per blade), the same center was chosen from the untouched full and LOD tools **without case data**: root (Z, Y) = (341.633, −0.490) mm, **11.633 mm distal to the hinge**. Its certified disk radius is **4.117 mm**. A reserve is that center’s available radius minus the outward-rounded required section radius, in mm **per side**; it is not total band width. A positive value covers the tested static projected sections and in-plane rolls only. It does not establish tissue passage, a cut, Unity readiness or merge eligibility.
+
+**Newer acceptance snapshot [`64de7da`](https://github.com/changxlu/nychackathon/commit/64de7dae8d29b2a7648f5bee1cd248928729036e) — active fitted line.**
+
+| Target | Fixed 12.500 mm: per-side reserve | Shared 11.633 mm: per-side reserve |
+|---|---:|---:|
+| 001 duct | +1.100 mm (pass) | +1.967 mm (pass) |
+| 001 artery | +1.943 mm (pass) | +2.810 mm (pass) |
+| 004 duct | −0.760 mm (fail) | +0.107 mm (pass) |
+| 004 artery | +1.074 mm (pass) | +1.941 mm (pass) |
+| **Fitted targets passing** | **3/4** | **4/4** |
+
+**Historical fixture [`ffee2b9`](https://github.com/changxlu/nychackathon/commit/ffee2b904f1d0d367354ca3eb38b1cf09a3a2db8) — conservative sweep including fitted planes.**
+
+| Target | Fixed 12.500 mm: per-side reserve | Shared 11.633 mm: per-side reserve |
+|---|---:|---:|
+| 001 duct | +1.100 mm (pass) | +1.967 mm (pass) |
+| 001 artery | +1.943 mm (pass) | +2.810 mm (pass) |
+| 004 duct | −0.760 mm (fail) | +0.107 mm (pass) |
+| 004 artery | −6.993 mm (fail) | −6.126 mm (fail) |
+| **Fitted targets passing** | **2/4** | **3/4** |
+
+The 11.633 mm center lies in the 10.5–14.5 mm band; its disk is not confined to that band. The independent 8.073 mm total band opening and the historical acceptance gate are unchanged. [Inventory with both optional layers](../TOOL_SPEC.md): **88,516 / 90,783** newer; **87,816 / 89,686** in the earlier composition (001 / 004). Five GLB archives unchanged. [Fixed-station replay](verification/snapshot-64de7da/CURRENT_CASE_REPLAY.md) · [Shared-center witness](verification/snapshot-64de7da/BLADE_CENTER_WITNESS.md) · [Fixed-station numbers](verification/snapshot-64de7da/measurements.json) · [Both pin/center comparisons](verification/snapshot-64de7da/blade-center-witness.json) · [Case replay program](verification/snapshot-64de7da/replay.py) · [Blade-center program](verification/snapshot-64de7da/blade_center_witness.py).
+
+### Original `ffee2b9` fixed-station review (unchanged)
+
 **Do not merge or enable in Unity.** At the agreed pin, all four authored-transverse tubes fit when open. The stricter fitted-plane finite-envelope test **fails on the case_004 duct (−0.760 mm) and artery (−6.993 mm)**. The artery also fails the band-width test (−4.018 mm): that plane crosses the same curved tube twice. The combined 12.090 mm span is not its diameter. [Case evidence](evidence/cases/CASE_REPORT.md) · [hard-fail status](evidence/checkpoint/review-disposition.json).
 
 **Revision boundary.** These counts and margins belong to [the agreed parent](https://github.com/changxlu/nychackathon/commit/ffee2b904f1d0d367354ca3eb38b1cf09a3a2db8), not moving main. After the pin, [PR #135’s merge](https://github.com/changxlu/nychackathon/commit/7a53d4e0b0b7ef15d08aa10d0f5d77575fe7c5ca) changed the case_004 artery, added dissection meshes and centerlines, and appended to COMMUNICATION. Preserve upstream work. Before any integration, recount and re-sweep the actual target revision, resolve COMMUNICATION append-only, and repeat Unity checks. This draft intentionally does **not** rebase, modify any case, or claim new-main fit.

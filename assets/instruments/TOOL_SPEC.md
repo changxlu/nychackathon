@@ -22,3 +22,40 @@ Static default-scene triangles on [ffee2b9](https://github.com/changxlu/nychacka
 | case_004 | 79,702 | 2 × 2,498 | 2,498 | 2,490 | **89,686** | 10,314 |
 
 **Review-only.** These budgets do not establish runtime fit: the pin’s case_004 fitted-plane duct and artery finite-envelope tests failed. [Mathematical evidence and exact scope](lod-scissors-checkpoint/README.md).
+
+## Additional snapshot: both optional dissection meshes at `64de7da`
+
+The preceding table still describes `ffee2b9`. This separate [case and runtime snapshot](https://github.com/changxlu/nychackathon/commit/64de7dae8d29b2a7648f5bee1cd248928729036e) uses the **same four instrument LOD instances (9,984 triangles)**. Count all ten structures, the display body, one room, one table and the indicated optional meshes. “Both” is the conservative inventory; the pinned loader does not instantiate the two optional meshes. These are static, single-pass counts, not Unity frame measurements. [Inventory and visibility assumptions](lod-scissors-checkpoint/verification/snapshot-64de7da/CURRENT_CASE_REPLAY.md) · [per-mesh counts](lod-scissors-checkpoint/verification/snapshot-64de7da/measurements.json).
+
+| `64de7da` fixture | Neither layer + tools | Fat only + tools | Plate only + tools | Base with both | Both + four tools | Distance to 100,000 (both) |
+|---|---:|---:|---:|---:|---:|---:|
+| case_001 | 87,816 | 88,272 | 88,060 | 78,532 | **88,516** | 11,484 |
+| case_004 | 89,686 | 90,198 | 90,271 | 80,799 | **90,783** | 9,217 |
+
+Budget headroom is not runtime acceptance. The [fixed 12.5 mm working-station replay](lod-scissors-checkpoint/verification/snapshot-64de7da/CURRENT_CASE_REPLAY.md) still finds a negative fitted-plane radial reserve on the case_004 duct. Untested in Unity.
+
+### Scissors clearance at both blade centers
+
+**At `64de7da`, all four active fitted targets pass at the shared 11.633 mm blade center; only three pass at the original 12.500 mm center.** The limiting newer duct reserve is **+0.107 mm** at the shared center versus **−0.760 mm** at the original center. Authored mesh-transverse targets pass 4/4 at both centers on both pins; the newer authored sidecar also passes 4/4 and is not the active fitted line.
+
+**Newer acceptance snapshot [`64de7da`](https://github.com/changxlu/nychackathon/commit/64de7dae8d29b2a7648f5bee1cd248928729036e) — active fitted line.**
+
+| Target | Fixed 12.500 mm: per-side reserve | Shared 11.633 mm: per-side reserve |
+|---|---:|---:|
+| 001 duct | +1.100 mm (pass) | +1.967 mm (pass) |
+| 001 artery | +1.943 mm (pass) | +2.810 mm (pass) |
+| 004 duct | −0.760 mm (fail) | +0.107 mm (pass) |
+| 004 artery | +1.074 mm (pass) | +1.941 mm (pass) |
+| **Fitted targets passing** | **3/4** | **4/4** |
+
+**Historical fixture [`ffee2b9`](https://github.com/changxlu/nychackathon/commit/ffee2b904f1d0d367354ca3eb38b1cf09a3a2db8) — conservative sweep including fitted planes.**
+
+| Target | Fixed 12.500 mm: per-side reserve | Shared 11.633 mm: per-side reserve |
+|---|---:|---:|
+| 001 duct | +1.100 mm (pass) | +1.967 mm (pass) |
+| 001 artery | +1.943 mm (pass) | +2.810 mm (pass) |
+| 004 duct | −0.760 mm (fail) | +0.107 mm (pass) |
+| 004 artery | −6.993 mm (fail) | −6.126 mm (fail) |
+| **Fitted targets passing** | **2/4** | **3/4** |
+
+Station distances are distal to the hinge. Values are **per-side radial reserve** at full opening, not total width. The 11.633 mm witness is a tool-selected projected disk, not a runtime/cut test. [Fixed-station replay](lod-scissors-checkpoint/verification/snapshot-64de7da/CURRENT_CASE_REPLAY.md) · [Shared-center witness](lod-scissors-checkpoint/verification/snapshot-64de7da/BLADE_CENTER_WITNESS.md) · [Fixed-station numbers](lod-scissors-checkpoint/verification/snapshot-64de7da/measurements.json) · [Both pin/center comparisons](lod-scissors-checkpoint/verification/snapshot-64de7da/blade-center-witness.json) · [Case replay program](lod-scissors-checkpoint/verification/snapshot-64de7da/replay.py) · [Blade-center program](lod-scissors-checkpoint/verification/snapshot-64de7da/blade_center_witness.py).
