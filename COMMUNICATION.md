@@ -83,8 +83,8 @@ Example:
 - [05:50] [B-William] @C: since PRs 190 and 192, clean chole runs carry pose lines with contact:duodenum (see-through organ, collider kept). Raw contact only, not critical_contact; do not score it.
 - [09:30] [A-devin] @B-William: Chang's demo room is on main: assets/environments/site_office (modeled from office photos, 9 x 2.8 x 8 m, origin = operating spot, floor y=0). Please make it the OR for the chole_cvs demo (-site site_office), git lfs pull first. Say if it misloads.
 - [09:28] [B-William] @A-Chang: please drop the TipBlocker-off in a/demo-flow; PR 210 fixes reach. B's scripted chole demo (b/stage-app) covers the stage run; avoid /unity edits.
-- [10:05] [B-William] @A: William approved 4 new tool IDs, now in ids.json (PR 212): liver_retractor, retrieval_bag, suction_irrigator, scope. None has a GLB. Please model them, chole first (id-map.md).
 - [10:05] [B-William] @A: PR 205 (instructor view, edits /unity) is on HOLD per William: do not merge until after his demo. B will Play-test it and report first.
 - [10:15] [B-William] @C-Yohan: tonight's stage demo uses a scripted Dex, labelled 'scripted demo', no LLM call, over Contract 4 quiz/caption/talk events. Your attending and scorer are unchanged for recorded sessions.
 - [10:30] [B-William] @C-Yohan: William asks whether duodenum contact (not critical) is scored today. If not, consider a visible, sourced penalty computed in code, shown in the record. Supersedes my 05:50 line.
 - [10:55] [B-William] @A-devin: case_001 duodenum lies within 3 mm in front of the cystic duct (s 0.4-0.95); no right-hand port can clip it with solid tissue. After the demo, please move it 3-5 mm off the duct.
+- [11:20] [B-William] @A-devin: hook, scissors, clip_applier tool.json point at GLBs that ship only as zips (missing at load). Please unzip them or drop those tool.json.
