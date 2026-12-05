@@ -18,7 +18,7 @@ namespace SurgSim
         const string Help1 =
             "Tab: switch grasper (Q left, E right)   Mouse or arrows: left/right, up/down   W/S or scroll: away/toward";
         const string Help2 =
-            "LMB or Space: close/open jaw   Enter: start   R: restart   M: practice/assessed (before start)   V: anatomy view   Hold T: talk   1-9: answer quiz";
+            "LMB or Space: close/open jaw (first grasp starts the task)   R: restart   M: practice/assessed (before start)   V: anatomy view   Hold T: talk   1-9: answer quiz";
 
         public Grasper Left, Right;
         public PegTransferTask Task;
@@ -58,7 +58,7 @@ namespace SurgSim
 
             if (Task != null)
             {
-                if (Input.GetKeyDown(KeyCode.Return) || Input.GetKeyDown(KeyCode.KeypadEnter)) Task.StartTask();
+                // No start key (owner B decision 4c): the task starts at the first successful grasp.
                 if (Input.GetKeyDown(KeyCode.R)) Task.Restart();
                 if (Input.GetKeyDown(KeyCode.M)) Task.ToggleMode();
             }
@@ -138,7 +138,7 @@ namespace SurgSim
             int backCount = Task.Board != null ? Task.Board.CountOn(true) : 0;
             switch (Task.Current)
             {
-                case PegTransferTask.Phase.Idle: return "ready: grasp an object or press Enter to start";
+                case PegTransferTask.Phase.Idle: return "ready: grasp an object to start";
                 case PegTransferTask.Phase.TransferOut: return "move all objects to the right pegs (" + outCount + "/6)";
                 case PegTransferTask.Phase.TransferBack: return "move all objects back to the left pegs (" + backCount + "/6)";
                 default: return "complete. Press R to go again";

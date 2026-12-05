@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "case_id": "case_999",
+  "source": "PLACEHOLDER spheres, not scan-derived. Test fixture only.",
+  "modality": "CT",
+  "structures": [
+    {
+      "id": "liver",
+      "mesh": "liver.glb",
+      "critical": false,
+      "tissue": "soft",
+      "origin": "hand_modeled"
+    },
+    {
+      "id": "gallbladder",
+      "mesh": "gallbladder.glb",
+      "critical": false,
+      "tissue": "soft",
+      "origin": "hand_modeled"
+    },
+    {
+      "id": "cystic_duct",
+      "mesh": "cystic_duct.glb",
+      "critical": true,
+      "tissue": "duct",
+      "origin": "hand_modeled"
+    },
+    {
+      "id": "cystic_artery",
+      "mesh": "cystic_artery.glb",
+      "critical": true,
+      "tissue": "vessel",
+      "origin": "hand_modeled"
+    }
+  ]
+}

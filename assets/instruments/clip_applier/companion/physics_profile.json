@@ -1,0 +1,304 @@
+{
+  "schema_version": 1,
+  "profile_id": "clip_applier.physics_alignment.v1",
+  "scope": "Asset-side adapter values for B. Not auto-loaded, not a Unity component, not a change to Contract 2. Training only.",
+  "tool_ids": [
+    "clip_applier"
+  ],
+  "reference_code": {
+    "main_commit": "abc5cee72777a89f287eaa29eaac6747214c2062",
+    "asset_pr_head": "8fcb827f38f6fd930948f30734a6c4ea7c76ab54",
+    "unregistered_library_commit": "7aa5349235bfa138e48dbf0555d38b0d3a208cbf"
+  },
+  "assets": {
+    "default": "clip_applier.glb",
+    "variants": [
+      {
+        "file": "clip_applier.glb",
+        "sha256": "7fa6c49bf0c430ec24d50fabdc72cac9dbc2a776a47b82979679977ad011b9b5",
+        "authored_rest": "open_loaded",
+        "default_controller": "manual_absolute_local_rotation",
+        "embedded_jaw_animation": null
+      }
+    ],
+    "loose_frames": "frames.json",
+    "loose_frames_sha256": "51562cbc568421a050106398038cc4a2f42683b56feee0385b926b00d0d05e6e",
+    "companion_directory": "companion",
+    "full_frames_member": "clip_applier_frames.json",
+    "contact_member": "clip_applier_contact_reference.json",
+    "proxy_spec_member": "proxy_spec.json",
+    "proxy_visual_member": "proxy_reference.glb",
+    "member_lookup": "Files named *_member are at the extracted companion root. Extract visual ZIPs separately; LFS pointers are not models."
+  },
+  "mount": {
+    "parent_space": "controller tip in Unity metres; local +Z from port to tip, local +Y projected world-up in current LookRotation",
+    "imported_semantic_root": "clip_applier_root",
+    "tracking_anchor": "fixed full-stroke tip plane, not moving jaws, contact, clip socket or hand",
+    "authored_root_to_closed_tip_m": [
+      0,
+      0,
+      0.348074072223
+    ],
+    "tip_from_imported_visual_root": {
+      "position_m": [
+        0,
+        0,
+        -0.348074072223
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "hinge_in_tip_m": [
+      0,
+      0,
+      -0.018074072223
+    ],
+    "raw_gltf_to_unity_position_diagonal": [
+      -1,
+      1,
+      1
+    ],
+    "raw_gltf_to_unity_quaternion_xyzw_component_factors": [
+      1,
+      -1,
+      -1,
+      1
+    ],
+    "raw_normals": "H*n; reverse winding once for raw indexed polygons; no conversion on glTFast-transformed nodes/meshes. For angular axes det(H)*H*a (local +X rotation stays +X).",
+    "rigid_composition": "column vectors; p_tip = t + R * H * p_authored. H is importer basis conversion, not a Transform scale. Wrapper is rigid: R=identity, t=-H*tip. T_world_visual=T_world_tip*T_tip_visual. Apply once, never add another hinge translation. Shaft behind tip is negative Z; do not yaw 180 degrees.",
+    "mount_roll_about_tip_forward_deg": 0,
+    "device_roll": "Current desktop ApplyPose overwrites tool roll with world-up LookRotation; a device roll override needs a B-owned pivot/roll driver. Mount calibration is NOT an extra flip.",
+    "local_hinge_rotation_axis": [
+      1,
+      0,
+      0
+    ]
+  },
+  "input": {
+    "telemetry": "j=0 fully closed; j=1 fully open",
+    "range": [
+      0,
+      1
+    ],
+    "reset_jaw": 1,
+    "drive": "absolute signed degrees about existing jaw-local +X from authored identity rest; no cumulative rotation",
+    "linear_deg_at_jaw_0_then_1": {
+      "clip_applier_jaw_left": [
+        7.5,
+        0
+      ],
+      "clip_applier_jaw_right": [
+        -7.5,
+        0
+      ]
+    },
+    "upper_node": "clip_applier_jaw_left",
+    "lower_node": "clip_applier_jaw_right",
+    "side_label": "Authored node names are not left/right hands. Do not rename or exchange after mirror-X.",
+    "desktop": "If B wires a rack tool: Press edge requests actuation; ActionHeld or a close edge alone never dispenses. No active key for clip in main.",
+    "motion_response": {
+      "normalized_opening_units_per_unscaled_second": 8,
+      "provenance": "draft clip example; not a shipped clip setting"
+    },
+    "xr_example_not_shipped": {
+      "trigger_0_to_1_means": "released to fully squeezed",
+      "analog_opening_if_B_provides_continuous_driver": "1-trigger; do not feed raw squeeze to Jaw",
+      "strict_close_above": 0.6,
+      "strict_reopen_below": 0.4,
+      "at_boundaries_or_between": "retain previous Closed state",
+      "initial_closed": false,
+      "device_override": "Per controller/hand: calibrate in B; require 0 <= reopen < close <= 1. These are thresholds from an unshipped sample, not acceptance criteria for tissue or clip release."
+    },
+    "formed_weight": {
+      "node_path": "clip_applier_root/clip_applier_clip_mount/clip_applier_clip",
+      "target_name": "Formed",
+      "target_index_in_this_glb": 0,
+      "gltf_weight_at_jaw_0_then_1": [
+        1,
+        0
+      ],
+      "gltfast_6_21_0_full_frame_weight": 1,
+      "formula": "Loaded only: SetBlendShapeWeight(index, (1-j)*frameWeight); resolve named Formed on the actual clip SkinnedMeshRenderer; require exactly one frame at expected weight 1. Do not write MeshRenderer or multiply by 100. For another importer explicitly validate its full frame. Released instance keeps terminal weight; stop driving it."
+    },
+    "bounds_policy": "Reject non-finite input; saturate finite input to [0,1].",
+    "handedness_condition": "Signed rotations in this profile are about the AUTHORED local +X hinge. glTFast 6.21.0 mirrors positions in X; rotation around X retains its sign. For other basis conversions conjugate the full rotation and validate the three endpoint/midpoint poses, never guess from left/right labels."
+  },
+  "registration": {
+    "root_from_asset_grip": {
+      "position_m": [
+        0.0,
+        -0.048017808026,
+        -0.054008433871
+      ],
+      "rotation_xyzw": [
+        -0.148548747384,
+        0.0,
+        0.0,
+        0.98890508627
+      ]
+    },
+    "asset_grip_from_closed_tip": {
+      "position_m": [
+        -0.0,
+        -0.072233716334,
+        0.398444904371
+      ],
+      "rotation_xyzw": [
+        0.148548747384,
+        -0.0,
+        -0.0,
+        0.98890508627
+      ]
+    },
+    "world_from_root": "world_from_device * device_from_asset_grip * inverse(root_from_asset_grip); apply this grip solve OR the desktop tip solve, never both. device_from_asset_grip is a measured per-device/per-hand rigid override; identity only if explicitly coincident. No universal 50 mm tip offset.",
+    "scene_port": {
+      "default_shaft_station_m": 0.160500004888,
+      "straight_interval_m": [
+        0.0,
+        0.321000009775
+      ],
+      "override": "Fixed scenario port is authoritative. Inverse-transform to root, test lateral residual against configured scene tolerance, reject out-of-span. Do not parent world port to tool. Inserting +d decreases station by d.",
+      "peg_scene_world_ports_m": {
+        "grasper_L": [
+          -0.1,
+          0.2,
+          -0.14
+        ],
+        "grasper_R": [
+          0.1,
+          0.2,
+          -0.14
+        ]
+      }
+    }
+  },
+  "contact": {
+    "main_has_live_clip_tool": false,
+    "draft_query_only": {
+      "branch": "b/more-instruments-clip_applier",
+      "query_center_tip_m": [
+        0,
+        0,
+        0
+      ],
+      "overlap_radius_m": 0.01,
+      "acceptance_in_draft": "Nearest old StructureTag; unsafe for reviewed asset; not AnatomyStructure/allow-list or bilateral contact."
+    },
+    "instrument_base_default_probe_radius_m": 0.003,
+    "paper_chole_example_not_default": {
+      "tip_radius_m": 0.003,
+      "min_clip_spacing_m": 0.002,
+      "maximum_clips_per_session": 6
+    },
+    "seat_contract": {
+      "matching_pairs": [
+        [
+          "ca.seat.left.v1",
+          "ca.clip_arm.left.v1"
+        ],
+        [
+          "ca.seat.right.v1",
+          "ca.clip_arm.right.v1"
+        ]
+      ],
+      "state": "Only the paired moving clip arm and finite named seat; not tissue.",
+      "offline_pair_abs_gap_max_m": 2e-06,
+      "offline_pair_normal_dot_max": -0.999,
+      "tissue_force_threshold": null
+    },
+    "default_allowed_external_target_ids": [],
+    "example_scene_override_not_automatic": {
+      "chole_cvs": [
+        "cystic_duct",
+        "cystic_artery"
+      ],
+      "applicability": "Explicit case_001 teaching exercise only: the two target labels are hand-modeled, not scan-derived. case_002 and case_003 lack these labels in the pinned provenance audit: no substitution and keep clipping disabled. Resolve allowed target IDs against eligible current case structures, not a nearby generic collider. No clinical or scan-specific validation."
+    },
+    "all_required_before_dispense": [
+      "loaded_and_owned_clip",
+      "symmetric_terminal_closure_and_Formed_one",
+      "left_matching_finite_pair",
+      "right_matching_finite_pair",
+      "current_external_allowlisted_tissue_hit",
+      "deliberate_placement_request",
+      "not_already_dispensed"
+    ],
+    "rearm": "No repeat while empty or held. New owned clip at identity under the socket + later fresh deliberate request. Leave released clip on the external structure with world pose preserved.",
+    "loaded_clip_vs_tool": {
+      "solid_clip_vs_tool_enabled": false,
+      "sampled_loaded_clearance_to_nearest_proxy_mm": [
+        0.039367267,
+        0.039013448,
+        0.039703176,
+        0.039901375,
+        0.039364565
+      ],
+      "sample_closure": [
+        0,
+        0.25,
+        0.5,
+        0.75,
+        1
+      ],
+      "meaning": "Geometry-only, NOT a collision offset target. Far smaller than either 0.6 or 1.0 mm pair envelope. Loaded clip has no solid collider; exclude tool/loaded-clip pairs, do not inflate/re-cut geometry or inherit a jaw-tissue default for seats."
+    },
+    "polymer_variant_not_this_asset": {
+      "candidate_only_center_tip_m": [
+        0,
+        0,
+        -0.0046
+      ],
+      "radius_m": 0.004,
+      "other_model_jaw_length_m": 0.0092,
+      "other_model_open_deg": 15.5,
+      "other_model_capacity": 15,
+      "apply_to_this_visual": false
+    }
+  },
+  "binding_status": {
+    "main": "Rack accepts InstrumentBase factories; clip is not registered. Standalone draft has no compatible base, no Formed/seat/target/ownership gates; do not wire TryPlaceClip directly. No clip input, tissue or placement action is enabled by this JSON.",
+    "set_visual": "For future InstrumentBase implementation: pass an identity unit-scale tip wrapper around the offset model, not its authored shaft-root. SetVisual zeroes its argument local position/rotation and destroys all descendant colliders. Install proxies separately after setup or in independent matching physics carriers; refresh bindings whenever replacing visuals. No existing call loads this GLB.",
+    "socket_in_tip_m": [
+      0,
+      0,
+      -0.011424072223
+    ],
+    "loaded_clip_count": 1,
+    "proxy_attachment": "15 gross-collision pieces. Use each visual_parent_from_proxy_mesh once under named moving parent; not all child offsets are identity. No tool/loaded-clip self collisions. Never treat whole solids, sockets or finite seats as external tissue.",
+    "project_loader": "Use a dedicated instrument loader (not CaseLoader.Dress): resolve <assetsRoot>/instruments/clip_applier; explicitly load the unzipped visual, loose frames and profile; instantiate at unit scale. Verify active visual hash, retain named children, and skip binding/actions on missing or ambiguous data. CaseLoader only scans case manifests, applies anatomy material/collider policy, and has no instrument discovery. -assetsDir overrides the case assets root, not a device calibration.",
+    "unregistered_library": "At library snapshot 7aa5349 the polymer A/B alternatives are drafts outside Assets, not this reviewed model. Do not substitute their hold-to-fire, capacity, latch geometry or target policy. B may specify other training error targets explicitly in a separate reviewed scenario; default stays empty. A live standard clip ID is not established by an ID-map row."
+  },
+  "sources": {
+    "binding_contract": "https://github.com/changxlu/nychackathon/blob/abc5cee72777a89f287eaa29eaac6747214c2062/COMMUNICATION.md#L20-L27",
+    "axes_and_ownership": "https://github.com/changxlu/nychackathon/blob/abc5cee72777a89f287eaa29eaac6747214c2062/AGENTS.md#L15-L36",
+    "runtime_telemetry": "https://github.com/changxlu/nychackathon/blob/abc5cee72777a89f287eaa29eaac6747214c2062/unity/Assets/Scripts/Runtime/ITelemetryTool.cs#L8-L13",
+    "shipped_grasper": "https://github.com/changxlu/nychackathon/blob/abc5cee72777a89f287eaa29eaac6747214c2062/unity/Assets/Scripts/Runtime/Grasper.cs#L163-L190",
+    "bootstrap_defaults": "https://github.com/changxlu/nychackathon/blob/abc5cee72777a89f287eaa29eaac6747214c2062/unity/Assets/Scripts/Runtime/Bootstrap.cs#L16-L45",
+    "project_loader_case_only": "https://github.com/changxlu/nychackathon/blob/abc5cee72777a89f287eaa29eaac6747214c2062/unity/Assets/Scripts/Runtime/CaseLoader.cs#L167-L184",
+    "gltfast_pin": "https://github.com/changxlu/nychackathon/blob/abc5cee72777a89f287eaa29eaac6747214c2062/unity/Packages/packages-lock.json#L13-L25",
+    "import_conversion": "https://github.com/needle-mirror/com.unity.cloud.gltfast/blob/049f834773768da9069e5b7a9148b4c3082fa14c/Runtime/Scripts/NodeExtension.cs#L33-L87",
+    "XR_sample_only": "https://github.com/changxlu/nychackathon/blob/abc5cee72777a89f287eaa29eaac6747214c2062/unity/docs/vr-input.md#L96-L106",
+    "frame_source": "https://github.com/changxlu/nychackathon/blob/8fcb827f38f6fd930948f30734a6c4ea7c76ab54/assets/instruments/clip_applier/companion/clip_applier_frames.json#L1-L14",
+    "draft": "https://github.com/changxlu/nychackathon/blob/31ce70844f7678080c372bc43806ac5c6f5fff6a/unity/Assets/Scripts/Runtime/Instruments/ClipApplier.cs#L89-L129",
+    "registry": "https://github.com/changxlu/nychackathon/blob/abc5cee72777a89f287eaa29eaac6747214c2062/unity/Assets/Scripts/Runtime/Instruments/InstrumentRack.cs#L29-L47",
+    "set_visual": "https://github.com/changxlu/nychackathon/blob/abc5cee72777a89f287eaa29eaac6747214c2062/unity/Assets/Scripts/Runtime/Instruments/InstrumentBase.cs#L112-L129",
+    "main_probe": "https://github.com/changxlu/nychackathon/blob/abc5cee72777a89f287eaa29eaac6747214c2062/unity/Assets/Scripts/Runtime/Instruments/InstrumentBase.cs#L47-L55",
+    "paper_only": "https://github.com/changxlu/nychackathon/blob/abc5cee72777a89f287eaa29eaac6747214c2062/unity/docs/chole-cvs-design.md#L51-L53",
+    "morph_frame_weight": "https://github.com/needle-mirror/com.unity.cloud.gltfast/blob/049f834773768da9069e5b7a9148b4c3082fa14c/Runtime/Scripts/MorphTargetsGenerator.cs#L442-L446",
+    "morph_renderer": "https://github.com/needle-mirror/com.unity.cloud.gltfast/blob/049f834773768da9069e5b7a9148b4c3082fa14c/Runtime/Scripts/GameObjectInstantiator.cs#L230-L277",
+    "polymer_variant_wip": "https://github.com/changxlu/nychackathon/blob/7aa5349235bfa138e48dbf0555d38b0d3a208cbf/unity/InstrumentLibraryDrafts/chole_support/PolymerLockingClipApplier.B.cs#L94-L127",
+    "clearance_samples": "https://github.com/changxlu/nychackathon/blob/8fcb827f38f6fd930948f30734a6c4ea7c76ab54/assets/instruments/clip_applier/companion/geometry/pose_gaps.csv#L2-L11",
+    "library_registry_status": "https://github.com/changxlu/nychackathon/blob/7aa5349235bfa138e48dbf0555d38b0d3a208cbf/unity/docs/instruments/id-map.md#L1-L14",
+    "closed_open_schema": "https://github.com/changxlu/nychackathon/blob/abc5cee72777a89f287eaa29eaac6747214c2062/contracts/telemetry.schema.json#L34-L43",
+    "scenario_provenance_not_runtime": "https://github.com/changxlu/nychackathon/blob/675edc203f47637b1cbfd564eceb4f93e03000d0/assets/instruments/qa/case-coverage/README.md#L3-L11"
+  }
+}

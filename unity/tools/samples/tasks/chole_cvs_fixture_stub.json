@@ -1,0 +1,20 @@
+{
+  "_not_the_contract": "FIXTURE STUB, NOT THE CONTRACT: a snapshot of C's contracts/tasks/chole_cvs.json for testing these samples only. The real file lives in contracts/tasks and is owned by C; this copy may be stale.",
+  "schema_version": 1,
+  "task_id": "chole_cvs",
+  "steps": [
+    "retract_gallbladder",
+    "clear_triangle",
+    "expose_cystic_plate",
+    "critical_view",
+    "clip_duct",
+    "clip_artery",
+    "divide_duct",
+    "divide_artery"
+  ],
+  "metrics": {
+    "time_s": {},
+    "critical_contacts": {},
+    "path_m": {}
+  }
+}
