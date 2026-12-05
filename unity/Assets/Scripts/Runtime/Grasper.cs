@@ -22,8 +22,12 @@ namespace SurgSim
     /// manifest marks critical writes critical_contact:&lt;id&gt;, once per continuous contact
     /// (CriticalContactLatch). A passive touch writes nothing. With no case loaded nothing matches
     /// and none of this costs more than one overlap query per jaw closure.
+    ///
+    /// Visual. The primitives, or owner A's model through IToolModelHost (ToolModelLoader). Only
+    /// renderers swap: colliders, the grab and contact probes, TipPosition, the jaw value and
+    /// telemetry are the same either way.
     /// </summary>
-    public class Grasper : MonoBehaviour, ITelemetryTool
+    public class Grasper : MonoBehaviour, ITelemetryTool, IToolModelHost
     {
         public const float GrabRadius = 0.010f;
         /// <summary>Radius of the sphere at the tip that decides Contact and what a closing jaw bites, meters.</summary>
@@ -73,6 +77,8 @@ namespace SurgSim
         bool _shadowOnBoard = true;
         readonly CriticalContactLatch _bite = new CriticalContactLatch(); // critical structures the jaw closed on
         readonly List<AnatomyStructure> _under = new List<AnatomyStructure>();
+        readonly List<Renderer> _primitives = new List<Renderer>(); // shaft and blades: hidden while a model is shown
+        ToolModel _model; // owner A's model while it is the visual, else null
 
         // ITelemetryTool
         public string ToolId { get { return _toolId; } }
@@ -119,9 +125,12 @@ namespace SurgSim
             shaft.transform.localRotation = Quaternion.Euler(90f, 0f, 0f);
             shaft.transform.localScale = new Vector3(0.004f, ShaftLength * 0.5f, 0.004f);
             shaft.transform.localPosition = new Vector3(0f, 0f, -JawLength - ShaftLength * 0.5f);
+            _primitives.Add(shaft.GetComponent<Renderer>());
 
             _jawUpper = MakeJaw("JawUpper", color, out _jawUpperR);
             _jawLower = MakeJaw("JawLower", color, out _jawLowerR);
+            _primitives.Add(_jawUpperR);
+            _primitives.Add(_jawLowerR);
 
             // Flat disc on the board under the tip: the only depth cue on a flat screen.
             GameObject shadow = PegTransferSceneBuilder.MakePrimitive(PrimitiveType.Cylinder, toolId + "_shadow", null, new Color(0.05f, 0.05f, 0.05f), false);
@@ -148,6 +157,20 @@ namespace SurgSim
         {
             gameObject.SetActive(visible);
             if (_shadow != null) _shadow.gameObject.SetActive(visible && _shadowOnBoard);
+        }
+
+        /// <summary>
+        /// IToolModelHost: show owner A's model instead of the shaft and blades, or the primitives
+        /// again when model is null. ToolModelLoader owns the model; nothing is destroyed here.
+        /// </summary>
+        public bool AttachToolModel(ToolModel model)
+        {
+            if (_jawUpper == null) return false; // Init has not run: no primitives to swap yet
+            _model = model;
+            if (model != null) model.AttachTo(transform); // tip on this origin, +Z toward the tip
+            for (int i = 0; i < _primitives.Count; i++)
+                if (_primitives[i] != null) _primitives[i].enabled = model == null;
+            return true;
         }
 
         public void ToggleJaw() { SetClosed(!Closed); }
@@ -272,6 +295,9 @@ namespace SurgSim
         void Update()
         {
             if (_jawUpper == null) return; // Init has not run yet
+            // The model was destroyed or taken off this tool without a call: show the primitives again.
+            if (!ReferenceEquals(_model, null) && (_model == null || !_model.transform.IsChildOf(transform)))
+                AttachToolModel(null);
 
             // The other grasper took the object (hand-off): this one is empty, so it opens again.
             // Otherwise it would stay closed around nothing and the next press would open, not grab.
@@ -294,6 +320,7 @@ namespace SurgSim
             if (Held == null && !Closed && (GrabHint || FindCandidate() != null)) c = Color.yellow;
             _jawUpperR.material.color = c;
             _jawLowerR.material.color = c;
+            if (_model != null) _model.SetTint(c); // same feedback on owner A's jaws
         }
 
         void ApplyPose()
