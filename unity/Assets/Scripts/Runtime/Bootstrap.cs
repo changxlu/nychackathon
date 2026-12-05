@@ -88,8 +88,8 @@ namespace SurgSim
             root.AddComponent<SurgSim.Room.SiteRoomStage>();
 
             // Dextra shell (Home, HUD, Dex, menus, debrief), unless "-legacyHud" keeps the old IMGUI text.
-            // On this comparison branch DemoFlow's home screen is the default and "-shell" selects the Dextra shell: one home screen at a time.
-            if (!RepoPaths.HasFlag("-shell"))
+            // On this comparison branch DemoFlow's home screen is the default; "-shell" or any launch switch gives main's behaviour. One home screen at a time.
+            if (DemoFlow.Wanted())
             {
                 // Home screen and the spacebar-stepped scripted demonstration ("-noHome" skips it). Writes no session.
                 var demo = root.AddComponent<DemoFlow>();

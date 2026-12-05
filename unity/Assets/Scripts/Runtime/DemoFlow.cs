@@ -68,11 +68,18 @@ namespace SurgSim
         GUIStyle _title, _text, _small, _button;
         Coroutine _routine;
 
+        /// <summary>False when a switch asks for something else; Bootstrap then installs the Dextra shell as on main.</summary>
+        public static bool Wanted()
+        {
+            if (Application.isBatchMode) return false;
+            foreach (string f in new[] { "-shell", "-legacyHud", "-noHome", "-task", "-case", "-replay", "-taskLaunch", "-overlayDebug", "-executeMethod" })
+                if (RepoPaths.HasFlag(f)) return false;
+            return true;
+        }
+
         void Start()
         {
-            bool skip = Application.isBatchMode;
-            foreach (string f in new[] { "-noHome", "-task", "-case", "-replay", "-taskLaunch", "-overlayDebug", "-executeMethod" })
-                if (RepoPaths.HasFlag(f)) skip = true;
+            bool skip = !Wanted();
             _phase = skip ? Phase.Off : Phase.Home;
             LockHome(!skip);
         }
