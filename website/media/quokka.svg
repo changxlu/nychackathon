@@ -35,10 +35,13 @@
       <g class="m ear-l"><circle cx="58" cy="54" r="21" fill="#865734"/><circle cx="60" cy="56" r="10.5" fill="#E2B79B"/></g>
       <g class="m ear-r"><circle cx="202" cy="54" r="21" fill="#865734"/><circle cx="200" cy="56" r="10.5" fill="#E2B79B"/></g>
       <path d="M130 30 C 186 30, 214 70, 214 108 C 214 152, 176 172, 130 172 C 84 172, 46 152, 46 108 C 46 70, 74 30, 130 30 Z" fill="#A9744A"/>
-      <g class="m ties"><path d="M198 66 C 214 64, 224 72, 228 84" fill="none" stroke="#2FA08D" stroke-width="6" stroke-linecap="round"/><path d="M198 68 C 210 74, 214 84, 212 96" fill="none" stroke="#2FA08D" stroke-width="6" stroke-linecap="round"/></g>
-      <path d="M58 74 C 50 34, 84 6, 130 6 C 176 6, 210 34, 202 74 C 166 58, 94 58, 58 74 Z" fill="#6BD0B8"/>
-      <g fill="#fff" opacity="0.55"><circle cx="92" cy="34" r="3.5"/><circle cx="124" cy="22" r="3.5"/><circle cx="158" cy="30" r="3.5"/><circle cx="108" cy="46" r="3.5"/><circle cx="142" cy="44" r="3.5"/><circle cx="174" cy="48" r="3.5"/><circle cx="78" cy="52" r="3.5"/></g>
-      <path d="M58 74 C 94 58, 166 58, 202 74" fill="none" stroke="#2FA08D" stroke-width="9" stroke-linecap="round"/>
+      <g class="m ties"><path d="M200 68 C 216 64, 228 72, 232 86" fill="none" stroke="#1E3A6B" stroke-width="6.5" stroke-linecap="round"/><path d="M200 70 C 212 76, 217 86, 215 99" fill="none" stroke="#1E3A6B" stroke-width="6.5" stroke-linecap="round"/><circle cx="201" cy="69" r="6.5" fill="#1E3A6B"/></g>
+      <path d="M57 75 C 46 50, 52 26, 76 15 C 92 6, 112 9, 130 7 C 150 5, 172 6, 187 17 C 209 29, 213 52, 203 75 C 166 59, 94 59, 57 75 Z" fill="#2F5596"/>
+      <path d="M187 17 C 209 29, 213 52, 203 75 C 192 70, 180 66.500, 167 64 C 180 50, 186 33, 187 17 Z" fill="#234378"/>
+      <path d="M76 15 C 92 6, 112 9, 130 7 C 108 14, 86 26, 70 50 C 60 44, 62 24, 76 15 Z" fill="#4A72B8" opacity="0.7"/>
+      <g fill="none" stroke="#1E3A6B" stroke-width="2.5" stroke-linecap="round" opacity="0.8"><path d="M96 12 C 90 28, 88 44, 90 62"/><path d="M164 9 C 172 26, 174 44, 171 63"/><path d="M130 7 C 132 24, 132 42, 130 58"/></g>
+      <path d="M57 75 C 94 59, 166 59, 203 75" fill="none" stroke="#1E3A6B" stroke-width="10" stroke-linecap="round"/>
+      <path d="M62 70.500 C 96 56, 164 56, 198 70.500" fill="none" stroke="#5C84C8" stroke-width="2" stroke-linecap="round" opacity="0.8"/>
       <ellipse cx="130" cy="134" rx="46" ry="30" fill="#F2DEC4"/>
       <g>
         <ellipse cx="96" cy="98" rx="20" ry="22" fill="#fff"/>
