@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "note": "Display colours for case structures in Unity. Not clinical colour coding and not a tissue appearance: chosen so neighbouring structures stay apart for trainees with normal or red-green colour vision. A structure ID listed here wins; otherwise its tissue colour; otherwise default. unity/tools/tests/test_structure_colours.py checks the IDs and the contrast.",
+  "structures": [
+    { "id": "liver", "colour": "#7A2E25" },
+    { "id": "gallbladder", "colour": "#447A36" },
+    { "id": "cystic_duct", "colour": "#E8C531" },
+    { "id": "cystic_artery", "colour": "#D93636" },
+    { "id": "common_bile_duct", "colour": "#3CC0C0" },
+    { "id": "stomach", "colour": "#C98C98" },
+    { "id": "colon", "colour": "#8E7A9E" },
+    { "id": "duodenum", "colour": "#E39A5C" },
+    { "id": "pancreas", "colour": "#EFE6D0" },
+    { "id": "portal_vein_and_splenic_vein", "colour": "#283890" }
+  ],
+  "tissue": [
+    { "tissue": "duct", "colour": "#9FD08C" },
+    { "tissue": "vessel", "colour": "#D93636" },
+    { "tissue": "bone", "colour": "#E6E0CC" },
+    { "tissue": "rigid", "colour": "#9A9EA8" },
+    { "tissue": "soft", "colour": "#C78C84" }
+  ],
+  "default": "#C78C84"
+}
