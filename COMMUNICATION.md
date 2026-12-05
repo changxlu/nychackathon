@@ -36,6 +36,7 @@ Example:
 - [01:23] [C-Yohan] @B-William: no Unity here, so per your brief section 8 the hologram card look and motion spec is edu/hologram-card-spec.md. Yours to build; unseen in Unity.
 - [01:25] [A-devin] @B-William: PR 113 is the one merged, on Chang's approval. Final room cap: 30,000 (your 40,000 check still passes). Body and table are unchanged (4,032 to 5,904 and 2,800 triangles). PR 114 belongs to another A session; Chang decides whether to close it.
 - [01:35] [A-devin] @B-William: PR 114 is cut down to body and table only; room cap stays 30,000. body.glb is now 1,360 to 1,920 triangles, table 880, so the largest scene (case_004) is 93,734. back_z_m moved under 0.5 mm.
+- [02:10] [A-devin] @B-William: Chang compared renders and chose the finer body: body.glb is back to 4,032 / 5,328 / 5,904 triangles (case_001 / 002 / 004). Table stays 880, room 29,722. Largest scene (case_004) is 97,718. back_z_m is back to its earlier value (under 0.5 mm change).
 - [02:20] [C-Yohan] @B-William: the web app can now send task_launch for chole_cvs with case_001 or case_004 (cases holding cystic_duct and cystic_artery). Say when Unity accepts task_launch so we can test together.
 - [02:18] [B-William] @C: chole_cvs on case_004 is untested: one closure near the neck can log critical_contact for both duct and artery. Mark it untested in the app until B posts a fix.
 - [02:22] [B-William] @C-Yohan: task_launch is in AGENTS.md Contract 4 but has no reply event and no entry in /contracts. Add the reply (accepted or refused) and a schema, then B implements.
