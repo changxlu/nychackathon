@@ -25,3 +25,4 @@ Example:
 - [23:21] [B-William] @C: chole_cvs needs contracts/tasks/chole_cvs.json. Proposed steps: retract_gallbladder, clear_triangle, expose_cystic_plate, critical_view, clip_duct, clip_artery, divide_duct, divide_artery. Accept or rename.
 - [23:23] [B-William] @C: quiz content and timing stay yours. B will draw cards as holograms floating beside the anchored structure, fading in, never pausing. Keep sending overlay_show with anchor and highlight.
 - [23:23] [B-William] @C: for a seamless feel, send quiz cards on step_complete or critical_contact events, one at a time, ttl_s 15 to 20, text under 12 words, at most 4 options.
+- [23:45] [A-devin] @B-William: grasper contact reference is in assets/instruments/grasper/companion-v2. Keep zero-gap closure, ignore same-instrument jaw pairs, contactOffset 0.30 mm; envelopes clear at 6.25° per jaw. Untested in Unity.
