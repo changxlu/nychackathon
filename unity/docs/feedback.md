@@ -49,7 +49,7 @@ Do NOT create .meta files or a README: the lead does that.
 - Tissue values (Contract 1): soft, duct, vessel, bone, rigid. `SurgSim.AnatomyStructure` (MonoBehaviour) has
   public fields `string Id; bool Critical; string Tissue;`.
 - `SurgSim.RepoPaths.HasFlag("-x")` and `RepoPaths.Arg("-x")` read command-line switches.
-- Real recorded sessions for tests: unity/tools/samples/s_sample_peg.jsonl and s_20261205_040314.jsonl.
+- Real recorded sessions for tests: unity/tools/samples/s_sample_peg.jsonl and s_20261205_052700.jsonl.
   Each has exactly: 1 task_start, 1 drop (with a tool), 1 talk_start, 1 talk_end, 1 overlay_answer,
   step_complete:transfer_out, step_complete:transfer_back, 1 task_end, and contact is null on every pose line.
 - Existing test style to copy: unity/cs-tests/Tests/Program.cs and SurgSim.Core.Tests.csproj (console runner,
