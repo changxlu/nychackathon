@@ -134,6 +134,7 @@ Off by default. With `--live` the Practice page shows "Start in the simulator" f
 
 ## Five-area assessment, attempt history and the generated recording
 
+- **Instructor view** (`edu/reports/instructor.py`, `GET /api/attempts/<id>/instructor`): the five areas, the rubric rules, the measures and the liability estimate for one attempt as rows of text. The simulator's instructor view draws them; the student view never requests it.
 - **Five areas** (`edu/scorer/areas.py`, `GET /api/attempts/<id>/areas`, `python -m edu.scorer.areas SESSION --overlay-log LOG`): technical skill 30, errors and safety 30, decisions 20, communication 10, learning 10. The weights are a product decision, stated in the output.
 - **Benchmark file** (`edu/data/benchmarks/<task_id>.json`): the published reference values, each with its source. Scored today: time to dissect the triangle (240 s, SAGES 2026 abstract, real operations), time to clip and cut (168 s, Cholec80, real operations), the sourced safety rules, the pause and bail-out decisions, and the 30 and 90 day re-tests. Everything else (path, smoothness, force, error counts, spoken tags, decision time) is shown with `points: null` and the reason.
 - **Index:** `index` is the weighted mean over the areas that could be scored, and `scored_weight` says how much of the hundred that is. It is labeled simulated, is not a pass line, and never changes `pass` or the level in the score output.
@@ -169,6 +170,18 @@ Three pages in the web app, all built from `edu/reports` and the same recorded s
 - **Skill record** (`#/learner/<user_id>`, `GET /api/learners/<user_id>`): one learner's tasks, requirements and attempts. Each attempt links to its score page, which is the debrief: result, coaching and replay.
 
 The pages add no figures of their own. A requirement or task with no published source is listed without a met or passed line. The level is labeled simulated and appears only after three judged attempts.
+
+## Liability estimate per learner
+
+```bash
+python -m edu.reports liability --sessions DIR --format md
+```
+
+For each learner with an assessed `chole_cvs` attempt: the estimated complication and malpractice cost per operation and claims per 1,000 operations at their latest simulated performance index, and the change since their first attempt, each with its 90% range. The change is the estimated reduction. Every index point moves the figure; a learner's figure does not depend on the other learners.
+
+The index is read against a reference average and spread in `edu/data/liability_reference.json`. **Those two numbers are placeholders with no source**: replace them with the mean and standard deviation of a named reference group. The rest comes from `edu/research/chole_risk_model`.
+
+**It is an estimate, not a score.** It never feeds `pass`, the level or the index, and it is not an individual's risk or a basis for a premium; the report prints these limits. Code: `edu/reports/liability.py`.
 
 ## Your OR: room scan upload
 

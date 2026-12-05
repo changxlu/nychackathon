@@ -51,6 +51,7 @@ The shell (Home, top bar, tool dock, Dex, menu, debrief) is on by default; `-leg
 | Start | Enter | Start the picked task |
 | Watch last run / Watch replay | F9 | Replay the newest session |
 | Keys / Controls | F10 | Controls sheet |
+| Instructor view on or off | F8 on Home | Educator view, until the app closes: the debrief gains an Instructor button (I) (gallbladder runs only) showing C's rubric, measures and liability estimate from `/api/attempts/<id>/instructor`. Off (default) is the student view, which never requests or shows them. `-instructor` forces it on. Needs the web app running |
 | Menu / Resume | Esc | Esc menu (the clock keeps running) |
 | Grasper / Hook / Scissors / Clip | G / H / X / C | Tool for the active hand (Hook, Scissors, Clip: chole only) |
 | Left / Right | Tab, Q / E | Active hand |

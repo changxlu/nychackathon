@@ -46,7 +46,7 @@ namespace SurgSim.Shell
         RectTransform _root, _panel, _steps, _score;
         CanvasGroup _group;
         Text _title, _sub, _touched;
-        Button _watch, _report, _home, _retry;
+        Button _watch, _report, _home, _retry, _instructor;
         Coroutine _anim, _fetch;
         int _generation;
         Action _retryAction, _homeAction;
@@ -120,6 +120,8 @@ namespace SurgSim.Shell
             UiKit.Place(row, new Vector2(1f, 0f), new Vector2(-P, P), new Vector2(W - 2 * P, 56f));
             var stack = UiKit.Stack(row, false, 16f);
             stack.childAlignment = TextAnchor.MiddleRight;
+            // Instructor view only (ShellState.InstructorView); hidden in the student view.
+            _instructor = Sized(UiKit.Button(row, "Instructor", "I", UiKit.Style.Ghost, OpenInstructor), 190f);
             _watch = Sized(UiKit.Button(row, "Watch replay", "F9", UiKit.Style.Ghost, WatchReplay), 230f);
             _report = Sized(UiKit.Button(row, "Full report", null, UiKit.Style.Ghost, () => Application.OpenURL(ScoreClient.ReportUrl)), 160f);
             _home = Sized(UiKit.Button(row, "Home", "Esc", UiKit.Style.Ghost, GoHome), 150f);
@@ -147,6 +149,7 @@ namespace SurgSim.Shell
             ReadHeader(headerLine);
 
             BuildSteps();
+            _instructor.gameObject.SetActive(InstructorAvailable);
             UiKit.SetDisabled(_report, false);
             // SessionPlayback replays on the peg board only: with the chole scene loaded it always refuses.
             CholeCvsTask choleNow = CholeCvsTask.Instance;
@@ -167,6 +170,7 @@ namespace SurgSim.Shell
         public void Close()
         {
             if (!IsOpen) return;
+            if (InstructorPanel.Showing) InstructorPanel.Instance.Close();
             IsOpen = false;
             _generation++; // drop a fetch still in flight
             if (_fetch != null) StopCoroutine(_fetch);
@@ -188,6 +192,8 @@ namespace SurgSim.Shell
         public void HandleKeys()
         {
             if (!IsOpen) return;
+            if (InstructorPanel.Showing) { InstructorPanel.Instance.HandleKeys(); return; }
+            if (InstructorAvailable && Input.GetKeyDown(KeyCode.I)) { OpenInstructor(); return; }
             if (Input.GetKeyDown(KeyCode.Escape)) GoHome();
             else if (Input.GetKeyDown(KeyCode.R)) Retry();
         }
@@ -205,6 +211,15 @@ namespace SurgSim.Shell
         }
 
         // ------------------------------------------------------------------ buttons
+
+        // C's five-area assessment exists for chole_cvs only; peg transfer has no benchmark file.
+        bool InstructorAvailable { get { return ShellState.InstructorView && _taskId == Ids.CholeCvs; } }
+
+        void OpenInstructor()
+        {
+            if (!InstructorAvailable || string.IsNullOrEmpty(SessionId)) return;
+            InstructorPanel.EnsureInstance().Open(SessionId);
+        }
 
         void WatchReplay()
         {

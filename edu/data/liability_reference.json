@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "task_id": "chole_cvs",
+  "index_mean": 70,
+  "index_sd": 15,
+  "max_sd_from_mean": 2,
+  "basis": "[Assumption] Placeholder average and spread of the simulated performance index. No published norms exist for this index and no cohort has been recorded. Replace with the mean and standard deviation of a named reference group."
+}

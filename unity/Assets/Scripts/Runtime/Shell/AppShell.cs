@@ -277,6 +277,7 @@ namespace SurgSim.Shell
             {
                 case ShellScreen.Home:
                     if (_browsing) { if (Input.GetKeyDown(KeyCode.Escape)) ExitBrowse(); } // V is CaseView's own key
+                    else if (Input.GetKeyDown(KeyCode.F8)) ToggleInstructorView();
                     else _home.HandleKeys();
                     break;
                 case ShellScreen.Task:
@@ -434,6 +435,14 @@ namespace SurgSim.Shell
             _debriefSession = sessionId;
             _debriefHeader = Hub != null ? Hub.HeaderLine : null;
             OpenDebrief();
+        }
+
+        // F8 on Home: educator/instructor view (the debrief offers C's rubric and liability estimate) or student view.
+        void ToggleInstructorView()
+        {
+            bool on = !ShellState.InstructorView;
+            ShellState.InstructorView = on;
+            if (Dex != null) Dex.SayFixed("Dex", ShellState.InstructorView ? "Instructor view is on." : "Student view is on.", 4f);
         }
 
         void OpenDebrief()
