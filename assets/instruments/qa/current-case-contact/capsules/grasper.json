@@ -1,0 +1,1098 @@
+{
+  "schema_version": 1,
+  "tool": "grasper",
+  "tool_ids": [
+    "grasper_L",
+    "grasper_R"
+  ],
+  "status": "OFFLINE_DIAGNOSTIC_NOT_FOR_SCORING",
+  "runtime_enabled": false,
+  "usable_as_tip_blocker_without_narrow_phase": false,
+  "coordinate_system": "Closed-pose right-handed glTF tool ROOT metres; +Z distal, +Y up; A/B are spherical-cap centers (not outer poles); no importer flip, scale, contact skin or root-to-tip offset applied.",
+  "normalized_open_range": [
+    0,
+    1
+  ],
+  "visual_lock": {
+    "visual_path": "assets/instruments/grasper/grasper_closed.glb",
+    "visual_bytes": 195484,
+    "visual_sha256": "742323c70b0350ac61045e561854599f7ca0724a432688e70e6b00025bbc195e",
+    "selection": {
+      "commit": "759708f4aec2a2b7e97b97acbeb28f33fddf5df2",
+      "path": "assets/instruments/grasper/tool.json",
+      "git_blob_sha1": "fc3b1ff6ffad0effddcf05a0174cca18185a3d37",
+      "sha256": "5aa906e7d67c82e0dea004cc596151fb8d5fd796d34ebc494ca9a003429be809"
+    },
+    "frames": {
+      "commit": "759708f4aec2a2b7e97b97acbeb28f33fddf5df2",
+      "path": "assets/instruments/grasper/frames.json",
+      "git_blob_sha1": "f3631b8c4eb44545a4df8c9f1ad3c285a89cb55c",
+      "sha256": "2f8e22a87eb5a588f0903ed4d6cf51cef5408fb1bc81c458e2025694c42f1f86"
+    },
+    "acceptance_manifest": {
+      "commit": "759708f4aec2a2b7e97b97acbeb28f33fddf5df2",
+      "path": "assets/instruments/PICKUP_STATUS.md",
+      "git_blob_sha1": "00feacd8012da82914838bd4101f9fb5c4965374",
+      "sha256": "2d138b68a56de9e24a70432e75cd1617cf28bfb403e536623050d40f0c96f038"
+    },
+    "main_pin": "30998c5f49e178a15769e6450f820dfae67d45d1",
+    "main_lfs_pointer": {
+      "commit": "30998c5f49e178a15769e6450f820dfae67d45d1",
+      "path": "assets/instruments/grasper/grasper_closed.glb",
+      "git_blob_sha1": "0f7cc4694d3f502554e2f76973dbe8128091428d",
+      "sha256": "86d1228878ff891b5f5a78d4d7133765a4fdea765bf541cf377d9ac52c4ab796"
+    }
+  },
+  "part_definition": "One rigid shaft group includes ALL shaft and fixed transition/hinge/neck/clevis primitives. Exactly one additional whole jaw/blade/electrode group each; all ends, windows/bores, taper, flats and backs included. Empty nodes contain no triangles.",
+  "excluded_mesh_nodes": {
+    "grasper_root/grasper_handle": "external handle, outside shaft/working-end scope"
+  },
+  "capsules": [
+    {
+      "id": "shaft",
+      "shape": "capsule",
+      "endpoints_root_closed_m": [
+        [
+          0.0,
+          -4.118414197713037e-20,
+          0.0012749999715015291
+        ],
+        [
+          -1.2499999720603242e-05,
+          -2.0275609115010298e-21,
+          0.3294478367967531
+        ]
+      ],
+      "radius_m": 0.002806354480829851,
+      "node_membership": [
+        "grasper_root/grasper_shaft",
+        "grasper_root/grasper_hinge"
+      ],
+      "primitives": [
+        {
+          "node_path": "grasper_root/grasper_shaft",
+          "mesh_index": 0,
+          "primitive": 0,
+          "position_accessor": 1,
+          "index_accessor": 0,
+          "all_referenced_vertices": 116,
+          "distinct_positions": 116,
+          "all_triangles": 228,
+          "closed_welded_shells": 1,
+          "closed_shell_triangle_counts": [
+            228
+          ],
+          "closed_bounds_root_m": [
+            [
+              -0.0024999999441206455,
+              -0.002496333559975028,
+              0.0
+            ],
+            [
+              0.0024999999441206455,
+              0.002496333559975028,
+              0.3254999816417694
+            ]
+          ]
+        },
+        {
+          "node_path": "grasper_root/grasper_hinge",
+          "mesh_index": 1,
+          "primitive": 0,
+          "position_accessor": 4,
+          "index_accessor": 3,
+          "all_referenced_vertices": 360,
+          "distinct_positions": 360,
+          "all_triangles": 720,
+          "closed_welded_shells": 1,
+          "closed_shell_triangle_counts": [
+            720
+          ],
+          "closed_bounds_root_m": [
+            [
+              -0.0024999999441206455,
+              -0.002496333559975028,
+              0.3255000001937151
+            ],
+            [
+              0.0024999999441206455,
+              0.002496333559975028,
+              0.33144783675204964
+            ]
+          ]
+        }
+      ],
+      "motion": {
+        "kind": "rigid",
+        "moving_node": null,
+        "attachment_path": "grasper_root",
+        "pivot_root_m": null,
+        "axis_root": null,
+        "file_rest_local_x_deg": null,
+        "closed_local_x_deg": null,
+        "open_local_x_deg": null,
+        "normalized_open": "Identity for all q; follows tool ROOT.",
+        "max_enclosure_delta_mm_9_pose_check": 0.0,
+        "continuous_proof": "Same rigid isometry transports capsule, assigned visual solid, all axes and witnesses. Both directed distances and geometric lower bounds are invariant for every q, not just nine checked poses. No inter-part or inter-frame swept contact follows from this."
+      },
+      "enclosure": {
+        "max_mesh_vertex_to_finite_axis_mm": 2.806354470829851,
+        "outward_numeric_pad_mm": 1e-08,
+        "max_mesh_outside_capsule_mm": 0.0,
+        "max_signed_residual_mm": -9.99999993922529e-09,
+        "max_vertex_ref": [
+          "grasper_shaft",
+          0,
+          98
+        ],
+        "max_vertex_root_m": [
+          -0.0009253454045392573,
+          -0.0023224418982863426,
+          0.0
+        ],
+        "all_referenced_vertices": 476,
+        "distinct_vertex_positions": 476,
+        "triangles": 948,
+        "zero_visual_underreach_verified": true,
+        "reason": "Distance to a closed segment is convex on each triangle; maximum is attained at a triangle vertex. Capsule contains the triangle mesh and its enclosed solid."
+      },
+      "excess_slack": {
+        "tolerance_mm": 0.3,
+        "metric": "sup over p in solid capsule K of Euclidean distance to assigned closed mesh solid union M (inside M -> 0); enclosure makes reverse directed distance zero.",
+        "lower_bound_mm": 1.856442921083887,
+        "upper_bound_mm": 1.9233708717031304,
+        "cells_evaluated": 5812,
+        "cover_split_rounds": 7,
+        "target_interval_width_mm": 0.075,
+        "cell_budget_reached": false,
+        "definition": "Continuum over entire enclosed capsule volume, including internal windows. Upper bound from a complete Lipschitz cell cover, not a sample maximum.",
+        "dense_interior_and_boundary_samples": 41901,
+        "dense_sample_max_mm": 1.8564429410838872,
+        "end_pole_diagnostics": [
+          {
+            "end": "A_outward",
+            "point_root_m": [
+              1.0689315587541805e-07,
+              -4.151898762648649e-20,
+              -0.001531354507292558
+            ],
+            "distance_to_solid_mm": 1.531354507292558
+          },
+          {
+            "end": "B_outward",
+            "point_root_m": [
+              -1.260689287647866e-05,
+              -1.6927152621449059e-21,
+              0.33225419127554723
+            ],
+            "distance_to_solid_mm": 1.536061345512341
+          }
+        ],
+        "strongest_measured_witness": {
+          "query_root_m": [
+            -1.2506990867490951e-05,
+            -0.002800345860466705,
+            0.3296313811613953
+          ],
+          "closest_triangle_point_root_m": [
+            -1.2506990867490963e-05,
+            -0.002496333559975028,
+            0.32780000001192094
+          ],
+          "face_reference": [
+            "grasper_hinge",
+            0,
+            88
+          ],
+          "nearest_triangle_distance_mm": 1.8564429410838872,
+          "winding_by_node": {
+            "grasper_hinge": -3.975693351829396e-17,
+            "grasper_shaft": 8.834874115176436e-18
+          },
+          "escape_ray": {
+            "unobstructed_ray_direction_root": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "intersected_triangles": 0,
+            "triangles_tested": 948
+          },
+          "query_to_capsule_axis_mm": 2.806354480829851
+        }
+      },
+      "independent_lower_bounds": [
+        {
+          "type": "inside_convex_hull_chord",
+          "coefficient_of_second": 0.5,
+          "mesh_vertex_refs": [
+            [
+              "grasper_hinge",
+              0,
+              149
+            ],
+            [
+              "grasper_hinge",
+              0,
+              9
+            ]
+          ],
+          "mesh_vertices_root_m": [
+            [
+              -0.0013200000394135714,
+              0.0013386737555265427,
+              0.3305943364230916
+            ],
+            [
+              0.0014029676094651222,
+              0.0020692225079983473,
+              0.32780000001192094
+            ]
+          ],
+          "forced_point_root_m": [
+            4.148378502577543e-05,
+            0.001703948131762445,
+            0.3291971682175063
+          ],
+          "lower_bound_mm": 1.2345150180144007,
+          "nearest_mesh": {
+            "query_root_m": [
+              4.148378502577543e-05,
+              0.001703948131762445,
+              0.3291971682175063
+            ],
+            "closest_triangle_point_root_m": [
+              4.148378502577543e-05,
+              0.00058353259496131,
+              0.32971552755616845
+            ],
+            "face_reference": [
+              "grasper_hinge",
+              0,
+              566
+            ],
+            "nearest_triangle_distance_mm": 1.2345150380144008
+          },
+          "winding_by_node": {
+            "grasper_hinge": -1.987846675914698e-17,
+            "grasper_shaft": -8.834874115176436e-18
+          },
+          "escape_ray": {
+            "unobstructed_ray_direction_root": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "intersected_triangles": 0,
+            "triangles_tested": 948
+          }
+        },
+        {
+          "type": "blunt_end_ring_all_axis_orientations",
+          "end_plane_root_z_m": 0.0,
+          "ring_vertices": 58,
+          "min_half_width_mm": 2.496333440232235,
+          "outer_xy_radius_mm": 2.5000000977235564,
+          "lower_bound_mm": 1.03294215939328
+        },
+        {
+          "type": "projected_min_width_vs_thickness",
+          "plane_axes": "XZ",
+          "minimum_visual_hull_width_in_plane_mm": 4.999999888241291,
+          "minimum_width_direction_2d": [
+            -1.0,
+            0.0
+          ],
+          "thin_axis": "Y",
+          "thin_axis_visual_width_mm": 4.992667119950056,
+          "lower_bound_mm": 0.003666364145617485
+        },
+        {
+          "type": "projected_min_width_vs_thickness",
+          "plane_axes": "YZ",
+          "minimum_visual_hull_width_in_plane_mm": 4.992667119950056,
+          "minimum_width_direction_yz": [
+            -1.0,
+            0.0
+          ],
+          "thin_axis": "X",
+          "thin_axis_visual_width_mm": 4.999999888241291,
+          "lower_bound_mm": 0.0
+        },
+        {
+          "type": "projected_min_width_vs_thickness",
+          "plane_axes": "XY",
+          "minimum_visual_hull_width_in_plane_mm": 4.99266688046447,
+          "minimum_width_direction_2d": [
+            0.96354997249182,
+            -0.2675284106613975
+          ],
+          "thin_axis": "Z",
+          "thin_axis_visual_width_mm": 331.4478367520496,
+          "lower_bound_mm": 0.0
+        }
+      ],
+      "optimization": {
+        "raw_axis_baseline_sample_max_mm": 2.827083416291367,
+        "first_stage_coarse_boundary_max_mm": 1.778889191232977,
+        "extra_shaft_feature_stations": 33,
+        "last_stencil_boundary_max_mm": 1.5411457740781587,
+        "candidate_evaluations": 425,
+        "initial_seed_count": 8,
+        "selection": "Free 3D endpoints; centered/PCA/slanted seeds; endpoint/translation/tilt/inset pattern search. Minimize maximum nearest-triangle distance on coarse capsule boundary. Not a global optimum; gate uses independent whole-volume cover.",
+        "finalist_comparison": [
+          {
+            "stage": "centered_no_inset",
+            "volume_excess_lower_mm": 2.8270833962913673,
+            "volume_excess_upper_mm": 2.901895213669995
+          },
+          {
+            "stage": "coarse_pattern",
+            "volume_excess_lower_mm": 1.9769853240934068,
+            "volume_excess_upper_mm": 2.0422131779466546
+          },
+          {
+            "stage": "feature_pattern",
+            "volume_excess_lower_mm": 1.856442921083887,
+            "volume_excess_upper_mm": 1.9233708717031304
+          }
+        ],
+        "selected_by_smallest_proved_upper_bound": "feature_pattern"
+      },
+      "passes_0p3_mm_enclosure_and_excess": false,
+      "all_single_capsules_impossible_at_0p3_mm": true,
+      "eligible_for_scoring": false,
+      "usage": "Diagnostic conservative broad-phase only. Require part-specific continuous triangle/solid narrow phase; do not block or score on this capsule alone."
+    },
+    {
+      "id": "left_jaw",
+      "shape": "capsule",
+      "endpoints_root_closed_m": [
+        [
+          -0.0002673507874749789,
+          -0.0006242980498824644,
+          0.3290225603396539
+        ],
+        [
+          -5.750000127591193e-05,
+          -0.0006150000015736623,
+          0.35069299964932726
+        ]
+      ],
+      "radius_m": 0.0025239675273299247,
+      "node_membership": [
+        "grasper_root/grasper_jaw_left"
+      ],
+      "primitives": [
+        {
+          "node_path": "grasper_root/grasper_jaw_left",
+          "mesh_index": 2,
+          "primitive": 0,
+          "position_accessor": 7,
+          "index_accessor": 6,
+          "all_referenced_vertices": 1113,
+          "distinct_positions": 1113,
+          "all_triangles": 2230,
+          "closed_welded_shells": 1,
+          "closed_shell_triangle_counts": [
+            2230
+          ],
+          "closed_bounds_root_m": [
+            [
+              -0.002300000051036477,
+              -0.0019528520060703158,
+              0.3285050603281707
+            ],
+            [
+              0.002300000051036477,
+              0.0013289916096255183,
+              0.353199999704957
+            ]
+          ]
+        }
+      ],
+      "motion": {
+        "kind": "rotate_about_existing_node",
+        "moving_node": "grasper_jaw_left",
+        "attachment_path": "grasper_root/grasper_jaw_left",
+        "pivot_root_m": [
+          0.0,
+          0.0,
+          0.33
+        ],
+        "axis_root": [
+          1,
+          0,
+          0
+        ],
+        "file_rest_local_x_deg": 0,
+        "closed_local_x_deg": 0,
+        "open_local_x_deg": 25,
+        "normalized_open": "q=0 closed, q=1 open; relative-to-closed Rx(q*(open_deg-closed_deg)); root_point(q)=pivot+Rx*(root_point_closed-pivot). To use node-local binding, inverse CLOSED node transform ONCE; apply current node transform, not a second pivot rotation.",
+        "max_enclosure_delta_mm_9_pose_check": 8.881784197001252e-16,
+        "continuous_proof": "Same rigid isometry transports capsule, assigned visual solid, all axes and witnesses. Both directed distances and geometric lower bounds are invariant for every q, not just nine checked poses. No inter-part or inter-frame swept contact follows from this.",
+        "closed_endpoints_in_authored_node_local_m": [
+          [
+            -0.0002673507874749789,
+            -0.0006242980498824644,
+            -0.0009774396603461355
+          ],
+          [
+            -5.750000127591193e-05,
+            -0.0006150000015736623,
+            0.02069299964932725
+          ]
+        ]
+      },
+      "enclosure": {
+        "max_mesh_vertex_to_finite_axis_mm": 2.523967517329925,
+        "outward_numeric_pad_mm": 1e-08,
+        "max_mesh_outside_capsule_mm": 0.0,
+        "max_signed_residual_mm": -9.99999993922529e-09,
+        "max_vertex_ref": [
+          "grasper_jaw_left",
+          0,
+          31
+        ],
+        "max_vertex_root_m": [
+          0.002300000051036477,
+          -0.00039999998989515007,
+          0.3344999998062849
+        ],
+        "all_referenced_vertices": 1113,
+        "distinct_vertex_positions": 1113,
+        "triangles": 2230,
+        "zero_visual_underreach_verified": true,
+        "reason": "Distance to a closed segment is convex on each triangle; maximum is attained at a triangle vertex. Capsule contains the triangle mesh and its enclosed solid."
+      },
+      "excess_slack": {
+        "tolerance_mm": 0.3,
+        "metric": "sup over p in solid capsule K of Euclidean distance to assigned closed mesh solid union M (inside M -> 0); enclosure makes reverse directed distance zero.",
+        "lower_bound_mm": 2.34312732884466,
+        "upper_bound_mm": 2.417994920512439,
+        "cells_evaluated": 1680,
+        "cover_split_rounds": 11,
+        "target_interval_width_mm": 0.075,
+        "cell_budget_reached": false,
+        "definition": "Continuum over entire enclosed capsule volume, including internal windows. Upper bound from a complete Lipschitz cell cover, not a sample maximum.",
+        "dense_interior_and_boundary_samples": 22551,
+        "dense_sample_max_mm": 2.34312734884466,
+        "end_pole_diagnostics": [
+          {
+            "end": "A_outward",
+            "point_root_m": [
+              -0.00029179107136510915,
+              -0.0006253809476137872,
+              0.3264987113784694
+            ],
+            "distance_to_solid_mm": 2.08556700609982
+          },
+          {
+            "end": "B_outward",
+            "point_root_m": [
+              -3.305971738578173e-05,
+              -0.0006139171038423395,
+              0.3532168486105117
+            ],
+            "distance_to_solid_mm": 0.020444466996738
+          }
+        ],
+        "strongest_measured_witness": {
+          "query_root_m": [
+            -0.0002846252632241677,
+            -0.0024097781640158257,
+            0.3272386953129386
+          ],
+          "closest_triangle_point_root_m": [
+            -0.0002846252632241676,
+            -0.0008583896400842681,
+            0.3289946678129275
+          ],
+          "face_reference": [
+            "grasper_jaw_left",
+            0,
+            2064
+          ],
+          "nearest_triangle_distance_mm": 2.34312734884466,
+          "winding_by_node": {
+            "grasper_jaw_left": -8.834874115176436e-18
+          },
+          "escape_ray": {
+            "unobstructed_ray_direction_root": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "intersected_triangles": 0,
+            "triangles_tested": 2230
+          },
+          "query_to_capsule_axis_mm": 2.523967527329924
+        }
+      },
+      "independent_lower_bounds": [
+        {
+          "type": "inside_convex_hull_chord",
+          "coefficient_of_second": 0.5,
+          "mesh_vertex_refs": [
+            [
+              "grasper_jaw_left",
+              0,
+              82
+            ],
+            [
+              "grasper_jaw_left",
+              0,
+              883
+            ]
+          ],
+          "mesh_vertices_root_m": [
+            [
+              0.001240126439370215,
+              -1.0028835276898462e-05,
+              0.35245507016777994
+            ],
+            [
+              -0.0012499999720603228,
+              0.0013289916096255183,
+              0.3300517803091498
+            ]
+          ],
+          "forced_point_root_m": [
+            -4.936766345053911e-06,
+            0.0006594813871743099,
+            0.34125342523846486
+          ],
+          "lower_bound_mm": 1.4126756982009263,
+          "nearest_mesh": {
+            "query_root_m": [
+              -4.936766345053911e-06,
+              0.0006594813871743099,
+              0.34125342523846486
+            ],
+            "closest_triangle_point_root_m": [
+              -0.0011622674064710736,
+              -0.00015060408622957766,
+              0.34125342523846486
+            ],
+            "face_reference": [
+              "grasper_jaw_left",
+              0,
+              1451
+            ],
+            "nearest_triangle_distance_mm": 1.4126757182009264
+          },
+          "winding_by_node": {
+            "grasper_jaw_left": 8.834874115176436e-17
+          },
+          "escape_ray": {
+            "unobstructed_ray_direction_root": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "intersected_triangles": 0,
+            "triangles_tested": 2230
+          }
+        },
+        {
+          "type": "grasper_through_window_chord",
+          "coefficient_of_second": 0.5,
+          "mesh_vertex_refs": [
+            [
+              "grasper_jaw_left",
+              0,
+              355
+            ],
+            [
+              "grasper_jaw_left",
+              0,
+              339
+            ]
+          ],
+          "mesh_vertices_root_m": [
+            [
+              -0.0014750000555068254,
+              -0.001230000052601099,
+              0.33672500021755697
+            ],
+            [
+              0.0014750000555068254,
+              -0.001230000052601099,
+              0.33672500021755697
+            ]
+          ],
+          "forced_point_root_m": [
+            0.0,
+            -0.001230000052601099,
+            0.33672500021755697
+          ],
+          "through_line_root_direction": [
+            0,
+            1,
+            0
+          ],
+          "through_line_intersections": 0,
+          "triangles_tested": 2230,
+          "lower_bound_mm": 1.1221608122318294,
+          "nearest_mesh": {
+            "query_root_m": [
+              0.0,
+              -0.001230000052601099,
+              0.33672500021755697
+            ],
+            "closest_triangle_point_root_m": [
+              -0.0010714269059709453,
+              -0.000919008394703269,
+              0.3366042794352752
+            ],
+            "face_reference": [
+              "grasper_jaw_left",
+              0,
+              1652
+            ],
+            "nearest_triangle_distance_mm": 1.1221608322318295
+          },
+          "winding_by_node": {
+            "grasper_jaw_left": -7.067899292141149e-17
+          },
+          "escape_ray": {
+            "unobstructed_ray_direction_root": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "intersected_triangles": 0,
+            "triangles_tested": 2230
+          }
+        },
+        {
+          "type": "projected_min_width_vs_thickness",
+          "plane_axes": "XZ",
+          "minimum_visual_hull_width_in_plane_mm": 4.600000102072954,
+          "minimum_width_direction_2d": [
+            -1.0,
+            0.0
+          ],
+          "thin_axis": "Y",
+          "thin_axis_visual_width_mm": 3.281843615695834,
+          "lower_bound_mm": 0.65907822318856
+        },
+        {
+          "type": "projected_min_width_vs_thickness",
+          "plane_axes": "YZ",
+          "minimum_visual_hull_width_in_plane_mm": 3.063398610990671,
+          "minimum_width_direction_yz": [
+            -0.9982978036452524,
+            -0.05832233909116582
+          ],
+          "thin_axis": "X",
+          "thin_axis_visual_width_mm": 4.600000102072954,
+          "lower_bound_mm": 0.0
+        },
+        {
+          "type": "projected_min_width_vs_thickness",
+          "plane_axes": "XY",
+          "minimum_visual_hull_width_in_plane_mm": 3.281843615695834,
+          "minimum_width_direction_2d": [
+            -0.0,
+            -1.0
+          ],
+          "thin_axis": "Z",
+          "thin_axis_visual_width_mm": 24.69493937678635,
+          "lower_bound_mm": 0.0
+        }
+      ],
+      "optimization": {
+        "raw_axis_baseline_sample_max_mm": 2.467822868103108,
+        "first_stage_coarse_boundary_max_mm": 2.306498404741856,
+        "extra_shaft_feature_stations": 0,
+        "last_stencil_boundary_max_mm": 2.306498404741856,
+        "candidate_evaluations": 296,
+        "initial_seed_count": 8,
+        "selection": "Free 3D endpoints; centered/PCA/slanted seeds; endpoint/translation/tilt/inset pattern search. Minimize maximum nearest-triangle distance on coarse capsule boundary. Not a global optimum; gate uses independent whole-volume cover.",
+        "finalist_comparison": [
+          {
+            "stage": "centered_no_inset",
+            "volume_excess_lower_mm": 2.4874231706338725,
+            "volume_excess_upper_mm": 2.561074746820324
+          },
+          {
+            "stage": "coarse_pattern",
+            "volume_excess_lower_mm": 2.34312732884466,
+            "volume_excess_upper_mm": 2.417994920512439
+          }
+        ],
+        "selected_by_smallest_proved_upper_bound": "coarse_pattern"
+      },
+      "passes_0p3_mm_enclosure_and_excess": false,
+      "all_single_capsules_impossible_at_0p3_mm": true,
+      "eligible_for_scoring": false,
+      "usage": "Diagnostic conservative broad-phase only. Require part-specific continuous triangle/solid narrow phase; do not block or score on this capsule alone."
+    },
+    {
+      "id": "right_jaw",
+      "shape": "capsule",
+      "endpoints_root_closed_m": [
+        [
+          0.0002673507874749789,
+          0.0006242980498824644,
+          0.3290225603396539
+        ],
+        [
+          5.750000127591193e-05,
+          0.0006150000015736623,
+          0.35069299964932726
+        ]
+      ],
+      "radius_m": 0.0025239675273299247,
+      "node_membership": [
+        "grasper_root/grasper_jaw_right"
+      ],
+      "primitives": [
+        {
+          "node_path": "grasper_root/grasper_jaw_right",
+          "mesh_index": 3,
+          "primitive": 0,
+          "position_accessor": 9,
+          "index_accessor": 6,
+          "all_referenced_vertices": 1113,
+          "distinct_positions": 1113,
+          "all_triangles": 2230,
+          "closed_welded_shells": 1,
+          "closed_shell_triangle_counts": [
+            2230
+          ],
+          "closed_bounds_root_m": [
+            [
+              -0.002300000051036477,
+              -0.0013289916096255183,
+              0.3285050603281707
+            ],
+            [
+              0.002300000051036477,
+              0.0019528520060703158,
+              0.353199999704957
+            ]
+          ]
+        }
+      ],
+      "motion": {
+        "kind": "rotate_about_existing_node",
+        "moving_node": "grasper_jaw_right",
+        "attachment_path": "grasper_root/grasper_jaw_right",
+        "pivot_root_m": [
+          0.0,
+          0.0,
+          0.33
+        ],
+        "axis_root": [
+          1,
+          0,
+          0
+        ],
+        "file_rest_local_x_deg": 0,
+        "closed_local_x_deg": 0,
+        "open_local_x_deg": -25,
+        "normalized_open": "q=0 closed, q=1 open; relative-to-closed Rx(q*(open_deg-closed_deg)); root_point(q)=pivot+Rx*(root_point_closed-pivot). To use node-local binding, inverse CLOSED node transform ONCE; apply current node transform, not a second pivot rotation.",
+        "max_enclosure_delta_mm_9_pose_check": 8.881784197001252e-16,
+        "continuous_proof": "Same rigid isometry transports capsule, assigned visual solid, all axes and witnesses. Both directed distances and geometric lower bounds are invariant for every q, not just nine checked poses. No inter-part or inter-frame swept contact follows from this.",
+        "closed_endpoints_in_authored_node_local_m": [
+          [
+            0.0002673507874749789,
+            0.0006242980498824644,
+            -0.0009774396603461355
+          ],
+          [
+            5.750000127591193e-05,
+            0.0006150000015736623,
+            0.02069299964932725
+          ]
+        ]
+      },
+      "enclosure": {
+        "max_mesh_vertex_to_finite_axis_mm": 2.523967517329925,
+        "outward_numeric_pad_mm": 1e-08,
+        "max_mesh_outside_capsule_mm": 0.0,
+        "max_signed_residual_mm": -9.99999993922529e-09,
+        "max_vertex_ref": [
+          "grasper_jaw_right",
+          0,
+          31
+        ],
+        "max_vertex_root_m": [
+          -0.002300000051036477,
+          0.00039999998989515007,
+          0.3344999998062849
+        ],
+        "all_referenced_vertices": 1113,
+        "distinct_vertex_positions": 1113,
+        "triangles": 2230,
+        "zero_visual_underreach_verified": true,
+        "reason": "Distance to a closed segment is convex on each triangle; maximum is attained at a triangle vertex. Capsule contains the triangle mesh and its enclosed solid."
+      },
+      "excess_slack": {
+        "tolerance_mm": 0.3,
+        "metric": "sup over p in solid capsule K of Euclidean distance to assigned closed mesh solid union M (inside M -> 0); enclosure makes reverse directed distance zero.",
+        "lower_bound_mm": 2.34312732884466,
+        "upper_bound_mm": 2.417994920512439,
+        "cells_evaluated": 1680,
+        "cover_split_rounds": 11,
+        "target_interval_width_mm": 0.075,
+        "cell_budget_reached": false,
+        "definition": "Continuum over entire enclosed capsule volume, including internal windows. Upper bound from a complete Lipschitz cell cover, not a sample maximum.",
+        "dense_interior_and_boundary_samples": 22551,
+        "dense_sample_max_mm": 2.34312734884466,
+        "end_pole_diagnostics": [
+          {
+            "end": "A_outward",
+            "point_root_m": [
+              0.00029179107136510915,
+              0.0006253809476137872,
+              0.3264987113784694
+            ],
+            "distance_to_solid_mm": 2.08556700609982
+          },
+          {
+            "end": "B_outward",
+            "point_root_m": [
+              3.305971738578173e-05,
+              0.0006139171038423395,
+              0.3532168486105117
+            ],
+            "distance_to_solid_mm": 0.020444466996738
+          }
+        ],
+        "strongest_measured_witness": {
+          "query_root_m": [
+            0.00028462526322416793,
+            0.0024097781640158257,
+            0.3272386953129386
+          ],
+          "closest_triangle_point_root_m": [
+            0.00028462526322416804,
+            0.0008583896400842681,
+            0.3289946678129275
+          ],
+          "face_reference": [
+            "grasper_jaw_right",
+            0,
+            2064
+          ],
+          "nearest_triangle_distance_mm": 2.34312734884466,
+          "winding_by_node": {
+            "grasper_jaw_right": 2.208718528794109e-18
+          },
+          "escape_ray": {
+            "unobstructed_ray_direction_root": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "intersected_triangles": 0,
+            "triangles_tested": 2230
+          },
+          "query_to_capsule_axis_mm": 2.523967527329924
+        }
+      },
+      "independent_lower_bounds": [
+        {
+          "type": "inside_convex_hull_chord",
+          "coefficient_of_second": 0.5,
+          "mesh_vertex_refs": [
+            [
+              "grasper_jaw_right",
+              0,
+              605
+            ],
+            [
+              "grasper_jaw_right",
+              0,
+              881
+            ]
+          ],
+          "mesh_vertices_root_m": [
+            [
+              -0.0013014464639127254,
+              3.961245238315314e-05,
+              0.3500750008225441
+            ],
+            [
+              0.0012499999720603228,
+              -0.001192111405543983,
+              0.3305897204973735
+            ]
+          ],
+          "forced_point_root_m": [
+            -2.5723245926201344e-05,
+            -0.0005762494765804149,
+            0.3403323606599588
+          ],
+          "lower_bound_mm": 1.3490917969784546,
+          "nearest_mesh": {
+            "query_root_m": [
+              -2.5723245926201344e-05,
+              -0.0005762494765804149,
+              0.3403323606599588
+            ],
+            "closest_triangle_point_root_m": [
+              -0.0011622674064710736,
+              0.00015060408622957766,
+              0.3403323606599588
+            ],
+            "face_reference": [
+              "grasper_jaw_right",
+              0,
+              1045
+            ],
+            "nearest_triangle_distance_mm": 1.3490918169784547
+          },
+          "winding_by_node": {
+            "grasper_jaw_right": 3.533949646070574e-17
+          },
+          "escape_ray": {
+            "unobstructed_ray_direction_root": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "intersected_triangles": 0,
+            "triangles_tested": 2230
+          }
+        },
+        {
+          "type": "grasper_through_window_chord",
+          "coefficient_of_second": 0.5,
+          "mesh_vertex_refs": [
+            [
+              "grasper_jaw_right",
+              0,
+              339
+            ],
+            [
+              "grasper_jaw_right",
+              0,
+              355
+            ]
+          ],
+          "mesh_vertices_root_m": [
+            [
+              -0.0014750000555068254,
+              0.001230000052601099,
+              0.33672500021755697
+            ],
+            [
+              0.0014750000555068254,
+              0.001230000052601099,
+              0.33672500021755697
+            ]
+          ],
+          "forced_point_root_m": [
+            0.0,
+            0.001230000052601099,
+            0.33672500021755697
+          ],
+          "through_line_root_direction": [
+            0,
+            1,
+            0
+          ],
+          "through_line_intersections": 0,
+          "triangles_tested": 2230,
+          "lower_bound_mm": 1.1221608122318294,
+          "nearest_mesh": {
+            "query_root_m": [
+              0.0,
+              0.001230000052601099,
+              0.33672500021755697
+            ],
+            "closest_triangle_point_root_m": [
+              0.0010714269059709453,
+              0.000919008394703269,
+              0.3366042794352752
+            ],
+            "face_reference": [
+              "grasper_jaw_right",
+              0,
+              1652
+            ],
+            "nearest_triangle_distance_mm": 1.1221608322318295
+          },
+          "winding_by_node": {
+            "grasper_jaw_right": -7.067899292141149e-17
+          },
+          "escape_ray": {
+            "unobstructed_ray_direction_root": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "intersected_triangles": 0,
+            "triangles_tested": 2230
+          }
+        },
+        {
+          "type": "projected_min_width_vs_thickness",
+          "plane_axes": "XZ",
+          "minimum_visual_hull_width_in_plane_mm": 4.600000102072954,
+          "minimum_width_direction_2d": [
+            -1.0,
+            0.0
+          ],
+          "thin_axis": "Y",
+          "thin_axis_visual_width_mm": 3.281843615695834,
+          "lower_bound_mm": 0.65907822318856
+        },
+        {
+          "type": "projected_min_width_vs_thickness",
+          "plane_axes": "YZ",
+          "minimum_visual_hull_width_in_plane_mm": 3.063398610990671,
+          "minimum_width_direction_yz": [
+            0.9982978036452524,
+            -0.05832233909116582
+          ],
+          "thin_axis": "X",
+          "thin_axis_visual_width_mm": 4.600000102072954,
+          "lower_bound_mm": 0.0
+        },
+        {
+          "type": "projected_min_width_vs_thickness",
+          "plane_axes": "XY",
+          "minimum_visual_hull_width_in_plane_mm": 3.281843615695834,
+          "minimum_width_direction_2d": [
+            -0.0,
+            1.0
+          ],
+          "thin_axis": "Z",
+          "thin_axis_visual_width_mm": 24.69493937678635,
+          "lower_bound_mm": 0.0
+        }
+      ],
+      "optimization": {
+        "raw_axis_baseline_sample_max_mm": 2.467822868103108,
+        "first_stage_coarse_boundary_max_mm": 2.306498404741856,
+        "extra_shaft_feature_stations": 0,
+        "last_stencil_boundary_max_mm": 2.306498404741856,
+        "candidate_evaluations": 296,
+        "initial_seed_count": 8,
+        "selection": "Free 3D endpoints; centered/PCA/slanted seeds; endpoint/translation/tilt/inset pattern search. Minimize maximum nearest-triangle distance on coarse capsule boundary. Not a global optimum; gate uses independent whole-volume cover.",
+        "finalist_comparison": [
+          {
+            "stage": "centered_no_inset",
+            "volume_excess_lower_mm": 2.4874231706338725,
+            "volume_excess_upper_mm": 2.561074746820324
+          },
+          {
+            "stage": "coarse_pattern",
+            "volume_excess_lower_mm": 2.34312732884466,
+            "volume_excess_upper_mm": 2.417994920512439
+          }
+        ],
+        "selected_by_smallest_proved_upper_bound": "coarse_pattern"
+      },
+      "passes_0p3_mm_enclosure_and_excess": false,
+      "all_single_capsules_impossible_at_0p3_mm": true,
+      "eligible_for_scoring": false,
+      "usage": "Diagnostic conservative broad-phase only. Require part-specific continuous triangle/solid narrow phase; do not block or score on this capsule alone."
+    }
+  ]
+}

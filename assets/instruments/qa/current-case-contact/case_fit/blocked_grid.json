@@ -1,0 +1,58 @@
+{
+ "main_commit": "69cc63df7d9c3062cb56e4356f3798248b5ec2ac",
+ "primary_candidate_count": 38,
+ "primary_blocked_count": 2,
+ "eligible_blockers": [],
+ "other_blockers_not_applicable_to_this_grid": [
+  {
+   "case": "case_001",
+   "step": "clear_triangle",
+   "index": 4,
+   "face": "back"
+  },
+  {
+   "case": "case_001",
+   "step": "clear_triangle",
+   "index": 5,
+   "face": "back"
+  }
+ ],
+ "status": "NOT_APPLICABLE_NO_ELIGIBLE_BLOCKED_TARGETS",
+ "tool": "clip_applier",
+ "visual_sha256": "6ed9b86e047492de38d3901625a9043c4a4ba42d2048b1a3837dc920f155acfa",
+ "scope": "Additional discrete test against right_hepatic_artery only. A positive intersection rejects that placement; a non-hit would NOT pass. Rows at different depths are distinct trials, not distinct directions. Angles may overlap primary grid.",
+ "grid": {
+  "azimuth_deg": "0:10:350",
+  "toward_tangent_deg": [
+   0,
+   -12,
+   12,
+   -38,
+   38,
+   -50,
+   50
+  ],
+  "roll_deg": "0:15:345",
+  "tested_withdrawal_mm_and_closure": [
+   [
+    0,
+    0
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    0.5
+   ],
+   [
+    6,
+    0
+   ]
+  ]
+ },
+ "target_depth_rows": [],
+ "placement_trials": 0,
+ "confirmed_surface_intersection_trials": 0
+}

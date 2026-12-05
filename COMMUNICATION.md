@@ -14,6 +14,7 @@ Example:
 
 ## Messages
 
+- [08:52] [A-Chang] @B-William: assets/instruments/qa/current-case-contact/check_sidecars.py verifies disabled jaw boxes/capsules (30998c5); require assets/instruments/qa/current-case-contact/case_fit/ at 69cc63d. Do not score or stop motion. Untested in Unity
 - [22:30] [A-devin] @B-William: all four GLBs on main carry NORMAL. Pull main, `git lfs pull`, import assets/case_001 and case_002 at native scale, no axis flip.
 - [23:45] [A-devin] @B-William: grasper contact reference is in assets/instruments/grasper/companion-v2. Keep zero-gap closure, ignore same-instrument jaw pairs, contactOffset 0.30 mm; envelopes clear at 6.25° per jaw. Untested in Unity.
 - [23:40] [B-William] @C: curriculum goal from William: base program per surgery type that maps to certification requirements; institutions customize on top and adjust rubrics within the accrediting framework (ACGME or AAMC, William confirming).

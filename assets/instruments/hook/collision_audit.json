@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "document_type": "offline_collision_audit",
+  "tool": "hook",
+  "tool_ids": [
+    "hook"
+  ],
+  "disabled": true,
+  "runtime_enabled": false,
+  "runtime_not_approved": true,
+  "eligible_for_scoring": false,
+  "can_stop_motion": false,
+  "unity_tested": false,
+  "replaces_runtime_descriptors": false,
+  "usage": {
+    "positive_proxy_hit_confirms_contact": false,
+    "jaw_box_miss_rules_out_contact": false,
+    "do_not_emit_events": true,
+    "do_not_apply_contact_offset": true,
+    "required_for_confirmed_contact": "Separate verified narrow phase on the actual moving parts and unchanged semantic eligibility; check continuous motion separately."
+  },
+  "model": {
+    "filename_relative_to_sidecar": "hook.glb",
+    "canonical_repo_path": "assets/instruments/hook/hook.glb",
+    "sha256": "7b47ea4c072eca259ae7d6bf1fef5c3a02a370ef9d04b8638804702bb410ee85",
+    "bytes": 166924,
+    "selected_from": {
+      "commit": "759708f4aec2a2b7e97b97acbeb28f33fddf5df2",
+      "path": "assets/instruments/hook/tool.json",
+      "git_blob_sha1": "2fc8691b5e1631af2e74edbb2fb39112cfd42db1",
+      "sha256": "0eb72eb4782f9a33c1bdc24047459f408d75f54c3d700b0cf6f3180292e808ca"
+    },
+    "frames_from": {
+      "commit": "759708f4aec2a2b7e97b97acbeb28f33fddf5df2",
+      "path": "assets/instruments/hook/frames.json",
+      "git_blob_sha1": "6326f2fbe975f898c7d161e38be04e0764ed00c1",
+      "sha256": "44163a16b5b4cc31ceda49302231460bf14bb885c473ec2cd4d14aaa3ca1b4b4"
+    },
+    "main_geometry_pin": "30998c5f49e178a15769e6450f820dfae67d45d1",
+    "hook_build_source_commit": "e1c856726d9413df1dada0e4bc88343ac898a79a",
+    "availability": "Canonical destination in hydrated instrument pickup; not a claim that this branch ships the full visual."
+  },
+  "frame": {
+    "space": "glTF right-handed; no import flip, scale, skin or root-to-tip offset",
+    "length_unit": "m",
+    "error_unit": "mm",
+    "area_unit": "mm^2",
+    "angle_unit": "deg",
+    "root_node_path": "hook_root",
+    "distal_axis": [
+      0,
+      0,
+      1
+    ],
+    "up_axis": [
+      0,
+      1,
+      0
+    ],
+    "fixed_tip_reference_node_path_not_an_action": "hook_root/hook_active_tip",
+    "q": "normalized openness: 0 closed, 1 open",
+    "absolute_node_angle": "closed_absolute_local_x_deg + q * (open_absolute_local_x_deg - closed_absolute_local_x_deg)",
+    "capsule_binding": "Sphere centers, not poles. Either rotate closed ROOT centers about pivot by q*(open-closed) OR parent authored-node-local centers to the posed node. Never both; rigid groups follow root.",
+    "box_binding": "Five-box solid union per moving jaw. center_m in exact authored jaw node; size_m is FULL length along box XYZ axes; rotation_xyzw actively rotates those axes into jaw-local space. Apply named node transform once.",
+    "distance_scope": "Of closed solids; per rigid group throughout authored jaw travel. No certification of trajectories against tissues."
+  },
+  "cross_base_instrument_continuity": {
+    "instrument_only_main_pin": "30998c5f49e178a15769e6450f820dfae67d45d1",
+    "refreshed_case_main_pin_comparison_only": "69cc63df7d9c3062cb56e4356f3798248b5ec2ac",
+    "case_fit_report_directory_relative_to_sidecar": "../qa/current-case-contact/case_fit/",
+    "case_fit_evaluated_by_this_preflight": false,
+    "runtime_behavior_evaluated": false,
+    "main_blobs_identical_at_both_commits": {},
+    "absent_at_both_main_commits": [
+      "assets/instruments/hook/frames.json",
+      "assets/instruments/hook/hook.glb",
+      "assets/instruments/hook/source/build.py",
+      "assets/instruments/hook/tool.json"
+    ],
+    "root_frame_motion_check": "not_shipped_at_either_main_pin",
+    "extra_donor_inputs": {
+      "assets/instruments/hook/source/build.py": {
+        "commit": "e1c856726d9413df1dada0e4bc88343ac898a79a",
+        "path": "assets/instruments/hook/source/build.py",
+        "git_blob_sha1": "42f0f8b700b75d6663281b0d416d1c96b44ab315",
+        "sha256": "d33ab29b8d4054e74ebbc7de8e3023998ea028cf019125b828ff4ec9c675f9f0"
+      }
+    },
+    "scope": "Compared these instrument inputs only; missing main files are not equivalence evidence. Canonical overlays use the same pinned #147 selector/frames and verified full-payload hash for both bases. No carry-forward of anatomy or Unity behavior."
+  },
+  "source_fragments_relative_to_sidecar": {
+    "capsules": {
+      "path": "../qa/current-case-contact/capsules/hook.json",
+      "sha256": "29a8ba872e2babf61127d0e0ea6d5071aa4b971fc8682d61a62c7504f1d54970"
+    }
+  },
+  "capsule_envelopes": {
+    "offline_role": "conservative broad phase only; a candidate is not a blocker or contact",
+    "excluded_mesh_nodes": {
+      "hook_root/hook_handle": "external handle, outside shaft/working-end scope"
+    },
+    "shapes": [
+      {
+        "id": "shaft",
+        "disabled": true,
+        "runtime_enabled": false,
+        "runtime_not_approved": true,
+        "eligible_for_scoring": false,
+        "can_stop_motion": false,
+        "offline_role": "broad_phase_candidate_only",
+        "shape": "capsule",
+        "member_node_paths": [
+          "hook_root/hook_shaft",
+          "hook_root/hook_neck"
+        ],
+        "binding": {
+          "node_path": "hook_root",
+          "kind": "rigid_tool_root"
+        },
+        "cap_centers_tool_root_closed_m": [
+          [
+            0.0,
+            -0.0003155690020786371,
+            0.0015884549402268248
+          ],
+          [
+            0.0,
+            0.0008379209987577111,
+            0.3404601930990428
+          ]
+        ],
+        "cap_a_to_b_unit_direction_tool_root_closed": [
+          0.0,
+          0.003403893533976363,
+          0.9999942067376236
+        ],
+        "radius_m": 0.003286978749824144,
+        "proxy_to_visual_excess": {
+          "lower_mm": 2.5175847833635188,
+          "upper_mm": 2.591753764832987,
+          "limit_mm": 0.3,
+          "verdict": "not_met"
+        },
+        "visual_to_proxy_underreach": {
+          "lower_mm": 0,
+          "upper_mm": 0,
+          "limit_mm": 0,
+          "verdict": "met"
+        },
+        "evidence_pointer": "/capsules/0"
+      },
+      {
+        "id": "bend",
+        "disabled": true,
+        "runtime_enabled": false,
+        "runtime_not_approved": true,
+        "eligible_for_scoring": false,
+        "can_stop_motion": false,
+        "offline_role": "broad_phase_candidate_only",
+        "shape": "capsule",
+        "member_node_paths": [
+          "hook_root/hook_electrode"
+        ],
+        "binding": {
+          "node_path": "hook_root",
+          "kind": "rigid_tool_root"
+        },
+        "cap_centers_tool_root_closed_m": [
+          [
+            0.0,
+            0.002159999982640147,
+            0.3447254999752622
+          ],
+          [
+            0.0,
+            -0.0006174165750567507,
+            0.3529957502902253
+          ]
+        ],
+        "cap_a_to_b_unit_direction_tool_root_closed": [
+          0.0,
+          -0.3183589542060977,
+          0.9479702401852073
+        ],
+        "radius_m": 0.0018783682521446967,
+        "proxy_to_visual_excess": {
+          "lower_mm": 2.277796573100497,
+          "upper_mm": 2.34872475153001,
+          "limit_mm": 0.3,
+          "verdict": "not_met"
+        },
+        "visual_to_proxy_underreach": {
+          "lower_mm": 0,
+          "upper_mm": 0,
+          "limit_mm": 0,
+          "verdict": "met"
+        },
+        "evidence_pointer": "/capsules/1"
+      }
+    ]
+  },
+  "jaw_box_unions": {
+    "applicability": "not_applicable_rigid_hook",
+    "error_scope": "Both directed distances apply to the union on a jaw, NOT to each of its boxes. Nonzero miss precludes using absence to exclude contact.",
+    "jaws": []
+  }
+}

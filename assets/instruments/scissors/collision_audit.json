@@ -1,0 +1,661 @@
+{
+  "schema_version": 1,
+  "document_type": "offline_collision_audit",
+  "tool": "scissors",
+  "tool_ids": [
+    "scissors"
+  ],
+  "disabled": true,
+  "runtime_enabled": false,
+  "runtime_not_approved": true,
+  "eligible_for_scoring": false,
+  "can_stop_motion": false,
+  "unity_tested": false,
+  "replaces_runtime_descriptors": false,
+  "usage": {
+    "positive_proxy_hit_confirms_contact": false,
+    "jaw_box_miss_rules_out_contact": false,
+    "do_not_emit_events": true,
+    "do_not_apply_contact_offset": true,
+    "required_for_confirmed_contact": "Separate verified narrow phase on the actual moving parts and unchanged semantic eligibility; check continuous motion separately."
+  },
+  "model": {
+    "filename_relative_to_sidecar": "scissors.glb",
+    "canonical_repo_path": "assets/instruments/scissors/scissors.glb",
+    "sha256": "cb07db253de5092560ab8da08990a166f0a64d0ca382c1f09224e939a725f6c1",
+    "bytes": 168588,
+    "selected_from": {
+      "commit": "759708f4aec2a2b7e97b97acbeb28f33fddf5df2",
+      "path": "assets/instruments/scissors/tool.json",
+      "git_blob_sha1": "9ba750d4897000c0a813786c642075f799069d66",
+      "sha256": "3b5c2badb79256bd04d1a1cbaaf940ae0dbf712c723fe3b363076d167cbae281"
+    },
+    "frames_from": {
+      "commit": "759708f4aec2a2b7e97b97acbeb28f33fddf5df2",
+      "path": "assets/instruments/scissors/frames.json",
+      "git_blob_sha1": "7395a1c966ff9f8cbb42d5b849541b916a81f37c",
+      "sha256": "b3371c840fe62e5db7a861060daee015da34c8ada5f579b0c9d6d41bfaa82e74"
+    },
+    "main_geometry_pin": "30998c5f49e178a15769e6450f820dfae67d45d1",
+    "availability": "Canonical destination in hydrated instrument pickup; not a claim that this branch ships the full visual."
+  },
+  "frame": {
+    "space": "glTF right-handed; no import flip, scale, skin or root-to-tip offset",
+    "length_unit": "m",
+    "error_unit": "mm",
+    "area_unit": "mm^2",
+    "angle_unit": "deg",
+    "root_node_path": "scissors_root",
+    "distal_axis": [
+      0,
+      0,
+      1
+    ],
+    "up_axis": [
+      0,
+      1,
+      0
+    ],
+    "fixed_tip_reference_node_path_not_an_action": "scissors_root/scissors_closed_tip_ref",
+    "q": "normalized openness: 0 closed, 1 open",
+    "absolute_node_angle": "closed_absolute_local_x_deg + q * (open_absolute_local_x_deg - closed_absolute_local_x_deg)",
+    "capsule_binding": "Sphere centers, not poles. Either rotate closed ROOT centers about pivot by q*(open-closed) OR parent authored-node-local centers to the posed node. Never both; rigid groups follow root.",
+    "box_binding": "Five-box solid union per moving jaw. center_m in exact authored jaw node; size_m is FULL length along box XYZ axes; rotation_xyzw actively rotates those axes into jaw-local space. Apply named node transform once.",
+    "distance_scope": "Of closed solids; per rigid group throughout authored jaw travel. No certification of trajectories against tissues."
+  },
+  "cross_base_instrument_continuity": {
+    "instrument_only_main_pin": "30998c5f49e178a15769e6450f820dfae67d45d1",
+    "refreshed_case_main_pin_comparison_only": "69cc63df7d9c3062cb56e4356f3798248b5ec2ac",
+    "case_fit_report_directory_relative_to_sidecar": "../qa/current-case-contact/case_fit/",
+    "case_fit_evaluated_by_this_preflight": false,
+    "runtime_behavior_evaluated": false,
+    "main_blobs_identical_at_both_commits": {
+      "assets/instruments/optional-visuals/laparoscopic-instrument-finishes-v1.zip": "0a8df06cb071f553f00ab1e4fd06de2b64aa2583"
+    },
+    "absent_at_both_main_commits": [
+      "assets/instruments/scissors/companion/proxy_spec.json",
+      "assets/instruments/scissors/frames.json",
+      "assets/instruments/scissors/scissors.glb",
+      "assets/instruments/scissors/source/build.py",
+      "assets/instruments/scissors/source/meshlib.py",
+      "assets/instruments/scissors/tool.json"
+    ],
+    "root_frame_motion_check": "not_shipped_at_either_main_pin",
+    "extra_donor_inputs": {},
+    "scope": "Compared these instrument inputs only; missing main files are not equivalence evidence. Canonical overlays use the same pinned #147 selector/frames and verified full-payload hash for both bases. No carry-forward of anatomy or Unity behavior."
+  },
+  "source_fragments_relative_to_sidecar": {
+    "capsules": {
+      "path": "../qa/current-case-contact/capsules/scissors.json",
+      "sha256": "3195f8c8c61ceebb90ef4aa3905bdd7820de797246a1c2fb11231fce0a2dbb6d"
+    },
+    "jaw_boxes": {
+      "path": "../qa/current-case-contact/jaw_boxes/scissors.json",
+      "sha256": "d1f1053825273ffc17a1e03e4d9b754dc39ef03bfe3eaedafff04f16b1bf9986"
+    }
+  },
+  "capsule_envelopes": {
+    "offline_role": "conservative broad phase only; a candidate is not a blocker or contact",
+    "excluded_mesh_nodes": {
+      "scissors_root/scissors_handle": "external handle, outside shaft/working-end scope"
+    },
+    "shapes": [
+      {
+        "id": "shaft",
+        "disabled": true,
+        "runtime_enabled": false,
+        "runtime_not_approved": true,
+        "eligible_for_scoring": false,
+        "can_stop_motion": false,
+        "offline_role": "broad_phase_candidate_only",
+        "shape": "capsule",
+        "member_node_paths": [
+          "scissors_root/scissors_shaft",
+          "scissors_root/scissors_clevis",
+          "scissors_root/scissors_hinge"
+        ],
+        "binding": {
+          "node_path": "scissors_root",
+          "kind": "rigid_tool_root"
+        },
+        "cap_centers_tool_root_closed_m": [
+          [
+            0.0,
+            7.526935760170553e-21,
+            0.0010749999759718776
+          ],
+          [
+            0.0001749999960884452,
+            0.0,
+            0.3298424999997951
+          ]
+        ],
+        "cap_a_to_b_unit_direction_tool_root_closed": [
+          0.000532290969405633,
+          -2.2894400125644626e-20,
+          0.9999998583331519
+        ],
+        "radius_m": 0.002721327891192806,
+        "proxy_to_visual_excess": {
+          "lower_mm": 1.6714379219229853,
+          "upper_mm": 1.7457019649839698,
+          "limit_mm": 0.3,
+          "verdict": "not_met"
+        },
+        "visual_to_proxy_underreach": {
+          "lower_mm": 0,
+          "upper_mm": 0,
+          "limit_mm": 0,
+          "verdict": "met"
+        },
+        "evidence_pointer": "/capsules/0"
+      },
+      {
+        "id": "left_blade",
+        "disabled": true,
+        "runtime_enabled": false,
+        "runtime_not_approved": true,
+        "eligible_for_scoring": false,
+        "can_stop_motion": false,
+        "offline_role": "broad_phase_candidate_only",
+        "shape": "capsule",
+        "member_node_paths": [
+          "scissors_root/scissors_jaw_left"
+        ],
+        "binding": {
+          "node_path": "scissors_root/scissors_jaw_left",
+          "axis_node_local": [
+            1,
+            0,
+            0
+          ],
+          "pivot_tool_root_m": [
+            0,
+            0,
+            0.33
+          ],
+          "closed_absolute_local_x_deg": 0,
+          "open_absolute_local_x_deg": -22,
+          "authored_rest": "closed",
+          "kind": "rotate_about_existing_node",
+          "endpoints_in_authored_node_local_m": [
+            [
+              0.00022146677549577347,
+              0.00011779362212762589,
+              -0.00044065916770671265
+            ],
+            [
+              0.0003969919884243251,
+              -0.0011400908564979148,
+              0.02183246245390285
+            ]
+          ]
+        },
+        "cap_centers_tool_root_closed_m": [
+          [
+            0.00022146677549577347,
+            0.00011779362212762589,
+            0.32955934083229327
+          ],
+          [
+            0.0003969919884243251,
+            -0.0011400908564979148,
+            0.35183246245390287
+          ]
+        ],
+        "cap_a_to_b_unit_direction_tool_root_closed": [
+          0.007867803303166802,
+          -0.056383852158953446,
+          0.9983781642678791
+        ],
+        "radius_m": 0.0017528628468743335,
+        "proxy_to_visual_excess": {
+          "lower_mm": 1.8628477105361763,
+          "upper_mm": 1.9376528597886866,
+          "limit_mm": 0.3,
+          "verdict": "not_met"
+        },
+        "visual_to_proxy_underreach": {
+          "lower_mm": 0,
+          "upper_mm": 0,
+          "limit_mm": 0,
+          "verdict": "met"
+        },
+        "evidence_pointer": "/capsules/1"
+      },
+      {
+        "id": "right_blade",
+        "disabled": true,
+        "runtime_enabled": false,
+        "runtime_not_approved": true,
+        "eligible_for_scoring": false,
+        "can_stop_motion": false,
+        "offline_role": "broad_phase_candidate_only",
+        "shape": "capsule",
+        "member_node_paths": [
+          "scissors_root/scissors_jaw_right"
+        ],
+        "binding": {
+          "node_path": "scissors_root/scissors_jaw_right",
+          "axis_node_local": [
+            1,
+            0,
+            0
+          ],
+          "pivot_tool_root_m": [
+            0,
+            0,
+            0.33
+          ],
+          "closed_absolute_local_x_deg": 0,
+          "open_absolute_local_x_deg": 22,
+          "authored_rest": "closed",
+          "kind": "rotate_about_existing_node",
+          "endpoints_in_authored_node_local_m": [
+            [
+              -0.0004556008714761133,
+              4.7495729605325536e-05,
+              -0.0005113510711817071
+            ],
+            [
+              -0.0002355320926775069,
+              -0.0021105628295723967,
+              0.022798363558831625
+            ]
+          ]
+        },
+        "cap_centers_tool_root_closed_m": [
+          [
+            -0.0004556008714761133,
+            4.7495729605325536e-05,
+            0.3294886489288183
+          ],
+          [
+            -0.0002355320926775069,
+            -0.0021105628295723967,
+            0.35279836355883165
+          ]
+        ],
+        "cap_a_to_b_unit_direction_tool_root_closed": [
+          0.00940045682901114,
+          -0.09218361837047932,
+          0.9956976508536773
+        ],
+        "radius_m": 0.001596513396708342,
+        "proxy_to_visual_excess": {
+          "lower_mm": 1.4146350985895393,
+          "upper_mm": 1.4895625874677243,
+          "limit_mm": 0.3,
+          "verdict": "not_met"
+        },
+        "visual_to_proxy_underreach": {
+          "lower_mm": 0,
+          "upper_mm": 0,
+          "limit_mm": 0,
+          "verdict": "met"
+        },
+        "evidence_pointer": "/capsules/2"
+      }
+    ]
+  },
+  "jaw_box_unions": {
+    "applicability": "applicable_to_two_moving_nodes",
+    "error_scope": "Both directed distances apply to the union on a jaw, NOT to each of its boxes. Nonzero miss precludes using absence to exclude contact.",
+    "jaws": [
+      {
+        "node_path": "scissors_root/scissors_jaw_left",
+        "binding": {
+          "node_path": "scissors_root/scissors_jaw_left",
+          "axis_node_local": [
+            1,
+            0,
+            0
+          ],
+          "pivot_tool_root_m": [
+            0,
+            0,
+            0.33
+          ],
+          "closed_absolute_local_x_deg": 0,
+          "open_absolute_local_x_deg": -22,
+          "authored_rest": "closed"
+        },
+        "disabled": true,
+        "runtime_enabled": false,
+        "runtime_not_approved": true,
+        "eligible_for_scoring": false,
+        "can_stop_motion": false,
+        "evidence_pointer": "/jaws/0",
+        "boxes": [
+          {
+            "id": "scissors.left.working_proximal",
+            "type": "oriented_box",
+            "center_m": [
+              0.000405151161741608,
+              0.0006072308660117312,
+              0.003847238798374439
+            ],
+            "size_m": [
+              0.0006696066840361788,
+              0.001505487015728934,
+              0.006602815888326618
+            ],
+            "rotation_xyzw": [
+              -0.018466096499119258,
+              -0.001645891377893386,
+              -0.018365748410721555,
+              0.9996594388125246
+            ],
+            "node_path": "scissors_root/scissors_jaw_left",
+            "disabled": true,
+            "runtime_enabled": false,
+            "runtime_not_approved": true,
+            "eligible_for_scoring": false,
+            "can_stop_motion": false
+          },
+          {
+            "id": "scissors.left.working_middle",
+            "type": "oriented_box",
+            "center_m": [
+              0.0003570534838338107,
+              0.00023587202567336768,
+              0.011278421802450115
+            ],
+            "size_m": [
+              0.0006895631310521439,
+              0.0011995932192903147,
+              0.010195892663810163
+            ],
+            "rotation_xyzw": [
+              0.04392182707994175,
+              0.008962387888657036,
+              0.0005190088618274083,
+              0.9989946342894411
+            ],
+            "node_path": "scissors_root/scissors_jaw_left",
+            "disabled": true,
+            "runtime_enabled": false,
+            "runtime_not_approved": true,
+            "eligible_for_scoring": false,
+            "can_stop_motion": false
+          },
+          {
+            "id": "scissors.left.working_distal",
+            "type": "oriented_box",
+            "center_m": [
+              0.0004504510460984602,
+              -0.0009790981009534568,
+              0.018866101268832567
+            ],
+            "size_m": [
+              0.0008359300868765343,
+              0.0007625734650584484,
+              0.008521689450979926
+            ],
+            "rotation_xyzw": [
+              0.11697756927652746,
+              0.0,
+              0.0,
+              0.9931345569892105
+            ],
+            "node_path": "scissors_root/scissors_jaw_left",
+            "disabled": true,
+            "runtime_enabled": false,
+            "runtime_not_approved": true,
+            "eligible_for_scoring": false,
+            "can_stop_motion": false
+          },
+          {
+            "id": "scissors.left.upper_lug",
+            "type": "oriented_box",
+            "center_m": [
+              0.00045096659246791806,
+              0.0006037046999533863,
+              -0.00067516119653907
+            ],
+            "size_m": [
+              0.0008424672979701687,
+              0.0006822309430494391,
+              0.002335471947070739
+            ],
+            "rotation_xyzw": [
+              -0.4257756890300467,
+              -0.00036479196511273463,
+              0.0001685215411030008,
+              0.9048286584532463
+            ],
+            "node_path": "scissors_root/scissors_jaw_left",
+            "disabled": true,
+            "runtime_enabled": false,
+            "runtime_not_approved": true,
+            "eligible_for_scoring": false,
+            "can_stop_motion": false
+          },
+          {
+            "id": "scissors.left.lower_lug",
+            "type": "oriented_box",
+            "center_m": [
+              0.0005025510862794279,
+              -0.0009056588974762652,
+              0.00014903141408510872
+            ],
+            "size_m": [
+              0.0007407331403601782,
+              0.0007049703175568809,
+              0.002327568028396582
+            ],
+            "rotation_xyzw": [
+              -0.07494364394272032,
+              0.0009982097653115894,
+              -2.6988875511765414e-05,
+              0.9971872708180002
+            ],
+            "node_path": "scissors_root/scissors_jaw_left",
+            "disabled": true,
+            "runtime_enabled": false,
+            "runtime_not_approved": true,
+            "eligible_for_scoring": false,
+            "can_stop_motion": false
+          }
+        ],
+        "directed_distances_for_union": {
+          "proxy_to_visual_excess": {
+            "lower_mm": 0.1962186722803392,
+            "upper_mm": 0.19661527835544082,
+            "limit_mm": 0.2,
+            "verdict": "met"
+          },
+          "visual_to_proxy_underreach": {
+            "lower_mm": 0.3056896988587432,
+            "upper_mm": 0.30607748541385843,
+            "limit_mm": 0.2,
+            "verdict": "not_met"
+          }
+        },
+        "nonzero_underreach_witnessed": true,
+        "grasper_window": {
+          "verdict": "not_applicable"
+        },
+        "geometry_only_gate": "not_accepted",
+        "offline_role": "rejected_for_bite_geometry"
+      },
+      {
+        "node_path": "scissors_root/scissors_jaw_right",
+        "binding": {
+          "node_path": "scissors_root/scissors_jaw_right",
+          "axis_node_local": [
+            1,
+            0,
+            0
+          ],
+          "pivot_tool_root_m": [
+            0,
+            0,
+            0.33
+          ],
+          "closed_absolute_local_x_deg": 0,
+          "open_absolute_local_x_deg": 22,
+          "authored_rest": "closed"
+        },
+        "disabled": true,
+        "runtime_enabled": false,
+        "runtime_not_approved": true,
+        "eligible_for_scoring": false,
+        "can_stop_motion": false,
+        "evidence_pointer": "/jaws/1",
+        "boxes": [
+          {
+            "id": "scissors.right.working_proximal",
+            "type": "oriented_box",
+            "center_m": [
+              -0.000281774610357205,
+              -0.000392704383674794,
+              0.007439152399151811
+            ],
+            "size_m": [
+              0.0006693659993376793,
+              0.000881259382083055,
+              0.013459487584693633
+            ],
+            "rotation_xyzw": [
+              0.03268831774064767,
+              -2.4860241551045044e-05,
+              -8.130741567792904e-07,
+              0.9994655938373236
+            ],
+            "node_path": "scissors_root/scissors_jaw_right",
+            "disabled": true,
+            "runtime_enabled": false,
+            "runtime_not_approved": true,
+            "eligible_for_scoring": false,
+            "can_stop_motion": false
+          },
+          {
+            "id": "scissors.right.working_distal",
+            "type": "oriented_box",
+            "center_m": [
+              -0.0003797370839912202,
+              -0.0014643765354174633,
+              0.018724307662572114
+            ],
+            "size_m": [
+              0.0008432798984495901,
+              0.0006155812586701591,
+              0.0088141493048255
+            ],
+            "rotation_xyzw": [
+              0.07872371801379148,
+              -0.013830908731481859,
+              -0.0008876330475496699,
+              0.9968001275548269
+            ],
+            "node_path": "scissors_root/scissors_jaw_right",
+            "disabled": true,
+            "runtime_enabled": false,
+            "runtime_not_approved": true,
+            "eligible_for_scoring": false,
+            "can_stop_motion": false
+          },
+          {
+            "id": "scissors.right.upper_lug_and_spine",
+            "type": "oriented_box",
+            "center_m": [
+              -0.00039047538476294806,
+              0.0008313929458920043,
+              0.0005969669321173909
+            ],
+            "size_m": [
+              0.0007866224120505439,
+              0.000687104107803995,
+              0.0021109628441914937
+            ],
+            "rotation_xyzw": [
+              0.30263579158974324,
+              0.002100524779477751,
+              0.013025662575347749,
+              0.9530149513827018
+            ],
+            "node_path": "scissors_root/scissors_jaw_right",
+            "disabled": true,
+            "runtime_enabled": false,
+            "runtime_not_approved": true,
+            "eligible_for_scoring": false,
+            "can_stop_motion": false
+          },
+          {
+            "id": "scissors.right.lower_lug_and_spine",
+            "type": "oriented_box",
+            "center_m": [
+              -0.00040946446158904277,
+              -0.001410533839617835,
+              0.010125479362560683
+            ],
+            "size_m": [
+              0.0008848108193833568,
+              0.0008799839979936259,
+              0.021923998373993604
+            ],
+            "rotation_xyzw": [
+              0.019921591268031304,
+              0.001793937929815192,
+              0.001100948762488576,
+              0.9997993298156765
+            ],
+            "node_path": "scissors_root/scissors_jaw_right",
+            "disabled": true,
+            "runtime_enabled": false,
+            "runtime_not_approved": true,
+            "eligible_for_scoring": false,
+            "can_stop_motion": false
+          },
+          {
+            "id": "scissors.right.rear_lug",
+            "type": "oriented_box",
+            "center_m": [
+              -0.0004499361000151773,
+              0.00019145598462730833,
+              -0.0009300681371786967
+            ],
+            "size_m": [
+              0.0008390313341634443,
+              0.002209316419117278,
+              0.0007682638232672792
+            ],
+            "rotation_xyzw": [
+              0.10163930993768089,
+              0.00018998782831905231,
+              0.00034698578805807676,
+              0.9948212372988828
+            ],
+            "node_path": "scissors_root/scissors_jaw_right",
+            "disabled": true,
+            "runtime_enabled": false,
+            "runtime_not_approved": true,
+            "eligible_for_scoring": false,
+            "can_stop_motion": false
+          }
+        ],
+        "directed_distances_for_union": {
+          "proxy_to_visual_excess": {
+            "lower_mm": 0.1945238507630531,
+            "upper_mm": 0.19492293683966716,
+            "limit_mm": 0.2,
+            "verdict": "met"
+          },
+          "visual_to_proxy_underreach": {
+            "lower_mm": 0.254562628007694,
+            "upper_mm": 0.25489027258245794,
+            "limit_mm": 0.2,
+            "verdict": "not_met"
+          }
+        },
+        "nonzero_underreach_witnessed": true,
+        "grasper_window": {
+          "verdict": "not_applicable"
+        },
+        "geometry_only_gate": "not_accepted",
+        "offline_role": "rejected_for_bite_geometry"
+      }
+    ]
+  }
+}

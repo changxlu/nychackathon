@@ -1,0 +1,5 @@
+Secondary bound only -- not a substitute for any of the 11 whole-part fits. Units mm.
+grasper: bare straight prism length 325.499982, R 2.500000098, origin inradius 2.496333440; infimum over ANY enclosing capsule in [1.032942159, 1.036608867].
+hook: bare straight prism length 325.500011, R 2.500000088, origin inradius 2.494647265; infimum over ANY enclosing capsule in [1.031750933, 1.037103806].
+clip_applier: named shaft includes collar and clevis features, NOT a plain prism. Flat proximal-end lower bound alone: 0.825405799.
+scissors: bare straight prism length 325.500011, R 2.500000098, origin inradius 2.496333440; infimum over ANY enclosing capsule in [1.032942159, 1.036608867].

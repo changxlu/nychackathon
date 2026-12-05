@@ -1,0 +1,12 @@
+{
+  "main_commit": "69cc63df7d9c3062cb56e4356f3798248b5ec2ac",
+  "origin": "Freshly generated from pinned inputs; both engine and coverage verification complete. Baselines are checksums, not prescribed outcomes. See PIN_CHANGE.md.",
+  "sha256": {
+    "TARGETS.md": "18150eb41cf7b899301c65f0e11440a492299c217744c523032c7e29a53f0a2b",
+    "blocked_grid.json": "4c75d99257611dc0ac547c36c17e80fe1aa4c540b9ad941476edfb74c1636ae0",
+    "independent_checks.json": "74ff82f715769693478937e62b91a96a3a851cace42191c93990bd23b0482279",
+    "orientation_search.csv": "b63cade7c3e964cae0523709e1a41f0418ce283fffe21194ad65c9d1d46358a5",
+    "per_structure.csv": "9128e991bdda2bc24168bf072db49b523b9b1b1fff3c20e950c651fc40de212b",
+    "results.json": "73d09016cef1205719571de83c00ca476293eda1dcf490d09e09d6ee27eead46"
+  }
+}

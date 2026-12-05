@@ -1,0 +1,11 @@
+# Exact versions used on 64-bit Linux, CPython 3.13.5. Use a fresh virtualenv.
+numpy==2.5.5
+scipy==1.18.1
+trimesh==5.2.2
+python-fcl==0.7.0.11
+manifold3d==3.5.5
+networkx==3.7
+# Also needed by the companion fixture hydrator if it rebuilds archived visuals:
+shapely==2.2.0
+rtree==1.4.1
+pillow==13.0.0

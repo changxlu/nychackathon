@@ -1,0 +1,597 @@
+{
+  "schema_version": 1,
+  "tool": "clip_applier",
+  "tool_ids": [
+    "clip_applier"
+  ],
+  "status": "GEOMETRIC_TARGET_MET_OFFLINE_ONLY",
+  "production_contact_data": false,
+  "runtime_enabled": false,
+  "coordinate_system": "Moving visual jaw node LOCAL; right-handed glTF, +Y up; meters unless suffixed _mm. Centers relative to hinge; no root/tip/Unity offset. size_m = full local box dimensions XYZ; rotation_xyzw rotates box-local axes into jaw-local space. Union all five closed boxes per jaw, overlapping solids allowed.",
+  "metric": "Directed Euclidean distance between two closed SOLIDS: excess=max(p in P) d(p,V), miss=max(v in V) d(v,P). Facial, edge, window, bore, interior and seam regions included. Values in mm. Numerical bounds guarded in float64; not exact arithmetic. No force, skin, tolerance inflation, activation rules or anatomy included.",
+  "motion": "For every authored travel angle the same rigid transform acts on both solid sets; distance to a closed set and both maxima are invariant. Conditions: parent to this exact node with no second hinge offset, no nonuniform scale, skin or tissue deformation. Five pose checks corroborate, not the basis of the continuum bound.",
+  "target_each_direction_mm": 0.2,
+  "comparison_tolerance_mm": 0.0004,
+  "visual_lock": {
+    "full_visual_sha256": "6ed9b86e047492de38d3901625a9043c4a4ba42d2048b1a3837dc920f155acfa",
+    "full_visual_size_bytes": 164224,
+    "selected_visual": "assets/instruments/clip_applier/clip_applier_loader.glb",
+    "canonical_selector_commit": "759708f4aec2a2b7e97b97acbeb28f33fddf5df2",
+    "pinned_main_commit": "30998c5f49e178a15769e6450f820dfae67d45d1",
+    "input_blobs": {
+      "assets/instruments/clip_applier/clip_applier.glb.zip": {
+        "commit": "30998c5f49e178a15769e6450f820dfae67d45d1",
+        "git_blob": "fb138513ca2f98f6fa772dd036e5cc7fbe51c215",
+        "sha256": "ff952e654ee1b347a74820fa38a3ea013ee167baa0bd6dd3dd79673137a14996"
+      },
+      "assets/instruments/clip_applier/loader-v2/add_clip_marker.py": {
+        "commit": "759708f4aec2a2b7e97b97acbeb28f33fddf5df2",
+        "git_blob": "6d9a2c2dafe601974a2be14d06fa05e39c0c5da4",
+        "sha256": "7da7f39ebeb86f3769835f6f8425e8aad7353f7b685a5139aaf9fc4eba6fc6ea"
+      },
+      "assets/instruments/clip_applier/companion/clip_applier_frames.json": {
+        "commit": "759708f4aec2a2b7e97b97acbeb28f33fddf5df2",
+        "git_blob": "7c1bf98fc164abe5ad4c5f55237e1f03a8248a12",
+        "sha256": "57718038ee346dc6956c5440a1cbe0b8f526ba7c5f0a8af71b139062bca9e26e"
+      },
+      "assets/instruments/clip_applier/companion/proxy_spec.json": {
+        "commit": "759708f4aec2a2b7e97b97acbeb28f33fddf5df2",
+        "git_blob": "59b4a7bceaa3b4e434e07030d8a9afa0386832ed",
+        "sha256": "1efcc2d1c67106d591018481dd5944b7d77de17cd229909f95d1661b24d3969f"
+      },
+      "assets/instruments/clip_applier/frames.json": {
+        "commit": "759708f4aec2a2b7e97b97acbeb28f33fddf5df2",
+        "git_blob": "c915afcb53b13e15c0a199b03f4c910c5ec6a8bc",
+        "sha256": "93bd0a29df1b1f7fd261aa0fdff4a8fa8e509c18b0a261153eb6e9cb5ca2d79a"
+      },
+      "assets/instruments/clip_applier/tool.json": {
+        "commit": "759708f4aec2a2b7e97b97acbeb28f33fddf5df2",
+        "git_blob": "1b317611a983cd4abc6803f3ffbb0481705365dd",
+        "sha256": "4f74c39b6d89e52cb6d39eaa24e7b37edd51654c453bff77e982a300ba8ba6b0"
+      }
+    },
+    "reference_archive_member": "clip_applier.glb",
+    "reference_archive_member_sha256": "7fa6c49bf0c430ec24d50fabdc72cac9dbc2a776a47b82979679977ad011b9b5",
+    "loader_rebuild_receipt": {
+      "base_sha256": "7fa6c49bf0c430ec24d50fabdc72cac9dbc2a776a47b82979679977ad011b9b5",
+      "output_sha256": "6ed9b86e047492de38d3901625a9043c4a4ba42d2048b1a3837dc920f155acfa",
+      "unchanged_bin_chunk_sha256": "8d3d976dfe0e1c6c41a835be15f5a85b99525753ac9c9d0df0921915e831d453",
+      "original_nodes": 8,
+      "added_root_child": {
+        "name": "clip_applier_tip_ref_closed",
+        "translation": [
+          0.0,
+          0.0,
+          0.348074072223
+        ]
+      },
+      "unchanged_after_removing_single_node_and_child_index": true
+    }
+  },
+  "jaws": [
+    {
+      "node": "clip_applier_jaw_left",
+      "node_path": "clip_applier_root/clip_applier_jaw_left",
+      "root_from_node_rest_translation_m": [
+        0,
+        0,
+        0.33
+      ],
+      "motion_about_local_x_deg": [
+        0,
+        7.5
+      ],
+      "rest_pose": "open_loaded",
+      "visual_welded_vertices": 167,
+      "visual_triangles": 334,
+      "visual_bounds_in_node_mm": [
+        [
+          -1.449999981559813,
+          -1.549159991554916,
+          -1.5492199454456568
+        ],
+        [
+          1.0400000028312206,
+          4.211000166833401,
+          17.720000818371773
+        ]
+      ],
+      "visual_solid_volume_mm3": 51.23972625850322,
+      "watertight_positive_consistently_oriented_single_body": true,
+      "genus": 1,
+      "boxes": [
+        {
+          "id": "clip_applier.left.backing_and_guides",
+          "type": "oriented_box",
+          "center_m": [
+            1.1242627468539025e-06,
+            0.0026306366920545135,
+            0.011127347724049424
+          ],
+          "size_m": [
+            0.0020806148207468396,
+            0.0010362959186111607,
+            0.013038565173158469
+          ],
+          "rotation_xyzw": [
+            -0.0882179919822761,
+            -1.0142035971723546e-15,
+            -2.279785738574809e-16,
+            0.9961011925957196
+          ]
+        },
+        {
+          "id": "clip_applier.left.tang",
+          "type": "oriented_box",
+          "center_m": [
+            -0.0006947399058200751,
+            0.0011839999937586407,
+            0.003572688342245769
+          ],
+          "size_m": [
+            0.0014712498747770522,
+            0.0008985443069568257,
+            0.005832267223616643
+          ],
+          "rotation_xyzw": [
+            -0.14481633758939047,
+            0.036512853870355175,
+            0.017464580324940325,
+            0.9886303800225399
+          ]
+        },
+        {
+          "id": "clip_applier.left.upper_lug",
+          "type": "oriented_box",
+          "center_m": [
+            -0.0007648038117328709,
+            0.0015302582820782443,
+            0.0025154633277959574
+          ],
+          "size_m": [
+            0.001319840801052517,
+            0.0006757066017811661,
+            0.007578363962813201
+          ],
+          "rotation_xyzw": [
+            -0.09006822705588331,
+            -0.0011309696692359897,
+            -0.0005221819473733704,
+            0.9959348185040178
+          ]
+        },
+        {
+          "id": "clip_applier.left.lower_lug",
+          "type": "oriented_box",
+          "center_m": [
+            -0.0007590701838535544,
+            -4.745090746452903e-05,
+            0.0026792677503062945
+          ],
+          "size_m": [
+            0.0013813607151563862,
+            0.0008177239427975087,
+            0.006574778191110385
+          ],
+          "rotation_xyzw": [
+            -0.20362430049422284,
+            0.00010733588274941148,
+            2.7493073861478686e-05,
+            0.9790490957921251
+          ]
+        },
+        {
+          "id": "clip_applier.left.rear_lug",
+          "type": "oriented_box",
+          "center_m": [
+            -0.0007592093598954489,
+            -0.0003393237670859876,
+            -0.00098311350085755
+          ],
+          "size_m": [
+            0.0013795282955236367,
+            0.002100795515848195,
+            0.0006716440835732179
+          ],
+          "rotation_xyzw": [
+            -0.1587006547774028,
+            0.0012924767645756177,
+            0.005438258512392541,
+            0.9873109221625116
+          ]
+        }
+      ],
+      "validation": {
+        "proxy_to_visual_excess": {
+          "observed_lower_witness_mm": 0.1970802826772,
+          "numerical_lower_bound_mm": 0.1970800826772,
+          "numerical_upper_bound_mm": 0.1974750027449896,
+          "witness_jaw_local_mm": [
+            -1.2370802855084206,
+            1.4663424105987697,
+            6.180539689449825
+          ],
+          "cells_checked": 7011,
+          "tolerance_mm": 0.0004,
+          "method": "signed-distance Lipschitz and convex triangle vertex upper bounds on a binary partition of all five solid OBBs"
+        },
+        "visual_to_proxy_underreach": {
+          "observed_lower_witness_mm": 0.19806984754598755,
+          "numerical_lower_bound_mm": 0.19806964754598755,
+          "numerical_upper_bound_mm": 0.1983635992013645,
+          "witness_jaw_local_mm": [
+            -1.449999981559813,
+            1.3196697748298902,
+            5.885880120654339
+          ],
+          "cells_checked": 751,
+          "tolerance_mm": 0.0004,
+          "method": "convex bounds on clipped visual cells; witnesses from frozen boundary polygons AND contained cell corners; target is the whole union"
+        },
+        "both_directions_within_0p2_mm": true,
+        "excess_within_0p2_mm": true,
+        "underreach_within_0p2_mm": true,
+        "independent_witness_crosscheck": {
+          "excess_point_to_mesh_boundary_mm": 0.1970802826772,
+          "excess_point_winding_number": -3.533949646070574e-17,
+          "excess_point_to_proxy_mm": 9.155133597044475e-16,
+          "miss_point_to_mesh_boundary_mm": 2.220446049250313e-16,
+          "miss_point_winding_number": -0.017139375263971416,
+          "miss_point_to_proxy_mm": 0.19806984754598758
+        },
+        "rigid_motion_spot_checks": [
+          {
+            "x_deg": 0.0,
+            "excess_witness_mm": 0.1970802826772,
+            "underreach_witness_mm": 0.19806984754598692
+          },
+          {
+            "x_deg": 1.875,
+            "excess_witness_mm": 0.1970802826772,
+            "underreach_witness_mm": 0.19806984754599194
+          },
+          {
+            "x_deg": 3.75,
+            "excess_witness_mm": 0.1970802826772,
+            "underreach_witness_mm": 0.19806984754598608
+          },
+          {
+            "x_deg": 5.625,
+            "excess_witness_mm": 0.1970802826772,
+            "underreach_witness_mm": 0.1980698475459913
+          },
+          {
+            "x_deg": 7.5,
+            "excess_witness_mm": 0.1970802826772,
+            "underreach_witness_mm": 0.198069847545984
+          }
+        ]
+      },
+      "fit_seed_variant": 2,
+      "prior_convex_segment_seeds": [
+        {
+          "id": "ca.proxy.left_backing.v1",
+          "prior_hull_bounds_in_node_mm": [
+            [
+              -0.4999000229872763,
+              1.0711999630972744,
+              4.820000009387732
+            ],
+            [
+              0.4999000229872763,
+              4.169200036902725,
+              17.659999990612267
+            ]
+          ]
+        },
+        {
+          "id": "ca.proxy.left_guide_tang_side.v1",
+          "prior_hull_bounds_in_node_mm": [
+            [
+              -1.015000010775402,
+              0.8311999806806447,
+              4.820000009387732
+            ],
+            [
+              -0.4999999892245979,
+              4.169200019319356,
+              17.659999990612267
+            ]
+          ]
+        },
+        {
+          "id": "ca.proxy.left_guide_free_side.v1",
+          "prior_hull_bounds_in_node_mm": [
+            [
+              0.4999999892245979,
+              0.8311999806806447,
+              4.820000009387732
+            ],
+            [
+              1.015000010775402,
+              4.169200019319356,
+              17.659999990612267
+            ]
+          ]
+        },
+        {
+          "id": "ca.proxy.left_tang_stub.v1",
+          "prior_hull_bounds_in_node_mm": [
+            [
+              -1.425000001238659,
+              -1.1500000562146306,
+              1.250000026524067
+            ],
+            [
+              -0.5149999987613411,
+              2.3200000562146306,
+              4.7899999734759335
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "node": "clip_applier_jaw_right",
+      "node_path": "clip_applier_root/clip_applier_jaw_right",
+      "root_from_node_rest_translation_m": [
+        0,
+        0,
+        0.33
+      ],
+      "motion_about_local_x_deg": [
+        0,
+        -7.5
+      ],
+      "rest_pose": "open_loaded",
+      "visual_welded_vertices": 167,
+      "visual_triangles": 334,
+      "visual_bounds_in_node_mm": [
+        [
+          -1.0400000028312206,
+          -4.211000166833401,
+          -1.5492199454456568
+        ],
+        [
+          1.449999981559813,
+          1.549159991554916,
+          17.720000818371773
+        ]
+      ],
+      "visual_solid_volume_mm3": 51.23972625850322,
+      "watertight_positive_consistently_oriented_single_body": true,
+      "genus": 1,
+      "boxes": [
+        {
+          "id": "clip_applier.right.backing_and_guides",
+          "type": "oriented_box",
+          "center_m": [
+            -1.1242627468539025e-06,
+            -0.0026306366920545135,
+            0.011127347724049424
+          ],
+          "size_m": [
+            0.0020806148207468396,
+            0.0010362959186111607,
+            0.013038565173158469
+          ],
+          "rotation_xyzw": [
+            1.0142035971723548e-15,
+            -0.08821799198227612,
+            0.9961011925957196,
+            2.2797857385748094e-16
+          ]
+        },
+        {
+          "id": "clip_applier.right.tang",
+          "type": "oriented_box",
+          "center_m": [
+            0.0006947399058200751,
+            -0.0011839999937586407,
+            0.003572688342245769
+          ],
+          "size_m": [
+            0.0014712498747770522,
+            0.0008985443069568257,
+            0.005832267223616643
+          ],
+          "rotation_xyzw": [
+            0.036512853870355175,
+            0.14481633758939047,
+            -0.9886303800225399,
+            0.01746458032494033
+          ]
+        },
+        {
+          "id": "clip_applier.right.upper_lug",
+          "type": "oriented_box",
+          "center_m": [
+            0.0007648038117328709,
+            -0.0015302582820782443,
+            0.0025154633277959574
+          ],
+          "size_m": [
+            0.001319840801052517,
+            0.0006757066017811661,
+            0.007578363962813201
+          ],
+          "rotation_xyzw": [
+            0.0011309696692359897,
+            -0.09006822705588331,
+            0.9959348185040178,
+            0.0005221819473733704
+          ]
+        },
+        {
+          "id": "clip_applier.right.lower_lug",
+          "type": "oriented_box",
+          "center_m": [
+            0.0007590701838535544,
+            4.745090746452903e-05,
+            0.0026792677503062945
+          ],
+          "size_m": [
+            0.0013813607151563862,
+            0.0008177239427975087,
+            0.006574778191110385
+          ],
+          "rotation_xyzw": [
+            0.00010733588274941149,
+            0.20362430049422284,
+            -0.9790490957921251,
+            2.749307386147869e-05
+          ]
+        },
+        {
+          "id": "clip_applier.right.rear_lug",
+          "type": "oriented_box",
+          "center_m": [
+            0.0007592093598954489,
+            0.0003393237670859876,
+            -0.00098311350085755
+          ],
+          "size_m": [
+            0.0013795282955236367,
+            0.002100795515848195,
+            0.0006716440835732179
+          ],
+          "rotation_xyzw": [
+            0.0012924767645756177,
+            0.1587006547774028,
+            -0.9873109221625116,
+            0.005438258512392541
+          ]
+        }
+      ],
+      "validation": {
+        "proxy_to_visual_excess": {
+          "observed_lower_witness_mm": 0.1970802826772,
+          "numerical_lower_bound_mm": 0.1970800826772,
+          "numerical_upper_bound_mm": 0.1974750027449896,
+          "witness_jaw_local_mm": [
+            1.2370802855084206,
+            -1.4663424105987697,
+            6.180539689449825
+          ],
+          "cells_checked": 7011,
+          "tolerance_mm": 0.0004,
+          "method": "signed-distance Lipschitz and convex triangle vertex upper bounds on a binary partition of all five solid OBBs"
+        },
+        "visual_to_proxy_underreach": {
+          "observed_lower_witness_mm": 0.19806984754598755,
+          "numerical_lower_bound_mm": 0.19806964754598755,
+          "numerical_upper_bound_mm": 0.1983635992013645,
+          "witness_jaw_local_mm": [
+            1.449999981559813,
+            -1.3196697748298902,
+            5.885880120654339
+          ],
+          "cells_checked": 751,
+          "tolerance_mm": 0.0004,
+          "method": "convex bounds on clipped visual cells; witnesses from frozen boundary polygons AND contained cell corners; target is the whole union"
+        },
+        "both_directions_within_0p2_mm": true,
+        "excess_within_0p2_mm": true,
+        "underreach_within_0p2_mm": true,
+        "independent_witness_crosscheck": {
+          "excess_point_to_mesh_boundary_mm": 0.1970802826772,
+          "excess_point_winding_number": -3.533949646070574e-17,
+          "excess_point_to_proxy_mm": 9.155133597044475e-16,
+          "miss_point_to_mesh_boundary_mm": 2.220446049250313e-16,
+          "miss_point_winding_number": -0.017139375263971416,
+          "miss_point_to_proxy_mm": 0.19806984754598758
+        },
+        "rigid_motion_spot_checks": [
+          {
+            "x_deg": 0.0,
+            "excess_witness_mm": 0.1970802826772,
+            "underreach_witness_mm": 0.19806984754598692
+          },
+          {
+            "x_deg": -1.875,
+            "excess_witness_mm": 0.1970802826772,
+            "underreach_witness_mm": 0.19806984754599194
+          },
+          {
+            "x_deg": -3.75,
+            "excess_witness_mm": 0.1970802826772,
+            "underreach_witness_mm": 0.19806984754598608
+          },
+          {
+            "x_deg": -5.625,
+            "excess_witness_mm": 0.1970802826772,
+            "underreach_witness_mm": 0.1980698475459913
+          },
+          {
+            "x_deg": -7.5,
+            "excess_witness_mm": 0.1970802826772,
+            "underreach_witness_mm": 0.198069847545984
+          }
+        ]
+      },
+      "fit_seed_variant": 2,
+      "prior_convex_segment_seeds": [
+        {
+          "id": "ca.proxy.right_backing.v1",
+          "prior_hull_bounds_in_node_mm": [
+            [
+              -0.4999000229872763,
+              -4.169200036902725,
+              4.820000009387732
+            ],
+            [
+              0.4999000229872763,
+              -1.0711999630972744,
+              17.659999990612267
+            ]
+          ]
+        },
+        {
+          "id": "ca.proxy.right_guide_tang_side.v1",
+          "prior_hull_bounds_in_node_mm": [
+            [
+              0.4999999892245979,
+              -4.169200019319356,
+              4.820000009387732
+            ],
+            [
+              1.015000010775402,
+              -0.8311999806806447,
+              17.659999990612267
+            ]
+          ]
+        },
+        {
+          "id": "ca.proxy.right_guide_free_side.v1",
+          "prior_hull_bounds_in_node_mm": [
+            [
+              -1.015000010775402,
+              -4.169200019319356,
+              4.820000009387732
+            ],
+            [
+              -0.4999999892245979,
+              -0.8311999806806447,
+              17.659999990612267
+            ]
+          ]
+        },
+        {
+          "id": "ca.proxy.right_tang_stub.v1",
+          "prior_hull_bounds_in_node_mm": [
+            [
+              0.5149999987613411,
+              -2.3200000562146306,
+              1.250000026524067
+            ],
+            [
+              1.425000001238659,
+              1.1500000562146306,
+              4.7899999734759335
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

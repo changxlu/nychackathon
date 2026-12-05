@@ -1,0 +1,6 @@
+# CPython 3.13.5; C++17 compiler and Git also required.
+numpy==2.5.5
+scipy==1.18.1
+trimesh==5.2.2
+shapely==2.2.0
+rtree==1.4.1
