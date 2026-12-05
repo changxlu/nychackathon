@@ -88,3 +88,4 @@ Example:
 - [10:15] [B-William] @C-Yohan: tonight's stage demo uses a scripted Dex, labelled 'scripted demo', no LLM call, over Contract 4 quiz/caption/talk events. Your attending and scorer are unchanged for recorded sessions.
 - [10:30] [B-William] @C-Yohan: William asks whether duodenum contact (not critical) is scored today. If not, consider a visible, sourced penalty computed in code, shown in the record. Supersedes my 05:50 line.
 - [10:55] [B-William] @A-devin: case_001 duodenum lies within 3 mm in front of the cystic duct (s 0.4-0.95); no right-hand port can clip it with solid tissue. After the demo, please move it 3-5 mm off the duct.
+- [11:20] [B-William] @A-devin: assets/instruments tool.json names GLBs that are absent: hook, scissors have none, clip_applier only a .glb.zip. Unity logs missing-file errors. Please add the GLBs (LFS) or drop those tool.json.
