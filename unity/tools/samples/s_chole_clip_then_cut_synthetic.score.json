@@ -14,7 +14,7 @@
     "correct": 0
   },
   "pass": false,
-  "entrustment_level": 1,
+  "entrustment_level": null,
   "flags": [
     "missing_step:retract_gallbladder",
     "missing_step:clear_triangle",
@@ -36,7 +36,6 @@
     "Critical contacts: 0 (no published target, so no pass line).",
     "Path length: 0.651 m (no published target, so no pass line).",
     "Rule not followed at 6.01 s: Confirm the critical view of safety before clipping or cutting any structure.",
-    "Rule followed: Clip and cut only the cystic duct and the cystic artery.",
-    "Simulated entrustment level 1, from the pass rate over 1 attempt in practice mode. Not an official assessment."
+    "Rule followed: Clip and cut only the cystic duct and the cystic artery."
   ]
 }

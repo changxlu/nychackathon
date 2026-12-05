@@ -14,5 +14,11 @@ namespace SurgSim
         public string Origin;  // auto, hand_modeled
         public Bounds WorldBounds;
         public int Triangles;
+
+        /// <summary>A tubular structure: tissue "duct" or "vessel" in the manifest. Tasks treat these as tubes (centreline, clips, cuts).</summary>
+        public bool IsTube { get { return Tissue == "duct" || Tissue == "vessel"; } }
+
+        /// <summary>Marked "origin":"hand_modeled" in the manifest: a teaching shape, not reconstructed from the scan.</summary>
+        public bool IsHandModeled { get { return Origin == "hand_modeled"; } }
     }
 }

@@ -6,15 +6,24 @@ namespace SurgSim
 {
     /// <summary>
     /// Laparoscopic scissors (tool ID "scissors"). Two blades, Jaw 1 = open, 0 = closed.
-    /// The action input toggles the blades like the grasper jaw. Closing writes cut:&lt;id&gt; for
-    /// every structure between the blades at that moment, once per closing.
-    /// critical_contact comes from InstrumentBase (once per contact entry), so a critical
-    /// structure that is cut has both lines.
+    /// The action input toggles the blades like the grasper jaw.
+    ///
+    /// Telemetry (design section 4): closing writes cut:&lt;id&gt; for the structure under the blades
+    /// at that moment, the same structure the pose line names as contact (nearest surface), whatever
+    /// it is, liver and gallbladder included. Debounce: a tube (manifest tissue duct or vessel) is
+    /// cut at most once per session; any other structure at most once per MinCutGapS.
+    /// Scissors write no critical_contact: the cut line itself names the structure.
+    /// InstrumentBase.CutMade is raised after each cut that was written; InstrumentBase.CutGuards
+    /// can refuse one. Nothing is written while no task is running.
     /// </summary>
     public class Scissors : InstrumentBase
     {
         const float BladeLength = 0.012f;
         const float OpenAngle = 24f;
+        /// <summary>Radius of the contact sphere on the blades, meters (design 2.4, CutTipRadius).</summary>
+        public const float TipRadiusM = 0.003f;
+        /// <summary>Minimum time between two cuts of the same non-tube structure, seconds.</summary>
+        public const float MinCutGapS = 0.5f;
 
         public override string ToolId { get { return Ids.Scissors; } }
         public override string DisplayName { get { return "scissors"; } }
@@ -23,13 +32,15 @@ namespace SurgSim
         protected override float TipLength { get { return BladeLength; } }
         // The blades cut along their length, not only at the tip.
         protected override Vector3 ProbeCenter { get { return new Vector3(0f, 0f, -BladeLength * 0.4f); } }
-        protected override float ProbeRadius { get { return 0.004f; } }
+        protected override float ProbeRadius { get { return TipRadiusM; } }
 
         public bool Closed { get; private set; }
 
         float _jaw = 1f;
         Transform _bladeA, _bladeB;
-        readonly List<AnatomyStructure> _toCut = new List<AnatomyStructure>();
+        string _session;                                                                  // session the two records below belong to
+        readonly HashSet<AnatomyStructure> _tubesCut = new HashSet<AnatomyStructure>();   // tubes: once per session
+        readonly Dictionary<AnatomyStructure, float> _lastCut = new Dictionary<AnatomyStructure, float>();
 
         protected override void BuildTip(Transform parent, Color color)
         {
@@ -57,9 +68,29 @@ namespace SurgSim
             if (!closed) return;
 
             RefreshNow(); // cut what is between the blades where input put them this frame
-            _toCut.Clear();
-            foreach (AnatomyStructure s in Touching) if (s != null) _toCut.Add(s);
-            for (int i = 0; i < _toCut.Count; i++) LogCut(_toCut[i]);
+            AnatomyStructure s = ContactStructure;
+            TelemetryHub hub = TelemetryHub.Instance;
+            if (s == null || hub == null || !hub.TaskRunning) return;
+
+            if (_session != hub.SessionId)
+            {
+                _session = hub.SessionId;
+                _tubesCut.Clear();
+                _lastCut.Clear();
+            }
+
+            float now = Time.unscaledTime;
+            if (s.IsTube)
+            {
+                if (_tubesCut.Contains(s)) return;
+                if (LogCut(s)) _tubesCut.Add(s);
+            }
+            else
+            {
+                float last;
+                if (_lastCut.TryGetValue(s, out last) && now - last < MinCutGapS) return;
+                if (LogCut(s)) _lastCut[s] = now;
+            }
         }
 
         protected override void Tick()
@@ -75,6 +106,7 @@ namespace SurgSim
         {
             Closed = false;
             _jaw = 1f;
+            // The cut records are per session (cleared when the session ID changes), not per reset.
         }
     }
 }

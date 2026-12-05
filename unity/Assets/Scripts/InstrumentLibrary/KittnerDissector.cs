@@ -210,17 +210,9 @@ namespace SurgSim.InstrumentLibrary
         {
             _now.Clear();
             _criticalNow = false;
-            // Touching is the base's dictionary key collection. foreach on the concrete type uses its
-            // struct enumerator and allocates nothing; the interface loop is only a fallback.
-            Dictionary<AnatomyStructure, bool>.KeyCollection keys = Touching as Dictionary<AnatomyStructure, bool>.KeyCollection;
-            if (keys != null)
-            {
-                foreach (AnatomyStructure s in keys) AddNow(s);
-            }
-            else
-            {
-                foreach (AnatomyStructure s in Touching) AddNow(s);
-            }
+            // Touching is the base's read-only list: an index loop allocates nothing.
+            IReadOnlyList<AnatomyStructure> touching = Touching;
+            for (int i = 0; i < touching.Count; i++) AddNow(touching[i]);
         }
 
         void AddNow(AnatomyStructure s)

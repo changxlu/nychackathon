@@ -201,3 +201,14 @@ details p { margin: 0.4rem 0 0.2rem; }
 
 .launch { margin-top: .75rem; }
 .launch input, .launch select, .launch button { font: inherit; padding: .3rem .5rem; }
+
+.attending { margin: 1.5rem 0; padding: 1rem; border: 1px solid currentColor; border-radius: .5rem; }
+.attending h2 { margin-top: 0; }
+.attending input, .attending button { font: inherit; padding: .3rem .5rem; }
+.attending .caption { font-size: 1.15rem; min-height: 1.5em; }
+table.grid td { vertical-align: top; min-width: 11rem; }
+details { margin: .75rem 0; }
+.upload label { display: block; font-weight: 600; margin-bottom: .2rem; }
+.upload label.inline { display: inline; font-weight: 400; }
+.upload input, .upload select, .upload button { font: inherit; padding: .3rem .5rem; max-width: 100%; }
+.notice { border-left: 4px solid currentColor; padding: .5rem .75rem; }

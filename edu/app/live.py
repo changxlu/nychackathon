@@ -49,7 +49,7 @@ class LiveBridge:
         self.session = Session(log_dir or Path("sessions"), quiz_dir, assets_dir, echo=echo or (lambda *_: None))
         self._lock = threading.Lock()
         self._state = {"connected": False, "session_id": None, "task_id": None, "mode": None,
-                       "phase": "idle", "launch_sent": None}
+                       "phase": "idle", "launch_sent": None, "talking": False, "talks": 0}
         self._loop = None
         self._outbox = None
         self._stop = False
@@ -123,7 +123,11 @@ class LiveBridge:
             elif line.get("event") == "task_start":
                 self._state["phase"] = "running"
             elif line.get("event") == "task_end":
-                self._state["phase"] = "finished"
+                self._state.update(phase="finished", talking=False)
+            elif line.get("event") == "talk_start":
+                self._state["talking"] = True  # the page starts listening on this
+            elif line.get("event") == "talk_end" and self._state["talking"]:
+                self._state.update(talking=False, talks=self._state["talks"] + 1)
 
     def _handle(self, frame: str) -> list:
         try:

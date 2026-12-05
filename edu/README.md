@@ -126,3 +126,46 @@ Off by default. With `--live` the Practice page shows "Start in the simulator" f
     python -m edu.app --live
 
 With the key set, the score page asks Claude to word the coaching (`GET /api/attempts/<id>/coaching`) and typed questions in practice mode are answered by Claude (`edu/judge/claude.py`, standard library only). `EDU_MODEL` changes the model. Every reply goes through the judge's word filter first: a reply holding a number, a verdict or official-sounding wording is dropped and the fixed tip or fixed FAQ answer is shown instead. The same happens with no key, no network or a slow reply. Assessed mode never uses the model. Scores, pass and levels are computed before the model is asked and it cannot change them.
+
+## Voice: push-to-talk
+
+With `--live`, the Practice page has an "Ask the attending" panel. Keep that page open in Chrome or Edge on the demo PC and click "Allow microphone" once.
+
+- The learner holds the talk button in the simulator. B sends `talk_start`; the page starts listening. On `talk_end` it stops, sends the words to `POST /api/ask` with `"spoken": true`, speaks the answer and shows it as a caption, and the same text goes to the headset as a `caption` card.
+- The task never waits for the answer.
+- Speech to text and text to speech are the browser's own (Web Speech API): no extra key. Chrome sends the audio to its speech service, so the PC needs a network connection. A browser without it, a blocked microphone or no network leaves the typed box, which uses the same path.
+- A spoken question is counted as an assist by the scorer from `talk_start`. A typed one is counted when its answer is a `hint`.
+
+Tested with a stand-in simulator and a stand-in speech recogniser. Not yet tested with a real microphone or with Unity.
+
+## Program, insurer report and skill record
+
+Three pages in the web app, all built from `edu/reports` and the same recorded sessions as the Practice page:
+
+- **Program** (`#/program`, `GET /api/program`): each learner by task, with assessed and practice attempts in separate columns, then each curriculum's requirements per learner.
+- **Insurer report** (`#/insurer`, `GET /api/insurer`, `GET /api/insurer.md` to download): assessed attempts only, every limit and rule with its published source, and the limits of the record.
+- **Skill record** (`#/learner/<user_id>`, `GET /api/learners/<user_id>`): one learner's tasks, requirements and attempts. Each attempt links to its score page, which is the debrief: result, coaching and replay.
+
+The pages add no figures of their own. A requirement or task with no published source is listed without a met or passed line. The level is labeled simulated and appears only after three judged attempts.
+
+## Your OR: room scan upload
+
+The "Your OR" page (`#/site`) lists the rooms the simulator can load and takes a phone scan of an empty operating room (`.glb`, `.obj` or `.ply` mesh).
+
+- The upload goes to `POST /api/sites`. `edu/app/sites.py` removes free-text metadata in memory (glTF `extras`, copyright and generator; OBJ and PLY comments), then runs A's `pipeline/build_site.py`, which writes `sites/<site_id>/` in the format of `contracts/environment.md`.
+- `sites/` is git-ignored. The uploaded file's name is not stored and the temporary copy is deleted.
+- The uploader must tick that the scan shows an empty room with no people and no patient information. Nothing checks the picture itself.
+- Needs Node (`npx`) and `pip install -r pipeline/requirements.txt` on the computer running the app. Without them the page says what is missing.
+
+The score page shows "Not for clinical use" with the scan's source whenever the attempt used a scanned case, and a low-confidence line when the case comes from MRI (AGENTS.md 4.6).
+
+## Demo
+
+    pip install -r edu/requirements.txt
+    export ANTHROPIC_API_KEY=...      # optional
+    python -m edu.demo                # with the simulator running
+    python -m edu.demo --no-headset   # fallback: a recorded session stands in for the simulator
+
+Both open http://localhost:3000 with the live link on. `--no-headset` loops `unity/tools/samples/s_20261205_052700.jsonl` through B's replay server, so the attending still runs; recorded attempts can be scored and replayed either way. A mock cohort (learner IDs start with `mock_`, generated motion) fills the Program and Insurer report pages; `--no-mock` leaves it out.
+
+Fallback order if something fails on the day: no headset → `--no-headset`; no network or key → fixed coaching and answers, typed questions; no microphone → typed questions; nothing live at all → `python -m edu.app` and open a recorded attempt.

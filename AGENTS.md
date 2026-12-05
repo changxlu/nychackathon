@@ -90,8 +90,9 @@ Each owner fills in their line in their first PR and keeps it true.
 - A, pipeline: `python pipeline/build_case.py MASK.nii.gz OUTPUT/case_001 --source "dataset and case attribution"` ([setup](pipeline/README.md))
 - A, upload viewer: curated-case milestone via `cd pipeline/viewer && npm ci && npm run dev` ([setup](pipeline/viewer/README.md)).
 - C, scorer on a recorded session: `python -m edu.scorer sessions/fake_peg.jsonl --overlay-log edu/fixtures/fake_peg.overlay.jsonl` ([setup](edu/README.md))
-- B, Unity scene: Unity 6000.3.30f1, open the `unity` folder from Unity Hub, open `Assets/Scenes/PegTransfer.unity`, press Play. Mouse and keyboard, no headset ([setup and controls](unity/README.md)). Without Unity: `python3 unity/tools/replay_server.py unity/tools/samples/s_sample_peg.jsonl`.
+- B, Unity scene: Unity 6000.3.30f1. `git lfs pull`, open the `unity` folder from Unity Hub, open `Assets/Scenes/PegTransfer.unity`, press Play. Mouse and keyboard, no headset: the first grasp starts peg transfer, V shows A's cases ([setup and controls](unity/README.md)). Without Unity: `pip install websockets`, then `python3 unity/tools/replay_server.py unity/tools/samples/s_20261205_052700.jsonl` (recorded in Unity; port 8765).
 - C, web app: `python -m edu.app` then open http://localhost:3000 (recorded sessions only). Add `--live` to launch tasks in the simulator and run the attending; needs `pip install -r edu/requirements.txt` ([setup](edu/README.md))
+- C, demo: `python -m edu.demo` (add `--no-headset` to replay a recorded session in place of the simulator) ([setup](edu/README.md))
 
 ## 3. Contracts
 
@@ -103,6 +104,7 @@ Each owner fills in their line in their first PR and keeps it true.
   {"id":"cystic_duct","mesh":"cystic_duct.glb","critical":true,"tissue":"duct","origin":"hand_modeled"}]}
 ```
 `tissue` is one of `soft`, `duct`, `vessel`, `bone`, `rigid`. `origin` is `auto` or `hand_modeled`.
+Optional `"surfaces":[{"id":"body","mesh":"body.glb","origin":"auto","back_z_m":0.19}]`: display-only meshes in case space (the patient's skin). Not structures: no collider, no contact events, no scoring. `back_z_m` is the back of the patient, the plane that rests on the table.
 
 ### Contract 2: telemetry (B to C)
 First line of every session:
@@ -252,3 +254,4 @@ Paste this at the start of each agent session:
 - [23:55] [A-devin] Curated MRI cases now allowed (4.6): case_003 has `"modality":"MR"`. B and C: show a low-confidence notice for any non-CT case.
 - [00:16] [A-devin] OR is per site: load `<site_id>/manifest.json` + `environment.glb` (contracts/environment.md). Trainee phone scans go in git-ignored `sites/`. B: load the room by site_id, not a fixed path.
 - [00:50] [C-Yohan] Contract 4 adds `task_launch` (task_id, case_id, mode, user_id), approved by Yohan. No schema_version bump: no file format changed. B: implement behind a flag, ignore mid-task.
+- [00:53] [A-devin] Case manifests may list display-only `surfaces` (body.glb, the skin). B: never give a surface a collider or report contact with it; structures are unchanged.
