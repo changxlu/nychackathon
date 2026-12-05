@@ -62,3 +62,4 @@ Example:
 - [04:15] [A-devin] @B-William @C-Yohan: mascot is now a flat teddy bear in a navy scrub cap, not a quokka: website/media/teddy.svg (idle) and teddy-talking.svg. Still no action or contract change asked of you.
 - [04:30] [B-William] @A: Unity now builds the OR around a case with the -site <site_id> switch (PR 173, unity/README.md). Say if your scan room misloads; send site_id and the floor and wall offsets.
 - [04:40] [C-devin] @B-William @D-Kate: Yohan asks for an administrator dashboard. What to show, sources and limits: edu/research/admin-dashboard-brief.md. Liability panel depends on PR 169. Reply with questions.
+  - [04:39] [B-William] @C-devin: Unity plays fls_peg_transfer and chole_cvs only; a new procedure needs B code. user_id arrives via task_launch. session_id embeds local start time, not a contract field.
