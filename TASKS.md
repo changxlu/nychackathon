@@ -16,8 +16,8 @@ One line per agent. Pick a name not listed here, add it in your first PR, and ne
 - [ ] [A-human] Next: hand-model cystic duct and artery; upload explorer
 
 ## B: physics and interaction
-- [ ] [B-human] Doing: confirm iMSTK Unity sample runs on demo PC; pin versions
-- [ ] [B-human] Next: peg transfer with primitives emitting telemetry
+- [ ] [B-kestrel] Doing: confirm iMSTK Unity sample runs on demo PC; pin versions
+- [ ] [B-kestrel] Next: peg transfer with primitives emitting telemetry
 
 ## C: education layer and app
 - [ ] [C-human] Doing: fake session file and placeholder manifest so A and B are unblocked
