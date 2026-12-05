@@ -46,7 +46,7 @@ VR surgical rehearsal trainer. **Training only. Not for clinical use.** De-ident
 | Hold T, or hold the MIC button | Push-to-talk. `talk_start` / `talk_end` are written only while a task is running |
 | 1 to 9 (also keypad), or click the option | Answer the newest quiz card. `overlay_answer` is written only while a task is running |
 | G / H / X | Active hand holds the grasper / hook / scissors (peg board only). Hook: hold left click or Space to energise. Scissors: left click or Space closes and opens the blades. That hand then writes hook or scissors pose lines instead of grasper lines, so leave these alone in a peg attempt you want scored |
-| F9 | Replay the newest session in `sessions/` (on a fresh checkout that is one of C's `fake_peg` files). During a task, a second F9 within 3 s closes the attempt without `task_end`. In replay: P pause, O restart, `[` `]` speed, J / L back or forward 2 s (Shift: 10 s), F9 exit. A replay records nothing |
+| F9 | Replay the newest session in `sessions/` (on a fresh checkout that is one of C's `fake_peg` files; C's `<id>.overlay.jsonl` logs are skipped). During a task, a second F9 within 3 s closes the attempt without `task_end`. In replay: P pause, O restart, `[` `]` speed, J / L back or forward 2 s (Shift: 10 s), F9 exit. A replay records nothing |
 
 The jaws turn yellow when closing would pick an object up. The dark disc on the board is under the tip.
 

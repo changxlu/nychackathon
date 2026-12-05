@@ -632,7 +632,11 @@ namespace SurgSim
             return null;
         }
 
-        /// <summary>Newest non-empty .jsonl in the sessions folders; if there is none, the newest sample.</summary>
+        /// <summary>Suffix of C's overlay command logs, which share the sessions folder but are not session files.</summary>
+        public const string OverlayLogSuffix = ".overlay.jsonl";
+
+        /// <summary>Newest non-empty session .jsonl in the sessions folders (C's .overlay.jsonl logs skipped); if there is
+        /// none, the newest sample.</summary>
         static string FindLatest()
         {
             var sessionDirs = new List<string>();
@@ -653,6 +657,9 @@ namespace SurgSim
                     if (string.IsNullOrEmpty(dirs[d]) || !Directory.Exists(dirs[d])) continue;
                     foreach (string file in Directory.GetFiles(dirs[d], "*.jsonl"))
                     {
+                        // C's attending writes <session_id>.overlay.jsonl beside each session (edu/attending/runner.py),
+                        // last at task_end, so it is often the newest file. It is not telemetry: never pick it.
+                        if (file.EndsWith(OverlayLogSuffix, StringComparison.OrdinalIgnoreCase)) continue;
                         var info = new FileInfo(file);
                         if (info.Length == 0) continue;
                         DateTime time = info.LastWriteTimeUtc;
