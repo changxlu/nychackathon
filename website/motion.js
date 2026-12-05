@@ -23,7 +23,7 @@
   }
 
   // Blocks ease in as they scroll into view (styles under ".js .reveal").
-  var blocks = document.querySelectorAll('.film .clip, .film .context, .facts li, .how > h2, .how li, .trust > h2, .trust li, .faq details, .stitch, .note, .steps li, .need');
+  var blocks = document.querySelectorAll('.film .clip, .film .context, .guide > *, .facts li, .how > h2, .how li, .trust > h2, .trust li, .faq details, .stitch, .note, .steps li, .need');
   blocks.forEach(function (el) { el.classList.add('reveal'); });
   if ('IntersectionObserver' in window) {
     var seen = new IntersectionObserver(function (entries) {
@@ -36,6 +36,18 @@
     blocks.forEach(function (el) { seen.observe(el); });
   } else {
     blocks.forEach(function (el) { el.classList.add('in'); });
+  }
+
+  // The mascot's speech bubble moves on to its next line every few seconds.
+  var lines = document.querySelectorAll('.bubble span');
+  if (lines.length > 1) {
+    var current = 0;
+    setInterval(function () {
+      if (reduce && reduce.matches) return;
+      lines[current].hidden = true;
+      current = (current + 1) % lines.length;
+      lines[current].hidden = false;
+    }, 4500);
   }
 
   // The top bar gets a backdrop once the page has moved.
