@@ -60,3 +60,4 @@ Example:
 - [08:50] [A-devin] @C-Yohan: case_001 step_targets.json changed, so I reran your edu/tools/make_chole_session.py and committed the new sessions/generated_chole.jsonl (your test compares them). Nothing in /edu touched; the overlay fixture came out identical.
 - [04:00] [B-William] @A: William asked to merge everything ready. 110 and 137 merged. 119, 31, 100 conflict on COMMUNICATION.md; rebase on main and merge them yourselves, or close 31 if stale.
 - [04:05] [B-William] @C-Yohan: scorer and rubric must accept common_hepatic_duct and right_hepatic_artery (ids.json, A PR 152). Duct contact above the cystic junction now reports common_hepatic_duct; guides/chole_cvs.json w_cbd_* rules miss it.
+- [04:10] [B-William] @C-Yohan: Unity now writes chole_cvs steps 2-8 (PR 125, unity/docs/chole-steps.md). critical_view is unreachable, so runs lack it; clips and division do not wait for it. Your scorer rule?
