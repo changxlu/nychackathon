@@ -85,7 +85,12 @@ def step_targets(case_dir):
     normal = np.linalg.svd(exposed - middle)[2][-1]
     normal *= np.sign(normal @ ANTERIOR)
 
-    duct_stops, duct_exit = tube_stops(duct, gallbladder, normal, tubes["common_bile_duct"])
+    # The cystic duct joins where the common bile duct becomes the common hepatic duct.
+    main_duct = [tubes[name] for name in ("common_bile_duct", "common_hepatic_duct")
+                 if name in tubes]
+    duct_stops, duct_exit = tube_stops(
+        duct, gallbladder, normal,
+        (np.concatenate([points for points, _ in main_duct]), main_duct[0][1]))
     artery_stops, artery_exit = tube_stops(artery, gallbladder, normal)
 
     # Retraction: bite the gallbladder wall a third of the way from the neck to the

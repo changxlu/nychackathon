@@ -6,6 +6,8 @@
     "cystic_duct",
     "cystic_artery",
     "common_bile_duct",
+    "common_hepatic_duct",
+    "right_hepatic_artery",
     "stomach",
     "colon",
     "duodenum",
