@@ -62,6 +62,50 @@ class Series(unittest.TestCase):
         self.assertTrue(all(a["relates_to"] for a in found["areas"]))
         self.assertNotIn("level", json.dumps([a["relates_to"] for a in found["areas"]]).lower())
 
+    def test_each_cut_is_recorded_with_where_what_tool_and_why_and_is_not_scored(self):
+        found = self.found["generated_chole"]["clips_and_cuts"]
+        self.assertIn("not scored", found["notice"])
+        cuts = [a for a in found["actions"] if a["kind"] == "cut"]
+        self.assertEqual([c["structure"] for c in cuts], ["cystic_duct", "cystic_artery"])
+        for cut in cuts:
+            self.assertEqual((cut["tool"], cut["tool_as_named"]), ("scissors", True))
+            self.assertTrue(0 < cut["where"]["along"] < 1)
+            self.assertIs(cut["where"]["between_clips"], True)
+            self.assertIs(cut["why"]["critical_view_complete"], True)
+            self.assertIs(cut["why"]["pause_card"]["accepted"], True)
+            self.assertEqual(len(cut["why"]["said_before"]), 1)  # only the words since the action before
+            self.assertIn(cut["structure"].replace("_", " "), cut["why"]["said_before"][0]["text"])
+        self.assertNotIn("points", json.dumps(found))
+
+    def test_a_cut_with_the_wrong_tool_beside_the_clips_is_reported_as_such(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            lines = [json.loads(line) for line in (REPO / "sessions" / "generated_chole.jsonl").read_text().splitlines()]
+            cut = next(l for l in lines if l.get("event") == "cut:cystic_duct")
+            far = json.loads((REPO / "assets/case_001/centerlines.json").read_text())["tubes"][0]["points"][-2]
+            cut["tool"] = "hook"
+            lines.insert(lines.index(cut), {"t": cut["t"], "tool": "hook", "pos": far, "rot": [0, 0, 0, 1], "jaw": 0,
+                                            "contact": None, "force": None})
+            path = Path(tmp) / "s.jsonl"
+            path.write_text("".join(json.dumps(l) + "\n" for l in lines))
+            first = next(a for a in assess(path)["clips_and_cuts"]["actions"] if a["kind"] == "cut")
+        self.assertEqual((first["tool"], first["tool_as_named"]), ("hook", False))
+        self.assertIs(first["where"]["between_clips"], False)
+        self.assertEqual(first["where"]["clips_far_side"], 0)
+        self.assertIsNone(first["why"]["said_before"])  # no overlay log: no words, and it says so
+        self.assertIsNone(first["why"]["pause_card"])
+
+    def test_a_cut_far_from_the_structure_gets_no_position(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            lines = [json.loads(line) for line in (REPO / "sessions" / "generated_chole.jsonl").read_text().splitlines()]
+            cut = next(l for l in lines if l.get("event") == "cut:cystic_duct")
+            lines = [l for l in lines if not (l.get("tool") == "scissors" and "pos" in l and abs(l["t"] - cut["t"]) < 1)]
+            path = Path(tmp) / "s.jsonl"
+            path.write_text("".join(json.dumps(l) + "\n" for l in lines))
+            first = next(a for a in assess(path)["clips_and_cuts"]["actions"] if a["kind"] == "cut")
+        self.assertIsNone(first["where"]["along"])
+        self.assertIsNone(first["where"]["between_clips"])
+        self.assertIn("No position", first["where"]["why"])
+
     def test_same_files_give_the_same_assessment(self):  # also: the kept-between-calls path changes nothing
         again = assess_with_history("generated_chole_1", self.files, self.overlay)
         self.assertEqual(json.dumps(again, sort_keys=True), json.dumps(self.found["generated_chole_1"], sort_keys=True))
