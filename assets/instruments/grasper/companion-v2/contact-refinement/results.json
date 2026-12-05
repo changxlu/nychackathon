@@ -1,0 +1,1345 @@
+{
+  "schema": "grasper_companion_v2/contact_refinement/1",
+  "owner": "B-William",
+  "model": "Offline distance candidates for frozen individual proxy hulls and native shaft. Opposite-jaw same-tool solver contacts disabled; tissue pairs remain enabled. No runtime events or forces measured.",
+  "recommended_each_offset_mm": 0.3,
+  "coordinate_system": "millimetres, degrees per jaw; hinge-relative RH glTF, +Z distal, +X hinge; world jaw rotations left +theta/right -theta. Gold positions are jaw-local. Slab fixed for closure.",
+  "pair_model": "sum of equal per-collider offsets, with no physical dilation; signed margin = physical Euclidean distance minus sum",
+  "rank_tie_reporting_tolerance_deg_or_insertion_mm": 2e-05,
+  "opposing_roots": [
+    {
+      "each_offset_mm": 0.3,
+      "pair_threshold_mm": 0.6,
+      "per_jaw_root_deg": 6.1506400485523045,
+      "initial_bracket_deg": [
+        6.0,
+        6.25
+      ],
+      "final_bracket_deg_and_signed_mm": [
+        6.150640048086643,
+        6.150640049017966,
+        -9.809930645587883e-13,
+        8.952094621150763e-11
+      ],
+      "evaluations": [
+        {
+          "label": "coarse_lower",
+          "angle_deg": 6.0,
+          "distal_gap_mm": 4.682875154390875,
+          "min_gap_mm": 0.5853593734270799,
+          "signed_margin_mm": -0.01464062657292009,
+          "nearest": [
+            "px_left_heel",
+            "px_right_heel"
+          ],
+          "next_gap_mm": 0.6240366155908647,
+          "nearest_witness_xyz_mm": [
+            [
+              0.0,
+              -0.29267968671354,
+              2.784661207740307
+            ],
+            [
+              0.0,
+              0.29267968671354,
+              2.784661207740307
+            ]
+          ]
+        },
+        {
+          "label": "coarse_upper",
+          "angle_deg": 6.25,
+          "distal_gap_mm": 4.8772359933680125,
+          "min_gap_mm": 0.6096544774329473,
+          "signed_margin_mm": 0.00965447743294734,
+          "nearest": [
+            "px_left_heel",
+            "px_right_heel"
+          ],
+          "next_gap_mm": 0.6315194779596649,
+          "nearest_witness_xyz_mm": [
+            [
+              0.0,
+              -0.3048272387164737,
+              2.783357647778117
+            ],
+            [
+              0.0,
+              0.3048272387164737,
+              2.783357647778117
+            ]
+          ]
+        },
+        {
+          "label": "below_by_0.01_deg",
+          "angle_deg": 6.140640048552305,
+          "distal_gap_mm": 4.792226032830629,
+          "min_gap_mm": 0.5990282327446675,
+          "signed_margin_mm": -0.0009717672553324341,
+          "nearest": [
+            "px_left_heel",
+            "px_right_heel"
+          ],
+          "next_gap_mm": 0.6282440657807312,
+          "nearest_witness_xyz_mm": [
+            [
+              0.0,
+              -0.29951411637233377,
+              2.7839343984731646
+            ],
+            [
+              0.0,
+              0.29951411637233377,
+              2.7839343984731646
+            ]
+          ]
+        },
+        {
+          "label": "lower_hundredth",
+          "angle_deg": 6.15,
+          "distal_gap_mm": 4.79950259326154,
+          "min_gap_mm": 0.5999378027660995,
+          "signed_margin_mm": -6.219723390044063e-05,
+          "nearest": [
+            "px_left_heel",
+            "px_right_heel"
+          ],
+          "next_gap_mm": 0.6285242766574607,
+          "nearest_witness_xyz_mm": [
+            [
+              0.0,
+              -0.29996890138304977,
+              2.783885432109498
+            ],
+            [
+              0.0,
+              0.29996890138304977,
+              2.783885432109498
+            ]
+          ]
+        },
+        {
+          "label": "bisection_lower",
+          "angle_deg": 6.150640048086643,
+          "distal_gap_mm": 4.800000171142638,
+          "min_gap_mm": 0.599999999999019,
+          "signed_margin_mm": -9.809930645587883e-13,
+          "nearest": [
+            "px_left_heel",
+            "px_right_heel"
+          ],
+          "next_gap_mm": 0.6285434387885583,
+          "nearest_witness_xyz_mm": [
+            [
+              0.0,
+              -0.2999999999995095,
+              2.783882080999254
+            ],
+            [
+              0.0,
+              0.2999999999995095,
+              2.783882080999254
+            ]
+          ]
+        },
+        {
+          "label": "root_midpoint",
+          "angle_deg": 6.1506400485523045,
+          "distal_gap_mm": 4.800000171504646,
+          "min_gap_mm": 0.60000000004427,
+          "signed_margin_mm": 4.4270032084625655e-11,
+          "nearest": [
+            "px_left_heel",
+            "px_right_heel"
+          ],
+          "next_gap_mm": 0.6285434388024996,
+          "nearest_witness_xyz_mm": [
+            [
+              0.0,
+              -0.300000000022135,
+              2.7838820809968157
+            ],
+            [
+              0.0,
+              0.300000000022135,
+              2.7838820809968157
+            ]
+          ]
+        },
+        {
+          "label": "bisection_upper",
+          "angle_deg": 6.150640049017966,
+          "distal_gap_mm": 4.800000171866653,
+          "min_gap_mm": 0.6000000000895209,
+          "signed_margin_mm": 8.952094621150763e-11,
+          "nearest": [
+            "px_left_heel",
+            "px_right_heel"
+          ],
+          "next_gap_mm": 0.6285434388164408,
+          "nearest_witness_xyz_mm": [
+            [
+              0.0,
+              -0.30000000004476046,
+              2.7838820809943776
+            ],
+            [
+              0.0,
+              0.30000000004476046,
+              2.7838820809943776
+            ]
+          ]
+        },
+        {
+          "label": "upper_hundredth",
+          "angle_deg": 6.16,
+          "distal_gap_mm": 4.80727659508484,
+          "min_gap_mm": 0.6009095529593629,
+          "signed_margin_mm": 0.0009095529593629026,
+          "nearest": [
+            "px_left_heel",
+            "px_right_heel"
+          ],
+          "next_gap_mm": 0.6288236752207687,
+          "nearest_witness_xyz_mm": [
+            [
+              0.0,
+              -0.3004547764796815,
+              2.783833035258937
+            ],
+            [
+              0.0,
+              0.3004547764796815,
+              2.783833035258937
+            ]
+          ]
+        },
+        {
+          "label": "above_by_0.01_deg",
+          "angle_deg": 6.160640048552304,
+          "distal_gap_mm": 4.807774163962295,
+          "min_gap_mm": 0.600971749066827,
+          "signed_margin_mm": 0.0009717490668270656,
+          "nearest": [
+            "px_left_heel",
+            "px_right_heel"
+          ],
+          "next_gap_mm": 0.6288428391099645,
+          "nearest_witness_xyz_mm": [
+            [
+              0.0,
+              -0.3004858745334135,
+              2.7838296787185692
+            ],
+            [
+              0.0,
+              0.3004858745334135,
+              2.7838296787185692
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "each_offset_mm": 0.5,
+      "pair_threshold_mm": 1.0,
+      "per_jaw_root_deg": 18.400744039099663,
+      "initial_bracket_deg": [
+        18.0,
+        19.0
+      ],
+      "final_bracket_deg_and_signed_mm": [
+        18.400744038634002,
+        18.400744039565325,
+        -1.6558199256166972e-11,
+        1.120392667530723e-11
+      ],
+      "evaluations": [
+        {
+          "label": "coarse_lower",
+          "angle_deg": 18.0,
+          "distal_gap_mm": 13.843961347997643,
+          "min_gap_mm": 0.9880390814898312,
+          "signed_margin_mm": -0.011960918510168783,
+          "nearest": [
+            "px_left_neck",
+            "px_right_neck"
+          ],
+          "next_gap_mm": 1.730495106796564,
+          "nearest_witness_xyz_mm": [
+            [
+              -0.1500000071246177,
+              -0.47069661619819614,
+              0.8985236726270681
+            ],
+            [
+              0.1500000071246177,
+              0.47069661619819614,
+              0.8985236726270681
+            ]
+          ]
+        },
+        {
+          "label": "coarse_upper",
+          "angle_deg": 19.0,
+          "distal_gap_mm": 14.585453319680619,
+          "min_gap_mm": 1.0178287595963158,
+          "signed_margin_mm": 0.017828759596315802,
+          "nearest": [
+            "px_left_neck",
+            "px_right_neck"
+          ],
+          "next_gap_mm": 1.8231815999520737,
+          "nearest_witness_xyz_mm": [
+            [
+              -0.1500000071246177,
+              -0.48630632715188726,
+              0.8901720344650851
+            ],
+            [
+              0.1500000071246177,
+              0.48630632715188726,
+              0.8901720344650851
+            ]
+          ]
+        },
+        {
+          "label": "below_by_0.01_deg",
+          "angle_deg": 18.390744039099662,
+          "distal_gap_mm": 14.134209365355721,
+          "min_gap_mm": 0.9997018968654773,
+          "signed_margin_mm": -0.0002981031345227203,
+          "nearest": [
+            "px_left_neck",
+            "px_right_neck"
+          ],
+          "next_gap_mm": 1.7667761076726753,
+          "nearest_witness_xyz_mm": [
+            [
+              -0.1500000071246177,
+              -0.4768133476652294,
+              0.8952927600846239
+            ],
+            [
+              0.1500000071246177,
+              0.4768133476652294,
+              0.8952927600846239
+            ]
+          ]
+        },
+        {
+          "label": "lower_hundredth",
+          "angle_deg": 18.4,
+          "distal_gap_mm": 14.141076855230189,
+          "min_gap_mm": 0.9999778206104001,
+          "signed_margin_mm": -2.217938959991894e-05,
+          "nearest": [
+            "px_left_neck",
+            "px_right_neck"
+          ],
+          "next_gap_mm": 1.7676345438763752,
+          "nearest_witness_xyz_mm": [
+            [
+              -0.1500000071246177,
+              -0.47695797329617634,
+              0.8952157206399309
+            ],
+            [
+              0.1500000071246177,
+              0.47695797329617634,
+              0.8952157206399309
+            ]
+          ]
+        },
+        {
+          "label": "bisection_lower",
+          "angle_deg": 18.400744038634002,
+          "distal_gap_mm": 14.14162888105808,
+          "min_gap_mm": 0.9999999999834418,
+          "signed_margin_mm": -1.6558199256166972e-11,
+          "nearest": [
+            "px_left_neck",
+            "px_right_neck"
+          ],
+          "next_gap_mm": 1.7677035471024016,
+          "nearest_witness_xyz_mm": [
+            [
+              -0.1500000071246177,
+              -0.47696959845920534,
+              0.8952095268244923
+            ],
+            [
+              0.1500000071246177,
+              0.47696959845920534,
+              0.8952095268244923
+            ]
+          ]
+        },
+        {
+          "label": "root_midpoint",
+          "angle_deg": 18.400744039099663,
+          "distal_gap_mm": 14.141628881403568,
+          "min_gap_mm": 0.9999999999973229,
+          "signed_margin_mm": -2.67708077927864e-12,
+          "nearest": [
+            "px_left_neck",
+            "px_right_neck"
+          ],
+          "next_gap_mm": 1.7677035471455875,
+          "nearest_witness_xyz_mm": [
+            [
+              -0.1500000071246177,
+              -0.47696959846648096,
+              0.8952095268206157
+            ],
+            [
+              0.1500000071246177,
+              0.47696959846648096,
+              0.8952095268206157
+            ]
+          ]
+        },
+        {
+          "label": "bisection_upper",
+          "angle_deg": 18.400744039565325,
+          "distal_gap_mm": 14.141628881749057,
+          "min_gap_mm": 1.000000000011204,
+          "signed_margin_mm": 1.120392667530723e-11,
+          "nearest": [
+            "px_left_neck",
+            "px_right_neck"
+          ],
+          "next_gap_mm": 1.7677035471887734,
+          "nearest_witness_xyz_mm": [
+            [
+              -0.1500000071246177,
+              -0.4769695984737566,
+              0.8952095268167393
+            ],
+            [
+              0.1500000071246177,
+              0.4769695984737566,
+              0.8952095268167393
+            ]
+          ]
+        },
+        {
+          "label": "upper_hundredth",
+          "angle_deg": 18.41,
+          "distal_gap_mm": 14.148495972558788,
+          "min_gap_mm": 1.0002759062196696,
+          "signed_margin_mm": 0.00027590621966955275,
+          "nearest": [
+            "px_left_neck",
+            "px_right_neck"
+          ],
+          "next_gap_mm": 1.7685619335093827,
+          "nearest_witness_xyz_mm": [
+            [
+              -0.1500000071246177,
+              -0.47711421064930554,
+              0.8951324621351618
+            ],
+            [
+              0.1500000071246177,
+              0.47711421064930554,
+              0.8951324621351618
+            ]
+          ]
+        },
+        {
+          "label": "above_by_0.01_deg",
+          "angle_deg": 18.410744039099665,
+          "distal_gap_mm": 14.149047966672768,
+          "min_gap_mm": 1.000298084197321,
+          "signed_margin_mm": 0.00029808419732102465,
+          "nearest": [
+            "px_left_neck",
+            "px_right_neck"
+          ],
+          "next_gap_mm": 1.7686309327711704,
+          "nearest_witness_xyz_mm": [
+            [
+              -0.1500000071246177,
+              -0.4771258347384077,
+              0.8951262662869661
+            ],
+            [
+              0.1500000071246177,
+              0.4771258347384077,
+              0.8951262662869661
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "seating": [
+    {
+      "positive_volume_intersection_mm3_by_body": {
+        "px_left_rail_xpos": 0.0,
+        "px_left_rail_xneg": 0.0,
+        "px_left_heel": 0.0,
+        "px_left_nose": 0.0,
+        "px_left_neck": 0.0,
+        "px_right_rail_xneg": 0.0,
+        "px_right_rail_xpos": 0.0,
+        "px_right_heel": 0.0,
+        "px_right_nose": 0.0,
+        "px_right_neck": 0.0
+      },
+      "thickness_mm": 1,
+      "per_jaw_stop_deg": 1.279029876800322,
+      "distal_marker_gap_mm": 1.0,
+      "slab_world_bounds_hinge_mm": [
+        [
+          -3.0,
+          3.0
+        ],
+        [
+          -0.5,
+          0.5
+        ],
+        [
+          22.394418947586026,
+          25.394418947586026
+        ]
+      ],
+      "min_jaw_material_side_local_u_mm": -0.0,
+      "box_max_rotated_u_at_stop_mm": 0.0,
+      "physical_contact_by_patch": {
+        "inner_left_heel": {
+          "line_x_mm": null,
+          "length_mm": 0.0,
+          "glb_length_mm": 0.0,
+          "rigid_area_mm2": 0.0
+        },
+        "inner_left_nose": {
+          "line_x_mm": [
+            -1.0475004746222971,
+            1.0475004746222971
+          ],
+          "length_mm": 2.0950009492445942,
+          "glb_length_mm": 2.095002736766528,
+          "rigid_area_mm2": 0.0
+        },
+        "inner_left_rail_xneg": {
+          "line_x_mm": null,
+          "length_mm": 0.0,
+          "glb_length_mm": 0.0,
+          "rigid_area_mm2": 0.0
+        },
+        "inner_left_rail_xpos": {
+          "line_x_mm": null,
+          "length_mm": 0.0,
+          "glb_length_mm": 0.0,
+          "rigid_area_mm2": 0.0
+        },
+        "inner_right_heel": {
+          "line_x_mm": null,
+          "length_mm": 0.0,
+          "glb_length_mm": 0.0,
+          "rigid_area_mm2": 0.0
+        },
+        "inner_right_nose": {
+          "line_x_mm": [
+            -1.0475004746222971,
+            1.0475004746222971
+          ],
+          "length_mm": 2.0950009492445942,
+          "glb_length_mm": 2.095002736766528,
+          "rigid_area_mm2": 0.0
+        },
+        "inner_right_rail_xneg": {
+          "line_x_mm": null,
+          "length_mm": 0.0,
+          "glb_length_mm": 0.0,
+          "rigid_area_mm2": 0.0
+        },
+        "inner_right_rail_xpos": {
+          "line_x_mm": null,
+          "length_mm": 0.0,
+          "glb_length_mm": 0.0,
+          "rigid_area_mm2": 0.0
+        }
+      },
+      "metadata_vs_glb_max_line_error_mm": 1.7875219335827808e-06
+    },
+    {
+      "positive_volume_intersection_mm3_by_body": {
+        "px_left_rail_xpos": 0.0,
+        "px_left_rail_xneg": 0.0,
+        "px_left_heel": 0.0,
+        "px_left_nose": 0.0,
+        "px_left_neck": 0.0,
+        "px_right_rail_xneg": 0.0,
+        "px_right_rail_xpos": 0.0,
+        "px_right_heel": 0.0,
+        "px_right_nose": 0.0,
+        "px_right_neck": 0.0
+      },
+      "thickness_mm": 2,
+      "per_jaw_stop_deg": 2.5586976876630074,
+      "distal_marker_gap_mm": 2.0,
+      "slab_world_bounds_hinge_mm": [
+        [
+          -3.0,
+          3.0
+        ],
+        [
+          -1.0,
+          1.0
+        ],
+        [
+          22.37766743876582,
+          25.37766743876582
+        ]
+      ],
+      "min_jaw_material_side_local_u_mm": -0.0,
+      "box_max_rotated_u_at_stop_mm": 0.0,
+      "physical_contact_by_patch": {
+        "inner_left_heel": {
+          "line_x_mm": null,
+          "length_mm": 0.0,
+          "glb_length_mm": 0.0,
+          "rigid_area_mm2": 0.0
+        },
+        "inner_left_nose": {
+          "line_x_mm": [
+            -1.0475004746222971,
+            1.0475004746222971
+          ],
+          "length_mm": 2.0950009492445942,
+          "glb_length_mm": 2.095002736766528,
+          "rigid_area_mm2": 0.0
+        },
+        "inner_left_rail_xneg": {
+          "line_x_mm": null,
+          "length_mm": 0.0,
+          "glb_length_mm": 0.0,
+          "rigid_area_mm2": 0.0
+        },
+        "inner_left_rail_xpos": {
+          "line_x_mm": null,
+          "length_mm": 0.0,
+          "glb_length_mm": 0.0,
+          "rigid_area_mm2": 0.0
+        },
+        "inner_right_heel": {
+          "line_x_mm": null,
+          "length_mm": 0.0,
+          "glb_length_mm": 0.0,
+          "rigid_area_mm2": 0.0
+        },
+        "inner_right_nose": {
+          "line_x_mm": [
+            -1.0475004746222971,
+            1.0475004746222971
+          ],
+          "length_mm": 2.0950009492445942,
+          "glb_length_mm": 2.095002736766528,
+          "rigid_area_mm2": 0.0
+        },
+        "inner_right_rail_xneg": {
+          "line_x_mm": null,
+          "length_mm": 0.0,
+          "glb_length_mm": 0.0,
+          "rigid_area_mm2": 0.0
+        },
+        "inner_right_rail_xpos": {
+          "line_x_mm": null,
+          "length_mm": 0.0,
+          "glb_length_mm": 0.0,
+          "rigid_area_mm2": 0.0
+        }
+      },
+      "metadata_vs_glb_max_line_error_mm": 1.7875219335827808e-06
+    },
+    {
+      "positive_volume_intersection_mm3_by_body": {
+        "px_left_rail_xpos": 0.0,
+        "px_left_rail_xneg": 0.0,
+        "px_left_heel": 0.0,
+        "px_left_nose": 0.0,
+        "px_left_neck": 0.0,
+        "px_right_rail_xneg": 0.0,
+        "px_right_rail_xpos": 0.0,
+        "px_right_heel": 0.0,
+        "px_right_nose": 0.0,
+        "px_right_neck": 0.0
+      },
+      "thickness_mm": 3,
+      "per_jaw_stop_deg": 3.839644235983515,
+      "distal_marker_gap_mm": 2.9999999999999996,
+      "slab_world_bounds_hinge_mm": [
+        [
+          -3.0,
+          3.0
+        ],
+        [
+          -1.5,
+          1.5
+        ],
+        [
+          22.34972035619238,
+          25.34972035619238
+        ]
+      ],
+      "min_jaw_material_side_local_u_mm": -0.0,
+      "box_max_rotated_u_at_stop_mm": 0.0,
+      "physical_contact_by_patch": {
+        "inner_left_heel": {
+          "line_x_mm": null,
+          "length_mm": 0.0,
+          "glb_length_mm": 0.0,
+          "rigid_area_mm2": 0.0
+        },
+        "inner_left_nose": {
+          "line_x_mm": [
+            -1.0475004746222971,
+            1.0475004746222971
+          ],
+          "length_mm": 2.0950009492445942,
+          "glb_length_mm": 2.095002736766528,
+          "rigid_area_mm2": 0.0
+        },
+        "inner_left_rail_xneg": {
+          "line_x_mm": null,
+          "length_mm": 0.0,
+          "glb_length_mm": 0.0,
+          "rigid_area_mm2": 0.0
+        },
+        "inner_left_rail_xpos": {
+          "line_x_mm": null,
+          "length_mm": 0.0,
+          "glb_length_mm": 0.0,
+          "rigid_area_mm2": 0.0
+        },
+        "inner_right_heel": {
+          "line_x_mm": null,
+          "length_mm": 0.0,
+          "glb_length_mm": 0.0,
+          "rigid_area_mm2": 0.0
+        },
+        "inner_right_nose": {
+          "line_x_mm": [
+            -1.0475004746222971,
+            1.0475004746222971
+          ],
+          "length_mm": 2.0950009492445942,
+          "glb_length_mm": 2.095002736766528,
+          "rigid_area_mm2": 0.0
+        },
+        "inner_right_rail_xneg": {
+          "line_x_mm": null,
+          "length_mm": 0.0,
+          "glb_length_mm": 0.0,
+          "rigid_area_mm2": 0.0
+        },
+        "inner_right_rail_xpos": {
+          "line_x_mm": null,
+          "length_mm": 0.0,
+          "glb_length_mm": 0.0,
+          "rigid_area_mm2": 0.0
+        }
+      },
+      "metadata_vs_glb_max_line_error_mm": 1.7875219335827808e-06
+    },
+    {
+      "positive_volume_intersection_mm3_by_body": {
+        "px_left_rail_xpos": 0.0,
+        "px_left_rail_xneg": 0.0,
+        "px_left_heel": 0.0,
+        "px_left_nose": 0.0,
+        "px_left_neck": 0.0,
+        "px_right_rail_xneg": 0.0,
+        "px_right_rail_xpos": 0.0,
+        "px_right_heel": 0.0,
+        "px_right_nose": 0.0,
+        "px_right_neck": 0.0
+      },
+      "thickness_mm": 4,
+      "per_jaw_stop_deg": 5.122516099780907,
+      "distal_marker_gap_mm": 4.000000000000001,
+      "slab_world_bounds_hinge_mm": [
+        [
+          -3.0,
+          3.0
+        ],
+        [
+          -2.0,
+          2.0
+        ],
+        [
+          22.310535627814943,
+          25.310535627814943
+        ]
+      ],
+      "min_jaw_material_side_local_u_mm": -0.0,
+      "box_max_rotated_u_at_stop_mm": -2.220446049250313e-16,
+      "physical_contact_by_patch": {
+        "inner_left_heel": {
+          "line_x_mm": null,
+          "length_mm": 0.0,
+          "glb_length_mm": 0.0,
+          "rigid_area_mm2": 0.0
+        },
+        "inner_left_nose": {
+          "line_x_mm": [
+            -1.0475004746222971,
+            1.0475004746222971
+          ],
+          "length_mm": 2.0950009492445942,
+          "glb_length_mm": 2.095002736766528,
+          "rigid_area_mm2": 0.0
+        },
+        "inner_left_rail_xneg": {
+          "line_x_mm": null,
+          "length_mm": 0.0,
+          "glb_length_mm": 0.0,
+          "rigid_area_mm2": 0.0
+        },
+        "inner_left_rail_xpos": {
+          "line_x_mm": null,
+          "length_mm": 0.0,
+          "glb_length_mm": 0.0,
+          "rigid_area_mm2": 0.0
+        },
+        "inner_right_heel": {
+          "line_x_mm": null,
+          "length_mm": 0.0,
+          "glb_length_mm": 0.0,
+          "rigid_area_mm2": 0.0
+        },
+        "inner_right_nose": {
+          "line_x_mm": [
+            -1.0475004746222971,
+            1.0475004746222971
+          ],
+          "length_mm": 2.0950009492445942,
+          "glb_length_mm": 2.095002736766528,
+          "rigid_area_mm2": 0.0
+        },
+        "inner_right_rail_xneg": {
+          "line_x_mm": null,
+          "length_mm": 0.0,
+          "glb_length_mm": 0.0,
+          "rigid_area_mm2": 0.0
+        },
+        "inner_right_rail_xpos": {
+          "line_x_mm": null,
+          "length_mm": 0.0,
+          "glb_length_mm": 0.0,
+          "rigid_area_mm2": 0.0
+        }
+      },
+      "metadata_vs_glb_max_line_error_mm": 1.7875219335827808e-06
+    }
+  ],
+  "slab_scenarios": [
+    {
+      "thickness_mm": 1,
+      "each_participating_collider_offset_mm": 0.3,
+      "summed_pair_threshold_mm": 0.6,
+      "per_jaw_stop_deg": 1.279029876800322,
+      "first_closure_deg": 2.8139218350878927,
+      "analytic_gold_crossing_deg": 2.813921834910573,
+      "first_closure_feature_ids": [
+        "px_left_nose/entire_convex_body",
+        "px_left_nose/front_bevel",
+        "px_left_nose/gold_perimeter",
+        "px_left_nose/inner_left_nose",
+        "px_left_nose/physical_flat_cap",
+        "px_right_nose/entire_convex_body",
+        "px_right_nose/front_bevel",
+        "px_right_nose/gold_perimeter",
+        "px_right_nose/inner_right_nose",
+        "px_right_nose/physical_flat_cap"
+      ],
+      "same_time_incidental_closed_features": [
+        "px_left_nose/front_bevel",
+        "px_right_nose/front_bevel"
+      ],
+      "closed_patch_ids_within_at_stop": [
+        "inner_left_nose",
+        "inner_right_nose"
+      ],
+      "patch_ids_with_strict_interior_within_at_stop": [
+        "inner_left_nose",
+        "inner_right_nose"
+      ],
+      "patch_ids_with_strict_interior_among_actual_closest_at_stop": [
+        "inner_left_nose",
+        "inner_right_nose"
+      ],
+      "rigid_touch_patch_ids": [
+        "inner_left_nose",
+        "inner_right_nose"
+      ],
+      "fixed_stop_insertion_first_translation_mm": 1.246735998778604,
+      "insertion_first_gold_closed_set_translation_mm": 0.9648537406465039,
+      "insertion_first_feature_ids": [
+        "px_left_nose/distal_crest",
+        "px_left_nose/entire_convex_body",
+        "px_left_nose/front_bevel",
+        "px_left_nose/sidewall",
+        "px_right_nose/distal_crest",
+        "px_right_nose/entire_convex_body",
+        "px_right_nose/front_bevel",
+        "px_right_nose/sidewall"
+      ],
+      "shaft_min_mm": 26.944418947586037
+    },
+    {
+      "thickness_mm": 1,
+      "each_participating_collider_offset_mm": 0.5,
+      "summed_pair_threshold_mm": 1.0,
+      "per_jaw_stop_deg": 1.279029876800322,
+      "first_closure_deg": 3.837727564265063,
+      "analytic_gold_crossing_deg": 3.8377275644633295,
+      "first_closure_feature_ids": [
+        "px_left_nose/entire_convex_body",
+        "px_left_nose/front_bevel",
+        "px_left_nose/gold_perimeter",
+        "px_left_nose/inner_left_nose",
+        "px_left_nose/physical_flat_cap",
+        "px_right_nose/entire_convex_body",
+        "px_right_nose/front_bevel",
+        "px_right_nose/gold_perimeter",
+        "px_right_nose/inner_right_nose",
+        "px_right_nose/physical_flat_cap"
+      ],
+      "same_time_incidental_closed_features": [
+        "px_left_nose/front_bevel",
+        "px_right_nose/front_bevel"
+      ],
+      "closed_patch_ids_within_at_stop": [
+        "inner_left_nose",
+        "inner_left_rail_xneg",
+        "inner_left_rail_xpos",
+        "inner_right_nose",
+        "inner_right_rail_xneg",
+        "inner_right_rail_xpos"
+      ],
+      "patch_ids_with_strict_interior_within_at_stop": [
+        "inner_left_nose",
+        "inner_left_rail_xneg",
+        "inner_left_rail_xpos",
+        "inner_right_nose",
+        "inner_right_rail_xneg",
+        "inner_right_rail_xpos"
+      ],
+      "patch_ids_with_strict_interior_among_actual_closest_at_stop": [
+        "inner_left_nose",
+        "inner_right_nose"
+      ],
+      "rigid_touch_patch_ids": [
+        "inner_left_nose",
+        "inner_right_nose"
+      ],
+      "fixed_stop_insertion_first_translation_mm": 1.666772091644816,
+      "insertion_first_gold_closed_set_translation_mm": 1.3648758687777445,
+      "insertion_first_feature_ids": [
+        "px_left_nose/distal_crest",
+        "px_left_nose/entire_convex_body",
+        "px_left_nose/front_bevel",
+        "px_left_nose/sidewall",
+        "px_right_nose/distal_crest",
+        "px_right_nose/entire_convex_body",
+        "px_right_nose/front_bevel",
+        "px_right_nose/sidewall"
+      ],
+      "shaft_min_mm": 26.944418947586037
+    },
+    {
+      "thickness_mm": 2,
+      "each_participating_collider_offset_mm": 0.3,
+      "summed_pair_threshold_mm": 0.6,
+      "per_jaw_stop_deg": 2.5586976876630074,
+      "first_closure_deg": 4.093589645553537,
+      "analytic_gold_crossing_deg": 4.093589645773259,
+      "first_closure_feature_ids": [
+        "px_left_nose/entire_convex_body",
+        "px_left_nose/front_bevel",
+        "px_left_nose/gold_perimeter",
+        "px_left_nose/inner_left_nose",
+        "px_left_nose/physical_flat_cap",
+        "px_right_nose/entire_convex_body",
+        "px_right_nose/front_bevel",
+        "px_right_nose/gold_perimeter",
+        "px_right_nose/inner_right_nose",
+        "px_right_nose/physical_flat_cap"
+      ],
+      "same_time_incidental_closed_features": [
+        "px_left_nose/front_bevel",
+        "px_right_nose/front_bevel"
+      ],
+      "closed_patch_ids_within_at_stop": [
+        "inner_left_nose",
+        "inner_right_nose"
+      ],
+      "patch_ids_with_strict_interior_within_at_stop": [
+        "inner_left_nose",
+        "inner_right_nose"
+      ],
+      "patch_ids_with_strict_interior_among_actual_closest_at_stop": [
+        "inner_left_nose",
+        "inner_right_nose"
+      ],
+      "rigid_touch_patch_ids": [
+        "inner_left_nose",
+        "inner_right_nose"
+      ],
+      "fixed_stop_insertion_first_translation_mm": 1.234442578512244,
+      "insertion_first_gold_closed_set_translation_mm": 0.9644147950457409,
+      "insertion_first_feature_ids": [
+        "px_left_nose/distal_crest",
+        "px_left_nose/entire_convex_body",
+        "px_left_nose/front_bevel",
+        "px_left_nose/sidewall",
+        "px_right_nose/distal_crest",
+        "px_right_nose/entire_convex_body",
+        "px_right_nose/front_bevel",
+        "px_right_nose/sidewall"
+      ],
+      "shaft_min_mm": 26.92766743876583
+    },
+    {
+      "thickness_mm": 2,
+      "each_participating_collider_offset_mm": 0.5,
+      "summed_pair_threshold_mm": 1.0,
+      "per_jaw_stop_deg": 2.5586976876630074,
+      "first_closure_deg": 5.117395375336617,
+      "analytic_gold_crossing_deg": 5.117395375326015,
+      "first_closure_feature_ids": [
+        "px_left_nose/entire_convex_body",
+        "px_left_nose/front_bevel",
+        "px_left_nose/gold_perimeter",
+        "px_left_nose/inner_left_nose",
+        "px_left_nose/physical_flat_cap",
+        "px_right_nose/entire_convex_body",
+        "px_right_nose/front_bevel",
+        "px_right_nose/gold_perimeter",
+        "px_right_nose/inner_right_nose",
+        "px_right_nose/physical_flat_cap"
+      ],
+      "same_time_incidental_closed_features": [
+        "px_left_nose/front_bevel",
+        "px_right_nose/front_bevel"
+      ],
+      "closed_patch_ids_within_at_stop": [
+        "inner_left_nose",
+        "inner_left_rail_xneg",
+        "inner_left_rail_xpos",
+        "inner_right_nose",
+        "inner_right_rail_xneg",
+        "inner_right_rail_xpos"
+      ],
+      "patch_ids_with_strict_interior_within_at_stop": [
+        "inner_left_nose",
+        "inner_left_rail_xneg",
+        "inner_left_rail_xpos",
+        "inner_right_nose",
+        "inner_right_rail_xneg",
+        "inner_right_rail_xpos"
+      ],
+      "patch_ids_with_strict_interior_among_actual_closest_at_stop": [
+        "inner_left_nose",
+        "inner_right_nose"
+      ],
+      "rigid_touch_patch_ids": [
+        "inner_left_nose",
+        "inner_right_nose"
+      ],
+      "fixed_stop_insertion_first_translation_mm": 1.6574596903519705,
+      "insertion_first_gold_closed_set_translation_mm": 1.3645033322973177,
+      "insertion_first_feature_ids": [
+        "px_left_nose/distal_crest",
+        "px_left_nose/entire_convex_body",
+        "px_left_nose/front_bevel",
+        "px_left_nose/sidewall",
+        "px_right_nose/distal_crest",
+        "px_right_nose/entire_convex_body",
+        "px_right_nose/front_bevel",
+        "px_right_nose/sidewall"
+      ],
+      "shaft_min_mm": 26.92766743876583
+    },
+    {
+      "thickness_mm": 3,
+      "each_participating_collider_offset_mm": 0.3,
+      "summed_pair_threshold_mm": 0.6,
+      "per_jaw_stop_deg": 3.839644235983515,
+      "first_closure_deg": 5.374536194052954,
+      "analytic_gold_crossing_deg": 5.374536194093766,
+      "first_closure_feature_ids": [
+        "px_left_nose/entire_convex_body",
+        "px_left_nose/front_bevel",
+        "px_left_nose/gold_perimeter",
+        "px_left_nose/inner_left_nose",
+        "px_left_nose/physical_flat_cap",
+        "px_right_nose/entire_convex_body",
+        "px_right_nose/front_bevel",
+        "px_right_nose/gold_perimeter",
+        "px_right_nose/inner_right_nose",
+        "px_right_nose/physical_flat_cap"
+      ],
+      "same_time_incidental_closed_features": [
+        "px_left_nose/front_bevel",
+        "px_right_nose/front_bevel"
+      ],
+      "closed_patch_ids_within_at_stop": [
+        "inner_left_nose",
+        "inner_right_nose"
+      ],
+      "patch_ids_with_strict_interior_within_at_stop": [
+        "inner_left_nose",
+        "inner_right_nose"
+      ],
+      "patch_ids_with_strict_interior_among_actual_closest_at_stop": [
+        "inner_left_nose",
+        "inner_right_nose"
+      ],
+      "rigid_touch_patch_ids": [
+        "inner_left_nose",
+        "inner_right_nose"
+      ],
+      "fixed_stop_insertion_first_translation_mm": 1.2213218923425302,
+      "insertion_first_gold_closed_set_translation_mm": 0.9636826630448923,
+      "insertion_first_feature_ids": [
+        "px_left_nose/distal_crest",
+        "px_left_nose/entire_convex_body",
+        "px_left_nose/front_bevel",
+        "px_left_nose/sidewall",
+        "px_right_nose/distal_crest",
+        "px_right_nose/entire_convex_body",
+        "px_right_nose/front_bevel",
+        "px_right_nose/sidewall"
+      ],
+      "shaft_min_mm": 26.89972035619239
+    },
+    {
+      "thickness_mm": 3,
+      "each_participating_collider_offset_mm": 0.5,
+      "summed_pair_threshold_mm": 1.0,
+      "per_jaw_stop_deg": 3.839644235983515,
+      "first_closure_deg": 6.39834192373088,
+      "analytic_gold_crossing_deg": 6.398341923646522,
+      "first_closure_feature_ids": [
+        "px_left_nose/entire_convex_body",
+        "px_left_nose/front_bevel",
+        "px_left_nose/gold_perimeter",
+        "px_left_nose/inner_left_nose",
+        "px_left_nose/physical_flat_cap",
+        "px_right_nose/entire_convex_body",
+        "px_right_nose/front_bevel",
+        "px_right_nose/gold_perimeter",
+        "px_right_nose/inner_right_nose",
+        "px_right_nose/physical_flat_cap"
+      ],
+      "same_time_incidental_closed_features": [
+        "px_left_nose/front_bevel",
+        "px_right_nose/front_bevel"
+      ],
+      "closed_patch_ids_within_at_stop": [
+        "inner_left_nose",
+        "inner_left_rail_xneg",
+        "inner_left_rail_xpos",
+        "inner_right_nose",
+        "inner_right_rail_xneg",
+        "inner_right_rail_xpos"
+      ],
+      "patch_ids_with_strict_interior_within_at_stop": [
+        "inner_left_nose",
+        "inner_left_rail_xneg",
+        "inner_left_rail_xpos",
+        "inner_right_nose",
+        "inner_right_rail_xneg",
+        "inner_right_rail_xpos"
+      ],
+      "patch_ids_with_strict_interior_among_actual_closest_at_stop": [
+        "inner_left_nose",
+        "inner_right_nose"
+      ],
+      "rigid_touch_patch_ids": [
+        "inner_left_nose",
+        "inner_right_nose"
+      ],
+      "fixed_stop_insertion_first_translation_mm": 1.6475642585428432,
+      "insertion_first_gold_closed_set_translation_mm": 1.3638819615589455,
+      "insertion_first_feature_ids": [
+        "px_left_nose/distal_crest",
+        "px_left_nose/entire_convex_body",
+        "px_left_nose/front_bevel",
+        "px_left_nose/sidewall",
+        "px_right_nose/distal_crest",
+        "px_right_nose/entire_convex_body",
+        "px_right_nose/front_bevel",
+        "px_right_nose/sidewall"
+      ],
+      "shaft_min_mm": 26.89972035619239
+    },
+    {
+      "thickness_mm": 4,
+      "each_participating_collider_offset_mm": 0.3,
+      "summed_pair_threshold_mm": 0.6,
+      "per_jaw_stop_deg": 5.122516099780907,
+      "first_closure_deg": 6.657408058169244,
+      "analytic_gold_crossing_deg": 6.657408057891158,
+      "first_closure_feature_ids": [
+        "px_left_nose/entire_convex_body",
+        "px_left_nose/front_bevel",
+        "px_left_nose/gold_perimeter",
+        "px_left_nose/inner_left_nose",
+        "px_left_nose/physical_flat_cap",
+        "px_right_nose/entire_convex_body",
+        "px_right_nose/front_bevel",
+        "px_right_nose/gold_perimeter",
+        "px_right_nose/inner_right_nose",
+        "px_right_nose/physical_flat_cap"
+      ],
+      "same_time_incidental_closed_features": [
+        "px_left_nose/front_bevel",
+        "px_right_nose/front_bevel"
+      ],
+      "closed_patch_ids_within_at_stop": [
+        "inner_left_nose",
+        "inner_right_nose"
+      ],
+      "patch_ids_with_strict_interior_within_at_stop": [
+        "inner_left_nose",
+        "inner_right_nose"
+      ],
+      "patch_ids_with_strict_interior_among_actual_closest_at_stop": [
+        "inner_left_nose",
+        "inner_right_nose"
+      ],
+      "rigid_touch_patch_ids": [
+        "inner_left_nose",
+        "inner_right_nose"
+      ],
+      "fixed_stop_insertion_first_translation_mm": 1.2073625688208267,
+      "insertion_first_gold_closed_set_translation_mm": 0.9626565050566569,
+      "insertion_first_feature_ids": [
+        "px_left_nose/distal_crest",
+        "px_left_nose/entire_convex_body",
+        "px_left_nose/front_bevel",
+        "px_left_nose/sidewall",
+        "px_right_nose/distal_crest",
+        "px_right_nose/entire_convex_body",
+        "px_right_nose/front_bevel",
+        "px_right_nose/sidewall"
+      ],
+      "shaft_min_mm": 26.860535627814954
+    },
+    {
+      "thickness_mm": 4,
+      "each_participating_collider_offset_mm": 0.5,
+      "summed_pair_threshold_mm": 1.0,
+      "per_jaw_stop_deg": 5.122516099780907,
+      "first_closure_deg": 7.681213787276626,
+      "analytic_gold_crossing_deg": 7.681213787443914,
+      "first_closure_feature_ids": [
+        "px_left_nose/entire_convex_body",
+        "px_left_nose/front_bevel",
+        "px_left_nose/gold_perimeter",
+        "px_left_nose/inner_left_nose",
+        "px_left_nose/physical_flat_cap",
+        "px_right_nose/entire_convex_body",
+        "px_right_nose/front_bevel",
+        "px_right_nose/gold_perimeter",
+        "px_right_nose/inner_right_nose",
+        "px_right_nose/physical_flat_cap"
+      ],
+      "same_time_incidental_closed_features": [
+        "px_left_nose/front_bevel",
+        "px_right_nose/front_bevel"
+      ],
+      "closed_patch_ids_within_at_stop": [
+        "inner_left_nose",
+        "inner_left_rail_xneg",
+        "inner_left_rail_xpos",
+        "inner_right_nose",
+        "inner_right_rail_xneg",
+        "inner_right_rail_xpos"
+      ],
+      "patch_ids_with_strict_interior_within_at_stop": [
+        "inner_left_nose",
+        "inner_left_rail_xneg",
+        "inner_left_rail_xpos",
+        "inner_right_nose",
+        "inner_right_rail_xneg",
+        "inner_right_rail_xpos"
+      ],
+      "patch_ids_with_strict_interior_among_actual_closest_at_stop": [
+        "inner_left_nose",
+        "inner_right_nose"
+      ],
+      "rigid_touch_patch_ids": [
+        "inner_left_nose",
+        "inner_right_nose"
+      ],
+      "fixed_stop_insertion_first_translation_mm": 1.6370868844678625,
+      "insertion_first_gold_closed_set_translation_mm": 1.363011037814431,
+      "insertion_first_feature_ids": [
+        "px_left_nose/distal_crest",
+        "px_left_nose/entire_convex_body",
+        "px_left_nose/front_bevel",
+        "px_left_nose/sidewall",
+        "px_right_nose/distal_crest",
+        "px_right_nose/entire_convex_body",
+        "px_right_nose/front_bevel",
+        "px_right_nose/sidewall"
+      ],
+      "shaft_min_mm": 26.860535627814954
+    }
+  ],
+  "verification": {
+    "independent_all_pairs_max_error_mm": 5.329070518200751e-15,
+    "previous_v2_0p30_root_deg": 6.1506400481,
+    "evaluated_distances_cross_checked_in_3d": 450,
+    "independent_full3_slab_checks": 1176,
+    "max_independent_slab_distance_residual_mm": 3.487455879636059e-10,
+    "historical_input_check": {
+      "accepted_visual_marker_parents_and_positions_verified": true,
+      "v1_v2_jaw_POSITION_NORMAL_indices_byte_identical": 10
+    },
+    "max_cap_GLB_vs_metadata_perimeter_hausdorff_mm": 7.460314096655522e-07,
+    "row_counts": {
+      "opposing_pairs": 450,
+      "slab_features": 824,
+      "patch_stops": 64,
+      "insertion_first": 80
+    },
+    "software": {
+      "python": "3.13.5",
+      "numpy": "2.5.5",
+      "scipy": "1.18.1",
+      "shapely": "2.2.0",
+      "manifold3d": "3.5.5"
+    },
+    "frozen_SHA256_before": {
+      "proxy_reference.glb": "f0a0b3f3de877d22a7aa417237e643739b467171c2af7b3741c6a3a12602ce0d",
+      "proxy_spec.json": "f7b817fd1e6a50afe4c1491ca745aa86903bd6cda23797a3f9ad4570fd984687",
+      "grasper_contact_reference.json": "b3796907859d0dd52921fc3cf91206f06666372d0570c625d446e39e67888a14",
+      "geometry/mesh_io.py": "d5e1edfcdbfb0ac5e82f33aadec63c242f6396544fcb53a1956fae791c1cf2b1",
+      "slabs/slab_results.json": "894c7fbcb73958d56eb6106c3c6f860eb8e2475f779d45b86b2b3bccd2eb038a",
+      "geometry/contact_offset_thresholds.csv": "ddca0bb5a78f830d2aa904e941dd83d3328de3ee7bd48fbf3bdff57a4e36c370",
+      "external:desktop_grasper/grasper_closed.glb": "742323c70b0350ac61045e561854599f7ca0724a432688e70e6b00025bbc195e",
+      "external:grasper_collision_ref/package/proxy_spec.json": "f7b817fd1e6a50afe4c1491ca745aa86903bd6cda23797a3f9ad4570fd984687",
+      "external:grasper_collision_ref/package/proxy_reference.glb": "ccad231e768c9da0b2e1dba2c6d625375395a2e9e831d692ade29e8f4dd8eb7e"
+    },
+    "frozen_SHA256_after": {
+      "proxy_reference.glb": "f0a0b3f3de877d22a7aa417237e643739b467171c2af7b3741c6a3a12602ce0d",
+      "proxy_spec.json": "f7b817fd1e6a50afe4c1491ca745aa86903bd6cda23797a3f9ad4570fd984687",
+      "grasper_contact_reference.json": "b3796907859d0dd52921fc3cf91206f06666372d0570c625d446e39e67888a14",
+      "geometry/mesh_io.py": "d5e1edfcdbfb0ac5e82f33aadec63c242f6396544fcb53a1956fae791c1cf2b1",
+      "slabs/slab_results.json": "894c7fbcb73958d56eb6106c3c6f860eb8e2475f779d45b86b2b3bccd2eb038a",
+      "geometry/contact_offset_thresholds.csv": "ddca0bb5a78f830d2aa904e941dd83d3328de3ee7bd48fbf3bdff57a4e36c370",
+      "external:desktop_grasper/grasper_closed.glb": "742323c70b0350ac61045e561854599f7ca0724a432688e70e6b00025bbc195e",
+      "external:grasper_collision_ref/package/proxy_spec.json": "f7b817fd1e6a50afe4c1491ca745aa86903bd6cda23797a3f9ad4570fd984687",
+      "external:grasper_collision_ref/package/proxy_reference.glb": "ccad231e768c9da0b2e1dba2c6d625375395a2e9e831d692ade29e8f4dd8eb7e"
+    },
+    "read_only_hashes_identical": true
+  }
+}

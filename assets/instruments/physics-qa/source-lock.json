@@ -1,0 +1,290 @@
+{
+  "schema_version": 1,
+  "asset_base": "8fcb827f38f6fd930948f30734a6c4ea7c76ab54",
+  "instrument_main_snapshot": "abc5cee72777a89f287eaa29eaac6747214c2062",
+  "immutable_comparisons": "Use these pinned commits, not moving branches. Git LFS pointers never stand in for model bytes.",
+  "project_files": [
+    {
+      "commit": "abc5cee72777a89f287eaa29eaac6747214c2062",
+      "path": "contracts/telemetry.schema.json",
+      "sha256": "25fc67229d11035a3bac6dfd86dca10911f604c75265d390781f6c5c34260bd8",
+      "contains": [
+        "Jaw opening fraction: 0 closed, 1 fully open."
+      ],
+      "raw_url": "https://raw.githubusercontent.com/changxlu/nychackathon/abc5cee72777a89f287eaa29eaac6747214c2062/contracts/telemetry.schema.json"
+    },
+    {
+      "commit": "abc5cee72777a89f287eaa29eaac6747214c2062",
+      "path": "AGENTS.md",
+      "sha256": "9e645c673561f9465561a0a48e28d4cd8259cd19bd3f416db6775307f5ee73eb",
+      "contains": [],
+      "raw_url": "https://raw.githubusercontent.com/changxlu/nychackathon/abc5cee72777a89f287eaa29eaac6747214c2062/AGENTS.md"
+    },
+    {
+      "commit": "abc5cee72777a89f287eaa29eaac6747214c2062",
+      "path": "COMMUNICATION.md",
+      "sha256": "5da4b115b96ef52d6dc37aa5f3bffa050e2ecee1cdb1c719adafffeae55fb44b",
+      "contains": [
+        "No re-export",
+        "frames.json"
+      ],
+      "raw_url": "https://raw.githubusercontent.com/changxlu/nychackathon/abc5cee72777a89f287eaa29eaac6747214c2062/COMMUNICATION.md"
+    },
+    {
+      "commit": "abc5cee72777a89f287eaa29eaac6747214c2062",
+      "path": "unity/Assets/Scripts/Runtime/Bootstrap.cs",
+      "sha256": "98168ee176ebc3b18a4703e137421ce1a86db5290cc3146e65e608b020aecc7e",
+      "contains": [
+        "Physics.defaultContactOffset = 0.0005f",
+        "Physics.defaultSolverIterations = 10",
+        "Physics.defaultSolverVelocityIterations = 4",
+        "Time.fixedDeltaTime = 0.01f"
+      ],
+      "raw_url": "https://raw.githubusercontent.com/changxlu/nychackathon/abc5cee72777a89f287eaa29eaac6747214c2062/unity/Assets/Scripts/Runtime/Bootstrap.cs"
+    },
+    {
+      "commit": "abc5cee72777a89f287eaa29eaac6747214c2062",
+      "path": "unity/Assets/Scripts/Runtime/Grasper.cs",
+      "sha256": "687aa858d82474d224ce2c909d04b8bfbc3cbb43fd90ead639ec58a41d4d7b72",
+      "contains": [
+        "GrabRadius = 0.010f",
+        "JawOpenAngle = 28f",
+        "GetComponentInParent<PegObject>()",
+        "if (closed) TryGrab();",
+        "Time.unscaledDeltaTime * 8f"
+      ],
+      "raw_url": "https://raw.githubusercontent.com/changxlu/nychackathon/abc5cee72777a89f287eaa29eaac6747214c2062/unity/Assets/Scripts/Runtime/Grasper.cs"
+    },
+    {
+      "commit": "abc5cee72777a89f287eaa29eaac6747214c2062",
+      "path": "unity/Assets/Scripts/Runtime/Instruments/InstrumentBase.cs",
+      "sha256": "f5863bf6d3ff234cd20be831ff5acdae2ab5820ff5d574ce0962b6c23fdb04a2",
+      "contains": [
+        "ProbeRadius { get { return 0.003f",
+        "GetComponentsInChildren<Collider>(true)) Destroy(c)"
+      ],
+      "raw_url": "https://raw.githubusercontent.com/changxlu/nychackathon/abc5cee72777a89f287eaa29eaac6747214c2062/unity/Assets/Scripts/Runtime/Instruments/InstrumentBase.cs"
+    },
+    {
+      "commit": "abc5cee72777a89f287eaa29eaac6747214c2062",
+      "path": "unity/Assets/Scripts/Runtime/Instruments/InstrumentRack.cs",
+      "sha256": "5abee9789b54b701c5d7232b96850e39d5ad4cea82b1877a2bb99eb87a3dae5d",
+      "contains": [
+        "Ids.Hook",
+        "Ids.Scissors"
+      ],
+      "raw_url": "https://raw.githubusercontent.com/changxlu/nychackathon/abc5cee72777a89f287eaa29eaac6747214c2062/unity/Assets/Scripts/Runtime/Instruments/InstrumentRack.cs"
+    },
+    {
+      "commit": "abc5cee72777a89f287eaa29eaac6747214c2062",
+      "path": "unity/Assets/Scripts/Runtime/ITelemetryTool.cs",
+      "sha256": "b750e0d37d3d3d27463f3a9da40b5d4187eb58bace89da1a2d16a6bda0e5975d",
+      "contains": [],
+      "raw_url": "https://raw.githubusercontent.com/changxlu/nychackathon/abc5cee72777a89f287eaa29eaac6747214c2062/unity/Assets/Scripts/Runtime/ITelemetryTool.cs"
+    },
+    {
+      "commit": "abc5cee72777a89f287eaa29eaac6747214c2062",
+      "path": "unity/Assets/Scripts/Runtime/CaseLoader.cs",
+      "sha256": "f9ed6d391ce86a4e1f151bf85be56df3f10a7c88147a97ec2b83e713adc53ecc",
+      "contains": [
+        "-assetsDir",
+        "col.sharedMesh = mesh"
+      ],
+      "raw_url": "https://raw.githubusercontent.com/changxlu/nychackathon/abc5cee72777a89f287eaa29eaac6747214c2062/unity/Assets/Scripts/Runtime/CaseLoader.cs"
+    },
+    {
+      "commit": "abc5cee72777a89f287eaa29eaac6747214c2062",
+      "path": "unity/docs/vr-input.md",
+      "sha256": "c9114e89e652f246702f3fc7344d83b46459f1735e081109daded997ff631c48",
+      "contains": [
+        "0.6f",
+        "0.4f"
+      ],
+      "raw_url": "https://raw.githubusercontent.com/changxlu/nychackathon/abc5cee72777a89f287eaa29eaac6747214c2062/unity/docs/vr-input.md"
+    },
+    {
+      "commit": "abc5cee72777a89f287eaa29eaac6747214c2062",
+      "path": "unity/docs/chole-cvs-design.md",
+      "sha256": "961841bfc9a55643346f7785a95d16811d73cd490839ef2c087214ff59d37c72",
+      "contains": [
+        "Paper design only"
+      ],
+      "raw_url": "https://raw.githubusercontent.com/changxlu/nychackathon/abc5cee72777a89f287eaa29eaac6747214c2062/unity/docs/chole-cvs-design.md"
+    },
+    {
+      "commit": "abc5cee72777a89f287eaa29eaac6747214c2062",
+      "path": "unity/Packages/packages-lock.json",
+      "sha256": "a1885b9657c6e5f57689de7ac9aabaf3bf206dfc423cae68c90071935db79f18",
+      "contains": [
+        "\"com.unity.cloud.gltfast\"",
+        "\"version\": \"6.21.0\""
+      ],
+      "raw_url": "https://raw.githubusercontent.com/changxlu/nychackathon/abc5cee72777a89f287eaa29eaac6747214c2062/unity/Packages/packages-lock.json"
+    },
+    {
+      "commit": "abc5cee72777a89f287eaa29eaac6747214c2062",
+      "path": "assets/instruments/grasper/frames.json",
+      "sha256": "0cca64ee26d36833cc8a22cc3655ad99477ca766fbc732018c8cfb37a18ff4aa",
+      "contains": [
+        "\"hinge_center_mm\"",
+        "\"closed_tip_ref_mm\""
+      ],
+      "raw_url": "https://raw.githubusercontent.com/changxlu/nychackathon/abc5cee72777a89f287eaa29eaac6747214c2062/assets/instruments/grasper/frames.json"
+    },
+    {
+      "commit": "31ce70844f7678080c372bc43806ac5c6f5fff6a",
+      "path": "unity/Assets/Scripts/Runtime/Instruments/ClipApplier.cs",
+      "sha256": "2d0e6148fe4247a33bd78e730d37c6977472c9377447af1a112ad57d2d4024bc",
+      "contains": [
+        "ClipRadius = 0.010f",
+        "JawOpenAngle = 28f",
+        "if (closed) TryPlaceClip();"
+      ],
+      "raw_url": "https://raw.githubusercontent.com/changxlu/nychackathon/31ce70844f7678080c372bc43806ac5c6f5fff6a/unity/Assets/Scripts/Runtime/Instruments/ClipApplier.cs"
+    },
+    {
+      "commit": "7aa5349235bfa138e48dbf0555d38b0d3a208cbf",
+      "path": "unity/Assets/Scripts/InstrumentLibrary/FenestratedGrasper.cs",
+      "sha256": "2228ae0767d90b0c2ecdaa5777021757f3b158123dd61db324fac40b20315be0",
+      "contains": [
+        "OpenAngle = 25f",
+        "JawLen = 0.020f",
+        "BiteRadius = 0.0045f",
+        "-0.006f"
+      ],
+      "raw_url": "https://raw.githubusercontent.com/changxlu/nychackathon/7aa5349235bfa138e48dbf0555d38b0d3a208cbf/unity/Assets/Scripts/InstrumentLibrary/FenestratedGrasper.cs"
+    },
+    {
+      "commit": "7aa5349235bfa138e48dbf0555d38b0d3a208cbf",
+      "path": "unity/Assets/Scripts/InstrumentLibrary/Base/TwoJawInstrument.cs",
+      "sha256": "da98ba88cb2a9801e90485c2b6335fdf6061bc05aecaf341af666f0aa52e0897",
+      "contains": [
+        "_upper = MakeHinge(ModelPrefix + \"_jaw_left\"",
+        "if (_upper == null) return;",
+        "Quaternion.Euler(-a, 0f, 0f)"
+      ],
+      "raw_url": "https://raw.githubusercontent.com/changxlu/nychackathon/7aa5349235bfa138e48dbf0555d38b0d3a208cbf/unity/Assets/Scripts/InstrumentLibrary/Base/TwoJawInstrument.cs"
+    },
+    {
+      "commit": "7aa5349235bfa138e48dbf0555d38b0d3a208cbf",
+      "path": "unity/InstrumentLibraryDrafts/chole_support/PolymerLockingClipApplier.B.cs",
+      "sha256": "0f974848860621ba680f948261794731558e6379a99bb98f26ee6c9eac656344",
+      "contains": [
+        "ClipLength = 0.0092f",
+        "return 15.5f",
+        "ProbeRadius { get { return 0.004f;"
+      ],
+      "raw_url": "https://raw.githubusercontent.com/changxlu/nychackathon/7aa5349235bfa138e48dbf0555d38b0d3a208cbf/unity/InstrumentLibraryDrafts/chole_support/PolymerLockingClipApplier.B.cs"
+    },
+    {
+      "commit": "7aa5349235bfa138e48dbf0555d38b0d3a208cbf",
+      "path": "unity/InstrumentLibraryDrafts/chole_support/PolymerLockingClipApplier.A.cs",
+      "sha256": "4bf6b18e4d357d3fa64b26967b722dc95c3354ef9e8e02af666e72005fa547f4",
+      "contains": [
+        "return 15.5f",
+        "return 0.0092f"
+      ],
+      "raw_url": "https://raw.githubusercontent.com/changxlu/nychackathon/7aa5349235bfa138e48dbf0555d38b0d3a208cbf/unity/InstrumentLibraryDrafts/chole_support/PolymerLockingClipApplier.A.cs"
+    },
+    {
+      "commit": "7aa5349235bfa138e48dbf0555d38b0d3a208cbf",
+      "path": "unity/docs/instruments/id-map.md",
+      "sha256": "cb4ae194ed75a9f114f8408e9aa0eeb643b99e410285a9b2824fcf3a37ddf7ce",
+      "contains": [
+        "None are registered"
+      ],
+      "raw_url": "https://raw.githubusercontent.com/changxlu/nychackathon/7aa5349235bfa138e48dbf0555d38b0d3a208cbf/unity/docs/instruments/id-map.md"
+    },
+    {
+      "commit": "8fcb827f38f6fd930948f30734a6c4ea7c76ab54",
+      "path": "assets/instruments/grasper/companion-v2/geometry/contact_offset_margins.csv",
+      "sha256": "6f2ba2ef00e57316846a82188297b78827cc1280a6c25c279dc79206e45461c5",
+      "contains": [
+        "whole_proxy_min_euclidean_gap_mm"
+      ],
+      "raw_url": "https://raw.githubusercontent.com/changxlu/nychackathon/8fcb827f38f6fd930948f30734a6c4ea7c76ab54/assets/instruments/grasper/companion-v2/geometry/contact_offset_margins.csv"
+    },
+    {
+      "commit": "8fcb827f38f6fd930948f30734a6c4ea7c76ab54",
+      "path": "assets/instruments/grasper/companion-v2/grasper_contact_reference.json",
+      "sha256": "b3796907859d0dd52921fc3cf91206f06666372d0570c625d446e39e67888a14",
+      "contains": [
+        "inner_left_nose",
+        "inner_right_nose"
+      ],
+      "raw_url": "https://raw.githubusercontent.com/changxlu/nychackathon/8fcb827f38f6fd930948f30734a6c4ea7c76ab54/assets/instruments/grasper/companion-v2/grasper_contact_reference.json"
+    },
+    {
+      "commit": "8fcb827f38f6fd930948f30734a6c4ea7c76ab54",
+      "path": "assets/instruments/clip_applier/companion/clip_applier_contact_reference.json",
+      "sha256": "14bc973f297a08d7929827491d1477e2bb1d3aaa50b1326dc4e83b12d81c6b02",
+      "contains": [
+        "ca.seat.left.v1",
+        "ca.clip_arm.right.v1"
+      ],
+      "raw_url": "https://raw.githubusercontent.com/changxlu/nychackathon/8fcb827f38f6fd930948f30734a6c4ea7c76ab54/assets/instruments/clip_applier/companion/clip_applier_contact_reference.json"
+    },
+    {
+      "commit": "8fcb827f38f6fd930948f30734a6c4ea7c76ab54",
+      "path": "assets/instruments/clip_applier/companion/geometry/pose_gaps.csv",
+      "sha256": "1f5dca50b052c589f0dfb70a04340de3c04a529c1c942cef814b69f2d20aaeb1",
+      "contains": [
+        "min_clip_to_any_proxy_mm"
+      ],
+      "raw_url": "https://raw.githubusercontent.com/changxlu/nychackathon/8fcb827f38f6fd930948f30734a6c4ea7c76ab54/assets/instruments/clip_applier/companion/geometry/pose_gaps.csv"
+    }
+  ],
+  "importer": {
+    "version": "6.21.0",
+    "registry_url": "https://packages.unity.com/com.unity.cloud.gltfast/-/com.unity.cloud.gltfast-6.21.0.tgz",
+    "sha256": "ba8f64c37e815a72fd93f1ec3863dd04bb6deccd79143502566e00bbbd1b2617",
+    "files": [
+      {
+        "path": "Runtime/Scripts/MorphTargetsGenerator.cs",
+        "sha256": "83c4ba8980a37913b3f3e1e51df0ac2c22c9dc529133af88804e26a63589905b",
+        "contains": [
+          "mesh.AddBlendShapeFrame(name, 1f,"
+        ],
+        "commit_permalink": "https://github.com/needle-mirror/com.unity.cloud.gltfast/blob/049f834773768da9069e5b7a9148b4c3082fa14c/Runtime/Scripts/MorphTargetsGenerator.cs"
+      },
+      {
+        "path": "Runtime/Scripts/GameObjectInstantiator.cs",
+        "sha256": "75a65744a521912fdc3f7fecbeebb301b04a7e7eef6b89012006b499e0751f4f",
+        "contains": [
+          "smr.SetBlendShapeWeight(i, weight);",
+          "var weight = morphTargetWeights[i];"
+        ],
+        "commit_permalink": "https://github.com/needle-mirror/com.unity.cloud.gltfast/blob/049f834773768da9069e5b7a9148b4c3082fa14c/Runtime/Scripts/GameObjectInstantiator.cs"
+      },
+      {
+        "path": "Runtime/Scripts/NodeExtension.cs",
+        "sha256": "313622bcb6be430c5fea3f71e660b6232ceb4acd044de7f05f4cc68e5529c56d",
+        "contains": [
+          "-node.translation[0]",
+          "-node.rotation[1]",
+          "-node.rotation[2]",
+          "-node.matrix[12]"
+        ],
+        "commit_permalink": "https://github.com/needle-mirror/com.unity.cloud.gltfast/blob/049f834773768da9069e5b7a9148b4c3082fa14c/Runtime/Scripts/NodeExtension.cs"
+      },
+      {
+        "path": "Runtime/Scripts/ImportSettings.cs",
+        "sha256": "496abde3813d65c2cec2a09072f32c2e5f8af2486991328044ec9d3cc334d85f",
+        "contains": [
+          "AnimationMethod.Legacy",
+          "NameImportMethod.Original"
+        ],
+        "commit_permalink": "https://github.com/needle-mirror/com.unity.cloud.gltfast/blob/049f834773768da9069e5b7a9148b4c3082fa14c/Runtime/Scripts/ImportSettings.cs"
+      }
+    ]
+  },
+  "unchanged_visuals": {
+    "grasper_closed.glb": "742323c70b0350ac61045e561854599f7ca0724a432688e70e6b00025bbc195e",
+    "grasper_animated.glb": "99b1452c74a25bff18eec8b6eb65b288510329f2a2f29beb26837f7b45fbdc5e",
+    "clip_applier.glb": "7fa6c49bf0c430ec24d50fabdc72cac9dbc2a776a47b82979679977ad011b9b5"
+  },
+  "base_companion_archives": {
+    "clip-applier-companion.zip": "2e72c5c5e8a6847a0dc2d45977547ee464f818a7f076be279538aa9ad7e13aa0",
+    "grasper-frames-contact-companion.zip": "ca5ddca9eec0be966d3e18b4745107367064f0151a8a54903e8fcc54dd545a6d"
+  }
+}

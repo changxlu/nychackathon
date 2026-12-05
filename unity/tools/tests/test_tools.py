@@ -47,7 +47,8 @@ CHOLE_STEPS = ["retract_gallbladder", "clear_triangle", "expose_cystic_plate", "
                "clip_duct", "clip_artery", "divide_duct", "divide_artery"]
 TASK_CHOLE = {"schema_version": 1, "task_id": "chole_cvs", "steps": CHOLE_STEPS, "metrics": {}}
 # contracts/ids.json as it is today.
-IDS = {"schema_version": 1, "structures": ["liver", "gallbladder", "cystic_duct", "cystic_artery", "common_bile_duct"]}
+IDS = {"schema_version": 1, "structures": ["liver", "gallbladder", "cystic_duct", "cystic_artery", "common_bile_duct",
+                                           "stomach", "colon", "duodenum", "pancreas", "portal_vein_and_splenic_vein"]}
 MANIFEST = {
     "schema_version": 1, "case_id": "case_001", "source": "TCIA <collection>", "modality": "CT",
     "structures": [

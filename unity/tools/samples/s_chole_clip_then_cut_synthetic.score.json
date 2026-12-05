@@ -22,6 +22,7 @@
     "missing_step:critical_view",
     "missing_step:clip_artery",
     "missing_step:divide_artery",
+    "rule_broken:cvs_before_clip_or_cut",
     "hints_uncounted_no_overlay_log"
   ],
   "feedback": [
@@ -34,6 +35,8 @@
     "Time: 21.6 s (no published target, so no pass line).",
     "Critical contacts: 0 (no published target, so no pass line).",
     "Path length: 0.651 m (no published target, so no pass line).",
+    "Rule not followed at 6.01 s: Confirm the critical view of safety before clipping or cutting any structure.",
+    "Rule followed: Clip and cut only the cystic duct and the cystic artery.",
     "Simulated entrustment level 1, from the pass rate over 1 attempt in practice mode. Not an official assessment."
   ]
 }

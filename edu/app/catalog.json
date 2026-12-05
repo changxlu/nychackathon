@@ -1,0 +1,55 @@
+{
+  "product": "Dextra",
+  "tracks": [
+    {
+      "title": "Fundamentals of laparoscopic surgery",
+      "about": "Box-trainer tasks scored against the published FLS proficiency levels.",
+      "tasks": [
+        {
+          "task_id": "fls_peg_transfer",
+          "title": "Peg transfer",
+          "status": "available",
+          "about": "Move six objects across the board and back, passing each one hand to hand in mid-air."
+        },
+        {
+          "task_id": "fls_pattern_cut",
+          "title": "Pattern cut",
+          "status": "coming_soon",
+          "about": "Cut a marked circle from gauze while keeping it under tension."
+        }
+      ]
+    },
+    {
+      "title": "Laparoscopic cholecystectomy",
+      "about": "Rehearsal on anatomy built from a public, de-identified CT.",
+      "tasks": [
+        {
+          "task_id": "chole_cvs",
+          "title": "Critical view of safety",
+          "status": "coming_soon",
+          "about": "Retract the gallbladder and expose the three criteria before anything is clipped or cut."
+        }
+      ]
+    },
+    {
+      "title": "Partial nephrectomy",
+      "about": "Locate a tumor on the scan and in 3D before planning the approach.",
+      "tasks": [
+        {"title": "Tumor localization", "status": "coming_soon", "about": "Find the lesion on CT and on the reconstructed kidney."}
+      ]
+    },
+    {
+      "title": "Suturing and knot tying",
+      "about": "Needle handling and intracorporeal knots.",
+      "tasks": [
+        {"title": "Intracorporeal suture", "status": "coming_soon", "about": "Place a stitch and tie it inside the trainer."}
+      ]
+    }
+  ],
+  "attempt_notes": {
+    "fake_peg": "Generated test recording, not a person's attempt.",
+    "fake_peg_assessed": "Generated test recording, not a person's attempt.",
+    "s_sample_peg": "Synthetic sample from B's generator, not a person's attempt.",
+    "s_20261205_052700": "Recorded in the Unity build with scripted tools, not a person's attempt."
+  }
+}

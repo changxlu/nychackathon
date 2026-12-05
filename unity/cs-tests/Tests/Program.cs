@@ -75,10 +75,12 @@ namespace SurgSim.Core.Tests
             Eq("Cut", "cut:cystic_duct", Ids.Cut("cystic_duct"));
 
             foreach (string e in new[] { "task_start", "task_end", "drop", "overlay_answer", "talk_start", "talk_end",
-                "step_complete:transfer_out", "critical_contact:cystic_duct", "clip_placed:cystic_duct", "cut:cystic_duct" })
+                "step_complete:transfer_out", "critical_contact:cystic_duct", "clip_placed:cystic_duct", "cut:cystic_duct",
+                "critical_contact:portal_vein_and_splenic_vein", "step_complete:divide_artery", "cut:t12_vertebra" })
                 True("IsValidEvent(" + e + ")", Ids.IsValidEvent(e));
             foreach (string e in new[] { "", "task_started", "Task_Start", "step_complete:", "step_complete", "cut", "cut: x",
-                "grab:liver", "critical_contact:cystic duct", "drop:peg", " drop" })
+                "grab:liver", "critical_contact:cystic duct", "drop:peg", " drop",
+                "cut:Cystic_duct", "cut:cystic_Duct", "step_complete:Transfer_out", "clip_placed:_duct", "cut:1duct" })
                 True("!IsValidEvent(" + e + ")", !Ids.IsValidEvent(e));
             True("!IsValidEvent(null)", !Ids.IsValidEvent(null));
 

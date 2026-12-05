@@ -1,0 +1,10 @@
+{
+  "name": "grasper-motion-render-audit",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Pinned, independent read-only glTF loader and official Khronos conformance checks",
+  "dependencies": {
+    "gltf-validator": "2.0.0-dev.3.10",
+    "three": "0.180.0"
+  }
+}
