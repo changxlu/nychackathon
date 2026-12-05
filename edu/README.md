@@ -1,0 +1,121 @@
+# /edu: scoring engine and web app (owner C)
+
+Scores a recorded session from telemetry alone, and serves the learner-facing web app. Python 3.9 or later, standard library only, tested on 3.13.
+
+## Run
+
+From the repo root:
+
+```bash
+# Score a session (prints the score output from AGENTS.md section 3)
+python -m edu.scorer sessions/fake_peg.jsonl --overlay-log edu/fixtures/fake_peg.overlay.jsonl
+python -m edu.scorer sessions/fake_peg_assessed.jsonl --overlay-log edu/fixtures/fake_peg_assessed.overlay.jsonl --history sessions --out /tmp/fake_peg_assessed.score.json
+
+# Web app on http://localhost:3000 (Practice, Courses, score page with replay)
+python -m edu.app
+
+# Tests
+python -m unittest discover -s edu/tests -t .
+
+# Regenerate the fake sessions and the placeholder case (output is byte-identical)
+python edu/tools/make_fake_session.py
+python edu/tools/make_placeholder_case.py
+```
+
+Exit code 0 means scored (pass or fail). Exit code 2 means an input broke a contract or could not be read; the message names the file, and the line where there is one.
+
+## What is here
+
+| Path | What |
+|---|---|
+| `contracts/tasks/fls_peg_transfer.json` | Contract 3 task file. Every target names its published source. |
+| `sessions/fake_peg.jsonl` | Fake practice attempt: 52.1 s, 0 drops, 2 spoken questions, 3 quiz answers. Fails on time. |
+| `sessions/fake_peg_assessed.jsonl` | Fake assessed attempt: 44.6 s, 0 drops. Passes. |
+| `edu/fixtures/fake_peg.overlay.jsonl`, `fake_peg_assessed.overlay.jsonl` | C's logs of the overlay commands sent during each fake session. The assessed one holds no cards. |
+| `edu/fixtures/assets/case_999/manifest.json` | Placeholder case manifest (liver, gallbladder, cystic duct, cystic artery). Not scan-derived. Use it with `--assets edu/fixtures/assets`. Its four sphere GLBs are not committed, because GLBs go through Git LFS (AGENTS.md 2.7); `python edu/tools/make_placeholder_case.py` writes them. |
+| `edu/scorer/` | The scorer. `SessionScorer` takes lines one at a time, so the WebSocket path can reuse it. |
+| `edu/tools/` | Generators for the fake sessions and the placeholder case. |
+| `edu/attending/` | In-task attending: decides which overlay cards to send and answers questions. See Phase 2 below. |
+| `edu/judge/` | Gate for AI feedback text: words only, with no number, verdict or official-sounding wording. |
+| `edu/reports/` | Program grid, insurer report and curriculum progress as data and file exports. No pages. |
+| `edu/data/` | Swappable data: quiz banks, rubrics and curricula. Adding one needs no code change. |
+| `edu/app/` | The web app: a standard-library server plus static pages, no build step and no network needed. |
+| `edu/tests/` | 105 tests covering the rules in AGENTS.md 2.6 and section 4, unreadable inputs, the web app, and Phase 2. |
+
+## Web app
+
+`python -m edu.app` serves three screens. There is no quiz tab: quizzes live in the task overlay (AGENTS.md 4.15).
+
+- **Practice:** what is ready to practice, and every recorded attempt found in `sessions/` and `unity/tools/samples/`, scored on request. Add folders with `--sessions DIR`.
+- **Courses:** all tracks, most marked "Coming soon". Edit `edu/app/catalog.json` to change them, the product name, or the note shown on a recording.
+- **Attempt:** the verdict and feedback from the scorer, each measure beside its target and published source, and a replay of the tool-tip paths with every recorded event to jump to.
+
+The pages never compute a score. Each request runs the scorer on the raw session file, so the screen, `/api/attempts/<id>/score` and the command line always agree. A recording that cannot be scored is listed with the reason. The replay draws only what the telemetry holds (tool-tip positions and jaw state) with a scale bar; it does not draw the board or pegs.
+
+## Phase 2: attending, judge, reports (no pages yet)
+
+```bash
+pip install -r edu/requirements.txt            # only the attending needs it (websockets, same pin as unity/tools)
+
+# Attending: connect before the task starts. --ask also answers questions typed in this terminal.
+python -m edu.attending --ask                   # ws://localhost:8765
+# Try it without Unity, against B's replay server:
+python unity/tools/replay_server.py unity/tools/samples/s_sample_peg.jsonl --port 8791 --auto-answer --exit-on-end &
+python -m edu.attending --url ws://localhost:8791 --once --sessions /tmp/attending
+
+# Reports on a generated mock cohort (invented learners, written outside the repo)
+python edu/tools/make_mock_cohort.py /tmp/cohort
+python -m edu.reports grid --sessions /tmp/cohort
+python -m edu.reports insurer --sessions /tmp/cohort --format md --out /tmp/insurer.md
+python -m edu.reports progress --sessions /tmp/cohort --curriculum laparoscopic_fundamentals
+```
+
+- **Task file for `chole_cvs`** (`contracts/tasks/chole_cvs.json`): B's eight step names. It has no numeric limits, because none has a published source.
+- **Rubrics** (`edu/data/rubrics/<task_id>.json`): sourced rules beyond numeric limits, judged by the scorer like any sourced limit, plus coaching tips. `chole_cvs` has two, both from the SAGES Safe Cholecystectomy Program: confirm the critical view before any clip or cut, and clip and cut only the cystic duct and artery. The "two views" in the coaching text is that program's doublet view (front and back) under strategy 1. A rule with no source is not judged. A program adjusts its rubric here without touching the Contract 3 task file. A rubric that is present but wrong stops the run: unknown event or step names, a duplicate rule ID, another task's `task_id`, or a `--rubrics` folder that does not exist. A rule that saw no clip or cut is reported as "not put to the test", not as followed.
+- **Attending** (`edu/attending/`): reads telemetry, sends `overlay_show` and `overlay_clear`, and writes `sessions/<session_id>.overlay.jsonl`. The app and the reports find that file beside the session; the scorer command takes it with `--overlay-log`. Bank cards follow B's card rules: they fire on `step_complete` or `critical_contact` (one caption fires on `drop`), one at a time, quizzes last 15 to 20 s, text under 12 words, at most 4 options, with `anchor` and `highlight` limited to structures in the case manifest. A card that has waited more than 12 s for its turn is dropped, so a question never arrives long after its moment. Assessed attempts get no cards. A line with an unusable `t` is ignored and never ends the session.
+- **Questions:** answers come from the quiz bank's own `faq` list by keyword, with no model. An answer shows at once in a screen corner, beside any bank card, and may run longer than 12 words. A typed question that gets help is answered with a `hint` card, which the scorer counts as an assist; "I do not have an answer" is a `caption` and is not counted; a spoken question is already counted through `talk_start`, so its answer is a `caption`. Any mode other than `practice` is treated as assessed: fixed answers about controls and safety only. A model-backed responder can be passed in; it is used in practice mode only, its text goes through the same word filter as the judge, and the fixed answer is used if it fails. Voice (microphone, transcription, speech) is not built yet.
+- **Judge** (`edu/judge/`): `coaching(score, rows, rubric, provider=None)`. With no provider it returns fixed tips chosen in code from the rubric. A provider is any function that takes the prompt and returns text. Model text is coaching in words only: it is shown only if it holds no numeral, no spelled-out count, no word about the verdict (pass, fail, success and the like) and no wording that implies an official assessment. The page shows the numbers and the verdict from the scorer beside it. This is a strict word filter, not a proof; it errs toward refusing text and using the fixed tips. The word "one" is allowed. No provider is wired in yet.
+- **Reports** (`edu/reports/`): the grid keeps practice and assessed apart; the insurer report covers assessed attempts only, lists each limit and rule with its source, and shows any assists or help flags recorded in an assessed attempt instead of hiding them; curriculum progress lists a requirement with no source without a "met" line. A recording counts once: a second file with the same session ID is listed as not scored, and so is a recording with no learner ID. Best and median time use completed attempts only. Attempts are ordered by session ID as text, which is chronological for the simulator's `s_YYYYMMDD_HHMMSS` names; "consecutive passes" is the longest run of passes in that order.
+- **Curricula** (`edu/data/curricula/`): one base program per surgery type. A site file with `"extends"` replaces the base's requirement for the same task and mode. `framework_reference` is a free-text label, `null` until the team confirms a framework; nothing here states that a learner meets an outside body's requirement.
+
+## How a score is produced
+
+- `time_s`: `task_end` minus `task_start`.
+- `drops`: number of `drop` events.
+- `path_m`: distance travelled by each tool tip between `task_start` and `task_end`, summed over tools. Raw positions, no smoothing.
+- `critical_contacts`: number of `critical_contact:<structure>` events.
+- Rubric rules: each sourced rule in `edu/data/rubrics/<task_id>.json` is judged from the events and counts toward `pass` like a sourced limit.
+- `pass`: true only if the attempt has `task_start`, `task_end` and every step, and every sourced `target` and `max` is met. Values are rounded first and then compared, so the number shown is the number judged.
+- `feedback`: plain sentences built in code from the numbers. The LLM judge can add coaching text later; it never changes numbers.
+
+Unknown tool, structure, step or event IDs stop the run, and so does a `case_id` with no manifest. The one exception is `case_000`, B's ID for box-trainer tasks with no anatomy; `null` is not accepted. A structure ID is valid only if the session's own case manifest (`assets/<case_id>/manifest.json`) lists it; `contracts/ids.json` is the register of names and does not add structures to a case.
+
+## Sources for the peg-transfer targets
+
+- **48 s target and "no drops":** FLS Technical Skills Proficiency-Based Training Curriculum, Scott and Ritter for the SAGES FLS committee, updated May 2019. Task 1 proficiency is 48 seconds with no objects dropped outside the field of view. https://www.flsprogram.org/wp-content/uploads/2014/02/Proficiency-Based-Curriculum-updated-May-2019-v24-.pdf
+- **300 s maximum:** FLS Manual Skills Written Instructions and Performance Guidelines, revised February 2014. https://www.flsprogram.org/wp-content/uploads/2014/03/Revised-Manual-Skills-Guidelines-February-2014.pdf
+
+`path_m` and `critical_contacts` have no published target for this task, so they are shown without a pass line.
+
+## Decisions made here that C can change
+
+1. **Simulated entrustment level.** Pass rate over one learner's attempts at one task in one mode: no passes is 1, under 50% is 2, under 80% or fewer than three attempts is 3, otherwise 4. A placeholder for the demo, in `entrustment_level()`.
+2. **What counts as an assist.** In practice mode: each `hint` card plus each push-to-talk question (`talk_start`), counted when asked even if the task ends before the answer. `label` and `caption` cards are not counted. In assessed mode spoken questions are not assists, and any hint or quiz card raises the flag `hint_or_quiz_in_assessed_mode`.
+3. **Overlay log.** Quiz results need to know what C sent, which is not in B's telemetry. The scorer reads a `.jsonl` whose first line names the session (`{"schema_version":1,"session_id":"..."}`), followed by the `overlay_show` commands C sent, each with a private `t` and, on quiz lines, a private `answer` (index of the correct option). A log for a different session is rejected, and cards outside the task window are not counted. Without a log, hints cannot be counted: the score carries `hints_uncounted_no_overlay_log`, and if answers exist `quiz.correct` is `null` with `quiz_unscored_no_overlay_log`.
+4. **No sourced targets.** If a task file has no sourced target at all, `pass` and `entrustment_level` are `null`.
+5. **No limit on `critical_contacts` for peg transfer.** The Contract 3 example in AGENTS.md shows `{"max":0}` with no source. Under 2.6 that gets no pass line, so the task file leaves it as a raw metric.
+
+## Open questions for the other owners
+
+- **B, `drop` meaning.** The published criterion is no objects dropped *outside the field of view*; an object dropped in view and picked up again is not penalized. Either `drop` is emitted only for objects that leave the view or cannot be retrieved, or our pass line is stricter than the source it cites.
+- **B, timing.** FLS times the task from first touch of the first object to release of the last. `task_start` and `task_end` should be emitted at those moments for the 48 s comparison to be fair.
+- **B, peg object IDs.** There is no ID for the peg objects, so the fake sessions carry `contact: null`. If the real build reports contact with an ID that is not in `contracts/ids.json`, the scorer stops with an error.
+
+Nothing here touches another owner's folder. The placeholder case sits under `/edu` because `/assets` is A's and its GLBs go through Git LFS. A's real cases (`case_001`, `case_002`, on unmerged `a/` branches when this was written) follow Contract 1, so sessions that name them will validate against the real manifests with no change here.
+
+## Live link to the simulator
+
+    pip install -r edu/requirements.txt
+    python -m edu.app --live            # simulator at ws://localhost:8765; --sim-url to change
+
+Off by default. With `--live` the Practice page shows "Start in the simulator" for each ready task. It sends the Contract 4 `task_launch` command, the attending runs on the incoming telemetry and writes `sessions/<session_id>.overlay.jsonl`, and the score page opens when `task_end` arrives. The score is still computed from the session file the simulator wrote, so the app and the simulator must share the `sessions` folder. With no simulator the button reports "not connected" and recorded attempts work as before. Tested against a stand-in socket server only (`edu/tests/test_live.py`); not yet run against Unity.

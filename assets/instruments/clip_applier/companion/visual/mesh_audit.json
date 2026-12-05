@@ -1,0 +1,1136 @@
+{
+  "asset": "clip_applier.glb",
+  "sha256": "7fa6c49bf0c430ec24d50fabdc72cac9dbc2a776a47b82979679977ad011b9b5",
+  "size_bytes": 164144,
+  "bin_sha256": "5cf443a4b9ee26c1d4f692af4e66c8abb8b39e3b43cc67856024947607690b3c",
+  "bin_size_bytes": 156396,
+  "accessors": 20,
+  "buffer_views": 20,
+  "nodes_visible_scene": 8,
+  "meshes": 6,
+  "materials": 6,
+  "submeshes_indexed_primitives": 6,
+  "primitives_per_base_pass": 6,
+  "per_instance_triangles": 5586,
+  "attribute_vertices": 4954,
+  "comparison_budget_triangles": 9008,
+  "lod_required": false,
+  "camera_count": 0,
+  "animation_tracks": 0,
+  "units": "metres unless suffixed",
+  "parts": [
+    {
+      "name": "clip_applier_shaft",
+      "parent": "clip_applier_root",
+      "material": {
+        "name": "clip_applier_shaft_surface",
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.396755230726,
+            0.473531496148,
+            0.552011401512,
+            1.0
+          ],
+          "metallicFactor": 0.58,
+          "roughnessFactor": 0.32
+        },
+        "alphaMode": "OPAQUE",
+        "doubleSided": false
+      },
+      "primitives_per_instance": 1,
+      "normal_max_length_error": 3.5599e-08,
+      "triangles": 908,
+      "gltf_attribute_vertices": 792,
+      "unique_positions": 452,
+      "body_count": 1,
+      "watertight_exact_position_weld": true,
+      "winding_consistent": true,
+      "min_triangle_area_mm2": 0.012033897473,
+      "mesh_volume_mm3": 6431.585462123706,
+      "bounds_root_m": [
+        [
+          -0.003349999897,
+          -0.003349999897,
+          0.0
+        ],
+        [
+          0.003349999897,
+          0.003349999897,
+          0.331620007753
+        ]
+      ]
+    },
+    {
+      "name": "clip_applier_jaw_left",
+      "parent": "clip_applier_root",
+      "material": {
+        "name": "clip_applier_jaw_left_surface",
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.30498731407,
+            0.376262122991,
+            0.439657173841,
+            1.0
+          ],
+          "metallicFactor": 0.58,
+          "roughnessFactor": 0.32
+        },
+        "alphaMode": "OPAQUE",
+        "doubleSided": false
+      },
+      "primitives_per_instance": 1,
+      "normal_max_length_error": 3.216e-08,
+      "triangles": 334,
+      "gltf_attribute_vertices": 351,
+      "unique_positions": 167,
+      "body_count": 1,
+      "watertight_exact_position_weld": true,
+      "winding_consistent": true,
+      "min_triangle_area_mm2": 0.001658589636,
+      "mesh_volume_mm3": 51.239726258503,
+      "bounds_root_m": [
+        [
+          -0.001449999982,
+          -0.001549159992,
+          0.328450780055
+        ],
+        [
+          0.001040000003,
+          0.004211000167,
+          0.347720000818
+        ]
+      ]
+    },
+    {
+      "name": "clip_applier_jaw_right",
+      "parent": "clip_applier_root",
+      "material": {
+        "name": "clip_applier_jaw_right_surface",
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.30498731407,
+            0.376262122991,
+            0.439657173841,
+            1.0
+          ],
+          "metallicFactor": 0.58,
+          "roughnessFactor": 0.32
+        },
+        "alphaMode": "OPAQUE",
+        "doubleSided": false
+      },
+      "primitives_per_instance": 1,
+      "normal_max_length_error": 3.216e-08,
+      "triangles": 334,
+      "gltf_attribute_vertices": 351,
+      "unique_positions": 167,
+      "body_count": 1,
+      "watertight_exact_position_weld": true,
+      "winding_consistent": true,
+      "min_triangle_area_mm2": 0.001658589636,
+      "mesh_volume_mm3": 51.239726258503,
+      "bounds_root_m": [
+        [
+          -0.001040000003,
+          -0.004211000167,
+          0.328450780055
+        ],
+        [
+          0.001449999982,
+          0.001549159992,
+          0.347720000818
+        ]
+      ]
+    },
+    {
+      "name": "clip_applier_hinge",
+      "parent": "clip_applier_root",
+      "material": {
+        "name": "clip_applier_hinge_surface",
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.132868321554,
+            0.1844749945,
+            0.25015828473,
+            1.0
+          ],
+          "metallicFactor": 0.58,
+          "roughnessFactor": 0.32
+        },
+        "alphaMode": "OPAQUE",
+        "doubleSided": false
+      },
+      "primitives_per_instance": 1,
+      "normal_max_length_error": 2.8138e-08,
+      "triangles": 476,
+      "gltf_attribute_vertices": 480,
+      "unique_positions": 240,
+      "body_count": 1,
+      "watertight_exact_position_weld": true,
+      "winding_consistent": true,
+      "min_triangle_area_mm2": 0.002501826897,
+      "mesh_volume_mm3": 13.137878954132,
+      "bounds_root_m": [
+        [
+          -0.002880000044,
+          -0.001139999949,
+          0.328860000051
+        ],
+        [
+          0.002880000044,
+          0.001139999949,
+          0.331139999949
+        ]
+      ]
+    },
+    {
+      "name": "clip_applier_handle",
+      "parent": "clip_applier_root",
+      "material": {
+        "name": "clip_applier_handle_surface",
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.019382360957,
+            0.034339806809,
+            0.048171824227,
+            1.0
+          ],
+          "metallicFactor": 0,
+          "roughnessFactor": 0.55
+        },
+        "alphaMode": "OPAQUE",
+        "doubleSided": false
+      },
+      "primitives_per_instance": 1,
+      "normal_max_length_error": 4.4363e-08,
+      "triangles": 3382,
+      "gltf_attribute_vertices": 2814,
+      "unique_positions": 1689,
+      "body_count": 1,
+      "watertight_exact_position_weld": true,
+      "winding_consistent": true,
+      "min_triangle_area_mm2": 5.8844037e-05,
+      "mesh_volume_mm3": 21377.216756304406,
+      "bounds_root_m": [
+        [
+          -0.007005330175,
+          -0.07477440685,
+          -0.069790817797
+        ],
+        [
+          0.007025519852,
+          0.00800000038,
+          0.003195370082
+        ]
+      ]
+    },
+    {
+      "name": "clip_applier_clip",
+      "parent": "clip_applier_clip_mount",
+      "material": {
+        "name": "clip_applier_clip_surface",
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.665387298282,
+            0.366252595599,
+            0.095307466631,
+            1.0
+          ],
+          "metallicFactor": 0.58,
+          "roughnessFactor": 0.32
+        },
+        "alphaMode": "OPAQUE",
+        "doubleSided": false
+      },
+      "primitives_per_instance": 1,
+      "normal_max_length_error": 0.0,
+      "triangles": 152,
+      "gltf_attribute_vertices": 166,
+      "unique_positions": 78,
+      "body_count": 1,
+      "watertight_exact_position_weld": true,
+      "winding_consistent": true,
+      "min_triangle_area_mm2": 0.039651765032,
+      "mesh_volume_mm3": 7.336631443729,
+      "bounds_root_m": [
+        [
+          -0.00039999999,
+          -0.003220000071,
+          0.33665513
+        ],
+        [
+          0.00039999999,
+          0.003220000071,
+          0.347000000113
+        ]
+      ]
+    }
+  ],
+  "clip_formed": {
+    "triangles": 152,
+    "gltf_attribute_vertices": 166,
+    "unique_positions": 78,
+    "body_count": 1,
+    "watertight_exact_position_weld": true,
+    "winding_consistent": true,
+    "min_triangle_area_mm2": 0.013476694054,
+    "mesh_volume_mm3": 2.372495299145,
+    "bounds_root_m": [
+      [
+        -0.00039999999,
+        -0.00097351009,
+        0.33661503
+      ],
+      [
+        0.00039999999,
+        0.00097351009,
+        0.347274860122
+      ]
+    ]
+  },
+  "morph_normal_max_endpoint_length_error": 3.6511e-08,
+  "mesh_position_or_normal_repairs": 0,
+  "nose_reach": {
+    "open": {
+      "closure": 0.0,
+      "position_root_m": [
+        0.0,
+        0.0,
+        0.347720000818
+      ],
+      "pair_witnesses": {
+        "clip_applier_jaw_left": {
+          "zero_based_position_accessor_row": 150,
+          "representative_vertex_jaw_local_m": [
+            -0.001040000003,
+            0.003529600101,
+            0.017720000818
+          ],
+          "root_y_minmax_at_axial_max_m": [
+            0.003529600101,
+            0.003529600101
+          ],
+          "distal_plane_z_root_m": 0.347720000818,
+          "nose_edge_midpoint_root_m": [
+            0.0,
+            0.003529600101,
+            0.347720000818
+          ]
+        },
+        "clip_applier_jaw_right": {
+          "zero_based_position_accessor_row": 5,
+          "representative_vertex_jaw_local_m": [
+            -0.001040000003,
+            -0.003529600101,
+            0.017720000818
+          ],
+          "root_y_minmax_at_axial_max_m": [
+            -0.003529600101,
+            -0.003529600101
+          ],
+          "distal_plane_z_root_m": 0.347720000818,
+          "nose_edge_midpoint_root_m": [
+            0.0,
+            -0.003529600101,
+            0.347720000818
+          ]
+        }
+      },
+      "definition": "Maximum +Z plane of each posed jaw; take its transverse width midpoint, then the midpoint between the two jaws. Reach datum on the axis, often in air; not an eligible face, an inner clip tip or a point that rotates with a single jaw."
+    },
+    "full_stroke": {
+      "closure": 1.0,
+      "position_root_m": [
+        0.0,
+        0.0,
+        0.348074072223
+      ],
+      "pair_witnesses": {
+        "clip_applier_jaw_left": {
+          "zero_based_position_accessor_row": 153,
+          "representative_vertex_jaw_local_m": [
+            -0.001040000003,
+            0.004025999922,
+            0.017699999735
+          ],
+          "root_y_minmax_at_axial_max_m": [
+            0.001681243367,
+            0.001681243367
+          ],
+          "distal_plane_z_root_m": 0.348074072223,
+          "nose_edge_midpoint_root_m": [
+            0.0,
+            0.001681243367,
+            0.348074072223
+          ]
+        },
+        "clip_applier_jaw_right": {
+          "zero_based_position_accessor_row": 2,
+          "representative_vertex_jaw_local_m": [
+            -0.001040000003,
+            -0.004025999922,
+            0.017699999735
+          ],
+          "root_y_minmax_at_axial_max_m": [
+            -0.001681243367,
+            -0.001681243367
+          ],
+          "distal_plane_z_root_m": 0.348074072223,
+          "nose_edge_midpoint_root_m": [
+            0.0,
+            -0.001681243367,
+            0.348074072223
+          ]
+        }
+      },
+      "definition": "Maximum +Z plane of each posed jaw; take its transverse width midpoint, then the midpoint between the two jaws. Reach datum on the axis, often in air; not an eligible face, an inner clip tip or a point that rotates with a single jaw."
+    }
+  },
+  "shaft": {
+    "straight_station_interval_m": [
+      0.0,
+      0.321000009775
+    ],
+    "straight_span_m": 0.321000009775,
+    "default_station_m": 0.160500004888,
+    "mesh_vertex_ring_radius_range_m": [
+      0.0024999961,
+      0.002500005085
+    ],
+    "straight_mesh_diameter_across_x_m": 0.004999999888,
+    "housing_max_diameter_across_x_m": 0.006699999794,
+    "ring_vertices_at_each_end": 40,
+    "through_span_side_triangles": 80,
+    "method": "Matching x,y vertex rings near r=0.0025 m joined by axial side triangles. Taper/fork excluded. Cross-component handle overlap at junction is not a physical trocar datum."
+  },
+  "closure_seat_angles": {
+    "definition": "Included angle between distal unit tangents of the two flat seat planes, in the median YZ section. Signed pitch = atan2(tangent.y, tangent.z); it is not the angle at the rounded bight, a tip bevel or a cutting angle. There is no cutting blade.",
+    "jaw_left": {
+      "open_bed_pitch_deg": 10.203979950847,
+      "full_stroke_bed_pitch_deg": 2.703979950847,
+      "linear_slope_dy_dz_open": 0.180000112241,
+      "open_intercept_jaw_local_m": 0.000159997943,
+      "indexed_triangles_zero_based": [
+        56,
+        57,
+        58,
+        59
+      ],
+      "triangle_scope": "Flat central clip seat only; not the outer lips, tang, tip chamfer, tissue target or full jaw."
+    },
+    "jaw_right": {
+      "open_bed_pitch_deg": -10.203979950847,
+      "full_stroke_bed_pitch_deg": -2.703979950847,
+      "linear_slope_dy_dz_open": -0.180000112241,
+      "open_intercept_jaw_local_m": -0.000159997943,
+      "indexed_triangles_zero_based": [
+        56,
+        57,
+        58,
+        59
+      ],
+      "triangle_scope": "Flat central clip seat only; not the outer lips, tang, tip chamfer, tissue target or full jaw."
+    },
+    "included_open_deg": 20.407959901694,
+    "included_full_stroke_deg": 5.407959901694,
+    "relative_angular_travel_deg": 15.0,
+    "travel_per_jaw_deg": 7.5
+  },
+  "upper_median_tip_lead_in": {
+    "primitive_face_zero_based": 96,
+    "angle_from_distal_axis_to_lead_in_open_deg": 27.751262489487,
+    "angle_from_distal_axis_to_lead_in_full_deg": 20.251262489487,
+    "scope": "Local central nose chamfer in the side section, not the flat seat, a cutting blade, or final aperture."
+  },
+  "clip_endpoints": {
+    "loaded": {
+      "closure": 0.0,
+      "Formed_weight_gltf": 0.0,
+      "paired_inner_distal_vertices_vertical_separation_m": 0.0055999998,
+      "paired_inner_distal_vertices_z_root_m": 0.347000000113,
+      "outermost_tip_vertex_reach_z_root_m": 0.347000000113,
+      "clip_max_width_across_x_m": 0.00079999998,
+      "clip_mesh_volume_mm3": 7.336631443729,
+      "definition": "Track the two inner-edge rows of the original distal end cap, not each jaw nose or the global minimum distance across the connected U-shaped clip."
+    },
+    "formed": {
+      "closure": 1.0,
+      "Formed_weight_gltf": 1.0,
+      "paired_inner_distal_vertices_vertical_separation_m": 0.00169305969,
+      "paired_inner_distal_vertices_z_root_m": 0.347220040118,
+      "outermost_tip_vertex_reach_z_root_m": 0.347274860122,
+      "clip_max_width_across_x_m": 0.00079999998,
+      "clip_mesh_volume_mm3": 2.372495299145,
+      "definition": "Track the two inner-edge rows of the original distal end cap, not each jaw nose or the global minimum distance across the connected U-shaped clip."
+    }
+  },
+  "straight_arm_to_moving_bed_signed_distances": [
+    {
+      "parent": "clip_applier_jaw_left",
+      "straight_arm_witness_rows": [
+        75,
+        76,
+        80,
+        81,
+        82,
+        158,
+        159,
+        163,
+        164,
+        165
+      ],
+      "signed_convention": "Positive points into the jaw bed; negative is distance away, toward the median plane. Evaluation at outer corner vertices, not the whole solid.",
+      "samples": 101,
+      "max_abs_residual_m": 8.56854e-07,
+      "signed_range_over_scan_m": [
+        -8.56854e-07,
+        4.12337e-07
+      ],
+      "worst_sample_closure": 0.76,
+      "open_signed_range_m": [
+        1.96e-10,
+        1.115e-09
+      ],
+      "full_stroke_signed_range_m": [
+        2.899e-09,
+        3.4e-09
+      ]
+    },
+    {
+      "parent": "clip_applier_jaw_right",
+      "straight_arm_witness_rows": [
+        0,
+        1,
+        2,
+        6,
+        7,
+        83,
+        84,
+        85,
+        89,
+        90
+      ],
+      "signed_convention": "Positive points into the jaw bed; negative is distance away, toward the median plane. Evaluation at outer corner vertices, not the whole solid.",
+      "samples": 101,
+      "max_abs_residual_m": 8.56854e-07,
+      "signed_range_over_scan_m": [
+        -8.56854e-07,
+        4.12337e-07
+      ],
+      "worst_sample_closure": 0.76,
+      "open_signed_range_m": [
+        1.96e-10,
+        1.115e-09
+      ],
+      "full_stroke_signed_range_m": [
+        2.899e-09,
+        3.4e-09
+      ]
+    }
+  ],
+  "sample_pair_intersections_mm3": [
+    {
+      "closure": 0.0,
+      "parts": [
+        "clip_applier_shaft",
+        "clip_applier_jaw_left"
+      ],
+      "intersection_mm3": 0.0
+    },
+    {
+      "closure": 0.0,
+      "parts": [
+        "clip_applier_shaft",
+        "clip_applier_jaw_right"
+      ],
+      "intersection_mm3": 0.0
+    },
+    {
+      "closure": 0.0,
+      "parts": [
+        "clip_applier_shaft",
+        "clip_applier_hinge"
+      ],
+      "intersection_mm3": 0.0
+    },
+    {
+      "closure": 0.0,
+      "parts": [
+        "clip_applier_shaft",
+        "clip_applier_handle"
+      ],
+      "intersection_mm3": 0.007947692828
+    },
+    {
+      "closure": 0.0,
+      "parts": [
+        "clip_applier_shaft",
+        "clip_applier_clip"
+      ],
+      "intersection_mm3": 0.0
+    },
+    {
+      "closure": 0.0,
+      "parts": [
+        "clip_applier_jaw_left",
+        "clip_applier_jaw_right"
+      ],
+      "intersection_mm3": 0.0
+    },
+    {
+      "closure": 0.0,
+      "parts": [
+        "clip_applier_jaw_left",
+        "clip_applier_hinge"
+      ],
+      "intersection_mm3": 0.0
+    },
+    {
+      "closure": 0.0,
+      "parts": [
+        "clip_applier_jaw_left",
+        "clip_applier_handle"
+      ],
+      "intersection_mm3": 0.0
+    },
+    {
+      "closure": 0.0,
+      "parts": [
+        "clip_applier_jaw_left",
+        "clip_applier_clip"
+      ],
+      "intersection_mm3": 7.717352e-06
+    },
+    {
+      "closure": 0.0,
+      "parts": [
+        "clip_applier_jaw_right",
+        "clip_applier_hinge"
+      ],
+      "intersection_mm3": 0.0
+    },
+    {
+      "closure": 0.0,
+      "parts": [
+        "clip_applier_jaw_right",
+        "clip_applier_handle"
+      ],
+      "intersection_mm3": 0.0
+    },
+    {
+      "closure": 0.0,
+      "parts": [
+        "clip_applier_jaw_right",
+        "clip_applier_clip"
+      ],
+      "intersection_mm3": 7.717352e-06
+    },
+    {
+      "closure": 0.0,
+      "parts": [
+        "clip_applier_hinge",
+        "clip_applier_handle"
+      ],
+      "intersection_mm3": 0.0
+    },
+    {
+      "closure": 0.0,
+      "parts": [
+        "clip_applier_hinge",
+        "clip_applier_clip"
+      ],
+      "intersection_mm3": 0.0
+    },
+    {
+      "closure": 0.0,
+      "parts": [
+        "clip_applier_handle",
+        "clip_applier_clip"
+      ],
+      "intersection_mm3": 0.0
+    },
+    {
+      "closure": 0.25,
+      "parts": [
+        "clip_applier_shaft",
+        "clip_applier_jaw_left"
+      ],
+      "intersection_mm3": 0.0
+    },
+    {
+      "closure": 0.25,
+      "parts": [
+        "clip_applier_shaft",
+        "clip_applier_jaw_right"
+      ],
+      "intersection_mm3": 0.0
+    },
+    {
+      "closure": 0.25,
+      "parts": [
+        "clip_applier_shaft",
+        "clip_applier_hinge"
+      ],
+      "intersection_mm3": 0.0
+    },
+    {
+      "closure": 0.25,
+      "parts": [
+        "clip_applier_shaft",
+        "clip_applier_handle"
+      ],
+      "intersection_mm3": 0.007947692828
+    },
+    {
+      "closure": 0.25,
+      "parts": [
+        "clip_applier_shaft",
+        "clip_applier_clip"
+      ],
+      "intersection_mm3": 0.0
+    },
+    {
+      "closure": 0.25,
+      "parts": [
+        "clip_applier_jaw_left",
+        "clip_applier_jaw_right"
+      ],
+      "intersection_mm3": 0.0
+    },
+    {
+      "closure": 0.25,
+      "parts": [
+        "clip_applier_jaw_left",
+        "clip_applier_hinge"
+      ],
+      "intersection_mm3": 0.0
+    },
+    {
+      "closure": 0.25,
+      "parts": [
+        "clip_applier_jaw_left",
+        "clip_applier_handle"
+      ],
+      "intersection_mm3": 0.0
+    },
+    {
+      "closure": 0.25,
+      "parts": [
+        "clip_applier_jaw_left",
+        "clip_applier_clip"
+      ],
+      "intersection_mm3": 0.001424113602
+    },
+    {
+      "closure": 0.25,
+      "parts": [
+        "clip_applier_jaw_right",
+        "clip_applier_hinge"
+      ],
+      "intersection_mm3": 0.0
+    },
+    {
+      "closure": 0.25,
+      "parts": [
+        "clip_applier_jaw_right",
+        "clip_applier_handle"
+      ],
+      "intersection_mm3": 0.0
+    },
+    {
+      "closure": 0.25,
+      "parts": [
+        "clip_applier_jaw_right",
+        "clip_applier_clip"
+      ],
+      "intersection_mm3": 0.001424113602
+    },
+    {
+      "closure": 0.25,
+      "parts": [
+        "clip_applier_hinge",
+        "clip_applier_handle"
+      ],
+      "intersection_mm3": 0.0
+    },
+    {
+      "closure": 0.25,
+      "parts": [
+        "clip_applier_hinge",
+        "clip_applier_clip"
+      ],
+      "intersection_mm3": 0.0
+    },
+    {
+      "closure": 0.25,
+      "parts": [
+        "clip_applier_handle",
+        "clip_applier_clip"
+      ],
+      "intersection_mm3": 0.0
+    },
+    {
+      "closure": 0.5,
+      "parts": [
+        "clip_applier_shaft",
+        "clip_applier_jaw_left"
+      ],
+      "intersection_mm3": 0.0
+    },
+    {
+      "closure": 0.5,
+      "parts": [
+        "clip_applier_shaft",
+        "clip_applier_jaw_right"
+      ],
+      "intersection_mm3": 0.0
+    },
+    {
+      "closure": 0.5,
+      "parts": [
+        "clip_applier_shaft",
+        "clip_applier_hinge"
+      ],
+      "intersection_mm3": 0.0
+    },
+    {
+      "closure": 0.5,
+      "parts": [
+        "clip_applier_shaft",
+        "clip_applier_handle"
+      ],
+      "intersection_mm3": 0.007947692828
+    },
+    {
+      "closure": 0.5,
+      "parts": [
+        "clip_applier_shaft",
+        "clip_applier_clip"
+      ],
+      "intersection_mm3": 0.0
+    },
+    {
+      "closure": 0.5,
+      "parts": [
+        "clip_applier_jaw_left",
+        "clip_applier_jaw_right"
+      ],
+      "intersection_mm3": 0.0
+    },
+    {
+      "closure": 0.5,
+      "parts": [
+        "clip_applier_jaw_left",
+        "clip_applier_hinge"
+      ],
+      "intersection_mm3": 0.0
+    },
+    {
+      "closure": 0.5,
+      "parts": [
+        "clip_applier_jaw_left",
+        "clip_applier_handle"
+      ],
+      "intersection_mm3": 0.0
+    },
+    {
+      "closure": 0.5,
+      "parts": [
+        "clip_applier_jaw_left",
+        "clip_applier_clip"
+      ],
+      "intersection_mm3": 0.0
+    },
+    {
+      "closure": 0.5,
+      "parts": [
+        "clip_applier_jaw_right",
+        "clip_applier_hinge"
+      ],
+      "intersection_mm3": 0.0
+    },
+    {
+      "closure": 0.5,
+      "parts": [
+        "clip_applier_jaw_right",
+        "clip_applier_handle"
+      ],
+      "intersection_mm3": 0.0
+    },
+    {
+      "closure": 0.5,
+      "parts": [
+        "clip_applier_jaw_right",
+        "clip_applier_clip"
+      ],
+      "intersection_mm3": 0.0
+    },
+    {
+      "closure": 0.5,
+      "parts": [
+        "clip_applier_hinge",
+        "clip_applier_handle"
+      ],
+      "intersection_mm3": 0.0
+    },
+    {
+      "closure": 0.5,
+      "parts": [
+        "clip_applier_hinge",
+        "clip_applier_clip"
+      ],
+      "intersection_mm3": 0.0
+    },
+    {
+      "closure": 0.5,
+      "parts": [
+        "clip_applier_handle",
+        "clip_applier_clip"
+      ],
+      "intersection_mm3": 0.0
+    },
+    {
+      "closure": 0.75,
+      "parts": [
+        "clip_applier_shaft",
+        "clip_applier_jaw_left"
+      ],
+      "intersection_mm3": 0.0
+    },
+    {
+      "closure": 0.75,
+      "parts": [
+        "clip_applier_shaft",
+        "clip_applier_jaw_right"
+      ],
+      "intersection_mm3": 0.0
+    },
+    {
+      "closure": 0.75,
+      "parts": [
+        "clip_applier_shaft",
+        "clip_applier_hinge"
+      ],
+      "intersection_mm3": 0.0
+    },
+    {
+      "closure": 0.75,
+      "parts": [
+        "clip_applier_shaft",
+        "clip_applier_handle"
+      ],
+      "intersection_mm3": 0.007947692828
+    },
+    {
+      "closure": 0.75,
+      "parts": [
+        "clip_applier_shaft",
+        "clip_applier_clip"
+      ],
+      "intersection_mm3": 0.0
+    },
+    {
+      "closure": 0.75,
+      "parts": [
+        "clip_applier_jaw_left",
+        "clip_applier_jaw_right"
+      ],
+      "intersection_mm3": 0.0
+    },
+    {
+      "closure": 0.75,
+      "parts": [
+        "clip_applier_jaw_left",
+        "clip_applier_hinge"
+      ],
+      "intersection_mm3": 0.0
+    },
+    {
+      "closure": 0.75,
+      "parts": [
+        "clip_applier_jaw_left",
+        "clip_applier_handle"
+      ],
+      "intersection_mm3": 0.0
+    },
+    {
+      "closure": 0.75,
+      "parts": [
+        "clip_applier_jaw_left",
+        "clip_applier_clip"
+      ],
+      "intersection_mm3": 0.0
+    },
+    {
+      "closure": 0.75,
+      "parts": [
+        "clip_applier_jaw_right",
+        "clip_applier_hinge"
+      ],
+      "intersection_mm3": 0.0
+    },
+    {
+      "closure": 0.75,
+      "parts": [
+        "clip_applier_jaw_right",
+        "clip_applier_handle"
+      ],
+      "intersection_mm3": 0.0
+    },
+    {
+      "closure": 0.75,
+      "parts": [
+        "clip_applier_jaw_right",
+        "clip_applier_clip"
+      ],
+      "intersection_mm3": 0.0
+    },
+    {
+      "closure": 0.75,
+      "parts": [
+        "clip_applier_hinge",
+        "clip_applier_handle"
+      ],
+      "intersection_mm3": 0.0
+    },
+    {
+      "closure": 0.75,
+      "parts": [
+        "clip_applier_hinge",
+        "clip_applier_clip"
+      ],
+      "intersection_mm3": 0.0
+    },
+    {
+      "closure": 0.75,
+      "parts": [
+        "clip_applier_handle",
+        "clip_applier_clip"
+      ],
+      "intersection_mm3": 0.0
+    },
+    {
+      "closure": 1.0,
+      "parts": [
+        "clip_applier_shaft",
+        "clip_applier_jaw_left"
+      ],
+      "intersection_mm3": 0.0
+    },
+    {
+      "closure": 1.0,
+      "parts": [
+        "clip_applier_shaft",
+        "clip_applier_jaw_right"
+      ],
+      "intersection_mm3": 0.0
+    },
+    {
+      "closure": 1.0,
+      "parts": [
+        "clip_applier_shaft",
+        "clip_applier_hinge"
+      ],
+      "intersection_mm3": 0.0
+    },
+    {
+      "closure": 1.0,
+      "parts": [
+        "clip_applier_shaft",
+        "clip_applier_handle"
+      ],
+      "intersection_mm3": 0.007947692828
+    },
+    {
+      "closure": 1.0,
+      "parts": [
+        "clip_applier_shaft",
+        "clip_applier_clip"
+      ],
+      "intersection_mm3": 0.0
+    },
+    {
+      "closure": 1.0,
+      "parts": [
+        "clip_applier_jaw_left",
+        "clip_applier_jaw_right"
+      ],
+      "intersection_mm3": 0.0
+    },
+    {
+      "closure": 1.0,
+      "parts": [
+        "clip_applier_jaw_left",
+        "clip_applier_hinge"
+      ],
+      "intersection_mm3": 0.0
+    },
+    {
+      "closure": 1.0,
+      "parts": [
+        "clip_applier_jaw_left",
+        "clip_applier_handle"
+      ],
+      "intersection_mm3": 0.0
+    },
+    {
+      "closure": 1.0,
+      "parts": [
+        "clip_applier_jaw_left",
+        "clip_applier_clip"
+      ],
+      "intersection_mm3": 2.6866457e-05
+    },
+    {
+      "closure": 1.0,
+      "parts": [
+        "clip_applier_jaw_right",
+        "clip_applier_hinge"
+      ],
+      "intersection_mm3": 0.0
+    },
+    {
+      "closure": 1.0,
+      "parts": [
+        "clip_applier_jaw_right",
+        "clip_applier_handle"
+      ],
+      "intersection_mm3": 0.0
+    },
+    {
+      "closure": 1.0,
+      "parts": [
+        "clip_applier_jaw_right",
+        "clip_applier_clip"
+      ],
+      "intersection_mm3": 2.6866457e-05
+    },
+    {
+      "closure": 1.0,
+      "parts": [
+        "clip_applier_hinge",
+        "clip_applier_handle"
+      ],
+      "intersection_mm3": 0.0
+    },
+    {
+      "closure": 1.0,
+      "parts": [
+        "clip_applier_hinge",
+        "clip_applier_clip"
+      ],
+      "intersection_mm3": 0.0
+    },
+    {
+      "closure": 1.0,
+      "parts": [
+        "clip_applier_handle",
+        "clip_applier_clip"
+      ],
+      "intersection_mm3": 0.0
+    }
+  ],
+  "pair_intersection_method": "Fifteen visible-part pairs at five symmetric closures. Exact-position weld, trimesh + Manifold float booleans in mm with origin near the geometry; not a continuous test, contact solver, CAD tolerance or collider verification. Tiny positive/sliver values on coincident clip-seat faces are not proof of mechanical penetration. Fixed handle/shaft retain a small tessellated union overlap at the static coupling; no moving joint there.",
+  "clip_morph_scope": "Topologically valid both endpoints; the approximate formed band is not incompressible and endpoints retain an opening. Do not infer force, duct closure or material physics.",
+  "render_scope": "6 primitive submissions if each primitive is drawn once in one base pass. Unity batching, draw calls, shadows, XR FPS, import, tissue behaviour and runtime deliberately untested."
+}

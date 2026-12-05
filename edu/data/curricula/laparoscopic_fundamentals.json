@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "id": "laparoscopic_fundamentals",
+  "title": "Fundamentals of laparoscopic surgery",
+  "surgery_type": "laparoscopic_fundamentals",
+  "framework_reference": null,
+  "requirements": [
+    {
+      "task_id": "fls_peg_transfer",
+      "mode": "assessed",
+      "consecutive_passes": 2,
+      "source": "FLS Technical Skills Proficiency-Based Training Curriculum (Scott and Ritter, SAGES FLS committee, updated May 2019), Task 1: two consecutive repetitions at the proficiency level."
+    }
+  ]
+}
