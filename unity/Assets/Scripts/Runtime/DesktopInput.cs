@@ -187,11 +187,17 @@ namespace SurgSim
             if (Input.GetKey(KeyCode.W)) away += keySpeed * dt;
             if (Input.GetKey(KeyCode.S)) away -= keySpeed * dt;
 
-            Vector3 p = _active.TargetPosition + AxisRight * right + AxisUp * up + AxisAway * away;
-            p.x = Mathf.Clamp(p.x, Min.x, Max.x);
-            p.y = Mathf.Clamp(p.y, Min.y, Max.y);
-            p.z = Mathf.Clamp(p.z, Min.z, Max.z);
-            _active.TargetPosition = p;
+            // Only real input moves the tip. Without this guard the clamp below pulled the active tool back into
+            // the reach box every frame with no input at all, fighting scripted poses (autopilot, scripted demo)
+            // whenever no shell screen blocked this component, e.g. under -skipHome.
+            if (right != 0f || up != 0f || away != 0f)
+            {
+                Vector3 p = _active.TargetPosition + AxisRight * right + AxisUp * up + AxisAway * away;
+                p.x = Mathf.Clamp(p.x, Min.x, Max.x);
+                p.y = Mathf.Clamp(p.y, Min.y, Max.y);
+                p.z = Mathf.Clamp(p.z, Min.z, Max.z);
+                _active.TargetPosition = p;
+            }
 
             // A click on an overlay button (quiz option, mic) belongs to the overlay, not the jaw.
             // A hidden grasper is swapped out for an instrument (InstrumentRack): the action is the
