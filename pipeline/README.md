@@ -217,3 +217,19 @@ python pipeline/build_tissue_textures.py DSAD_DIR assets/materials/tissue
 - The photos are of other patients. They give an organ a real surface pattern, not that case's appearance. The normal maps are estimated from photo brightness, not measured. The dataset has no gallbladder, duct or vessel class.
 - The structure GLBs carry no UVs. Apply these by projecting along the three world axes (triplanar) in the shader. Not tested in Unity.
 - The dataset is 2D photos, so it cannot replace the CT cases as a source of anatomy.
+
+## Segment a CT on Modal
+
+`segment_modal.py` runs TotalSegmentator's `total` task (Apache-2.0 weights) on [Modal](https://modal.com) and returns a multilabel mask that `build_case.py` reads. It is optional: the committed cases need no GPU.
+
+```bash
+pip install modal nibabel && python3 -m modal setup   # once; local Python 3.11 or later, or pin as the script does
+modal run pipeline/segment_modal.py --ct CT.nii.gz --out MASK.nii.gz
+python pipeline/build_case.py MASK.nii.gz OUTPUT/case_901 --source "dataset and case attribution"
+```
+
+- Public de-identified scans only (AGENTS.md 2.8). The script rebuilds the NIfTI header locally, so only voxels and the affine are uploaded.
+- Runs on CPU (16 cores) by default, because Modal credits without a payment method do not allow GPUs. `--fast` uses the 3 mm model. `SEGMENT_GPU=T4 modal run ...` uses a GPU once the account has a payment method; that path is untested.
+- Checked on s0306 (case_001's scan), Dice against the dataset mask. Full resolution, 4 min 26 s: 0.99 liver, 0.97 gallbladder, 0.96 stomach, 0.86 pancreas. `--fast`, 48 s: 0.97, 0.93, 0.92, 0.76. s0306 is from TotalSegmentator's own dataset, so a new scan will likely score lower. `build_case.py` built a bundle from the `--fast` mask.
+- The scan must be in millimeters and the output must be named `*.nii.gz`.
+- Not wired to the upload viewer. A local service can call the deployed function with `modal.Function.from_name("surgsim-segment", "segment")` after `modal deploy pipeline/segment_modal.py`, which keeps the Modal token on the PC.
