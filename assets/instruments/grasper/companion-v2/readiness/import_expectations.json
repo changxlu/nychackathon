@@ -1,0 +1,320 @@
+{
+  "schema_version": 1,
+  "status": "OFFLINE_EXPECTATION_NOT_UNITY_OBSERVATION",
+  "units": {
+    "length": "m",
+    "angles": "deg unless explicitly named",
+    "rotation": "quaternion [x,y,z,w]; q and -q equivalent"
+  },
+  "scope": "Ordinary unanimated grasper geometry nodes, stock loader, unit positive scale, aligned semantic roots; not a camera-orientation, controller-mount or world-space convention.",
+  "source_sha256": {
+    "grasper_closed.glb": "742323c70b0350ac61045e561854599f7ca0724a432688e70e6b00025bbc195e",
+    "proxy_spec.json": "f7b817fd1e6a50afe4c1491ca745aa86903bd6cda23797a3f9ad4570fd984687",
+    "proxy_reference.glb": "f0a0b3f3de877d22a7aa417237e643739b467171c2af7b3741c6a3a12602ce0d"
+  },
+  "project_package_pin": null,
+  "project_base": "685fc948f9b03047f36ff7ca0f9298aaa194be36",
+  "reference_importers": [
+    {
+      "package": "com.unity.cloud.gltfast",
+      "reference_tag": "release/6.20.0",
+      "project_pin": false,
+      "H3": [
+        [-1, 0, 0],
+        [0, 1, 0],
+        [0, 0, 1]
+      ],
+      "det_H3": -1,
+      "uses_fixtures": "stock_mirror_x",
+      "node_source": "https://github.com/Unity-Technologies/com.unity.cloud.gltfast/blob/7625689b3a88aead413063a3154d465273c629da/Packages/com.unity.cloud.gltfast/Runtime/Scripts/NodeExtension.cs#L26-L88",
+      "mesh_source": "https://github.com/Unity-Technologies/com.unity.cloud.gltfast/blob/7625689b3a88aead413063a3154d465273c629da/Packages/com.unity.cloud.gltfast/Runtime/Scripts/Jobs.cs#L756-L774"
+    },
+    {
+      "package": "org.khronos.unitygltf",
+      "reference_tag": "release/2.25.1",
+      "project_pin": false,
+      "H3": [
+        [-1, 0, 0],
+        [0, 1, 0],
+        [0, 0, 1]
+      ],
+      "det_H3": -1,
+      "uses_fixtures": "stock_mirror_x",
+      "node_source": "https://github.com/KhronosGroup/UnityGLTF/blob/83f59f16035fc4c45343b16ca65088573a12f671/Runtime/Plugins/GLTFSerialization/Schema/SchemaExtensions.cs#L10-L30",
+      "matrix_source": "https://github.com/KhronosGroup/UnityGLTF/blob/83f59f16035fc4c45343b16ca65088573a12f671/Runtime/Plugins/GLTFSerialization/Schema/SchemaExtensions.cs#L193-L199",
+      "mesh_source": "https://github.com/KhronosGroup/UnityGLTF/blob/83f59f16035fc4c45343b16ca65088573a12f671/Runtime/Plugins/GLTFSerialization/Schema/Accessor.cs#L1058-L1085"
+    }
+  ],
+  "stock_mirror_x": {
+    "authored_to_unity": {
+      "point_and_vector": "H3 @ v; no translation in the basis change",
+      "normal": "inv(H3).T @ n = H3 @ n",
+      "rotation": "H3 @ R @ H3; q -> [qx,-qy,-qz,qw]",
+      "point4": "diag(-1,1,1,1) @ [x,y,z,1]",
+      "group_mesh_children_local_after_attachment": {
+        "position_m": [0, 0, 0],
+        "rotation_xyzw": [0, 0, 0, 1],
+        "scale": [1, 1, 1]
+      }
+    },
+    "groups": [
+      {
+        "carrier": "attach_grasper_shaft",
+        "carrier_before_parent_path": "grasper_proxy_reference",
+        "carrier_before_local": {
+          "position_m": [0.0, 0.0, 0.0],
+          "rotation_xyzw": [0, 0, 0, 1],
+          "scale": [1, 1, 1]
+        },
+        "attached_to_visual_path": "grasper_root/grasper_shaft",
+        "target_rest_in_visual_root": {
+          "position_m": [0.0, 0.0, 0.0],
+          "rotation_xyzw": [0, 0, 0, 1],
+          "scale": [1, 1, 1]
+        },
+        "carrier_after_local_all_poses": {
+          "position_m": [0, 0, 0],
+          "rotation_xyzw": [0, 0, 0, 1],
+          "scale": [1, 1, 1]
+        }
+      },
+      {
+        "carrier": "attach_grasper_jaw_left",
+        "carrier_before_parent_path": "grasper_proxy_reference",
+        "carrier_before_local": {
+          "position_m": [0.0, 0.0, 0.33],
+          "rotation_xyzw": [0, 0, 0, 1],
+          "scale": [1, 1, 1]
+        },
+        "attached_to_visual_path": "grasper_root/grasper_jaw_left",
+        "target_rest_in_visual_root": {
+          "position_m": [0.0, 0.0, 0.33],
+          "rotation_xyzw": [0, 0, 0, 1],
+          "scale": [1, 1, 1]
+        },
+        "carrier_after_local_all_poses": {
+          "position_m": [0, 0, 0],
+          "rotation_xyzw": [0, 0, 0, 1],
+          "scale": [1, 1, 1]
+        }
+      },
+      {
+        "carrier": "attach_grasper_jaw_right",
+        "carrier_before_parent_path": "grasper_proxy_reference",
+        "carrier_before_local": {
+          "position_m": [0.0, 0.0, 0.33],
+          "rotation_xyzw": [0, 0, 0, 1],
+          "scale": [1, 1, 1]
+        },
+        "attached_to_visual_path": "grasper_root/grasper_jaw_right",
+        "target_rest_in_visual_root": {
+          "position_m": [0.0, 0.0, 0.33],
+          "rotation_xyzw": [0, 0, 0, 1],
+          "scale": [1, 1, 1]
+        },
+        "carrier_after_local_all_poses": {
+          "position_m": [0, 0, 0],
+          "rotation_xyzw": [0, 0, 0, 1],
+          "scale": [1, 1, 1]
+        }
+      }
+    ],
+    "fixed_visual_markers_in_visual_root_m": {
+      "shaft_axis_origin": [0.0, 0.0, 0.0],
+      "hinge_center": [0.0, 0.0, 0.33],
+      "tip_ref_closed": [0.0, 0.0, 0.3532]
+    },
+    "jaw_markers_local_m": {
+      "grasper_root/grasper_jaw_left/left_contact_ref": [0.0, 0.0, 0.0224],
+      "grasper_root/grasper_jaw_right/right_contact_ref": [0.0, 0.0, 0.0224]
+    },
+    "probe_stations_local_unity_m": {
+      "distal": [0.0, 0.0, 0.0224],
+      "heel": [0.0, 0.0, 0.0041],
+      "mid_rail_authored_xpos": [-0.00168, 0.0, 0.0134],
+      "mid_rail_authored_xneg": [0.00168, 0.0, 0.0134]
+    },
+    "gold_local_unity": {
+      "inner_left_rail_xpos": {
+        "jaw": "grasper_jaw_left",
+        "centroid_m": [-0.001681383, 0.0, 0.013334609],
+        "inward_unit_normal": [0.0, 1.0, 0.0]
+      },
+      "inner_left_rail_xneg": {
+        "jaw": "grasper_jaw_left",
+        "centroid_m": [0.001681383, 0.0, 0.013334609],
+        "inward_unit_normal": [0.0, 1.0, 0.0]
+      },
+      "inner_left_heel": {
+        "jaw": "grasper_jaw_left",
+        "centroid_m": [0.0, 0.0, 0.0041142245],
+        "inward_unit_normal": [0.0, 1.0, 0.0]
+      },
+      "inner_left_nose": {
+        "jaw": "grasper_jaw_left",
+        "centroid_m": [0.0, 0.0, 0.0220711064],
+        "inward_unit_normal": [0.0, 1.0, 0.0]
+      },
+      "inner_right_rail_xneg": {
+        "jaw": "grasper_jaw_right",
+        "centroid_m": [0.001681383, 0.0, 0.013334609],
+        "inward_unit_normal": [0.0, -1.0, 0.0]
+      },
+      "inner_right_rail_xpos": {
+        "jaw": "grasper_jaw_right",
+        "centroid_m": [-0.001681383, 0.0, 0.013334609],
+        "inward_unit_normal": [0.0, -1.0, 0.0]
+      },
+      "inner_right_heel": {
+        "jaw": "grasper_jaw_right",
+        "centroid_m": [0.0, 0.0, 0.0041142245],
+        "inward_unit_normal": [0.0, -1.0, 0.0]
+      },
+      "inner_right_nose": {
+        "jaw": "grasper_jaw_right",
+        "centroid_m": [0.0, 0.0, 0.0220711064],
+        "inward_unit_normal": [0.0, -1.0, 0.0]
+      }
+    },
+    "poses": [
+      {
+        "per_jaw_angle_deg": 0,
+        "relative_angle_left_in_right_frame_deg_about_numeric_positive_X": 0,
+        "relative_angle_right_in_left_frame_deg_about_numeric_positive_X": 0,
+        "shaft_in_visual_root": {
+          "position_m": [0, 0, 0],
+          "rotation_xyzw": [0, 0, 0, 1],
+          "scale": [1, 1, 1]
+        },
+        "jaws": {
+          "left": {
+            "visual_parent_in_visual_root": {
+              "position_m": [0.0, 0.0, 0.33],
+              "rotation_xyzw": [0.0, 0.0, 0.0, 1.0],
+              "scale": [1, 1, 1],
+              "angle_deg_about_numeric_positive_X": 0
+            },
+            "marker_node": "left_contact_ref",
+            "distal_marker_in_visual_root_m": [0.0, 0.0, 0.3524],
+            "inward_unit_normal_in_visual_root_all_four_patches": [0.0, 1.0, 0.0],
+            "witnesses_in_visual_root_m": {
+              "distal": [0.0, 0.0, 0.3524],
+              "heel": [0.0, 0.0, 0.3341],
+              "mid_rail_authored_xpos": [-0.00168, 0.0, 0.3434],
+              "mid_rail_authored_xneg": [0.00168, 0.0, 0.3434]
+            }
+          },
+          "right": {
+            "visual_parent_in_visual_root": {
+              "position_m": [0.0, 0.0, 0.33],
+              "rotation_xyzw": [0.0, 0.0, 0.0, 1.0],
+              "scale": [1, 1, 1],
+              "angle_deg_about_numeric_positive_X": 0
+            },
+            "marker_node": "right_contact_ref",
+            "distal_marker_in_visual_root_m": [0.0, 0.0, 0.3524],
+            "inward_unit_normal_in_visual_root_all_four_patches": [0.0, -1.0, 0.0],
+            "witnesses_in_visual_root_m": {
+              "distal": [0.0, 0.0, 0.3524],
+              "heel": [0.0, 0.0, 0.3341],
+              "mid_rail_authored_xpos": [-0.00168, 0.0, 0.3434],
+              "mid_rail_authored_xneg": [0.00168, 0.0, 0.3434]
+            }
+          }
+        }
+      },
+      {
+        "per_jaw_angle_deg": 12.5,
+        "relative_angle_left_in_right_frame_deg_about_numeric_positive_X": 25.0,
+        "relative_angle_right_in_left_frame_deg_about_numeric_positive_X": -25.0,
+        "shaft_in_visual_root": {
+          "position_m": [0, 0, 0],
+          "rotation_xyzw": [0, 0, 0, 1],
+          "scale": [1, 1, 1]
+        },
+        "jaws": {
+          "left": {
+            "visual_parent_in_visual_root": {
+              "position_m": [0.0, 0.0, 0.33],
+              "rotation_xyzw": [0.10886687485196, 0.0, 0.0, 0.99405633822232],
+              "scale": [1, 1, 1],
+              "angle_deg_about_numeric_positive_X": 12.5
+            },
+            "marker_node": "left_contact_ref",
+            "distal_marker_in_visual_root_m": [0.0, -0.00484824735221, 0.35186903055949],
+            "inward_unit_normal_in_visual_root_all_four_patches": [0.0, 0.97629600711993, 0.2164396139381],
+            "witnesses_in_visual_root_m": {
+              "distal": [0.0, -0.00484824735221, 0.35186903055949],
+              "heel": [0.0, -0.00088740241715, 0.33400281362919],
+              "mid_rail_authored_xpos": [-0.00168, -0.00290029082677, 0.34308236649541],
+              "mid_rail_authored_xneg": [0.00168, -0.00290029082677, 0.34308236649541]
+            }
+          },
+          "right": {
+            "visual_parent_in_visual_root": {
+              "position_m": [0.0, 0.0, 0.33],
+              "rotation_xyzw": [-0.10886687485196, 0.0, 0.0, 0.99405633822232],
+              "scale": [1, 1, 1],
+              "angle_deg_about_numeric_positive_X": -12.5
+            },
+            "marker_node": "right_contact_ref",
+            "distal_marker_in_visual_root_m": [0.0, 0.00484824735221, 0.35186903055949],
+            "inward_unit_normal_in_visual_root_all_four_patches": [0.0, -0.97629600711993, 0.2164396139381],
+            "witnesses_in_visual_root_m": {
+              "distal": [0.0, 0.00484824735221, 0.35186903055949],
+              "heel": [0.0, 0.00088740241715, 0.33400281362919],
+              "mid_rail_authored_xpos": [-0.00168, 0.00290029082677, 0.34308236649541],
+              "mid_rail_authored_xneg": [0.00168, 0.00290029082677, 0.34308236649541]
+            }
+          }
+        }
+      },
+      {
+        "per_jaw_angle_deg": 25,
+        "relative_angle_left_in_right_frame_deg_about_numeric_positive_X": 50,
+        "relative_angle_right_in_left_frame_deg_about_numeric_positive_X": -50,
+        "shaft_in_visual_root": {
+          "position_m": [0, 0, 0],
+          "rotation_xyzw": [0, 0, 0, 1],
+          "scale": [1, 1, 1]
+        },
+        "jaws": {
+          "left": {
+            "visual_parent_in_visual_root": {
+              "position_m": [0.0, 0.0, 0.33],
+              "rotation_xyzw": [0.2164396139381, 0.0, 0.0, 0.97629600711993],
+              "scale": [1, 1, 1],
+              "angle_deg_about_numeric_positive_X": 25
+            },
+            "marker_node": "left_contact_ref",
+            "distal_marker_in_visual_root_m": [0.0, -0.00946664906299, 0.35030129442962],
+            "inward_unit_normal_in_visual_root_all_four_patches": [0.0, 0.90630778703665, 0.4226182617407],
+            "witnesses_in_visual_root_m": {
+              "distal": [0.0, -0.00946664906299, 0.35030129442962],
+              "heel": [0.0, -0.00173273487314, 0.33371586192685],
+              "mid_rail_authored_xpos": [-0.00168, -0.00566308470733, 0.34214452434629],
+              "mid_rail_authored_xneg": [0.00168, -0.00566308470733, 0.34214452434629]
+            }
+          },
+          "right": {
+            "visual_parent_in_visual_root": {
+              "position_m": [0.0, 0.0, 0.33],
+              "rotation_xyzw": [-0.2164396139381, 0.0, 0.0, 0.97629600711993],
+              "scale": [1, 1, 1],
+              "angle_deg_about_numeric_positive_X": -25
+            },
+            "marker_node": "right_contact_ref",
+            "distal_marker_in_visual_root_m": [0.0, 0.00946664906299, 0.35030129442962],
+            "inward_unit_normal_in_visual_root_all_four_patches": [0.0, -0.90630778703665, 0.4226182617407],
+            "witnesses_in_visual_root_m": {
+              "distal": [0.0, 0.00946664906299, 0.35030129442962],
+              "heel": [0.0, 0.00173273487314, 0.33371586192685],
+              "mid_rail_authored_xpos": [-0.00168, 0.00566308470733, 0.34214452434629],
+              "mid_rail_authored_xneg": [0.00168, 0.00566308470733, 0.34214452434629]
+            }
+          }
+        }
+      }
+    ]
+  }
+}

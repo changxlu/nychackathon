@@ -1,0 +1,179 @@
+using System;
+using System.Threading.Tasks;
+using SurgSim.Overlay;
+using UnityEngine;
+
+namespace SurgSim
+{
+    /// <summary>
+    /// Anatomy view: shows one of A's cases instead of the peg board, so a case can be inspected and
+    /// the overlay can anchor to its structures. V cycles peg board -> each case -> peg board while
+    /// no task is running. "-case &lt;case_id&gt;" on the command line opens a case at start.
+    ///
+    /// Default camera is anterior: it looks from the patient's front, superior up, so the patient's
+    /// right is on the viewer's left (the liver sits on the left of the screen). Drag with the left
+    /// mouse button to orbit, scroll to zoom. View only: no task, no telemetry, no scoring here.
+    /// </summary>
+    public class CaseView : MonoBehaviour
+    {
+        public PegTransferSceneBuilder Board;
+        public PegTransferTask Task;
+        public DesktopInput DesktopInput;
+        public Grasper[] Tools;
+        public Camera Cam;
+
+        public CaseLoader Current { get; private set; }
+        public bool Busy { get; private set; }
+        public bool Showing { get { return Current != null; } }
+
+        string[] _cases = new string[0];
+        int _index = -1; // -1 = peg board
+        Vector3 _pegCamPos;
+        Quaternion _pegCamRot;
+        bool _pegCamSaved;
+        Vector3 _focus;
+        float _distance = 0.5f, _yaw, _pitch;
+        Vector3 _lastMouse;
+        bool _hasLastMouse;
+        GUIStyle _label;
+
+        void Start()
+        {
+            _cases = CaseLoader.ListCases();
+            string arg = RepoPaths.Arg("-case");
+            if (!string.IsNullOrEmpty(arg)) { var _ = Show(arg); }
+        }
+
+        /// <summary>For the overlay: structure ID to Transform, or null.</summary>
+        public Transform Resolve(string structureId)
+        {
+            if (Current == null) return null;
+            AnatomyStructure s = Current.Find(structureId);
+            return s != null ? s.transform : null;
+        }
+
+        void Update()
+        {
+            bool taskIdle = Task == null || Task.Current == PegTransferTask.Phase.Idle || Task.Current == PegTransferTask.Phase.Done;
+            if (Input.GetKeyDown(KeyCode.V) && !Busy && taskIdle) { var _ = Next(); }
+            if (!Showing || Cam == null) return;
+
+            Vector3 mouse = Input.mousePosition;
+            Vector3 delta = _hasLastMouse ? mouse - _lastMouse : Vector3.zero;
+            _lastMouse = mouse;
+            _hasLastMouse = true;
+            if (Input.GetMouseButton(0) && delta.magnitude < 300f)
+            {
+                _yaw += delta.x * 0.3f;
+                _pitch = Mathf.Clamp(_pitch - delta.y * 0.3f, -85f, 85f);
+            }
+            _distance = Mathf.Clamp(_distance * (1f - Input.mouseScrollDelta.y * 0.08f), 0.08f, 3f);
+            PlaceCamera();
+        }
+
+        /// <summary>Peg board -> first case -> ... -> last case -> peg board.</summary>
+        public Task<bool> Next()
+        {
+            _cases = CaseLoader.ListCases();
+            int next = _index + 1;
+            return Show(next < _cases.Length ? _cases[next] : null);
+        }
+
+        /// <summary>Shows the case, or the peg board when caseId is null. False if the case failed to load.</summary>
+        public async Task<bool> Show(string caseId)
+        {
+            if (Busy) return false;
+            Busy = true;
+            try
+            {
+                if (Current != null) { Destroy(Current.gameObject); Current = null; }
+
+                if (string.IsNullOrEmpty(caseId))
+                {
+                    _index = -1;
+                    SetPegBoardVisible(true);
+                    return true;
+                }
+
+                var go = new GameObject("Case_" + caseId);
+                var loader = go.AddComponent<CaseLoader>();
+                bool ok = await loader.LoadAsync(caseId);
+                if (this == null) return false; // Play stopped while loading
+                if (!ok)
+                {
+                    Destroy(go);
+                    _index = -1;
+                    SetPegBoardVisible(true);
+                    return false;
+                }
+
+                Current = loader;
+                _index = Array.IndexOf(_cases, caseId);
+                SetPegBoardVisible(false);
+
+                Bounds b = loader.WorldBounds();
+                _focus = b.center;
+                float fov = Cam != null ? Cam.fieldOfView : 40f;
+                _distance = Mathf.Max(0.15f, b.extents.magnitude / Mathf.Sin(fov * 0.5f * Mathf.Deg2Rad) * 0.85f);
+                _yaw = 0f;
+                _pitch = 0f;
+                PlaceCamera();
+                return true;
+            }
+            finally
+            {
+                Busy = false;
+            }
+        }
+
+        // Yaw 0, pitch 0 = anterior view: camera on the patient's front (-Z in Unity), looking +Z, +Y up.
+        void PlaceCamera()
+        {
+            if (Cam == null) return;
+            Quaternion rot = Quaternion.Euler(_pitch, _yaw, 0f);
+            Cam.transform.position = _focus + rot * new Vector3(0f, 0f, -_distance);
+            Cam.transform.rotation = rot;
+        }
+
+        void SetPegBoardVisible(bool visible)
+        {
+            if (Cam != null)
+            {
+                if (!visible && !_pegCamSaved)
+                {
+                    _pegCamPos = Cam.transform.position;
+                    _pegCamRot = Cam.transform.rotation;
+                    _pegCamSaved = true;
+                }
+                else if (visible && _pegCamSaved)
+                {
+                    Cam.transform.SetPositionAndRotation(_pegCamPos, _pegCamRot);
+                    _pegCamSaved = false;
+                }
+            }
+            if (Board != null)
+            {
+                Board.gameObject.SetActive(visible);
+                foreach (PegObject obj in Board.Objects) if (obj != null) obj.gameObject.SetActive(visible); // seated objects are scene roots
+            }
+            if (Tools != null)
+                foreach (Grasper g in Tools) if (g != null) g.SetVisible(visible);
+            if (DesktopInput != null) DesktopInput.enabled = visible; // no peg task while a case is shown
+            _hasLastMouse = false;
+        }
+
+        void OnGUI()
+        {
+            if (!Showing) return;
+            if (_label == null) { _label = new GUIStyle(GUI.skin.label); _label.wordWrap = true; }
+            float w = Mathf.Max(380f, Screen.width * 0.5f - 230f);
+            GUILayout.BeginArea(new Rect(10f, 8f, w, Mathf.Max(100f, Screen.height - 16f)));
+            // Every screen that shows scan-derived anatomy carries this (AGENTS.md).
+            GUILayout.Label("Not for clinical use. Training only. De-identified public scan.", _label);
+            GUILayout.Label("Anatomy view: " + Current.CaseId + " (" + Current.Modality + ")   " + Current.Structures.Count + " structures, " + Current.Triangles + " triangles", _label);
+            GUILayout.Label("Source: " + Current.Source, _label);
+            GUILayout.Label("Anterior view: the patient's right is on your left.   Drag: orbit   Scroll: zoom   V: next case / peg board", _label);
+            GUILayout.EndArea();
+        }
+    }
+}

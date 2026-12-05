@@ -18,7 +18,7 @@ namespace SurgSim
         const string Help1 =
             "Tab: switch grasper (Q left, E right)   Mouse or arrows: left/right, up/down   W/S or scroll: away/toward";
         const string Help2 =
-            "LMB or Space: close/open jaw   Enter: start   R: restart   M: practice/assessed (before start)   Hold T: talk   1-9: answer quiz";
+            "LMB or Space: close/open jaw   Enter: start   R: restart   M: practice/assessed (before start)   V: anatomy view   Hold T: talk   1-9: answer quiz";
 
         public Grasper Left, Right;
         public PegTransferTask Task;

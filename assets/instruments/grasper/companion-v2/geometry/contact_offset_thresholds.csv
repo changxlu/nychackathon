@@ -1,0 +1,10 @@
+station_or_pair,model,tangent_per_jaw_deg,first_strictly_open_grid_deg,grid_rows_not_open,grid_rows_open,per_collider_offset_m,pair_distance_allowance_m
+distal,witness,0.7673771316,1,4,97,0.0003,0.0006
+distal,plane,0.7674459791,1,4,97,0.0003,0.0006
+heel,witness,4.196124117,4.25,17,84,0.0003,0.0006
+heel,plane,4.2074840424,4.25,17,84,0.0003,0.0006
+mid_rail_xpos,witness,1.2828485136,1.5,6,95,0.0003,0.0006
+mid_rail_xpos,plane,1.2831703478,1.5,6,95,0.0003,0.0006
+mid_rail_xneg,witness,1.2828485136,1.5,6,95,0.0003,0.0006
+mid_rail_xneg,plane,1.2831703478,1.5,6,95,0.0003,0.0006
+whole_opposing_jaw_sets,minimum_euclidean,6.1506400481,6.25,25,76,0.0003,0.0006
