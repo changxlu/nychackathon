@@ -26,7 +26,8 @@
         {
           "task_id": "chole_cvs",
           "title": "Critical view of safety",
-          "status": "coming_soon",
+          "status": "available",
+          "needs": ["cystic_duct", "cystic_artery"],
           "about": "Retract the gallbladder and expose the three criteria before anything is clipped or cut."
         }
       ]
