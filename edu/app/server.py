@@ -59,6 +59,7 @@ class Library:
         self.contracts_dir = Path(contracts_dir)
         self._coaching = {}
         self._collected = None
+        self._scores = (None, {})
         self.assets_dir = Path(assets_dir)
         self.catalog = json.loads((APP / "catalog.json").read_text(encoding="utf-8"))
 
@@ -117,7 +118,24 @@ class Library:
 
     # -- scoring ------------------------------------------------------------
 
+    def _stamp(self) -> tuple:
+        """Changes whenever a recording, an overlay log or a task file changes."""
+        folders = [d for d in self.session_dirs + self.overlay_dirs if d.is_dir()]
+        files = [p for d in folders for p in sorted(d.glob("*.jsonl"))] + sorted((self.contracts_dir / "tasks").glob("*.json"))
+        return tuple((str(p), p.stat().st_mtime_ns) for p in files if p.is_file())
+
     def score(self, session_id: str, path: Path) -> dict:
+        """Scored once and kept until a file changes: a score also reads the
+        learner's other recordings, so rescoring every row on every page load is slow."""
+        stamp = self._stamp()
+        if self._scores[0] != stamp:
+            self._scores = (stamp, {})
+        kept = self._scores[1]
+        if str(path) not in kept:
+            kept[str(path)] = self._score(session_id, path)
+        return json.loads(json.dumps(kept[str(path)]))  # a copy, so no caller can change the kept score
+
+    def _score(self, session_id: str, path: Path) -> dict:
         return score_file(path, contracts_dir=self.contracts_dir, assets_dir=self.assets_dir,
                           overlay_log_path=self.overlay_for(session_id, path), history_dir=path.parent)
 
@@ -206,8 +224,7 @@ class Library:
     def collected(self) -> dict:
         """Every recording scored once for the report pages; rescored only when a file changes."""
         folders = [d for d in self.session_dirs if d.is_dir()]
-        stamp = tuple((str(p), p.stat().st_mtime_ns) for d in folders + [d for d in self.overlay_dirs if d.is_dir()]
-                      for p in sorted(d.glob("*.jsonl")))
+        stamp = self._stamp()
         if self._collected is None or self._collected[0] != stamp:
             self._collected = (stamp, collect(folders, contracts_dir=self.contracts_dir, assets_dir=self.assets_dir,
                                               overlay_dirs=self.overlay_dirs))
