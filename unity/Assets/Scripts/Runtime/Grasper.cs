@@ -238,6 +238,7 @@ namespace SurgSim
             Closed = false;
             _jaw = 1f;
             TargetPosition = Home;
+            TipBlocker.Forget(transform); // a reset jumps home, it does not sweep through tissue
             ApplyPose();
         }
 
@@ -333,6 +334,7 @@ namespace SurgSim
 
         void ApplyPose()
         {
+            TargetPosition = TipBlocker.Move(transform, TargetPosition, HeldStructure); // stop at solid anatomy
             transform.position = TargetPosition;
             Vector3 dir = TargetPosition - Pivot;
             if (dir.sqrMagnitude > 1e-8f) transform.rotation = Quaternion.LookRotation(dir.normalized, Vector3.up);
