@@ -101,6 +101,14 @@ Rerunning replaces the three tubes. They are placed from the case's own labels:
 
 The cystic duct and artery are 8 mm apart at the gallbladder and 21 mm apart at their far ends, so the three tubes and the liver edge bound an open hepatocystic triangle. Sizes are typical textbook values, not measurements of this patient. Each tube is 600 triangles, watertight, with normals, and shares the case origin. No tube vertex lies inside the liver surface. The tubes do touch labels that are not exported as meshes: the cystic duct grazes the duodenum label for about 3 mm, the bile duct wall touches the portal vein label near the hilum, and about 12 mm of the bile duct near its lower end lies in the pancreas label. Also, and the cystic duct and artery start inside the gallbladder so they join its surface. The course has not been reviewed by a clinician. There is no hepatic artery, so the cystic artery's far end is free. `case_002` has none of the three.
 
+## Surrounding organs (context)
+
+`add_context.py` adds stomach, colon, duodenum, pancreas and the portal and splenic vein from the same TotalSegmentator mask to an existing bundle, as non-critical `auto` structures at 800 to 1,500 triangles each (5,400 per case). Only the largest connected piece of each label is kept and smoothing thins narrow parts, so these are visual context, not measured anatomy.
+
+```bash
+cd pipeline && python add_context.py /path/to/s0306/mask.nii.gz ../assets/case_001
+```
+
 ## Geometry and attribution
 
 The two surfaces share the gallbladder mask's centroid as their origin. The exporter applies the NIfTI affine to obtain RAS millimeters, subtracts the shared origin, then exports `(R, S, -A) * 0.001`. The liver centroid lies rightward of the independently labeled aorta and stomach in the original case. The origin alone cannot serve as a patient midline. The two-organ scene totals 36,000 triangles. The underlying masks contain no cystic duct or cystic artery labels. This bundle supports anatomy exploration and initial interaction integration. A CVS rehearsal requires additional structures and a reviewed teaching scene.

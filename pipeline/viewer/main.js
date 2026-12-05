@@ -13,7 +13,8 @@ const layers = document.querySelector('#layers');
 const reset = document.querySelector('#reset');
 const sourceSlice = document.querySelector('#source-slice');
 const colors = { liver: 0xbb655e, gallbladder: 0x9bbf68, cystic_duct: 0xe0c341, cystic_artery: 0xd92c2c,
-  common_bile_duct: 0x4f9d5b };
+  common_bile_duct: 0x4f9d5b, stomach: 0xd9a39a, colon: 0xc9a27e, duodenum: 0xd8b08c, pancreas: 0xe3c98f,
+  portal_vein_and_splenic_vein: 0x4a5fa8 };
 
 function addLayer(entry, object, material, modality) {
   const name = entry.id.replaceAll('_', ' ');
