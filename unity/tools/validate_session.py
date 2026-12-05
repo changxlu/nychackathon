@@ -1,17 +1,26 @@
 #!/usr/bin/env python3
-"""Strict validator for a Contract 2 telemetry session (.jsonl).
+"""Strict validator for a Contract 2 telemetry session (.jsonl), any task: fls_peg_transfer,
+fls_pattern_cut, chole_cvs.
 
 Usage: validate_session.py <file.jsonl> [--ids extra_ids.json] [--task-file task.json]
-                           [--manifest manifest.json] [--allow-incomplete] [--strict-rate]
-                           [--strict] [--max-errors N]
+                           [--manifest manifest.json] [--contracts DIR | --no-contracts]
+                           [--allow-incomplete] [--strict-rate] [--strict] [--max-errors N]
 
 Exit 0 if valid, 1 on any violation (each printed with its line number), 2 on usage/IO error.
 Unknown tool IDs, structure IDs, event names, task IDs, steps and extra keys are all errors.
 
+Where the allowed IDs come from (data first, built-in lists only as a fallback):
+- Structure IDs: --manifest FILE (that case only), else <contracts>/ids.json, else STRUCTURE_IDS below.
+- Step names: --task-file for the session's task, else <contracts>/tasks/<task_id>.json, else
+  TASK_STEPS below (fls_peg_transfer only). A task with none of these gets a form check only
+  (lowercase letters, digits, underscores) and one NOTE line naming the missing task file.
+- <contracts> is the repo's /contracts folder unless --contracts DIR says otherwise.
+A NOTE is information, not a warning: --strict does not turn it into an error.
+
 Import use:
     from validate_session import validate_file, validate_lines
     v = validate_file("sessions/s_0001.jsonl", manifest="assets/case_001/manifest.json")
-    if v.errors: ...   # v.errors and v.warnings are lists of (line_number, message)
+    if v.errors: ...   # v.errors and v.warnings are lists of (line_number, message); v.notes is a list of str
 """
 import argparse
 import json
@@ -19,13 +28,19 @@ import math
 import re
 import statistics
 import sys
+from pathlib import Path
 
 SCHEMA_VERSION = 1
 
-# Structure IDs allowed in `contact` and in <event>:<structure_id> when no --manifest is given.
-# Extend with --ids. With --manifest the manifest's structure list is used instead.
-STRUCTURE_IDS = {"liver", "gallbladder", "cystic_duct", "cystic_artery"}
+# The repo's /contracts folder: ids.json (structure IDs) and tasks/<task_id>.json (Contract 3).
+DEFAULT_CONTRACTS = Path(__file__).resolve().parents[2] / "contracts"
 
+# Fallback structure IDs for `contact` and <event>:<structure_id>, used only when there is no
+# --manifest and no <contracts>/ids.json. Keep equal to contracts/ids.json. Extend with --ids.
+STRUCTURE_IDS = {"liver", "gallbladder", "cystic_duct", "cystic_artery", "common_bile_duct",
+                 "stomach", "colon", "duodenum", "pancreas", "portal_vein_and_splenic_vein"}
+
+# AGENTS.md 2.3. <contracts>/ids.json may add more under an optional "tools" list.
 TOOL_IDS = {"grasper_L", "grasper_R", "scissors", "clip_applier", "hook"}
 TASK_IDS = {"fls_peg_transfer", "fls_pattern_cut", "chole_cvs"}
 MODES = {"practice", "assessed"}
@@ -40,7 +55,8 @@ CASE_ID_RE = re.compile(r"^case_[0-9]{3,}$")
 ID_RE = re.compile(r"^[a-z][a-z0-9_]*$")
 ID_RULE = "IDs are lowercase letters, digits and underscores, starting with a letter"
 
-# Steps per task (Contract 3). Tasks missing here need --task-file to validate step names.
+# Fallback steps per task, used only when there is no task file (Contract 3) for the task.
+# fls_peg_transfer: the same defaults as PegTransferTask.cs.
 TASK_STEPS = {"fls_peg_transfer": ["transfer_out", "transfer_back"]}
 
 PLAIN_EVENTS = {"task_start", "task_end", "drop", "overlay_answer", "talk_start", "talk_end"}
@@ -101,6 +117,31 @@ def load_extra_ids(path):
     return out
 
 
+def load_contract_ids(path):
+    """<contracts>/ids.json -> (set of structure IDs, set of extra tool IDs).
+    'structures' is required; 'tools' is optional. Items may be strings or {"id": ...}."""
+    with open(path, encoding="utf-8") as f:
+        data = json.load(f)
+    if not isinstance(data, dict):
+        raise ValueError(f"ids file {path} must be a JSON object")
+    if data.get("schema_version") != SCHEMA_VERSION or isinstance(data.get("schema_version"), bool):
+        raise ValueError(f"ids file {path}: schema_version must be {SCHEMA_VERSION}, got {data.get('schema_version')!r}")
+    out = []
+    for key, required in (("structures", True), ("tools", False)):
+        items = data.get(key, None if required else [])
+        if not isinstance(items, list):
+            raise ValueError(f"ids file {path}: '{key}' must be a list of IDs")
+        ids = set()
+        for item in items:
+            if isinstance(item, dict):
+                item = item.get("id")
+            if not isinstance(item, str) or not item:
+                raise ValueError(f"ids file {path}: bad entry {item!r} in '{key}'")
+            ids.add(item)
+        out.append(ids)
+    return out[0], out[1]
+
+
 def load_manifest(path):
     """Contract 1 asset manifest -> (case_id, set of structure IDs)."""
     with open(path, encoding="utf-8") as f:
@@ -142,13 +183,18 @@ def load_task_file(path):
 
 class Validator:
     def __init__(self, structure_ids, task_steps, allow_incomplete=False, strict_rate=False,
-                 strict=False, manifest_case_id=None):
+                 strict=False, manifest_case_id=None, tool_ids=None, contracts_dir=None, notes=()):
         self.structure_ids = structure_ids
-        self.task_steps = task_steps
+        self.task_steps = task_steps  # task_id -> steps, from --task-file only
+        self.tool_ids = set(TOOL_IDS) if tool_ids is None else set(tool_ids)
+        self.contracts_dir = contracts_dir  # Path, or None = do not look for task files
         self.allow_incomplete = allow_incomplete
         self.strict_rate = strict_rate
         self.strict = strict  # every warning becomes an error
         self.manifest_case_id = manifest_case_id
+        self.steps = None         # step list of the session's task; None = check the form only
+        self.steps_source = None  # where self.steps came from, for messages
+        self.notes = list(notes)  # information lines; never errors, not even with --strict
         self.errors = []
         self.warnings = []
         self.counts = {"pose": 0, "event": 0}
@@ -166,6 +212,32 @@ class Validator:
                 return
             self._warned.add(once)
         (self.errors if self.strict else self.warnings).append((ln, msg))
+
+    def resolve_steps(self, task_id):
+        """Find the step list of the session's task. Order: --task-file, <contracts>/tasks/<task_id>.json,
+        the built-in fallback. With none of them, step names get a form check only and one NOTE.
+        Raises ValueError if the contracts task file exists but cannot be used."""
+        if task_id not in TASK_IDS:
+            return
+        if task_id in self.task_steps:
+            self.steps, self.steps_source = self.task_steps[task_id], "--task-file"
+            return
+        path = None
+        if self.contracts_dir is not None:
+            path = Path(self.contracts_dir) / "tasks" / f"{task_id}.json"
+            if path.is_file():
+                file_task, steps = load_task_file(path)
+                if file_task != task_id:
+                    raise ValueError(f"task file {path}: task_id is {file_task!r}, expected {task_id!r}")
+                self.steps, self.steps_source = steps, str(path)
+                return
+        where = f"no task file {path}" if path is not None else f"no task file for {task_id!r} (contracts folder not read)"
+        if task_id in TASK_STEPS:
+            self.steps, self.steps_source = TASK_STEPS[task_id], "built-in"
+            self.notes.append(f"{where}: step names checked against the built-in list {TASK_STEPS[task_id]}")
+        else:
+            self.notes.append(f"{where}: step names of {task_id!r} checked for form only "
+                              f"(lowercase letters, digits, underscores); pass --task-file to check them")
 
     # ---- header -------------------------------------------------------
     def check_header(self, ln, o):
@@ -199,6 +271,7 @@ class Validator:
         if "mode" in o and (not isinstance(o["mode"], str) or o["mode"] not in MODES):
             self.err(ln, f"mode must be one of {sorted(MODES)}, got {o['mode']!r}")
         self.header = o
+        self.resolve_steps(task_id)
         return task_id
 
     # ---- pose ---------------------------------------------------------
@@ -208,8 +281,8 @@ class Validator:
             self.err(ln, f"pose line missing key '{k}'")
         for k in sorted(keys - POSE_KEYS):
             self.err(ln, f"pose line has unknown key '{k}'")
-        if "tool" in o and (not isinstance(o["tool"], str) or o["tool"] not in TOOL_IDS):
-            self.err(ln, f"unknown tool {o['tool']!r} (allowed: {sorted(TOOL_IDS)})")
+        if "tool" in o and (not isinstance(o["tool"], str) or o["tool"] not in self.tool_ids):
+            self.err(ln, f"unknown tool {o['tool']!r} (allowed: {sorted(self.tool_ids)})")
         if "pos" in o:
             p = o["pos"]
             if not (isinstance(p, list) and len(p) == 3 and all(is_num(x) for x in p)):
@@ -257,12 +330,10 @@ class Validator:
             elif not ID_RE.match(arg):
                 self.err(ln, f"malformed structure ID {arg!r} in event {ev!r}: {ID_RULE}")
         elif base == STEP_EVENT:
-            steps = self.task_steps.get(task_id)
+            steps = self.steps  # None: no task file for this task, the form is all that can be checked
             if not arg:
                 self.err(ln, f"event 'step_complete' needs ':<step>', got {ev!r}")
-            elif steps is None:
-                self.err(ln, f"cannot check step {arg!r}: no step list for task {task_id!r} (pass --task-file)")
-            elif arg not in steps:
+            elif steps is not None and arg not in steps:
                 self.err(ln, f"unknown step {arg!r} for task {task_id!r} (allowed: {steps})")
             elif not ID_RE.match(arg):
                 self.err(ln, f"malformed step name {arg!r} in event {ev!r}: {ID_RULE}")
@@ -281,8 +352,8 @@ class Validator:
                 self.warn(ln, "overlay_answer in an 'assessed' session (Contract 4: no quiz cards in assessed mode)")
         for k in sorted(set(o) - allowed):
             self.err(ln, f"event line has unknown key '{k}'")
-        if "tool" in o and (not isinstance(o["tool"], str) or o["tool"] not in TOOL_IDS):
-            self.err(ln, f"unknown tool {o['tool']!r} (allowed: {sorted(TOOL_IDS)})")
+        if "tool" in o and (not isinstance(o["tool"], str) or o["tool"] not in self.tool_ids):
+            self.err(ln, f"unknown tool {o['tool']!r} (allowed: {sorted(self.tool_ids)})")
         return base
 
     # ---- whole file ---------------------------------------------------
@@ -431,29 +502,48 @@ class Validator:
         self.warnings.sort(key=lambda w: w[0])
 
 
-def make_validator(ids=None, task_files=(), manifest=None, allow_incomplete=False, strict_rate=False, strict=False):
+def make_validator(ids=None, task_files=(), manifest=None, allow_incomplete=False, strict_rate=False, strict=False,
+                   contracts=None):
     """Build a Validator. `ids`: extra structure IDs (set) or a path to an --ids file.
-    `task_files`: Contract 3 task files. `manifest`: Contract 1 manifest; when given, structure
-    IDs must be in it (the built-in list is not used) and the header case_id must match."""
+    `task_files`: Contract 3 task files; they win over <contracts>/tasks. `manifest`: Contract 1
+    manifest; when given, structure IDs must be in it (ids.json and the built-in list are not
+    used) and the header case_id must match. `contracts`: the folder holding ids.json and
+    tasks/<task_id>.json; None = the repo's /contracts, False = read no contracts folder."""
     extra = set()
     if ids:
         extra = set(ids) if not isinstance(ids, (str, bytes)) and not hasattr(ids, "__fspath__") else load_extra_ids(ids)
+    if contracts is False:
+        contracts_dir = None
+    else:
+        contracts_dir = Path(contracts) if contracts is not None else DEFAULT_CONTRACTS
+    notes = []
+    tools = set(TOOL_IDS)
+    ids_file = contracts_dir / "ids.json" if contracts_dir is not None else None
+    contract_structures = None
+    if ids_file is not None and ids_file.is_file():
+        contract_structures, extra_tools = load_contract_ids(ids_file)
+        tools |= extra_tools
     manifest_case_id = None
     if manifest:
         manifest_case_id, allowed = load_manifest(manifest)
+    elif contract_structures is not None:
+        allowed = contract_structures
     else:
         allowed = set(STRUCTURE_IDS)
-    steps = dict(TASK_STEPS)
+        where = f"no {ids_file}" if ids_file is not None else "contracts folder not read"
+        notes.append(f"{where}: structure IDs checked against the built-in list {sorted(STRUCTURE_IDS)}")
+    steps = {}
     for tf in task_files:
         task_id, task_steps = load_task_file(tf)
         steps[task_id] = task_steps
     return Validator(allowed | extra, steps, allow_incomplete, strict_rate, strict=strict,
-                     manifest_case_id=manifest_case_id)
+                     manifest_case_id=manifest_case_id, tool_ids=tools, contracts_dir=contracts_dir, notes=notes)
 
 
 def validate_file(path, **options):
-    """Validate a session file; returns the Validator (see .errors, .warnings, .counts, .events,
-    .duration). Options as for make_validator. Raises OSError/ValueError if a file cannot be loaded."""
+    """Validate a session file; returns the Validator (see .errors, .warnings, .notes, .counts,
+    .events, .duration). Options as for make_validator. Raises OSError/ValueError if a file
+    (session, manifest, ids or task file) cannot be loaded."""
     v = make_validator(**options)
     v.run(path)
     return v
@@ -475,19 +565,27 @@ def main(argv=None):
                     help="Contract 3 task JSON to take step names from (repeatable)")
     ap.add_argument("--manifest", help="Contract 1 manifest (assets/<case_id>/manifest.json): structure IDs must be "
                                        "in it and the header case_id must match")
+    ap.add_argument("--contracts", help="folder with ids.json and tasks/<task_id>.json "
+                                        f"(default: {DEFAULT_CONTRACTS})")
+    ap.add_argument("--no-contracts", action="store_true", help="read no contracts folder: built-in ID and step lists only")
     ap.add_argument("--allow-incomplete", action="store_true", help="missing task_end is a warning")
     ap.add_argument("--strict-rate", action="store_true", help="pose rate off 30 Hz is an error, not a warning")
     ap.add_argument("--strict", action="store_true", help="every warning is an error")
     ap.add_argument("--max-errors", type=int, default=50, help="max errors to print (0 = all)")
     a = ap.parse_args(argv)
+    if a.no_contracts and a.contracts:
+        ap.error("--contracts and --no-contracts exclude each other")
 
     try:
         v = validate_file(a.file, ids=a.ids, task_files=a.task_file, manifest=a.manifest,
-                          allow_incomplete=a.allow_incomplete, strict_rate=a.strict_rate, strict=a.strict)
+                          allow_incomplete=a.allow_incomplete, strict_rate=a.strict_rate, strict=a.strict,
+                          contracts=False if a.no_contracts else a.contracts)
     except (OSError, ValueError, KeyError, TypeError) as e:
         print(f"ERROR: {type(e).__name__}: {e}", file=sys.stderr)
         return 2
 
+    for msg in v.notes:
+        print(f"NOTE: {msg}")
     for ln, msg in v.warnings:
         print(f"{a.file}:{ln}: warning: {msg}")
     shown = v.errors if a.max_errors <= 0 else v.errors[:a.max_errors]

@@ -3,13 +3,16 @@
 VR surgical rehearsal trainer. **Training only. Not for clinical use.** De-identified scans only; nothing here is used to plan a real patient's care.
 
 ## Open
+0. In the repo: `git lfs install` then `git lfs pull`. Case meshes and tool models are stored in Git LFS; without this they are pointer files and the case viewer reports them.
 1. Install Unity **6000.3.30f1** (changeset `2fdaaa454674`) from Unity Hub.
 2. Unity Hub > Add > Add project from disk > select this `unity` folder.
-3. Open `Assets/Scenes/PegTransfer.unity`. Only B commits scenes and `.meta` files.
+3. Open `Assets/Scenes/PegTransfer.unity` (the only scene). The first open imports packages and can take several minutes. Only B commits scenes and `.meta` files.
 
 ## Run
 - Press Play. The scene holds only a camera and a light: a Bootstrap script builds the peg board, graspers, telemetry and overlay from code at runtime.
-- No headset needed: desktop mouse and keyboard fallback.
+- No headset needed: desktop mouse and keyboard fallback. Click the Game view once so it has keyboard focus.
+- **Peg transfer:** grasp an object to start (no start key), move all six across and back. The session file path shows on screen at the end.
+- **Case viewer:** press **V** while no task is running. Each press shows the next case under `<repo>/assets`, then the peg board again.
 - **Input:** scripts use the legacy `UnityEngine.Input` API. The committed setting is Active Input Handling = Input Manager (Old). Do not switch it to the new Input System alone.
 - Physics is Unity built-in (no iMSTK). Telemetry `force` is `null`.
 - Session files go to `<repo>/sessions/`. `-sessionsDir <path>` on the command line changes that.
@@ -28,17 +31,18 @@ VR surgical rehearsal trainer. **Training only. Not for clinical use.** De-ident
 | Tab (Q = left, E = right) | Switch the active grasper |
 | Mouse or arrow keys | Move the tip left/right and up/down |
 | W / S or scroll wheel | Move the tip away from / toward the camera |
-| Left click or Space | Close/open the jaw (clicks on overlay cards are ignored) |
-| Enter | Start the task (the first grasp also starts it) |
+| Left click or Space | Close/open the jaw (clicks on overlay cards are ignored). The first successful grasp starts the task: there is no start key |
 | R | Restart. An unfinished session is closed without `task_end` |
 | M | Switch practice/assessed, before the start only |
 | V | Anatomy view: next case, then back to the peg board (not during a task) |
 | Hold T | Push-to-talk (`talk_start` / `talk_end`) |
 | 1 to 9 | Answer the visible quiz card |
+| G / H / X | Active hand holds the grasper / hook / scissors. Hook: hold left click or Space to energise. Scissors: left click or Space closes and opens the blades |
+| F9 | Replay the latest session in `sessions/` (asks again if a live task is running). In replay: P pause, O restart, `[` `]` speed, J / L back or forward 2 s (Shift: 10 s), F9 exit |
 
 The jaws turn yellow when closing would pick an object up. The dark disc on the board is under the tip.
 
-Command-line switches: `-sessionsDir <path>`, `-mode practice|assessed`, `-case <case_id>`, `-assetsDir <path>`, `-noBootstrap`, `-overlayDebug` (F1 to F4 inject sample overlay commands).
+Command-line switches: `-sessionsDir <path>`, `-mode practice|assessed`, `-case <case_id>`, `-assetsDir <path>`, `-wsPort <n>` (default 8765), `-replay [<path or session_id>]` (replay at start; no value: latest), `-replayLoop`, `-noBootstrap`, `-overlayDebug` (F1 to F4 inject sample overlay commands).
 
 ## Telemetry (Contract 2 and 4)
 - Session files: `sessions/<session_id>.jsonl`, UTF-8, one JSON object per line.
@@ -82,4 +86,4 @@ It does not cover mouse and keyboard input, on-screen layout, or a headset.
 ```sh
 unity run .                     # import and compile headless, exit code 0 = no compile errors
 ```
-`tools/samples/s_20261205_040314.jsonl` was recorded this way (the autopilot above): the real scene and physics in Play mode, with the graspers moved by a script instead of a person. It passes `tools/validate_session.py --strict --strict-rate`.
+`tools/samples/s_20261205_052700.jsonl` was recorded this way (the autopilot above): the real scene and physics in Play mode, with the graspers moved by a script instead of a person. It passes `tools/validate_session.py --strict --strict-rate`.

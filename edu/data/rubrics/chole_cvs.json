@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "task_id": "chole_cvs",
+  "rules": [
+    {
+      "id": "cvs_before_clip_or_cut",
+      "kind": "step_before_events",
+      "step": "critical_view",
+      "events": ["clip_placed", "cut"],
+      "text": "Confirm the critical view of safety before clipping or cutting any structure.",
+      "source": "SAGES Safe Cholecystectomy Program, strategies 1 and 4: use the critical view of safety, and pause before clipping, cutting or dividing any ductal structure. https://www.sages.org/safe-cholecystectomy-program/"
+    },
+    {
+      "id": "clip_and_cut_only_cystic_structures",
+      "kind": "events_only_on",
+      "events": ["clip_placed", "cut"],
+      "structures": ["cystic_duct", "cystic_artery"],
+      "text": "Clip and cut only the cystic duct and the cystic artery.",
+      "source": "SAGES Safe Cholecystectomy Program, strategy 1: the critical view of safety identifies the cystic duct and cystic artery as the two structures entering the gallbladder. https://www.sages.org/safe-cholecystectomy-program/"
+    }
+  ],
+  "coaching": {
+    "cvs_before_clip_or_cut": "Stop before the first clip. Check the three criteria from two views, then go on.",
+    "clip_and_cut_only_cystic_structures": "Name each structure aloud before you clip it. If you cannot name it, keep dissecting.",
+    "critical_contacts": "Keep the hook tip in view and work away from the duct and artery."
+  }
+}

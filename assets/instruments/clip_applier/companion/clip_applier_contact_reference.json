@@ -1,0 +1,856 @@
+{
+  "schema_version": "1.0",
+  "visual_file": "../clip_applier.glb",
+  "visual_sha256": "7fa6c49bf0c430ec24d50fabdc72cac9dbc2a776a47b82979679977ad011b9b5",
+  "units": "m unless an explicit suffix says otherwise; glTF right-handed, +Z distal +Y up +X transverse",
+  "root_node": "clip_applier_root",
+  "region_id_policy": "IDs are immutable semantic keys; indices refer only to the visual hash above. Never use display names, repeated instance names or reindexed engine triangles as persistent contact IDs.",
+  "seat_regions": [
+    {
+      "id": "ca.seat.left.v1",
+      "kind": "finite_visual_bed_label",
+      "creates_collider": false,
+      "visual_parent": "clip_applier_jaw_left",
+      "visual_mesh": "clip_applier_jaw_left",
+      "primitive_index": 0,
+      "triangle_ordinals_0_based": [
+        56,
+        57,
+        58,
+        59
+      ],
+      "outward_winding": "CCW from outside; geometric rather than smooth shading normals",
+      "parent_local_polygon_rest_m": [
+        [
+          -0.000490000006,
+          0.001209459966,
+          0.005830349866
+        ],
+        [
+          -7.0000002e-05,
+          0.001209459966,
+          0.005830349866
+        ],
+        [
+          -7.0000002e-05,
+          0.001023999997,
+          0.004800000228
+        ],
+        [
+          0.000490000006,
+          0.001023999997,
+          0.004800000228
+        ],
+        [
+          0.000490000006,
+          0.003256000113,
+          0.017200000584
+        ],
+        [
+          -0.000490000006,
+          0.003256000113,
+          0.017200000584
+        ]
+      ],
+      "root_rest_polygon_m": [
+        [
+          -0.000490000006,
+          0.001209459966,
+          0.335830349866
+        ],
+        [
+          -7.0000002e-05,
+          0.001209459966,
+          0.335830349866
+        ],
+        [
+          -7.0000002e-05,
+          0.001023999997,
+          0.334800000228
+        ],
+        [
+          0.000490000006,
+          0.001023999997,
+          0.334800000228
+        ],
+        [
+          0.000490000006,
+          0.003256000113,
+          0.347200000584
+        ],
+        [
+          -0.000490000006,
+          0.003256000113,
+          0.347200000584
+        ]
+      ],
+      "parent_to_root_rest": {
+        "translation_m": [
+          0.0,
+          0.0,
+          0.33
+        ],
+        "rotation_xyzw": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "normal_parent_local_rest": [
+        1.305149e-06,
+        -0.984183424525,
+        0.177152439692
+      ],
+      "normal_root_rest": [
+        1.305149e-06,
+        -0.984183424525,
+        0.177152439692
+      ],
+      "triangle_geometric_normals_parent_rest": [
+        [
+          0.0,
+          -0.984183817968,
+          0.177150253878
+        ],
+        [
+          5.220598e-06,
+          -0.984183323251,
+          0.177153002251
+        ],
+        [
+          0.0,
+          -0.984183278433,
+          0.177153251318
+        ],
+        [
+          0.0,
+          -0.984183278433,
+          0.177153251318
+        ]
+      ],
+      "area_rest_m2": 1.19075924e-05,
+      "paired_region_id": "ca.clip_arm.left.v1",
+      "source_cad_jaw": "upper_jaw",
+      "nominal_parent_plane": {
+        "normal_coefficients_xyz": [
+          0,
+          1,
+          -0.18
+        ],
+        "rhs_m": 0.00016
+      },
+      "joint_axis_parent_local": [
+        1,
+        0,
+        0
+      ],
+      "signed_absolute_limits_deg": [
+        0.0,
+        7.5
+      ],
+      "rest_angle_deg": 0.0,
+      "closure_degrees_per_unit": 7.5,
+      "root_rest_is_not_live": "New hit: transform world point and world geometric normal into the current moving visual-parent frame, not the rest frame."
+    },
+    {
+      "id": "ca.seat.right.v1",
+      "kind": "finite_visual_bed_label",
+      "creates_collider": false,
+      "visual_parent": "clip_applier_jaw_right",
+      "visual_mesh": "clip_applier_jaw_right",
+      "primitive_index": 0,
+      "triangle_ordinals_0_based": [
+        56,
+        57,
+        58,
+        59
+      ],
+      "outward_winding": "CCW from outside; geometric rather than smooth shading normals",
+      "parent_local_polygon_rest_m": [
+        [
+          -0.000490000006,
+          -0.003256000113,
+          0.017200000584
+        ],
+        [
+          0.000490000006,
+          -0.003256000113,
+          0.017200000584
+        ],
+        [
+          0.000490000006,
+          -0.001209459966,
+          0.005830349866
+        ],
+        [
+          7.0000002e-05,
+          -0.001209459966,
+          0.005830349866
+        ],
+        [
+          7.0000002e-05,
+          -0.001023999997,
+          0.004800000228
+        ],
+        [
+          -0.000490000006,
+          -0.001023999997,
+          0.004800000228
+        ]
+      ],
+      "root_rest_polygon_m": [
+        [
+          -0.000490000006,
+          -0.003256000113,
+          0.347200000584
+        ],
+        [
+          0.000490000006,
+          -0.003256000113,
+          0.347200000584
+        ],
+        [
+          0.000490000006,
+          -0.001209459966,
+          0.335830349866
+        ],
+        [
+          7.0000002e-05,
+          -0.001209459966,
+          0.335830349866
+        ],
+        [
+          7.0000002e-05,
+          -0.001023999997,
+          0.334800000228
+        ],
+        [
+          -0.000490000006,
+          -0.001023999997,
+          0.334800000228
+        ]
+      ],
+      "parent_to_root_rest": {
+        "translation_m": [
+          0.0,
+          0.0,
+          0.33
+        ],
+        "rotation_xyzw": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "normal_parent_local_rest": [
+        -1.305149e-06,
+        0.984183424525,
+        0.177152439692
+      ],
+      "normal_root_rest": [
+        -1.305149e-06,
+        0.984183424525,
+        0.177152439692
+      ],
+      "triangle_geometric_normals_parent_rest": [
+        [
+          0.0,
+          0.984183817968,
+          0.177150253878
+        ],
+        [
+          -5.220598e-06,
+          0.984183323251,
+          0.177153002251
+        ],
+        [
+          0.0,
+          0.984183278433,
+          0.177153251318
+        ],
+        [
+          0.0,
+          0.984183278433,
+          0.177153251318
+        ]
+      ],
+      "area_rest_m2": 1.19075924e-05,
+      "paired_region_id": "ca.clip_arm.right.v1",
+      "source_cad_jaw": "lower_jaw",
+      "nominal_parent_plane": {
+        "normal_coefficients_xyz": [
+          0,
+          -1,
+          -0.18
+        ],
+        "rhs_m": 0.00016
+      },
+      "joint_axis_parent_local": [
+        1,
+        0,
+        0
+      ],
+      "signed_absolute_limits_deg": [
+        -7.5,
+        0.0
+      ],
+      "rest_angle_deg": 0.0,
+      "closure_degrees_per_unit": -7.5,
+      "root_rest_is_not_live": "New hit: transform world point and world geometric normal into the current moving visual-parent frame, not the rest frame."
+    }
+  ],
+  "paired_clip_arm_regions": [
+    {
+      "id": "ca.clip_arm.left.v1",
+      "kind": "paired_visual_outer_arm",
+      "creates_collider": false,
+      "visual_parent": "clip_applier_clip",
+      "visual_mesh": "clip_applier_clip",
+      "primitive_index": 0,
+      "triangle_ordinals_0_based": [
+        0,
+        1
+      ],
+      "outward_winding": "CCW from outside; geometric rather than smooth shading normals",
+      "parent_local_polygon_rest_m": [
+        [
+          -0.00039999999,
+          0.001585599966,
+          0.001270000008
+        ],
+        [
+          -0.00039999999,
+          0.003220000071,
+          0.010350000113
+        ],
+        [
+          0.00039999999,
+          0.003220000071,
+          0.010350000113
+        ],
+        [
+          0.00039999999,
+          0.001585599966,
+          0.001270000008
+        ]
+      ],
+      "root_rest_polygon_m": [
+        [
+          -0.00039999999,
+          0.001585599966,
+          0.337920000008
+        ],
+        [
+          -0.00039999999,
+          0.003220000071,
+          0.347000000113
+        ],
+        [
+          0.00039999999,
+          0.003220000071,
+          0.347000000113
+        ],
+        [
+          0.00039999999,
+          0.001585599966,
+          0.337920000008
+        ]
+      ],
+      "parent_to_root_rest": {
+        "translation_m": [
+          0.0,
+          0.0,
+          0.33665
+        ],
+        "rotation_xyzw": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "normal_parent_local_rest": [
+        0.0,
+        0.984183322346,
+        -0.17715300736
+      ],
+      "normal_root_rest": [
+        0.0,
+        0.984183322346,
+        -0.17715300736
+      ],
+      "triangle_geometric_normals_parent_rest": [
+        [
+          0.0,
+          0.984183322346,
+          -0.17715300736
+        ],
+        [
+          0.0,
+          0.984183322346,
+          -0.17715300736
+        ]
+      ],
+      "area_rest_m2": 7.3807387e-06,
+      "paired_region_id": "ca.seat.left.v1",
+      "polygon_vertex_source_indices": [
+        75,
+        80,
+        163,
+        158
+      ],
+      "parent_local_polygon_formed_m": [
+        [
+          -0.00039999999,
+          0.000538269989,
+          0.001409210003
+        ],
+        [
+          -0.00039999999,
+          0.00097351009,
+          0.010624860122
+        ],
+        [
+          0.00039999999,
+          0.00097351009,
+          0.010624860122
+        ],
+        [
+          0.00039999999,
+          0.000538269989,
+          0.001409210003
+        ]
+      ],
+      "normal_rule": "Recalculate from current morphed triangle positions. Parent is clip (zero local pose beneath clip_mount while loaded).",
+      "morph": "Formed"
+    },
+    {
+      "id": "ca.clip_arm.right.v1",
+      "kind": "paired_visual_outer_arm",
+      "creates_collider": false,
+      "visual_parent": "clip_applier_clip",
+      "visual_mesh": "clip_applier_clip",
+      "primitive_index": 0,
+      "triangle_ordinals_0_based": [
+        36,
+        37
+      ],
+      "outward_winding": "CCW from outside; geometric rather than smooth shading normals",
+      "parent_local_polygon_rest_m": [
+        [
+          -0.00039999999,
+          -0.003220000071,
+          0.010350000113
+        ],
+        [
+          -0.00039999999,
+          -0.001585599966,
+          0.001270000008
+        ],
+        [
+          0.00039999999,
+          -0.001585599966,
+          0.001270000008
+        ],
+        [
+          0.00039999999,
+          -0.003220000071,
+          0.010350000113
+        ]
+      ],
+      "root_rest_polygon_m": [
+        [
+          -0.00039999999,
+          -0.003220000071,
+          0.347000000113
+        ],
+        [
+          -0.00039999999,
+          -0.001585599966,
+          0.337920000008
+        ],
+        [
+          0.00039999999,
+          -0.001585599966,
+          0.337920000008
+        ],
+        [
+          0.00039999999,
+          -0.003220000071,
+          0.347000000113
+        ]
+      ],
+      "parent_to_root_rest": {
+        "translation_m": [
+          0.0,
+          0.0,
+          0.33665
+        ],
+        "rotation_xyzw": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "normal_parent_local_rest": [
+        0.0,
+        -0.984183322346,
+        -0.17715300736
+      ],
+      "normal_root_rest": [
+        0.0,
+        -0.984183322346,
+        -0.17715300736
+      ],
+      "triangle_geometric_normals_parent_rest": [
+        [
+          0.0,
+          -0.984183322346,
+          -0.17715300736
+        ],
+        [
+          0.0,
+          -0.984183322346,
+          -0.17715300736
+        ]
+      ],
+      "area_rest_m2": 7.3807387e-06,
+      "paired_region_id": "ca.seat.right.v1",
+      "polygon_vertex_source_indices": [
+        0,
+        6,
+        89,
+        83
+      ],
+      "parent_local_polygon_formed_m": [
+        [
+          -0.00039999999,
+          -0.00097351009,
+          0.010624860122
+        ],
+        [
+          -0.00039999999,
+          -0.000538269989,
+          0.001409210003
+        ],
+        [
+          0.00039999999,
+          -0.000538269989,
+          0.001409210003
+        ],
+        [
+          0.00039999999,
+          -0.00097351009,
+          0.010624860122
+        ]
+      ],
+      "normal_rule": "Recalculate from current morphed triangle positions. Parent is clip (zero local pose beneath clip_mount while loaded).",
+      "morph": "Formed"
+    }
+  ],
+  "inactive_channel_walls": [
+    {
+      "id": "ca.inactive_wall.left.x_neg.v1",
+      "visual_parent": "clip_applier_jaw_left",
+      "primitive_index": 0,
+      "triangle_ordinals_0_based": [
+        98,
+        99,
+        100,
+        101
+      ],
+      "plane_x_parent_m": -0.00049,
+      "normal_toward_channel_parent": [
+        1,
+        0,
+        0
+      ],
+      "creates_collider": false,
+      "seat_eligible": false
+    },
+    {
+      "id": "ca.inactive_wall.left.x_pos.v1",
+      "visual_parent": "clip_applier_jaw_left",
+      "primitive_index": 0,
+      "triangle_ordinals_0_based": [
+        92,
+        93,
+        94,
+        95
+      ],
+      "plane_x_parent_m": 0.00049,
+      "normal_toward_channel_parent": [
+        -1,
+        0,
+        0
+      ],
+      "creates_collider": false,
+      "seat_eligible": false
+    },
+    {
+      "id": "ca.inactive_wall.right.x_neg.v1",
+      "visual_parent": "clip_applier_jaw_right",
+      "primitive_index": 0,
+      "triangle_ordinals_0_based": [
+        92,
+        93,
+        94,
+        95
+      ],
+      "plane_x_parent_m": -0.00049,
+      "normal_toward_channel_parent": [
+        1,
+        0,
+        0
+      ],
+      "creates_collider": false,
+      "seat_eligible": false
+    },
+    {
+      "id": "ca.inactive_wall.right.x_pos.v1",
+      "visual_parent": "clip_applier_jaw_right",
+      "primitive_index": 0,
+      "triangle_ordinals_0_based": [
+        98,
+        99,
+        100,
+        101
+      ],
+      "plane_x_parent_m": 0.00049,
+      "normal_toward_channel_parent": [
+        -1,
+        0,
+        0
+      ],
+      "creates_collider": false,
+      "seat_eligible": false
+    }
+  ],
+  "example_paired_witnesses": [
+    {
+      "closure": 0.0,
+      "load_state": "loaded",
+      "Formed_weight": 0.0,
+      "paired_arm_id": "ca.clip_arm.left.v1",
+      "seat_id": "ca.seat.left.v1",
+      "arm_triangle_0_based": 0,
+      "arm_triangle_barycentric": [
+        0.333333333333,
+        0.333333333333,
+        0.333333333333
+      ],
+      "arm_point_in_morphed_clip_local_m": [
+        -0.00013333333,
+        0.002675200036,
+        0.007323333411
+      ],
+      "arm_point_root_current_m": [
+        -0.00013333333,
+        0.002675200036,
+        0.343973333411
+      ],
+      "seat_triangle_0_based": 59,
+      "seat_triangle_barycentric": [
+        0.47388499082,
+        0.283796494796,
+        0.242318514385
+      ],
+      "seat_point_in_jaw_local_m": [
+        -0.00013333333,
+        0.002675199193,
+        0.013973333563
+      ],
+      "seat_point_root_current_m": [
+        -0.00013333333,
+        0.002675199193,
+        0.343973333563
+      ],
+      "seat_to_arm_signed_gap_m": -8.573246702328013e-10,
+      "opposing_normal_dot": -0.9999999999999691,
+      "authorizes_deployment_by_itself": false
+    },
+    {
+      "closure": 1.0,
+      "load_state": "loaded",
+      "Formed_weight": 1.0,
+      "paired_arm_id": "ca.clip_arm.left.v1",
+      "seat_id": "ca.seat.left.v1",
+      "arm_triangle_0_based": 0,
+      "arm_triangle_barycentric": [
+        0.333333333333,
+        0.333333333333,
+        0.333333333333
+      ],
+      "arm_point_in_morphed_clip_local_m": [
+        -0.00013333333,
+        0.000828430057,
+        0.007552976749
+      ],
+      "arm_point_root_current_m": [
+        -0.00013333333,
+        0.000828430057,
+        0.344202976749
+      ],
+      "seat_triangle_0_based": 59,
+      "seat_triangle_barycentric": [
+        0.473885168536,
+        0.283796183793,
+        0.242318647672
+      ],
+      "seat_point_in_jaw_local_m": [
+        -0.00013333333,
+        0.002675199829,
+        0.013973337099
+      ],
+      "seat_point_root_current_m": [
+        -0.00013333333,
+        0.00082842664,
+        0.344202976911
+      ],
+      "seat_to_arm_signed_gap_m": -3.42082518585786e-09,
+      "opposing_normal_dot": -0.9999999999999793,
+      "authorizes_deployment_by_itself": false
+    },
+    {
+      "closure": 0.0,
+      "load_state": "loaded",
+      "Formed_weight": 0.0,
+      "paired_arm_id": "ca.clip_arm.right.v1",
+      "seat_id": "ca.seat.right.v1",
+      "arm_triangle_0_based": 36,
+      "arm_triangle_barycentric": [
+        0.333333333333,
+        0.333333333333,
+        0.333333333333
+      ],
+      "arm_point_in_morphed_clip_local_m": [
+        -0.00013333333,
+        -0.002130400001,
+        0.00429666671
+      ],
+      "arm_point_root_current_m": [
+        -0.00013333333,
+        -0.002130400001,
+        0.34094666671
+      ],
+      "seat_triangle_0_based": 59,
+      "seat_triangle_barycentric": [
+        0.049658577121,
+        0.550002259761,
+        0.400339163118
+      ],
+      "seat_point_in_jaw_local_m": [
+        -0.00013333333,
+        -0.002130398407,
+        0.010946666997
+      ],
+      "seat_point_root_current_m": [
+        -0.00013333333,
+        -0.002130398407,
+        0.340946666997
+      ],
+      "seat_to_arm_signed_gap_m": -1.6196299271431525e-09,
+      "opposing_normal_dot": -0.9999999999999691,
+      "authorizes_deployment_by_itself": false
+    },
+    {
+      "closure": 1.0,
+      "load_state": "loaded",
+      "Formed_weight": 1.0,
+      "paired_arm_id": "ca.clip_arm.right.v1",
+      "seat_id": "ca.seat.right.v1",
+      "arm_triangle_0_based": 36,
+      "arm_triangle_barycentric": [
+        0.333333333333,
+        0.333333333333,
+        0.333333333333
+      ],
+      "arm_point_in_morphed_clip_local_m": [
+        -0.00013333333,
+        -0.000683350023,
+        0.004481093376
+      ],
+      "arm_point_root_current_m": [
+        -0.00013333333,
+        -0.000683350023,
+        0.341131093376
+      ],
+      "seat_triangle_0_based": 59,
+      "seat_triangle_barycentric": [
+        0.049658776769,
+        0.550001910377,
+        0.400339312854
+      ],
+      "seat_point_in_jaw_local_m": [
+        -0.00013333333,
+        -0.002130399122,
+        0.010946670969
+      ],
+      "seat_point_root_current_m": [
+        -0.00013333333,
+        -0.000683345984,
+        0.341131093567
+      ],
+      "seat_to_arm_signed_gap_m": -4.043878408886632e-09,
+      "opposing_normal_dot": -0.9999999999999793,
+      "authorizes_deployment_by_itself": false
+    }
+  ],
+  "deployment_permission_all_of": [
+    "loaded_and_owned_clip",
+    "symmetric_terminal_closure_and_Formed_one",
+    "left_matching_finite_pair",
+    "right_matching_finite_pair",
+    "current_external_allowlisted_tissue_hit",
+    "deliberate_placement_request",
+    "not_already_dispensed"
+  ],
+  "classifications": {
+    "unlisted_jaw_triangles": "inactive: lips including inward-facing walls and coplanar-looking ledges, tang/bore, distal bevel, sidewalls, back and outer jaw",
+    "shaft_housing_fork_handle_hinge": "inactive for seat, clip target, tissue approval and deployment",
+    "proxy_meshes": "solid approximations for gross external collisions only; no proxy is an active seat, clip-arm contact a tissue target, or a deployment permit",
+    "external_tissue_target": {
+      "id": "ca.target.external_allowed_tissue.v1",
+      "creates_collider": false,
+      "present_in_instrument": false,
+      "default_allow_list": [],
+      "source": "Integration-owned allow-listed external anatomy target and valid target hit; do not synthesize a patient or a tool trigger as tissue."
+    }
+  },
+  "pair_evaluation": {
+    "point_rule": "Clip outer face and matching moving seat only. Project an arm surface point onto the CURRENT seat along its unit geometric normal. Require inside an actual listed triangle (or the concave six-corner polygon); do not use the bounding rectangle/whole jaw.",
+    "signed_gap": "dot(arm_point - seat_point, seat_outward_unit_normal). Positive = air; negative = penetration.",
+    "offline_max_abs_gap_m": 2e-06,
+    "offline_opposing_geometric_normals_max_dot": -0.999,
+    "role": "Offline geometric witnesses only; thresholds are not engine contact offsets, physical-force parameters, or clinical limits."
+  },
+  "state_gates": {
+    "loaded_open": "Both labelled arms may be seated; never deploy just because jaws/arm touch.",
+    "loaded_moving": "Normalized mirrored motion only, Formed weight = closure; cosmetic morph, no clip vs self-tool solid collision or pressure/force estimate. Never deploy on sweep contact.",
+    "loaded_fully_commanded": "One-shot deployment may be requested only when both finite matching arm/seat witnesses, a current permitted external anatomy hit and a deliberate user action agree, with tool ownership and loaded state still valid. No automatic deployment on pose or geometry alone.",
+    "empty_or_deployed": "All clip-seat deployment semantics disabled. Leave deployed clip at its independent anatomy attachment; asymmetric empty jaws may move within individual limits."
+  }
+}

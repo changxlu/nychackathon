@@ -1,0 +1,16 @@
+case_id,modality,tool,step,target,manifest_origin,target_evidence,synthetic_signal,synthetic_count
+case_001,CT,grasper_L,retract_gallbladder,gallbladder,auto,scan_label_only,pose_contact,8709
+case_001,CT,clip_applier,clip_duct,cystic_duct,hand_modeled,teaching_proxy_only,clip_placed,2
+case_001,CT,clip_applier,clip_artery,cystic_artery,hand_modeled,teaching_proxy_only,clip_placed,2
+case_001,CT,scissors,divide_duct,cystic_duct,hand_modeled,teaching_proxy_only,cut,1
+case_001,CT,scissors,divide_artery,cystic_artery,hand_modeled,teaching_proxy_only,cut,1
+case_002,CT,grasper_L,retract_gallbladder,gallbladder,auto,scan_label_only,no_matching_fixture,
+case_002,CT,clip_applier,clip_duct,cystic_duct,not_listed,blocked_missing_label,no_matching_fixture,
+case_002,CT,clip_applier,clip_artery,cystic_artery,not_listed,blocked_missing_label,no_matching_fixture,
+case_002,CT,scissors,divide_duct,cystic_duct,not_listed,blocked_missing_label,no_matching_fixture,
+case_002,CT,scissors,divide_artery,cystic_artery,not_listed,blocked_missing_label,no_matching_fixture,
+case_003,MR,grasper_L,retract_gallbladder,gallbladder,auto,scan_label_only,no_matching_fixture,
+case_003,MR,clip_applier,clip_duct,cystic_duct,not_listed,blocked_missing_label,no_matching_fixture,
+case_003,MR,clip_applier,clip_artery,cystic_artery,not_listed,blocked_missing_label,no_matching_fixture,
+case_003,MR,scissors,divide_duct,cystic_duct,not_listed,blocked_missing_label,no_matching_fixture,
+case_003,MR,scissors,divide_artery,cystic_artery,not_listed,blocked_missing_label,no_matching_fixture,

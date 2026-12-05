@@ -13,9 +13,10 @@ const layers = document.querySelector('#layers');
 const reset = document.querySelector('#reset');
 const sourceSlice = document.querySelector('#source-slice');
 const colors = { liver: 0xbb655e, gallbladder: 0x9bbf68, cystic_duct: 0xe0c341, cystic_artery: 0xd92c2c,
-  common_bile_duct: 0x4f9d5b };
+  common_bile_duct: 0x4f9d5b, stomach: 0xd9a39a, colon: 0xc9a27e, duodenum: 0xd8b08c, pancreas: 0xe3c98f,
+  portal_vein_and_splenic_vein: 0x4a5fa8 };
 
-function addLayer(entry, object, material) {
+function addLayer(entry, object, material, modality) {
   const name = entry.id.replaceAll('_', ' ');
   const row = document.createElement('div');
   row.className = 'layer';
@@ -26,7 +27,7 @@ function addLayer(entry, object, material) {
   const label = document.createElement('label');
   label.append(visible, ' ' + name);
   const origin = document.createElement('small');
-  origin.textContent = entry.origin === 'hand_modeled' ? 'Teaching model' : 'CT segmentation';
+  origin.textContent = entry.origin === 'hand_modeled' ? 'Teaching model' : modality + ' segmentation';
   const opacity = document.createElement('input');
   opacity.type = 'range';
   opacity.min = 0;
@@ -81,6 +82,8 @@ function showSource(manifest) {
   if (!slice) throw new Error('Missing source slice for ' + manifest.case_id);
   document.querySelector('#case').textContent = manifest.case_id + ' · ' + manifest.modality;
   document.querySelector('#source').textContent = manifest.source;
+  document.querySelector('#source-heading').textContent = 'Source ' + manifest.modality;
+  document.querySelector('#mri-notice').hidden = manifest.modality === 'CT';
   sourceSlice.querySelector('img').src = slice;
   sourceSlice.href = slice;
 }
@@ -115,7 +118,7 @@ async function showCase(manifest) {
       child.material = material;
     });
     group.add(object);
-    addLayer(entry, object, material);
+    addLayer(entry, object, material, manifest.modality);
   }
   scene.add(group);
   const sphere = new THREE.Box3().setFromObject(group).getBoundingSphere(new THREE.Sphere());
