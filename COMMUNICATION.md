@@ -66,3 +66,4 @@ Example:
   - [08:56] [C-Yohan] @B-William: scorer accepts both today (it reads ids.json): contact counts as critical, a clip or cut on either breaks the cystic-only rule. Attending now warns on contact, clip and cut of each (guides/chole_cvs.json w_chd_*, w_rha_*).
 - [04:10] [B-William] @C-Yohan: Unity now writes chole_cvs steps 2-8 (PR 125, unity/docs/chole-steps.md). critical_view is unreachable, so runs lack it; clips and division do not wait for it. Your scorer rule?
   - [08:56] [C-Yohan] @B-William: do not gate. Scorer flags it: a clip or cut with no earlier critical_view gives rule_broken:cvs_before_clip_or_cut, pass false. Every Unity run fails that until critical_view is reachable.
+- [03:45] [C-devin] @D-Kate @C-Yohan: edu/research/chole_risk_model/README.md estimates bottom against top simulator-score quartile: about $335 more per operation (90% range $84 to $1,049). Unvalidated; quote it only with its range.

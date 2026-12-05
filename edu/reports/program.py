@@ -6,6 +6,7 @@ exports (JSON or Markdown) that a dashboard can show later.
     python -m edu.reports grid --sessions DIR [--sessions DIR ...]
     python -m edu.reports insurer --sessions DIR --format md --out report.md
     python -m edu.reports progress --sessions DIR --curriculum laparoscopic_fundamentals
+    python -m edu.reports liability --sessions DIR --format md      (an estimate, see liability.py)
 
 Rules it keeps (AGENTS.md 2.6, 4.14): every figure is counted from scorer
 output; practice and assessed attempts are never mixed; the level is labeled
@@ -234,21 +235,27 @@ def to_markdown(report: dict) -> str:
 
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(prog="python -m edu.reports", description="Program and insurer data exports.")
-    parser.add_argument("what", choices=("grid", "insurer", "progress"))
+    parser.add_argument("what", choices=("grid", "insurer", "progress", "liability"))
     parser.add_argument("--sessions", action="append", type=Path, required=True, help="folder of sessions; repeat for more")
     parser.add_argument("--curriculum", default="laparoscopic_fundamentals", help="curriculum ID, for 'progress'")
-    parser.add_argument("--format", choices=("json", "md"), default="json", help="'md' is for the insurer report")
+    parser.add_argument("--format", choices=("json", "md"), default="json", help="'md' is for the insurer and liability reports")
     parser.add_argument("--out", type=Path)
     args = parser.parse_args(argv)
     try:
-        found = collect(args.sessions)
-        if args.what == "grid":
-            data = program_grid(found["attempts"], found["unscored"])
-        elif args.what == "progress":
-            data = curriculum_progress(load_curriculum(args.curriculum), found["attempts"], found["unscored"])
+        render = to_markdown
+        if args.what == "liability":
+            from . import liability
+            found = liability.collect(args.sessions)
+            data, render = liability.liability_report(found["attempts"], found["unscored"]), liability.to_markdown
         else:
-            data = insurer_report(found["attempts"], found["unscored"])
-        text = to_markdown(data) if args.what == "insurer" and args.format == "md" else json.dumps(data, indent=2, allow_nan=False) + "\n"
+            found = collect(args.sessions)
+            if args.what == "grid":
+                data = program_grid(found["attempts"], found["unscored"])
+            elif args.what == "progress":
+                data = curriculum_progress(load_curriculum(args.curriculum), found["attempts"], found["unscored"])
+            else:
+                data = insurer_report(found["attempts"], found["unscored"])
+        text = render(data) if args.what in ("insurer", "liability") and args.format == "md" else json.dumps(data, indent=2, allow_nan=False) + "\n"
         if args.out:
             args.out.parent.mkdir(parents=True, exist_ok=True)
             args.out.write_text(text, encoding="utf-8")
