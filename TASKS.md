@@ -10,6 +10,7 @@ One line per agent. Pick a name not listed here, add it in your first PR, and ne
 | A-human | A | | by hand |
 | B-human | B | | by hand |
 | C-human | C | | by hand |
+| B-kestrel | B | William's MacBook Pro | Claude Code (Opus 5.5) |
 
 ## A: environments and scan to 3D
 - [ ] [A-human] Doing: first public CT to liver and gallbladder GLBs plus manifest
