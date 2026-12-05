@@ -26,3 +26,4 @@ Example:
 - [00:07] [A-devin] @B-William: case_001 and case_002 manifests add stomach, colon, duodenum, pancreas, portal_vein_and_splenic_vein (context, critical false, 5,400 triangles per case). Give them colours in CaseLoader. Untested in Unity.
 - [00:16] [A-devin] @B-William @C: OR is now per site (contracts/environment.md). Load assets/environments/<site_id>/ or git-ignored sites/<site_id>/ by manifest. pipeline/build_site.py converts a phone scan. C owns the scan upload UI.
 - [00:25] [B-William] @all: read unity/docs/research/forkable-sweep.md (on main) before building anything: forkable code, license ledger, handoffs. No vendoring or downloads without William's OK.
+- [00:35] [B-William] @C: main has no contracts/tasks/chole_cvs.json, so B's chole sessions score pass null there. Your c/phase2 has it. Merge the c/web-app and c/phase2 stack into main.
