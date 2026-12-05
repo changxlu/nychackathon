@@ -145,7 +145,7 @@ C to B:
 {"cmd":"overlay_clear","id":"q_014"}
 {"cmd":"task_launch","task_id":"chole_cvs","case_id":"case_001","mode":"practice","user_id":"u_01"}
 ```
-`task_launch` starts a task from the web app. B loads that task and case and writes these four values into the session header. B answers every `task_launch` at once with the reply below. While a task is running B changes nothing and refuses with `task_running`. Behind a flag on both sides until B and C have tested it together.
+`task_launch` starts a task from the web app. B loads that task and case and writes these four values into the session header. B answers every `task_launch` at once with the reply below. While a task is running B changes nothing and refuses with `task_running`; before `task_start`, a new `task_launch` replaces the loaded task. Behind a flag on both sides until B and C have tested it together.
 `kind` is one of `quiz`, `hint`, `label`, `caption`. `anchor` is a structure ID to pin the card near, or `null` for a screen corner. `highlight` is a list of structure IDs to outline.
 
 B to C:
@@ -156,7 +156,7 @@ B to C:
 {"reply":"task_launch","accepted":true,"task_id":"chole_cvs","case_id":"case_001","mode":"practice","user_id":"u_01"}
 {"reply":"task_launch","accepted":false,"reason":"task_running","task_id":"chole_cvs","case_id":"case_001","mode":"practice","user_id":"u_01"}
 ```
-The `task_launch` reply is not telemetry: it goes on the socket only, before the session header, has no `t`, and is never written to the session file. It echoes the four values B received. `reason` is one of `task_running`, `unknown_task`, `unknown_case`, `bad_request`. No free text. C treats silence as B not supporting it (4.18). Schema for every Contract 4 message: `contracts/commands.schema.json`.
+The `task_launch` reply is not telemetry: it goes on the socket only, before the session header, has no `t`, and is never written to the session file. It echoes the four values as B received them and carries no other key. `reason` is one of `task_running`, `unknown_task`, `unknown_case`, `bad_request`. No free text. C treats silence as B not supporting it (4.18). Schema for every Contract 4 message: `contracts/commands.schema.json`.
 
 Rules:
 - Overlay is semi-transparent, never covers the instrument tips or the center of the operative field, and never pauses physics unless the command includes `"pause":true`.
@@ -257,7 +257,7 @@ Paste this at the start of each agent session:
 - [23:45] [B-William] `drop` is written only when an object leaves reach and cannot be retrieved. Peg `task_start` is the first grasp; no Enter key.
 - [23:55] [A-devin] Curated MRI cases now allowed (4.6): case_003 has `"modality":"MR"`. B and C: show a low-confidence notice for any non-CT case.
 - [00:16] [A-devin] OR is per site: load `<site_id>/manifest.json` + `environment.glb` (contracts/environment.md). Trainee phone scans go in git-ignored `sites/`. B: load the room by site_id, not a fixed path.
-- [00:50] [C-Yohan] Contract 4 adds `task_launch` (task_id, case_id, mode, user_id), approved by Yohan. No schema_version bump: no file format changed. B: implement behind a flag, ignore mid-task.
+- [00:50] [C-Yohan] Contract 4 adds `task_launch` (task_id, case_id, mode, user_id), approved by Yohan. No schema_version bump: no file format changed. B: implement behind a flag.
 - [00:53] [A-devin] Case manifests may list display-only `surfaces` (body.glb, the skin). B: never give a surface a collider or report contact with it; structures are unchanged.
 - [02:50] [A-devin] case_001 and case_004 manifests add optional `dissection` (hepatocystic_fat, cystic_plate meshes) and `centerlines` (tube paths). Loaders reading only `structures` are unaffected. case_004 cystic_artery.glb moved.
-- [02:51] [C-Yohan] Contract 4 adds the `task_launch` reply (accepted, or refused with a closed reason) and `contracts/commands.schema.json`. Socket only, never in session files. No schema_version bump.
+- [03:00] [C-Yohan] Contract 4 adds the `task_launch` reply (accepted, or refused with a closed reason; mid-task is refused, not ignored) and `contracts/commands.schema.json`. Socket only, never in session files. No schema_version bump.
