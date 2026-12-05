@@ -112,3 +112,10 @@ Unknown tool, structure, step or event IDs stop the run, and so does a `case_id`
 - **B, peg object IDs.** There is no ID for the peg objects, so the fake sessions carry `contact: null`. If the real build reports contact with an ID that is not in `contracts/ids.json`, the scorer stops with an error.
 
 Nothing here touches another owner's folder. The placeholder case sits under `/edu` because `/assets` is A's and its GLBs go through Git LFS. A's real cases (`case_001`, `case_002`, on unmerged `a/` branches when this was written) follow Contract 1, so sessions that name them will validate against the real manifests with no change here.
+
+## Live link to the simulator
+
+    pip install -r edu/requirements.txt
+    python -m edu.app --live            # simulator at ws://localhost:8765; --sim-url to change
+
+Off by default. With `--live` the Practice page shows "Start in the simulator" for each ready task. It sends the Contract 4 `task_launch` command, the attending runs on the incoming telemetry and writes `sessions/<session_id>.overlay.jsonl`, and the score page opens when `task_end` arrives. The score is still computed from the session file the simulator wrote, so the app and the simulator must share the `sessions` folder. With no simulator the button reports "not connected" and recorded attempts work as before. Tested against a stand-in socket server only (`edu/tests/test_live.py`); not yet run against Unity.
