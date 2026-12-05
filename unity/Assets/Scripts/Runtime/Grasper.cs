@@ -335,7 +335,7 @@ namespace SurgSim
         void ApplyPose()
         {
             TargetPosition = TipBlocker.Move(transform, TargetPosition, HeldStructure, Held != null ? Held.transform : null,
-                                            Pivot, JawLength); // tip and shaft stop at solid things
+                                            Pivot, JawLength, 0f); // tip and shaft stop at solid things; jaws close on the capsule surface (no give)
             transform.position = TargetPosition;
             Vector3 dir = TargetPosition - Pivot;
             if (dir.sqrMagnitude > 1e-8f) transform.rotation = Quaternion.LookRotation(dir.normalized, Vector3.up);
