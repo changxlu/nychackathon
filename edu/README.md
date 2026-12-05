@@ -9,7 +9,7 @@ From the repo root:
 ```bash
 # Score a session (prints the score output from AGENTS.md section 3)
 python -m edu.scorer sessions/fake_peg.jsonl --overlay-log edu/fixtures/fake_peg.overlay.jsonl
-python -m edu.scorer sessions/fake_peg_assessed.jsonl --history sessions --out scores/fake_peg_assessed.json
+python -m edu.scorer sessions/fake_peg_assessed.jsonl --overlay-log edu/fixtures/fake_peg_assessed.overlay.jsonl --history sessions --out /tmp/fake_peg_assessed.score.json
 
 # Tests
 python -m unittest discover -s edu/tests -t .
@@ -19,7 +19,7 @@ python edu/tools/make_fake_session.py
 python edu/tools/make_placeholder_case.py
 ```
 
-Exit code 0 means scored (pass or fail). Exit code 2 means the input broke a contract; the message names the file and line.
+Exit code 0 means scored (pass or fail). Exit code 2 means an input broke a contract or could not be read; the message names the file, and the line where there is one.
 
 ## What is here
 
@@ -28,11 +28,11 @@ Exit code 0 means scored (pass or fail). Exit code 2 means the input broke a con
 | `contracts/tasks/fls_peg_transfer.json` | Contract 3 task file. Every target names its published source. |
 | `sessions/fake_peg.jsonl` | Fake practice attempt: 52.1 s, 0 drops, 2 spoken questions, 3 quiz answers. Fails on time. |
 | `sessions/fake_peg_assessed.jsonl` | Fake assessed attempt: 44.6 s, 0 drops. Passes. |
-| `edu/fixtures/fake_peg.overlay.jsonl` | C's log of the overlay commands sent during `fake_peg`. |
+| `edu/fixtures/fake_peg.overlay.jsonl`, `fake_peg_assessed.overlay.jsonl` | C's logs of the overlay commands sent during each fake session. The assessed one holds no cards. |
 | `edu/fixtures/assets/case_000/manifest.json` | Placeholder case manifest (liver, gallbladder, cystic duct, cystic artery). Not scan-derived. Use it with `--assets edu/fixtures/assets`. Its four sphere GLBs are not committed, because GLBs go through Git LFS (AGENTS.md 2.7); `python edu/tools/make_placeholder_case.py` writes them. |
 | `edu/scorer/` | The scorer. `SessionScorer` takes lines one at a time, so the WebSocket path can reuse it. |
 | `edu/tools/` | Generators for the fake sessions and the placeholder case. |
-| `edu/tests/` | 30 tests covering the rules in AGENTS.md 2.6 and section 4. |
+| `edu/tests/` | 46 tests covering the rules in AGENTS.md 2.6 and section 4, and unreadable inputs. |
 
 ## How a score is produced
 
@@ -43,7 +43,7 @@ Exit code 0 means scored (pass or fail). Exit code 2 means the input broke a con
 - `pass`: true only if the attempt has `task_start`, `task_end` and every step, and every sourced `target` and `max` is met. Values are rounded first and then compared, so the number shown is the number judged.
 - `feedback`: plain sentences built in code from the numbers. The LLM judge can add coaching text later; it never changes numbers.
 
-Unknown tool, structure, step or event IDs stop the run. Structure IDs are read from `assets/<case_id>/manifest.json` and from `contracts/ids.json` once that file exists.
+Unknown tool, structure, step or event IDs stop the run, and so does a `case_id` with no manifest (`null` is allowed for tasks without anatomy). Structure IDs are read from `assets/<case_id>/manifest.json` and from `contracts/ids.json` once that file exists.
 
 ## Sources for the peg-transfer targets
 
@@ -55,8 +55,8 @@ Unknown tool, structure, step or event IDs stop the run. Structure IDs are read 
 ## Decisions made here that C can change
 
 1. **Simulated entrustment level.** Pass rate over one learner's attempts at one task in one mode: no passes is 1, under 50% is 2, under 80% or fewer than three attempts is 3, otherwise 4. A placeholder for the demo, in `entrustment_level()`.
-2. **What counts as an assist.** In practice mode: each `hint` card plus each completed push-to-talk exchange (`talk_end`). `label` and `caption` cards are not counted. In assessed mode spoken questions are not assists, and any hint or quiz card raises the flag `hint_or_quiz_in_assessed_mode`.
-3. **Overlay log.** Quiz results need to know what C sent, which is not in B's telemetry. The scorer reads a `.jsonl` of the `overlay_show` commands C sent, with one private field on quiz lines, `answer` (index of the correct option). Without that log, `quiz.correct` is `null` and the score carries the flag `quiz_unscored_no_overlay_log`.
+2. **What counts as an assist.** In practice mode: each `hint` card plus each push-to-talk question (`talk_start`), counted when asked even if the task ends before the answer. `label` and `caption` cards are not counted. In assessed mode spoken questions are not assists, and any hint or quiz card raises the flag `hint_or_quiz_in_assessed_mode`.
+3. **Overlay log.** Quiz results need to know what C sent, which is not in B's telemetry. The scorer reads a `.jsonl` whose first line names the session (`{"schema_version":1,"session_id":"..."}`), followed by the `overlay_show` commands C sent, each with a private `t` and, on quiz lines, a private `answer` (index of the correct option). A log for a different session is rejected, and cards outside the task window are not counted. Without a log, hints cannot be counted: the score carries `hints_uncounted_no_overlay_log`, and if answers exist `quiz.correct` is `null` with `quiz_unscored_no_overlay_log`.
 4. **No sourced targets.** If a task file has no sourced target at all, `pass` and `entrustment_level` are `null`.
 5. **No limit on `critical_contacts` for peg transfer.** The Contract 3 example in AGENTS.md shows `{"max":0}` with no source. Under 2.6 that gets no pass line, so the task file leaves it as a raw metric.
 
