@@ -1,1 +1,3 @@
 /sites/
+# Unity session recordings (s_<date>_<time>.jsonl); C's fixtures in sessions/ stay tracked
+/sessions/s_*.jsonl
