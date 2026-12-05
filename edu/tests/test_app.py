@@ -187,5 +187,16 @@ class AppCase(unittest.TestCase):
         self.assertEqual(self.get("/nothing")[0], 404)
 
 
+class Demo(unittest.TestCase):
+    def test_fallback_recording_exists_and_the_replay_command_is_bs_server(self):
+        from edu import demo
+        self.assertTrue(demo.FALLBACK.is_file())
+        command = demo.replay_command(demo.FALLBACK)
+        self.assertTrue(command[1].endswith("unity/tools/replay_server.py") and Path(command[1]).is_file())
+        self.assertIn("--loop", command)
+        self.assertEqual(demo.session_folders("/x")[-1], Path("/x"))
+        self.assertTrue(all(folder.is_dir() for folder in demo.session_folders()))
+
+
 if __name__ == "__main__":
     unittest.main()
