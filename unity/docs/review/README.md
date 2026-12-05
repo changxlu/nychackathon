@@ -13,4 +13,4 @@ Documents and test scripts from the B review lane. They change no code. Every fi
 
 Still being written (not in this PR): the peg transfer fidelity review, demo runbook and product review. Parked until machine load drops: the code review and cross-owner audit, per-file review with patch files, the full conformance matrix, the source replication, and the pre-merge review of ClipApplier, the Contract 2 schema, C's phase 2 and A's tool spec.
 
-One finding to act on now (controls-map.md, section 3): Enter still starts the peg task (`unity/Assets/Scripts/Runtime/DesktopInput.cs:61`), but C and B agreed that the first grasp starts it, with no Enter key. Owner: B-main. Check: press Enter on an idle board; no `task_start` line should be written.
+Done in PR 65: Enter no longer starts the peg task; the first grasp does. controls-map.md still lists Enter (its Enter row, K2 and the K12 status text) because it describes main at a3fa0a5, before PR 65.
