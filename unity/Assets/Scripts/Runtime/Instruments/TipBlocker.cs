@@ -122,8 +122,11 @@ namespace SurgSim
                 float mid = (lo + hi) * 0.5f;
                 if (ShaftClear(Vector3.Lerp(from, to, mid), tool, held, heldObject, pivot, workingLength)) lo = mid; else hi = mid;
             }
-            Vector3 p = Vector3.Lerp(from, to, lo);
-            // Slide: try what is left of the move one axis at a time, largest first.
+            // The straight line from from to the bisected point may cut a corner the tip sweep went around.
+            Vector3 p = Sweep(from, Vector3.Lerp(from, to, lo), tool, held, heldObject);
+            if (!ShaftClear(p, tool, held, heldObject, pivot, workingLength)) p = from;
+            // Slide: try what is left of the move one axis at a time, largest first. Each step is a tip
+            // sweep too, so a slide never carries the tip into tissue.
             Vector3 rest = to - p;
             for (int pass = 0; pass < 3; pass++)
             {
@@ -138,7 +141,8 @@ namespace SurgSim
                 Vector3 step = Vector3.zero;
                 step[axis] = rest[axis];
                 rest[axis] = 0f;
-                if (ShaftClear(p + step, tool, held, heldObject, pivot, workingLength)) p += step;
+                Vector3 q = Sweep(p, p + step, tool, held, heldObject);
+                if (ShaftClear(q, tool, held, heldObject, pivot, workingLength)) p = q;
             }
             return p;
         }
@@ -189,29 +193,43 @@ namespace SurgSim
                 float length = move.magnitude;
                 if (length < 1e-6f) return p;
                 Vector3 dir = move / length;
-                RaycastHit hit;
-                if (!FirstSolid(p, dir, length + Skin, tool, held, heldObject, out hit)) return p + move;
-                float advance = Mathf.Clamp(hit.distance - Skin, 0f, length);
+                float hitDistance;
+                Vector3 hitNormal;
+                if (!FirstSolid(p, dir, length + Skin, tool, held, heldObject, out hitDistance, out hitNormal)) return p + move;
+                float advance = Mathf.Clamp(hitDistance - Skin, 0f, length);
                 p += dir * advance;
-                move = Vector3.ProjectOnPlane(move - dir * advance, hit.normal);
+                move = Vector3.ProjectOnPlane(move - dir * advance, hitNormal);
             }
             return p; // out of slides: stay at the last surface met
         }
 
-        static bool FirstSolid(Vector3 origin, Vector3 dir, float distance, Transform tool, AnatomyStructure held, Transform heldObject, out RaycastHit first)
+        // The sphere cast can miss a large concave MeshCollider (seen on the liver: 2 of 17 screen points),
+        // so a ray along the same move backs it up; a ray hit counts as a sphere hit TipRadius earlier.
+        static bool FirstSolid(Vector3 origin, Vector3 dir, float distance, Transform tool, AnatomyStructure held, Transform heldObject,
+                               out float hitDistance, out Vector3 hitNormal)
         {
-            first = default(RaycastHit);
-            float best = float.PositiveInfinity;
+            hitDistance = float.PositiveInfinity;
+            hitNormal = Vector3.zero;
             int n = Physics.SphereCastNonAlloc(origin, TipRadius, dir, Hits, distance, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore);
             for (int i = 0; i < n; i++)
             {
                 RaycastHit h = Hits[i];
                 if (h.distance <= 0f && h.point == Vector3.zero) continue; // started inside it: never trap the tip
-                if (h.distance >= best || !TipSolid(h.collider, tool, held, heldObject)) continue;
-                best = h.distance;
-                first = h;
+                if (h.distance >= hitDistance || !TipSolid(h.collider, tool, held, heldObject)) continue;
+                hitDistance = h.distance;
+                hitNormal = h.normal;
             }
-            return best < float.PositiveInfinity;
+            n = Physics.RaycastNonAlloc(origin, dir, Hits, distance + TipRadius, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore);
+            for (int i = 0; i < n; i++)
+            {
+                RaycastHit h = Hits[i];
+                if (h.distance <= 0f) continue; // started inside it: never trap the tip
+                float d = Mathf.Max(0f, h.distance - TipRadius);
+                if (d >= hitDistance || !TipSolid(h.collider, tool, held, heldObject)) continue;
+                hitDistance = d;
+                hitNormal = h.normal;
+            }
+            return hitDistance < float.PositiveInfinity;
         }
 
         static bool Mine(Collider col, Transform tool, Transform heldObject)
