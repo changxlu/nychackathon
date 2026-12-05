@@ -100,6 +100,17 @@ def load_bank(path) -> dict:
     return {"cards": cards, "faq": faq}
 
 
+RESULT_QUESTION = re.compile(r"\b(scor\w*|results?|verdict|grad\w*|passed|passing|fail\w*|certif\w*|competen\w*|"
+                             r"(did|do|will|would|have|am|can|could) i (just )?pass)\b"
+                             r"(?! (the|it|them|this|that|to|a|an|across|over|from|between)\b)")  # not "pass it across"
+RESULT_ANSWER = "The result is worked out from the recording when the task ends. The score page shows it."
+
+
+def asks_for_result(question: str) -> bool:
+    """A question about the score or the verdict. Only the scorer answers those (AGENTS.md 2.6)."""
+    return bool(RESULT_QUESTION.search(" ".join(str(question).lower().split())))
+
+
 class FixedResponder:
     """Answers questions from the bank's own FAQ, with no network and no model.
 
@@ -112,6 +123,8 @@ class FixedResponder:
 
     def answer(self, question: str, context: dict) -> dict:
         """Return {"text", "topic"}; topic is None when nothing matched."""
+        if asks_for_result(question):
+            return {"text": RESULT_ANSWER, "topic": None}
         words = set(WORD.findall(question.lower()))
         best, best_hits = None, 0
         for entry in self.faq:
@@ -278,7 +291,7 @@ class Attending:
         practice = self.mode == "practice"
         context = self.context()
         reply = None
-        if practice and (model_reply is not None or self.responder is not self.fixed):
+        if practice and not asks_for_result(question) and (model_reply is not None or self.responder is not self.fixed):
             try:
                 # `model_reply` lets a caller fetch the model's answer without holding up telemetry.
                 reply = model_reply if model_reply is not None else self.responder.answer(question.strip(), context)
