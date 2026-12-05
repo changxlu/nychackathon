@@ -292,8 +292,12 @@ async function coursesPage() {
 async function attemptPage(sessionId) {
   const a = await getJSON(`/api/attempts/${encodeURIComponent(sessionId)}`);
   const crumb = el('p', { class: 'crumb' }, el('a', { href: '#/' }, 'All attempts'));
+  // Anatomy from a scan always carries the training-only line; MRI adds the low-confidence one.
+  const caseNotice = a.case ? el('p', { class: 'notice' },
+    el('strong', {}, 'Not for clinical use.'), ` Anatomy for ${a.case.case_id} comes from a de-identified ${a.case.modality || ''} scan (${a.case.source || 'source not recorded'}).`,
+    a.case.low_confidence ? el('strong', {}, ' Low confidence: this case comes from an MRI scan, where organ outlines are less reliable than from CT.') : null) : null;
   if (a.error) {
-    show(crumb, el('h1', {}, sessionId),
+    show(crumb, caseNotice, el('h1', {}, sessionId),
       problem('This recording could not be scored', a.error),
       el('p', { class: 'small', style: 'margin-top:1rem' }, el('a', { href: `/api/attempts/${sessionId}/raw` }, 'Download the recorded session')));
     return;
@@ -304,11 +308,6 @@ async function attemptPage(sessionId) {
     el('div', {}, el('dt', {}, 'Mode'), el('dd', {}, modeName(a.mode))),
     el('div', {}, el('dt', {}, 'Learner'), el('dd', {}, a.user_id)),
     el('div', {}, el('dt', {}, 'Recording'), el('dd', {}, a.session_id)));
-
-  // Anatomy from a scan always carries the training-only line; MRI adds the low-confidence one.
-  const caseNotice = a.case ? el('p', { class: 'notice' },
-    el('strong', {}, 'Not for clinical use.'), ` Anatomy for ${a.case.case_id} comes from a de-identified ${a.case.modality || ''} scan (${a.case.source || 'source not recorded'}).`,
-    a.case.low_confidence ? el('strong', {}, ' Low confidence: this case comes from MRI, where automatic outlines are less reliable than on CT.') : null) : null;
 
   // Coaching arrives after the page: a slow or missing model never delays the score.
   const coach = el('section', { 'aria-label': 'Coaching', class: 'coaching' });
