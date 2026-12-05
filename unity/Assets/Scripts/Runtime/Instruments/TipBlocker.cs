@@ -50,6 +50,10 @@ namespace SurgSim
         /// duodenum, context organs) get no allowance.
         /// </summary>
         public const float CapsuleGiveM = 0.004f;
+
+        // The give in use for the current Move (CapsuleGiveM, or 0 for a grasper: see Move). Outside Move
+        // (ShaftBlocker, TipBlockerOnPath called by tests) it is CapsuleGiveM.
+        static float _give = CapsuleGiveM;
         static readonly Collider[] MoveOverlaps = new Collider[64];
         /// <summary>Radius of the shaft capsule, meters (a 5 mm instrument).</summary>
         public const float ShaftRadius = 0.0025f;
@@ -106,7 +110,28 @@ namespace SurgSim
         public static Vector3 Move(Transform tool, Vector3 target, AnatomyStructure held, Transform heldObject,
                                    Vector3 pivot, float workingLength)
         {
+            return Move(tool, target, held, heldObject, pivot, workingLength, CapsuleGiveM);
+        }
+
+        /// <summary>
+        /// Move with the capsule give chosen by the caller. Graspers pass 0: their jaws close on the capsule
+        /// surface. With the give the retracting grasper took the gallbladder 4 mm deeper and retraction
+        /// stopped at 22.5 of 35 degrees (25.7 without), the gallbladder hid the cystic artery and
+        /// critical_view failed. Instruments
+        /// (hook, clip applier, scissors) keep CapsuleGiveM so they reach the neck over the cystic tubes.
+        /// </summary>
+        public static Vector3 Move(Transform tool, Vector3 target, AnatomyStructure held, Transform heldObject,
+                                   Vector3 pivot, float workingLength, float capsuleGive)
+        {
             if (tool == null) return target;
+            _give = Mathf.Max(0f, capsuleGive);
+            try { return MoveChecked(tool, target, held, heldObject, pivot, workingLength); }
+            finally { _give = CapsuleGiveM; }
+        }
+
+        static Vector3 MoveChecked(Transform tool, Vector3 target, AnatomyStructure held, Transform heldObject,
+                                   Vector3 pivot, float workingLength)
+        {
             int id = tool.GetInstanceID();
             int frame = Time.frameCount;
             Placed last;
@@ -195,7 +220,7 @@ namespace SurgSim
                     Vector3 ca, cb;
                     float r;
                     WorldCapsule(cap, out ca, out cb, out r);
-                    if (SegmentDistance(a, b, ca, cb) > Mathf.Max(0f, r - CapsuleGiveM) + ShaftRadius) continue;
+                    if (SegmentDistance(a, b, ca, cb) > Mathf.Max(0f, r - _give) + ShaftRadius) continue;
                 }
                 return c;
             }
@@ -307,7 +332,7 @@ namespace SurgSim
                 Vector3 a, b;
                 float r;
                 WorldCapsule(cap, out a, out b, out r);
-                float reach = Mathf.Max(0f, r - CapsuleGiveM) + TipRadius;
+                float reach = Mathf.Max(0f, r - _give) + TipRadius;
                 if (DistToSegment(origin, a, b) <= reach) continue; // already inside: never trap
                 // March in 0.25 mm steps, then bisect the crossing.
                 int steps = Mathf.Clamp(Mathf.CeilToInt(distance / 0.00025f), 1, 400);
