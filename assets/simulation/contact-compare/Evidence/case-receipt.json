@@ -1,0 +1,134 @@
+{
+  "base": "085ad4827a785312d4a93ff40032489aef0cbb1d",
+  "production": {
+    "ContactGeometry.cs": "29fa22a1ed359a78253296178c56a222925015cf8b6f4673722a562a6b10d21c",
+    "ContactSolver.cs": "7cbacd0914a9238f044ab8f59400cad0084681a8aaa158a5b97f2358ce4afbcb",
+    "ContactTypes.cs": "d326cf59f790a1749912740ce29df03262bc60303dfaebcdc5075d19e976c546",
+    "MotionPath.cs": "aa3449f12a4c3ca5b229cf86584683ecfbc4eb7a5a3c863fbe9266738cd10b29",
+    "ObstacleMesh.cs": "a3102c0b509f929e2fcead3953346e1e8db49bf59eb19b793af5f6eb9d18aedb",
+    "DemoToolShapes.cs": "b37bd87f46cdafb6c355f99988c4cab835b4fdaad0c7bba08fc89695fcf65f07",
+    "DemoPoseDriver.cs": "d10347ce7357537adb04cb419135e641f8fa818d7adb2e1ea2ef95f31b675fcd",
+    "PresentedCommand.cs": "e3e47b9eb065cca14e78756d41f6517f48bc9168d6cba637c9d82fcdaf973823",
+    "DemoContactHost.cs": "6c96ec7e12f791d64c603b4ca2d25be4cb5184fe8712bc399c91c3f6c4f524d7",
+    "filter_binding": "direct production DemoPoseDriver.Evaluate; same driver with previousFilter=raw for bypass; supplemental closing-jaw trials use same shape/solver but not passive-script host."
+  },
+  "articulated_shapes_sha256": "3e4dae2006dbd5aeb3607144960e6fc0a2203d03e4335e1ff2f749895b60ccfa",
+  "tape_sha256": "26d36edd0dc05dc2b16d0e672a033f6c9e1d47e37c320ad29de0df86e91d9d99",
+  "raw_output_sha256": "b08bfd0f59b0368d2d13ef14caa025d83a03f65a4730e595552cf8e831b6f9d2",
+  "metrics_sha256": "9f0b0edb8a1ede467967988ef35d1161d3ee06a4ae30666a0310dbe45adf2c58",
+  "mesh_provenance": {
+    "liver.glb": {
+      "sha256": "eeda4cdc9df26a3c485a22f612636fc2af199c11313464f3797034189ef010eb",
+      "bytes": 721164
+    },
+    "gallbladder.glb": {
+      "sha256": "97edde8ede73b9a4b3e42a755aae569d80650cbfdee5d9bea1a46955a3158c4f",
+      "bytes": 145224
+    },
+    "cystic_duct.glb": {
+      "sha256": "36479dae814417fbedf607418347c7f4fc800fda7b714d59483b92e09f8aad63",
+      "bytes": 15480
+    },
+    "cystic_artery.glb": {
+      "sha256": "e4722bc9fd0d458561eb952d56895e49319be055eb2e68945cde494eafc28b41",
+      "bytes": 15480
+    },
+    "common_bile_duct.glb": {
+      "sha256": "ae7a1a50f307572fec1fcb48a03abbd1902423efd8e54d86dfaaab84ccc9ebbf",
+      "bytes": 15476
+    },
+    "common_hepatic_duct.glb": {
+      "sha256": "e12ecdfd6d7687cff1b7b55fa0cf5883eb2f5bbfeb66a125c895bafb07ae4228",
+      "bytes": 15472
+    },
+    "right_hepatic_artery.glb": {
+      "sha256": "084ca2d57edb9c21b544d54cc540e4c18a0cec2dc39b20b66b62f1d7af7780a9",
+      "bytes": 15480
+    },
+    "step_targets.json": {
+      "sha256": "91ba86a7d82606700c8f9528e02e05356d6b81032883622d5f9803907c12c022",
+      "bytes": 6558
+    },
+    "colon.glb": {
+      "sha256": "2b6d6e699d9fe031a305d36fbc18eb92c2921142cfb3db1ddc465c1726520187",
+      "bytes": 36920
+    },
+    "duodenum.glb": {
+      "sha256": "c8519c00b599cfdf8f26de5d18da20c447f2fb65278308c897ce5571190e0912",
+      "bytes": 20316
+    },
+    "pancreas.glb": {
+      "sha256": "e3fd2dfa6de8da35d81c70e9a254df0a15c5f0c79466fc547626d7374a06a046",
+      "bytes": 20264
+    },
+    "portal_vein_and_splenic_vein.glb": {
+      "sha256": "1b5023aa3b6e8896976622c390372a31fec8e6b5580d39a300bbeb5b32798b98",
+      "bytes": 20312
+    },
+    "stomach.glb": {
+      "sha256": "858ba33062e1cb6a615ca4a0c6c577243568c5e590568e601c912ac017ee2cd3",
+      "bytes": 37116
+    }
+  },
+  "full_grasper_sha256": "742323c70b0350ac61045e561854599f7ca0724a432688e70e6b00025bbc195e",
+  "always_visible": [
+    "liver",
+    "gallbladder",
+    "cystic_duct",
+    "cystic_artery",
+    "common_bile_duct",
+    "common_hepatic_duct",
+    "right_hepatic_artery"
+  ],
+  "context_hidden": [
+    "colon",
+    "duodenum",
+    "pancreas",
+    "portal_vein_and_splenic_vein",
+    "stomach"
+  ],
+  "context_intersections": {
+    "colon": 172,
+    "duodenum": 175,
+    "pancreas": 42,
+    "portal_vein_and_splenic_vein": 14,
+    "stomach": 18
+  },
+  "home": [
+    0.04794039440799096,
+    -0.04049283591593006,
+    0.029524658217951246
+  ],
+  "port": [
+    0.1076662043212248,
+    -0.010492835915930056,
+    -0.09969862637834094
+  ],
+  "triangles": {
+    "liver": 30000,
+    "gallbladder": 6000,
+    "cystic_duct": 600,
+    "cystic_artery": 600,
+    "common_bile_duct": 600,
+    "common_hepatic_duct": 600,
+    "right_hepatic_artery": 600
+  },
+  "trials": 23,
+  "schedules": [
+    "30",
+    "60",
+    "90",
+    "60 with .115 s frame"
+  ],
+  "tools_checked": "actual_grasper",
+  "python": "3.13.5",
+  "dotnet": "8.0.428",
+  "deps": {
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "trimesh": "5.2.2",
+    "libigl": "2.6.3",
+    "python-fcl": "0.7.0.11"
+  },
+  "observer": "FCL segment-to-full-triangle + libigl cached winding and signed interior; not Unity playback or runtime performance."
+}

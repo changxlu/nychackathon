@@ -1,0 +1,59 @@
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:01.79
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:02.09
+PASS zero-thickness membrane TOI; Blocked safe=True first=0.38257 tip=(0.00,0.00,38.66)mm queries=37
+PASS actual 8 mm aperture admits 2 mm body; Clear safe=True first=1.00000 tip=(0.00,0.00,85.00)mm queries=12
+PASS oversized finite radius cannot squeeze through aperture; Blocked safe=True first=0.37244 tip=(0.00,0.00,37.93)mm queries=315
+PASS shaft rotation endpoint clear
+PASS pure pivot rotation swept shaft, distal tip misses; Blocked safe=True first=0.46753 tip=(-3.49,0.00,109.94)mm queries=71
+PASS pure-roll endpoint clear
+PASS pure axial roll swept eccentric distal land; Blocked safe=True first=0.43311 tip=(0.00,0.00,80.00)mm queries=38
+PASS jaw-open endpoint clear
+PASS articulation alone blocks an intervening tiny plate; Blocked safe=True first=0.39636 tip=(0.00,0.00,56.00)mm queries=54
+PASS overlap between notional sphere stations caught; InitialOverlap safe=False first=0.00000 tip=(0.00,0.00,100.00)mm queries=2
+PASS fully embedded with all triangles far away (parity through shared diagonal); InitialInside safe=False first=0.00000 tip=(0.00,0.00,40.00)mm queries=30
+PASS cannot silently mark an open mesh closed
+PASS moving thin surface crossed held pose with both endpoints clear; MovingConflict safe=False first=0.46741 tip=(0.00,0.00,40.00)mm queries=66
+PASS rotating mesh sweeps stationary tool; MovingConflict safe=False first=0.47668 tip=(40.00,0.00,-0.00)mm queries=63
+PASS external-pivot moving origin arc (straight chord misses); MovingConflict safe=False first=0.47961 tip=(40.00,0.00,-0.00)mm queries=65
+PASS distinct linear-origin path is indeed clear
+PASS moved port rejected instead of floated
+PASS query saturation explicit and unsafe
+PASS refinement saturation explicit and unsafe
+PASS 0.9 s stall bounded to 66.67 ms of new motion; RateLimited safe=True first=1.00000 tip=(0.00,0.00,120.00)mm queries=0
+PASS named land can use shallow target shell inside patch; Clear safe=True first=1.00000 tip=(0.00,0.00,78.42)mm queries=12
+PASS two marked lands on same side of target cannot waive shell
+PASS unpaired single land cannot claim target-shell allowance
+PASS land center cannot tunnel through permitted target; Sliding safe=True first=0.56042 tip=(0.19,0.00,78.46)mm queries=50
+PASS shaft remains solid on permitted target; Blocked safe=True first=0.96069 tip=(0.00,0.00,77.66)mm queries=40
+PASS non-target remains solid on lands
+PASS no global organ exemption outside patch
+PASS opposed lands physically straddle a target in their real gap; Clear safe=True first=1.00000 tip=(0.00,0.00,82.00)mm queries=4
+TRACE glance hz=30 max_z_mm=78.1628 end_press_x_mm=48.000 end_press_z_mm=78.160 min_dx_during_press_mm=1.600 peak_step_mm=2.833 slid_ticks=21 release_tick=40 unavailable=0
+PASS glancing contact advances along plate without sticky freeze at 30 Hz
+PASS release immediately follows clear command and converges at 30 Hz
+TRACE glance hz=60 max_z_mm=78.1628 end_press_x_mm=48.000 end_press_z_mm=78.162 min_dx_during_press_mm=0.800 peak_step_mm=1.417 slid_ticks=41 release_tick=80 unavailable=0
+PASS glancing contact advances along plate without sticky freeze at 60 Hz
+PASS release immediately follows clear command and converges at 60 Hz
+TRACE glance hz=90 max_z_mm=78.1628 end_press_x_mm=48.000 end_press_z_mm=78.163 min_dx_during_press_mm=0.533 peak_step_mm=0.944 slid_ticks=61 release_tick=120 unavailable=0
+PASS glancing contact advances along plate without sticky freeze at 90 Hz
+PASS release immediately follows clear command and converges at 90 Hz
+TRACE glance hz=120 max_z_mm=78.1628 end_press_x_mm=48.000 end_press_z_mm=78.161 min_dx_during_press_mm=0.400 peak_step_mm=0.708 slid_ticks=81 release_tick=160 unavailable=0
+PASS glancing contact advances along plate without sticky freeze at 120 Hz
+PASS release immediately follows clear command and converges at 120 Hz
+PASS 402 interpolated multi-leg presentation poses preserve clearance and port
+PASS failed tick invalidates previously replayable path
+PASS explicit proxy false block: solid box actually has 0.8 mm clearance, capsule refuses
+PROXY primitive_blade_mm=3x1.2 cross_section_circumradius_mm=1.6155 max_side_excess_mm=1.0155 axial_cap_excess_mm=1.6155 shaft4mm_axial_cap_excess_mm=2
+BENCH managed_cpu_release triangles=10368 parts=3 ticks=1000 elapsed_ms=106.3 mean_us=106.3 mean_bvh_plus_triangle_visits=600.0 allocations_bytes=0
+PASS steady-state solve allocation-free; all benchmark contact ticks validated
+RESULT 40/40 checks passed

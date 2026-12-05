@@ -1,0 +1,21 @@
+{
+  "scope": "Read-only, externally reported separate upstream work; no comparison-native acceptance. No waiting or merge.",
+  "observed_utc": "2026-12-05T10:28:58Z",
+  "reference": {
+    "pr": "https://github.com/changxlu/nychackathon/pull/188",
+    "head": "085ad4827a785312d4a93ff40032489aef0cbb1d",
+    "state": "open",
+    "merged": false,
+    "author_test_statement": "No native Editor playback; tool reach, tube readability, and camera framing unknown."
+  },
+  "upstream_report": {
+    "pr": "https://github.com/changxlu/nychackathon/pull/195",
+    "report_commit": "91f5a9a57c0aa9b3b167f1dc6afd17576604ed94",
+    "report_commit_url": "https://github.com/changxlu/nychackathon/commit/91f5a9a57c0aa9b3b167f1dc6afd17576604ed94",
+    "document_at_report_commit": "https://github.com/changxlu/nychackathon/blob/91f5a9a57c0aa9b3b167f1dc6afd17576604ed94/unity%2Fdocs%2Freview%2Fdemo-runbook.md",
+    "separately_reported_test_revision": "786f22ea6bee61e21793747753d5b696eb6045c8",
+    "launch": "headless native Unity -site charite_or -taskLaunch against edu.app --live on main; not Home \u2192 Simulate; no human keys, headset or microphone",
+    "authorship": "reported by upstream runbook for a separate path, not run or endorsed by this comparator",
+    "contact_acceptance": false
+  }
+}

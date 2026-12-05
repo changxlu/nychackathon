@@ -1,0 +1,42 @@
+{
+  "gate": "real-ref full-project compile + separate managed host presentation tape (not Editor rendering, native physics or real input)",
+  "pin": "085ad4827a785312d4a93ff40032489aef0cbb1d",
+  "real_runtime_sources": 134,
+  "unity_editor": "6000.3.30f1",
+  "unity_reference_revision": "2fdaaa454674",
+  "unity_reference_archive": "https://download.unity3d.com/download_unity/2fdaaa454674/LinuxEditorInstaller/Unity-6000.3.30f1.tar.xz",
+  "unity_ref_dlls_matched": 137,
+  "sdk": "8.0.428",
+  "compiled_assembly_sha256": "9793b8a4cee8e57bc6cfcab3b0bfc4bb26f5841901ceab402c73c33e71cad038",
+  "host_sources": {
+    "DemoFlow.cs": "709cc57f2b26dd1dc2e06c6741f9dbdf0232690a52e5b6013ff3b4fc966cbd3d",
+    "DemoToolShapes.cs": "b37bd87f46cdafb6c355f99988c4cab835b4fdaad0c7bba08fc89695fcf65f07",
+    "DemoContactWorld.cs": "cbbb4e41fd73055c9447aeb783a7ae5fcc97756a367288cc254dda8de105c93a",
+    "DemoContactHost.cs": "6c96ec7e12f791d64c603b4ca2d25be4cb5184fe8712bc399c91c3f6c4f524d7",
+    "DemoPoseDriver.cs": "d10347ce7357537adb04cb419135e641f8fa818d7adb2e1ea2ef95f31b675fcd",
+    "PresentedCommand.cs": "e3e47b9eb065cca14e78756d41f6517f48bc9168d6cba637c9d82fcdaf973823",
+    "DemoActionSurface.cs": "d107c6d642faf15044f2198ac1e8f651263d3cd7fd599f5d6c91f22da33bd54a"
+  },
+  "engine_sources": {
+    "ContactGeometry.cs": "29fa22a1ed359a78253296178c56a222925015cf8b6f4673722a562a6b10d21c",
+    "ContactSolver.cs": "7cbacd0914a9238f044ab8f59400cad0084681a8aaa158a5b97f2358ce4afbcb",
+    "ContactTypes.cs": "d326cf59f790a1749912740ce29df03262bc60303dfaebcdc5075d19e976c546",
+    "MotionPath.cs": "aa3449f12a4c3ca5b229cf86584683ecfbc4eb7a5a3c863fbe9266738cd10b29",
+    "ObstacleMesh.cs": "a3102c0b509f929e2fcead3953346e1e8db49bf59eb19b793af5f6eb9d18aedb"
+  },
+  "dependency_reference_hashes": {
+    "UnityEngine.PhysicsModule.dll": "4e2f413f7c362fbb8a01b4315d1df20a8c861858020526851e65649f13c52369",
+    "UnityEngine.CoreModule.dll": "42fef5c47d0c36925b54556ea444ee585bf93182fe5cf59594104e832c201666",
+    "Unity.Burst.dll": "aa3321a5c78101349635b9d3072ddd1e2cca2f1de6caf135543693b4fd05c3f6",
+    "Unity.Collections.dll": "fff43052c0cb6b2576e5e41ee52922a944fac056e59a661f29ee343ea938c592",
+    "glTFast.dll": "6bc9c34eda95192a43d8d05803bf7ea2254ff3ee279e061f8f1f1c1a544ec711",
+    "UnityEngine.UI.dll": "53b74a4cd76614cf7c6d5addffc7e128ac8c5adc39ab70c1dafdbcc9374a2a47"
+  },
+  "replay_sha256": "2f9b2ef9a6d448e51386d4efd778dd78fb538b9f71b705b53643359ac50575ec",
+  "runtimes": [
+    ".NET 8 numerical replay",
+    "Unity 6000.3.30f1 / NET Standard 2.1 reference compile"
+  ],
+  "native_lifecycle_probe_typechecked": "7e158948741f6504dd885fb88e2288711df1d9912a0cd0e0b2d433665fc535fa",
+  "native_editor_run": false
+}

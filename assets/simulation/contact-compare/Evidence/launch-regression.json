@@ -1,0 +1,51 @@
+{
+  "kind": "static source checks, not native display/event evidence",
+  "stock_sha256": "0105f24cb629f9ccb70ec18f0cb4359b314b70dbb5c3bfd7560386bcb753573e",
+  "staged_sha256": "709cc57f2b26dd1dc2e06c6741f9dbdf0232690a52e5b6013ff3b4fc966cbd3d",
+  "checks": [
+    {
+      "check": "baseline five authored coroutines in order",
+      "passed": true
+    },
+    {
+      "check": "baseline original case and room",
+      "passed": true
+    },
+    {
+      "check": "baseline retained Home/Simulate/free practice, Space and Esc",
+      "passed": true
+    },
+    {
+      "check": "baseline original training-only notice and no explicit action/score publishing call",
+      "passed": true
+    },
+    {
+      "check": "optional staged comparison five authored coroutines in order",
+      "passed": true
+    },
+    {
+      "check": "optional staged comparison original case and room",
+      "passed": true
+    },
+    {
+      "check": "optional staged comparison retained Home/Simulate/free practice, Space and Esc",
+      "passed": true
+    },
+    {
+      "check": "optional staged comparison original training-only notice and no explicit action/score publishing call",
+      "passed": true
+    },
+    {
+      "check": "Baseline cut call has no accepted-pose/land or clip prerequisite",
+      "passed": true
+    },
+    {
+      "check": "Staged default vs switch and unchanged stock cut branch",
+      "passed": true
+    },
+    {
+      "check": "Staged actions require opposed land evidence and both cuts before removal",
+      "passed": true
+    }
+  ]
+}

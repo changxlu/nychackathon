@@ -1,0 +1,26 @@
+{
+  "scope": "static assertions on pinned production source; not Play Mode or runtime evidence",
+  "checks": {
+    "immutable #188 input": "pass",
+    "source checkout untouched": "pass",
+    "only original script overlaid: DemoFlow": "pass",
+    "actual Bootstrap installs, wires both hands & camera": "pass",
+    "same case and stock switch": "pass",
+    "normal task/peg/replay launch bypass unchanged": "pass",
+    "stock path retains stock Guard and direct targets": "pass",
+    "all original pose coroutines use Request": "pass",
+    "dual accepted writer; legacy off, once per frame": "pass",
+    "camera, replay, rack and task guarded": "pass",
+    "Esc, F1 and V exit via same Stop(true)": "pass",
+    "global R reset cannot race the case": "pass",
+    "waiting only nudge, no fake tool actions": "pass",
+    "async cancel + stock writers restored": "pass",
+    "no empty collider/mesh fallback": "pass",
+    "no global tissue exemption": "pass",
+    "native geometry paired and opposed material required": "pass",
+    "fundus, clips, cuts, extraction guarded": "pass",
+    "cap/patch/clip effects restore on refusal": "pass",
+    "three right-tool entries call negotiated safe exchange": "pass",
+    "new source generation deterministic": "pass"
+  }
+}

@@ -1,0 +1,646 @@
+[
+  {
+    "hz": 30,
+    "spike": false,
+    "frames": 1196,
+    "maxDt": 0.033333335,
+    "geometry": [
+      "liver",
+      "gallbladder",
+      "cystic_duct",
+      "cystic_artery",
+      "common_bile_duct",
+      "common_hepatic_duct",
+      "right_hepatic_artery"
+    ],
+    "source": "managed reconstruction through production DemoPoseDriver, not native Unity",
+    "liveToolIds": [
+      "clip_applier",
+      "grasper_L",
+      "hook",
+      "scissors"
+    ],
+    "initialRetracted": 0,
+    "exchanges": 2,
+    "anatomyRollbacks": 0,
+    "limitHolds": 0,
+    "marksReached": 0,
+    "marksMissed": 18,
+    "clipIllustrations": 0,
+    "cutIllustrations": 0,
+    "specimenRetained": true,
+    "leftMaxGoalErrorMm": 5.094511,
+    "rightMaxGoalErrorMm": 66.948425,
+    "marks": [
+      {
+        "phase": "1/retract",
+        "id": "fundus",
+        "mm": 1.5023849,
+        "reached": false,
+        "reason": "missing finite land/surface proximity"
+      },
+      {
+        "phase": "2/clear",
+        "id": "Patch_triangle_cystic_duct_0",
+        "mm": 52.25769,
+        "reached": false,
+        "reason": "hook outside authored trigger"
+      },
+      {
+        "phase": "2/clear",
+        "id": "Patch_triangle_cystic_duct_1",
+        "mm": 51.016666,
+        "reached": false,
+        "reason": "hook outside authored trigger"
+      },
+      {
+        "phase": "2/clear",
+        "id": "Patch_triangle_cystic_duct_2",
+        "mm": 50.284264,
+        "reached": false,
+        "reason": "hook outside authored trigger"
+      },
+      {
+        "phase": "2/clear",
+        "id": "Patch_triangle_cystic_artery_0",
+        "mm": 66.65344,
+        "reached": false,
+        "reason": "hook outside authored trigger"
+      },
+      {
+        "phase": "2/clear",
+        "id": "Patch_triangle_cystic_artery_1",
+        "mm": 66.6625,
+        "reached": false,
+        "reason": "hook outside authored trigger"
+      },
+      {
+        "phase": "2/clear",
+        "id": "Patch_triangle_cystic_artery_2",
+        "mm": 65.98069,
+        "reached": false,
+        "reason": "hook outside authored trigger"
+      },
+      {
+        "phase": "2/clear",
+        "id": "Patch_plate_0",
+        "mm": 59.805687,
+        "reached": false,
+        "reason": "hook outside authored trigger"
+      },
+      {
+        "phase": "2/clear",
+        "id": "Patch_plate_1",
+        "mm": 63.838535,
+        "reached": false,
+        "reason": "hook outside authored trigger"
+      },
+      {
+        "phase": "2/clear",
+        "id": "Patch_plate_2",
+        "mm": 62.176346,
+        "reached": false,
+        "reason": "hook outside authored trigger"
+      },
+      {
+        "phase": "4/clip",
+        "id": "clip/cystic_duct",
+        "mm": 53.16256,
+        "reached": false,
+        "reason": "tip outside authored tolerance"
+      },
+      {
+        "phase": "4/clip",
+        "id": "clip/cystic_duct",
+        "mm": 51.81547,
+        "reached": false,
+        "reason": "tip outside authored tolerance"
+      },
+      {
+        "phase": "4/clip",
+        "id": "clip/cystic_duct",
+        "mm": 50.969185,
+        "reached": false,
+        "reason": "tip outside authored tolerance"
+      },
+      {
+        "phase": "4/clip",
+        "id": "clip/cystic_artery",
+        "mm": 66.11413,
+        "reached": false,
+        "reason": "tip outside authored tolerance"
+      },
+      {
+        "phase": "4/clip",
+        "id": "clip/cystic_artery",
+        "mm": 66.854294,
+        "reached": false,
+        "reason": "tip outside authored tolerance"
+      },
+      {
+        "phase": "4/clip",
+        "id": "clip/cystic_artery",
+        "mm": 66.163704,
+        "reached": false,
+        "reason": "tip outside authored tolerance"
+      },
+      {
+        "phase": "5/divide",
+        "id": "cut/cystic_duct",
+        "mm": 52.444084,
+        "reached": false,
+        "reason": "tip outside authored tolerance"
+      },
+      {
+        "phase": "5/divide",
+        "id": "cut/cystic_artery",
+        "mm": 66.821556,
+        "reached": false,
+        "reason": "tip outside authored tolerance"
+      }
+    ]
+  },
+  {
+    "hz": 60,
+    "spike": false,
+    "frames": 2367,
+    "maxDt": 0.016666668,
+    "geometry": [
+      "liver",
+      "gallbladder",
+      "cystic_duct",
+      "cystic_artery",
+      "common_bile_duct",
+      "common_hepatic_duct",
+      "right_hepatic_artery"
+    ],
+    "source": "managed reconstruction through production DemoPoseDriver, not native Unity",
+    "liveToolIds": [
+      "clip_applier",
+      "grasper_L",
+      "hook",
+      "scissors"
+    ],
+    "initialRetracted": 0,
+    "exchanges": 2,
+    "anatomyRollbacks": 0,
+    "limitHolds": 0,
+    "marksReached": 0,
+    "marksMissed": 18,
+    "clipIllustrations": 0,
+    "cutIllustrations": 0,
+    "specimenRetained": true,
+    "leftMaxGoalErrorMm": 4.9258265,
+    "rightMaxGoalErrorMm": 66.93551,
+    "marks": [
+      {
+        "phase": "1/retract",
+        "id": "fundus",
+        "mm": 1.5022593,
+        "reached": false,
+        "reason": "missing finite land/surface proximity"
+      },
+      {
+        "phase": "2/clear",
+        "id": "Patch_triangle_cystic_duct_0",
+        "mm": 52.25686,
+        "reached": false,
+        "reason": "hook outside authored trigger"
+      },
+      {
+        "phase": "2/clear",
+        "id": "Patch_triangle_cystic_duct_1",
+        "mm": 51.01761,
+        "reached": false,
+        "reason": "hook outside authored trigger"
+      },
+      {
+        "phase": "2/clear",
+        "id": "Patch_triangle_cystic_duct_2",
+        "mm": 50.28408,
+        "reached": false,
+        "reason": "hook outside authored trigger"
+      },
+      {
+        "phase": "2/clear",
+        "id": "Patch_triangle_cystic_artery_0",
+        "mm": 66.53634,
+        "reached": false,
+        "reason": "hook outside authored trigger"
+      },
+      {
+        "phase": "2/clear",
+        "id": "Patch_triangle_cystic_artery_1",
+        "mm": 66.86913,
+        "reached": false,
+        "reason": "hook outside authored trigger"
+      },
+      {
+        "phase": "2/clear",
+        "id": "Patch_triangle_cystic_artery_2",
+        "mm": 66.51672,
+        "reached": false,
+        "reason": "hook outside authored trigger"
+      },
+      {
+        "phase": "2/clear",
+        "id": "Patch_plate_0",
+        "mm": 59.801426,
+        "reached": false,
+        "reason": "hook outside authored trigger"
+      },
+      {
+        "phase": "2/clear",
+        "id": "Patch_plate_1",
+        "mm": 63.84045,
+        "reached": false,
+        "reason": "hook outside authored trigger"
+      },
+      {
+        "phase": "2/clear",
+        "id": "Patch_plate_2",
+        "mm": 62.175182,
+        "reached": false,
+        "reason": "hook outside authored trigger"
+      },
+      {
+        "phase": "4/clip",
+        "id": "clip/cystic_duct",
+        "mm": 53.09851,
+        "reached": false,
+        "reason": "tip outside authored tolerance"
+      },
+      {
+        "phase": "4/clip",
+        "id": "clip/cystic_duct",
+        "mm": 51.81282,
+        "reached": false,
+        "reason": "tip outside authored tolerance"
+      },
+      {
+        "phase": "4/clip",
+        "id": "clip/cystic_duct",
+        "mm": 50.96862,
+        "reached": false,
+        "reason": "tip outside authored tolerance"
+      },
+      {
+        "phase": "4/clip",
+        "id": "clip/cystic_artery",
+        "mm": 66.11381,
+        "reached": false,
+        "reason": "tip outside authored tolerance"
+      },
+      {
+        "phase": "4/clip",
+        "id": "clip/cystic_artery",
+        "mm": 66.86255,
+        "reached": false,
+        "reason": "tip outside authored tolerance"
+      },
+      {
+        "phase": "4/clip",
+        "id": "clip/cystic_artery",
+        "mm": 66.09528,
+        "reached": false,
+        "reason": "tip outside authored tolerance"
+      },
+      {
+        "phase": "5/divide",
+        "id": "cut/cystic_duct",
+        "mm": 52.445457,
+        "reached": false,
+        "reason": "tip outside authored tolerance"
+      },
+      {
+        "phase": "5/divide",
+        "id": "cut/cystic_artery",
+        "mm": 66.81862,
+        "reached": false,
+        "reason": "tip outside authored tolerance"
+      }
+    ]
+  },
+  {
+    "hz": 90,
+    "spike": false,
+    "frames": 3550,
+    "maxDt": 0.011111111,
+    "geometry": [
+      "liver",
+      "gallbladder",
+      "cystic_duct",
+      "cystic_artery",
+      "common_bile_duct",
+      "common_hepatic_duct",
+      "right_hepatic_artery"
+    ],
+    "source": "managed reconstruction through production DemoPoseDriver, not native Unity",
+    "liveToolIds": [
+      "clip_applier",
+      "grasper_L",
+      "hook",
+      "scissors"
+    ],
+    "initialRetracted": 0,
+    "exchanges": 2,
+    "anatomyRollbacks": 0,
+    "limitHolds": 0,
+    "marksReached": 0,
+    "marksMissed": 18,
+    "clipIllustrations": 0,
+    "cutIllustrations": 0,
+    "specimenRetained": true,
+    "leftMaxGoalErrorMm": 4.8414316,
+    "rightMaxGoalErrorMm": 66.92675,
+    "marks": [
+      {
+        "phase": "1/retract",
+        "id": "fundus",
+        "mm": 1.5023301,
+        "reached": false,
+        "reason": "missing finite land/surface proximity"
+      },
+      {
+        "phase": "2/clear",
+        "id": "Patch_triangle_cystic_duct_0",
+        "mm": 52.25421,
+        "reached": false,
+        "reason": "hook outside authored trigger"
+      },
+      {
+        "phase": "2/clear",
+        "id": "Patch_triangle_cystic_duct_1",
+        "mm": 51.059425,
+        "reached": false,
+        "reason": "hook outside authored trigger"
+      },
+      {
+        "phase": "2/clear",
+        "id": "Patch_triangle_cystic_duct_2",
+        "mm": 50.282967,
+        "reached": false,
+        "reason": "hook outside authored trigger"
+      },
+      {
+        "phase": "2/clear",
+        "id": "Patch_triangle_cystic_artery_0",
+        "mm": 66.534096,
+        "reached": false,
+        "reason": "hook outside authored trigger"
+      },
+      {
+        "phase": "2/clear",
+        "id": "Patch_triangle_cystic_artery_1",
+        "mm": 66.83774,
+        "reached": false,
+        "reason": "hook outside authored trigger"
+      },
+      {
+        "phase": "2/clear",
+        "id": "Patch_triangle_cystic_artery_2",
+        "mm": 66.51186,
+        "reached": false,
+        "reason": "hook outside authored trigger"
+      },
+      {
+        "phase": "2/clear",
+        "id": "Patch_plate_0",
+        "mm": 59.80447,
+        "reached": false,
+        "reason": "hook outside authored trigger"
+      },
+      {
+        "phase": "2/clear",
+        "id": "Patch_plate_1",
+        "mm": 63.86204,
+        "reached": false,
+        "reason": "hook outside authored trigger"
+      },
+      {
+        "phase": "2/clear",
+        "id": "Patch_plate_2",
+        "mm": 62.172142,
+        "reached": false,
+        "reason": "hook outside authored trigger"
+      },
+      {
+        "phase": "4/clip",
+        "id": "clip/cystic_duct",
+        "mm": 53.156586,
+        "reached": false,
+        "reason": "tip outside authored tolerance"
+      },
+      {
+        "phase": "4/clip",
+        "id": "clip/cystic_duct",
+        "mm": 51.804913,
+        "reached": false,
+        "reason": "tip outside authored tolerance"
+      },
+      {
+        "phase": "4/clip",
+        "id": "clip/cystic_duct",
+        "mm": 50.980637,
+        "reached": false,
+        "reason": "tip outside authored tolerance"
+      },
+      {
+        "phase": "4/clip",
+        "id": "clip/cystic_artery",
+        "mm": 66.108475,
+        "reached": false,
+        "reason": "tip outside authored tolerance"
+      },
+      {
+        "phase": "4/clip",
+        "id": "clip/cystic_artery",
+        "mm": 66.87065,
+        "reached": false,
+        "reason": "tip outside authored tolerance"
+      },
+      {
+        "phase": "4/clip",
+        "id": "clip/cystic_artery",
+        "mm": 66.48058,
+        "reached": false,
+        "reason": "tip outside authored tolerance"
+      },
+      {
+        "phase": "5/divide",
+        "id": "cut/cystic_duct",
+        "mm": 52.438572,
+        "reached": false,
+        "reason": "tip outside authored tolerance"
+      },
+      {
+        "phase": "5/divide",
+        "id": "cut/cystic_artery",
+        "mm": 66.50469,
+        "reached": false,
+        "reason": "tip outside authored tolerance"
+      }
+    ]
+  },
+  {
+    "hz": 60,
+    "spike": true,
+    "frames": 2362,
+    "maxDt": 0.115,
+    "geometry": [
+      "liver",
+      "gallbladder",
+      "cystic_duct",
+      "cystic_artery",
+      "common_bile_duct",
+      "common_hepatic_duct",
+      "right_hepatic_artery"
+    ],
+    "source": "managed reconstruction through production DemoPoseDriver, not native Unity",
+    "liveToolIds": [
+      "clip_applier",
+      "grasper_L",
+      "hook",
+      "scissors"
+    ],
+    "initialRetracted": 0,
+    "exchanges": 2,
+    "anatomyRollbacks": 0,
+    "limitHolds": 0,
+    "marksReached": 0,
+    "marksMissed": 18,
+    "clipIllustrations": 0,
+    "cutIllustrations": 0,
+    "specimenRetained": true,
+    "leftMaxGoalErrorMm": 4.9258265,
+    "rightMaxGoalErrorMm": 66.956474,
+    "marks": [
+      {
+        "phase": "1/retract",
+        "id": "fundus",
+        "mm": 1.5022593,
+        "reached": false,
+        "reason": "missing finite land/surface proximity"
+      },
+      {
+        "phase": "2/clear",
+        "id": "Patch_triangle_cystic_duct_0",
+        "mm": 52.259182,
+        "reached": false,
+        "reason": "hook outside authored trigger"
+      },
+      {
+        "phase": "2/clear",
+        "id": "Patch_triangle_cystic_duct_1",
+        "mm": 51.063442,
+        "reached": false,
+        "reason": "hook outside authored trigger"
+      },
+      {
+        "phase": "2/clear",
+        "id": "Patch_triangle_cystic_duct_2",
+        "mm": 50.290054,
+        "reached": false,
+        "reason": "hook outside authored trigger"
+      },
+      {
+        "phase": "2/clear",
+        "id": "Patch_triangle_cystic_artery_0",
+        "mm": 66.53624,
+        "reached": false,
+        "reason": "hook outside authored trigger"
+      },
+      {
+        "phase": "2/clear",
+        "id": "Patch_triangle_cystic_artery_1",
+        "mm": 66.92831,
+        "reached": false,
+        "reason": "hook outside authored trigger"
+      },
+      {
+        "phase": "2/clear",
+        "id": "Patch_triangle_cystic_artery_2",
+        "mm": 66.189415,
+        "reached": false,
+        "reason": "hook outside authored trigger"
+      },
+      {
+        "phase": "2/clear",
+        "id": "Patch_plate_0",
+        "mm": 59.7997,
+        "reached": false,
+        "reason": "hook outside authored trigger"
+      },
+      {
+        "phase": "2/clear",
+        "id": "Patch_plate_1",
+        "mm": 63.7683,
+        "reached": false,
+        "reason": "hook outside authored trigger"
+      },
+      {
+        "phase": "2/clear",
+        "id": "Patch_plate_2",
+        "mm": 62.17588,
+        "reached": false,
+        "reason": "hook outside authored trigger"
+      },
+      {
+        "phase": "4/clip",
+        "id": "clip/cystic_duct",
+        "mm": 53.09851,
+        "reached": false,
+        "reason": "tip outside authored tolerance"
+      },
+      {
+        "phase": "4/clip",
+        "id": "clip/cystic_duct",
+        "mm": 51.81282,
+        "reached": false,
+        "reason": "tip outside authored tolerance"
+      },
+      {
+        "phase": "4/clip",
+        "id": "clip/cystic_duct",
+        "mm": 50.96862,
+        "reached": false,
+        "reason": "tip outside authored tolerance"
+      },
+      {
+        "phase": "4/clip",
+        "id": "clip/cystic_artery",
+        "mm": 66.11381,
+        "reached": false,
+        "reason": "tip outside authored tolerance"
+      },
+      {
+        "phase": "4/clip",
+        "id": "clip/cystic_artery",
+        "mm": 66.86255,
+        "reached": false,
+        "reason": "tip outside authored tolerance"
+      },
+      {
+        "phase": "4/clip",
+        "id": "clip/cystic_artery",
+        "mm": 66.09528,
+        "reached": false,
+        "reason": "tip outside authored tolerance"
+      },
+      {
+        "phase": "5/divide",
+        "id": "cut/cystic_duct",
+        "mm": 52.445457,
+        "reached": false,
+        "reason": "tip outside authored tolerance"
+      },
+      {
+        "phase": "5/divide",
+        "id": "cut/cystic_artery",
+        "mm": 66.81862,
+        "reached": false,
+        "reason": "tip outside authored tolerance"
+      }
+    ]
+  }
+]

@@ -1,0 +1,483 @@
+--- a/unity/Assets/Scripts/Runtime/DemoFlow.cs
++++ b/unity/Assets/Scripts/Runtime/DemoFlow.cs
+@@ -4,6 +4,7 @@
+ using System.IO;
+ using System.Threading.Tasks;
+ using SurgSim.Core;
++using Nych.ContactCompare.Demo;
+ using SurgSim.Room;
+ using UnityEngine;
+ 
+@@ -67,9 +68,22 @@
+         readonly List<Behaviour> _homeLocked = new List<Behaviour>();
+         GUIStyle _title, _text, _small, _button;
+         Coroutine _routine;
++        // Comparison-only glue. The underlying five source coroutines remain the command source.
++        DemoContactHost _contact;
++        bool _stock, _cancelLoad, _fundusAtMark, _specimenRemoved;
++        readonly Dictionary<string,int> _clipMarks = new Dictionary<string,int>();
++        readonly HashSet<string> _cutMarks = new HashSet<string>();
++        readonly Dictionary<Transform,Vector3> _originalPatchScales = new Dictionary<Transform,Vector3>();
++        readonly Dictionary<GameObject,string> _clipToSpecimen = new Dictionary<GameObject,string>();
++        readonly List<Mesh> _cutCopies = new List<Mesh>();
++        bool Compare { get { return !_stock && CaseId == "case_001"; } }
++        public DemoContactHost ComparisonContact { get { return _contact; } }
++        public bool WaitingForNext { get { return _phase == Phase.Waiting; } }
++        public bool AtEnd { get { return _phase == Phase.Finished; } }
+ 
+         void Start()
+         {
++            _stock = RepoPaths.HasFlag("-stockDemoContact");
+             bool skip = Application.isBatchMode;
+             foreach (string f in new[] { "-noHome", "-task", "-case", "-replay", "-taskLaunch", "-overlayDebug", "-executeMethod" })
+                 if (RepoPaths.HasFlag(f)) skip = true;
+@@ -95,13 +109,16 @@
+ 
+         void Update()
+         {
++            // Enter is async; defer cancellation until Enter has completed, then restore exactly once.
++            if (_phase == Phase.Loading && Compare && Input.GetKeyDown(HomeKey)) _cancelLoad = true;
+             if (_phase == Phase.Off || _phase == Phase.Home || _phase == Phase.Loading) return;
++            if (_contact != null) _contact.ManualKeys(Cam, _phase == Phase.Waiting);
+ 
+             // The task scene was left some other way (F1, V): tidy up and show the home screen.
+             if (Chole == null || !Chole.Active) { Stop(false); return; }
+-            if (Input.GetKeyDown(HomeKey)) { Stop(true); return; }
+-
+-            if (Input.GetKeyDown(NextKey))
++            if (Input.GetKeyDown(HomeKey) || (_contact != null && (Input.GetKeyDown(KeyCode.F1) || Input.GetKeyDown(KeyCode.V)))) { Stop(true); return; }
++
++            if (Input.GetKeyDown(NextKey) && (_contact == null || !_contact.Manual))
+             {
+                 if (_phase == Phase.Waiting && PartsDone < Titles.Length) Run(Play(PartsDone));
+                 else if (_phase == Phase.Finished) Stop(true);
+@@ -111,7 +128,23 @@
+         void Run(IEnumerator routine)
+         {
+             if (_routine != null) StopCoroutine(_routine);
+-            _routine = StartCoroutine(Guard(routine));
++            _routine = StartCoroutine(Compare ? CheckedDemo(routine) : Guard(routine));
++        }
++
++        // Pinned stock Guard does not catch exceptions thrown by a nested IEnumerator. In the
++        // guarded arm, fail visibly instead of marking a skipped part complete after an exception.
++        IEnumerator CheckedDemo(IEnumerator root)
++        {
++            var frames=new Stack<IEnumerator>();frames.Push(root);
++            while(frames.Count>0){
++                var e=frames.Peek();bool more;object yielded=null;
++                try { more=e.MoveNext(); if(more)yielded=e.Current; }
++                catch(Exception ex){RefuseComparison(ex.Message);yield break;}
++                if(_phase==Phase.Home || _phase==Phase.Off)yield break;
++                if(!more){frames.Pop();continue;}
++                if(yielded is IEnumerator nested){frames.Push(nested);continue;}
++                yield return yielded;
++            }
+         }
+ 
+         // A part that throws must not leave the demo stuck in Playing.
+@@ -140,7 +173,7 @@
+         public void Simulate()
+         {
+             if (_phase != Phase.Home && _phase != Phase.Off) return;
+-            _error = null;
++            _error = null; _cancelLoad = false;
+             LockHome(false);
+             _phase = Phase.Loading;
+             Run(Open());
+@@ -152,11 +185,21 @@
+             TelemetryHub hub = TelemetryHub.Instance;
+             if (hub != null && hub.TaskRunning) { Fail("a task is running; finish it first"); yield break; }
+ 
++            if (Compare) {
++                Disable(DesktopInput); Disable(Chole); Disable(Chole.View); Disable(Chole.PegTask); if(Cam!=null)Disable(Cam.GetComponent<ScopeCamera>()); Disable(FindAnyObjectByType<SessionPlayback>());
++                // Home can lock the rack before its very first Update. Let it instantiate tools
++                // with input OFF, then freeze it BEFORE Enter can show the case's tools again.
++                float elapsed=0f;
++                while ((InstrumentRack.Instance==null || !InstrumentRack.Instance.Ready) && elapsed<4f && !_cancelLoad) { elapsed+=Time.unscaledDeltaTime;yield return null; }
++                if (_cancelLoad) { Stop(true);yield break; }
++                if(InstrumentRack.Instance==null || !InstrumentRack.Instance.Ready){Fail("finite comparison: instrument rack did not initialize");yield break;}
++                Disable(InstrumentRack.Instance);
++            }
+             SiteRoomStage stage = SiteRoomStage.Instance;
+             if (stage != null && !stage.Open(SiteId)) Debug.LogWarning("[DemoFlow] no operating room: " + stage.Error);
+ 
+             if (Chole.Active) Chole.Leave();
+-            Task<bool> enter = Chole.Enter(CaseId);
++            Task<bool> enter = Compare ? EnterLocked() : Chole.Enter(CaseId);
+             while (!enter.IsCompleted) yield return null;
+             if (enter.IsFaulted || !enter.Result || Chole.Scene == null)
+             {
+@@ -165,6 +208,7 @@
+             }
+ 
+             CholeScene scene = Chole.Scene;
++            if (_cancelLoad) { Stop(true); yield break; }
+             _caseRoot = scene.Case.transform;
+             _targets = LoadTargets(CaseId);
+             if (_targets == null) { Chole.Leave(); Fail("no usable step_targets.json for " + CaseId); yield break; }
+@@ -183,6 +227,15 @@
+             PartsDone = 0;
+             if (Left != null) _leftHome = Left.TargetPosition;
+ 
++            if (Compare)
++            {
++                // Restrict only this unscored demonstration; R/F9 must not reset/replay over a live solver.
++                Disable(Chole); Disable(FindAnyObjectByType<SessionPlayback>());
++                InstrumentBase initial = Equip(Ids.Hook);
++                _contact = gameObject.AddComponent<DemoContactHost>();
++                try { _contact.Begin(Chole, Left, initial, RefuseComparison); }
++                catch (Exception e) { RefuseComparison(e.Message); yield break; }
++            }
+             _phase = Phase.Intro;
+             if (Cam != null)
+             {
+@@ -215,6 +268,18 @@
+             _phase = Phase.Waiting;
+         }
+ 
++        async Task<bool> EnterLocked(){
++            try { return await Chole.Enter(CaseId); }
++            finally { if(this!=null && _phase==Phase.Loading){ if(DesktopInput!=null)DesktopInput.enabled=false; if(_cancelLoad)Stop(true); } }
++        }
++
++        void RefuseComparison(string why)
++        {
++            _error = "Finite-contact comparison stopped: " + why;
++            Debug.LogError("[ContactCompare-refused] " + _error);
++            Stop(true); // never show an unchecked or hidden instrument as a safe comparator
++        }
++
+         void Fail(string why)
+         {
+             Debug.LogError("[DemoFlow] " + why);
+@@ -235,9 +300,14 @@
+ 
+         void Restore()
+         {
++            if (_contact != null) { _contact.Release(); Destroy(_contact); _contact = null; }
++            _fundusAtMark = false; _specimenRemoved = false; _clipMarks.Clear(); _cutMarks.Clear();
+             foreach (KeyValuePair<MeshFilter, Mesh> s in _swapped) if (s.Key != null) s.Key.sharedMesh = s.Value;
+             _swapped.Clear();
+-            foreach (GameObject go in _made) if (go != null) Destroy(go);
++            foreach (var p in _originalPatchScales) if(p.Key!=null) p.Key.localScale=p.Value;
++            _originalPatchScales.Clear(); _clipToSpecimen.Clear();
++            foreach (GameObject go in _made) if (go != null) { if(Compare)go.SetActive(false); Destroy(go); }
++            foreach(var mesh in _cutCopies) if(mesh!=null) Destroy(mesh); _cutCopies.Clear();
+             _made.Clear();
+             if (_body != null)
+             {
+@@ -269,6 +339,7 @@
+         IEnumerator Play(int part)
+         {
+             _phase = Phase.Playing;
++            if (_contact != null) _contact.demoPart = part + 1;
+             switch (part)
+             {
+                 case 0: yield return Retract(); break;
+@@ -291,9 +362,14 @@
+         {
+             Vector3 fundus = Chole.Scene.FundusEnd;
+             Vector3 local = _body.InverseTransformPoint(fundus);
++            if (_contact != null && Left != null) _contact.Patch(Left,"gallbladder",fundus,_body);
+             if (Left != null) yield return MoveTip(Left, fundus, 2.0f);
+             yield return Wait(0.5f);
+ 
++            if (_contact != null) {
++                _fundusAtMark = _contact.PairedAt(Left,fundus,"gallbladder","fundus approach");
++                if (!_fundusAtMark) { _contact.Patch(Left,null,fundus); yield break; }
++            }
+             Vector3 pull = Dir(_targets.sight.pull_dir);
+             Vector3 axis = Vector3.Cross(fundus - _pivot, pull);
+             if (axis.sqrMagnitude < 1e-12f) axis = Vector3.right;
+@@ -302,12 +378,13 @@
+             for (float t = 0f; t < 1f; t += Time.unscaledDeltaTime / 3.5f)
+             {
+                 Turn(axis, deg * Ease(t));
+-                if (Left != null) Left.TargetPosition = _body.TransformPoint(local);
++                if (Left != null) Request(Left,_body.TransformPoint(local));
+                 yield return null;
+             }
+             Turn(axis, deg);
+-            if (Left != null) Left.TargetPosition = _body.TransformPoint(local);
++            if (Left != null) Request(Left,_body.TransformPoint(local));
+             Physics.SyncTransforms();
++            if (_contact != null) { yield return null; if (Mathf.Abs(Quaternion.Angle(_bodyRestRot,_body.rotation)-deg)>.1f) { _fundusAtMark=false; _contact.Miss("retraction angle limited: did not reach authored rotation"); } }
+         }
+ 
+         void Turn(Vector3 axis, float deg)
+@@ -319,7 +396,8 @@
+         // 2. The hook sweeps the triangle; the covering patches go one by one.
+         IEnumerator Clear()
+         {
+-            InstrumentBase hook = Equip(Ids.Hook);
++            if (_contact != null) yield return _contact.PrepareExchange(Ids.Hook);
++            InstrumentBase hook = _contact == null || _contact.ExchangeReady ? Equip(Ids.Hook) : null;
+             var patches = new List<Transform>();
+             GameObject root = GameObject.Find("CholeDissectionPatches");
+             if (root != null) foreach (Transform p in root.transform) if (p.gameObject.activeSelf) patches.Add(p);
+@@ -332,21 +410,36 @@
+             {
+                 Vector3 to = i < patches.Count ? patches[i].position
+                            : World(sweep[Mathf.Min(i, sweep.Length - 1)].front);
++                if (_contact != null && hook != null) {
++                    string label=i<patches.Count ? patches[i].name : "";
++                    string role=label.StartsWith("Patch_plate_", StringComparison.Ordinal)?"gallbladder":
++                                label.StartsWith("Patch_triangle_cystic_duct_", StringComparison.Ordinal)?"cystic_duct":
++                                label.StartsWith("Patch_triangle_cystic_artery_", StringComparison.Ordinal)?"cystic_artery":null;
++                    _contact.Patch(hook,role,to);
++                }
+                 if (hook != null) yield return MoveTip(hook, to, 1.0f);
++                if (_contact != null) { yield return null; if (!_contact.AtPatch(hook,i<patches.Count?patches[i]:null,"clear/"+(i<patches.Count?patches[i].name:i.ToString()))) continue; }
+                 if (i < patches.Count)
+                 {
+                     Transform p = patches[i];
+-                    Vector3 scale = p.localScale;
++                    Transform visual=_contact==null?p:p.Find("Visual");
++                    if(visual==null){_contact.Miss("patch retained: missing renderer");continue;}
++                    Vector3 scale = visual.localScale;
++                    if(_contact!=null) _originalPatchScales[visual]=scale;
++                    bool sustained=true;
+                     for (float t = 0f; t < 1f; t += Time.unscaledDeltaTime / 0.7f)
+                     {
+-                        p.localScale = scale * (1f - Ease(t));
++                        if(_contact!=null && !_contact.AtPatch(hook,p,"patch dwell",false)){sustained=false;break;}
++                        visual.localScale = scale * (1f - Ease(t));
+                         yield return null;
+                     }
+-                    p.gameObject.SetActive(false);
+-                    p.localScale = scale;
++                    if(sustained)p.gameObject.SetActive(false);
++                    else _contact.Miss("patch retained: finite hook contact not sustained");
++                    visual.localScale = scale;
+                 }
+                 else yield return Wait(0.3f);
+             }
++            if (_contact != null && hook != null) _contact.Patch(hook,null,hook.Home);
+             if (hook != null) yield return MoveTip(hook, hook.Home, 1.2f);
+         }
+ 
+@@ -375,7 +468,8 @@
+         // 4. Three clips on the duct, then three on the artery.
+         IEnumerator Clip()
+         {
+-            InstrumentBase applier = Equip(Ids.ClipApplier);
++            if (_contact != null) yield return _contact.PrepareExchange(Ids.ClipApplier);
++            InstrumentBase applier = _contact == null || _contact.ExchangeReady ? Equip(Ids.ClipApplier) : null;
+             foreach (ClipStep step in new[] { _targets.steps.clip_duct, _targets.steps.clip_artery })
+             {
+                 if (step == null || step.clips == null) continue;
+@@ -383,19 +477,25 @@
+                 foreach (Mark stop in step.clips)
+                 {
+                     Vector3 pos = World(stop.pos);
++                    if (_contact != null && applier != null) _contact.Patch(applier,step.structure,pos);
+                     if (applier != null) yield return MoveTip(applier, pos, 1.3f);
+                     yield return Wait(0.35f);
+                     // s runs from the gallbladder: a clip before the cut leaves with the specimen.
+-                    MakeClip(pos, Dir(stop.tangent), Dir(stop.approach), stop.s < cutS);
++                    if (_contact == null || _contact.PairedAt(applier,pos,step.structure,"clip/"+step.structure+"/"+stop.s)) {
++                        if(_contact!=null && Chole.Scene.Tube(step.structure)==null){_contact.Miss("clip not shown: missing target tube");continue;}
++                        MakeClip(pos, Dir(stop.tangent), Dir(stop.approach), stop.s < cutS,step.structure);
++                        if (_contact != null) { int n; _clipMarks.TryGetValue(step.structure,out n); _clipMarks[step.structure]=n+1; }
++                    }
+                     yield return Wait(0.35f);
+                 }
+             }
++            if (_contact != null && applier != null) _contact.Patch(applier,null,applier.Home);
+             if (applier != null) yield return MoveTip(applier, applier.Home, 1.2f);
+         }
+ 
+         static float CutS(CutStep step) { return step != null && step.cut != null ? step.cut.s : -1f; }
+ 
+-        void MakeClip(Vector3 pos, Vector3 tangent, Vector3 approach, bool onSpecimen)
++        void MakeClip(Vector3 pos, Vector3 tangent, Vector3 approach, bool onSpecimen,string role)
+         {
+             GameObject go = GameObject.CreatePrimitive(PrimitiveType.Cube);
+             go.name = "DemoClip";
+@@ -407,26 +507,40 @@
+             go.transform.localScale = new Vector3(0.0016f, 0.0012f, 0.0075f);
+             Renderer r = go.GetComponent<Renderer>();
+             if (r != null) r.material.color = new Color(0.82f, 0.82f, 0.86f);
+-            if (onSpecimen && _body != null) go.transform.SetParent(_body, true);
++            if(_contact!=null){
++                // A reached visual clip stays with its intact target. Only transfer it to a
++                // moving stump AFTER that specific tube has actually been split successfully.
++                go.transform.SetParent(Chole.Scene.Tube(role).Structure.transform,true);
++                if(onSpecimen)_clipToSpecimen.Add(go,role);
++            }else if (onSpecimen && _body != null) go.transform.SetParent(_body, true);
+             _made.Add(go);
+         }
+ 
+         // 5. Scissors cut each tube between its clips; the gallbladder leaves with its stumps.
+         IEnumerator Divide()
+         {
+-            InstrumentBase scissors = Equip(Ids.Scissors);
++            if (_contact != null) yield return _contact.PrepareExchange(Ids.Scissors);
++            InstrumentBase scissors = _contact == null || _contact.ExchangeReady ? Equip(Ids.Scissors) : null;
+             CholeScene scene = Chole.Scene;
+             foreach (CutStep step in new[] { _targets.steps.divide_duct, _targets.steps.divide_artery })
+             {
+                 if (step == null || step.cut == null) continue;
+                 Vector3 pos = World(step.cut.pos);
++                if (_contact != null && scissors != null) _contact.Patch(scissors,step.structure,pos);
+                 if (scissors != null) yield return MoveTip(scissors, pos, 1.6f);
+                 yield return Wait(0.5f);
+                 TubeModel tube = scene.Tube(step.structure);
+-                if (tube != null) Cut(tube, pos);
++                if (_contact == null) { if (tube != null) Cut(tube,pos); }
++                else if (_contact.PairedAt(scissors,pos,step.structure,"divide/"+step.structure)) {
++                    if (tube!=null && _clipMarks.TryGetValue(step.structure,out int clips) && clips==3) {
++                        if (Cut(tube,pos)) _cutMarks.Add(step.structure); else _contact.Miss("division not shown: incomplete mesh split");
++                    } else _contact.Miss("division not shown: missing tube or three reached clip landmarks for "+step.structure);
++                }
+                 yield return Wait(0.6f);
+             }
++            if (_contact != null && scissors != null) _contact.Patch(scissors,null,scissors.Home);
+             if (scissors != null) yield return MoveTip(scissors, scissors.Home, 1.2f);
++            if (_contact != null && (!_fundusAtMark || _cutMarks.Count!=2)) { _contact.Miss("specimen retained: retraction or both divisions not reached"); yield break; }
+ 
+             // Out toward the left port.
+             Vector3 start = _body.position;
+@@ -437,17 +551,23 @@
+             {
+                 float k = Ease(t);
+                 _body.position = start + move * k;
+-                if (Left != null) Left.TargetPosition = grab + move * k;
++                if (Left != null) Request(Left,grab + move * k);
+                 yield return null;
+             }
++            if (_contact != null){
++                yield return null;
++                if (Vector3.Distance(_body.position,start+move)>DemoToolShapes.ReachTolerance || !_contact.PairedAt(Left,grab+move,"gallbladder","extraction")){_contact.Miss("specimen retained: extraction limited");yield break;}
++                _contact.Patch(Left,null,_leftHome);_contact.SpecimenRemoved(); _specimenRemoved=true;
++            }
+             _body.gameObject.SetActive(false);
+-            if (Left != null) Left.TargetPosition = _leftHome;
++            if (Left != null) Request(Left,_leftHome);
+         }
+ 
+         // Splits the tube's meshes at the plane through 'at' across the tube. The gallbladder side
+         // becomes a child of the gallbladder; a 3 mm gap is left open between the halves.
+-        void Cut(TubeModel tube, Vector3 at)
+-        {
++        bool Cut(TubeModel tube, Vector3 at)
++        {
++            bool split=false;
+             float s = tube.ParamOf(at);
+             Vector3 n = tube.TangentAt(s);
+             float side = Mathf.Sign(Vector3.Dot(tube.PointAt(0f) - at, n)); // s = 0 is the gallbladder end
+@@ -456,6 +576,7 @@
+ 
+             foreach (MeshFilter f in tube.Structure.GetComponentsInChildren<MeshFilter>())
+             {
++                if(_contact!=null && !_contact.OwnsMesh(f,tube.Id)) continue;
+                 Mesh mesh = f.sharedMesh;
+                 if (mesh == null || !mesh.isReadable) continue;
+                 Vector3[] v = mesh.vertices;
+@@ -472,10 +593,12 @@
+                     into.Add(tris[i]); into.Add(tris[i + 1]); into.Add(tris[i + 2]);
+                 }
+ 
++                if (_contact != null && (stay.Count == 0 || go.Count == 0)) continue;
+                 Mesh stayMesh = Instantiate(mesh);
+                 stayMesh.subMeshCount = 1;
+                 stayMesh.triangles = stay.ToArray();
+                 Mesh goMesh = Instantiate(mesh);
++                if(_contact!=null){_cutCopies.Add(stayMesh);_cutCopies.Add(goMesh);}
+                 goMesh.subMeshCount = 1;
+                 goMesh.triangles = go.ToArray();
+ 
+@@ -490,7 +613,11 @@
+                 if (src != null) stump.AddComponent<MeshRenderer>().sharedMaterials = src.sharedMaterials;
+                 stump.transform.SetParent(_body, true);
+                 _made.Add(stump);
+-            }
++                if (_contact != null) _contact.Split(f,stump.GetComponent<MeshFilter>(),tube.Id);
++                if(_contact!=null)foreach(var c in _clipToSpecimen)if(c.Value==tube.Id && c.Key!=null)c.Key.transform.SetParent(stump.transform,true);
++                split=true;
++            }
++            return split;
+         }
+ 
+         // ------------------------------------------------------------------------------------------
+@@ -508,30 +635,34 @@
+             inst.ActionHeld = false;
+             if (!inst.Visible) inst.SetVisible(true);
+             if (Right.gameObject.activeSelf) Right.SetVisible(false);
++            if (_contact != null) _contact.Equip(inst);
+             return inst;
+         }
+ 
+         IEnumerator MoveTip(Grasper g, Vector3 to, float seconds)
+         {
+-            Vector3 from = g.TargetPosition;
++            Vector3 from = _contact!=null ? _contact.Goal(g) : g.TargetPosition;
+             for (float t = 0f; t < 1f; t += Time.unscaledDeltaTime / seconds)
+             {
+-                g.TargetPosition = Vector3.Lerp(from, to, Ease(t));
++                Request(g,Vector3.Lerp(from, to, Ease(t)));
+                 yield return null;
+             }
+-            g.TargetPosition = to;
++            Request(g,to);
+         }
+ 
+         IEnumerator MoveTip(InstrumentBase inst, Vector3 to, float seconds)
+         {
+-            Vector3 from = inst.TargetPosition;
++            Vector3 from = _contact!=null ? _contact.Goal(inst) : inst.TargetPosition;
+             for (float t = 0f; t < 1f; t += Time.unscaledDeltaTime / seconds)
+             {
+-                inst.TargetPosition = Vector3.Lerp(from, to, Ease(t));
++                Request(inst,Vector3.Lerp(from, to, Ease(t)));
+                 yield return null;
+             }
+-            inst.TargetPosition = to;
+-        }
++            Request(inst,to);
++        }
++
++        void Request(Grasper g,Vector3 p){ if(_contact==null)g.TargetPosition=p;else _contact.SetGoal(g,p); }
++        void Request(InstrumentBase i,Vector3 p){ if(_contact==null)i.TargetPosition=p;else _contact.SetGoal(i,p); }
+ 
+         static IEnumerator Wait(float seconds)
+         {
+@@ -607,7 +738,8 @@
+                 {
+                     if (GUI.Button(new Rect(w * 0.5f - 130, h * 0.5f - 10, 260, 60), "Simulate", _button)) Simulate();
+                     if (GUI.Button(new Rect(w * 0.5f - 130, h * 0.5f + 66, 260, 34), "Free practice (peg board)")) { LockHome(false); _phase = Phase.Off; }
+-                    if (_error != null) GUI.Label(new Rect(w * 0.1f, h * 0.5f + 112, w * 0.8f, 44), "Could not start: " + _error, _small);
++                    if (GUI.Button(new Rect(w * 0.5f - 130, h * 0.5f + 106, 260, 30), _stock ? "Contact: stock #188 (switch)" : "Contact: finite-body (switch)")) _stock=!_stock;
++                    if (_error != null) GUI.Label(new Rect(w * 0.1f, h * 0.5f + 142, w * 0.8f, 50), "Could not start: " + _error, _small);
+                 }
+                 GUI.Label(new Rect(0, h - 40, w, 30), Notice, _small);
+                 return;
+@@ -615,15 +747,16 @@
+ 
+             string line1, line2;
+             if (_phase == Phase.Intro) { line1 = "Operating room, " + CaseId; line2 = "Moving to the laparoscope view"; }
+-            else if (_phase == Phase.Finished) { line1 = "Gallbladder removed"; line2 = "Space or Esc: home screen"; }
++            else if (_phase == Phase.Finished) { line1 = _contact!=null && !_specimenRemoved ? "Playback ended — specimen retained" : "Gallbladder removed"; line2 = "Space or Esc: home screen"; }
+             else
+             {
+                 int n = Mathf.Min(PartsDone, Titles.Length - 1);
+                 line1 = "Step " + (n + 1) + " of " + Titles.Length + ": " + Titles[n];
+                 line2 = _phase == Phase.Playing ? "" : PartsDone == 0 ? "Press Space to begin" : "Press Space to continue";
+                 if (_phase == Phase.Waiting && PartsDone > 0)
+-                    line1 = "Done: " + Titles[PartsDone - 1] + ".  Next, step " + (n + 1) + " of " + Titles.Length + ": " + Titles[n];
+-            }
++                    line1 = (_contact!=null?"Played: ":"Done: ") + Titles[PartsDone - 1] + ".  Next, step " + (n + 1) + " of " + Titles.Length + ": " + Titles[n];
++            }
++            if (_contact != null) { Fill(new Rect(0,0,w,25),new Color(0,0,0,.75f)); GUI.Label(new Rect(0,0,w,25),_contact.Hud(),_small); }
+             Fill(new Rect(0, h - 96, w, 96), new Color(0f, 0f, 0f, 0.55f));
+             GUI.Label(new Rect(10, h - 92, w - 20, 30), line1, _text);
+             GUI.Label(new Rect(10, h - 62, w - 20, 24), line2, _text);
+@@ -638,6 +771,7 @@
+             GUI.color = old;
+         }
+ 
++        void OnDisable() { if (_phase==Phase.Loading && Compare){_cancelLoad=true;if(!gameObject.activeInHierarchy && (Chole==null || !Chole.Busy))Stop(true);} else if (_contact != null) Stop(true); }
+         void OnDestroy() { Restore(); LockHome(false); }
+     }
+ }

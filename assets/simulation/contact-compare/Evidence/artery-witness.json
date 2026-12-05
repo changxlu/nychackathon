@@ -1,0 +1,25 @@
+{
+  "point_m": [
+    0.06347115887222138,
+    0.0018036031534412536,
+    -0.047019943860263876
+  ],
+  "winding": 0.9992028688604039,
+  "nearest_m": [
+    0.06210254599368016,
+    0.0028557908283542393,
+    -0.05691119355658253
+  ],
+  "physical_axis_inside_liver_mm": 10.040767932258543,
+  "fraction_from_port": 0.4345363760643308,
+  "ray_entries_exits_mm": [
+    54.92618680000305,
+    86.46324276924133,
+    125.47621130943298,
+    134.0077668428421
+  ],
+  "minimum_centerline_only_miss_mm": 23.106852464687698,
+  "minimum_nominal_4mm_shaft_miss_mm": 27.709459082145912,
+  "residual_nominal_overlap_at_2p5mm_tip_error_mm": 10.954426992097716,
+  "scope": "Fixed original port and liver; analytic solid round shaft, not exact faceted visual, non-optimal lower bounds; radius-free proof independent of proxy."
+}

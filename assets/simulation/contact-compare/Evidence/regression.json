@@ -1,0 +1,114 @@
+[
+  {
+    "check": "divide_30: matched frame count and full reported coverage (not measured on-screen)",
+    "passed": true
+  },
+  {
+    "check": "divide_30: unsafe stock shaft and zero independent detected/possible forbidden crossing on accepted candidate",
+    "passed": true
+  },
+  {
+    "check": "divide_30: known unmet target stays explicitly FAILED, not green",
+    "passed": true
+  },
+  {
+    "check": "divide_30: actual shaft and liver bind first",
+    "passed": true
+  },
+  {
+    "check": "slide_hold_30: real lateral slide / recovery, not a stationary green result",
+    "passed": true
+  },
+  {
+    "check": "divide_60: matched frame count and full reported coverage (not measured on-screen)",
+    "passed": true
+  },
+  {
+    "check": "divide_60: unsafe stock shaft and zero independent detected/possible forbidden crossing on accepted candidate",
+    "passed": true
+  },
+  {
+    "check": "divide_60: known unmet target stays explicitly FAILED, not green",
+    "passed": true
+  },
+  {
+    "check": "divide_60: actual shaft and liver bind first",
+    "passed": true
+  },
+  {
+    "check": "slide_hold_60: real lateral slide / recovery, not a stationary green result",
+    "passed": true
+  },
+  {
+    "check": "divide_90: matched frame count and full reported coverage (not measured on-screen)",
+    "passed": true
+  },
+  {
+    "check": "divide_90: unsafe stock shaft and zero independent detected/possible forbidden crossing on accepted candidate",
+    "passed": true
+  },
+  {
+    "check": "divide_90: known unmet target stays explicitly FAILED, not green",
+    "passed": true
+  },
+  {
+    "check": "divide_90: actual shaft and liver bind first",
+    "passed": true
+  },
+  {
+    "check": "slide_hold_90: real lateral slide / recovery, not a stationary green result",
+    "passed": true
+  },
+  {
+    "check": "divide_spike: matched frame count and full reported coverage (not measured on-screen)",
+    "passed": true
+  },
+  {
+    "check": "divide_spike: unsafe stock shaft and zero independent detected/possible forbidden crossing on accepted candidate",
+    "passed": true
+  },
+  {
+    "check": "divide_spike: known unmet target stays explicitly FAILED, not green",
+    "passed": true
+  },
+  {
+    "check": "divide_spike: actual shaft and liver bind first",
+    "passed": true
+  },
+  {
+    "check": "slide_hold_spike: real lateral slide / recovery, not a stationary green result",
+    "passed": true
+  },
+  {
+    "check": "All 8 authored right-handed clip/divide marks lie inside box and imply deep physical shaft overlap",
+    "passed": true
+  },
+  {
+    "check": "Direct forced between-frame crossing: endpoints alone miss moving organ; stock mid-only actually detected",
+    "passed": true
+  },
+  {
+    "check": "Moving organ failure is shown as non-presentable rather than credited as zero penetration",
+    "passed": true
+  },
+  {
+    "check": "Genuine shallow, opposed local landing; disabling it removes all observed contact",
+    "passed": true
+  },
+  {
+    "check": "Known authored approach sits outside default fundus jaws despite being near root",
+    "passed": true
+  },
+  {
+    "check": "At 60Hz oscillation damped, not free: raw counterfactual shows less transient lag",
+    "passed": true
+  },
+  {
+    "check": "Anti-vacuity unit controls: hidden, zero progress, biased freeze and penetrated mutation all fail appropriate guard",
+    "passed": true
+  },
+  {
+    "check": "Independent supplied artery witness: >23.1mm line-only or >27.7mm nominal shaft bound",
+    "passed": true
+  }
+]

@@ -1,0 +1,9 @@
+mark,tool,witness_from_port_fraction,shaft_overlap_mm,minimum_residual_overlap_within_2_5mm,minimum_possible_tip_miss_mm
+clip_duct1,clip_applier,0.406159,10.491,9.476,25.83
+clip_duct2,clip_applier,0.39802,10.48,9.485,26.33
+clip_duct3,clip_applier,0.4005,10.384,9.383,25.928
+clip_artery1,clip_applier,0.435512,11.861,10.772,27.234
+clip_artery2,clip_applier,0.434814,12.1,11.013,27.828
+clip_artery3,clip_applier,0.4342,12.082,10.997,27.827
+divide_duct,scissors,0.400051,10.506,9.506,26.262
+divide_artery,scissors,0.434536,12.041,10.954,27.709

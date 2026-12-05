@@ -1,0 +1,35 @@
+{
+  "trial": "divide_30",
+  "tool": "scissors",
+  "frame": 139,
+  "seconds": 4.633333333333327,
+  "stage": "dwell",
+  "mark": "2:cystic_artery",
+  "port_m": [
+    0.1076662,
+    -0.010492836,
+    -0.099698626
+  ],
+  "raw_authored_tip_m": [
+    0.00596,
+    0.017805,
+    0.021531
+  ],
+  "solver_requested_tip_m": [
+    0.0059600025,
+    0.017804999,
+    0.021530993
+  ],
+  "accepted_tip_m": [
+    0.053815555,
+    -0.028644338,
+    0.017270759
+  ],
+  "tip_error_mm": 66.82698,
+  "status": "Sliding",
+  "direct_impact_obstacle": "liver",
+  "direct_impact_part": 0,
+  "certified_direct_fraction": 0.0015869141,
+  "rate_limited": false,
+  "skin_m": 0.0003
+}

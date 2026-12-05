@@ -1,0 +1,54 @@
+{
+  "liver.glb": {
+    "sha256": "eeda4cdc9df26a3c485a22f612636fc2af199c11313464f3797034189ef010eb",
+    "bytes": 721164
+  },
+  "gallbladder.glb": {
+    "sha256": "97edde8ede73b9a4b3e42a755aae569d80650cbfdee5d9bea1a46955a3158c4f",
+    "bytes": 145224
+  },
+  "cystic_duct.glb": {
+    "sha256": "36479dae814417fbedf607418347c7f4fc800fda7b714d59483b92e09f8aad63",
+    "bytes": 15480
+  },
+  "cystic_artery.glb": {
+    "sha256": "e4722bc9fd0d458561eb952d56895e49319be055eb2e68945cde494eafc28b41",
+    "bytes": 15480
+  },
+  "common_bile_duct.glb": {
+    "sha256": "ae7a1a50f307572fec1fcb48a03abbd1902423efd8e54d86dfaaab84ccc9ebbf",
+    "bytes": 15476
+  },
+  "common_hepatic_duct.glb": {
+    "sha256": "e12ecdfd6d7687cff1b7b55fa0cf5883eb2f5bbfeb66a125c895bafb07ae4228",
+    "bytes": 15472
+  },
+  "right_hepatic_artery.glb": {
+    "sha256": "084ca2d57edb9c21b544d54cc540e4c18a0cec2dc39b20b66b62f1d7af7780a9",
+    "bytes": 15480
+  },
+  "step_targets.json": {
+    "sha256": "91ba86a7d82606700c8f9528e02e05356d6b81032883622d5f9803907c12c022",
+    "bytes": 6558
+  },
+  "colon.glb": {
+    "sha256": "2b6d6e699d9fe031a305d36fbc18eb92c2921142cfb3db1ddc465c1726520187",
+    "bytes": 36920
+  },
+  "duodenum.glb": {
+    "sha256": "c8519c00b599cfdf8f26de5d18da20c447f2fb65278308c897ce5571190e0912",
+    "bytes": 20316
+  },
+  "pancreas.glb": {
+    "sha256": "e3fd2dfa6de8da35d81c70e9a254df0a15c5f0c79466fc547626d7374a06a046",
+    "bytes": 20264
+  },
+  "portal_vein_and_splenic_vein.glb": {
+    "sha256": "1b5023aa3b6e8896976622c390372a31fec8e6b5580d39a300bbeb5b32798b98",
+    "bytes": 20312
+  },
+  "stomach.glb": {
+    "sha256": "858ba33062e1cb6a615ca4a0c6c577243568c5e590568e601c912ac017ee2cd3",
+    "bytes": 37116
+  }
+}

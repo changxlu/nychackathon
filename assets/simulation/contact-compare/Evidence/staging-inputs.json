@@ -1,0 +1,78 @@
+{
+  "pin": "085ad4827a785312d4a93ff40032489aef0cbb1d",
+  "total_bytes": 5012652,
+  "original_LFS_files": {
+    "assets/case_001/body.glb": {
+      "sha256": "a487ed28339b37fc9b52a3471da1e5caafc77e5fd64d10ded3297112b076c938",
+      "bytes": 699772
+    },
+    "assets/case_001/colon.glb": {
+      "sha256": "2b6d6e699d9fe031a305d36fbc18eb92c2921142cfb3db1ddc465c1726520187",
+      "bytes": 36920
+    },
+    "assets/case_001/common_bile_duct.glb": {
+      "sha256": "ae7a1a50f307572fec1fcb48a03abbd1902423efd8e54d86dfaaab84ccc9ebbf",
+      "bytes": 15476
+    },
+    "assets/case_001/common_hepatic_duct.glb": {
+      "sha256": "e12ecdfd6d7687cff1b7b55fa0cf5883eb2f5bbfeb66a125c895bafb07ae4228",
+      "bytes": 15472
+    },
+    "assets/case_001/cystic_artery.glb": {
+      "sha256": "e4722bc9fd0d458561eb952d56895e49319be055eb2e68945cde494eafc28b41",
+      "bytes": 15480
+    },
+    "assets/case_001/cystic_duct.glb": {
+      "sha256": "36479dae814417fbedf607418347c7f4fc800fda7b714d59483b92e09f8aad63",
+      "bytes": 15480
+    },
+    "assets/case_001/cystic_plate.glb": {
+      "sha256": "f6222c4393b8feb78858a10e535ad44a9d1a50bc5b30506369abbe1f21d9a876",
+      "bytes": 7828
+    },
+    "assets/case_001/duodenum.glb": {
+      "sha256": "c8519c00b599cfdf8f26de5d18da20c447f2fb65278308c897ce5571190e0912",
+      "bytes": 20316
+    },
+    "assets/case_001/gallbladder.glb": {
+      "sha256": "97edde8ede73b9a4b3e42a755aae569d80650cbfdee5d9bea1a46955a3158c4f",
+      "bytes": 145224
+    },
+    "assets/case_001/hepatocystic_fat.glb": {
+      "sha256": "9fd3dadfcb80e3eff36c286a0d2a0050901033ec1c75e020fea58becf7492518",
+      "bytes": 12992
+    },
+    "assets/case_001/liver.glb": {
+      "sha256": "eeda4cdc9df26a3c485a22f612636fc2af199c11313464f3797034189ef010eb",
+      "bytes": 721164
+    },
+    "assets/case_001/pancreas.glb": {
+      "sha256": "e3fd2dfa6de8da35d81c70e9a254df0a15c5f0c79466fc547626d7374a06a046",
+      "bytes": 20264
+    },
+    "assets/case_001/portal_vein_and_splenic_vein.glb": {
+      "sha256": "1b5023aa3b6e8896976622c390372a31fec8e6b5580d39a300bbeb5b32798b98",
+      "bytes": 20312
+    },
+    "assets/case_001/right_hepatic_artery.glb": {
+      "sha256": "084ca2d57edb9c21b544d54cc540e4c18a0cec2dc39b20b66b62f1d7af7780a9",
+      "bytes": 15480
+    },
+    "assets/case_001/stomach.glb": {
+      "sha256": "858ba33062e1cb6a615ca4a0c6c577243568c5e590568e601c912ac017ee2cd3",
+      "bytes": 37116
+    },
+    "assets/environments/charite_or/environment.glb": {
+      "sha256": "97345f6db581e64f3eb609a819560ac951a70512adefe6058b1da8b232c7e83a",
+      "bytes": 2716728
+    },
+    "assets/instruments/grasper/grasper_closed.glb": {
+      "sha256": "742323c70b0350ac61045e561854599f7ca0724a432688e70e6b00025bbc195e",
+      "bytes": 195484
+    },
+    "assets/props/operating_table/operating_table.glb": {
+      "sha256": "c26eed190a52106fe83782ffacb5dbc1ca4b2e24c69645f87f46142109e2852b",
+      "bytes": 301144
+    }
+  }
+}

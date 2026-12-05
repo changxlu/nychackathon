@@ -1,0 +1,5 @@
+numpy==2.5.5
+scipy==1.18.1
+trimesh==5.2.2
+libigl==2.6.3
+python-fcl==0.7.0.11

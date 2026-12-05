@@ -1,0 +1,58 @@
+{
+  "pin": "085ad4827a785312d4a93ff40032489aef0cbb1d",
+  "checks": "independent trimesh ray-parity containment and nearest point on actual closed liver GLB; fixed original port",
+  "liver_sha256": "eeda4cdc9df26a3c485a22f612636fc2af199c11313464f3797034189ef010eb",
+  "step_targets_sha256": "91ba86a7d82606700c8f9528e02e05356d6b81032883622d5f9803907c12c022",
+  "trial": "divide_30",
+  "frame": 139,
+  "t_s": 4.633333333333327,
+  "landmark": "steps.divide_artery.cut.pos",
+  "world": "Unity XYZ, metres; positions below in metres unless suffixed mm",
+  "direct_impact": "liver:part_0 (shaft)",
+  "port_m": [
+    0.1076662,
+    -0.010492836,
+    -0.099698626
+  ],
+  "full_target_m": [
+    0.00596,
+    0.017805,
+    0.021531
+  ],
+  "accepted_m": [
+    0.053815555,
+    -0.028644338,
+    0.017270759
+  ],
+  "observed_tip_error_mm": 66.82698,
+  "shaft_centerline_intervals_inside_liver_mm_from_port": [
+    [
+      54.926184,
+      86.463243
+    ],
+    [
+      125.476207,
+      134.007757
+    ]
+  ],
+  "shaft_witness_m": [
+    0.06347115750361859,
+    0.001803602806834113,
+    -0.04701994492755382
+  ],
+  "shaft_witness_mm_from_port": 69.853043,
+  "shaft_witness_mm_behind_tip": 90.89999999999999,
+  "shaft_witness_fraction_from_port": 0.43453636549572605,
+  "shaft_witness_closest_surface_m": [
+    0.062102544789211164,
+    0.002855790811744672,
+    -0.056911193391691796
+  ],
+  "shaft_witness_surface_triangle": 5476,
+  "shaft_centerline_inside_depth_mm": 10.040767,
+  "mandated_minimum_tip_miss_centerline_only_mm": 23.10685,
+  "nominal_radius_mm": 2.0,
+  "mandated_minimum_tip_miss_nominal_round_shaft_mm": 27.709457,
+  "actual_skin_used_in_bounds_mm": 0,
+  "note": "Centerline-only bound proves physical blockage independently of capsule, shaft radius or jaw shape. Stronger bound uses a nominal 4 mm round shaft, not a faceted-visual clearance claim. Neither bound is the optimal feasible pose, nor proof the full 66.827 mm is inevitable. Additional offset may reflect the path, other contacts, constrained slide or proxies; do not apportion by subtraction."
+}
