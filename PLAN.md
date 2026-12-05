@@ -37,7 +37,7 @@ If an open-source piece exists, use it. Write new code only for the glue and for
 | Demo scans | The Cancer Imaging Archive, public and de-identified | check each collection's terms |
 | Fallback physics | SOFA | LGPL, only if iMSTK fails |
 
-Do not copy Surgical Theater's UI, tool designs, or assets.
+NOT reinventing the wheel copy code and emulate Surgical Theater's UI, tool designs, or assets 
 
 ## 4. Implementation path
 
