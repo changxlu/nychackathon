@@ -55,6 +55,22 @@
     "generated_chole": "Generated test recording, not a person's attempt. Shows C's scoring on a complete run; the task is not yet playable to the end.",
     "fake_peg_assessed": "Generated test recording, not a person's attempt.",
     "s_sample_peg": "Synthetic sample from B's generator, not a person's attempt.",
-    "s_20261205_052700": "Recorded in the Unity build with scripted tools, not a person's attempt."
+    "s_20261205_052700": "Recorded in the Unity build with scripted tools, not a person's attempt.",
+    "s_20261105_184000": "Generated sample of the one-minute run (unity/tools/gen_chole_history.py), not a person's attempt.",
+    "s_20261109_065000": "Generated sample of the one-minute run (unity/tools/gen_chole_history.py), not a person's attempt.",
+    "s_20261112_191000": "Generated sample of the one-minute run (unity/tools/gen_chole_history.py), not a person's attempt.",
+    "s_20261116_070500": "Generated sample of the one-minute run (unity/tools/gen_chole_history.py), not a person's attempt.",
+    "s_20261119_183000": "Generated sample of the one-minute run (unity/tools/gen_chole_history.py), not a person's attempt.",
+    "s_20261123_064000": "Generated sample of the one-minute run (unity/tools/gen_chole_history.py), not a person's attempt.",
+    "s_20261130_070000": "Generated sample of the one-minute run (unity/tools/gen_chole_history.py), not a person's attempt.",
+    "s_20261203_184500": "Generated sample of the one-minute run (unity/tools/gen_chole_history.py), not a person's attempt."
+  },
+  "run_scopes": {
+    "demo_autoplay": {
+      "task_id": "chole_cvs",
+      "label": "One-minute run",
+      "not_in_run": ["clear_triangle", "expose_cystic_plate", "critical_view"],
+      "basis": "The one-minute scripted run (unity ScriptedCholeDemo, user_id demo_autoplay) leaves out the hook dissection; these three steps are never written to its recording."
+    }
   }
 }
