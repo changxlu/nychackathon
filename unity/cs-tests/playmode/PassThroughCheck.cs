@@ -11,8 +11,9 @@
 //          ring's LateUpdate a held ring overlaps no solid at all
 //   peg 3  Recover into a slot that another ring already fills drops from one ring height higher
 //   peg 4  the tip floor DesktopInput.DefaultMin.y is at least 1 mm above the board (WP5 change)
-//   chole 2  pulling the held gallbladder into the liver never sinks a capsule more than LiverSlackM past
-//          its rest depth, and a legal pull still retracts
+//   chole 2  neck traction toward the liver never sinks a capsule more than LiverSlackM past its rest depth,
+//          and fundus retraction, which is not liver-limited (the cephalad pull goes over the rigid liver),
+//          still retracts, the cephalad pull first
 //   camera  zooming or panning the scope into a solid stops short of it (ScopeCamera.Unblock)
 // Never writes a drop line: Recover is called with no open release, and ResetObjects raises no events.
 using System.Collections.Generic;
@@ -236,6 +237,48 @@ if (chole != null)
         }
         Check(liver.Count > 0, "chole 2: liver has colliders", "none");
 
+        Bounds lb = liver[0].bounds;
+        foreach (Collider c in liver) lb.Encapsulate(c.bounds);
+
+        // Neck traction with grasper_R (the rack gives the right hand its grasper back), driven into the liver.
+        InstrumentRack rack = InstrumentRack.Instance;
+        Grasper R = chole.Right;
+        if (rack != null) { rack.enabled = true; rack.Equip(R, null); await Frames(1); rack.enabled = false; }
+        bool neckHeld = false;
+        foreach (float a in new[] { 0.2f, 0.3f, 0.12f, 0.4f })
+        {
+            if (R == null || !R.gameObject.activeInHierarchy) break;
+            if (R.Closed) { R.SetClosed(false); await Frames(2); }
+            Vector3 p = Vector3.Lerp(s.CurrentNeckEnd, s.CurrentFundusEnd, a);
+            TipBlocker.Forget(R.transform);
+            R.TargetPosition = new Vector3(Mathf.Clamp(p.x, s.ReachMin.x, s.ReachMax.x), Mathf.Clamp(p.y, s.ReachMin.y, s.ReachMax.y), Mathf.Clamp(p.z, s.ReachMin.z, s.ReachMax.z));
+            await Frames(4);
+            R.SetClosed(true); // starts the practice session
+            await Frames(3);
+            neckHeld = r.IsNeckHeld;
+            if (neckHeld) break;
+        }
+        Check(neckHeld, "chole 2: grasper_R holds the gallbladder neck", "tip=" + (R != null ? V(R.TipPosition) : "none"));
+        if (neckHeld)
+        {
+            Vector3 from = R.TipPosition, to = lb.center;
+            int blocked0 = r.BlockedSteps;
+            float worst = 0f;
+            float t0 = Time.unscaledTime;
+            while (Time.unscaledTime - t0 < 1.5f)
+            {
+                float u = Mathf.Clamp01((Time.unscaledTime - t0) / 1.2f);
+                R.TargetPosition = Vector3.Lerp(from, to, u);
+                await Task.Yield();
+                worst = Mathf.Max(worst, Excess());
+            }
+            Check(worst <= r.LiverSlackM + 1e-4f, "chole 2: neck traction never sinks the gallbladder into the liver past its rest depth",
+                  "worst extra depth=" + F(worst) + " slack=" + F(r.LiverSlackM) + " shift=" + V(r.NeckShift) + " blocked=" + (r.BlockedSteps - blocked0));
+            R.SetClosed(false);
+            await WaitFor(() => r.NeckShift.magnitude < 1e-4f, 3f);
+        }
+        if (rack != null) rack.enabled = true;
+
         // Grab near the fundus-end capsule.
         Vector3 c0 = caps.Count > 0 ? caps[0].bounds.center : s.CurrentFundusEnd;
         bool held = false;
@@ -246,36 +289,20 @@ if (chole != null)
             Vector3 p = c0 + tries[k];
             L.TargetPosition = new Vector3(Mathf.Clamp(p.x, s.ReachMin.x, s.ReachMax.x), Mathf.Clamp(p.y, s.ReachMin.y, s.ReachMax.y), Mathf.Clamp(p.z, s.ReachMin.z, s.ReachMax.z));
             await Frames(4);
-            L.SetClosed(true); // starts the practice session
+            L.SetClosed(true);
             await Frames(3);
             held = r.IsHeld && L.HeldStructure == s.Gallbladder;
         }
         Check(held, "chole 2: retractor holds the gallbladder", "tip=" + V(L.TipPosition));
         if (held)
         {
-            // Drive the tip into the liver for 1.5 s and watch the worst extra depth every frame.
-            Bounds lb = liver[0].bounds;
-            foreach (Collider c in liver) lb.Encapsulate(c.bounds);
-            Vector3 from = L.TipPosition, to = lb.center;
-            int blocked0 = r.BlockedSteps;
-            float worst = 0f;
-            float t0 = Time.unscaledTime;
-            while (Time.unscaledTime - t0 < 1.5f)
-            {
-                float u = Mathf.Clamp01((Time.unscaledTime - t0) / 1.2f);
-                L.TargetPosition = Vector3.Lerp(from, to, u);
-                await Task.Yield();
-                worst = Mathf.Max(worst, Excess());
-            }
-            Check(worst <= r.LiverSlackM + 1e-4f, "chole 2: gallbladder never sinks into the liver past its rest depth",
-                  "worst extra depth=" + F(worst) + " slack=" + F(r.LiverSlackM) + " angle=" + F(r.AngleDeg) + " blocked=" + (r.BlockedSteps - blocked0));
-
-            // A legal pull still retracts: try a few directions away from the liver.
+            // Fundus retraction: the cephalad pull over the liver first, then other directions.
             if (L.Closed) { L.SetClosed(false); await Frames(2); }
             await WaitFor(() => r.AngleDeg < 1f, 3f);
-            bool retracted = false;
+            bool retracted = false, cephalad = false;
+            int tryNo = 0;
             string tried = "";
-            Vector3[] dirs = { Vector3.up, new Vector3(0f, 1f, -1f).normalized, Vector3.left, Vector3.right, Vector3.back };
+            Vector3[] dirs = { new Vector3(-1f, 1f, 0f).normalized, Vector3.up, new Vector3(0f, 1f, -1f).normalized, Vector3.left, Vector3.right, Vector3.back };
             foreach (Vector3 dir in dirs)
             {
                 if (retracted) break;
@@ -298,9 +325,10 @@ if (chole != null)
                     await Task.Yield();
                 }
                 retracted = await WaitFor(() => r.IsRetracted, 1.5f);
+                if (tryNo++ == 0) cephalad = retracted;
                 tried += " " + V(dir) + ":" + F(r.AngleDeg);
             }
-            Check(retracted, "chole 2: a legal pull still retracts", "angles" + tried);
+            Check(retracted && cephalad, "chole 2: fundus retraction retracts, the cephalad pull over the liver included", "angles" + tried);
             if (L.Closed) L.SetClosed(false);
         }
     }
