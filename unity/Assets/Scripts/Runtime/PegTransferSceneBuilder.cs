@@ -21,6 +21,9 @@ namespace SurgSim
         public const float PegDiameter = 0.004f;
         public const float PegSpacing = 0.02f;
         public const float ObjectDiameter = 0.012f;
+        /// <summary>Diameter of the hole through a transfer ring, meters (the peg is PegDiameter).</summary>
+        public const float ObjectHoleDiameter = 0.0065f;
+        const int RingColliderSegments = 8;
         /// <summary>Horizontal distance from a peg axis that still counts as "on the peg". Under half the peg spacing, so zones never overlap.</summary>
         public const float SeatRadius = 0.009f;
 
@@ -102,11 +105,24 @@ namespace SurgSim
             // while overlapping the board or another object.
             rb.maxDepenetrationVelocity = 0.5f;
 
-            var box = root.AddComponent<BoxCollider>();
-            box.size = new Vector3(ObjectDiameter, PegObject.HalfHeight * 2f, ObjectDiameter);
+            // A ring with a hole that fits over a peg, drawn and collided as such. Seating is still the
+            // zone test in PegObject (PhysX cannot do ring-on-post reliably at this scale), but nothing
+            // solid now fills the hole: the collider is a loop of boxes around it.
+            float outerR = ObjectDiameter * 0.5f, innerR = ObjectHoleDiameter * 0.5f, h = PegObject.HalfHeight * 2f;
+            float midR = (outerR + innerR) * 0.5f, chord = 2f * midR * Mathf.Tan(Mathf.PI / RingColliderSegments) * 1.15f;
+            for (int k = 0; k < RingColliderSegments; k++)
+            {
+                float a = 360f * k / RingColliderSegments;
+                var seg = new GameObject("RingCollider" + k);
+                seg.transform.SetParent(root.transform, false);
+                seg.transform.localRotation = Quaternion.Euler(0f, a, 0f);
+                seg.transform.localPosition = seg.transform.localRotation * new Vector3(0f, 0f, midR);
+                var box = seg.AddComponent<BoxCollider>();
+                box.size = new Vector3(chord, h, outerR - innerR);
+            }
 
             GameObject visual = MakePrimitive(PrimitiveType.Cylinder, "Visual", root.transform, color, false);
-            visual.transform.localScale = new Vector3(ObjectDiameter, PegObject.HalfHeight, ObjectDiameter);
+            visual.GetComponent<MeshFilter>().sharedMesh = RingMesh(outerR, innerR, h);
 
             var obj = root.AddComponent<PegObject>();
             obj.Index = index;
@@ -182,6 +198,40 @@ namespace SurgSim
         }
 
         /// <summary>Primitive with a tinted material instance; optionally strips the default collider.</summary>
+        static Mesh _ringMesh;
+
+        /// <summary>Flat ring (annulus prism) centred on the origin, axis +Y. One shared mesh.</summary>
+        static Mesh RingMesh(float outerR, float innerR, float height)
+        {
+            if (_ringMesh != null) return _ringMesh;
+            const int n = 32;
+            var v = new System.Collections.Generic.List<Vector3>();
+            var t = new System.Collections.Generic.List<int>();
+            float y0 = -height * 0.5f, y1 = height * 0.5f;
+            // Each face gets its own vertices so normals stay flat on the caps and round on the walls.
+            void Quad(Vector3 a, Vector3 b, Vector3 c, Vector3 d)
+            {
+                int i = v.Count; v.Add(a); v.Add(b); v.Add(c); v.Add(d);
+                t.Add(i); t.Add(i + 1); t.Add(i + 2); t.Add(i); t.Add(i + 2); t.Add(i + 3);
+            }
+            for (int k = 0; k < n; k++)
+            {
+                float a0 = 2f * Mathf.PI * k / n, a1 = 2f * Mathf.PI * (k + 1) / n;
+                Vector3 d0 = new Vector3(Mathf.Cos(a0), 0f, Mathf.Sin(a0)), d1 = new Vector3(Mathf.Cos(a1), 0f, Mathf.Sin(a1));
+                Vector3 up = Vector3.up * y1, dn = Vector3.up * y0;
+                Quad(d0 * outerR + dn, d0 * outerR + up, d1 * outerR + up, d1 * outerR + dn); // outer wall
+                Quad(d1 * innerR + dn, d1 * innerR + up, d0 * innerR + up, d0 * innerR + dn); // inner wall
+                Quad(d0 * innerR + up, d1 * innerR + up, d1 * outerR + up, d0 * outerR + up); // top
+                Quad(d0 * outerR + dn, d1 * outerR + dn, d1 * innerR + dn, d0 * innerR + dn); // bottom
+            }
+            _ringMesh = new Mesh { name = "PegRing" };
+            _ringMesh.SetVertices(v);
+            _ringMesh.SetTriangles(t, 0);
+            _ringMesh.RecalculateNormals();
+            _ringMesh.RecalculateBounds();
+            return _ringMesh;
+        }
+
         public static GameObject MakePrimitive(PrimitiveType type, string name, Transform parent, Color color, bool keepCollider)
         {
             GameObject go = GameObject.CreatePrimitive(type);
