@@ -92,6 +92,7 @@ Each owner fills in their line in their first PR and keeps it true.
 - C, scorer on a recorded session: `python -m edu.scorer sessions/fake_peg.jsonl --overlay-log edu/fixtures/fake_peg.overlay.jsonl` ([setup](edu/README.md))
 - B, Unity scene: Unity 6000.3.30f1. `git lfs pull`, open the `unity` folder from Unity Hub, open `Assets/Scenes/PegTransfer.unity`, press Play. Mouse and keyboard, no headset: the first grasp starts peg transfer, V shows A's cases ([setup and controls](unity/README.md)). Without Unity: `pip install websockets`, then `python3 unity/tools/replay_server.py unity/tools/samples/s_20261205_052700.jsonl` (recorded in Unity; port 8765).
 - C, web app: `python -m edu.app` then open http://localhost:3000 (recorded sessions only). Add `--live` to launch tasks in the simulator and run the attending; needs `pip install -r edu/requirements.txt` ([setup](edu/README.md))
+- C, demo: `python -m edu.demo` (add `--no-headset` to replay a recorded session in place of the simulator) ([setup](edu/README.md))
 
 ## 3. Contracts
 
