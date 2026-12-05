@@ -3,39 +3,75 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0A1628">
   <title>Rehearse</title>
   <meta name="description" content="Practice surgery in VR on anatomy built from real, de-identified CT scans.">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <header class="bar wrap">
-    <a class="wordmark" href="#top">Rehearse</a>
-    <a class="bar-link" href="#how">How it works</a>
-  </header>
-
-  <main id="top">
-    <section class="hero wrap">
-      <h1>Rehearse the case before the case.</h1>
-      <p class="lede">Practice surgery in VR on anatomy built from real, de-identified CT scans.</p>
+  <main>
+    <section class="hero" id="top">
+      <div class="hero-body">
+        <div class="emblem">
+          <!-- Decorative: what flows into a rehearsal. Centre of the drawing (720,450) sits on the mark. -->
+          <svg class="flow" viewBox="0 0 1440 900" aria-hidden="true">
+            <g class="lines">
+              <path pathLength="100" d="M150 300 C 380 330, 520 440, 720 450"/>
+              <path pathLength="100" d="M70 560 C 300 520, 480 455, 720 450"/>
+              <path pathLength="100" d="M215 840 C 330 600, 470 455, 720 450"/>
+              <path pathLength="100" d="M1290 300 C 1060 330, 920 440, 720 450"/>
+              <path pathLength="100" d="M1370 560 C 1140 520, 960 455, 720 450"/>
+              <path pathLength="100" d="M1225 840 C 1110 600, 970 455, 720 450"/>
+            </g>
+            <g class="pulses">
+              <path pathLength="100" d="M150 300 C 380 330, 520 440, 720 450"/>
+              <path pathLength="100" d="M70 560 C 300 520, 480 455, 720 450"/>
+              <path pathLength="100" d="M215 840 C 330 600, 470 455, 720 450"/>
+              <path pathLength="100" d="M1290 300 C 1060 330, 920 440, 720 450"/>
+              <path pathLength="100" d="M1370 560 C 1140 520, 960 455, 720 450"/>
+              <path pathLength="100" d="M1225 840 C 1110 600, 970 455, 720 450"/>
+            </g>
+            <g class="labels">
+              <text x="150" y="283" text-anchor="middle">CT scan</text>
+              <text x="70" y="587" text-anchor="middle">Anatomy</text>
+              <text x="215" y="867" text-anchor="middle">Instruments</text>
+              <text x="1290" y="283" text-anchor="middle">Motion</text>
+              <text x="1370" y="587" text-anchor="middle">Scoring</text>
+              <text x="1225" y="867" text-anchor="middle">AI attending</text>
+            </g>
+          </svg>
+          <svg class="mark" viewBox="0 0 64 64" aria-hidden="true">
+            <circle class="mark-ring" cx="32" cy="32" r="27" stroke="currentColor" stroke-width="5"/>
+            <circle cx="32" cy="32" r="7" fill="currentColor"/>
+          </svg>
+        </div>
+        <p class="wordmark">Rehearse</p>
+        <h1>Rehearse the case <strong>before the case.</strong></h1>
+        <p class="lede">Practice surgery in VR on anatomy built from real, de-identified CT scans.</p>
+        <a class="more" href="#how">Learn more <span aria-hidden="true">&darr;</span></a>
+      </div>
     </section>
 
-    <section class="features wrap" id="how">
+    <section class="features" id="how">
       <article>
+        <p class="kicker">01</p>
         <h2>Real anatomy</h2>
         <p>Every case comes from a CT scan, not a generic model.</p>
       </article>
       <article>
+        <p class="kicker">02</p>
         <h2>Scored practice</h2>
         <p>Each attempt is measured against published training targets.</p>
       </article>
       <article>
+        <p class="kicker">03</p>
         <h2>An AI attending</h2>
         <p>Ask questions and get coaching while you operate.</p>
       </article>
     </section>
   </main>
 
-  <footer class="foot wrap">
+  <footer class="foot">
     <p>Simulated training only. Not for clinical use.</p>
   </footer>
 </body>
