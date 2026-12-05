@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Console test runner for the contact-feedback pure code (design: unity/docs/feedback.md).
+       Core sources are linked, not copied. TargetFramework can be overridden: dotnet run -p:TargetFramework=net9.0 -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework Condition="'$(TargetFramework)' == ''">net$(BundledNETCoreAppTargetFrameworkVersion)</TargetFramework>
+    <LangVersion>9.0</LangVersion>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <AssemblyName>SurgSim.Feedback.Tests</AssemblyName>
+    <RootNamespace>SurgSim.Feedback.Tests</RootNamespace>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="Program.cs" />
+    <Compile Include="..\..\Assets\Scripts\Runtime\Feedback\Core\**\*.cs" LinkBase="Core" />
+  </ItemGroup>
+</Project>
