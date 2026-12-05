@@ -41,9 +41,19 @@
   // The mascot's speech bubble moves on to its next line every few seconds.
   var lines = document.querySelectorAll('.bubble span');
   if (lines.length > 1) {
+    // Hovering or focusing the bubble holds the current line; clicking it stops the rotation.
+    var bubble = lines[0].parentNode;
+    var held = false;
+    var stopped = false;
+    bubble.tabIndex = 0;
+    bubble.title = 'Click to keep this line';
+    ['mouseenter', 'focus'].forEach(function (name) { bubble.addEventListener(name, function () { held = true; }); });
+    ['mouseleave', 'blur'].forEach(function (name) { bubble.addEventListener(name, function () { held = false; }); });
+    bubble.addEventListener('click', function () { stopped = true; bubble.removeAttribute('title'); });
+    bubble.addEventListener('keydown', function (event) { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); bubble.click(); } });
     var current = 0;
     setInterval(function () {
-      if (reduce && reduce.matches) return;
+      if (held || stopped || (reduce && reduce.matches)) return;
       lines[current].hidden = true;
       current = (current + 1) % lines.length;
       lines[current].hidden = false;
