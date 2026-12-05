@@ -14,12 +14,38 @@ namespace SurgSim
     public class PlaybackHud : MonoBehaviour
     {
         const int TickerLines = 6;
+        const int WarningLines = 3;
         static readonly Color ReplayColor = new Color(0.95f, 0.25f, 0.20f);
+
+        /// <summary>The banner text the last repaint drew while a replay was on screen, else null.</summary>
+        public string DrawnBanner { get; private set; }
+        /// <summary>Time.frameCount of the last repaint that drew a replay banner, or -1 (OnGUI does not repaint without a Game view, for example in batch mode).</summary>
+        public int DrawnFrame { get; private set; }
 
         SessionPlayback _playback;
         GUIStyle _label, _banner, _toolTag;
 
-        void Awake() { _playback = GetComponent<SessionPlayback>(); }
+        void Awake()
+        {
+            DrawnFrame = -1;
+            _playback = GetComponent<SessionPlayback>();
+        }
+
+        /// <summary>The banner line for a recording: "REPLAY of &lt;session_id&gt;". The one place this text is made.</summary>
+        public static string BannerFor(SessionRecording rec)
+        {
+            return "REPLAY of " + Text(rec != null ? rec.SessionId : null, "unknown session");
+        }
+
+        /// <summary>The line under the banner: whose recorded attempt of which task in which mode, and that it is playback only.</summary>
+        public static string DescriptionFor(SessionRecording rec)
+        {
+            if (rec == null) return "";
+            return "Recorded " + Text(rec.Mode, "unknown-mode") + " attempt of " + Text(rec.TaskId, "unknown task") +
+                   (string.IsNullOrEmpty(rec.CaseId) ? "" : " (" + rec.CaseId + ")") +
+                   (string.IsNullOrEmpty(rec.UserId) ? "" : " by " + rec.UserId) +
+                   ". Playback only: not a live attempt, nothing is recorded or scored from it.";
+        }
 
         void OnGUI()
         {
@@ -38,33 +64,42 @@ namespace SurgSim
                 _toolTag.fontSize = 11;
             }
 
-            if (!_playback.IsReplaying)
+            bool repaint = Event.current != null && Event.current.type == EventType.Repaint;
+            float w = Mathf.Max(380f, Screen.width * 0.5f - 230f);
+            Color old = GUI.color;
+
+            SessionRecording rec = _playback.IsReplaying ? _playback.Recording : null;
+            if (rec == null)
             {
-                // Transient status only (file not found, confirm abort, replay closed). Left edge,
-                // below DesktopInput's lines and above the overlay's bottom row.
+                if (repaint) DrawnBanner = null;
+                // Transient status only (file not found, replay refused, confirm abort, replay closed).
+                // Left edge, under InstrumentRack's lines at mid height, above the overlay's bottom row.
                 if (!string.IsNullOrEmpty(_playback.Message) && Time.unscaledTime < _playback.MessageUntil)
-                    GUI.Label(new Rect(10f, Screen.height * 0.5f, Mathf.Max(380f, Screen.width * 0.5f - 230f), 60f), _playback.Message, _label);
+                {
+                    if (_playback.MessageIsError) GUI.color = ReplayColor;
+                    GUI.Label(new Rect(10f, Screen.height * 0.5f + 76f, w, 90f), _playback.Message, _label);
+                    GUI.color = old;
+                }
                 return;
             }
-
-            SessionRecording rec = _playback.Recording;
-            if (rec == null) return;
 
             DrawFrame();
             DrawToolTags();
 
-            float w = Mathf.Max(380f, Screen.width * 0.5f - 230f);
             var area = new Rect(10f, 8f, w, Mathf.Max(100f, Screen.height - 16f));
             GUILayout.BeginArea(area);
 
-            Color old = GUI.color;
+            string banner = BannerFor(rec);
             GUI.color = ReplayColor;
-            GUILayout.Label("REPLAY of " + rec.SessionId, _banner);
+            GUILayout.Label(banner, _banner);
             GUI.color = old;
+            if (repaint)
+            {
+                DrawnBanner = banner;
+                DrawnFrame = Time.frameCount;
+            }
 
-            GUILayout.Label("Recorded " + Text(rec.Mode, "unknown-mode") + " attempt of " + Text(rec.TaskId, "unknown task") +
-                            (string.IsNullOrEmpty(rec.UserId) ? "" : " by " + rec.UserId) +
-                            ". Playback only: not a live attempt, nothing is recorded or scored from it.", _label);
+            GUILayout.Label(DescriptionFor(rec), _label);
             GUILayout.Label("Not for clinical use. Simulated training task.", _label);
 
             string state = _playback.Ended ? "ENDED" : (_playback.Paused ? "PAUSED" : "PLAYING");
@@ -77,14 +112,17 @@ namespace SurgSim
             if (Mathf.Abs(picked - shown) > 1e-4f) _playback.Seek(picked, true);
             GUILayout.Space(6f);
 
-            if (!rec.HasTaskEnd)
-                GUILayout.Label("This recording has no task_end: the attempt was aborted or not finished.", _label);
-            if (!rec.HasHeader)
-                GUILayout.Label("This recording has no header line: session, task and mode are unknown.", _label);
-            if (rec.SkippedLines > 0)
-                GUILayout.Label(rec.SkippedLines.ToString(CultureInfo.InvariantCulture) + " unreadable line(s) skipped.", _label);
+            // What is odd about this recording (aborted attempt, cut-off last line, ...), as read from the file.
+            if (rec.WarningCount > 0)
+            {
+                GUI.color = Color.yellow;
+                for (int i = 0; i < rec.Warnings.Count && i < WarningLines; i++) GUILayout.Label(rec.Warnings[i], _label);
+                if (rec.WarningCount > WarningLines)
+                    GUILayout.Label("(" + (rec.WarningCount - WarningLines).ToString(CultureInfo.InvariantCulture) + " more in the console)", _label);
+                GUI.color = old;
+            }
             if (_playback.SceneNote != null) GUILayout.Label(_playback.SceneNote, _label);
-            if (_playback.ObjectsHidden)
+            if (_playback.ObjectsHidden && !_playback.BoardHidden)
                 GUILayout.Label("Peg objects are hidden: the recording holds instrument poses and events, not object positions.", _label);
 
             GUILayout.Label("F9: exit replay   P: pause/resume   O: restart   [ ]: speed 0.5x/1x/2x   J/L: back/forward 2 s (Shift: 10 s)", _label);
@@ -136,12 +174,11 @@ namespace SurgSim
             for (int i = 0; i < _playback.Ghosts.Count; i++)
             {
                 PlaybackGhost ghost = _playback.Ghosts[i];
-                if (ghost == null || ghost.Root == null) continue;
+                if (ghost == null || ghost.Root == null || !ghost.Present) continue;
                 Vector3 s = cam.WorldToScreenPoint(ghost.Root.transform.position);
                 if (s.z <= 0f) continue;
                 string text = ghost.ToolId;
-                string contact = ghost.ContactAt(_playback.Clock);
-                if (!string.IsNullOrEmpty(contact)) text += " (" + contact + ")";
+                if (!string.IsNullOrEmpty(ghost.Contact)) text += " (" + ghost.Contact + ")";
                 GUI.Label(new Rect(s.x + 10f, Screen.height - s.y - 8f, 220f, 18f), text, _toolTag);
             }
         }

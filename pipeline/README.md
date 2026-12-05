@@ -145,3 +145,18 @@ python pipeline/build_site.py my_room.glb sites/site_my_or --source "Dr. X, OR 3
 - Output goes to the git-ignored `sites/` folder ; do not commit a private scan. Scan an empty room: no people, no patient information.
 - Tested on the Charité download as a stand-in, as glTF and as a Z-up OBJ. Not yet tested on a real phone scan export.
 
+## Patient body and operating table (display only)
+
+`add_body.py` adds the patient's skin surface from the CT a case was segmented from. `build_table.py` models a table top for a room's table column.
+
+```
+python pipeline/add_body.py CT.nii.gz MASK.nii.gz assets/case_001
+python pipeline/build_table.py assets/props/operating_table --column-top 0.68
+```
+
+- `body.glb` is listed under `surfaces` in the case manifest, not under `structures`. It is for display only: give it no collider and report no contact with it, or it will block the instruments.
+- It is an open sleeve covering only the part of the torso the scan covers (about 33 cm of case_001, 43 cm of case_002), same origin and axes as the organs, about 6,300 triangles. The skin colour is one fixed tint, not taken from the scan. Its material is double-sided so it also shows from inside.
+- `operating_table.glb` is in room space (`contracts/environment.md`): origin on the floor under the table centre, head toward +Z, 2,800 triangles, nodes `table_frame` and `table_pads`. It is modeled from typical dimensions, not a scan and not a product. Its `manifest.json` gives `patient_surface_y_m`, the top of the mattress (0.80 m by default).
+- To lay a case on the table, in glTF space before the importer's handedness change: rotate the case +90 degrees about X (anterior becomes up, head toward +Z), then raise it by `patient_surface_y_m + back_z_m`. Rotate about Y to turn the table and patient together in the room.
+- The table sits on the Charité room's column (top at 0.673 m). Which way the table should face in that room is B's choice.
+- Checked: stored normals are unit length, both render together offline. Not tested in Unity.

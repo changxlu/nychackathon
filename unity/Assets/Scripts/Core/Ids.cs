@@ -61,14 +61,39 @@ namespace SurgSim.Core
         public static string ClipPlaced(string structureId) { return ClipPlacedPrefix + structureId; }
         public static string Cut(string structureId) { return CutPrefix + structureId; }
 
+        /// <summary>
+        /// True for exactly the five tool IDs of AGENTS.md 2.3 (the tool_id enum in
+        /// contracts/telemetry.schema.json). Case-sensitive, no trimming; null is false.
+        /// </summary>
         public static bool IsValidTool(string tool)
         {
             return tool == GrasperL || tool == GrasperR || tool == Scissors || tool == ClipApplier || tool == Hook;
         }
 
         /// <summary>
-        /// Closed-list check. Fixed events must match exactly; parameterised events need a
-        /// known prefix followed by an identifier shaped ^[a-z][a-z0-9_]*$ (contracts/telemetry.schema.json).
+        /// Structure ID as contracts/telemetry.schema.json defines it: ^[a-z][a-z0-9_]*$
+        /// (AGENTS.md 2.3: lowercase with underscores). ASCII only, the whole string must match.
+        /// </summary>
+        public static bool IsValidStructureId(string structureId)
+        {
+            return structureId != null && IsLowerId(structureId, 0);
+        }
+
+        /// <summary>
+        /// Step name as the schema allows it after "step_complete:": ^[a-z][a-z0-9_]*$,
+        /// the same shape as a structure ID.
+        /// </summary>
+        public static bool IsValidStepName(string step)
+        {
+            return step != null && IsLowerId(step, 0);
+        }
+
+        /// <summary>
+        /// Closed-list check, the same language as the "event" pattern in contracts/telemetry.schema.json:
+        /// ^(task_start|task_end|drop|overlay_answer|talk_start|talk_end|step_complete:[a-z][a-z0-9_]*|
+        ///   (critical_contact|clip_placed|cut):[a-z][a-z0-9_]*)$
+        /// Fixed events must match exactly; parameterised events need a known prefix followed by a
+        /// step name or structure ID (lowercase letter first, then lowercase letters, digits, underscores).
         /// </summary>
         public static bool IsValidEvent(string evt)
         {
@@ -91,14 +116,18 @@ namespace SurgSim.Core
 
         private static bool HasIdSuffix(string evt, string prefix)
         {
-            if (!evt.StartsWith(prefix, System.StringComparison.Ordinal)) return false;
-            if (evt.Length == prefix.Length) return false;
-            // Lowercase letter first, then lowercase letters, digits or underscores: the schema's ID shape.
-            char first = evt[prefix.Length];
+            return evt.StartsWith(prefix, System.StringComparison.Ordinal) && IsLowerId(evt, prefix.Length);
+        }
+
+        // s[start..] matches [a-z][a-z0-9_]* to the end of the string. No allocation.
+        private static bool IsLowerId(string s, int start)
+        {
+            if (start >= s.Length) return false;
+            char first = s[start];
             if (first < 'a' || first > 'z') return false;
-            for (int i = prefix.Length + 1; i < evt.Length; i++)
+            for (int i = start + 1; i < s.Length; i++)
             {
-                char c = evt[i];
+                char c = s[i];
                 bool ok = (c >= 'a' && c <= 'z') || (c >= '0' && c <= '9') || c == '_';
                 if (!ok) return false;
             }

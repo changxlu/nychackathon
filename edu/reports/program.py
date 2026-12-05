@@ -35,11 +35,13 @@ NOTICE = ("Record of simulated training. Not an official assessment. Each figure
 PLAIN_ID = re.compile(r"[a-z0-9_]{1,64}")
 
 
-def collect(session_dirs, contracts_dir=None, assets_dir=None, rubrics_dir=None) -> dict:
+def collect(session_dirs, contracts_dir=None, assets_dir=None, rubrics_dir=None, overlay_dirs=()) -> dict:
     """Score every session found. Returns {"attempts": [...], "unscored": [...]}.
 
     One recording counts once: a second file with a session ID already seen is
     listed under `unscored` and not counted, whichever folder or name it has.
+    The overlay log (assists and quiz) is looked for beside the recording, then
+    in `overlay_dirs`.
     A recording whose header has no usable learner ID is listed there too.
     """
     attempts, unscored, seen = [], [], {}
@@ -50,7 +52,9 @@ def collect(session_dirs, contracts_dir=None, assets_dir=None, rubrics_dir=None)
         for path in sorted(folder.glob("*.jsonl")):
             if path.name.endswith(".overlay.jsonl") or path.is_symlink() or not path.is_file():
                 continue
-            overlay = path.with_name(path.stem + ".overlay.jsonl")
+            overlay = next((c for c in [path.with_name(path.stem + ".overlay.jsonl")] +
+                            [Path(d) / f"{path.stem}.overlay.jsonl" for d in overlay_dirs] if c.is_file()),
+                           path.with_name(path.stem + ".overlay.jsonl"))
             try:
                 with open(path, encoding="utf-8") as fh:
                     header = json.loads(fh.readline())
