@@ -97,6 +97,7 @@ class Library:
                 path = self.contracts_dir / "tasks" / f"{task.get('task_id')}.json"
                 if task.get("status") != "available" or not path.is_file():
                     continue
+                task["cases"] = self.cases_for(task.get("task_id"))
                 spec = load_task(path)
                 zero = {name: 0 for name in spec["metrics"]}
                 task["limits"] = [
@@ -104,6 +105,23 @@ class Library:
                     for row in metric_rows(spec, zero) if row["target"] is not None or row["max"] is not None
                 ]
         return view
+
+    def cases_for(self, task_id) -> list:
+        """Cases a task can run on: those whose manifest holds every structure
+        the catalog says the task needs. Empty for a task with no anatomy."""
+        needs = next((set(task.get("needs", [])) for track in self.catalog["tracks"] for task in track["tasks"]
+                      if task.get("task_id") == task_id), set())
+        found = []
+        for folder in sorted(self.assets_dir.glob("case_*")) if needs else []:
+            try:
+                manifest = json.loads((folder / "manifest.json").read_text(encoding="utf-8"))
+                have = {s.get("id") for s in manifest.get("structures", []) if isinstance(s, dict)}
+            except (OSError, ValueError, AttributeError):
+                continue
+            info = self.case_info(folder.name)
+            if needs <= have and info:
+                found.append(info)
+        return found
 
     def task_ids(self) -> list:
         """Tasks that have a Contract 3 file, so they can be launched and scored."""
@@ -390,6 +408,9 @@ class Handler(BaseHTTPRequestHandler):
                                          body.get("user_id"), self.library.task_ids())
             except LaunchError as err:
                 return self._json({"error": str(err)}, 400)
+            cases = [case["case_id"] for case in self.library.cases_for(command["task_id"])]
+            if cases and command["case_id"] not in cases:
+                return self._json({"error": f"{command['task_id']} needs a case with the structures it uses: {', '.join(cases)}."}, 400)
             if not self.live.launch(command):
                 return self._json({"error": "The simulator is not connected. Start it, then try again."}, 503)
             self._json({"sent": command})

@@ -112,11 +112,15 @@ function launchPanel(task, live) {
   const mode = el('select', { 'aria-label': 'Mode' }, el('option', { value: 'practice' }, 'Practice'), el('option', { value: 'assessed' }, 'Assessed'));
   const user = el('input', { type: 'text', value: localStorage.getItem('user_id') || 'u_01', size: 10, 'aria-label': 'Learner ID' });
   const button = el('button', { type: 'button' }, 'Start in the simulator');
+  // Only cases that hold the structures the task uses (from each case's manifest).
+  const cases = task.cases || [];
+  const pick = cases.length ? el('select', { 'aria-label': 'Case' }, cases.map((c) =>
+    el('option', { value: c.case_id }, `${c.case_id} (${c.modality || 'scan'}${c.low_confidence ? ', low confidence' : ''})`))) : null;
   button.onclick = async () => {
     button.disabled = true;
     try {
       localStorage.setItem('user_id', user.value);
-      await postJSON('/api/launch', { task_id: task.task_id, case_id: defaultCase(task), mode: mode.value, user_id: user.value });
+      await postJSON('/api/launch', { task_id: task.task_id, case_id: pick ? pick.value : defaultCase(task), mode: mode.value, user_id: user.value });
       status.textContent = 'Sent to the simulator. This page opens the score when the task ends.';
       launchedHere = true;
     } catch (error) {
@@ -125,7 +129,7 @@ function launchPanel(task, live) {
     button.disabled = false;
   };
   status.textContent = live.connected ? 'Simulator connected.' : 'Simulator not connected. Recorded attempts still work.';
-  return el('div', { class: 'launch' }, el('label', {}, 'Learner ', user), ' ', mode, ' ', button, status);
+  return el('div', { class: 'launch' }, el('label', {}, 'Learner ', user), ' ', mode, ' ', pick, pick ? ' ' : null, button, status);
 }
 
 // The attending panel: typed questions, and push-to-talk driven by the simulator's
@@ -255,7 +259,8 @@ async function homePage() {
       ? ready.map((task) => el('div', { class: 'ready' },
           el('h3', {}, task.title),
           el('p', {}, `Start ${task.title} in the simulator. When the task ends, the recording is scored and the attempt appears in the list below.`),
-          limitsText(task) ? el('p', { class: 'small quiet' }, `${limitsText(task)}. Each comes from a published source, shown on the score page.`) : null,
+          limitsText(task) ? el('p', { class: 'small quiet' }, `${limitsText(task)}. Each comes from a published source, shown on the score page.`)
+            : el('p', { class: 'small quiet' }, 'No published numeric limit yet: the score page shows the measures and the safety rules, with no pass line.'),
           live.enabled ? launchPanel(task, live) : null))
       : el('p', {}, 'No task is ready to practice yet.'),
     live.enabled ? attendingPanel() : null,
