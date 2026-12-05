@@ -198,16 +198,21 @@ Wasserthal et al., [TotalSegmentator dataset v2](https://zenodo.org/records/1004
 
 ## Site environments (the trainee's own OR)
 
-`build_site.py` turns a room scan exported from a phone app (LiDAR or photogrammetry; `.glb`, `.gltf`, `.obj` or `.ply` mesh) into a site bundle in the format of [contracts/environment.md](../contracts/environment.md). It needs Node for glTF-Transform.
+`build_site.py` turns a room scan exported from a phone app (LiDAR or photogrammetry; `.glb`, `.gltf`, `.obj`, `.ply` or `.usdz` mesh, or a `.zip` holding one with its textures) into a site bundle in the format of [contracts/environment.md](../contracts/environment.md). It needs Node for glTF-Transform.
 
 ```bash
 python pipeline/build_site.py my_room.glb sites/site_my_or --source "Dr. X, OR 3, Polycam LiDAR" --table 1.2 -0.4
 ```
 
+- Capturing on an iPhone Pro or iPad Pro: scan the empty room with a LiDAR scanning app (Scaniverse, Polycam or similar), walking once around the walls and once around the table, then export the mesh. Prefer GLB; USDZ and a zipped OBJ also work. A plain video is not a scan: it would need photogrammetry on a GPU first, which this pipeline does not do.
+- `.usdz` needs `pip install usd-core`; its up axis and units are read from the file, so `--up` and `--scale` are not needed. A `.zip` is unpacked and the largest mesh file in it is used.
 - LiDAR scans are already in meters and +Y up. Use `--scale` and `--up z` for exports that are not; the script warns if the room does not measure like a room.
 - `--table X Z` puts the origin under the operating table. Without it the origin is the room centre.
+- The floor is the largest level surface within 0.4 m of the bottom of the scan and is set to Y = 0, so scan noise below the floor does not lift the room and a countertop is not mistaken for it.
+- The room is turned about +Y so its walls run along X and Z (phone apps start with an arbitrary heading). `--turn 90` adds a quarter turn; `--keep-heading` switches the squaring off. `--table` is still given in the scan's own coordinates.
+- A scan coloured per vertex with no material (ARKit and most LiDAR `.ply` exports) gets an unlit, double-sided material so its colours show on import.
 - Output goes to the git-ignored `sites/` folder ; do not commit a private scan. Scan an empty room: no people, no patient information.
-- Tested on the Charité download as a stand-in, as glTF and as a Z-up OBJ. Not yet tested on a real phone scan export.
+- Tested on the Charité download (glTF, Z-up OBJ, and a zipped textured OBJ), on one iPad LiDAR room mesh from Apple ARKitScenes (`.ply`, 1.9 million triangles, Z-up, vertex colours; 12 s; not committed), and on a public textured `.usdz` object for the USD reader. Not yet tested on an export from Polycam or Scaniverse, nor in Unity.
 
 ## Patient body and operating table (display only)
 
