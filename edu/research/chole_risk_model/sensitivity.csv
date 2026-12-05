@@ -1,0 +1,11 @@
+input,spearman_with_cost_gap
+skill_or,-0.57
+bdi_cost,0.44
+bdi_rate,0.44
+transfer_rho,0.41
+payment,0.15
+bdi_share_of_claims,-0.07
+p_claim_given_bdi,0.07
+comp_rate,0.03
+p_paid,0.02
+comp_cost,0.02
