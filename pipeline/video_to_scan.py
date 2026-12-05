@@ -28,9 +28,15 @@ def frames_from_video(video, folder, count):
     seconds = float(subprocess.run(
         ["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(video)],
         check=True, capture_output=True, text=True).stdout.strip())
-    subprocess.run(["ffmpeg", "-v", "error", "-i", str(video), "-map", "0:v:0", "-vf", f"fps={count / seconds:.6f}",
-                    "-q:v", "2", str(folder / "f_%04d.jpg")], check=True)
-    return sorted(folder.glob("f_*.jpg"))[:count]
+    # evenly spaced, starting with the very first frame: up is taken from that one
+    frames = []
+    for i in range(count):
+        frame = folder / f"f_{i:04d}.jpg"
+        subprocess.run(["ffmpeg", "-v", "error", "-ss", f"{i * seconds / count:.3f}", "-i", str(video), "-map", "0:v:0",
+                        "-frames:v", "1", "-q:v", "2", str(frame)], check=True)
+        if frame.is_file():
+            frames.append(frame)
+    return frames
 
 
 def estimate(frames, weights):
