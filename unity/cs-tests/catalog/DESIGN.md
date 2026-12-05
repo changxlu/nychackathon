@@ -278,6 +278,10 @@ Logging in Rescan (fail loudly, but never an error for a valid repo):
     catalog Problems:   Debug.LogWarning when there are no cases at all (standalone build with no repo), Debug.LogError when there are cases
 No statics that survive a domain reload in a wrong state: reset them in a [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)] method.
 
+> DEFERRED (merge of PR #73): sections 10 and 11 are not built. CatalogBootstrap.cs was removed because it ran by default
+> and duplicated the notice main's CaseView.OnGUI already draws on desktop. If the banner comes back for the headset, make it
+> opt-in (RepoPaths.HasFlag("-caseBanner")) and have it stay hidden while CaseView is showing on desktop.
+
 ### 10. ClinicalUseBanner.cs (Unity, uGUI)
     public class ClinicalUseBanner : MonoBehaviour
     {
