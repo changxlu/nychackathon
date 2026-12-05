@@ -31,6 +31,7 @@ namespace SurgSim
             var root = new GameObject("SurgSim");
 
             Camera cam = SetupCamera();
+            if (cam.GetComponent<ScopeCamera>() == null) cam.gameObject.AddComponent<ScopeCamera>(); // right-drag pan, right+scroll zoom
             SetupAudioListener(cam);
             SetupLight();
 

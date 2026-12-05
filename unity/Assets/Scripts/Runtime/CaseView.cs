@@ -12,7 +12,8 @@ namespace SurgSim
     ///
     /// Default camera is anterior: it looks from the patient's front, superior up, so the patient's
     /// right is on the viewer's left (the liver sits on the left of the screen). Drag with the left
-    /// mouse button to orbit, scroll to zoom. View only: no task, no telemetry, no scoring here.
+    /// mouse button to orbit, drag with the right button to pan, scroll to zoom, Backspace or Home
+    /// to recentre. View only: no task, no telemetry, no scoring here.
     /// </summary>
     public class CaseView : MonoBehaviour
     {
@@ -26,12 +27,16 @@ namespace SurgSim
         public bool Busy { get; private set; }
         public bool Showing { get { return Current != null; } }
 
+        /// <summary>Frame in which this view last placed the camera. ScopeCamera stands aside while it is recent.</summary>
+        public static int LastCameraFrame = -10;
+
         string[] _cases = new string[0];
         int _index = -1; // -1 = peg board
         Vector3 _pegCamPos;
         Quaternion _pegCamRot;
         bool _pegCamSaved;
         Vector3 _focus;
+        Vector3 _homeFocus;
         float _distance = 0.5f, _yaw, _pitch;
         Vector3 _lastMouse;
         bool _hasLastMouse;
@@ -67,6 +72,13 @@ namespace SurgSim
                 _yaw += delta.x * 0.3f;
                 _pitch = Mathf.Clamp(_pitch - delta.y * 0.3f, -85f, 85f);
             }
+            else if (Input.GetMouseButton(ScopeCamera.PanButton) && delta.magnitude < 300f)
+            {
+                // Pan: the point under the cursor at the focus depth stays under the cursor.
+                float metersPerPixel = 2f * _distance * Mathf.Tan(0.5f * Cam.fieldOfView * Mathf.Deg2Rad) / Mathf.Max(1, Screen.height);
+                _focus -= (Cam.transform.right * delta.x + Cam.transform.up * delta.y) * metersPerPixel;
+            }
+            if (Input.GetKeyDown(ScopeCamera.ResetKey) || Input.GetKeyDown(ScopeCamera.ResetKeyAlt)) _focus = _homeFocus;
             _distance = Mathf.Clamp(_distance * (1f - Input.mouseScrollDelta.y * 0.08f), 0.08f, 3f);
             PlaceCamera();
         }
@@ -113,6 +125,7 @@ namespace SurgSim
 
                 Bounds b = loader.WorldBounds();
                 _focus = b.center;
+                _homeFocus = _focus;
                 float fov = Cam != null ? Cam.fieldOfView : 40f;
                 _distance = Mathf.Max(0.15f, b.extents.magnitude / Mathf.Sin(fov * 0.5f * Mathf.Deg2Rad) * 0.85f);
                 _yaw = 0f;
@@ -133,6 +146,7 @@ namespace SurgSim
             Quaternion rot = Quaternion.Euler(_pitch, _yaw, 0f);
             Cam.transform.position = _focus + rot * new Vector3(0f, 0f, -_distance);
             Cam.transform.rotation = rot;
+            LastCameraFrame = Time.frameCount;
         }
 
         void SetPegBoardVisible(bool visible)
@@ -175,7 +189,7 @@ namespace SurgSim
             // AGENTS.md 4.6: every view of a case that is not CT shows a low-confidence notice.
             if (!string.Equals(Current.Modality, "CT", StringComparison.OrdinalIgnoreCase))
                 GUILayout.Label("Low confidence: this case comes from " + Current.Modality + ", where automatic segmentation is less reliable than on CT.", _label);
-            GUILayout.Label("Anterior view: the patient's right is on your left.   Drag: orbit   Scroll: zoom   V: next case / peg board", _label);
+            GUILayout.Label("Anterior view: the patient's right is on your left.   Drag: orbit   Right-drag: pan   Scroll: zoom   Backspace: recentre   V: next case / peg board", _label);
             GUILayout.EndArea();
         }
     }

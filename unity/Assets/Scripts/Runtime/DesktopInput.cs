@@ -11,7 +11,8 @@ namespace SurgSim
     /// Tab, bring the other tip to the object, close it. The first grasper then opens by itself.
     ///
     /// Keys owned by the overlay and deliberately not used here: number keys (quiz answers)
-    /// and T (push-to-talk).
+    /// and T (push-to-talk). While the right mouse button is held the mouse and scroll belong to
+    /// the camera (ScopeCamera.Panning) and the tip stays where it is.
     /// </summary>
     public class DesktopInput : MonoBehaviour
     {
@@ -69,6 +70,8 @@ namespace SurgSim
             _lastMouse = mouse;
             _hasLastMouse = true;
             if (!Application.isFocused || delta.magnitude > 300f) delta = Vector3.zero; // focus regain jump
+            bool panning = ScopeCamera.Panning; // right-drag moves the camera, not the tip
+            if (panning) delta = Vector3.zero;
 
             if (_active == null) return;
 
@@ -85,7 +88,7 @@ namespace SurgSim
             if (Input.GetKey(KeyCode.DownArrow)) p.y -= keySpeed * dt;
             if (Input.GetKey(KeyCode.W)) p.z += keySpeed * dt;
             if (Input.GetKey(KeyCode.S)) p.z -= keySpeed * dt;
-            p.z += Input.mouseScrollDelta.y * 0.004f;
+            if (!panning) p.z += Input.mouseScrollDelta.y * 0.004f;
 
             p.x = Mathf.Clamp(p.x, Min.x, Max.x);
             p.y = Mathf.Clamp(p.y, Min.y, Max.y);
@@ -126,6 +129,7 @@ namespace SurgSim
             GUILayout.Label(status, _label);
             GUILayout.Label(Help1, _label);
             GUILayout.Label(Help2, _label);
+            GUILayout.Label(ScopeCamera.HelpText, _label);
             if (hub != null && Task != null && Task.Current == PegTransferTask.Phase.Done && hub.SessionPath != null)
                 GUILayout.Label("Saved: " + hub.SessionPath, _label);
 
