@@ -68,3 +68,7 @@ python source/package_companion.py
 ```
 
 The [project physics template](../grasper/physics_profile.json) remains unchanged. Check the loose release files with `sha256sum -c SHA256SUMS.txt` from this directory. The proxy is an asset-side reference, not an installed collider. Importer hierarchy, mounted tip, contact filtering, telemetry, performance and gameplay remain **untested in Unity/OpenXR**. No remote or LFS publication is implied by this folder.
+
+### Exact-mesh confirmation
+
+A follow-up run used both actual SHA-verified tube GLBs for both current cases. The minimum working-end distance to either wall in the single selected static pose was **2.175831 mm for case_001** and **2.374154 mm for case_004**. The reconstructed 004 result above remains for comparison. These are static poses, not a dynamic approach or Unity test. [Exact-wall input hashes, poses and distances](qa/exact-walls-recheck.json).
