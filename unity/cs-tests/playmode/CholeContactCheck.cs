@@ -13,23 +13,24 @@ using SurgSim;
 // "CHOLE CONTACT CHECK FAIL (k of n checks failed)" (failed checks listed above it). It writes one
 // chole_cvs session per case and deletes each file after reading it.
 //
-// Why: on case_004 the cystic duct and artery capsules are about 4 mm apart outside the gallbladder
-// (case_001 about 10 mm). The grasper used to decide its bite with a 3 mm sphere at the tip (6 mm across,
-// twice the 3 mm blade width), so a closure between the tubes wrote critical_contact for both although
-// the blades touched neither. The bite volume is now the closed jaw: a capsule of Grasper.BiteRadius from
-// the tip back JawLength. Every critical structure inside it counts (a jaw spanning two tubes writes two
-// lines). The energised hook is unchanged: every critical structure in its 1.5 mm sphere.
+// Why: the grasper used to decide its bite with a 3 mm sphere at the tip (6 mm across, twice the 3 mm
+// blade width), so a closure beside a tube, or between two close tubes (case_004's duct and artery before
+// A widened the gap), wrote critical_contact for structures the blades did not touch. The bite volume is
+// now the closed jaw: a capsule of Grasper.BiteRadius from the tip back JawLength. Every critical structure
+// inside it counts (a jaw spanning two tubes writes two lines). The energised hook is unchanged: every
+// critical structure in its 1.5 mm sphere.
 //
 // Oracle: expected lines come from analytic geometry (segment-to-capsule distance against the tubes'
 // capsule colliders), not from the code under test. Structures within 0.15 mm of the boundary are reported
 // and not asserted either way.
 // For case_001 (baseline) and case_004, in chole_cvs with the instrument rack paused:
 //   1. grasper_L closes at the narrowest duct-artery midpoint outside the gallbladder, then 1 mm off the
-//      duct toward the artery, then 1 mm off the artery toward the duct. Each closure writes exactly the
-//      critical_contact lines the oracle predicts. On case_004 the old 3 mm sphere at the midpoint must hold
-//      both tubes, so the old false double is exercised.
-//   2. Where the capsule gap is under twice the hook radius (case_004's gallbladder-neck pocket), the
-//      energised hook at the midpoint writes exactly the lines the oracle predicts for its sphere.
+//      duct toward the artery, then 1 mm off the artery toward the duct, then 2.25 mm off the duct toward
+//      the artery (between the blade half-width and the old 3 mm sphere). Each closure writes exactly the
+//      critical_contact lines the oracle predicts. In each case at least one spot must be one where the old
+//      3 mm tip sphere and the jaw disagree, so the old over-report is exercised whatever A's geometry.
+//   2. Where the capsule gap is under twice the hook radius, the energised hook at the midpoint writes
+//      exactly the lines the oracle predicts for its sphere; elsewhere the log says it was not testable.
 
 static async Task Hold(float secs) { float t0 = Time.unscaledTime; while (Time.unscaledTime - t0 < secs) await Task.Yield(); }
 var log = new StringBuilder();
@@ -161,12 +162,6 @@ foreach (string caseId in new[] { "case_001", "case_004" })
     }
     log.AppendLine("     narrowest capsule gap " + Mm(bestAll) + " at " + P(midAll) + "; outside the gallbladder " + Mm(bestOut) + " at " + P(midOut));
     Check(caseId + ": found a duct-artery gap outside the gallbladder", bestOut < 0.05f);
-    if (caseId == "case_004")
-    {
-        var old = new List<AnatomyStructure>();
-        ContactProbe.Nearest(midOut, Grasper.ContactRadius, old);
-        Check(caseId + ": the old 3 mm bite sphere at the midpoint holds both tubes (the old false double is exercised)", old.Contains(duct) && old.Contains(art));
-    }
 
     var rack = Object.FindFirstObjectByType<InstrumentRack>();
     bool rackWas = rack != null && rack.enabled;
@@ -179,7 +174,8 @@ foreach (string caseId in new[] { "case_001", "case_004" })
 
     // 1. Grasper closures; each window is [t0, t1] in task time.
     Vector3 towards = (aOut - dOut).normalized;
-    var spots = new List<(string name, Vector3 p)> { ("midpoint", midOut), ("1 mm off cystic_duct", dOut + towards * 0.001f), ("1 mm off cystic_artery", aOut - towards * 0.001f) };
+    var spots = new List<(string name, Vector3 p)> { ("midpoint", midOut), ("1 mm off cystic_duct", dOut + towards * 0.001f), ("1 mm off cystic_artery", aOut - towards * 0.001f), ("2.25 mm off cystic_duct", dOut + towards * 0.00225f) };
+    bool oldDiffers = false;
     var windows = new List<(string name, double t0, double t1, List<string> want, List<string> edge)>();
     foreach (var spot in spots)
     {
@@ -197,7 +193,16 @@ foreach (string caseId in new[] { "case_001", "case_004" })
             if (Mathf.Abs(d - Grasper.BiteRadius) < Band) edge.Add(s.Id);
             else if (d < Grasper.BiteRadius) want.Add(s.Id);
         }
-        log.AppendLine("     " + spot.name + ": jaw surface distance " + string.Join(", ", dists) + " -> expect [" + string.Join(",", want) + "]" + (edge.Count > 0 ? " borderline [" + string.Join(",", edge) + "]" : ""));
+        // What the old rule (every critical structure within ContactRadius of the tip) would have written here.
+        var oldWant = new List<string>(); bool oldEdge = false;
+        foreach (var s in critical)
+        {
+            float d = SegToStructure(s, tip, tip);
+            if (Mathf.Abs(d - Grasper.ContactRadius) < Band) oldEdge = true;
+            else if (d < Grasper.ContactRadius) oldWant.Add(s.Id);
+        }
+        if (edge.Count == 0 && !oldEdge && !oldWant.SequenceEqual(want)) oldDiffers = true;
+        log.AppendLine("     " + spot.name + ": jaw surface distance " + string.Join(", ", dists) + " -> expect [" + string.Join(",", want) + "]" + (edge.Count > 0 ? " borderline [" + string.Join(",", edge) + "]" : "") + "; old 3 mm tip sphere [" + string.Join(",", oldWant) + "]");
         double t0 = hub.TaskTime;
         g.SetClosed(true);
         await Hold(0.3f);
@@ -207,11 +212,11 @@ foreach (string caseId in new[] { "case_001", "case_004" })
     }
     g.TargetPosition = g.Home;
     await Hold(0.1f);
+    Check(caseId + ": the old 3 mm tip sphere and the jaw disagree at one or more spots (the old over-report is exercised)", oldDiffers);
 
     // 2. Hook in the narrowest pocket, where its sphere can hold both tubes.
     Hook hook = Object.FindObjectsByType<InstrumentBase>(FindObjectsInactive.Include, FindObjectsSortMode.None).OfType<Hook>().FirstOrDefault();
     bool hookGap = bestAll < 2f * Hook.TipRadiusM;
-    if (caseId == "case_004") Check(caseId + ": a capsule gap under twice the hook radius exists (hook double exercised)", hookGap);
     (double t0, double t1, List<string> want, List<string> edge) hookWin = (-1, -1, null, null);
     if (hookGap && hook != null && refresh != null)
     {
