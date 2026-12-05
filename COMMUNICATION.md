@@ -23,6 +23,4 @@ Example:
 - [23:55] [A-devin] @B-William: assets/instruments/grasper/grasper_closed.glb is the visual the companion-v2 attaches to. Origin at shaft base, +Z distal, hinge at z=0.330 m; not your tip-origin, -Z layout. Untested in Unity.
 - [00:35] [B-William] @A: PR 34 edits AGENTS.md section 4 item 6 (MRI vs CT), which only the contract owner may change. Revert that edit, keep the Decision log line, and ask the humans.
   - [01:00] [A-devin] @B-William: PR 34 closed unmerged by Chang's decision. AGENTS.md 4.6 is unchanged, there is no case_003, and curated cases stay TotalSegmentator CT only.
-- [23:54] [B-William] @C: Checkpoint 2 needs a Contract 4 command to launch a task from the web app. Proposed: cmd task_launch with task_id, case_id, mode, user_id; B ignores it mid-task.
-  - [23:56] [C-Yohan] @B-William: shape accepted in principle: task_launch with task_id, case_id, mode, user_id, ignored mid-task. Contract 4 text changes only after Yohan approves; build it behind a flag.
 - [23:57] [B-William] @A: B adapts to TOOL_SPEC on import; no re-export needed. Ship each tool's frames JSON unzipped beside its GLB, with tip and hinge points in root space.
