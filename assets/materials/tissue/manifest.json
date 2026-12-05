@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "kind": "tissue_textures",
+  "tile_m": 0.05,
+  "size_px": 512,
+  "source": "Dresden Surgical Anatomy Dataset, Carstens et al. 2023, https://doi.org/10.6084/m9.figshare.21702600.v1",
+  "license": "CC-BY-4.0",
+  "credit": "Tissue textures derived from the Dresden Surgical Anatomy Dataset (Carstens et al., 2023), CC BY 4.0",
+  "note": "Photos of other patients, cropped, relit and made tileable. Surface look only; not the anatomy of any case.",
+  "textures": [
+    {
+      "id": "liver",
+      "base_color": "liver_basecolor.png",
+      "normal": "liver_normal.png",
+      "structures": [
+        "liver"
+      ],
+      "photo": "liver/01/image41.png",
+      "patch_px": 584
+    },
+    {
+      "id": "stomach",
+      "base_color": "stomach_basecolor.png",
+      "normal": "stomach_normal.png",
+      "structures": [
+        "stomach"
+      ],
+      "photo": "stomach/05/image29.png",
+      "patch_px": 224
+    },
+    {
+      "id": "colon",
+      "base_color": "colon_basecolor.png",
+      "normal": "colon_normal.png",
+      "structures": [
+        "colon"
+      ],
+      "photo": "colon/11/image34.png",
+      "patch_px": 288
+    },
+    {
+      "id": "pancreas",
+      "base_color": "pancreas_basecolor.png",
+      "normal": "pancreas_normal.png",
+      "structures": [
+        "pancreas"
+      ],
+      "photo": "pancreas/02/image27.png",
+      "patch_px": 174
+    },
+    {
+      "id": "small_intestine",
+      "base_color": "small_intestine_basecolor.png",
+      "normal": "small_intestine_normal.png",
+      "structures": [
+        "duodenum"
+      ],
+      "photo": "small_intestine/17/image28.png",
+      "patch_px": 336
+    },
+    {
+      "id": "abdominal_wall",
+      "base_color": "abdominal_wall_basecolor.png",
+      "normal": "abdominal_wall_normal.png",
+      "structures": [],
+      "photo": "abdominal_wall/07/image30.png",
+      "patch_px": 369
+    }
+  ]
+}
