@@ -25,7 +25,7 @@ import sys
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
-from edu.scorer import ScoringError, load_overlay_log, load_task, metric_rows, score_file
+from edu.scorer import cards_in_window, load_overlay_log, load_task, metric_rows, quiz_marks, score_file
 
 APP = Path(__file__).resolve().parent
 REPO = APP.parents[1]
@@ -56,10 +56,12 @@ class Library:
             if not folder.is_dir():
                 continue
             for path in sorted(folder.glob("*.jsonl")):
-                if path.name.endswith(".overlay.jsonl"):
+                if path.name.endswith(".overlay.jsonl") or not SESSION_ID.fullmatch(path.stem):
                     continue
-                if SESSION_ID.fullmatch(path.stem):
-                    found.setdefault(path.stem, path)
+                # Regular files that really live in this folder: no links out of it.
+                if path.is_symlink() or not path.is_file():
+                    continue
+                found.setdefault(path.stem, path)
         return found
 
     def overlay_for(self, session_id: str, session_path: Path):
@@ -111,8 +113,8 @@ class Library:
                          case_id=header.get("case_id"), mode=header.get("mode"),
                          task_title=self.task_title(header.get("task_id")))
             score = self.score(session_id, path)
-        except (ScoringError, OSError, ValueError) as err:
-            entry["error"] = str(err)
+        except Exception as err:  # one bad recording must never take the list down
+            entry["error"] = self._clean(str(err) or type(err).__name__)
             return entry
         entry.update(metrics=score["metrics"], passed=score["pass"], assists=score["assists"],
                      entrustment_level=score["entrustment_level"], flags=score["flags"])
@@ -131,20 +133,31 @@ class Library:
         score = self.score(session_id, path)
         task = load_task(self.contracts_dir / "tasks" / f"{score['task_id']}.json")
         overlay_path = self.overlay_for(session_id, path)
-        cards = {}
-        if overlay_path:
-            _, commands = load_overlay_log(overlay_path)
-            cards = {cmd["id"]: {key: cmd.get(key) for key in ("kind", "text", "options", "answer", "t")}
-                     for cmd in commands}
         events, paths, start, end = _replay(path)
+        if overlay_path:
+            # Quiz answers are marked by the scorer's own rule, never in the page.
+            _, commands = load_overlay_log(overlay_path)
+            answers = [e for e in events if e["event"] == "overlay_answer" and start <= e["t"] <= end]
+            for event, mark in zip(answers, quiz_marks(answers, cards_in_window(commands, start, end))):
+                if mark["known"]:
+                    options = mark["options"] if isinstance(mark["options"], list) else []
+                    pick = lambda i: options[i] if isinstance(i, int) and 0 <= i < len(options) else None
+                    event["quiz"] = {"text": mark["text"], "chosen": pick(mark["choice"]),
+                                     "right_answer": pick(mark["answer"]), "correct": mark["correct"],
+                                     "counted": mark["counted"]}
         detail.update(score=score, steps=task["steps"], rows=metric_rows(task, score["metrics"]),
-                      events=events, paths=paths, start=start, end=end, cards=cards,
+                      events=events, paths=paths, start=start, end=end,
                       has_overlay_log=overlay_path is not None)
         return detail
 
     def raw(self, session_id: str):
         path = self.session_files().get(session_id)
         return path.read_bytes() if path else None
+
+    @staticmethod
+    def _clean(message: str) -> str:
+        """Error text for the page: paths relative to the repo, not the disk."""
+        return message.replace(str(REPO) + "/", "")
 
     def _shown(self, folder: Path) -> str:
         try:
@@ -218,7 +231,7 @@ class Handler(BaseHTTPRequestHandler):
         except BrokenPipeError:
             pass
         except Exception as err:  # keep the demo server up whatever one request does
-            self._json({"error": f"{type(err).__name__}: {err}"}, 500)
+            self._json({"error": Library._clean(f"{type(err).__name__}: {err}")}, 500)
 
     def _attempt(self, session_id, part):
         if not SESSION_ID.fullmatch(session_id):
@@ -238,8 +251,12 @@ class Handler(BaseHTTPRequestHandler):
         return self._json(detail)
 
     def _static(self, name):
-        path = (STATIC / name).resolve()
-        if STATIC.resolve() not in path.parents or not path.is_file():
+        try:
+            path = (STATIC / name).resolve()
+            ok = STATIC.resolve() in path.parents and path.is_file()
+        except (ValueError, OSError):
+            ok = False
+        if not ok:
             return self._json({"error": "No such file."}, 404)
         self._file(path)
 
@@ -247,7 +264,11 @@ class Handler(BaseHTTPRequestHandler):
         self._send(200, MIME.get(path.suffix, "application/octet-stream"), path.read_bytes())
 
     def _json(self, obj, status=200):
-        self._send(status, MIME[".json"], json.dumps(obj).encode("utf-8"))
+        try:
+            body = json.dumps(obj, allow_nan=False)
+        except ValueError:  # a NaN or Infinity must never reach the page as broken JSON
+            status, body = 500, json.dumps({"error": "A value in this recording is not a finite number."})
+        self._send(status, MIME[".json"], body.encode("utf-8"))
 
     def _send(self, status, content_type, body: bytes):
         self.send_response(status)
