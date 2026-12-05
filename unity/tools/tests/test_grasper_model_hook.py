@@ -12,6 +12,10 @@ agreed changes, with comments free:
   4. one new public method, AttachToolModel, with the agreed body;
   5. Update gives the primitives back when the model is gone, and tints the model like the blades.
 
+Later agreed changes to Grasper.cs, each tested in Play mode in its own PR, are listed in
+LATER_CHANGED_MEMBERS: the real file may differ from HEAD in those members only (the patched-copy
+tests still pin them to HEAD).
+
 Every check is a function of source text. The tests run each check on the real file, on a patched copy
 of the baseline (must pass) and on mutated copies (must fail the right check). Digests are sha256 of the
 comment-stripped, whitespace-normalized member text of the baseline. Passing here is not compiling: the
@@ -55,6 +59,13 @@ UPDATE_SELF_HEAL = ("if (!ReferenceEquals(_model, null) && (_model == null || !_
 UPDATE_TINT_ANCHOR = "_jawLowerR.material.color = c;"
 UPDATE_SET_TINT = "if (_model != null) _model.SetTint(c);"
 INHERITED_OK = {"transform", "gameObject", "name"}  # Component members a ToolModel has too
+
+# ---- later agreed changes after the hook: member -> (the call it must now make, why)
+LATER_CHANGED_MEMBERS = {
+    "Bite": ("ContactProbe.InClosingJaws(", "PR 134: the bite is what the visible jaw parts pass through while closing; "
+             "checked by unity/cs-tests/playmode/CholeContactCheck.cs"),
+    "KeepBite": ("ContactProbe.InClosingJaws(", "PR 134: the same volume, closed jaw only"),
+}
 
 # ---- baseline facts, computed from HEAD_GRASPER with the helpers below (BaselineTest recomputes them) ----
 HEAD_COMMIT = "e3e1eb8"
@@ -416,10 +427,12 @@ def _member(src, name, problems):
     return text
 
 
-def check_unchanged_members(src):
+def check_unchanged_members(src, skip=()):
     """Every member the change must not touch is byte-equal to HEAD after comments and whitespace."""
     problems = []
     for name, want in UNCHANGED_DIGESTS.items():
+        if name in skip:
+            continue
         text = _member(src, name, problems)
         if text is not None and digest(text) != want:
             head = normalize(member_text(HEAD_GRASPER, name))
@@ -835,7 +848,14 @@ class RealGrasperTest(unittest.TestCase):
         self.assertNotIn("Node", api)  # a field of the private nested struct
 
     def test_unchanged_members(self):
-        self.assertClean(check_unchanged_members(self.src))
+        self.assertClean(check_unchanged_members(self.src, skip=LATER_CHANGED_MEMBERS))
+
+    def test_later_changes_are_the_agreed_ones(self):
+        for name, (call, _why) in LATER_CHANGED_MEMBERS.items():
+            self.assertIn(name, UNCHANGED_DIGESTS)
+            text = member_text(self.src, name)
+            self.assertIsNotNone(text, name)
+            self.assertIn(call, normalize(strip_comments(text)), name)
 
     def test_init(self):
         self.assertClean(check_init(self.src))

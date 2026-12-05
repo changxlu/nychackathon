@@ -77,6 +77,13 @@ namespace SurgSim
             return Mathf.Lerp(_jaws[index].ClosedDeg, _jaws[index].OpenDeg, Mathf.Clamp01(open01));
         }
 
+        /// <summary>A jaw node's local rotation for an open value (0 closed, 1 open), as SetJaw sets it. Identity for a bad index.</summary>
+        public Quaternion JawLocalRotation(int index, float open01)
+        {
+            if (index < 0 || index >= _jaws.Count) return Quaternion.identity;
+            return _jaws[index].Rest * Quaternion.AngleAxis(JawAngleDeg(index, open01), _jaws[index].Axis);
+        }
+
         /// <summary>Where the tip is in this transform's space. (0,0,0) after a correct build.</summary>
         public Vector3 TipLocal
         {
@@ -423,9 +430,7 @@ namespace SurgSim
             _jawApplied = true;
             for (int i = 0; i < _jaws.Count; i++)
             {
-                Jaw j = _jaws[i];
-                if (j.Node == null) continue;
-                j.Node.localRotation = j.Rest * Quaternion.AngleAxis(Mathf.Lerp(j.ClosedDeg, j.OpenDeg, open01), j.Axis);
+                if (_jaws[i].Node != null) _jaws[i].Node.localRotation = JawLocalRotation(i, open01);
             }
         }
 
