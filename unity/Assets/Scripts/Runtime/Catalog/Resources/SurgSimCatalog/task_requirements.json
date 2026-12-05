@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "tasks": {
+    "fls_peg_transfer": {
+      "uses_case": false,
+      "requires": [],
+      "note": "Runs on its own pegs and board. It loads no scan case, so it needs nothing from one. B-side data until C adds a field for this to the task files (Contract 3)."
+    },
+    "fls_pattern_cut": {
+      "uses_case": false,
+      "requires": [],
+      "note": "Runs on its own practice props. It loads no scan case, so it needs nothing from one. B-side data until C adds a field for this to the task files (Contract 3)."
+    },
+    "chole_cvs": {
+      "uses_case": true,
+      "requires": ["liver", "gallbladder", "cystic_duct", "cystic_artery"],
+      "note": "The case must hold liver, gallbladder, cystic_duct and cystic_artery. Taken from unity/docs/chole-cvs-design.md line 9 (section 1, Scene), which lists the structures the task loads. All four IDs are in contracts/ids.json. B-side data until C adds a field for this to the task files (Contract 3). Training only. Not for clinical use."
+    }
+  }
+}
