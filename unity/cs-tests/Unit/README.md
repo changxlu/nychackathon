@@ -18,7 +18,7 @@ It compiles the real scripts under `unity/Assets/Scripts` with `Shim/` (a stand-
 | `Framework/TestFramework.cs` | done: `[Test]`, `[Rule(source, text)]`, `[KnownGap(reason)]`, `Check.*`, `SetUp`/`TearDown`, `[BeforeEachTest]`, `--rules` table |
 | `Tests/Framework/FrameworkSelfTests.cs` | done, 6 pass |
 | `Shim/API-SURFACE.md` | done: the 325 Unity and glTFast members B's scripts call, from the compiled assembly |
-| `Shim/Environment.cs`, `Events.cs`, `Input.cs`, `Physics.cs` | written by agents that were stopped mid-run: they compile, nobody has reviewed or run them |
+| `Shim/Environment.cs`, `Events.cs`, `Input.cs`, `Physics.cs` | written by agents that were stopped mid-run: not yet compiled (they need the missing Math and Objects shims), nobody has reviewed or run them |
 | `Shim/` Math, Objects, World, Attributes, Rendering, ImGui, Ui, Json, GltFast | **missing** (408 compile errors, all "type not found") |
 | `Tests/Core`, `Tests/Runtime`, `Tests/Playback`, `Tests/Instruments`, `Tests/Overlay` | **missing** |
 
@@ -31,7 +31,7 @@ It compiles the real scripts under `unity/Assets/Scripts` with `Shim/` (a stand-
 - New files only, all under `unity/cs-tests/Unit/` (not `Tests/`: `Tests/SurgSim.Core.Tests.csproj` compiles every .cs below it).
 - Do not copy Unity's C# source into the stand-in.
 
-## Before a PR
+## Before calling this done
 
 - Finish `Shim/`, write the tests, delete this WIP notice.
 - Rebase on `b/instruments-physics` first: the main B session is rewriting `cs-tests/Tests/Program.cs`. No file here may define a second `Main` used by that project or reuse its test names.
