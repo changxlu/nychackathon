@@ -11,8 +11,7 @@ namespace SurgSim
     ///  - jaw is 0 while energised and 1 otherwise, so a pose line tells an energised touch from a
     ///    passive one (for example energised on the liver: "contact":"liver","jaw":0, no event).
     ///  - critical_contact:&lt;id&gt; is written while the energised tip overlaps a structure the
-    ///    manifest marks critical: one line per continuous contact per structure, and only the
-    ///    nearest critical structure when the tip overlaps several. A contact ends
+    ///    manifest marks critical: one line per continuous contact per structure. A contact ends
     ///    0.25 s after the overlap ends, or at once when the hook is de-energised.
     ///  - The hook writes no cut event. What it removes (covering tissue) is not a manifest structure.
     /// A passive touch writes nothing. Nothing is written while no task is running.
@@ -65,12 +64,10 @@ namespace SurgSim
             }
 
             float now = Time.unscaledTime;
-            // Only the nearest critical structure in the probe is burnt, so a tip between two
-            // critical structures (duct and artery close together) writes one line, not two. An
-            // overlap that began before task_start is written as soon as the task runs, while the
-            // energised tip is still on the structure.
-            AnatomyStructure burnt = ContactProbe.NearestCritical(TipPosition, TipRadiusM, Touching);
-            if (burnt != null) _burn.Touch(burnt, ToolId, now);
+            IReadOnlyList<AnatomyStructure> touching = Touching;
+            // Touch ignores structures that are not critical. An overlap that began before task_start
+            // is written as soon as the task runs, while the energised tip is still on the structure.
+            for (int i = 0; i < touching.Count; i++) _burn.Touch(touching[i], ToolId, now);
             _burn.Expire(now);
         }
 

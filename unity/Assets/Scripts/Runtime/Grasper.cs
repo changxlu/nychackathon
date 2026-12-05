@@ -20,8 +20,10 @@ namespace SurgSim
     /// Holding tissue is decided by the scene (GallbladderRetraction calls HoldStructure); the
     /// grasper only remembers it and lets go when the jaw opens. A jaw CLOSING on a structure the
     /// manifest marks critical writes critical_contact:&lt;id&gt;, once per continuous contact
-    /// (CriticalContactLatch); with several critical structures in the probe, only the nearest. A passive touch writes nothing. With no case loaded nothing matches
-    /// and none of this costs more than one overlap query per jaw closure.
+    /// (CriticalContactLatch). What the jaw closes on is the bite volume: a capsule of BiteRadius
+    /// (the blade half-width) from the tip back to the hinge, so a structure beside the blades is
+    /// not bitten and one between them along the jaw is. A passive touch writes nothing. With no
+    /// case loaded nothing matches and none of this costs more than one overlap query per jaw closure.
     ///
     /// Visual. The primitives, or owner A's model through IToolModelHost (ToolModelLoader). Only
     /// renderers swap: colliders, the grab and contact probes, TipPosition, the jaw value and
@@ -30,10 +32,16 @@ namespace SurgSim
     public class Grasper : MonoBehaviour, ITelemetryTool, IToolModelHost
     {
         public const float GrabRadius = 0.010f;
-        /// <summary>Radius of the sphere at the tip that decides Contact and what a closing jaw bites, meters.</summary>
+        /// <summary>Radius of the sphere at the tip that decides Contact on pose lines, meters.</summary>
         public const float ContactRadius = 0.003f;
+        /// <summary>
+        /// Radius of the bite volume, meters: half the 3 mm blade width. The volume is a capsule from
+        /// the tip back to the hinge (JawLength), so it covers the closed jaw and nothing beside it.
+        /// </summary>
+        public const float BiteRadius = 0.0015f;
+        /// <summary>Length of the jaw from hinge to tip, meters. The bite volume runs along it.</summary>
+        public const float JawLength = 0.010f;
         const float ShaftLength = 0.30f;
-        const float JawLength = 0.010f;
         const float JawOpenAngle = 28f;
 
         public static event Action<Grasper, PegObject> Grasped;
@@ -235,15 +243,24 @@ namespace SurgSim
             ApplyPose();
         }
 
+        /// <summary>The bite volume's axis: from the tip back to the hinge, world meters (radius BiteRadius).</summary>
+        public void BiteSegment(out Vector3 tip, out Vector3 hinge)
+        {
+            tip = transform.position;
+            hinge = transform.TransformPoint(0f, 0f, -JawLength);
+        }
+
         // Design section 4: a jaw closing on a critical structure is a critical contact. Runs once per
-        // closure, right after TryGrab (which synced the physics transforms). When the probe holds
-        // more than one critical structure (duct and artery close together), only the nearest one
-        // counts as bitten, so one closure writes at most one critical_contact line.
+        // closure, right after TryGrab (which synced the physics transforms). Every critical structure
+        // inside the closed jaw counts: two tubes the jaw spans are two contacts, a tube beside the
+        // blades is none.
         void Bite()
         {
-            ContactProbe.Nearest(transform.position, ContactRadius, _under);
-            AnatomyStructure bitten = ContactProbe.NearestCritical(transform.position, ContactRadius, _under);
-            if (bitten != null) _bite.Touch(bitten, _toolId, Time.unscaledTime);
+            BiteSegment(out Vector3 tip, out Vector3 hinge);
+            ContactProbe.AllInCapsule(tip, hinge, BiteRadius, _under);
+            float now = Time.unscaledTime;
+            for (int i = 0; i < _under.Count; i++)
+                if (_under[i] != null && _under[i].Critical) _bite.Touch(_under[i], _toolId, now);
             _under.Clear();
         }
 
@@ -251,7 +268,8 @@ namespace SurgSim
         // when the jaw opens, or 0.25 s after the structure left the probe.
         void KeepBite()
         {
-            ContactProbe.Nearest(transform.position, ContactRadius, _under);
+            BiteSegment(out Vector3 tip, out Vector3 hinge);
+            ContactProbe.AllInCapsule(tip, hinge, BiteRadius, _under);
             float now = Time.unscaledTime;
             for (int i = 0; i < _under.Count; i++)
                 if (_bite.Contains(_under[i])) _bite.Touch(_under[i], _toolId, now);

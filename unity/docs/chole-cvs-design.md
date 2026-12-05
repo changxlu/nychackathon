@@ -82,7 +82,7 @@ All through `TelemetryHub.LogEvent(evt, tool)` with `Ids` helpers. No new event 
 |---|---|---|---|
 | `task_start` | `BeginTask(Ids.CholeCvs, "case_001", mode)` | none | once |
 | `step_complete:<step>` | section 3 condition first true | none | once per step per session |
-| `critical_contact:cystic_duct`, `critical_contact:cystic_artery` | energised hook tip overlaps the structure; or a grasper jaw closes on it | `hook` or `grasper_L` | one per continuous contact per tool and structure; contact ends after 0.25 s without overlap or when the hook is de-energised; so minimum gap 0.25 s |
+| `critical_contact:cystic_duct`, `critical_contact:cystic_artery` | energised hook tip overlaps the structure (1.5 mm sphere on the bend); or a grasper jaw closes with the structure inside the closed jaw (a 1.5 mm radius capsule, the blade half-width, from the tip back to the hinge, 10 mm). Every critical structure inside counts, so a jaw spanning two tubes writes two lines and a tube beside the blades writes none | `hook` or `grasper_L` | one per continuous contact per tool and structure; contact ends after 0.25 s without overlap or when the hook is de-energised; so minimum gap 0.25 s |
 | `clip_placed:<structure_id>` | clip spawned (2.3) | `clip_applier` | one per clip; `MinClipSpacing` prevents doubles |
 | `cut:<structure_id>` | scissors act on a structure (2.4); ID is whatever was under the tip, including `liver` and `gallbladder` | `scissors` | tubes: once ever; liver and gallbladder: one per scissor closure, minimum gap 0.5 s |
 | `drop` | grasp on the gallbladder breaks by slip (2.1) after `task_start` | `grasper_L` | one per slip. Opening the jaw on purpose is not a drop |
