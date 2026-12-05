@@ -29,7 +29,7 @@ Exit code 0 means scored (pass or fail). Exit code 2 means the input broke a con
 | `sessions/fake_peg.jsonl` | Fake practice attempt: 52.1 s, 0 drops, 2 spoken questions, 3 quiz answers. Fails on time. |
 | `sessions/fake_peg_assessed.jsonl` | Fake assessed attempt: 44.6 s, 0 drops. Passes. |
 | `edu/fixtures/fake_peg.overlay.jsonl` | C's log of the overlay commands sent during `fake_peg`. |
-| `edu/fixtures/assets/case_000/` | Placeholder case: four spheres (liver, gallbladder, cystic duct, cystic artery) and a Contract 1 manifest. Not scan-derived. Use it with `--assets edu/fixtures/assets`. |
+| `edu/fixtures/assets/case_000/manifest.json` | Placeholder case manifest (liver, gallbladder, cystic duct, cystic artery). Not scan-derived. Use it with `--assets edu/fixtures/assets`. Its four sphere GLBs are not committed, because GLBs go through Git LFS (AGENTS.md 2.7); `python edu/tools/make_placeholder_case.py` writes them. |
 | `edu/scorer/` | The scorer. `SessionScorer` takes lines one at a time, so the WebSocket path can reuse it. |
 | `edu/tools/` | Generators for the fake sessions and the placeholder case. |
 | `edu/tests/` | 30 tests covering the rules in AGENTS.md 2.6 and section 4. |
@@ -67,24 +67,3 @@ Unknown tool, structure, step or event IDs stop the run. Structure IDs are read 
 - **B, peg object IDs.** There is no ID for the peg objects, so the fake sessions carry `contact: null`. If the real build reports contact with an ID that is not in `contracts/ids.json`, the scorer stops with an error.
 
 Nothing here touches another owner's folder. The placeholder case sits under `/edu` because `/assets` is A's and its GLBs go through Git LFS. A's real cases (`case_001`, `case_002`, on unmerged `a/` branches when this was written) follow Contract 1, so sessions that name them will validate against the real manifests with no change here.
-
-## Lines to paste into shared files
-
-`AGENTS.md` 2.11:
-
-```
-- C, scorer on a recorded session: `python -m edu.scorer sessions/fake_peg.jsonl --overlay-log edu/fixtures/fake_peg.overlay.jsonl`
-```
-
-`TASKS.md` roster:
-
-```
-| C-Yohan | C | Claude cloud session |
-```
-
-`COMMUNICATION.md` Messages:
-
-```
-- [time] [C-Yohan] @B-William: Emit drop only for objects lost from view or unretrievable; put task_start at first touch, task_end at last release. FLS targets assume both.
-- [time] [C-Yohan] @B-William: Which ID will contact carry for peg objects? Scorer rejects IDs missing from contracts/ids.json.
-```
