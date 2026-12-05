@@ -85,18 +85,21 @@ class AppCase(unittest.TestCase):
         self.assertEqual(self.get_json("/api/learners/..%2Fx")[0], 404)
 
     def test_pages_and_assets_are_served(self):
-        for path, kind in (("/", "text/html"), ("/static/index.html", "text/html")):
+        for path, kind in (("/", "text/html"), ("/static/index.html", "text/html"),
+                           ("/voice", "text/html"), ("/static/voice.html", "text/html"),
+                           ("/static/voice.js", "text/javascript")):
             status, content_type, body = self.get(path)
             self.assertEqual(status, 200, path)
             self.assertIn(kind, content_type)
             self.assertTrue(body)
 
     def test_every_screen_carries_the_training_only_notice(self):
-        _, _, body = self.get("/")
-        self.assertIn(b"Not for clinical use", body)
+        for path in ("/", "/voice"):
+            _, _, body = self.get(path)
+            self.assertIn(b"Not for clinical use", body, path)
 
     def test_no_wording_implies_certification(self):
-        for path in ("/", "/api/catalog"):
+        for path in ("/", "/voice", "/api/catalog"):
             text = self.get(path)[2].decode("utf-8").lower()
             for word in ("certif", "board-ready", "cleared for", "competent to"):
                 self.assertNotIn(word, text, f"{word!r} in {path}")
@@ -195,6 +198,19 @@ class AppCase(unittest.TestCase):
         status, _, body = self.get("/api/attempts/fake_peg/raw")
         self.assertEqual(status, 200)
         self.assertEqual(body, (self.sessions / "fake_peg.jsonl").read_bytes())
+
+    def test_voice_panel_wires_push_to_talk_to_the_contract_4_path(self):
+        # The browser does capture, transcription and speech; the server side
+        # is covered in test_live.py. Guard the wiring so a rebuild cannot drop it.
+        js = (REPO / "edu" / "app" / "static" / "voice.js").read_text(encoding="utf-8")
+        self.assertIn("/api/live", js)          # driven by the simulator's talk_start / talk_end
+        self.assertIn("talking", js)
+        self.assertIn("/api/ask", js)           # questions travel the same path as typed ones
+        self.assertIn("spoken", js)
+        self.assertIn("SpeechRecognition", js)  # the browser's own speech-to-text
+        self.assertIn("speechSynthesis", js)    # answers spoken aloud, beside the caption
+        html = (REPO / "edu" / "app" / "static" / "voice.html").read_text(encoding="utf-8")
+        self.assertIn("/static/voice.js", html)
 
     def test_unknown_and_unsafe_addresses(self):
         self.assertEqual(self.get("/api/attempts/nope")[0], 404)
