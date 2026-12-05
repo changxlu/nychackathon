@@ -180,14 +180,14 @@ python pipeline/build_table.py assets/props/operating_table --column-top 0.68
 ```
 
 - `body.glb` is listed under `surfaces` in the case manifest, not under `structures`. It is for display only: give it no collider and report no contact with it, or it will block the instruments.
-- It is an open sleeve covering only the part of the torso the scan covers (about 33 cm of case_001, 43 cm of case_002), same origin and axes as the organs: 4,032 triangles in case_001 and 5,328 in case_002. Its material is double-sided so it also shows from inside.
+- It is an open sleeve covering only the part of the torso the scan covers (about 33 cm of case_001, 43 cm of case_002), same origin and axes as the organs: 1,360 triangles in case_001, 1,760 in case_002 and 1,920 in case_004. Its material is double-sided so it also shows from inside.
 - The mesh is a coarse grid of the skin's distance from the body's long axis. Relief finer than 6 mm and up to 4 mm deep (navel, folds) is read from the CT values and baked into a 1024 x 512 normal map, so it costs no triangles. The back also carries the imprint of the scanner couch and clothing; it faces the table. Skin colour and pores are generated, not taken from the scan. The builder refuses a scan whose outline folds back on itself, such as arms beside the torso.
 - Both GLBs carry `TEXCOORD_0` and embedded PNG textures (base colour and normal map on the skin; normal and roughness maps on the table's steel and pads, tiled every 25 cm). They carry no tangents: the importer must derive them, as glTFast does.
-- `operating_table.glb` is in room space (`contracts/environment.md`): origin on the floor under the table centre, head toward +Z, 2,800 triangles, nodes `table_frame` and `table_pads`. It is modeled from typical dimensions, not a scan and not a product. Its `manifest.json` gives `patient_surface_y_m`, the top of the mattress (0.80 m by default).
+- `operating_table.glb` is in room space (`contracts/environment.md`): origin on the floor under the table centre, head toward +Z, 880 triangles, nodes `table_frame` and `table_pads`. It is modeled from typical dimensions, not a scan and not a product. Its `manifest.json` gives `patient_surface_y_m`, the top of the mattress (0.80 m by default).
 - To lay a case on the table, in glTF space before the importer's handedness change: rotate the case +90 degrees about X (anterior becomes up, head toward +Z), then raise it by `patient_surface_y_m + back_z_m`. Rotate about Y to turn the table and patient together in the room.
 - The table sits on the Charité room's column (top at 0.673 m). Which way the table should face in that room is B's choice.
 - Checked: stored normals are unit length; offline renders that apply the normal maps by the glTF rules show the relief the right way out. Not tested in Unity.
-- Triangle budget: the Charité room is reduced to 29,722 triangles so that each case with its body, the room, the table and two `grasper_closed.glb` stays under the 100k scene limit in AGENTS.md 2.2 (case_001 97,768; case_004, the largest, 99,638).
+- Triangle budget: the body is a 40-column grid with a row every 20 mm (within 4.4 mm of the earlier 72-column mesh), and the Charité room is reduced to 29,722 triangles. Each case with its body, the room, the table and two `grasper_closed.glb` (9,008 each) stays under the 100k scene limit in AGENTS.md 2.2: case_001 93,176; case_004, the largest, 93,734.
 
 ## Tissue textures from surgical photos
 
