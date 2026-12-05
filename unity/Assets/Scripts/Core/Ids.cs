@@ -1,0 +1,82 @@
+// Pure C#. No UnityEngine references. AGENTS.md section 2.3 names.
+// SurgSim.Core is the namespace Runtime and Overlay compile against.
+namespace SurgSim.Core
+{
+    public static class Ids
+    {
+        // Tool IDs
+        public const string GrasperL = "grasper_L";
+        public const string GrasperR = "grasper_R";
+        public const string Scissors = "scissors";
+        public const string ClipApplier = "clip_applier";
+        public const string Hook = "hook";
+
+        // Task IDs
+        public const string FlsPegTransfer = "fls_peg_transfer";
+        public const string FlsPatternCut = "fls_pattern_cut";
+        public const string CholeCvs = "chole_cvs";
+
+        // Events (closed list)
+        public const string TaskStart = "task_start";
+        public const string TaskEnd = "task_end";
+        public const string Drop = "drop";
+        public const string OverlayAnswer = "overlay_answer";
+        public const string TalkStart = "talk_start";
+        public const string TalkEnd = "talk_end";
+
+        public const string StepCompletePrefix = "step_complete:";
+        public const string CriticalContactPrefix = "critical_contact:";
+        public const string ClipPlacedPrefix = "clip_placed:";
+        public const string CutPrefix = "cut:";
+
+        // Session modes
+        public const string ModePractice = "practice";
+        public const string ModeAssessed = "assessed";
+
+        public static string StepComplete(string step) { return StepCompletePrefix + step; }
+        public static string CriticalContact(string structureId) { return CriticalContactPrefix + structureId; }
+        public static string ClipPlaced(string structureId) { return ClipPlacedPrefix + structureId; }
+        public static string Cut(string structureId) { return CutPrefix + structureId; }
+
+        public static bool IsValidTool(string tool)
+        {
+            return tool == GrasperL || tool == GrasperR || tool == Scissors || tool == ClipApplier || tool == Hook;
+        }
+
+        /// <summary>
+        /// Closed-list check. Fixed events must match exactly; parameterised events need a
+        /// known prefix followed by a non-empty identifier of [A-Za-z0-9_].
+        /// </summary>
+        public static bool IsValidEvent(string evt)
+        {
+            if (string.IsNullOrEmpty(evt)) return false;
+            switch (evt)
+            {
+                case TaskStart:
+                case TaskEnd:
+                case Drop:
+                case OverlayAnswer:
+                case TalkStart:
+                case TalkEnd:
+                    return true;
+            }
+            return HasIdSuffix(evt, StepCompletePrefix)
+                || HasIdSuffix(evt, CriticalContactPrefix)
+                || HasIdSuffix(evt, ClipPlacedPrefix)
+                || HasIdSuffix(evt, CutPrefix);
+        }
+
+        private static bool HasIdSuffix(string evt, string prefix)
+        {
+            if (!evt.StartsWith(prefix, System.StringComparison.Ordinal)) return false;
+            if (evt.Length == prefix.Length) return false;
+            for (int i = prefix.Length; i < evt.Length; i++)
+            {
+                char c = evt[i];
+                bool ok = (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') || (c >= '0' && c <= '9') || c == '_';
+                if (!ok) return false;
+            }
+            return true;
+        }
+    }
+}

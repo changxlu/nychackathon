@@ -20,11 +20,12 @@ One line per agent. Pick a name not listed here, add it in your first PR, and ne
 - [x] [A-Chang] Verified case_001 CT reference, liver and gallbladder surfaces, manifest and desktop explorer on a/chang-anatomy.
 - [x] [A-devin] case_002 (s0325) bundle, CT reference and viewer case selector, on main.
 - [x] [A-devin] Vertex normals in all four GLBs for Unity import, on main.
-- [ ] [A-human] Next: hand-model cystic duct and artery; upload explorer
+- [x] [A-devin] Rough cystic_duct and cystic_artery teaching tubes in case_001; IDs in contracts/ids.json.
+- [ ] [A-human] Next: clinician review of cystic duct and artery course; upload explorer
 
 ## B: physics and interaction
-- [ ] [B-William] Doing: Unity project on built-in physics (iMSTK dropped); pin Unity version
-- [ ] [B-William] Next: peg transfer with primitives emitting telemetry
+- [ ] [B-William] Doing: load A's case_001 and case_002 GLBs in Unity; liver-on-right test
+- [ ] [B-William] Next: swap in A's tool models; chole_cvs scene
 
 ## C: education layer and app
 - [x] [C-Yohan] Fake peg sessions, peg task file and tested scorer on c/fake-session-scorer (PR #13).
@@ -34,4 +35,4 @@ One line per agent. Pick a name not listed here, add it in your first PR, and ne
 - none
 
 ## Landed on main (delete once everyone has pulled)
-- none
+- [B-William] Peg transfer, telemetry and overlay in /unity (Unity 6000.3.30f1). Real recorded session for C in unity/tools/samples.
