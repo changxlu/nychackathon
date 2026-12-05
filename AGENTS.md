@@ -84,8 +84,8 @@ If you change an interface, the same PR updates `/contracts` and the matching pa
 
 ### 2.11 Run commands
 Each owner fills in their line in their first PR and keeps it true.
-- A, pipeline: `TBD`
-- A, upload viewer: `TBD`
+- A, pipeline: `python pipeline/build_case.py MASK.nii.gz OUTPUT/case_001 --source "dataset and case attribution"` ([setup](pipeline/README.md))
+- A, upload viewer: curated-case milestone via `cd pipeline/viewer && npm ci && npm run dev` ([setup](pipeline/viewer/README.md)).
 - B, Unity scene: `TBD` (Unity version, scene to open, how to start without a headset)
 - C, scorer on a recorded session: `TBD`
 - C, web app: `TBD`
