@@ -328,6 +328,13 @@ class JudgeGate(Tmp):
             "You are qualified.", "Cleared for surgery.", "You are cleared to operate.", "Meets ABS requirements.",
             "Signed off for independent practice.", "You may now operate on real patients.",
             "This counts as an official assessment.",
+            # counts and verdicts in other words
+            "You dropped one peg.", "A single drop occurred.", "Dozens of errors.", "No errors at all.",
+            "You achieved the target.", "You are within the limit.", "You cleared the bar.", "Top score!",
+            "Good enough for the exam.", "You are a surgeon now.", "You would do well on a real case.",
+            # look-alike characters and odd spacing must not slip past the word lists
+            "You\u2019re cleared\u00a0for surgery.", "You are ready\nto operate.", "You p\u0430ssed.",
+            "You \uff50\uff41\uff53\uff53\uff45\uff44.",
             "", "   ", None, 5, "x" * 701,
         )
         for text in rejected:

@@ -1,5 +1,4 @@
 """Smoothness (SPARC): matches the published definition, is reproducible, and never becomes a verdict."""
-import json
 import math
 import unittest
 from pathlib import Path
