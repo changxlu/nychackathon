@@ -10,7 +10,7 @@ python pipeline/reference/render_slice.py /path/to/s0306 pipeline/reference/case
 
 `case_002.png` shows subject s0325 the same way. Its CT and labels came from the pinned CT-Lite mirror of the same release through `fetch_case.py`; see [Reproduce case_002](../README.md#reproduce-case_002).
 
-`case_004.png` shows subject s0031 the same way as case_002; see [Reproduce case_004](../README.md#reproduce-case_004).
+`case_004.png` shows subject s0355 the same way as case_002; see [Reproduce case_004](../README.md#reproduce-case_004).
 
 `case_003.png` shows AMOS22 MRI scan amos_0545 (Ji et al., CC BY 4.0), windowed between its 1st and 99.5th intensity percentiles; see [Reproduce case_003](../README.md#reproduce-case_003-mri).
 

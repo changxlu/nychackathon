@@ -75,27 +75,27 @@ The liver label centroid lies 164 mm to the patient's right of the spleen's. Bot
 
 ## Reproduce case_004
 
-case_004 is subject s0031 from the same TotalSegmentator release and pinned CT-Lite mirror as case_002 (1.5 mm isotropic voxels; CT 27,890,462 bytes, SHA-256 `bec788daeba378967e760f44047a5f2bb06e369fd77d94574831b7dbb62ff56e`; mask 1,104,623 bytes, SHA-256 `d480bf3d4165e1acf9ffbd4c43b47838853a8e573aa48b361ade60e8c67c918c`). It is the second case with the cystic duct, cystic artery and bile duct teaching tubes.
+case_004 is subject s0355 from the same TotalSegmentator release and pinned CT-Lite mirror as case_002 (1.5 mm isotropic voxels; CT 26,085,468 bytes, SHA-256 `87cc704f6b4be696823e9e534544364f7e43d19fc484be7d324ffdc66574d299`; mask 1,111,033 bytes, SHA-256 `78e3ba388c98304ef3787108f94e20f4377994873b77e51ca521ca3fd4edc394`). It is the second case with the cystic duct, cystic artery and bile duct teaching tubes.
 
 ```sh
-python pipeline/fetch_case.py s0031 /tmp/tsg
-python pipeline/build_case.py /tmp/tsg/s0031/mask.nii.gz assets/case_004 \
-    --source "TotalSegmentator CT s0031, Wasserthal et al., https://doi.org/10.5281/zenodo.10047292"
-python pipeline/reference/render_slice.py /tmp/tsg/s0031 pipeline/reference/case_004.png --case-id case_004
-cd pipeline && python add_context.py /tmp/tsg/s0031/mask.nii.gz ../assets/case_004 \
-    && python model_cystic.py /tmp/tsg/s0031/mask.nii.gz ../assets/case_004 && cd ..
-python pipeline/add_body.py /tmp/tsg/s0031/ct.nii.gz /tmp/tsg/s0031/mask.nii.gz assets/case_004
+python pipeline/fetch_case.py s0355 /tmp/tsg
+python pipeline/build_case.py /tmp/tsg/s0355/mask.nii.gz assets/case_004 \
+    --source "TotalSegmentator CT s0355, Wasserthal et al., https://doi.org/10.5281/zenodo.10047292"
+python pipeline/reference/render_slice.py /tmp/tsg/s0355 pipeline/reference/case_004.png --case-id case_004
+cd pipeline && python add_context.py /tmp/tsg/s0355/mask.nii.gz ../assets/case_004 \
+    && python model_cystic.py /tmp/tsg/s0355/mask.nii.gz ../assets/case_004 && cd ..
+python pipeline/add_body.py /tmp/tsg/s0355/ct.nii.gz /tmp/tsg/s0355/mask.nii.gz assets/case_004
 ```
 
-**Why this subject.** `model_cystic.py` on case_002 puts all three tubes through the liver, so the first 400 masks of the mirror were screened: 87 had a single-piece gallbladder of 15 to 70 ml with liver and gallbladder inside the scan, and the default placement was run on each. s0031 was one of two where no tube enters the liver or portal vein label; the other (s0078) has a folded gallbladder whose neck the script misplaces.
+**Why this subject.** `model_cystic.py` on case_002 puts all three tubes through the liver, so the first 400 masks of the mirror were screened: 87 had a single-piece gallbladder of 15 to 70 ml with liver and gallbladder inside the scan, and the default placement was run on each. s0355 is the only one where no tube enters the liver, the cystic duct and artery lie outside every exported organ except where they join the gallbladder, and most of the artery is exposed. In many others the artery runs inside the gallbladder.
 
 | Check | Liver | Gallbladder |
 |---|---|---|
-| Triangles (structures total 43,200) | 30,000 | 6,000 |
-| Mesh extent R × S × A, mm | 185.6 × 180.6 × 177.9 | 38.7 × 34.3 × 44.5 |
-| Mesh volume / label volume, ml | 1475 / 1479 | 26.7 / 27.4 |
+| Triangles (structures total 43,196) | 30,000 | 6,000 |
+| Mesh extent R × S × A, mm | 238.6 × 187.3 × 181.6 | 42.6 × 72.9 × 46.5 |
+| Mesh volume / label volume, ml | 2025 / 2028 | 54.9 / 56.1 |
 
-The liver label centroid lies 165 mm to the patient's right of the spleen's and 86 mm right of the aorta's. All ten structure meshes are watertight with unit normals, and the gallbladder label is one connected component. Tubes: cystic duct 22 mm, cystic artery 14 mm, bile duct 62 mm; duct and artery are 10 mm apart at the gallbladder, 7 mm at their closest and 21 mm at their far ends. Nearest tube wall to the liver label: bile duct 0.6 mm, artery 4.5 mm, cystic duct 8.0 mm; to the portal vein label 4.1 mm. As in case_001 the tubes cross unexported or context labels: the cystic duct enters the duodenum label by up to 2 mm, and the lower bile duct lies in the duodenum and pancreas labels. The tube course has not been reviewed by a clinician.
+The liver label centroid lies 168 mm to the patient's right of the spleen's. All ten structure meshes are watertight with unit normals, and the gallbladder label is one connected component. Tubes: cystic duct 25 mm (23 mm outside the gallbladder), cystic artery 13 mm (10 mm outside), bile duct 62 mm. Duct and artery centrelines are 6 mm apart where they join the gallbladder, their closest point, and 21 mm apart at their far ends; that leaves a 2.6 mm gap between their walls at the gallbladder, tighter than case_001's 7.4 mm and narrower than the grasper jaw (4.4 mm). Nearest tube wall to the liver mesh: artery and bile duct 2.2 mm, cystic duct 5.6 mm; to the portal vein mesh 2.1 mm. The lower third of the bile duct lies inside the pancreas mesh (up to 7.5 mm deep). The gallbladder is large (56 ml). The tube course has not been reviewed by a clinician.
 
 ## Vertex normals
 
@@ -127,7 +127,7 @@ The cystic duct and artery are 8 mm apart at the gallbladder and 21 mm apart at 
 
 ## Surrounding organs (context)
 
-`add_context.py` adds stomach, colon, duodenum, pancreas and the portal and splenic vein from the same TotalSegmentator mask to an existing bundle, as non-critical `auto` structures at 800 to 1,500 triangles each (5,400 per case). Only the largest connected piece of each label is kept and smoothing thins narrow parts, so these are visual context, not measured anatomy.
+`add_context.py` adds stomach, colon, duodenum, pancreas and the portal and splenic vein from the same TotalSegmentator mask to an existing bundle, as non-critical `auto` structures at 800 to 1,500 triangles each (5,400 per case). Only the largest connected piece of each label is kept, loose slivers of under four triangles left by decimation are dropped (so a mesh can be a few triangles under its limit) and smoothing thins narrow parts, so these are visual context, not measured anatomy.
 
 ```bash
 cd pipeline && python add_context.py /path/to/s0306/mask.nii.gz ../assets/case_001
