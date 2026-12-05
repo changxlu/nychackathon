@@ -69,15 +69,15 @@ namespace SurgSim.Shell
         }
 
         /// <summary>The first-run Dex tip was dismissed ("Got it"). "Show tips again" sets it false.</summary>
-        public const string InstructorPref = "dextra.instructorView";
+        static bool instructorToggled;
         public const string InstructorSwitch = "-instructor";
 
         /// <summary>Educator or instructor view: the debrief offers C's rubric and liability estimate. Off = student
-        /// view, which never requests or shows them. On with "-instructor", or F8 on Home (kept in PlayerPrefs).</summary>
+        /// view, which never requests or shows them. On with "-instructor", or F8 on Home for this run of the app only (never saved).</summary>
         public static bool InstructorView
         {
-            get { return RepoPaths.HasFlag(InstructorSwitch) || PlayerPrefs.GetInt(InstructorPref, 0) != 0; }
-            set { PlayerPrefs.SetInt(InstructorPref, value ? 1 : 0); PlayerPrefs.Save(); }
+            get { return instructorToggled || RepoPaths.HasFlag(InstructorSwitch); }
+            set { instructorToggled = value; }
         }
 
         public static bool SeenTip
@@ -100,6 +100,7 @@ namespace SurgSim.Shell
             OpenConfirms = 0;
             reduceMotionCache = -1;
             ReduceMotionChanged = null;
+            instructorToggled = false;
         }
     }
 }

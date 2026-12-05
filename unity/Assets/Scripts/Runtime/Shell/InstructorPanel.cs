@@ -103,7 +103,7 @@ namespace SurgSim.Shell
 
     /// <summary>
     /// Instructor view of the run just ended, on Dextra.Modal above the debrief. Reached only from the debrief's
-    /// "Instructor" button, which exists only while ShellState.InstructorView is on ("-instructor", or F8 on Home), so
+    /// "Instructor" button, which exists only while ShellState.InstructorView is on ("-instructor", or F8 on Home, not saved), so
     /// the student view never requests or shows the rubric or the liability estimate.
     /// One tab per section C sends; every word and number on it is C's. Dex says C's "dex" line. Esc or Back closes.
     /// </summary>
@@ -118,7 +118,7 @@ namespace SurgSim.Shell
 
         RectTransform _root, _panel, _tabsHost, _tabs, _content;
         CanvasGroup _group;
-        Text _notice, _status;
+        Text _status;
         ScrollRect _scroll;
         Button _back;
         Coroutine _fetch;
@@ -152,8 +152,8 @@ namespace SurgSim.Shell
 
             Text title = UiKit.Label(_panel, "Instructor view", 36, DextraTheme.Ink, TextAnchor.MiddleLeft, true);
             UiKit.At(title.rectTransform, P, P, W - 2 * P, 48f);
-            _notice = UiKit.Label(_panel, DebriefScreen.Footer, DextraTheme.SizeTag, DextraTheme.Muted);
-            UiKit.At(_notice.rectTransform, P, P + 54f, W - 2 * P, 22f);
+            Text notice = UiKit.Label(_panel, DebriefScreen.Footer, DextraTheme.SizeTag, DextraTheme.Muted);
+            UiKit.At(notice.rectTransform, P, P + 54f, W - 2 * P, 22f);
 
             _tabsHost = UiKit.NewRect(_panel, "Tabs");
             UiKit.At(_tabsHost, P, 140f, W - 2 * P, 52f);
@@ -235,7 +235,6 @@ namespace SurgSim.Shell
         {
             _report = r;
             _status.text = "";
-            if (!string.IsNullOrEmpty(r.Notice)) _notice.text = r.Notice;
             var titles = new string[r.Sections.Count];
             for (int i = 0; i < titles.Length; i++) titles[i] = r.Sections[i].Title ?? "";
             _tabs = UiKit.Segmented(_tabsHost, titles, 0, ShowSection);
