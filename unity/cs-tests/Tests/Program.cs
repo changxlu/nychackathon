@@ -119,11 +119,13 @@ namespace SurgSim.Core.Tests
             True("!IsValidStructureId(null)", !Ids.IsValidStructureId(null));
             True("!IsValidStepName(null)", !Ids.IsValidStepName(null));
 
-            // Tool IDs: exactly the five strings of the schema's tool_id enum.
-            foreach (string t in new[] { "grasper_L", "grasper_R", "scissors", "clip_applier", "hook" })
+            // Tool IDs: exactly the nine strings of the schema's tool_id enum.
+            foreach (string t in new[] { "grasper_L", "grasper_R", "scissors", "clip_applier", "hook",
+                "liver_retractor", "retrieval_bag", "suction_irrigator", "scope" })
                 True("IsValidTool(" + t + ")", Ids.IsValidTool(t));
             foreach (string t in new[] { "", "grasper_l", "grasper_r", "Grasper_L", "GRASPER_L", "grasper", "grasper_L ", " hook",
-                "hook\n", "Hook", "scissor", "clip_applier_L", "clipapplier", "needle_driver", "grasper_L\0" })
+                "hook\n", "Hook", "scissor", "clip_applier_L", "clipapplier", "needle_driver", "grasper_L\0",
+                "Scope", "scope ", "liver_retractor_L", "suction", "retrieval bag", "needle_driver_L", "stapler" })
                 True("!IsValidTool(" + Printable(t) + ")", !Ids.IsValidTool(t));
             True("!IsValidTool(null)", !Ids.IsValidTool(null));
 

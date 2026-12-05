@@ -19,6 +19,10 @@
     "grasper_R",
     "scissors",
     "clip_applier",
-    "hook"
+    "hook",
+    "liver_retractor",
+    "retrieval_bag",
+    "suction_irrigator",
+    "scope"
   ]
 }

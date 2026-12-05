@@ -818,15 +818,15 @@ namespace SurgSim.InstrumentLibrary
             var sb = new StringBuilder();
             const float eps = 1e-6f;
 
-            string[] contractIds = { Ids.GrasperL, Ids.GrasperR, Ids.Scissors, Ids.ClipApplier, Ids.Hook };
+            string[] contractIds = { Ids.GrasperL, Ids.GrasperR, Ids.Scissors, Ids.ClipApplier, Ids.Hook,
+                Ids.LiverRetractor, Ids.RetrievalBag, Ids.SuctionIrrigator, Ids.Scope };
             for (int i = 0; i < contractIds.Length; i++)
                 if (!TryGet(contractIds[i], out _)) sb.Append("contract tool ID does not resolve: ").Append(contractIds[i]).Append('\n');
 
             string[] proposedIds =
             {
-                LibraryIds.SuctionIrrigator, LibraryIds.Scope, LibraryIds.NeedleDriverL, LibraryIds.NeedleDriverR,
-                LibraryIds.Endoloop, LibraryIds.KnotPusher, LibraryIds.RetrievalBag, LibraryIds.UltrasonicShears,
-                LibraryIds.BipolarGrasper, LibraryIds.Stapler, LibraryIds.Kittner, LibraryIds.LiverRetractor,
+                LibraryIds.NeedleDriverL, LibraryIds.NeedleDriverR, LibraryIds.Endoloop, LibraryIds.KnotPusher,
+                LibraryIds.UltrasonicShears, LibraryIds.BipolarGrasper, LibraryIds.Stapler, LibraryIds.Kittner,
             };
             for (int i = 0; i < proposedIds.Length; i++)
             {
