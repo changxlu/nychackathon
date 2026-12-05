@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "model": "clip_applier",
+  "asset_sha256": "7fa6c49bf0c430ec24d50fabdc72cac9dbc2a776a47b82979679977ad011b9b5",
+  "cad_unit": "mm",
+  "glb_unit": "m",
+  "frame": "right-handed glTF; +Z distal, +Y up; root at shaft base",
+  "hinge_center_mm": [
+    0,
+    0,
+    330.0
+  ],
+  "hinge_axis": [
+    1,
+    0,
+    0
+  ],
+  "closed_tip_ref_mm": [
+    0,
+    0,
+    348.074072223
+  ],
+  "open_tip_ref_mm": [
+    0,
+    0,
+    347.720000818
+  ],
+  "rest_pose": "open_loaded",
+  "left_range_x_deg": [
+    0,
+    7.5
+  ],
+  "right_range_x_deg": [
+    0,
+    -7.5
+  ],
+  "ranges_from_rest": "closure, not opening; upper=left. Closed tip means the fixed full-stroke reach datum, not a tissue/clip contact point.",
+  "detailed_frames_member": "clip_applier_frames.json"
+}

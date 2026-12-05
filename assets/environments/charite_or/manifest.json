@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "site_id": "charite_or",
+  "mesh": "environment.glb",
+  "source": "Charité University Hospital - Operating Room, Digital Surgery, Sketchfab",
+  "license": "CC-BY-NC-4.0",
+  "credit": "Based on \"Charité University Hospital - Operating Room\" by Digital Surgery, licensed under CC-BY-NC-4.0",
+  "kind": "scan",
+  "scale_verified": false,
+  "size_m": [6.665, 3.091, 7.263],
+  "triangles": 38423
+}

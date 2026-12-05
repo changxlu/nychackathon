@@ -82,4 +82,4 @@ It does not cover mouse and keyboard input, on-screen layout, or a headset.
 ```sh
 unity run .                     # import and compile headless, exit code 0 = no compile errors
 ```
-`tools/samples/s_20261205_040314.jsonl` was recorded this way (the autopilot above): the real scene and physics in Play mode, with the graspers moved by a script instead of a person. It passes `tools/validate_session.py --strict --strict-rate`.
+`tools/samples/s_20261205_052700.jsonl` was recorded this way (the autopilot above): the real scene and physics in Play mode, with the graspers moved by a script instead of a person. It passes `tools/validate_session.py --strict --strict-rate`.
