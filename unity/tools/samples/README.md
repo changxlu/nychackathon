@@ -14,12 +14,12 @@ Same seed gives byte-identical files. chole_cvs sessions are about 6 MB as text,
 
 - `fls_peg_transfer` (`case_000`): `task_start` (t=0) is the first grasp of the first peg; `drop` is emitted only for an object that cannot be retrieved. A slip that is re-grasped is not a drop. Generator: `../gen_peg_synthetic.py`.
 - `chole_cvs` (`case_001`): steps in the order C accepted: retract_gallbladder, clear_triangle, expose_cystic_plate, critical_view, clip_duct, clip_artery, divide_duct, divide_artery. Generator: `../gen_chole_session.py`. Contact fields use approximate structure anchor points (mesh centroids), not exact surface points.
-- `tasks/*.json` are copies of C's task files (`chole_cvs.json` from `origin/c/phase2`, `fls_peg_transfer.json` from C's scorer branch). If C changes them, re-copy and rebuild. `chole_cvs` has no published targets, so its `pass` is `null` (or `false` when steps are missing).
+- `tasks/*_fixture_stub.json` are snapshots of C's task files, NOT the contract (each says so in its first key). The real ones live only in `contracts/tasks/` (owner C); if they change, refresh the stubs and rebuild. `chole_cvs` has no published targets, so its `pass` is `null` (or `false` when steps are missing).
 - No overlay log is supplied to the scorer, so scores carry `hints_uncounted_no_overlay_log` flags. Practice samples have one `talk_start` and one `overlay_answer`, so `assists` is 1; assessed has none.
 
 ## Results
 
-Validator: `validate_session.py FILE --task-file tasks/<task>.json --strict` (chole also `--manifest assets/case_001/manifest.json`). Scorer: `python -m edu.scorer FILE --task tasks/<task>.json --assets assets`.
+Validator: `validate_session.py FILE --task-file tasks/<task>_fixture_stub.json --strict` (chole also `--manifest assets/case_001/manifest.json`). Scorer: `python -m edu.scorer FILE --task tasks/<task>_fixture_stub.json --assets assets`.
 
 | sample | scenario | validator | scorer | time_s | drops | path_m | critical_contacts | pass |
 |---|---|---|---|---|---|---|---|---|

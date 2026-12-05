@@ -43,14 +43,14 @@ def main():
             cmd.append("--no-header")
         rc, msg = run(cmd)
         assert rc == 0, msg
-        vcmd = [sys.executable, "-B", str(HERE / "validate_session.py"), str(out), "--task-file", str(T / f"{task}.json"), "--strict"]
+        vcmd = [sys.executable, "-B", str(HERE / "validate_session.py"), str(out), "--task-file", str(T / f"{task}_fixture_stub.json"), "--strict"]
         if task == "chole_cvs":
             vcmd += ["--manifest", str(MANIFEST)]
         vrc, vmsg = run(vcmd)
         score = S / (stem + ".score.json")
         if score.exists():
             score.unlink()
-        src, smsg = run([sys.executable, "-B", "-m", "edu.scorer", str(out), "--task", str(T / f"{task}.json"), "--assets", str(REPO / "assets"), "--out", str(score)], cwd=a.scorer_root)
+        src, smsg = run([sys.executable, "-B", "-m", "edu.scorer", str(out), "--task", str(T / f"{task}_fixture_stub.json"), "--assets", str(REPO / "assets"), "--out", str(score)], cwd=a.scorer_root)
         summ = ""
         if src == 0 and score.exists():
             d = json.loads(score.read_text())

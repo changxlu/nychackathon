@@ -1,7 +1,11 @@
 {
+  "_not_the_contract": "FIXTURE STUB, NOT THE CONTRACT: a snapshot of C's contracts/tasks/fls_peg_transfer.json for testing these samples only. The real file lives in contracts/tasks and is owned by C; this copy may be stale.",
   "schema_version": 1,
   "task_id": "fls_peg_transfer",
-  "steps": ["transfer_out", "transfer_back"],
+  "steps": [
+    "transfer_out",
+    "transfer_back"
+  ],
   "metrics": {
     "time_s": {
       "target": 48,
