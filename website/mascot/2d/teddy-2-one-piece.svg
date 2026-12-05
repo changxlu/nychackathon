@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 280" role="img" aria-label="Teddy mascot in a scrub cap: one piece">
+  <ellipse cx="130" cy="268" rx="76" ry="8" fill="#000" opacity="0.16"/>
+  <rect x="78" y="244" width="44" height="24" rx="12" fill="#8E5B36"/><rect x="138" y="244" width="44" height="24" rx="12" fill="#8E5B36"/>
+  <circle cx="48" cy="56" r="27" fill="#8E5B36"/><circle cx="50" cy="58" r="14.040000000000001" fill="#E9B49A"/><circle cx="212" cy="56" r="27" fill="#8E5B36"/><circle cx="210" cy="58" r="14.040000000000001" fill="#E9B49A"/>
+  <path d="M38 176 C 22 190, 24 222, 44 232 C 56 220, 58 196, 54 178 Z" fill="#8E5B36"/>
+  <path d="M222 176 C 238 190, 236 222, 216 232 C 204 220, 202 196, 206 178 Z" fill="#8E5B36"/>
+  <path d="M130 34 C 186 34, 214 72, 214 122 L 214 196 C 214 240, 182 258, 130 258 C 78 258, 46 240, 46 196 L 46 122 C 46 72, 74 34, 130 34 Z" fill="#B67C4B"/>
+  <path d="M130 196 C 160 196, 172 214, 170 232 C 168 250, 150 254, 130 254 C 110 254, 92 250, 90 232 C 88 214, 100 196, 130 196 Z" fill="#F7E4C9"/>
+  <g transform="translate(0 4)">
+    <path d="M200 68 C 216 64, 228 72, 232 86 M200 70 C 212 76, 217 86, 215 99" fill="none" stroke="#1E3A6B" stroke-width="6.5" stroke-linecap="round"/>
+    <path d="M57 75 C 46 50, 52 26, 76 15 C 92 6, 112 9, 130 7 C 150 5, 172 6, 187 17 C 209 29, 213 52, 203 75 C 166 59, 94 59, 57 75 Z" fill="#2F5596"/>
+    <path d="M187 17 C 209 29, 213 52, 203 75 C 192 70, 180 66.5, 167 64 C 180 50, 186 33, 187 17 Z" fill="#234378"/>
+    <path d="M76 15 C 92 6, 112 9, 130 7 C 108 14, 86 26, 70 50 C 60 44, 62 24, 76 15 Z" fill="#4A72B8" opacity="0.7"/>
+    <path d="M57 75 C 94 59, 166 59, 203 75" fill="none" stroke="#1E3A6B" stroke-width="10" stroke-linecap="round"/>
+    <path d="M62 70.5 C 96 56, 164 56, 198 70.5" fill="none" stroke="#5C84C8" stroke-width="2" stroke-linecap="round" opacity="0.8"/>
+  </g>
+  <path d="M130 84 C 144 74, 190 76, 194 112 C 197 138, 176 150, 160 148 C 152 160, 108 160, 100 148 C 84 150, 63 138, 66 112 C 70 76, 116 74, 130 84 Z" fill="#F7E4C9"/>
+  <ellipse cx="101" cy="112" rx="21" ry="23" fill="#fff"/><circle cx="105" cy="114" r="11.760000000000002" fill="#2B1D2E"/><circle cx="109.2" cy="109" r="4.2" fill="#fff"/><ellipse cx="159" cy="112" rx="21" ry="23" fill="#fff"/><circle cx="155" cy="114" r="11.760000000000002" fill="#2B1D2E"/><circle cx="159.2" cy="109" r="4.2" fill="#fff"/>
+  <g transform="translate(0 12)"><path d="M116 119 Q130 111 144 119 Q142 134 130 135 Q118 134 116 119 Z" fill="#2B1D2E"/><ellipse cx="125" cy="119.5" rx="5" ry="2.2" fill="#fff" opacity="0.35"/></g>
+  <path d="M114 154 Q130 166 146 154" fill="none" stroke="#2B1D2E" stroke-width="4.5" stroke-linecap="round" transform="translate(0 -2)"/>
+</svg>
