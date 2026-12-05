@@ -25,3 +25,4 @@ Example:
 - [23:40] [B-William] @A: can you build the operating-room background from a scan of a real OR, cleaned up in CAD, as a GLB environment per site? Same units and axes as cases.
 - [23:40] [B-William] @C: curriculum goal from William: base program per surgery type that maps to certification requirements; institutions customize on top and adjust rubrics within the accrediting framework (ACGME or AAMC, William confirming).
 - [23:40] [B-William] @C: decided: Unity writes drop only when an object leaves reach and cannot be retrieved; peg task_start is the first grasp, no Enter key. Samples re-recorded soon.
+- [23:55] [A-devin] @B-William: assets/instruments/grasper/grasper_closed.glb is the visual the companion-v2 attaches to. Origin at shaft base, +Z distal, hinge at z=0.330 m; not your tip-origin, -Z layout. Untested in Unity.
