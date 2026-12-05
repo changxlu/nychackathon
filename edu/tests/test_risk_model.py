@@ -23,6 +23,13 @@ class RiskModel(unittest.TestCase):
         mult = model.quartile_risk_multipliers(1.0, 0.44)
         self.assertAlmostEqual(mult[3] / mult[0], 0.44, delta=0.01)
 
+    def test_score_multiplier_agrees_with_the_quartile_multipliers(self):
+        self.assertAlmostEqual(model.score_risk_multiplier(0.0, 0.0, 0.44), 1.0, places=12)
+        zs = [model._NORMAL.inv_cdf((i + 0.5) / 4000) for i in range(4000)]
+        mean = lambda part: sum(model.score_risk_multiplier(z, 0.4, 0.44) for z in part) / len(part)
+        for n, expected in enumerate(model.quartile_risk_multipliers(0.4, 0.44)):
+            self.assertAlmostEqual(mean(zs[n * 1000:(n + 1) * 1000]), expected, places=3)
+
     def test_every_input_names_a_source_or_is_marked_an_assumption(self):
         for name, (kind, low, high, source) in model.INPUTS.items():
             self.assertLess(low, high, name)
