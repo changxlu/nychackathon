@@ -57,6 +57,10 @@ if [ "$WS_PORT" != "8765" ] && [ "$WEB" = "demo" ]; then
   WEB=app
 fi
 
+# A force-quit editor leaves Temp/__Backupscenes; the next launch then waits on a hidden restore dialog.
+if [ -d "$REPO/unity/Temp/__Backupscenes" ] && ! pgrep -f "projectPath $REPO/unity" >/dev/null 2>&1; then
+  mv "$REPO/unity/Temp/__Backupscenes" "$REPO/unity/Temp/__Backupscenes.old.$(date +%s)" && echo "demo: moved stale scene backups aside."
+fi
 # --- web app ------------------------------------------------------------------------------------
 case "$WEB" in
   demo) (cd "$REPO" && exec "$PY" -m edu.demo --no-open --port "$WEB_PORT") & ;;
