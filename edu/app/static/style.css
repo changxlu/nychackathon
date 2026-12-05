@@ -206,3 +206,5 @@ details p { margin: 0.4rem 0 0.2rem; }
 .attending h2 { margin-top: 0; }
 .attending input, .attending button { font: inherit; padding: .3rem .5rem; }
 .attending .caption { font-size: 1.15rem; min-height: 1.5em; }
+table.grid td { vertical-align: top; min-width: 11rem; }
+details { margin: .75rem 0; }

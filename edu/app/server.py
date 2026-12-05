@@ -16,6 +16,9 @@ Routes
     GET /api/attempts/<id>/score  the score output object alone (AGENTS.md section 3)
     GET /api/attempts/<id>/raw    the session .jsonl exactly as recorded
     GET /api/attempts/<id>/coaching  coaching text for the attempt (model if a key is set, else fixed tips)
+    GET /api/program              program director grid and curriculum progress
+    GET /api/insurer              insurer report (assessed attempts only); /api/insurer.md is the same as a document
+    GET /api/learners/<id>        one learner's skill record
     GET /api/live                 live link status ({"enabled": false} without --live)
     POST /api/launch              send Contract 4 task_launch to the simulator (--live only)
     POST /api/ask                 typed or spoken question for the attending (--live only)
@@ -31,6 +34,7 @@ from pathlib import Path
 
 from edu.judge import claude
 from edu.judge.feedback import coaching
+from edu.reports import collect, curriculum_progress, insurer_report, load_curriculum, program_grid, to_markdown
 from edu.scorer import cards_in_window, load_overlay_log, load_rubric, load_task, metric_rows, quiz_marks, score_file
 
 APP = Path(__file__).resolve().parent
@@ -51,6 +55,7 @@ class Library:
         self.overlay_dirs = [Path(d) for d in overlay_dirs]
         self.contracts_dir = Path(contracts_dir)
         self._coaching = {}
+        self._collected = None
         self.assets_dir = Path(assets_dir)
         self.catalog = json.loads((APP / "catalog.json").read_text(encoding="utf-8"))
 
@@ -179,6 +184,50 @@ class Library:
             self._coaching[key] = result
         return self._coaching[key]
 
+    # -- reports -----------------------------------------------------------
+
+    def collected(self) -> dict:
+        """Every recording scored once for the report pages; rescored only when a file changes."""
+        folders = [d for d in self.session_dirs if d.is_dir()]
+        stamp = tuple((str(p), p.stat().st_mtime_ns) for d in folders + [d for d in self.overlay_dirs if d.is_dir()]
+                      for p in sorted(d.glob("*.jsonl")))
+        if self._collected is None or self._collected[0] != stamp:
+            self._collected = (stamp, collect(folders, contracts_dir=self.contracts_dir, assets_dir=self.assets_dir,
+                                              overlay_dirs=self.overlay_dirs))
+        return self._collected[1]
+
+    def curricula(self, found: dict) -> list:
+        out = []
+        for path in sorted((REPO / "edu" / "data" / "curricula").glob("*.json")):
+            try:
+                out.append(curriculum_progress(load_curriculum(path.stem), found["attempts"]))
+            except Exception as err:  # one bad curriculum file is listed, not fatal
+                out.append({"curriculum": path.stem, "error": self._clean(str(err))})
+        return out
+
+    def titles(self, found: dict) -> dict:
+        return {a["task_id"]: self.task_title(a["task_id"]) for a in found["attempts"]}
+
+    def program(self) -> dict:
+        found = self.collected()
+        return {"grid": program_grid(found["attempts"], found["unscored"]), "curricula": self.curricula(found),
+                "task_titles": self.titles(found)}
+
+    def insurer(self) -> dict:
+        found = self.collected()
+        return insurer_report(found["attempts"], found["unscored"], contracts_dir=self.contracts_dir)
+
+    def learner(self, user_id: str):
+        found = self.collected()
+        mine = [a for a in found["attempts"] if a["user_id"] == user_id]
+        if not mine:
+            return None
+        grid = program_grid(mine)
+        return {"learner": user_id, "notice": grid["notice"], "level_label": grid["level_label"],
+                "tasks": grid["cells"][user_id], "task_titles": self.titles(found), "attempts": mine,
+                "curricula": [dict(c, rows=c["learners"].get(user_id, []), learners=None) if "learners" in c else c
+                              for c in self.curricula({"attempts": mine})]}
+
     def raw(self, session_id: str):
         path = self.session_files().get(session_id)
         return path.read_bytes() if path else None
@@ -254,6 +303,16 @@ class Handler(BaseHTTPRequestHandler):
                 return self._json(self.library.catalog_view())
             if route == "/api/attempts":
                 return self._json({"attempts": self.library.attempts()})
+            if route == "/api/program":
+                return self._json(self.library.program())
+            if route == "/api/insurer":
+                return self._json(self.library.insurer())
+            if route == "/api/insurer.md":
+                return self._send(200, "text/markdown; charset=utf-8", to_markdown(self.library.insurer()).encode("utf-8"))
+            match = re.fullmatch(r"/api/learners/([A-Za-z0-9_\-]{1,40})", route)
+            if match:
+                record = self.library.learner(match.group(1))
+                return self._json(record or {"error": "No scored attempts for that learner."}, 200 if record else 404)
             if route == "/api/live":
                 return self._json(self.live.status() if self.live else {"enabled": False})
             match = re.fullmatch(r"/api/attempts/([^/]+)(/score|/raw|/coaching)?", route)
