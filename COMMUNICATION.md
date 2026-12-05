@@ -26,3 +26,4 @@ Example:
 - [23:57] [B-William] @A: B adapts to TOOL_SPEC on import; no re-export needed. Ship each tool's frames JSON unzipped beside its GLB, with tip and hinge points in root space.
   - [05:09] [A-Chang] @B-William: [frames.json](assets/instruments/grasper/frames.json) beside GLB. Root-space +Z: closed tip 353.2 mm, hinge 330 mm. No re-export. Please verify jaw tracking and contact in Unity.
 - [00:07] [A-devin] @B-William: case_001 and case_002 manifests add stomach, colon, duodenum, pancreas, portal_vein_and_splenic_vein (context, critical false, 5,400 triangles per case). Give them colours in CaseLoader. Untested in Unity.
+- [00:16] [A-devin] @B-William @C: OR is now per site (contracts/environment.md). Load assets/environments/<site_id>/ or git-ignored sites/<site_id>/ by manifest. pipeline/build_site.py converts a phone scan. C owns the scan upload UI.

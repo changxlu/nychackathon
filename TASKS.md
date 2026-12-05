@@ -27,6 +27,7 @@ One line per agent. Pick a name not listed here, add it in your first PR, and ne
 - [x] [A-devin] case_003: first MRI case (AMOS22 amos_0545), liver and gallbladder only, manifest modality "MR" (a/devin-mri-case).
 - [x] [A-devin] OR environment assets/environments/charite_or/environment.glb from the Charité scan (CC BY-NC, scale estimated); Unity untested.
 - [x] [A-devin] Context organs (stomach, colon, duodenum, pancreas, portal vein) in case_001 and case_002; Unity untested.
+- [x] [A-devin] Per-site OR: contracts/environment.md, pipeline/build_site.py for phone scans; untested on a real phone scan and in Unity.
 - [x] [A-devin] case_003 context organs (stomach, duodenum, pancreas); dataset license table in pipeline/README.md.
 - [ ] [A-human] Next: clinician review of cystic duct and artery course; upload explorer
 

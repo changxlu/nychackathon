@@ -245,3 +245,4 @@ Paste this at the start of each agent session:
 - [21:40] [team] Contracts at schema_version 1. Demo target is PC-tethered headset with desktop fallback.
 - [22:18] [B-William] B uses Unity built-in physics, not iMSTK (no macOS support). Telemetry `force` is null; C must not require it. Tissue is rigid or jointed.
 - [23:55] [A-devin] Curated MRI cases now allowed (4.6): case_003 has `"modality":"MR"`. B and C: show a low-confidence notice for any non-CT case.
+- [00:16] [A-devin] OR is per site: load `<site_id>/manifest.json` + `environment.glb` (contracts/environment.md). Trainee phone scans go in git-ignored `sites/`. B: load the room by site_id, not a fixed path.
