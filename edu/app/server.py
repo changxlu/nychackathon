@@ -15,6 +15,9 @@ Routes
     GET /api/attempts/<id>        one attempt: score, metric rows, events, tool paths
     GET /api/attempts/<id>/score  the score output object alone (AGENTS.md section 3)
     GET /api/attempts/<id>/raw    the session .jsonl exactly as recorded
+    GET /api/live                 live link status ({"enabled": false} without --live)
+    POST /api/launch              send Contract 4 task_launch to the simulator (--live only)
+    POST /api/ask                 typed question for the attending (--live only)
 """
 from __future__ import annotations
 
@@ -88,6 +91,10 @@ class Library:
                     for row in metric_rows(spec, zero) if row["target"] is not None or row["max"] is not None
                 ]
         return view
+
+    def task_ids(self) -> list:
+        """Tasks that have a Contract 3 file, so they can be launched and scored."""
+        return sorted(p.stem for p in (self.contracts_dir / "tasks").glob("*.json"))
 
     def task_title(self, task_id: str) -> str:
         for track in self.catalog["tracks"]:
@@ -211,6 +218,7 @@ def _replay(path: Path):
 
 class Handler(BaseHTTPRequestHandler):
     library: Library = None
+    live = None  # a LiveBridge when the app runs with --live
     server_version = "edu-app"
 
     def do_GET(self):  # noqa: N802 (http.server naming)
@@ -224,6 +232,8 @@ class Handler(BaseHTTPRequestHandler):
                 return self._json(self.library.catalog_view())
             if route == "/api/attempts":
                 return self._json({"attempts": self.library.attempts()})
+            if route == "/api/live":
+                return self._json(self.live.status() if self.live else {"enabled": False})
             match = re.fullmatch(r"/api/attempts/([^/]+)(/score|/raw)?", route)
             if match:
                 return self._attempt(match.group(1), match.group(2))
@@ -231,6 +241,39 @@ class Handler(BaseHTTPRequestHandler):
         except BrokenPipeError:
             pass
         except Exception as err:  # keep the demo server up whatever one request does
+            self._json({"error": Library._clean(f"{type(err).__name__}: {err}")}, 500)
+
+    def do_POST(self):  # noqa: N802
+        route = self.path.split("?", 1)[0]
+        try:
+            if route not in ("/api/launch", "/api/ask"):
+                return self._json({"error": "No such page."}, 404)
+            if self.live is None:
+                return self._json({"error": "The live link is off. Start the app with --live."}, 409)
+            if self.headers.get("Origin") and self.headers.get("Origin").split("//")[-1] != self.headers.get("Host"):
+                return self._json({"error": "Requests from another site are refused."}, 403)
+            try:
+                length = int(self.headers.get("Content-Length") or 0)
+                body = json.loads(self.rfile.read(min(length, 4096)) or b"{}")
+                if not isinstance(body, dict):
+                    raise ValueError
+            except ValueError:
+                return self._json({"error": "The request body must be a JSON object."}, 400)
+            if route == "/api/ask":
+                sent = self.live.ask(body.get("question", ""))
+                return self._json({"sent": len(sent), "text": [c.get("text") for c in sent if c.get("text")]})
+            from .live import LaunchError, launch_command
+            try:
+                command = launch_command(body.get("task_id"), body.get("case_id"), body.get("mode"),
+                                         body.get("user_id"), self.library.task_ids())
+            except LaunchError as err:
+                return self._json({"error": str(err)}, 400)
+            if not self.live.launch(command):
+                return self._json({"error": "The simulator is not connected. Start it, then try again."}, 503)
+            self._json({"sent": command})
+        except BrokenPipeError:
+            pass
+        except Exception as err:
             self._json({"error": Library._clean(f"{type(err).__name__}: {err}")}, 500)
 
     def _attempt(self, session_id, part):
@@ -284,14 +327,14 @@ class Handler(BaseHTTPRequestHandler):
 
 
 def make_server(port=DEFAULT_PORT, host="127.0.0.1", session_dirs=None, overlay_dirs=None,
-                contracts_dir=None, assets_dir=None, quiet=False) -> ThreadingHTTPServer:
+                contracts_dir=None, assets_dir=None, quiet=False, live=None) -> ThreadingHTTPServer:
     library = Library(
         session_dirs or [REPO / "sessions", REPO / "unity" / "tools" / "samples"],
         overlay_dirs or [REPO / "edu" / "fixtures"],
         contracts_dir or REPO / "contracts",
         assets_dir or REPO / "assets",
     )
-    handler = type("BoundHandler", (Handler,), {"library": library})
+    handler = type("BoundHandler", (Handler,), {"library": library, "live": live})
     server = ThreadingHTTPServer((host, port), handler)
     server.quiet = quiet
     return server
@@ -303,8 +346,16 @@ def main(argv=None) -> int:
     parser.add_argument("--host", default="127.0.0.1", help="use 0.0.0.0 to reach it from another device")
     parser.add_argument("--sessions", action="append", type=Path,
                         help="folder of recorded sessions; repeat for more (default: sessions and unity/tools/samples)")
+    parser.add_argument("--live", action="store_true",
+                        help="connect to the simulator: launch tasks and run the attending (needs websockets)")
+    parser.add_argument("--sim-url", default="ws://localhost:8765", help="simulator WebSocket (default: %(default)s)")
     args = parser.parse_args(argv)
-    server = make_server(args.port, args.host, args.sessions)
+    live = None
+    if args.live:
+        from .live import LiveBridge
+        live = LiveBridge(args.sim_url, log_dir=(args.sessions or [REPO / "sessions"])[0])
+        live.start()
+    server = make_server(args.port, args.host, args.sessions, live=live)
     print(f"Serving on http://{'localhost' if args.host == '127.0.0.1' else args.host}:{server.server_address[1]}"
           "  (Ctrl-C to stop)")
     try:
