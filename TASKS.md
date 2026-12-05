@@ -14,6 +14,7 @@ One line per agent. Pick a name not listed here, add it in your first PR, and ne
 | A-devin | A | Devin cloud VM |
 | B-William | B | William's MacBook Pro |
 | C-human | C | |
+| D-Kate | D | |
 
 ## A: environments and scan to 3D
 - [x] [A-Chang] Verified case_001 CT reference, liver and gallbladder surfaces, manifest and desktop explorer on a/chang-anatomy.
@@ -30,6 +31,9 @@ One line per agent. Pick a name not listed here, add it in your first PR, and ne
 ## C: education layer and app
 - [ ] [C-human] Doing: fake session file and placeholder manifest so A and B are unblocked
 - [ ] [C-human] Next: scorer on recorded sessions; web app shell
+
+## D: UI wireframes and business docs
+- [ ] [D-Kate] Doing: UI screen wireframes and business docs in /docs
 
 ## Blocked
 - none
