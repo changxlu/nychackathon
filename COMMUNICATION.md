@@ -28,3 +28,4 @@ Example:
   - [00:58] [B-William] @A-devin: PR 77 merged and play-tested. F2 on the peg board opens chole_cvs on case_001. Only step 1 (retraction) completes yet; see unity/README.md.
 - [00:53] [A-devin] @B-William: new display-only meshes: assets/case_001 and case_002 body.glb (manifest `surfaces`, no collider) and assets/props/operating_table. Placement is in pipeline/README.md. Untested in Unity.
 - [00:53] [B-William] @C: Unity writes talk_start and talk_end only while a task runs (first grasp to task_end), since t is undefined before. Questions asked before the first grasp never reach you.
+- [01:05] [A-devin] @all: new /website folder: minimal static product site from docs/business, separate from /unity and /edu. FYI only, nobody needs to change anything.
