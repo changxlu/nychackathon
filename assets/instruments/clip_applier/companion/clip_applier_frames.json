@@ -1,0 +1,568 @@
+{
+  "schema_version": 1,
+  "asset": "clip_applier.glb",
+  "asset_sha256": "7fa6c49bf0c430ec24d50fabdc72cac9dbc2a776a47b82979679977ad011b9b5",
+  "reference_root": "clip_applier_root",
+  "coordinate_system": "Right-handed glTF; position_root_m in metres; unit rotation_local_to_root_xyzw represents frame local to root. Basis columns in root coordinates; +X transverse, +Y up, +Z distal unless noted; scale one. Importer performs handedness conversion once.",
+  "rest_pose": "Open and loaded; embedded jaw rotations are identity, with open pitches in geometry. All primary frames use authored reference orientation except the geometry-fitted VR grip; the fixed tip datum is explicitly evaluated at full stroke.",
+  "frame_count": 6,
+  "frames": [
+    {
+      "name": "clip_applier_tip_ref_closed",
+      "role": "closed_tip_point",
+      "source_node_path": null,
+      "position_root_m": [
+        0.0,
+        0.0,
+        0.348074072223
+      ],
+      "rotation_local_to_root_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "basis_root": {
+        "+X": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "+Y": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "+Z": [
+          0.0,
+          0.0,
+          1.0
+        ]
+      },
+      "mount_instructions": "Make an optional non-colliding child of the root at the supplied fixed transform. This is a reach reference only for closure=1; use the distinct open witness or re-evaluate max-Z vertices for other poses.",
+      "pose": "full_stroke / closure=1"
+    },
+    {
+      "name": "clip_applier_shaft_axis_origin",
+      "role": "shaft_axis",
+      "source_node_path": null,
+      "position_root_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_local_to_root_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "basis_root": {
+        "+X": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "+Y": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "+Z": [
+          0.0,
+          0.0,
+          1.0
+        ]
+      },
+      "mount_instructions": "Use the co-located shaft-node origin and +Z or create this identity child of root; never apply the offset twice.",
+      "coincident_visual_node": "clip_applier_root/clip_applier_shaft",
+      "axis_local": [
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "name": "clip_applier_jaw_left",
+      "role": "left_jaw_pivot",
+      "source_node_path": "clip_applier_root/clip_applier_jaw_left",
+      "position_root_m": [
+        0.0,
+        0.0,
+        0.33
+      ],
+      "rotation_local_to_root_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "basis_root": {
+        "+X": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "+Y": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "+Z": [
+          0.0,
+          0.0,
+          1.0
+        ]
+      },
+      "mount_instructions": "Bind the EXISTING root child; its local origin is already the pin centre. Set q_rest times axis-angle(+X, closure_sign \u00d7 7.5\u00b0 \u00d7 c), as an absolute command. Do not add a second 330 mm offset or recenter its mesh.",
+      "joint": {
+        "axis_local": [
+          1,
+          0,
+          0
+        ],
+        "axis_root_open": [
+          1,
+          0,
+          0
+        ],
+        "rest_angle_deg": 0,
+        "command_magnitude_range_deg": [
+          0.0,
+          7.5
+        ],
+        "signed_min_deg": 0,
+        "signed_max_deg": 7.5,
+        "closure_sign": 1,
+        "open_to_full_signed_deg": [
+          0.0,
+          7.5
+        ],
+        "rotation_local_to_root_at_full_xyzw": [
+          0.06540312923,
+          0.0,
+          0.0,
+          0.997858923239
+        ],
+        "tang_x_range_jaw_local_m": [
+          -0.001449999982,
+          -7.0000002e-05
+        ],
+        "upper_or_lower": "upper",
+        "full_stroke_bed_pitch_deg": 2.703979950847
+      }
+    },
+    {
+      "name": "clip_applier_jaw_right",
+      "role": "right_jaw_pivot",
+      "source_node_path": "clip_applier_root/clip_applier_jaw_right",
+      "position_root_m": [
+        0.0,
+        0.0,
+        0.33
+      ],
+      "rotation_local_to_root_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "basis_root": {
+        "+X": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "+Y": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "+Z": [
+          0.0,
+          0.0,
+          1.0
+        ]
+      },
+      "mount_instructions": "Bind the EXISTING root child; its local origin is already the pin centre. Set q_rest times axis-angle(+X, closure_sign \u00d7 7.5\u00b0 \u00d7 c), as an absolute command. Do not add a second 330 mm offset or recenter its mesh.",
+      "joint": {
+        "axis_local": [
+          1,
+          0,
+          0
+        ],
+        "axis_root_open": [
+          1,
+          0,
+          0
+        ],
+        "rest_angle_deg": 0,
+        "command_magnitude_range_deg": [
+          0.0,
+          7.5
+        ],
+        "signed_min_deg": -7.5,
+        "signed_max_deg": 0,
+        "closure_sign": -1,
+        "open_to_full_signed_deg": [
+          0.0,
+          -7.5
+        ],
+        "rotation_local_to_root_at_full_xyzw": [
+          -0.06540312923,
+          0.0,
+          0.0,
+          0.997858923239
+        ],
+        "tang_x_range_jaw_local_m": [
+          7.0000002e-05,
+          0.001449999982
+        ],
+        "upper_or_lower": "lower",
+        "full_stroke_bed_pitch_deg": -2.703979950847
+      }
+    },
+    {
+      "name": "clip_applier_trocar_pivot",
+      "role": "default_trocar_point",
+      "source_node_path": null,
+      "position_root_m": [
+        0.0,
+        0.0,
+        0.160500004888
+      ],
+      "rotation_local_to_root_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "basis_root": {
+        "+X": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "+Y": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "+Z": [
+          0.0,
+          0.0,
+          1.0
+        ]
+      },
+      "mount_instructions": "Sidecar only. Seed the virtual port station at the midpoint of the straight shaft; at runtime use the current scenario port in root coordinates (see trocar_kinematics). Never parent a fixed scene port to this moving tool.",
+      "pose": "default station; not anatomy"
+    },
+    {
+      "name": "clip_applier_vr_grip",
+      "role": "handle_grip",
+      "source_node_path": null,
+      "position_root_m": [
+        0.0,
+        -0.048017808026,
+        -0.054008433871
+      ],
+      "rotation_local_to_root_xyzw": [
+        -0.148548747384,
+        0.0,
+        0.0,
+        0.98890508627
+      ],
+      "basis_root": {
+        "+X": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "+Y": [
+          0.0,
+          0.955866539301,
+          -0.293801223695
+        ],
+        "+Z": [
+          0.0,
+          0.293801223695,
+          0.955866539301
+        ]
+      },
+      "mount_instructions": "Add this local transform once under the root (or handle, whose open transform is identity). Calibrate a separate device-to-grip offset; solve T_world_root = T_world_grip \u00b7 inverse(T_root_grip). This registration point is inside the proximal handle aperture, not on its surface.",
+      "fit": "Slice the actual handle mesh in the x=0 median plane, discard the external loop and select the most proximal of the two apertures. Origin is its yz bounding-box centre; +Y is the dominant PCA direction of 4096 equal-arc boundary samples, flipped toward tool +Y. +X is the aperture plane normal toward +root X; +Z = +X \u00d7 +Y. Cad nominal centre [0,-0.048,-0.054] m, tilt about X \u221217\u00b0; mesh-fit registration is used here."
+    }
+  ],
+  "tip_witnesses": {
+    "open": {
+      "closure": 0.0,
+      "position_root_m": [
+        0.0,
+        0.0,
+        0.347720000818
+      ],
+      "pair_witnesses": {
+        "clip_applier_jaw_left": {
+          "zero_based_position_accessor_row": 150,
+          "representative_vertex_jaw_local_m": [
+            -0.001040000003,
+            0.003529600101,
+            0.017720000818
+          ],
+          "root_y_minmax_at_axial_max_m": [
+            0.003529600101,
+            0.003529600101
+          ],
+          "distal_plane_z_root_m": 0.347720000818,
+          "nose_edge_midpoint_root_m": [
+            0.0,
+            0.003529600101,
+            0.347720000818
+          ]
+        },
+        "clip_applier_jaw_right": {
+          "zero_based_position_accessor_row": 5,
+          "representative_vertex_jaw_local_m": [
+            -0.001040000003,
+            -0.003529600101,
+            0.017720000818
+          ],
+          "root_y_minmax_at_axial_max_m": [
+            -0.003529600101,
+            -0.003529600101
+          ],
+          "distal_plane_z_root_m": 0.347720000818,
+          "nose_edge_midpoint_root_m": [
+            0.0,
+            -0.003529600101,
+            0.347720000818
+          ]
+        }
+      },
+      "definition": "Maximum +Z plane of each posed jaw; take its transverse width midpoint, then the midpoint between the two jaws. Reach datum on the axis, often in air; not an eligible face, an inner clip tip or a point that rotates with a single jaw."
+    },
+    "full_stroke": {
+      "closure": 1.0,
+      "position_root_m": [
+        0.0,
+        0.0,
+        0.348074072223
+      ],
+      "pair_witnesses": {
+        "clip_applier_jaw_left": {
+          "zero_based_position_accessor_row": 153,
+          "representative_vertex_jaw_local_m": [
+            -0.001040000003,
+            0.004025999922,
+            0.017699999735
+          ],
+          "root_y_minmax_at_axial_max_m": [
+            0.001681243367,
+            0.001681243367
+          ],
+          "distal_plane_z_root_m": 0.348074072223,
+          "nose_edge_midpoint_root_m": [
+            0.0,
+            0.001681243367,
+            0.348074072223
+          ]
+        },
+        "clip_applier_jaw_right": {
+          "zero_based_position_accessor_row": 2,
+          "representative_vertex_jaw_local_m": [
+            -0.001040000003,
+            -0.004025999922,
+            0.017699999735
+          ],
+          "root_y_minmax_at_axial_max_m": [
+            -0.001681243367,
+            -0.001681243367
+          ],
+          "distal_plane_z_root_m": 0.348074072223,
+          "nose_edge_midpoint_root_m": [
+            0.0,
+            -0.001681243367,
+            0.348074072223
+          ]
+        }
+      },
+      "definition": "Maximum +Z plane of each posed jaw; take its transverse width midpoint, then the midpoint between the two jaws. Reach datum on the axis, often in air; not an eligible face, an inner clip tip or a point that rotates with a single jaw."
+    }
+  },
+  "clip_socket": {
+    "name": "clip_applier_clip_mount",
+    "role": "detachable_clip_socket",
+    "source_node_path": "clip_applier_root/clip_applier_clip_mount",
+    "position_root_m": [
+      0.0,
+      0.0,
+      0.33665
+    ],
+    "rotation_local_to_root_xyzw": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    "basis_root": {
+      "+X": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "+Y": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "+Z": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "mount_instructions": "Use the existing root child; instantiate/reload a fresh clip with identity local TRS beneath it. The authored scene already has one loaded. Do not add the mount offset again.",
+    "child_path": "clip_applier_root/clip_applier_clip_mount/clip_applier_clip",
+    "child_local_position_m": [
+      0,
+      0,
+      0
+    ],
+    "child_local_rotation_xyzw": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    "child_local_scale": [
+      1,
+      1,
+      1
+    ],
+    "mesh_target": "Formed",
+    "loaded": {
+      "closure": 0.0,
+      "Formed_weight_gltf": 0.0,
+      "paired_inner_distal_vertices_vertical_separation_m": 0.0055999998,
+      "paired_inner_distal_vertices_z_root_m": 0.347000000113,
+      "outermost_tip_vertex_reach_z_root_m": 0.347000000113,
+      "clip_max_width_across_x_m": 0.00079999998,
+      "clip_mesh_volume_mm3": 7.336631443729,
+      "definition": "Track the two inner-edge rows of the original distal end cap, not each jaw nose or the global minimum distance across the connected U-shaped clip."
+    },
+    "formed": {
+      "closure": 1.0,
+      "Formed_weight_gltf": 1.0,
+      "paired_inner_distal_vertices_vertical_separation_m": 0.00169305969,
+      "paired_inner_distal_vertices_z_root_m": 0.347220040118,
+      "outermost_tip_vertex_reach_z_root_m": 0.347274860122,
+      "clip_max_width_across_x_m": 0.00079999998,
+      "clip_mesh_volume_mm3": 2.372495299145,
+      "definition": "Track the two inner-edge rows of the original distal end cap, not each jaw nose or the global minimum distance across the connected U-shaped clip."
+    },
+    "release": "Example only: on one already-authorized deployment event, latch weight 1, reparent only the clip to the scenario anchor preserving its world pose; stop tool-driven transform/weight updates. Reopening or reloading must not move the released instance. Clip-seat alignment is not a tissue hit."
+  },
+  "closure_kinematics": {
+    "c_range": [
+      0,
+      1
+    ],
+    "command": "Absolute from open at c=0; 7.5*c degrees per jaw with left positive and right negative about their local +X; Formed morph weight = c (Unity blendshape weight = 100*c if importer exposes this convention). No baked animation.",
+    "seat_angles": {
+      "definition": "Included angle between distal unit tangents of the two flat seat planes, in the median YZ section. Signed pitch = atan2(tangent.y, tangent.z); it is not the angle at the rounded bight, a tip bevel or a cutting angle. There is no cutting blade.",
+      "jaw_left": {
+        "open_bed_pitch_deg": 10.203979950847,
+        "full_stroke_bed_pitch_deg": 2.703979950847,
+        "linear_slope_dy_dz_open": 0.180000112241,
+        "open_intercept_jaw_local_m": 0.000159997943,
+        "indexed_triangles_zero_based": [
+          56,
+          57,
+          58,
+          59
+        ],
+        "triangle_scope": "Flat central clip seat only; not the outer lips, tang, tip chamfer, tissue target or full jaw."
+      },
+      "jaw_right": {
+        "open_bed_pitch_deg": -10.203979950847,
+        "full_stroke_bed_pitch_deg": -2.703979950847,
+        "linear_slope_dy_dz_open": -0.180000112241,
+        "open_intercept_jaw_local_m": -0.000159997943,
+        "indexed_triangles_zero_based": [
+          56,
+          57,
+          58,
+          59
+        ],
+        "triangle_scope": "Flat central clip seat only; not the outer lips, tang, tip chamfer, tissue target or full jaw."
+      },
+      "included_open_deg": 20.407959901694,
+      "included_full_stroke_deg": 5.407959901694,
+      "relative_angular_travel_deg": 15.0,
+      "travel_per_jaw_deg": 7.5
+    },
+    "scope": "The full-stroke residual angle is not zero. No cutting blade, force, plastic-deformation, tissue contact or deployment test is implied."
+  },
+  "trocar_kinematics": {
+    "straight_station_interval_m": [
+      0.0,
+      0.321000009775
+    ],
+    "straight_span_m": 0.321000009775,
+    "default_station_m": 0.160500004888,
+    "mesh_vertex_ring_radius_range_m": [
+      0.0024999961,
+      0.002500005085
+    ],
+    "straight_mesh_diameter_across_x_m": 0.004999999888,
+    "housing_max_diameter_across_x_m": 0.006699999794,
+    "ring_vertices_at_each_end": 40,
+    "through_span_side_triangles": 80,
+    "method": "Matching x,y vertex rings near r=0.0025 m joined by axial side triangles. Taper/fork excluded. Cross-component handle overlap at junction is not a physical trocar datum.",
+    "dynamic_station": "u = transpose(R_world_root) * (P_world_port \u2212 t_world_root); s=u.z, local axis projection=(0,0,s). Check transverse residual norm(u.xy) against an application-defined bound. Reject out-of-span s; do not silently clamp. For fixed coaxial port and positive distal tool insertion \u0394i, s=s0\u2212\u0394i.",
+    "scope": "Geometric station only. \u00d86.70 mm distal housing is larger than \u00d85 mm; no 5 mm port passage or validity of an anatomical port is claimed."
+  },
+  "grip_fit": {
+    "position_root_m": [
+      0.0,
+      -0.048017808026,
+      -0.054008433871
+    ],
+    "rotation_local_to_root_xyzw": [
+      -0.148548747384,
+      0.0,
+      0.0,
+      0.98890508627
+    ],
+    "basis_root": {
+      "+X": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "+Y": [
+        0.0,
+        0.955866539301,
+        -0.293801223695
+      ],
+      "+Z": [
+        0.0,
+        0.293801223695,
+        0.955866539301
+      ]
+    },
+    "fit_angle_x_deg": -17.085667417756,
+    "yz_slice_aabb_m": [
+      [
+        -0.062538837593,
+        -0.065579374741
+      ],
+      [
+        -0.033496778458,
+        -0.042437493002
+      ]
+    ],
+    "reference": "Slice the actual handle mesh in the x=0 median plane, discard the external loop and select the most proximal of the two apertures. Origin is its yz bounding-box centre; +Y is the dominant PCA direction of 4096 equal-arc boundary samples, flipped toward tool +Y. +X is the aperture plane normal toward +root X; +Z = +X \u00d7 +Y. Cad nominal centre [0,-0.048,-0.054] m, tilt about X \u221217\u00b0; mesh-fit registration is used here."
+  },
+  "geometry_validation": "visual/mesh_audit.json"
+}
