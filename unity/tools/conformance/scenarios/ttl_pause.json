@@ -1,0 +1,11 @@
+{
+  "name": "ttl_pause",
+  "description": "A caption that expires after ttl_s 2, then a quiz with pause true that is cleared by id.",
+  "steps": [
+    {"send": {"cmd":"overlay_show","id":"c_301","kind":"caption","text":"Retract the fundus up and to the right.","ttl_s":2}},
+    {"wait_s": 3, "note": "c_301 should vanish after about 2 s."},
+    {"send": {"cmd":"overlay_show","id":"q_302","kind":"quiz","text":"Sample question with physics paused.","options":["first","second"],"pause":true,"ttl_s":30}},
+    {"wait_s": 2, "note": "Physics should be paused while q_302 is shown."},
+    {"send": {"cmd":"overlay_clear","id":"q_302"}}
+  ]
+}

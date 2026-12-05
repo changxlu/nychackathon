@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "prop_id": "operating_table",
+  "mesh": "operating_table.glb",
+  "source": "Modeled by pipeline/build_table.py from typical operating-table dimensions",
+  "license": "CC0-1.0",
+  "kind": "modeled",
+  "column_top_y_m": 0.68,
+  "patient_surface_y_m": 0.8,
+  "head_direction": "+Z",
+  "size_m": [
+    1.751,
+    0.12,
+    1.948
+  ],
+  "triangles": 2800
+}

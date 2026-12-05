@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Console test runner for SurgSim.Config. Pure Config sources (not *.Unity.cs) and Core/Ids.cs are linked. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework Condition="'$(TargetFramework)' == ''">net$(BundledNETCoreAppTargetFrameworkVersion)</TargetFramework>
+    <LangVersion>9.0</LangVersion>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <AssemblyName>SurgSim.Config.Tests</AssemblyName>
+    <RootNamespace>SurgSim.Config.Tests</RootNamespace>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="..\..\Assets\Scripts\Runtime\Config\*.cs" Exclude="..\..\Assets\Scripts\Runtime\Config\*.Unity.cs" LinkBase="Config" />
+    <Compile Include="..\..\Assets\Scripts\Core\Ids.cs" Link="Core\Ids.cs" />
+  </ItemGroup>
+</Project>

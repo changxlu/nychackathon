@@ -46,6 +46,33 @@ class AppCase(unittest.TestCase):
         status, _, body = self.get(path)
         return status, json.loads(body)
 
+    def test_report_pages_keep_practice_and_assessed_apart(self):
+        status, program = self.get_json("/api/program")
+        self.assertEqual(status, 200)
+        cell = program["grid"]["cells"]["u_01"]["fls_peg_transfer"]
+        self.assertEqual((cell["assessed"]["attempts"], cell["practice"]["attempts"]), (1, 1))
+        self.assertEqual(cell["practice"]["assists"], 2)  # from the overlay log in edu/fixtures, as on the score page
+        self.assertEqual(cell["assessed"]["assists"], 0)
+        self.assertIn("broken.jsonl", [item["file"] for item in program["grid"]["attempts_not_scored"]])
+        self.assertTrue(program["curricula"])
+
+        status, insurer = self.get_json("/api/insurer")
+        self.assertEqual((status, insurer["assessed_attempts"]), (200, 1))
+        self.assertTrue(all(limit["source"] for limit in insurer["tasks"]["fls_peg_transfer"]["limits"]))
+        status, kind, body = self.get("/api/insurer.md")
+        self.assertEqual(status, 200)
+        self.assertIn("text/markdown", kind)
+        self.assertIn("Simulated training record", body.decode())
+        self.assertNotIn("certif", body.decode().lower())
+
+    def test_skill_record(self):
+        status, record = self.get_json("/api/learners/u_01")
+        self.assertEqual(status, 200)
+        self.assertEqual(sorted(a["session_id"] for a in record["attempts"]), ["fake_peg", "fake_peg_assessed"])
+        self.assertIn("rows", record["curricula"][0])
+        self.assertEqual(self.get_json("/api/learners/nobody")[0], 404)
+        self.assertEqual(self.get_json("/api/learners/..%2Fx")[0], 404)
+
     def test_pages_and_assets_are_served(self):
         for path, kind in (("/", "text/html"), ("/static/app.js", "text/javascript"), ("/static/style.css", "text/css")):
             status, content_type, body = self.get(path)

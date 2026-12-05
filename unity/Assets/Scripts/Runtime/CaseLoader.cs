@@ -54,6 +54,8 @@ namespace SurgSim
         public bool Loaded { get; private set; }
         /// <summary>Why the last load failed, or null.</summary>
         public string Error { get; private set; }
+        /// <summary>False: a failed load only sets Error, so the caller can report it once in its own words.</summary>
+        public bool LogErrors = true;
         public int Triangles { get; private set; }
         public readonly List<AnatomyStructure> Structures = new List<AnatomyStructure>();
 
@@ -203,7 +205,7 @@ namespace SurgSim
         bool Fail(string message)
         {
             Error = message;
-            Debug.LogError("[CaseLoader] " + message);
+            if (LogErrors) Debug.LogError("[CaseLoader] " + message);
             return false;
         }
 
