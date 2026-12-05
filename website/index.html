@@ -3,71 +3,65 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0A1628">
+  <meta name="theme-color" content="#0B1A30">
   <title>Rehearse</title>
-  <meta name="description" content="Practice surgery in VR on anatomy built from real, de-identified CT scans.">
+  <meta name="description" content="Practise an operation in VR on anatomy built from real, de-identified CT scans.">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+  <header class="top">
+    <a class="wordmark" href="index.html">Rehearse</a>
+    <nav aria-label="Main">
+      <a href="index.html" aria-current="page">Home</a>
+      <a href="simulation.html">The simulation</a>
+    </nav>
+  </header>
+
   <main>
-    <section class="hero" id="top">
-      <div class="hero-body">
-        <div class="emblem">
-          <!-- Decorative: what flows into a rehearsal. Centre of the drawing (720,450) sits on the mark. -->
-          <svg class="flow" viewBox="0 0 1440 900" aria-hidden="true">
-            <g class="lines">
-              <path pathLength="100" d="M150 300 C 380 330, 520 440, 720 450"/>
-              <path pathLength="100" d="M70 560 C 300 520, 480 455, 720 450"/>
-              <path pathLength="100" d="M215 840 C 330 600, 470 455, 720 450"/>
-              <path pathLength="100" d="M1290 300 C 1060 330, 920 440, 720 450"/>
-              <path pathLength="100" d="M1370 560 C 1140 520, 960 455, 720 450"/>
-              <path pathLength="100" d="M1225 840 C 1110 600, 970 455, 720 450"/>
-            </g>
-            <g class="pulses">
-              <path pathLength="100" d="M150 300 C 380 330, 520 440, 720 450"/>
-              <path pathLength="100" d="M70 560 C 300 520, 480 455, 720 450"/>
-              <path pathLength="100" d="M215 840 C 330 600, 470 455, 720 450"/>
-              <path pathLength="100" d="M1290 300 C 1060 330, 920 440, 720 450"/>
-              <path pathLength="100" d="M1370 560 C 1140 520, 960 455, 720 450"/>
-              <path pathLength="100" d="M1225 840 C 1110 600, 970 455, 720 450"/>
-            </g>
-            <g class="labels">
-              <text x="150" y="283" text-anchor="middle">CT scan</text>
-              <text x="70" y="587" text-anchor="middle">Anatomy</text>
-              <text x="215" y="867" text-anchor="middle">Instruments</text>
-              <text x="1290" y="283" text-anchor="middle">Motion</text>
-              <text x="1370" y="587" text-anchor="middle">Scoring</text>
-              <text x="1225" y="867" text-anchor="middle">AI attending</text>
-            </g>
-          </svg>
-          <svg class="mark" viewBox="0 0 64 64" aria-hidden="true">
-            <circle class="mark-ring" cx="32" cy="32" r="27" stroke="currentColor" stroke-width="5"/>
-            <circle cx="32" cy="32" r="7" fill="currentColor"/>
-          </svg>
-        </div>
-        <p class="wordmark">Rehearse</p>
-        <h1>Rehearse the case <strong>before the case.</strong></h1>
-        <p class="lede">Practice surgery in VR on anatomy built from real, de-identified CT scans.</p>
-        <a class="more" href="#how">Learn more <span aria-hidden="true">&darr;</span></a>
+    <section class="hero">
+      <div class="hero-text">
+        <p class="hello">For students and residents</p>
+        <h1>Rehearse the case
+          <span class="underlined">before the case.
+            <svg viewBox="0 0 300 18" preserveAspectRatio="none" aria-hidden="true">
+              <path pathLength="1" d="M3 11 C 50 4, 95 15, 150 9 S 250 5, 297 10"/>
+            </svg>
+          </span>
+        </h1>
+        <p class="lede">Practise an operation in VR, on anatomy built from a real, de-identified CT scan. Make your mistakes here, where they cost nothing.</p>
+        <a class="more" href="simulation.html">See the simulation <span aria-hidden="true">&rarr;</span></a>
       </div>
+
+      <svg class="thread" viewBox="0 0 420 420" aria-hidden="true">
+        <path class="thread-line" pathLength="1" d="M20 380 C 70 250, 150 330, 170 240 C 190 150, 90 150, 120 90 C 150 30, 260 60, 262 140 C 264 210, 200 220, 215 270 C 232 326, 320 300, 345 235"/>
+        <path class="needle" d="M345 235 C 362 190, 392 150, 404 96"/>
+        <circle class="eye" cx="347" cy="229" r="2.2"/>
+      </svg>
     </section>
 
-    <section class="features" id="how">
+    <svg class="stitch" viewBox="0 0 600 24" preserveAspectRatio="none" aria-hidden="true">
+      <path pathLength="1" d="M2 13 C 90 7, 170 18, 260 12 S 430 8, 598 13"/>
+      <path class="ticks" d="M70 5 l8 14 M150 7 l8 13 M235 5 l8 14 M320 4 l8 14 M410 4 l8 13 M500 5 l8 14"/>
+    </svg>
+
+    <section class="features">
       <article>
-        <p class="kicker">01</p>
-        <h2>Real anatomy</h2>
-        <p>Every case comes from a CT scan, not a generic model.</p>
+        <h2>It&rsquo;s a real person&rsquo;s anatomy</h2>
+        <p>Every case is built from a CT scan, so no two are quite the same.</p>
       </article>
       <article>
-        <p class="kicker">02</p>
-        <h2>Scored practice</h2>
-        <p>Each attempt is measured against published training targets.</p>
+        <h2>You see how it went</h2>
+        <p>Each attempt is measured against published training targets, not a gut feeling.</p>
       </article>
       <article>
-        <p class="kicker">03</p>
-        <h2>An AI attending</h2>
-        <p>Ask questions and get coaching while you operate.</p>
+        <h2>There&rsquo;s someone to ask</h2>
+        <p>An AI attending answers your questions and coaches you while you operate.</p>
       </article>
+    </section>
+
+    <section class="note">
+      <p>&ldquo;The first time your hands try something shouldn&rsquo;t be the time it counts.&rdquo;</p>
+      <p class="sign">Why we&rsquo;re building this</p>
     </section>
   </main>
 
