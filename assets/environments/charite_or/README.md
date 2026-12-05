@@ -24,3 +24,5 @@ Show the credit line wherever the room is shown.
 
 Rebuild: `pipeline/build_environment.sh SOURCE_DIR assets/environments/charite_or/environment.glb`
 where `SOURCE_DIR` is the unzipped glTF download from the Sketchfab page. Untested in Unity.
+
+`manifest.json` follows `contracts/environment.md`. For other rooms, including phone scans, use `pipeline/build_site.py`.

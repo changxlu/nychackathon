@@ -114,3 +114,17 @@ cd pipeline && python add_context.py /path/to/s0306/mask.nii.gz ../assets/case_0
 The two surfaces share the gallbladder mask's centroid as their origin. The exporter applies the NIfTI affine to obtain RAS millimeters, subtracts the shared origin, then exports `(R, S, -A) * 0.001`. The liver centroid lies rightward of the independently labeled aorta and stomach in the original case. The origin alone cannot serve as a patient midline. The two-organ scene totals 36,000 triangles. The underlying masks contain no cystic duct or cystic artery labels. This bundle supports anatomy exploration and initial interaction integration. A CVS rehearsal requires additional structures and a reviewed teaching scene.
 
 Wasserthal et al., [TotalSegmentator dataset v2](https://zenodo.org/records/10047292), public de-identified CT. The source exporter uses the [CT-Lite mirror](https://huggingface.co/datasets/YongchengYAO/TotalSegmentator-CT-Lite). See also the [TotalSegmentator methods paper](https://doi.org/10.1148/ryai.230024). The derived meshes retain the source dataset's [CC BY 4.0 license](https://creativecommons.org/licenses/by/4.0/). Changes from source imaging consist of segmentation-to-surface conversion, smoothing, simplification, and coordinate conversion.
+
+## Site environments (the trainee's own OR)
+
+`build_site.py` turns a room scan exported from a phone app (LiDAR or photogrammetry; `.glb`, `.gltf`, `.obj` or `.ply` mesh) into a site bundle in the format of [contracts/environment.md](../contracts/environment.md). It needs Node for glTF-Transform.
+
+```bash
+python pipeline/build_site.py my_room.glb sites/site_my_or --source "Dr. X, OR 3, Polycam LiDAR" --table 1.2 -0.4
+```
+
+- LiDAR scans are already in meters and +Y up. Use `--scale` and `--up z` for exports that are not; the script warns if the room does not measure like a room.
+- `--table X Z` puts the origin under the operating table. Without it the origin is the room centre.
+- Output goes to the git-ignored `sites/` folder ; do not commit a private scan. Scan an empty room: no people, no patient information.
+- Tested on the Charité download as a stand-in, as glTF and as a Z-up OBJ. Not yet tested on a real phone scan export.
+
