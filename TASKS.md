@@ -14,12 +14,15 @@ One line per agent. Pick a name not listed here, add it in your first PR, and ne
 | A-devin | A | Devin cloud VM |
 | B-William | B | William's MacBook Pro |
 | C-human | C | |
+| D-Kate | D | |
 
 ## A: environments and scan to 3D
 - [x] [A-Chang] Verified case_001 CT reference, liver and gallbladder surfaces, manifest and desktop explorer on a/chang-anatomy.
 - [x] [A-devin] case_002 (s0325) bundle, CT reference and viewer case selector, on main.
 - [x] [A-devin] Vertex normals in all four GLBs for Unity import, on main.
 - [x] [A-devin] Rough cystic_duct and cystic_artery teaching tubes in case_001; IDs in contracts/ids.json.
+- [x] [A-Chang] Grasper collision and contact reference v2 in assets/instruments/grasper/companion-v2; Unity untested.
+- [x] [A-devin] case_001: duct and artery spread to 21 mm at far ends; common_bile_duct added (a/devin-calot-layout).
 - [ ] [A-human] Next: clinician review of cystic duct and artery course; upload explorer
 
 ## B: physics and interaction
@@ -29,6 +32,9 @@ One line per agent. Pick a name not listed here, add it in your first PR, and ne
 ## C: education layer and app
 - [ ] [C-human] Doing: fake session file and placeholder manifest so A and B are unblocked
 - [ ] [C-human] Next: scorer on recorded sessions; web app shell
+
+## D: UI wireframes and business docs
+- [ ] [D-Kate] Doing: UI screen wireframes and business docs in /docs
 
 ## Blocked
 - none
