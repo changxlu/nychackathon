@@ -1,0 +1,1106 @@
+{
+  "schema_version": 1,
+  "units": "mm; authored RH frame, hinge-origin scene",
+  "visual_sha256": "742323c70b0350ac61045e561854599f7ca0724a432688e70e6b00025bbc195e",
+  "spec_sha256": "f7b817fd1e6a50afe4c1491ca745aa86903bd6cda23797a3f9ad4570fd984687",
+  "v2_gold_classifier_records_sha256": "231a65757789b48c92fb826e18607beb2f631089b30d3667c4a5172a4ca0db76",
+  "proxy_jaw_local_mesh_and_placement_sha256": "759a0e571457090e87598ea3287e5df1f266128c6588e6c8d8dbe4e74701be81",
+  "visual_jaw_local_mesh_and_placement_sha256": "cf5571425e4efa33b42bbbb36b8481c74fb5fb86bfd226129504f5a15fe6d029",
+  "first_contact_analytic_fixture_checks": 214,
+  "facet_only_ablation_vs_gold": {
+    "TP": 102,
+    "FP": 116,
+    "FN": 0,
+    "TN": 68
+  },
+  "proxy_file_sha256": "f0a0b3f3de877d22a7aa417237e643739b467171c2af7b3741c6a3a12602ce0d",
+  "all": {
+    "n": 354,
+    "proxy_status": {
+      "hit": 298,
+      "miss": 16,
+      "occluded": 18,
+      "start_overlap": 22
+    },
+    "visual_status": {
+      "hit": 294,
+      "miss": 16,
+      "occluded": 20,
+      "start_overlap": 24
+    },
+    "proxy_vs_gold": {
+      "TP": 102,
+      "FP": 0,
+      "FN": 0,
+      "TN": 184,
+      "excluded": {
+        "skip_pred_miss": 16,
+        "skip_mixed_reference": 12,
+        "skip_pred_occluded": 18,
+        "skip_pred_start_overlap": 22
+      }
+    },
+    "proxy_vs_visual_flat": {
+      "TP": 102,
+      "FP": 0,
+      "FN": 88,
+      "TN": 92,
+      "excluded": {
+        "skip_pred_miss": 16,
+        "skip_mixed_reference": 12,
+        "skip_pred_occluded": 18,
+        "skip_pred_start_overlap": 22,
+        "skip_truth_occluded": 2,
+        "skip_truth_start_overlap": 2
+      }
+    },
+    "visual_vs_visual_flat": {
+      "TP": 190,
+      "FP": 0,
+      "FN": 0,
+      "TN": 92,
+      "excluded": {
+        "skip_pred_miss": 16,
+        "skip_mixed_reference": 12,
+        "skip_pred_occluded": 20,
+        "skip_pred_start_overlap": 24
+      }
+    }
+  },
+  "by_mode": {
+    "isolated": {
+      "n": 174,
+      "proxy_status": {
+        "hit": 154,
+        "miss": 8,
+        "occluded": 6,
+        "start_overlap": 6
+      },
+      "visual_status": {
+        "hit": 150,
+        "miss": 8,
+        "occluded": 8,
+        "start_overlap": 8
+      },
+      "proxy_vs_gold": {
+        "TP": 54,
+        "FP": 0,
+        "FN": 0,
+        "TN": 94,
+        "excluded": {
+          "skip_pred_miss": 8,
+          "skip_mixed_reference": 6,
+          "skip_pred_occluded": 6,
+          "skip_pred_start_overlap": 6
+        }
+      },
+      "proxy_vs_visual_flat": {
+        "TP": 54,
+        "FP": 0,
+        "FN": 44,
+        "TN": 46,
+        "excluded": {
+          "skip_pred_miss": 8,
+          "skip_mixed_reference": 6,
+          "skip_pred_occluded": 6,
+          "skip_pred_start_overlap": 6,
+          "skip_truth_occluded": 2,
+          "skip_truth_start_overlap": 2
+        }
+      },
+      "visual_vs_visual_flat": {
+        "TP": 98,
+        "FP": 0,
+        "FN": 0,
+        "TN": 46,
+        "excluded": {
+          "skip_pred_miss": 8,
+          "skip_mixed_reference": 6,
+          "skip_pred_occluded": 8,
+          "skip_pred_start_overlap": 8
+        }
+      }
+    },
+    "full_open": {
+      "n": 180,
+      "proxy_status": {
+        "hit": 144,
+        "miss": 8,
+        "occluded": 12,
+        "start_overlap": 16
+      },
+      "visual_status": {
+        "hit": 144,
+        "miss": 8,
+        "occluded": 12,
+        "start_overlap": 16
+      },
+      "proxy_vs_gold": {
+        "TP": 48,
+        "FP": 0,
+        "FN": 0,
+        "TN": 90,
+        "excluded": {
+          "skip_pred_miss": 8,
+          "skip_mixed_reference": 6,
+          "skip_pred_occluded": 12,
+          "skip_pred_start_overlap": 16
+        }
+      },
+      "proxy_vs_visual_flat": {
+        "TP": 48,
+        "FP": 0,
+        "FN": 44,
+        "TN": 46,
+        "excluded": {
+          "skip_pred_miss": 8,
+          "skip_mixed_reference": 6,
+          "skip_pred_occluded": 12,
+          "skip_pred_start_overlap": 16
+        }
+      },
+      "visual_vs_visual_flat": {
+        "TP": 92,
+        "FP": 0,
+        "FN": 0,
+        "TN": 46,
+        "excluded": {
+          "skip_pred_miss": 8,
+          "skip_mixed_reference": 6,
+          "skip_pred_occluded": 12,
+          "skip_pred_start_overlap": 16
+        }
+      }
+    }
+  },
+  "by_radius_side": {
+    "left_r1": {
+      "n": 59,
+      "proxy_status": {
+        "hit": 50,
+        "miss": 4,
+        "occluded": 3,
+        "start_overlap": 2
+      },
+      "visual_status": {
+        "hit": 50,
+        "miss": 4,
+        "occluded": 3,
+        "start_overlap": 2
+      },
+      "proxy_vs_gold": {
+        "TP": 18,
+        "FP": 0,
+        "FN": 0,
+        "TN": 30,
+        "excluded": {
+          "skip_pred_miss": 4,
+          "skip_mixed_reference": 2,
+          "skip_pred_occluded": 3,
+          "skip_pred_start_overlap": 2
+        }
+      },
+      "proxy_vs_visual_flat": {
+        "TP": 18,
+        "FP": 0,
+        "FN": 16,
+        "TN": 14,
+        "excluded": {
+          "skip_pred_miss": 4,
+          "skip_mixed_reference": 2,
+          "skip_pred_occluded": 3,
+          "skip_pred_start_overlap": 2
+        }
+      },
+      "visual_vs_visual_flat": {
+        "TP": 34,
+        "FP": 0,
+        "FN": 0,
+        "TN": 14,
+        "excluded": {
+          "skip_pred_miss": 4,
+          "skip_mixed_reference": 2,
+          "skip_pred_occluded": 3,
+          "skip_pred_start_overlap": 2
+        }
+      }
+    },
+    "left_r2": {
+      "n": 59,
+      "proxy_status": {
+        "hit": 50,
+        "miss": 2,
+        "occluded": 3,
+        "start_overlap": 4
+      },
+      "visual_status": {
+        "hit": 49,
+        "occluded": 4,
+        "miss": 2,
+        "start_overlap": 4
+      },
+      "proxy_vs_gold": {
+        "TP": 17,
+        "FP": 0,
+        "FN": 0,
+        "TN": 31,
+        "excluded": {
+          "skip_pred_miss": 2,
+          "skip_mixed_reference": 2,
+          "skip_pred_occluded": 3,
+          "skip_pred_start_overlap": 4
+        }
+      },
+      "proxy_vs_visual_flat": {
+        "TP": 17,
+        "FP": 0,
+        "FN": 14,
+        "TN": 16,
+        "excluded": {
+          "skip_truth_occluded": 1,
+          "skip_pred_miss": 2,
+          "skip_mixed_reference": 2,
+          "skip_pred_occluded": 3,
+          "skip_pred_start_overlap": 4
+        }
+      },
+      "visual_vs_visual_flat": {
+        "TP": 31,
+        "FP": 0,
+        "FN": 0,
+        "TN": 16,
+        "excluded": {
+          "skip_pred_occluded": 4,
+          "skip_pred_miss": 2,
+          "skip_mixed_reference": 2,
+          "skip_pred_start_overlap": 4
+        }
+      }
+    },
+    "left_r4": {
+      "n": 59,
+      "proxy_status": {
+        "hit": 49,
+        "miss": 2,
+        "occluded": 3,
+        "start_overlap": 5
+      },
+      "visual_status": {
+        "hit": 48,
+        "start_overlap": 6,
+        "miss": 2,
+        "occluded": 3
+      },
+      "proxy_vs_gold": {
+        "TP": 16,
+        "FP": 0,
+        "FN": 0,
+        "TN": 31,
+        "excluded": {
+          "skip_pred_miss": 2,
+          "skip_mixed_reference": 2,
+          "skip_pred_occluded": 3,
+          "skip_pred_start_overlap": 5
+        }
+      },
+      "proxy_vs_visual_flat": {
+        "TP": 16,
+        "FP": 0,
+        "FN": 14,
+        "TN": 16,
+        "excluded": {
+          "skip_truth_start_overlap": 1,
+          "skip_pred_miss": 2,
+          "skip_mixed_reference": 2,
+          "skip_pred_occluded": 3,
+          "skip_pred_start_overlap": 5
+        }
+      },
+      "visual_vs_visual_flat": {
+        "TP": 30,
+        "FP": 0,
+        "FN": 0,
+        "TN": 16,
+        "excluded": {
+          "skip_pred_start_overlap": 6,
+          "skip_pred_miss": 2,
+          "skip_mixed_reference": 2,
+          "skip_pred_occluded": 3
+        }
+      }
+    },
+    "right_r1": {
+      "n": 59,
+      "proxy_status": {
+        "hit": 50,
+        "miss": 4,
+        "occluded": 3,
+        "start_overlap": 2
+      },
+      "visual_status": {
+        "hit": 50,
+        "miss": 4,
+        "occluded": 3,
+        "start_overlap": 2
+      },
+      "proxy_vs_gold": {
+        "TP": 18,
+        "FP": 0,
+        "FN": 0,
+        "TN": 30,
+        "excluded": {
+          "skip_pred_miss": 4,
+          "skip_mixed_reference": 2,
+          "skip_pred_occluded": 3,
+          "skip_pred_start_overlap": 2
+        }
+      },
+      "proxy_vs_visual_flat": {
+        "TP": 18,
+        "FP": 0,
+        "FN": 16,
+        "TN": 14,
+        "excluded": {
+          "skip_pred_miss": 4,
+          "skip_mixed_reference": 2,
+          "skip_pred_occluded": 3,
+          "skip_pred_start_overlap": 2
+        }
+      },
+      "visual_vs_visual_flat": {
+        "TP": 34,
+        "FP": 0,
+        "FN": 0,
+        "TN": 14,
+        "excluded": {
+          "skip_pred_miss": 4,
+          "skip_mixed_reference": 2,
+          "skip_pred_occluded": 3,
+          "skip_pred_start_overlap": 2
+        }
+      }
+    },
+    "right_r2": {
+      "n": 59,
+      "proxy_status": {
+        "hit": 50,
+        "miss": 2,
+        "occluded": 3,
+        "start_overlap": 4
+      },
+      "visual_status": {
+        "hit": 49,
+        "occluded": 4,
+        "miss": 2,
+        "start_overlap": 4
+      },
+      "proxy_vs_gold": {
+        "TP": 17,
+        "FP": 0,
+        "FN": 0,
+        "TN": 31,
+        "excluded": {
+          "skip_pred_miss": 2,
+          "skip_mixed_reference": 2,
+          "skip_pred_occluded": 3,
+          "skip_pred_start_overlap": 4
+        }
+      },
+      "proxy_vs_visual_flat": {
+        "TP": 17,
+        "FP": 0,
+        "FN": 14,
+        "TN": 16,
+        "excluded": {
+          "skip_truth_occluded": 1,
+          "skip_pred_miss": 2,
+          "skip_mixed_reference": 2,
+          "skip_pred_occluded": 3,
+          "skip_pred_start_overlap": 4
+        }
+      },
+      "visual_vs_visual_flat": {
+        "TP": 31,
+        "FP": 0,
+        "FN": 0,
+        "TN": 16,
+        "excluded": {
+          "skip_pred_occluded": 4,
+          "skip_pred_miss": 2,
+          "skip_mixed_reference": 2,
+          "skip_pred_start_overlap": 4
+        }
+      }
+    },
+    "right_r4": {
+      "n": 59,
+      "proxy_status": {
+        "hit": 49,
+        "miss": 2,
+        "occluded": 3,
+        "start_overlap": 5
+      },
+      "visual_status": {
+        "hit": 48,
+        "start_overlap": 6,
+        "miss": 2,
+        "occluded": 3
+      },
+      "proxy_vs_gold": {
+        "TP": 16,
+        "FP": 0,
+        "FN": 0,
+        "TN": 31,
+        "excluded": {
+          "skip_pred_miss": 2,
+          "skip_mixed_reference": 2,
+          "skip_pred_occluded": 3,
+          "skip_pred_start_overlap": 5
+        }
+      },
+      "proxy_vs_visual_flat": {
+        "TP": 16,
+        "FP": 0,
+        "FN": 14,
+        "TN": 16,
+        "excluded": {
+          "skip_truth_start_overlap": 1,
+          "skip_pred_miss": 2,
+          "skip_mixed_reference": 2,
+          "skip_pred_occluded": 3,
+          "skip_pred_start_overlap": 5
+        }
+      },
+      "visual_vs_visual_flat": {
+        "TP": 30,
+        "FP": 0,
+        "FN": 0,
+        "TN": 16,
+        "excluded": {
+          "skip_pred_start_overlap": 6,
+          "skip_pred_miss": 2,
+          "skip_mixed_reference": 2,
+          "skip_pred_occluded": 3
+        }
+      }
+    }
+  },
+  "by_mode_radius_side": {
+    "isolated_left_r1": {
+      "n": 29,
+      "proxy_status": {
+        "hit": 25,
+        "miss": 2,
+        "occluded": 1,
+        "start_overlap": 1
+      },
+      "visual_status": {
+        "hit": 25,
+        "miss": 2,
+        "occluded": 1,
+        "start_overlap": 1
+      },
+      "proxy_vs_gold": {
+        "TP": 9,
+        "FP": 0,
+        "FN": 0,
+        "TN": 15,
+        "excluded": {
+          "skip_pred_miss": 2,
+          "skip_mixed_reference": 1,
+          "skip_pred_occluded": 1,
+          "skip_pred_start_overlap": 1
+        }
+      },
+      "proxy_vs_visual_flat": {
+        "TP": 9,
+        "FP": 0,
+        "FN": 8,
+        "TN": 7,
+        "excluded": {
+          "skip_pred_miss": 2,
+          "skip_mixed_reference": 1,
+          "skip_pred_occluded": 1,
+          "skip_pred_start_overlap": 1
+        }
+      },
+      "visual_vs_visual_flat": {
+        "TP": 17,
+        "FP": 0,
+        "FN": 0,
+        "TN": 7,
+        "excluded": {
+          "skip_pred_miss": 2,
+          "skip_mixed_reference": 1,
+          "skip_pred_occluded": 1,
+          "skip_pred_start_overlap": 1
+        }
+      }
+    },
+    "isolated_left_r2": {
+      "n": 29,
+      "proxy_status": {
+        "hit": 26,
+        "miss": 1,
+        "occluded": 1,
+        "start_overlap": 1
+      },
+      "visual_status": {
+        "hit": 25,
+        "occluded": 2,
+        "miss": 1,
+        "start_overlap": 1
+      },
+      "proxy_vs_gold": {
+        "TP": 9,
+        "FP": 0,
+        "FN": 0,
+        "TN": 16,
+        "excluded": {
+          "skip_pred_miss": 1,
+          "skip_mixed_reference": 1,
+          "skip_pred_occluded": 1,
+          "skip_pred_start_overlap": 1
+        }
+      },
+      "proxy_vs_visual_flat": {
+        "TP": 9,
+        "FP": 0,
+        "FN": 7,
+        "TN": 8,
+        "excluded": {
+          "skip_truth_occluded": 1,
+          "skip_pred_miss": 1,
+          "skip_mixed_reference": 1,
+          "skip_pred_occluded": 1,
+          "skip_pred_start_overlap": 1
+        }
+      },
+      "visual_vs_visual_flat": {
+        "TP": 16,
+        "FP": 0,
+        "FN": 0,
+        "TN": 8,
+        "excluded": {
+          "skip_pred_occluded": 2,
+          "skip_pred_miss": 1,
+          "skip_mixed_reference": 1,
+          "skip_pred_start_overlap": 1
+        }
+      }
+    },
+    "isolated_left_r4": {
+      "n": 29,
+      "proxy_status": {
+        "hit": 26,
+        "miss": 1,
+        "occluded": 1,
+        "start_overlap": 1
+      },
+      "visual_status": {
+        "hit": 25,
+        "start_overlap": 2,
+        "miss": 1,
+        "occluded": 1
+      },
+      "proxy_vs_gold": {
+        "TP": 9,
+        "FP": 0,
+        "FN": 0,
+        "TN": 16,
+        "excluded": {
+          "skip_pred_miss": 1,
+          "skip_mixed_reference": 1,
+          "skip_pred_occluded": 1,
+          "skip_pred_start_overlap": 1
+        }
+      },
+      "proxy_vs_visual_flat": {
+        "TP": 9,
+        "FP": 0,
+        "FN": 7,
+        "TN": 8,
+        "excluded": {
+          "skip_truth_start_overlap": 1,
+          "skip_pred_miss": 1,
+          "skip_mixed_reference": 1,
+          "skip_pred_occluded": 1,
+          "skip_pred_start_overlap": 1
+        }
+      },
+      "visual_vs_visual_flat": {
+        "TP": 16,
+        "FP": 0,
+        "FN": 0,
+        "TN": 8,
+        "excluded": {
+          "skip_pred_start_overlap": 2,
+          "skip_pred_miss": 1,
+          "skip_mixed_reference": 1,
+          "skip_pred_occluded": 1
+        }
+      }
+    },
+    "isolated_right_r1": {
+      "n": 29,
+      "proxy_status": {
+        "hit": 25,
+        "miss": 2,
+        "occluded": 1,
+        "start_overlap": 1
+      },
+      "visual_status": {
+        "hit": 25,
+        "miss": 2,
+        "occluded": 1,
+        "start_overlap": 1
+      },
+      "proxy_vs_gold": {
+        "TP": 9,
+        "FP": 0,
+        "FN": 0,
+        "TN": 15,
+        "excluded": {
+          "skip_pred_miss": 2,
+          "skip_mixed_reference": 1,
+          "skip_pred_occluded": 1,
+          "skip_pred_start_overlap": 1
+        }
+      },
+      "proxy_vs_visual_flat": {
+        "TP": 9,
+        "FP": 0,
+        "FN": 8,
+        "TN": 7,
+        "excluded": {
+          "skip_pred_miss": 2,
+          "skip_mixed_reference": 1,
+          "skip_pred_occluded": 1,
+          "skip_pred_start_overlap": 1
+        }
+      },
+      "visual_vs_visual_flat": {
+        "TP": 17,
+        "FP": 0,
+        "FN": 0,
+        "TN": 7,
+        "excluded": {
+          "skip_pred_miss": 2,
+          "skip_mixed_reference": 1,
+          "skip_pred_occluded": 1,
+          "skip_pred_start_overlap": 1
+        }
+      }
+    },
+    "isolated_right_r2": {
+      "n": 29,
+      "proxy_status": {
+        "hit": 26,
+        "miss": 1,
+        "occluded": 1,
+        "start_overlap": 1
+      },
+      "visual_status": {
+        "hit": 25,
+        "occluded": 2,
+        "miss": 1,
+        "start_overlap": 1
+      },
+      "proxy_vs_gold": {
+        "TP": 9,
+        "FP": 0,
+        "FN": 0,
+        "TN": 16,
+        "excluded": {
+          "skip_pred_miss": 1,
+          "skip_mixed_reference": 1,
+          "skip_pred_occluded": 1,
+          "skip_pred_start_overlap": 1
+        }
+      },
+      "proxy_vs_visual_flat": {
+        "TP": 9,
+        "FP": 0,
+        "FN": 7,
+        "TN": 8,
+        "excluded": {
+          "skip_truth_occluded": 1,
+          "skip_pred_miss": 1,
+          "skip_mixed_reference": 1,
+          "skip_pred_occluded": 1,
+          "skip_pred_start_overlap": 1
+        }
+      },
+      "visual_vs_visual_flat": {
+        "TP": 16,
+        "FP": 0,
+        "FN": 0,
+        "TN": 8,
+        "excluded": {
+          "skip_pred_occluded": 2,
+          "skip_pred_miss": 1,
+          "skip_mixed_reference": 1,
+          "skip_pred_start_overlap": 1
+        }
+      }
+    },
+    "isolated_right_r4": {
+      "n": 29,
+      "proxy_status": {
+        "hit": 26,
+        "miss": 1,
+        "occluded": 1,
+        "start_overlap": 1
+      },
+      "visual_status": {
+        "hit": 25,
+        "start_overlap": 2,
+        "miss": 1,
+        "occluded": 1
+      },
+      "proxy_vs_gold": {
+        "TP": 9,
+        "FP": 0,
+        "FN": 0,
+        "TN": 16,
+        "excluded": {
+          "skip_pred_miss": 1,
+          "skip_mixed_reference": 1,
+          "skip_pred_occluded": 1,
+          "skip_pred_start_overlap": 1
+        }
+      },
+      "proxy_vs_visual_flat": {
+        "TP": 9,
+        "FP": 0,
+        "FN": 7,
+        "TN": 8,
+        "excluded": {
+          "skip_truth_start_overlap": 1,
+          "skip_pred_miss": 1,
+          "skip_mixed_reference": 1,
+          "skip_pred_occluded": 1,
+          "skip_pred_start_overlap": 1
+        }
+      },
+      "visual_vs_visual_flat": {
+        "TP": 16,
+        "FP": 0,
+        "FN": 0,
+        "TN": 8,
+        "excluded": {
+          "skip_pred_start_overlap": 2,
+          "skip_pred_miss": 1,
+          "skip_mixed_reference": 1,
+          "skip_pred_occluded": 1
+        }
+      }
+    },
+    "full_open_left_r1": {
+      "n": 30,
+      "proxy_status": {
+        "hit": 25,
+        "miss": 2,
+        "occluded": 2,
+        "start_overlap": 1
+      },
+      "visual_status": {
+        "hit": 25,
+        "miss": 2,
+        "occluded": 2,
+        "start_overlap": 1
+      },
+      "proxy_vs_gold": {
+        "TP": 9,
+        "FP": 0,
+        "FN": 0,
+        "TN": 15,
+        "excluded": {
+          "skip_pred_miss": 2,
+          "skip_mixed_reference": 1,
+          "skip_pred_occluded": 2,
+          "skip_pred_start_overlap": 1
+        }
+      },
+      "proxy_vs_visual_flat": {
+        "TP": 9,
+        "FP": 0,
+        "FN": 8,
+        "TN": 7,
+        "excluded": {
+          "skip_pred_miss": 2,
+          "skip_mixed_reference": 1,
+          "skip_pred_occluded": 2,
+          "skip_pred_start_overlap": 1
+        }
+      },
+      "visual_vs_visual_flat": {
+        "TP": 17,
+        "FP": 0,
+        "FN": 0,
+        "TN": 7,
+        "excluded": {
+          "skip_pred_miss": 2,
+          "skip_mixed_reference": 1,
+          "skip_pred_occluded": 2,
+          "skip_pred_start_overlap": 1
+        }
+      }
+    },
+    "full_open_left_r2": {
+      "n": 30,
+      "proxy_status": {
+        "hit": 24,
+        "start_overlap": 3,
+        "miss": 1,
+        "occluded": 2
+      },
+      "visual_status": {
+        "hit": 24,
+        "start_overlap": 3,
+        "miss": 1,
+        "occluded": 2
+      },
+      "proxy_vs_gold": {
+        "TP": 8,
+        "FP": 0,
+        "FN": 0,
+        "TN": 15,
+        "excluded": {
+          "skip_pred_start_overlap": 3,
+          "skip_pred_miss": 1,
+          "skip_mixed_reference": 1,
+          "skip_pred_occluded": 2
+        }
+      },
+      "proxy_vs_visual_flat": {
+        "TP": 8,
+        "FP": 0,
+        "FN": 7,
+        "TN": 8,
+        "excluded": {
+          "skip_pred_start_overlap": 3,
+          "skip_pred_miss": 1,
+          "skip_mixed_reference": 1,
+          "skip_pred_occluded": 2
+        }
+      },
+      "visual_vs_visual_flat": {
+        "TP": 15,
+        "FP": 0,
+        "FN": 0,
+        "TN": 8,
+        "excluded": {
+          "skip_pred_start_overlap": 3,
+          "skip_pred_miss": 1,
+          "skip_mixed_reference": 1,
+          "skip_pred_occluded": 2
+        }
+      }
+    },
+    "full_open_left_r4": {
+      "n": 30,
+      "proxy_status": {
+        "hit": 23,
+        "start_overlap": 4,
+        "miss": 1,
+        "occluded": 2
+      },
+      "visual_status": {
+        "hit": 23,
+        "start_overlap": 4,
+        "miss": 1,
+        "occluded": 2
+      },
+      "proxy_vs_gold": {
+        "TP": 7,
+        "FP": 0,
+        "FN": 0,
+        "TN": 15,
+        "excluded": {
+          "skip_pred_start_overlap": 4,
+          "skip_pred_miss": 1,
+          "skip_mixed_reference": 1,
+          "skip_pred_occluded": 2
+        }
+      },
+      "proxy_vs_visual_flat": {
+        "TP": 7,
+        "FP": 0,
+        "FN": 7,
+        "TN": 8,
+        "excluded": {
+          "skip_pred_start_overlap": 4,
+          "skip_pred_miss": 1,
+          "skip_mixed_reference": 1,
+          "skip_pred_occluded": 2
+        }
+      },
+      "visual_vs_visual_flat": {
+        "TP": 14,
+        "FP": 0,
+        "FN": 0,
+        "TN": 8,
+        "excluded": {
+          "skip_pred_start_overlap": 4,
+          "skip_pred_miss": 1,
+          "skip_mixed_reference": 1,
+          "skip_pred_occluded": 2
+        }
+      }
+    },
+    "full_open_right_r1": {
+      "n": 30,
+      "proxy_status": {
+        "hit": 25,
+        "miss": 2,
+        "occluded": 2,
+        "start_overlap": 1
+      },
+      "visual_status": {
+        "hit": 25,
+        "miss": 2,
+        "occluded": 2,
+        "start_overlap": 1
+      },
+      "proxy_vs_gold": {
+        "TP": 9,
+        "FP": 0,
+        "FN": 0,
+        "TN": 15,
+        "excluded": {
+          "skip_pred_miss": 2,
+          "skip_mixed_reference": 1,
+          "skip_pred_occluded": 2,
+          "skip_pred_start_overlap": 1
+        }
+      },
+      "proxy_vs_visual_flat": {
+        "TP": 9,
+        "FP": 0,
+        "FN": 8,
+        "TN": 7,
+        "excluded": {
+          "skip_pred_miss": 2,
+          "skip_mixed_reference": 1,
+          "skip_pred_occluded": 2,
+          "skip_pred_start_overlap": 1
+        }
+      },
+      "visual_vs_visual_flat": {
+        "TP": 17,
+        "FP": 0,
+        "FN": 0,
+        "TN": 7,
+        "excluded": {
+          "skip_pred_miss": 2,
+          "skip_mixed_reference": 1,
+          "skip_pred_occluded": 2,
+          "skip_pred_start_overlap": 1
+        }
+      }
+    },
+    "full_open_right_r2": {
+      "n": 30,
+      "proxy_status": {
+        "hit": 24,
+        "start_overlap": 3,
+        "miss": 1,
+        "occluded": 2
+      },
+      "visual_status": {
+        "hit": 24,
+        "start_overlap": 3,
+        "miss": 1,
+        "occluded": 2
+      },
+      "proxy_vs_gold": {
+        "TP": 8,
+        "FP": 0,
+        "FN": 0,
+        "TN": 15,
+        "excluded": {
+          "skip_pred_start_overlap": 3,
+          "skip_pred_miss": 1,
+          "skip_mixed_reference": 1,
+          "skip_pred_occluded": 2
+        }
+      },
+      "proxy_vs_visual_flat": {
+        "TP": 8,
+        "FP": 0,
+        "FN": 7,
+        "TN": 8,
+        "excluded": {
+          "skip_pred_start_overlap": 3,
+          "skip_pred_miss": 1,
+          "skip_mixed_reference": 1,
+          "skip_pred_occluded": 2
+        }
+      },
+      "visual_vs_visual_flat": {
+        "TP": 15,
+        "FP": 0,
+        "FN": 0,
+        "TN": 8,
+        "excluded": {
+          "skip_pred_start_overlap": 3,
+          "skip_pred_miss": 1,
+          "skip_mixed_reference": 1,
+          "skip_pred_occluded": 2
+        }
+      }
+    },
+    "full_open_right_r4": {
+      "n": 30,
+      "proxy_status": {
+        "hit": 23,
+        "start_overlap": 4,
+        "miss": 1,
+        "occluded": 2
+      },
+      "visual_status": {
+        "hit": 23,
+        "start_overlap": 4,
+        "miss": 1,
+        "occluded": 2
+      },
+      "proxy_vs_gold": {
+        "TP": 7,
+        "FP": 0,
+        "FN": 0,
+        "TN": 15,
+        "excluded": {
+          "skip_pred_start_overlap": 4,
+          "skip_pred_miss": 1,
+          "skip_mixed_reference": 1,
+          "skip_pred_occluded": 2
+        }
+      },
+      "proxy_vs_visual_flat": {
+        "TP": 7,
+        "FP": 0,
+        "FN": 7,
+        "TN": 8,
+        "excluded": {
+          "skip_pred_start_overlap": 4,
+          "skip_pred_miss": 1,
+          "skip_mixed_reference": 1,
+          "skip_pred_occluded": 2
+        }
+      },
+      "visual_vs_visual_flat": {
+        "TP": 14,
+        "FP": 0,
+        "FN": 0,
+        "TN": 8,
+        "excluded": {
+          "skip_pred_start_overlap": 4,
+          "skip_pred_miss": 1,
+          "skip_mixed_reference": 1,
+          "skip_pred_occluded": 2
+        }
+      }
+    }
+  }
+}
