@@ -6,6 +6,8 @@ import manifest from '../../assets/case_001/manifest.json';
 const meshes = import.meta.glob('../../assets/case_001/*.glb', { eager: true, query: '?url', import: 'default' });
 const viewport = document.querySelector('#viewport');
 const status = document.querySelector('#status');
+const sourceSlice = document.querySelector('#source-slice');
+sourceSlice.href = sourceSlice.querySelector('img').src;
 const colors = { liver: 0xbb655e, gallbladder: 0x9bbf68 };
 
 function addLayer(entry, object, material) {

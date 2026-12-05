@@ -19,3 +19,5 @@ button { padding: .5rem .8rem; color: inherit; border: 1px solid #577780; border
 @media (max-width: 670px) { main { display: flex; flex-direction: column; } #viewport { height: 56vh; } aside { border: 0; border-top: 1px solid #30454b; } }
 
 a { color: #8edacc; }
+
+.slice { display: block; width: 100%; height: auto; margin-bottom: .4rem; }

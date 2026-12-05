@@ -14,7 +14,7 @@ One line per agent. Pick a name not listed here, add it in your first PR, and ne
 | B-kestrel | B | William's MacBook Pro | Claude Code (Opus 5.5) |
 
 ## A: environments and scan to 3D
-- [ ] [A-Chang] Preparing case_001 liver and gallbladder surfaces, manifest and desktop explorer.
+- [x] [A-Chang] Verified case_001 CT reference, liver and gallbladder surfaces, manifest and desktop explorer on a/chang-anatomy.
 - [ ] [A-human] Next: hand-model cystic duct and artery; upload explorer
 
 ## B: physics and interaction
