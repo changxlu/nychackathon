@@ -22,8 +22,8 @@ One line per agent. Pick a name not listed here, add it in your first PR, and ne
 - [ ] [A-human] Next: hand-model cystic duct and artery; upload explorer
 
 ## B: physics and interaction
-- [ ] [B-William] Doing: Unity project on built-in physics (iMSTK dropped); pin Unity version
-- [ ] [B-William] Next: peg transfer with primitives emitting telemetry
+- [ ] [B-William] Doing: load A's case_001 and case_002 GLBs in Unity; liver-on-right test
+- [ ] [B-William] Next: swap in A's tool models; chole_cvs scene
 
 ## C: education layer and app
 - [ ] [C-human] Doing: fake session file and placeholder manifest so A and B are unblocked
@@ -33,4 +33,4 @@ One line per agent. Pick a name not listed here, add it in your first PR, and ne
 - none
 
 ## Landed on main (delete once everyone has pulled)
-- none
+- [B-William] Peg transfer, telemetry and overlay in /unity (Unity 6000.3.30f1). Real recorded session for C in unity/tools/samples.
