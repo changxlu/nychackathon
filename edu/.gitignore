@@ -1,0 +1,3 @@
+__pycache__/
+*.pyc
+fixtures/assets/case_000/*.glb
