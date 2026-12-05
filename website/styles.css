@@ -132,4 +132,5 @@ td { color: var(--muted); }
   table, tbody, tr, th, td { display: block; }
   tr { padding: 1rem 0; border-bottom: 1px solid var(--rule); }
   th, td { border: 0; padding: 0.15rem 0; }
+  td::before { content: attr(data-label) ": "; color: var(--ink); font-weight: 500; }
 }
