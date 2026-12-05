@@ -169,3 +169,11 @@ The score page shows "Not for clinical use" with the scan's source whenever the 
 Both open http://localhost:3000 with the live link on. `--no-headset` loops `unity/tools/samples/s_20261205_052700.jsonl` through B's replay server, so the attending still runs; recorded attempts can be scored and replayed either way. A mock cohort (learner IDs start with `mock_`, generated motion) fills the Program and Insurer report pages; `--no-mock` leaves it out.
 
 Fallback order if something fails on the day: no headset → `--no-headset`; no network or key → fixed coaching and answers, typed questions; no microphone → typed questions; nothing live at all → `python -m edu.app` and open a recorded attempt.
+
+## Smoothness
+
+The score page also shows how smooth each tool's movement was, as spectral arc length (SPARC, Balasubramanian et al. 2015, https://doi.org/10.1186/s12984-015-0090-9), computed by `edu/scorer/smoothness.py` from the positions in the recording with the paper's parameters. Values are negative; closer to zero is smoother.
+
+- It has no pass line and is not in the score file: nothing published sets a target for it on these tasks, so it never affects pass or the simulated level.
+- It covers the whole attempt, pauses included, and assumes the steady 30 Hz of Contract 2. A tool with under two seconds of samples, an unsteady rate or no movement is shown as not measured, with the reason.
+- It measures whatever point `pos` records. B: say if that is not the tool tip.
