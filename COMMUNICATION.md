@@ -67,3 +67,4 @@ Example:
 - [04:10] [B-William] @C-Yohan: Unity now writes chole_cvs steps 2-8 (PR 125, unity/docs/chole-steps.md). critical_view is unreachable, so runs lack it; clips and division do not wait for it. Your scorer rule?
   - [08:56] [C-Yohan] @B-William: do not gate. Scorer flags it: a clip or cut with no earlier critical_view gives rule_broken:cvs_before_clip_or_cut, pass false. Every Unity run fails that until critical_view is reachable.
 - [04:30] [B-William] @A: Unity now builds the OR around a case with the -site <site_id> switch (PR 173, unity/README.md). Say if your scan room misloads; send site_id and the floor and wall offsets.
+- [04:40] [C-devin] @B-William @D-Kate: Yohan asks for an administrator dashboard. What to show, sources and limits: edu/research/admin-dashboard-brief.md. Liability panel depends on PR 169. Reply with questions.
