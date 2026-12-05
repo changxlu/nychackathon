@@ -9,11 +9,14 @@ namespace SurgSim.Hud
     /// default build behaves exactly as before.
     ///
     ///   -hud               after one frame, if a PegTransferTask exists, adds a TaskHud fed by PegTransferHudSource
-    ///   -score &lt;path&gt;      after one frame, shows the score JSON file in the ScorePanel
-    ///   -scoreDemo         after one frame, shows an embedded, obviously fake sample (SAMPLE DATA banner)
+    ///                      (shown only while the peg board is the active task; F6 hides it)
+    ///   -score &lt;path&gt;      after one frame, opens the score JSON file in the ScorePanel, a modal; it names the file
+    ///                      and says it is not an attempt from this run ("synthetic" in the name adds the SAMPLE banner)
+    ///   -scoreDemo         after one frame, opens an embedded, obviously fake sample (SAMPLE DATA banner)
     ///
     /// If both -score and -scoreDemo are given, -score wins. Bootstrap.Build also runs after the scene loads, so the
     /// work waits a frame for the scene to exist. Nothing here throws; every problem is one [HudBootstrap] warning.
+    /// Desktop only. With none of the flags, nothing is added and the app runs exactly as without this folder.
     /// </summary>
     public static class HudBootstrap
     {
@@ -31,6 +34,8 @@ namespace SurgSim.Hud
             "\"assists\":1,\"quiz\":{\"asked\":4,\"correct\":3},\"pass\":false,\"entrustment_level\":2," +
             "\"flags\":[\"sample_flag\"]," +
             "\"feedback\":[\"Invented demo text. These numbers are made up to show the layout and are not from a real attempt.\"]}";
+
+        const string DemoNote = "Built-in sample, not an attempt from this run.";
 
         static bool started;
 
@@ -101,7 +106,7 @@ namespace SurgSim.Hud
         {
             try
             {
-                GetPanel().ShowFromJson(DemoJson, true);
+                GetPanel().ShowFromJson(DemoJson, true, DemoNote);
             }
             catch (Exception e)
             {

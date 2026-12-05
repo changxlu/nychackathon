@@ -9,7 +9,7 @@ using UnityEngine.UI;
 namespace SurgSim.Hud
 {
     /// <summary>
-    /// Centred modal that shows one ScoreOutput after a task ends: a plain table, minimal styling.
+    /// Centred modal that shows one score JSON file: a plain table, minimal styling.
     ///
     /// Rules that bind this file (AGENTS.md 2.6): every number is shown exactly as the scorer wrote it (this
     /// class never computes a score, pass or fail, or an entrustment level); a missing field reads
@@ -19,6 +19,11 @@ namespace SurgSim.Hud
     /// Keys: Esc closes, F10 toggles the last loaded report (F9 belongs to SessionPlayback). Mouse: the Close button. It never touches
     /// Time.timeScale, so the sim keeps running while it is open. A parse or read failure is shown on the
     /// panel as text; nothing here throws out of a public method or out of Update.
+    ///
+    /// It never opens, and closes at once, while a task is running (TelemetryHub.TaskRunning): the report stays
+    /// loaded and F10 brings it back after the task ends. A report read from a file names the file and says it is
+    /// not an attempt from this run; a file whose name contains "synthetic" also gets the SAMPLE banner.
+    /// Desktop only: a screen-space canvas, not drawn in a headset.
     ///
     /// All ScoreOutput access is in ScoreView.From at the bottom of this file; if the model's field names
     /// change, that one method is the only thing to edit.
@@ -30,58 +35,92 @@ namespace SurgSim.Hud
         /// <summary>True while the panel is on screen.</summary>
         public bool Visible { get { return canvasGo != null && canvasGo.activeSelf; } }
 
-        /// <summary>Shows a parsed score. Null shows an error text instead.</summary>
-        public void Show(ScoreOutput score, bool isSample)
+        /// <summary>Line shown under the title for every report read from a file.</summary>
+        public const string FromFileNote = "Loaded from a file, not an attempt from this run.";
+
+        /// <summary>
+        /// Shows a parsed score. Null shows an error text instead. sourceNote, when given, is printed under the
+        /// title (where the report came from).
+        /// </summary>
+        public void Show(ScoreOutput score, bool isSample, string sourceNote = null)
         {
             try
             {
-                if (score == null) { ShowError("No score data was given."); return; }
-                ScoreView view = ScoreView.From(score, isSample);
+                if (score == null) { ShowError("No score data was given.", sourceNote); return; }
+                ScoreView view = ScoreView.From(score, isSample, sourceNote);
                 Render(view);
             }
             catch (Exception e)
             {
                 Debug.LogWarning("[ScorePanel] could not show score: " + e);
-                ShowError("Could not show the score: " + e.Message);
+                ShowError("Could not show the score: " + e.Message, sourceNote);
             }
         }
 
         /// <summary>Parses the score JSON and shows it; a parse failure is shown as text on the panel.</summary>
-        public void ShowFromJson(string json, bool isSample)
+        public void ShowFromJson(string json, bool isSample, string sourceNote = null)
         {
             try
             {
-                if (string.IsNullOrEmpty(json)) { ShowError("The score JSON is empty."); return; }
+                if (string.IsNullOrEmpty(json)) { ShowError("The score JSON is empty.", sourceNote); return; }
                 ScoreOutput score;
                 string error;
                 if (!ScoreOutput.TryParse(json, out score, out error) || score == null)
                 {
-                    ShowError("Could not read the score JSON: " + (string.IsNullOrEmpty(error) ? "unknown parse error" : error));
+                    ShowError("Could not read the score JSON: " + (string.IsNullOrEmpty(error) ? "unknown parse error" : error), sourceNote);
                     return;
                 }
-                Show(score, isSample);
+                Show(score, isSample, sourceNote);
             }
             catch (Exception e)
             {
                 Debug.LogWarning("[ScorePanel] could not parse score JSON: " + e);
-                ShowError("Could not read the score JSON: " + e.Message);
+                ShowError("Could not read the score JSON: " + e.Message, sourceNote);
             }
         }
 
-        /// <summary>Reads a score JSON file and shows it; a missing or unreadable file is shown as text.</summary>
+        /// <summary>
+        /// Reads a score JSON file and shows it; a missing or unreadable file is shown as text. Always prints the
+        /// file path and FromFileNote. A file name containing "synthetic" (any case) is shown as sample data.
+        /// </summary>
         public void ShowFromFile(string path)
         {
+            string note = null;
             try
             {
                 if (string.IsNullOrEmpty(path)) { ShowError("No score file path was given."); return; }
-                if (!File.Exists(path)) { ShowError("Score file not found: " + path); return; }
-                ShowFromJson(File.ReadAllText(path), false);
+                note = "File: " + FullPath(path) + "\n" + FromFileNote;
+                if (!File.Exists(path)) { ShowError("Score file not found.", note); return; }
+                bool isSample = IsSyntheticName(path);
+                ShowFromJson(File.ReadAllText(path), isSample, note);
             }
             catch (Exception e)
             {
                 Debug.LogWarning("[ScorePanel] could not read score file: " + e);
-                ShowError("Could not read the score file: " + e.Message);
+                ShowError("Could not read the score file: " + e.Message, note);
             }
+        }
+
+        /// <summary>True when the file name (not the folder) contains "synthetic", ignoring case.</summary>
+        public static bool IsSyntheticName(string path)
+        {
+            if (string.IsNullOrEmpty(path)) return false;
+            string name;
+            try { name = Path.GetFileName(path); }
+            catch (Exception) { name = path; }
+            return name != null && name.IndexOf("synthetic", StringComparison.OrdinalIgnoreCase) >= 0;
+        }
+
+        static string FullPath(string path)
+        {
+            try { return Path.GetFullPath(path); }
+            catch (Exception) { return path; }
+        }
+
+        static bool TaskRunning()
+        {
+            TelemetryHub hub = TelemetryHub.Instance;
+            return hub != null && hub.TaskRunning;
         }
 
         /// <summary>Hides the panel. The last report stays loaded so F10 can bring it back.</summary>
@@ -119,10 +158,11 @@ namespace SurgSim.Hud
         RectTransform contentRt;
         ScrollRect scroll;
         GameObject bannerGo;
-        Text titleText, metaText, footerText;
+        Text titleText, metaText, sourceText, footerText;
         Font font;
         ScoreView lastView;     // what F10 brings back
         string lastError;       // set when the last load failed (and lastView is then null)
+        string lastErrorSource; // source note that goes with lastError
         bool hasContent;
         readonly HashSet<string> warned = new HashSet<string>();
 
@@ -174,13 +214,15 @@ namespace SurgSim.Hud
                 if (Input.GetKeyDown(ToggleKey))
                 {
                     if (Visible) Hide();
-                    else if (hasContent) Reshow();
+                    else if (hasContent && !TaskRunning()) Reshow();
                 }
                 else if (Visible && Input.GetKeyDown(KeyCode.Escape))
                 {
                     Hide();
                 }
 #endif
+                // Never stays open over a running task, whatever opened it.
+                if (Visible && TaskRunning()) Hide();
             }
             catch (Exception e)
             {
@@ -191,23 +233,25 @@ namespace SurgSim.Hud
         void Reshow()
         {
             if (lastView != null) Render(lastView);
-            else ShowError(lastError ?? "No score is loaded.");
+            else ShowError(lastError ?? "No score is loaded.", lastErrorSource);
         }
 
         // ------------------------------------------------------------------ rendering
 
-        void ShowError(string message)
+        void ShowError(string message, string sourceNote = null)
         {
             try
             {
                 lastView = null;
                 lastError = message;
+                lastErrorSource = sourceNote;
                 hasContent = true;
                 if (canvasGo == null) { Debug.LogWarning("[ScorePanel] " + message); return; }
                 EnsureEventSystem();
                 SetBanner(false);
                 titleText.text = "Simulated attempt report";
                 metaText.text = "Report not available";
+                SetSource(sourceNote);
                 ClearContent();
                 AddText(contentRt, message, 26, FontStyle.Bold, ErrorText, TextAnchor.UpperLeft);
                 footerText.text = ScoreView.FooterText;
@@ -234,6 +278,7 @@ namespace SurgSim.Hud
             SetBanner(v.IsSample);
             titleText.text = "Simulated attempt report";
             metaText.text = "Task: " + v.TaskId + "      Session: " + v.SessionId + "      Mode: " + v.Mode;
+            SetSource(v.SourceNote);
             footerText.text = ScoreView.FooterText;
 
             ClearContent();
@@ -243,7 +288,8 @@ namespace SurgSim.Hud
             AddRow("Result", v.Result, 0);
             AddRow("Entrustment", v.Entrustment, 1);
             AddRow("Assists used", v.Assists, 2);
-            AddRow("Quiz (asked / correct)", v.Quiz, 3);
+            AddRow("Quiz questions asked", v.QuizAsked, 3);
+            AddRow("Quiz answers correct", v.QuizCorrect, 4);
 
             AddSection("Metrics");
             if (v.Metrics.Count == 0) AddText(contentRt, v.MetricsNote, 24, FontStyle.Normal, DimText, TextAnchor.UpperLeft);
@@ -253,7 +299,7 @@ namespace SurgSim.Hud
             if (v.Flags.Count == 0) AddText(contentRt, v.FlagsNote, 24, FontStyle.Normal, DimText, TextAnchor.UpperLeft);
             for (int i = 0; i < v.Flags.Count; i++) AddText(contentRt, "- " + v.Flags[i], 24, FontStyle.Normal, TextCol, TextAnchor.UpperLeft);
 
-            AddSection("Feedback (AI-written from the computed metrics)");
+            AddSection("Feedback (from the scorer)");
             if (v.Feedback.Count == 0) AddText(contentRt, v.FeedbackNote, 24, FontStyle.Normal, DimText, TextAnchor.UpperLeft);
             for (int i = 0; i < v.Feedback.Count; i++) AddText(contentRt, v.Feedback[i], 24, FontStyle.Normal, TextCol, TextAnchor.UpperLeft);
 
@@ -262,6 +308,12 @@ namespace SurgSim.Hud
 
         void Present()
         {
+            // Loaded but not opened over a running task; F10 shows it once the task has ended.
+            if (TaskRunning())
+            {
+                canvasGo.SetActive(false);
+                return;
+            }
             canvasGo.SetActive(true);
             // Twice: wrapped text only reports its final height once its width is known.
             LayoutRebuilder.ForceRebuildLayoutImmediate(panelRt);
@@ -273,6 +325,14 @@ namespace SurgSim.Hud
         void SetBanner(bool on)
         {
             if (bannerGo != null) bannerGo.SetActive(on);
+        }
+
+        void SetSource(string note)
+        {
+            if (sourceText == null) return;
+            bool on = !string.IsNullOrEmpty(note);
+            sourceText.text = on ? note : "";
+            sourceText.gameObject.SetActive(on);
         }
 
         void ClearContent()
@@ -331,6 +391,8 @@ namespace SurgSim.Hud
 
             titleText = NewText(panelRt, "Simulated attempt report", 36, FontStyle.Bold, TextCol, TextAnchor.MiddleLeft);
             metaText = NewText(panelRt, "", 22, FontStyle.Normal, DimText, TextAnchor.MiddleLeft);
+            sourceText = NewText(panelRt, "", 22, FontStyle.Bold, TextCol, TextAnchor.MiddleLeft);
+            sourceText.gameObject.SetActive(false);
 
             BuildScroll();
 
@@ -472,7 +534,7 @@ namespace SurgSim.Hud
             text.fontStyle = style;
             text.color = color;
             text.alignment = align;
-            text.supportRichText = false; // feedback comes from an LLM: show it literally
+            text.supportRichText = false; // file text (feedback, flags, path) is shown literally
             text.raycastTarget = false;
             text.horizontalOverflow = HorizontalWrapMode.Wrap;
             text.verticalOverflow = VerticalWrapMode.Overflow;
@@ -532,17 +594,19 @@ namespace SurgSim.Hud
             public const string NotAvailable = "not available";
 
             public bool IsSample;
+            public string SourceNote;
             public string TaskId, SessionId, Mode;
-            public string Result, Entrustment, Assists, Quiz;
+            public string Result, Entrustment, Assists, QuizAsked, QuizCorrect;
             public string MetricsNote, FlagsNote, FeedbackNote;
             public readonly List<MetricRow> Metrics = new List<MetricRow>();
             public readonly List<string> Flags = new List<string>();
             public readonly List<string> Feedback = new List<string>();
 
-            public static ScoreView From(ScoreOutput s, bool isSample)
+            public static ScoreView From(ScoreOutput s, bool isSample, string sourceNote)
             {
                 var v = new ScoreView();
                 v.IsSample = isSample;
+                v.SourceNote = sourceNote;
                 v.TaskId = OrNa(s.TaskId);
                 v.SessionId = OrNa(s.SessionId);
                 v.Mode = OrNa(s.Mode);
@@ -555,9 +619,9 @@ namespace SurgSim.Hud
                 v.Assists = s.HasAssists
                     ? "Assists used: " + s.Assists.ToString(CultureInfo.InvariantCulture)
                     : NotAvailable;
-                v.Quiz = s.HasQuiz
-                    ? s.QuizAsked.ToString(CultureInfo.InvariantCulture) + " / " + s.QuizCorrect.ToString(CultureInfo.InvariantCulture)
-                    : NotAvailable;
+                // Asked and correct each on their own row, each "not available" on its own when missing.
+                v.QuizAsked = s.HasQuizAsked ? s.QuizAsked.ToString(CultureInfo.InvariantCulture) : NotAvailable;
+                v.QuizCorrect = s.HasQuizCorrect ? s.QuizCorrect.ToString(CultureInfo.InvariantCulture) : NotAvailable;
 
                 if (!s.HasMetrics) v.MetricsNote = "Metrics: " + NotAvailable;
                 else if (s.Metrics == null || s.Metrics.Count == 0) v.MetricsNote = "No metrics were reported.";

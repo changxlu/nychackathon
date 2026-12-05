@@ -47,12 +47,16 @@ VR surgical rehearsal trainer. **Training only. Not for clinical use.** De-ident
 | 1 to 9 (also keypad), or click the option | Answer the newest quiz card. `overlay_answer` is written only while a task is running |
 | G / H / X | Active hand holds the grasper / hook / scissors (peg board only). Hook: hold left click or Space to energise. Scissors: left click or Space closes and opens the blades. That hand then writes hook or scissors pose lines instead of grasper lines, so leave these alone in a peg attempt you want scored |
 | F9 | Replay the newest session in `sessions/` (on a fresh checkout that is one of C's `fake_peg` files). During a task, a second F9 within 3 s closes the attempt without `task_end`. In replay: P pause, O restart, `[` `]` speed, J / L back or forward 2 s (Shift: 10 s), F9 exit. A replay records nothing |
+| F6 | Only with `-hud`: show or hide the peg-task card |
+| F10, Esc | Only with `-score` or `-scoreDemo`: F10 hides or brings back the score report, Esc closes it. It never opens while a task is running |
 
 The jaws turn yellow when closing would pick an object up. The dark disc on the board is under the tip.
 
 Switches are read from the Unity editor's own command line; opening the project from Unity Hub passes none. To use them, close the project and start the editor from a terminal, then press Play. macOS: `/Applications/Unity/Hub/Editor/6000.3.30f1/Unity.app/Contents/MacOS/Unity -projectPath <repo>/unity -case case_001`. Windows: `"C:\Program Files\Unity\Hub\Editor\6000.3.30f1\Editor\Unity.exe" -projectPath <repo>\unity -case case_001`.
 
 Command-line switches: `-sessionsDir <path>`, `-mode practice|assessed` (lowercase), `-case <case_id>`, `-assetsDir <path>`, `-wsPort <n>` (default 8765), `-replay <path or session_id>` (or `-replay` as the last switch for the newest session), `-replayLoop`, `-noBootstrap` (builds nothing), `-overlayDebug` (hand test only: F1 quiz, F2 caption, F3 hint and label, F4 clear, Shift+F4 bad input; it ignores the mode, so not in an assessed attempt or the demo).
+
+Draft, off unless given, desktop only ([docs/hud-and-score.md](docs/hud-and-score.md)): `-hud` adds a task card for the peg board (hidden in the anatomy view and during chole_cvs); `-score <file>` opens that score JSON in a report window at launch, with the file path and "not an attempt from this run" (a file name with `synthetic` also gets a SAMPLE banner); `-scoreDemo` opens a built-in fake report.
 
 ## Telemetry (Contract 2 and 4)
 - Session files: `sessions/<session_id>.jsonl`, UTF-8, one JSON object per line.

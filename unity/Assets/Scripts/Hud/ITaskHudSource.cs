@@ -5,7 +5,7 @@ namespace SurgSim.Hud
     /// <summary>
     /// What the in-task HUD reads. Pull model: the HUD asks every frame, the source answers from its own
     /// state. Nothing here is a score. Every member must be cheap and must not allocate.
-    /// Implemented by PegTransferHudSource (reads PegTransferTask) and FeedHudSource (reads TaskHudFeed).
+    /// Implemented by PegTransferHudSource (reads PegTransferTask).
     /// </summary>
     public interface ITaskHudSource
     {
@@ -53,5 +53,14 @@ namespace SurgSim.Hud
     public interface ITaskHudStepDetail
     {
         string GetStepDetail(int index);
+    }
+
+    /// <summary>
+    /// Optional. A source that is only valid in some scene states implements this. The HUD hides the card while
+    /// Showable is false. Polled every frame: must be cheap.
+    /// </summary>
+    public interface ITaskHudGate
+    {
+        bool Showable { get; }
     }
 }

@@ -16,6 +16,8 @@ namespace SurgSim.Hud
     /// Takes no mouse input: no GraphicRaycaster, every graphic has raycastTarget false and the group blocks
     /// nothing. Fades to a low alpha while an instrument tip is under the card (tips found through
     /// SurgSim.ITelemetryTool, rescanned every 2 s). F6 toggles Visible. With Source null it shows nothing.
+    /// A source that implements ITaskHudGate is shown only while its Showable is true (the peg source: peg task
+    /// active, board visible, DesktopInput.ShowHud on). Desktop only: a screen-space canvas, not drawn in a headset.
     /// More steps than fit in the band: the list scrolls to keep the current step in view.
     /// Uses unscaled time throughout, so it keeps working while the overlay holds Time.timeScale at 0.
     /// </summary>
@@ -185,12 +187,15 @@ namespace SurgSim.Hud
         {
             if (!built) return;
 
+#if ENABLE_LEGACY_INPUT_MANAGER
             if (toggleKey != KeyCode.None && Input.GetKeyDown(toggleKey)) Visible = !Visible;
+#endif
 
             if (Source == null && AutoBindPegTask) TryAutoBind();
 
             ITaskHudSource src = Source;
-            bool show = Visible && src != null;
+            var gate = src as ITaskHudGate;
+            bool show = Visible && src != null && (gate == null || gate.Showable);
             if (panelGo.activeSelf != show) panelGo.SetActive(show);
             if (!show) return;
 
@@ -300,11 +305,12 @@ namespace SurgSim.Hud
                 topStrip.color = new Color(chipColor.r, chipColor.g, chipColor.b, 0.9f);
             }
 
-            // Timer m:ss.s, rebuilt only when the tenth changes.
+            // Timer m:ss.s, rebuilt only when the tenth changes. Rounded to the nearest tenth (not truncated), the
+            // same as the desktop status line's TaskTime.ToString("F1"), so both read the same number.
             double seconds = src.ElapsedSeconds;
             if (double.IsNaN(seconds) || seconds < 0.0) seconds = 0.0;
             if (seconds > 35999.0) seconds = 35999.0;
-            long tenths = (long)(seconds * 10.0);
+            long tenths = (long)Math.Round(seconds * 10.0, MidpointRounding.AwayFromZero);
             if (tenths != lastTenths)
             {
                 lastTenths = tenths;

@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using SurgSim.Core;
+using UnityEngine;
 
 namespace SurgSim.Hud
 {
@@ -7,9 +8,12 @@ namespace SurgSim.Hud
     /// Adapts PegTransferTask to the HUD. Reads public members only: Mode, Current, Drops, Steps and the board's
     /// peg counts. Steps are transfer_out then transfer_back. Elapsed time is TelemetryHub.TaskTime, so it is the
     /// same clock the session file uses. Assists are not reported (-1): the peg task has none.
-    /// Safe if the task is destroyed: every member then returns an idle value.
+    /// Safe if the task is destroyed: every member then returns an idle value and Showable is false.
+    /// Showable is true only while the task is active and enabled, its board is active in the scene and the
+    /// DesktopInput that drives this task has ShowHud on. So the card hides in the anatomy view (V hides the
+    /// board) and while the chole_cvs task runs (it turns ShowHud off), where peg numbers would be wrong.
     /// </summary>
-    public sealed class PegTransferHudSource : ITaskHudSource, ITaskHudStepStates, ITaskHudStepDetail
+    public sealed class PegTransferHudSource : ITaskHudSource, ITaskHudStepStates, ITaskHudStepDetail, ITaskHudGate
     {
         static readonly string[] DefaultSteps = { "transfer_out", "transfer_back" };
 
@@ -18,12 +22,46 @@ namespace SurgSim.Hud
         int cacheA = -1, cacheB = -1;
         string cacheText;
 
+        DesktopInput desktop;
+        float nextDesktopScan;
+
         public PegTransferHudSource(PegTransferTask task)
         {
             this.task = task;
         }
 
         public string TaskId { get { return PegTransferTask.TaskId; } }
+
+        public bool Showable
+        {
+            get
+            {
+                if (task == null || !task.isActiveAndEnabled) return false;
+                if (task.Board == null || !task.Board.gameObject.activeInHierarchy) return false;
+                DesktopInput d = FindDesktop();
+                return d != null && d.ShowHud;
+            }
+        }
+
+        // The DesktopInput whose Task is this task. Cached; while none is found, rescans at most once a second.
+        DesktopInput FindDesktop()
+        {
+            if (desktop != null && desktop.Task == task) return desktop;
+            desktop = null;
+            float now = Time.unscaledTime;
+            if (now < nextDesktopScan) return null;
+            nextDesktopScan = now + 1f;
+            DesktopInput[] all = Object.FindObjectsByType<DesktopInput>(FindObjectsSortMode.None);
+            for (int i = 0; i < all.Length; i++)
+            {
+                if (all[i] != null && all[i].Task == task)
+                {
+                    desktop = all[i];
+                    break;
+                }
+            }
+            return desktop;
+        }
 
         public string Mode
         {
