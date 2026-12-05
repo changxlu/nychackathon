@@ -1,6 +1,6 @@
 # Curated gallbladder cases
 
-From the repository root, run `git lfs pull --include="assets/case_*/*.glb"`. Load a case manifest such as [case_001](../assets/case_001/manifest.json) or [case_002](../assets/case_002/manifest.json) and resolve each mesh path relative to it. The two meshes are in meters with shared coordinates. Display **Not for clinical use** in any scan-derived view.
+From the repository root, run `git lfs pull --include="assets/case_*/*.glb"`. Load a case manifest such as [case_001](../assets/case_001/manifest.json) [case_002](../assets/case_002/manifest.json) or [case_003](../assets/case_003/manifest.json) and resolve each mesh path relative to it. The two meshes are in meters with shared coordinates. Display **Not for clinical use** in any scan-derived view.
 
 ## Build from a local segmentation
 
@@ -53,6 +53,26 @@ The builder refuses to overwrite, so delete `assets/case_002` before rebuilding.
 
 The liver label centroid lies 64 mm to the patient's right of the CT body centroid, 72 mm right of the aorta and 104 mm right of the stomach, and the reference slice shows the liver on the side marked R. Both meshes are watertight. The gallbladder label has two connected components and the builder keeps the larger one. The mask's NIfTI header leaves spatial units unspecified; the 1.5 mm spacing and the dimensions above confirm millimeters.
 
+## Reproduce case_003 (MRI)
+
+case_003 is the first MRI case: scan `amos_0545` from [AMOS22](https://doi.org/10.5281/zenodo.7155725) (Ji et al., CC BY 4.0), 1.41 × 1.5 × 1.41 mm voxels, read from the AMOS22-Lite mirror pinned at revision `7f51487c26d7a8a93b644e27285d14716f5b6704`. The mirror only reorients the source volumes to RAS. `fetch_case.py` range-reads that scan (13,757,325 bytes, SHA-256 `1fba9eccbf18e1f64f21271174fb7398cdcb64c585fd011a0ac929ecca09352f`) and its mask (103,331 bytes, SHA-256 `0da97e160dcbbfb9826b870e612d866c66f98862f3f5f8075c254169cdaa3a87`). AMOS22 labels are liver 6 and gallbladder 4, selected with `--labels amos22`.
+
+```sh
+python pipeline/fetch_case.py amos_0545 /tmp/amos --dataset amos22-mri
+python pipeline/build_case.py /tmp/amos/amos_0545/mask.nii.gz assets/case_003 --labels amos22 --modality MR \
+    --source "AMOS22 MRI amos_0545, Ji et al., https://doi.org/10.5281/zenodo.7155725"
+python pipeline/reference/render_slice.py /tmp/amos/amos_0545 pipeline/reference/case_003.png \
+    --case-id case_003 --modality MR --credit "AMOS22, Ji et al."
+```
+
+| Check | Liver | Gallbladder |
+|---|---|---|
+| Triangles (scene total 36,000) | 30,000 | 6,000 |
+| Mesh extent R × S × A, mm | 187.1 × 139.1 × 157.4 | 66.0 × 42.9 × 53.9 |
+| Mesh volume / label volume, ml | 1097 / 1100 | 25.2 / 26.1 |
+
+The liver label centroid lies 164 mm to the patient's right of the spleen's. Both meshes are watertight, neither label touches the edge of the scan, and the gallbladder label is one connected component. The case has no cystic duct, cystic artery or common bile duct: `model_cystic.py` needs a portal vein label, which AMOS22 does not have. The viewer marks the case as MRI with a lower-confidence notice.
+
 ## Vertex normals
 
 Every bundle GLB carries a glTF `NORMAL` attribute (unit length, one per vertex, outward), so Unity and other importers shade the surfaces without deriving normals. `build_case.py` writes them for new cases. The four existing files were rewritten in place with identical vertex positions and triangle indices:
@@ -81,8 +101,47 @@ Rerunning replaces the three tubes. They are placed from the case's own labels:
 
 The cystic duct and artery are 8 mm apart at the gallbladder and 21 mm apart at their far ends, so the three tubes and the liver edge bound an open hepatocystic triangle. Sizes are typical textbook values, not measurements of this patient. Each tube is 600 triangles, watertight, with normals, and shares the case origin. No tube vertex lies inside the liver surface. The tubes do touch labels that are not exported as meshes: the cystic duct grazes the duodenum label for about 3 mm, the bile duct wall touches the portal vein label near the hilum, and about 12 mm of the bile duct near its lower end lies in the pancreas label. Also, and the cystic duct and artery start inside the gallbladder so they join its surface. The course has not been reviewed by a clinician. There is no hepatic artery, so the cystic artery's far end is free. `case_002` has none of the three.
 
+## Surrounding organs (context)
+
+`add_context.py` adds stomach, colon, duodenum, pancreas and the portal and splenic vein from the same TotalSegmentator mask to an existing bundle, as non-critical `auto` structures at 800 to 1,500 triangles each (5,400 per case). Only the largest connected piece of each label is kept and smoothing thins narrow parts, so these are visual context, not measured anatomy.
+
+```bash
+cd pipeline && python add_context.py /path/to/s0306/mask.nii.gz ../assets/case_001
+```
+
+case_003 uses the AMOS22 labels (`--labels amos22`), which cover stomach, duodenum and pancreas but not the colon or the portal vein (3,100 triangles added).
+
+## Public datasets checked
+
+Only sources whose license allows commercial use with attribution are built into cases. Licenses were read from each dataset's DOI record or dataset card in December 2026.
+
+| Dataset | Scans | Labels useful here | License | Status |
+|---|---|---|---|---|
+| [TotalSegmentator CT v2.0.1](https://doi.org/10.5281/zenodo.10047292) | 1,228 CT | 117 structures, incl. portal vein, duodenum, pancreas | CC BY 4.0 | Used: case_001, case_002 |
+| [AMOS22](https://doi.org/10.5281/zenodo.7155725) | 300 CT and 60 MRI with public labels | 15 organs | CC BY 4.0 | Used: case_003 (MRI) |
+| Medical Segmentation Decathlon, Task08 hepatic vessel | 443 CT | Liver vessels, incompletely labeled | CC BY-SA 4.0 | Not used: share-alike would apply to derived meshes |
+| [PANORAMA](https://doi.org/10.5281/zenodo.13715870) | 2,238 CT | Common bile duct, arteries, veins (machine-generated) | CC BY-NC 4.0 | Not usable: non-commercial |
+| TotalSegmentator MRI | 298 MRI | 56 structures | CC BY-NC-SA 2.0 | Not usable: non-commercial |
+| CHAOS | 40 CT and MRI | Liver, kidneys, spleen | CC BY-NC-SA 4.0 | Not usable: non-commercial |
+
+Gaps no checked dataset fills under a usable license: cystic duct and cystic artery labels (none found anywhere), common bile duct labels (PANORAMA only), and MRI with a portal vein label. Those structures stay hand-modeled.
+
 ## Geometry and attribution
 
 The two surfaces share the gallbladder mask's centroid as their origin. The exporter applies the NIfTI affine to obtain RAS millimeters, subtracts the shared origin, then exports `(R, S, -A) * 0.001`. The liver centroid lies rightward of the independently labeled aorta and stomach in the original case. The origin alone cannot serve as a patient midline. The two-organ scene totals 36,000 triangles. The underlying masks contain no cystic duct or cystic artery labels. This bundle supports anatomy exploration and initial interaction integration. A CVS rehearsal requires additional structures and a reviewed teaching scene.
 
 Wasserthal et al., [TotalSegmentator dataset v2](https://zenodo.org/records/10047292), public de-identified CT. The source exporter uses the [CT-Lite mirror](https://huggingface.co/datasets/YongchengYAO/TotalSegmentator-CT-Lite). See also the [TotalSegmentator methods paper](https://doi.org/10.1148/ryai.230024). The derived meshes retain the source dataset's [CC BY 4.0 license](https://creativecommons.org/licenses/by/4.0/). Changes from source imaging consist of segmentation-to-surface conversion, smoothing, simplification, and coordinate conversion.
+
+## Site environments (the trainee's own OR)
+
+`build_site.py` turns a room scan exported from a phone app (LiDAR or photogrammetry; `.glb`, `.gltf`, `.obj` or `.ply` mesh) into a site bundle in the format of [contracts/environment.md](../contracts/environment.md). It needs Node for glTF-Transform.
+
+```bash
+python pipeline/build_site.py my_room.glb sites/site_my_or --source "Dr. X, OR 3, Polycam LiDAR" --table 1.2 -0.4
+```
+
+- LiDAR scans are already in meters and +Y up. Use `--scale` and `--up z` for exports that are not; the script warns if the room does not measure like a room.
+- `--table X Z` puts the origin under the operating table. Without it the origin is the room centre.
+- Output goes to the git-ignored `sites/` folder ; do not commit a private scan. Scan an empty room: no people, no patient information.
+- Tested on the Charité download as a stand-in, as glTF and as a Z-up OBJ. Not yet tested on a real phone scan export.
+

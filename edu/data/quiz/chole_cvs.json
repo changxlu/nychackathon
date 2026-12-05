@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "task_id": "chole_cvs",
+  "cards": [
+    {
+      "id": "q_cvs_triangle",
+      "kind": "quiz",
+      "on": "step_complete:retract_gallbladder",
+      "text": "Which triangle must be cleared next?",
+      "options": ["Hepatocystic triangle", "Hesselbach's triangle", "Femoral triangle"],
+      "answer": 0,
+      "anchor": "gallbladder",
+      "highlight": ["gallbladder"],
+      "ttl_s": 18
+    },
+    {
+      "id": "q_cvs_plate",
+      "kind": "quiz",
+      "on": "step_complete:clear_triangle",
+      "text": "How much gallbladder comes off the liver bed?",
+      "options": ["The lower third", "The upper third", "All of it"],
+      "answer": 0,
+      "anchor": "gallbladder",
+      "highlight": ["gallbladder", "liver"],
+      "ttl_s": 18
+    },
+    {
+      "id": "q_cvs_two_structures",
+      "kind": "quiz",
+      "on": "step_complete:expose_cystic_plate",
+      "text": "How many structures should enter the gallbladder?",
+      "options": ["Two", "One", "Three"],
+      "answer": 0,
+      "anchor": "cystic_duct",
+      "highlight": ["cystic_duct", "cystic_artery"],
+      "ttl_s": 18
+    },
+    {
+      "id": "c_cvs_pause",
+      "kind": "caption",
+      "on": "step_complete:critical_view",
+      "text": "Pause. Confirm all three criteria before you clip.",
+      "ttl_s": 8
+    },
+    {
+      "id": "q_touch_duct",
+      "kind": "quiz",
+      "on": "critical_contact:cystic_duct",
+      "text": "Which structure did you just touch?",
+      "options": ["Cystic duct", "Common bile duct", "Cystic artery"],
+      "answer": 0,
+      "anchor": "cystic_duct",
+      "highlight": ["cystic_duct"],
+      "ttl_s": 15
+    },
+    {
+      "id": "q_touch_artery",
+      "kind": "quiz",
+      "on": "critical_contact:cystic_artery",
+      "text": "Which structure did you just touch?",
+      "options": ["Cystic artery", "Cystic duct", "Hepatic artery"],
+      "answer": 0,
+      "anchor": "cystic_artery",
+      "highlight": ["cystic_artery"],
+      "ttl_s": 15
+    }
+  ],
+  "faq": [
+    {"topic": "controls", "keywords": ["switch", "tool", "grasper", "hook"], "answer": "Press Tab to switch tools. Q selects the left one, E the right."},
+    {"topic": "controls", "keywords": ["jaw", "close", "open", "grab"], "answer": "Left click or Space closes and opens the jaws."},
+    {"topic": "safety", "keywords": ["clinical", "patient", "real"], "answer": "This is simulated training on a public, de-identified scan. It is not for clinical use."},
+    {"topic": "technique", "keywords": ["critical", "view", "safety", "cvs", "criteria"], "answer": "Three things: the triangle cleared, the lower third off the liver, and only two structures entering the gallbladder."},
+    {"topic": "technique", "keywords": ["clip", "cut", "divide", "when"], "answer": "Not until the critical view is confirmed. Pause and check it from two views first."},
+    {"topic": "technique", "keywords": ["retract", "fundus", "pull"], "answer": "Lift the fundus up and over the liver, then pull the neck out to the side to open the triangle."}
+  ]
+}
