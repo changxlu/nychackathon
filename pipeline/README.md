@@ -137,6 +137,27 @@ The `chole_cvs` task (laparoscopic cholecystectomy up to the critical view of sa
 
 The two meshes are listed under `dissection` in the manifest and the path file under `centerlines`, not under `structures`, so a loader that reads only `structures` is unchanged. Neither mesh is in `contracts/ids.json`: B and C decide whether contact with them is reported. `model_cystic.py` also keeps at least 4.5 mm between the duct and artery walls, so a 4.4 mm grasper jaw can hold one without the other; where the default artery course is tighter it moves the artery's entry along the gallbladder, then its origin up the trunk. None of this has been reviewed by a clinician or loaded in Unity ([Reproduce case_004](#reproduce-case_004)). `case_002` has none: there the script's tubes pass through the liver.
 
+### Step target points for scripted playback
+
+`step_targets.json` (manifest key `step_targets`, optional) gives the points an instrument visits in each of the eight `chole_cvs` steps, for B's demo keys that play a step at human pace. Case space: meters, same axes and origin as the GLBs (+x patient right, +y head, +z back). Built from the bundle alone:
+
+```
+cd pipeline && python step_targets.py ../assets/case_001
+```
+
+| Step | Fields |
+|---|---|
+| `retract_gallbladder` | `grasp` on the gallbladder wall a third of the way from the neck, clear of the liver; `pivot` at the neck; `pull_dir` to the patient's right and toward the feet; `fundus` |
+| `clear_triangle` | `sweep`: stations along the midline between duct and artery, each with the `front` and `back` face of the fat cover |
+| `expose_cystic_plate` | 5 `points` spread over `cystic_plate.glb`, neck end first, each with the `normal` toward the gallbladder |
+| `critical_view` | `look_at` and the two camera directions, `front` and `back` |
+| `clip_duct`, `clip_artery` | 3 `clips`: one on the gallbladder side, two on the side that stays. Each has `s` (centreline fraction, 0 at the gallbladder end), `pos`, `tangent`, and `approach` (unit vector from the tube toward the front, at right angles to it) |
+| `divide_duct`, `divide_artery` | `cut` between the first and second clip, same fields |
+
+In `case_001` neighbouring clips are 4.3 to 5.9 mm apart (B's `MinDivideGap` is 4 mm), every stop is outside the gallbladder, and the nearest stop is 5.6 mm from the common bile duct wall. The clip layout is a common teaching layout, an assumption with no cited source. Nothing here is scored, no clinician has reviewed it, and it is untested in Unity. Not for clinical use.
+
+`case_004` has no file: its cystic duct runs alongside the common bile duct, leaving 5 mm of duct between the gallbladder wall and a point 4 mm from the bile duct, too short for three clips and a cut. The script stops with an error there. The duct course has to change first.
+
 ## Surrounding organs (context)
 
 `add_context.py` adds stomach, colon, duodenum, pancreas and the portal and splenic vein from the same TotalSegmentator mask to an existing bundle, as non-critical `auto` structures at 800 to 1,500 triangles each (5,400 per case). Only the largest connected piece of each label is kept, loose slivers of under four triangles left by decimation are dropped (so a mesh can be a few triangles under its limit) and smoothing thins narrow parts, so these are visual context, not measured anatomy.
