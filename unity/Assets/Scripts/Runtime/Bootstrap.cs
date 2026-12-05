@@ -76,6 +76,9 @@ namespace SurgSim
             chole.Left = left;
             chole.Right = right;
             chole.Cam = cam;
+
+            // Operating room around any loaded case ("-site <site_id>", contracts/environment.md). Display only.
+            root.AddComponent<SurgSim.Room.SiteRoomStage>();
         }
 
         static Grasper MakeGrasper(string toolId, Vector3 pivot, Vector3 home, Color color)

@@ -9,9 +9,9 @@ Simulated training. Not for clinical use. Covering tissue, CVS proxies, clips an
 - Steps go only through `CholeCvsTask.Complete`: at most once per session, only while the task runs, in any order.
 - `TubeClips` is the only writer of `clip_placed:<structure_id>`. `TubeDivision` ends the task once both cystic tubes are cut.
 - Play-mode autopilot: `unity/cs-tests/playmode/CholeStepsAutopilot.cs` (clean run, flawed run, assessed-mode HUD check). Recorded-file checker: `unity/tools/check_chole_steps.py`.
-- Play-tested headless (Unity 6000.3.30f1, case_001, main after PRs 154, 156 and 158): `CholeStepsAutopilot` writes 7 of 8 steps once each in the clean run, and only `retract_gallbladder` in the flawed run. `check_chole_steps.py` finds 0 errors on both sessions.
-- **`critical_view` is unverified: it cannot be reached today.** From the fixed task camera, the gallbladder neck lies about 20 mm in front of every cystic artery sight sample, at rest and at 35 degrees of retraction alike (0 of 4 clear; duct 5 of 5). Retraction pivots about the neck, so the neck never moves out of the line. The step is never written, so this is a missing step, not a false pass. A fix needs neck (infundibulum) traction or a second view.
-- **Steps 5 to 8 (clips, division) do not wait for `critical_view`.** A run can clip and divide with no CVS. Whether that should gate the steps or be flagged by the scorer is a question for C.
+- Play-tested headless (Unity 6000.3.30f1, case_001, main 1943f82 plus neck traction): `CholeStepsAutopilot` writes all 8 steps once each in the clean run (0 drops), and only `retract_gallbladder` in the flawed run. `check_chole_steps.py` finds 0 errors. The clean run also writes one `critical_contact:cystic_artery` from the scripted hook during dissection, as main does without this change.
+- **`critical_view` needs neck traction.** Fundus retraction alone pivots about the neck, so from the task camera the neck stays in front of the cystic artery: 0 of 5 artery sight points are clear at any of 8 pull directions at 45 or 60 degrees, and 1 of about 560 reachable scope pan and zoom poses clears it. Holding the gallbladder neck with the right grasper and pulling it toward the patient's right (`GallbladderRetraction`, neck traction) clears all 5. The autopilot reaches it with an 11 mm neck pull.
+- **Steps 5 to 8 (clips, division) do not wait for `critical_view`.** C (PR 166): do not gate in Unity; the scorer flags a clip or cut before `critical_view`.
 - Hold timers count at most 0.05 s per frame, so one slow frame cannot complete a CVS hold or a patch's hook dwell. A division counts only if the clips on that tube also pass the clip step's gap rule (`HasDivideGap`).
 
 ## 2. Steps and conditions
@@ -52,6 +52,8 @@ Simulation parameters, not clinical values. Several decide step events.
 | `PlateU` | 0.72, 0.82, 0.92 (rest-pose long axis, 0 fundus, 1 neck) | DissectionPatches |
 | `PlateSearchM` | 0.04 m | DissectionPatches |
 | `RetractMinDeg` | 20 degrees (also the dissection gate) | GallbladderRetraction |
+| `MaxNeckShiftM` | 0.012 m (neck traction, largest shift) | GallbladderRetraction |
+| `NeckShiftSpeedMPerS`, `NeckReturnSpeedMPerS` | 0.04, 0.02 m/s | GallbladderRetraction |
 | `HoldS` | 1.0 s | CholeCvsTask |
 | `SightSamplesPerTube` | 5 | CvsProxies |
 | Sight scan step | 0.05 (s from 0.05 to 0.95) | CvsProxies |
@@ -76,13 +78,14 @@ Simulation parameters, not clinical values. Several decide step events.
 - Divided stumps do not separate or move. The gap is a mesh copy without the triangles within `CutGapHalfM` of the cut, and the capsule holding the cut is disabled, so the contact gap can be up to one capsule (1/8 of the tube) wide.
 - Hook dwell never decays and continuous activation counts the same as short bursts.
 - Retraction is one grasper turning the gallbladder about one pivot; only the angle is checked, not the direction.
+- Neck traction shifts the whole gallbladder rigidly, up to 12 mm. The cystic duct and artery do not move with it, so at full shift the neck sits up to 12 mm from the tubes' gallbladder ends. Proxy 3 counts sight lines only; the shift direction is not checked.
 - The clip rule (2 clips, 4 mm) and the divide rule (one clip each side) are simulation rules. The clinical review found no published clip count.
 - Clinical background, for limits only (GJ19, opened in this run): the view has three components, all required, and two windows alone are not the view; it is checked from front and back and reconfirmed at a time out; the cystic duct to bile duct junction need not be exposed; hook current in short bursts at 2 to 3 s intervals.
 
 ## 6. Scripted run vs human
 
-- A script can reach steps 1, 2, 3, 5, 6, 7 and 8: tips move freely inside the reach box, tools have no solid collider, and every action is a method call (`SetClosed`, `Act`, `ActionHeld`).
-- Step 4 by script depends on proxy 3: some pull direction must move the gallbladder out of every chosen sight line. Unknown until Play mode. The autopilot tries four fundus pulls of 35 degrees (patient right and up, up, right, anterior) and logs proxy counts for each. If none works, a human or a geometry change is needed.
+- A script can reach steps 1 to 8: tips move freely inside the reach box, tools have no solid collider, and every action is a method call (`SetClosed`, `Act`, `ActionHeld`).
+- A script reaches step 4 too: after dissection the autopilot gives the right hand its grasper, takes the gallbladder neck and pulls it 11 mm toward the patient's right (`NeckPull`; other directions are tried only if that fails, each logged). A clean run that writes any `drop` fails.
 - The autopilot reaches patches through tissue. A human must see them: `DissectionPatches` logs how many patch surfaces the camera sees at rest.
 - A human also needs the C key for the clip applier (bound by the rack, missing from the HUD key line) and fine depth control to keep the hook about 4.5 mm off a tube.
 - Autopilot phases: clean run (8 steps once each, 3 duct and 2 artery `clip_placed` lines with `clip_applier`, one repeat fire that places nothing, 2 scissors cuts, `task_end` by `TubeDivision`); flawed run (no dissection, one duct clip, a cut beyond it, `EndTask`: `clip_placed` and `cut` present, no `clip_duct`, `divide_duct`, `clear_triangle` or `critical_view`); assessed mode (no part HUD text). A failed check prints a line with FAILED; the last line starts with `end:`.
