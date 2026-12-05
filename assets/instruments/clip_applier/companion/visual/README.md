@@ -26,7 +26,7 @@ The grip is at `(0, −0.048018, −0.054008) m`, inside the proximal handle ape
 
 ### Clip state
 
-The socket `clip_applier_root/clip_applier_clip_mount` is at `(0,0,0.33665) m`. Its only child is the separate `clip_applier_clip`, with identity child transform. The `Formed` mesh target retains both original POSITION and NORMAL deltas. Use normalized weight `c` (if the Unity importer exposes a 0–100 blendshape, set `100*c`). On an authorized deployment event, hold the final morph and reparent only the clip, preserving its world pose. A clip-seat contact is not a tissue hit. No baked track is required or included.
+The socket `clip_applier_root/clip_applier_clip_mount` is at `(0,0,0.33665) m`. Its only child is the separate `clip_applier_clip`, with identity child transform. The `Formed` mesh target retains both original POSITION and NORMAL deltas. Use normalized weight `c`. The [project-pinned glTFast morph builder](https://github.com/needle-mirror/com.unity.cloud.gltfast/blob/049f834773768da9069e5b7a9148b4c3082fa14c/Runtime/Scripts/MorphTargetsGenerator.cs#L442-L446) authors its full shape at **1**, not 100. For another importer, verify the actual frame weight before use. On an authorized deployment event, hold the final morph and reparent only the clip, preserving its world pose. A clip-seat contact is not a tissue hit. No baked track is required or included.
 
 ## Validation and limits
 

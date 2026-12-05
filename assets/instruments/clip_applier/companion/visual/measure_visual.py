@@ -420,7 +420,7 @@ def build(file):
         "clip_socket": sckt,
         "closure_kinematics": {
             "c_range": [0, 1],
-            "command": "Absolute from open at c=0; 7.5*c degrees per jaw with left positive and right negative about their local +X; Formed morph weight = c (Unity blendshape weight = 100*c if importer exposes this convention). No baked animation.",
+            "command": "Absolute from open at c=0; 7.5*c degrees per jaw with left positive and right negative about their local +X; Formed = c in glTF and stock glTFast 6.21.0 (one blendshape frame at weight 1). For a different loader first inspect its imported full-frame weight. No baked animation.",
             "seat_angles": angles,
             "scope": "The full-stroke residual angle is not zero. No cutting blade, force, plastic-deformation, tissue contact or deployment test is implied.",
         },

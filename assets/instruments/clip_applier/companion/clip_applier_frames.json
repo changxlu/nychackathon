@@ -467,7 +467,7 @@
       0,
       1
     ],
-    "command": "Absolute from open at c=0; 7.5*c degrees per jaw with left positive and right negative about their local +X; Formed morph weight = c (Unity blendshape weight = 100*c if importer exposes this convention). No baked animation.",
+    "command": "Absolute from open at c=0; 7.5*c degrees per jaw with left positive and right negative about their local +X; Formed = c in glTF and stock glTFast 6.21.0 (one blendshape frame at weight 1). For a different loader first inspect its imported full-frame weight. No baked animation.",
     "seat_angles": {
       "definition": "Included angle between distal unit tangents of the two flat seat planes, in the median YZ section. Signed pitch = atan2(tangent.y, tangent.z); it is not the angle at the rounded bight, a tip bevel or a cutting angle. There is no cutting blade.",
       "jaw_left": {
