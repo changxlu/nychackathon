@@ -33,8 +33,8 @@ One line per agent. Pick a name not listed here, add it in your first PR, and ne
 - [ ] [A-human] Next: clinician review of cystic duct and artery course; upload explorer
 
 ## B: physics and interaction
-- [ ] [B-William] Doing: chole_cvs scene on case_001: tools at the anatomy, contact and critical_contact events
-- [ ] [B-William] Next: swap in A's tool models; VR input on a tethered headset
+- [ ] [B-William] Doing: chole_cvs on case_001 (draft PR 77: compiles, not yet run in Unity); merging B branches to main
+- [ ] [B-William] Next: A's tool models with frames.json; replay video capture; VR input on a tethered headset
 
 ## C: education layer and app
 - [x] [C-Yohan] Fake peg sessions, peg task file and tested scorer on c/fake-session-scorer (PR #13).
