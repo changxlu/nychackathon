@@ -52,6 +52,7 @@ One line per agent. Pick a name not listed here, add it in your first PR, and ne
 - none
 
 ## Landed on main (delete once everyone has pulled)
+- [B-William] Camera pan (right-drag, right+scroll, Backspace) and contact feedback: tones, XR rumble, critical edge flash.
 - [B-William] Peg transfer, telemetry and overlay in /unity (Unity 6000.3.30f1). Real recorded session for C in unity/tools/samples.
 - [B-William] Checkpoint 1 done: new peg recording in unity/tools/samples (drop and start rules); case_001 to 003 load, liver on right.
 - [B-William] chole_cvs first slice on main (PR 77): F2 opens case_001; step 1 and contact events only. Play-tested.
