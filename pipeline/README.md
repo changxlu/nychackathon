@@ -115,15 +115,17 @@ TotalSegmentator does not label the cystic duct, cystic artery or bile duct, so 
 cd pipeline && python model_cystic.py /path/outside/repo/s0306/mask.nii.gz ../assets/case_001
 ```
 
-Rerunning replaces the three tubes. They are placed from the case's own labels:
+Rerunning replaces the five tubes. They are placed from the case's own labels:
 
 | ID | Course | Length | Width |
 |---|---|---|---|
-| `common_bile_duct` | Straight, 14 mm in front and to the right of the main portal vein axis, from the pancreas up to the liver hilum. The part above the cystic duct junction stands for the common hepatic duct. | 62 mm | 6 mm |
+| `common_bile_duct` | Straight, 14 mm in front and to the right of the main portal vein axis, from the pancreas up to the cystic duct junction. | 35 mm | 6 mm |
+| `common_hepatic_duct` | The same straight line continued from the junction up to the liver hilum. | 27 mm | 6 mm |
 | `cystic_duct` | From the gallbladder neck to the bile duct. | 31 mm | 4 mm |
 | `cystic_artery` | From a point beside the bile duct, 20 mm above the junction, to the gallbladder neck. | 20 mm | 2.5 mm |
+| `right_hepatic_artery` | Comes out from behind the common hepatic duct, passes through the cystic artery's origin and runs on toward the right lobe; at least 1 mm from the walls of the ducts. Only this stretch is modelled: it does not reach back to a hepatic artery trunk. | 24 mm | 3.5 mm |
 
-The cystic duct and artery are 8 mm apart at the gallbladder and 21 mm apart at their far ends, so the three tubes and the liver edge bound an open hepatocystic triangle. Sizes are typical textbook values, not measurements of this patient. Each tube is 600 triangles, watertight, with normals, and shares the case origin. No tube vertex lies inside the liver surface. The tubes do touch labels that are not exported as meshes: the cystic duct grazes the duodenum label for about 3 mm, the bile duct wall touches the portal vein label near the hilum, and about 12 mm of the bile duct near its lower end lies in the pancreas label. Also, and the cystic duct and artery start inside the gallbladder so they join its surface. The course has not been reviewed by a clinician. There is no hepatic artery, so the cystic artery's far end is free. `case_004` carries the same three tubes from the same command
+The cystic duct and artery are 8 mm apart at the gallbladder and 21 mm apart at their far ends, so the three tubes and the liver edge bound an open hepatocystic triangle. Sizes are typical textbook values, not measurements of this patient. Each tube is 600 triangles, watertight, with normals, and shares the case origin. No tube vertex lies inside the liver surface. The tubes do touch labels that are not exported as meshes: the cystic duct grazes the duodenum label for about 3 mm, the bile duct wall touches the portal vein label near the hilum, and about 12 mm of the bile duct near its lower end lies in the pancreas label. Also, and the cystic duct and artery start inside the gallbladder so they join its surface. The course has not been reviewed by a clinician. The cystic artery's far end lies on the right hepatic artery's axis. `case_004` carries the same three tubes from the same command
 
 ### What the critical view of safety needs around the tubes
 
@@ -135,7 +137,7 @@ The `chole_cvs` task (laparoscopic cholecystectomy up to the critical view of sa
 | `cystic_plate.glb` | 2, lower third of the gallbladder off the liver bed | The liver surface within 3 mm of the third of the gallbladder nearest the neck, lifted 0.3 mm off the liver. `auto`: cut from the case's own liver mesh. An open sheet, not watertight (8 and 24 cm²). | 244 / 585 |
 | `centerlines.json` | 3, two structures enter the gallbladder | For each tube: `radius_m` and 25 `points` in case space (meters, same axes and origin as the GLBs). Duct and artery run from the gallbladder to the bile duct side; the first points lie inside the gallbladder. | |
 
-The two meshes are listed under `dissection` in the manifest and the path file under `centerlines`, not under `structures`, so a loader that reads only `structures` is unchanged. Neither mesh is in `contracts/ids.json`: B and C decide whether contact with them is reported. `model_cystic.py` also keeps at least 4.5 mm between the duct and artery walls, so a 4.4 mm grasper jaw can hold one without the other; where the default artery course is tighter it moves the artery's entry along the gallbladder, then its origin up the trunk. None of this has been reviewed by a clinician or loaded in Unity ([Reproduce case_004](#reproduce-case_004)). `case_002` has none: there the script's tubes pass through the liver.
+The two meshes are listed under `dissection` in the manifest and the path file under `centerlines`, not under `structures`, so a loader that reads only `structures` is unchanged. Neither mesh is in `contracts/ids.json`: B and C decide whether contact with them is reported. `model_cystic.py` also keeps at least 4.5 mm between the duct and artery walls, so a 4.4 mm grasper jaw can hold one without the other; where the default artery course is tighter it moves the artery's entry along the gallbladder, then its origin up the trunk, then its origin round the bile duct. None of this has been reviewed by a clinician or loaded in Unity ([Reproduce case_004](#reproduce-case_004)). `case_002` has none: there the script's tubes pass through the liver.
 
 ### Step target points for scripted playback
 
@@ -156,7 +158,7 @@ cd pipeline && python step_targets.py ../assets/case_001
 
 In `case_001` neighbouring clips are 4.3 to 5.9 mm apart (B's `MinDivideGap` is 4 mm), every stop is outside the gallbladder, and the nearest stop is 5.6 mm from the common bile duct wall. The clip layout is a common teaching layout, an assumption with no cited source. Nothing here is scored, no clinician has reviewed it, and it is untested in Unity. Not for clinical use.
 
-`case_004` has no file: its cystic duct runs alongside the common bile duct, leaving 5 mm of duct between the gallbladder wall and a point 4 mm from the bile duct, too short for three clips and a cut. The script stops with an error there. The duct course has to change first.
+`case_004` has a file since its tubes were moved. Its gallbladder neck lies so close to the portal vein that the default course left 5 mm of cystic duct between the gallbladder wall and a point 4 mm from the bile duct, too short for three clips and a cut. `model_cystic.py` now requires 12.5 mm there: it swings the bile duct round to the front of the portal vein (5.8 mm in `case_004`), and if that is not enough joins the cystic duct lower. It also moves the cystic artery's origin toward the back of the bile duct when the artery would pass through the liver. `case_001` already had the room and is unchanged. In `case_004` the duct and artery walls are now 5.0 mm apart, the clips sit 4.5 to 5.9 mm apart and the nearest is 4.5 mm from the bile duct wall. The bile duct wall overlaps the liver surface by up to 2.4 mm at its hilum end and about a quarter of its length lies in the pancreas. Checked offline only, not reviewed by a clinician, not loaded in Unity.
 
 ## Surrounding organs (context)
 

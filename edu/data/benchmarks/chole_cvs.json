@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "task_id": "chole_cvs",
+  "label": "Simulated performance index",
+  "notice": "Simulated. Not a pass line, a level, a certification or a measure of clinical competence.",
+  "sources": {
+    "sages2026": "SAGES 2026 abstract: achievable benchmarks from 2,859 laparoscopic cholecystectomy videos at five centres. https://epostersonline.com/sages2026/node/2417?page=1",
+    "cholec80": "Cholec80: 80 operation videos by 13 surgeons; phase durations as reported for the dataset (Twinanda et al., EndoNet, IEEE Trans Med Imaging 2017). https://arxiv.org/abs/1602.03012",
+    "lapmentor": "LapMentor metrics possess limited construct validity. https://doi.org/10.1097/sih.0b013e31816366b9",
+    "sages": "SAGES Safe Cholecystectomy Program. https://www.sages.org/safe-cholecystectomy-program/",
+    "ochra": "Observational clinical human reliability analysis of laparoscopic cholecystectomy. https://pubmed.ncbi.nlm.nih.gov/15545569/",
+    "sparc": "Balasubramanian et al., spectral arc length (SPARC), J NeuroEngineering Rehabil 2015. https://doi.org/10.1186/s12984-015-0090-9"
+  },
+  "weights": {
+    "technical": 30,
+    "safety": 30,
+    "decisions": 20,
+    "communication": 10,
+    "learning": 10
+  },
+  "weights_basis": "Product decision by Yohan. No published scale uses these weights.",
+  "points_basis": "This simulator's own formulas, with no published source: a time earns reference divided by time, capped at full marks; a yes-or-no check earns all or nothing; an area is the mean of its scored measures; the index is the weighted mean over the areas that could be scored. Only the reference values are published.",
+  "step_times": [
+    {
+      "id": "dissection_time_s",
+      "label": "Dissecting the triangle",
+      "steps": ["clear_triangle", "expose_cystic_plate", "critical_view"],
+      "reference": 240,
+      "reference_kind": "achievable benchmark, real operations",
+      "source": "sages2026"
+    },
+    {
+      "id": "clip_cut_time_s",
+      "label": "Clipping and cutting",
+      "steps": ["clip_duct", "clip_artery", "divide_duct", "divide_artery"],
+      "reference": 168,
+      "reference_kind": "mean, real operations",
+      "source": "cholec80"
+    }
+  ],
+  "context": [
+    {"measure": "path_m", "text": "On another simulator (LapMentor), experienced surgeons moved the instruments 13.03 m in the full procedure and inexperienced ones 20.38 m. A different simulator and a longer procedure, so not scored against.", "source": "lapmentor"},
+    {"measure": "clips", "text": "Benchmark in real operations: five clips. This task asks for a clip on the duct and one on the artery, so the count is shown, not scored.", "source": "sages2026"},
+    {"measure": "critical_contacts", "text": "Real operations averaged 11 errors of all kinds, 4 of them consequential. Those are rater-counted errors, not contacts, so not scored against.", "source": "ochra"}
+  ],
+  "severity": {
+    "basis": "Assumption by C, following the injury pattern SAGES describes: clipping or cutting a structure other than the cystic duct or artery is the injury itself; touching one is a near miss.",
+    "severe": "clip or cut on a structure other than the cystic duct or cystic artery, or before the critical view",
+    "major": "contact with a critical structure other than the cystic duct or cystic artery",
+    "minor": "contact with the cystic duct or cystic artery"
+  },
+  "cystic": ["cystic_duct", "cystic_artery"],
+  "benchmark_met": {
+    "basis": "This simulator's own definition, used only to count attempts and re-tests: every scored time is at or under its published reference and no sourced safety rule is broken.",
+    "retests_days": [30, 90],
+    "retests_basis": "Product decision by Yohan: re-test at 30 and 90 days. A re-test counts if it is an attempt at least that many days after the benchmark was first met."
+  },
+  "not_measured": {
+    "technical": ["Tissue-handling force has no published safe limit, so it is shown and not scored."],
+    "communication": ["Team briefing: no scene for it yet.", "Consent conversation: no scene for it yet.", "No published standard says how many spoken calls a case needs, so the counts are shown and not scored."]
+  },
+  "framework": {
+    "reference": "ACGME Surgery Milestones, second revision, January 2019",
+    "source": "https://www.acgme.org/globalassets/pdfs/milestones/surgerymilestones.pdf",
+    "notice": "Simulated. The areas are listed beside the ACGME subcompetencies they relate to, for a program's own use. ACGME states the Milestones are designed only for evaluating residents in ACGME-accredited programs, and a Milestone level is selected by the program. Nothing here assigns, predicts or implies a Milestone level.",
+    "basis": "Mapping by C. The subcompetency names are ACGME's; which area relates to which is not from ACGME.",
+    "areas": {
+      "technical": [
+        "Patient Care 3: Intra-Operative Patient Care - Technical Skills",
+        "Patient Care 2: Intra-Operative Patient Care - Performance of Procedures"
+      ],
+      "safety": [
+        "Systems-Based Practice 1: Patient Safety and Quality Improvement",
+        "Patient Care 3: Intra-Operative Patient Care - Technical Skills"
+      ],
+      "decisions": [
+        "Patient Care 1: Patient Evaluation and Decision Making",
+        "Medical Knowledge 2: Anatomy"
+      ],
+      "communication": [
+        "Interpersonal and Communication Skills 2: Interprofessional and Team Communication",
+        "Interpersonal and Communication Skills 1: Patient and Family-Centered Communication",
+        "Professionalism 4: Self-Awareness and Help-Seeking"
+      ],
+      "learning": [
+        "Practice-Based Learning and Improvement 2: Reflective Practice and Commitment to Personal Growth"
+      ]
+    }
+  }
+}
