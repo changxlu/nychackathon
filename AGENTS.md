@@ -105,7 +105,7 @@ Each owner fills in their line in their first PR and keeps it true.
 ```
 `tissue` is one of `soft`, `duct`, `vessel`, `bone`, `rigid`. `origin` is `auto` or `hand_modeled`.
 Optional `"surfaces":[{"id":"body","mesh":"body.glb","origin":"auto","back_z_m":0.19}]`: display-only meshes in case space (the patient's skin). Not structures: no collider, no contact events, no scoring. `back_z_m` is the back of the patient, the plane that rests on the table.
-Optional `"dissection":[{"id":"hepatocystic_fat","mesh":"hepatocystic_fat.glb","origin":"hand_modeled"},{"id":"cystic_plate","mesh":"cystic_plate.glb","origin":"auto"}]` and `"centerlines":"centerlines.json"`: the tissue a `chole_cvs` learner clears or exposes, and each tube's path (`{"tubes":[{"id","radius_m","points":[[x,y,z],...]}]}`, case space, meters). Not structures; B decides how to use them.
+Optional `"dissection":[{"id":"hepatocystic_fat","mesh":"hepatocystic_fat.glb","origin":"hand_modeled"},{"id":"cystic_plate","mesh":"cystic_plate.glb","origin":"auto"}]` and `"centerlines":"centerlines.json"`: the tissue a `chole_cvs` learner clears or exposes, and each tube's path (`{"tubes":[{"id","radius_m","points":[[x,y,z],...]}]}`, case space, meters). Not structures; B decides how to use them. Optional `"step_targets":"step_targets.json"`: instrument target points per `chole_cvs` step for scripted playback, case space, meters; reference only, never scored (fields: `pipeline/README.md`).
 
 ### Contract 2: telemetry (B to C)
 First line of every session:
@@ -261,3 +261,4 @@ Paste this at the start of each agent session:
 - [00:53] [A-devin] Case manifests may list display-only `surfaces` (body.glb, the skin). B: never give a surface a collider or report contact with it; structures are unchanged.
 - [02:50] [A-devin] case_001 and case_004 manifests add optional `dissection` (hepatocystic_fat, cystic_plate meshes) and `centerlines` (tube paths). Loaders reading only `structures` are unaffected. case_004 cystic_artery.glb moved.
 - [03:00] [C-Yohan] Contract 4 adds the `task_launch` reply (accepted, or refused with a closed reason; mid-task is refused, not ignored) and `contracts/commands.schema.json`. Socket only, never in session files. No schema_version bump.
+- [03:30] [A-devin] case_001 manifest adds optional `step_targets` (step_targets.json: grasp, sweep, clip and cut points per chole_cvs step, for scripted playback). Reference only, not scored. case_004 has none: its cystic duct lies too close to the bile duct.
