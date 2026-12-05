@@ -111,12 +111,13 @@ def upright(mesh, ceiling):
     mesh.transform(turn)
     heights = (np.asarray(mesh.vertices)[faces].mean(axis=1))[:, 1]
     level = np.abs(np.asarray(mesh.triangle_normals)[:, 1]) > 0.9  # the normals turned with the mesh
-    # floor and ceiling: the largest level surface in the lower half and in the upper half of the room
+    # floor and ceiling: the lowest and the highest large level surface, so a big table top is not the floor
     low, high = np.percentile(heights[level], [1, 99])
     share, edges = np.histogram(heights[level], bins=60, range=(low, high), weights=area[level])
-    if share[:30].max() == 0 or share[30:].max() == 0:
+    big = np.flatnonzero(share > 0.3 * share.max())
+    if big[0] >= 30 or big[-1] < 30:
         raise ValueError("Could not find both floor and ceiling in the video; film them too")
-    span = edges[30 + share[30:].argmax()] - edges[share[:30].argmax()]
+    span = edges[big[-1]] - edges[big[0]]
     mesh.scale(ceiling / span, center=(0, 0, 0))
     return mesh
 
