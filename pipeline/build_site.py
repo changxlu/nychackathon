@@ -64,15 +64,17 @@ def usd_base_colour(material, scan, archive):
 
     surface = material.ComputeSurfaceSource()[0] if material else None
     colour = surface.GetInput("diffuseColor") if surface else None
-    if not colour or not colour.HasConnectedSource():
+    # the attribute that really produces the colour, looking through any node graph in between
+    sources = [a for a in colour.GetValueProducingAttributes() if a.GetPrim() != surface.GetPrim()] if colour else []
+    if not sources:
         return None
-    file = UsdShade.Shader(colour.GetConnectedSource()[0].GetPrim()).GetInput("file")
+    file = UsdShade.Shader(sources[0].GetPrim()).GetInput("file")
     resolved = file.Get().resolvedPath if file and file.Get() is not None else ""
     # USD resolves the path against the layer that names it; only images inside this archive are read
-    start = str(scan.resolve()) + "["
-    if not (resolved.startswith(start) and resolved.endswith("]")):
+    package, _, inner = resolved.partition("[")
+    if not (inner.endswith("]") and Path(package).is_file() and Path(package).samefile(scan)):
         return None
-    member = resolved[len(start):-1].split("[")[-1].rstrip("]")
+    member = inner[:-1].split("[")[-1].rstrip("]")
     if member not in archive.namelist() or archive.getinfo(member).file_size > 256 * 1024 ** 2:
         return None
     with archive.open(member) as data:
@@ -105,11 +107,11 @@ def usdz_to_glb(scan, out):
             # fan-triangulate, keeping for each corner its position in the face-vertex list and its face
             start = np.concatenate([[0], np.cumsum(counts)[:-1]])
             fans = [np.stack([np.full(n - 2, s), s + np.arange(1, n - 1), s + np.arange(2, n)], axis=1)
-                    for s, n in zip(start, counts)]
+                    for s, n in zip(start, counts) if n >= 3]  # faces with fewer than 3 corners are skipped
+            if not fans:
+                continue
             corners = np.concatenate(fans)
             face_of = np.repeat(np.arange(len(counts)), np.maximum(counts - 2, 0))
-            if len(corners) == 0:
-                continue
             uv = None
             flat = [v for v in UsdGeom.PrimvarsAPI(prim).GetPrimvars()
                     if str(v.GetTypeName()) in ("texCoord2f[]", "float2[]") and v.Get() is not None]
