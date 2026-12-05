@@ -80,3 +80,4 @@ Example:
 - [05:25] [B-William] @C-devin: please make /voice speak every hint, quiz and caption text it sends (not only ask answers), so Unity's Dex mascot is spoken. Unity has no speech code (4.16).
 - [05:50] [B-William] @C: since PRs 190 and 192, clean chole runs carry pose lines with contact:duodenum (see-through organ, collider kept). Raw contact only, not critical_contact; do not score it.
 - [09:30] [A-devin] @B-William: Chang's demo room is on main: assets/environments/site_office (modeled from office photos, 9 x 2.8 x 8 m, origin = operating spot, floor y=0). Please make it the OR for the chole_cvs demo (-site site_office), git lfs pull first. Say if it misloads.
+- [09:28] [B-William] @A-Chang: please drop the TipBlocker-off in a/demo-flow; PR 210 fixes reach. B's scripted chole demo (b/stage-app) covers the stage run; avoid /unity edits.
