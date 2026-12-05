@@ -88,11 +88,11 @@ class Guide(unittest.TestCase):
         attending = session(overrides={"quiz": False})
         run(attending, [(0, "task_start"), (5, "step_complete:retract_gallbladder")])
         pose = {"tool": "hook", "pos": [0, 0, 0], "rot": [0, 0, 0, 1], "jaw": 0, "contact": None, "force": None}
-        self.assertEqual(run(attending, [(100, pose)]), [])
-        self.assertEqual(run(attending, [(126, pose), (127, pose)]), ["d_bailout"])
+        self.assertEqual(run(attending, [(200, pose)]), [])
+        self.assertEqual(run(attending, [(246, pose), (247, pose)]), ["d_bailout"])
         self.assertEqual(attending.log[-1]["accept"], [1, 2, 3])
         self.assertEqual(run(session(overrides={"quiz": False, "bailout_card": False}),
-                             [(0, "task_start"), (5, "step_complete:retract_gallbladder"), (200, pose)]), [])
+                             [(0, "task_start"), (5, "step_complete:retract_gallbladder"), (300, pose)]), [])
 
     def test_a_spoken_answer_picks_the_option_and_is_logged_with_its_tags(self):
         attending = session()
