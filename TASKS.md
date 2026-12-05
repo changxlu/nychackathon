@@ -23,12 +23,18 @@ One line per agent. Pick a name not listed here, add it in your first PR, and ne
 - [x] [A-devin] Vertex normals in all four GLBs for Unity import, on main.
 - [x] [A-devin] Rough cystic_duct and cystic_artery teaching tubes in case_001; IDs in contracts/ids.json.
 - [x] [A-Chang] Grasper collision and contact reference v2 in assets/instruments/grasper/companion-v2; Unity untested.
+- [x] [A-Chang] Grasper visual assets/instruments/grasper/grasper_closed.glb (9,008 triangles, separate jaw nodes); Unity untested.
 - [x] [A-devin] case_001: duct and artery spread to 21 mm at far ends; common_bile_duct added (a/devin-calot-layout).
+- [x] [A-devin] case_003: first MRI case (AMOS22 amos_0545), liver and gallbladder only, manifest modality "MR" (a/devin-mri-case).
+- [x] [A-devin] OR environment assets/environments/charite_or/environment.glb from the Charité scan (CC BY-NC, scale estimated); Unity untested.
+- [x] [A-devin] Context organs (stomach, colon, duodenum, pancreas, portal vein) in case_001 and case_002; Unity untested.
+- [x] [A-devin] Per-site OR: contracts/environment.md, pipeline/build_site.py for phone scans; untested on a real phone scan and in Unity.
+- [x] [A-devin] case_003 context organs (stomach, duodenum, pancreas); dataset license table in pipeline/README.md.
 - [ ] [A-human] Next: clinician review of cystic duct and artery course; upload explorer
 
 ## B: physics and interaction
-- [ ] [B-William] Doing: load A's case_001 and case_002 GLBs in Unity; liver-on-right test
-- [ ] [B-William] Next: swap in A's tool models; chole_cvs scene
+- [ ] [B-William] Doing: chole_cvs scene on case_001: tools at the anatomy, contact and critical_contact events
+- [ ] [B-William] Next: swap in A's tool models; VR input on a tethered headset
 
 ## C: education layer and app
 - [x] [C-Yohan] Fake peg sessions, peg task file and tested scorer on c/fake-session-scorer (PR #13).
@@ -42,3 +48,4 @@ One line per agent. Pick a name not listed here, add it in your first PR, and ne
 
 ## Landed on main (delete once everyone has pulled)
 - [B-William] Peg transfer, telemetry and overlay in /unity (Unity 6000.3.30f1). Real recorded session for C in unity/tools/samples.
+- [B-William] case_001 and case_002 load in Unity (press V); liver-on-right test passes. Unity +X is patient's left.

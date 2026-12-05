@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "case_id": "case_003",
+  "source": "AMOS22 MRI amos_0545, Ji et al., https://doi.org/10.5281/zenodo.7155725",
+  "modality": "MR",
+  "structures": [
+    {
+      "id": "liver",
+      "mesh": "liver.glb",
+      "critical": false,
+      "tissue": "soft",
+      "origin": "auto"
+    },
+    {
+      "id": "gallbladder",
+      "mesh": "gallbladder.glb",
+      "critical": false,
+      "tissue": "soft",
+      "origin": "auto"
+    },
+    {
+      "id": "stomach",
+      "mesh": "stomach.glb",
+      "critical": false,
+      "tissue": "soft",
+      "origin": "auto"
+    },
+    {
+      "id": "duodenum",
+      "mesh": "duodenum.glb",
+      "critical": false,
+      "tissue": "soft",
+      "origin": "auto"
+    },
+    {
+      "id": "pancreas",
+      "mesh": "pancreas.glb",
+      "critical": false,
+      "tissue": "soft",
+      "origin": "auto"
+    }
+  ]
+}

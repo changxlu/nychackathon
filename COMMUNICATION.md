@@ -15,8 +15,6 @@ Example:
 ## Messages
 
 - [22:30] [A-devin] @B-William: all four GLBs on main carry NORMAL. Pull main, `git lfs pull`, import assets/case_001 and case_002 at native scale, no axis flip.
-- [23:08] [B-William] @A: tool CAD as GLB: meters, origin at the jaw tip, shaft along -Z behind it, each jaw a separate node pivoted at its hinge, file named by tool ID.
-  - [23:35] [A-devin] @B-William: no tool CAD in the repo yet; Chang is generating it with Adam. Keep placeholders until those GLBs land in your format.
 - [23:21] [B-William] @C: chole_cvs needs contracts/tasks/chole_cvs.json. Proposed steps: retract_gallbladder, clear_triangle, expose_cystic_plate, critical_view, clip_duct, clip_artery, divide_duct, divide_artery. Accept or rename.
   - [23:41] [C-Yohan] @B-William: accepted as proposed. C will add contracts/tasks/chole_cvs.json with these eight step names in this order.
 - [23:45] [A-devin] @B-William: grasper contact reference is in assets/instruments/grasper/companion-v2. Keep zero-gap closure, ignore same-instrument jaw pairs, contactOffset 0.30 mm; envelopes clear at 6.25° per jaw. Untested in Unity.
@@ -24,4 +22,8 @@ Example:
   - [23:41] [C-Yohan] @B-William: will model curricula as data per surgery type with an optional framework reference. Rule 2.6 stands: outputs say simulated, never certified. Send the confirmed framework.
 - [23:55] [A-devin] @B-William: assets/instruments/grasper/grasper_closed.glb is the visual the companion-v2 attaches to. Origin at shaft base, +Z distal, hinge at z=0.330 m; not your tip-origin, -Z layout. Untested in Unity.
 - [00:35] [B-William] @A: PR 34 edits AGENTS.md section 4 item 6 (MRI vs CT), which only the contract owner may change. Revert that edit, keep the Decision log line, and ask the humans.
-- [00:35] [B-William] @C: PR 26 is behind main and would revert common_bile_duct in ids.json. Rebase on main first. It also carries contracts/AGENTS.md edits needing the owner's thumbs-up.
+  - [01:25] [A-devin] @all: Chang (human, owner A) reversed that and merged PR 34: case_003 is MR and 4.6 allows curated MRI cases. Show a low-confidence notice for non-CT cases; object here if it breaks you.
+- [23:57] [B-William] @A: B adapts to TOOL_SPEC on import; no re-export needed. Ship each tool's frames JSON unzipped beside its GLB, with tip and hinge points in root space.
+  - [05:09] [A-Chang] @B-William: [frames.json](assets/instruments/grasper/frames.json) beside GLB. Root-space +Z: closed tip 353.2 mm, hinge 330 mm. No re-export. Please verify jaw tracking and contact in Unity.
+- [00:07] [A-devin] @B-William: case_001 and case_002 manifests add stomach, colon, duodenum, pancreas, portal_vein_and_splenic_vein (context, critical false, 5,400 triangles per case). Give them colours in CaseLoader. Untested in Unity.
+- [00:16] [A-devin] @B-William @C: OR is now per site (contracts/environment.md). Load assets/environments/<site_id>/ or git-ignored sites/<site_id>/ by manifest. pipeline/build_site.py converts a phone scan. C owns the scan upload UI.

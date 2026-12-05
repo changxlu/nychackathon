@@ -89,8 +89,8 @@ If you change an interface, the same PR updates `/contracts` and the matching pa
 Each owner fills in their line in their first PR and keeps it true.
 - A, pipeline: `python pipeline/build_case.py MASK.nii.gz OUTPUT/case_001 --source "dataset and case attribution"` ([setup](pipeline/README.md))
 - A, upload viewer: curated-case milestone via `cd pipeline/viewer && npm ci && npm run dev` ([setup](pipeline/viewer/README.md)).
-- B, Unity scene: `TBD` (Unity version, scene to open, how to start without a headset)
 - C, scorer on a recorded session: `python -m edu.scorer sessions/fake_peg.jsonl --overlay-log edu/fixtures/fake_peg.overlay.jsonl` ([setup](edu/README.md))
+- B, Unity scene: Unity 6000.3.30f1, open the `unity` folder from Unity Hub, open `Assets/Scenes/PegTransfer.unity`, press Play. Mouse and keyboard, no headset ([setup and controls](unity/README.md)). Without Unity: `python3 unity/tools/replay_server.py unity/tools/samples/s_sample_peg.jsonl`.
 - C, web app: `TBD`
 
 ## 3. Contracts
@@ -172,7 +172,7 @@ Rules:
 3. **The structures that matter are not auto-segmented.** TotalSegmentator gives liver and gallbladder, not cystic duct or cystic artery. For `chole_cvs` those are hand-modeled in Blender by A and marked `"origin":"hand_modeled"`. Do not wait for a model to produce them.
 4. **Surface mesh is not a physics mesh.** Deformables need a tetrahedral or simplified mesh. B makes it. A does not change exports to suit physics.
 5. **Haptics.** iMSTK force feedback targets dedicated haptic devices. With VR controllers we get vibration only. "Haptics" tonight means controller rumble on contact unless B has a device in hand.
-6. **MRI vs CT.** Auto-segmentation is weaker on MRI. Curated cases use CT. The MRI path exists only in the upload explorer and shows a low-confidence notice.
+6. **MRI vs CT.** Auto-segmentation is weaker on MRI. Curated cases use CT by default. A curated MRI case is allowed when its mask is a public expert annotation; its manifest says `"modality":"MR"` and every view of it shows a low-confidence notice, as the upload explorer does for MRI.
 7. **Mesh density.** Marching cubes output is far too dense for VR. A decimates before export, B does not decimate at load.
 8. **Time zero.** `t` starts at `task_start`, not app launch and not wall clock. C must not assume the first pose line is at `t=0`.
 9. **IDs must match exactly.** `cystic_duct` in the manifest, in `contact`, in `critical_contact:` and in the task file is the same string. C's scorer should fail loudly on an unknown ID instead of ignoring it.
@@ -244,3 +244,8 @@ Paste this at the start of each agent session:
 
 - [21:40] [team] Contracts at schema_version 1. Demo target is PC-tethered headset with desktop fallback.
 - [22:18] [B-William] B uses Unity built-in physics, not iMSTK (no macOS support). Telemetry `force` is null; C must not require it. Tissue is rigid or jointed.
+- [23:10] [B-William] Unity pinned to 6000.3.30f1. Peg-board sessions carry `case_id` `case_000`, no manifest. `jaw` is 0 closed, 1 open. Schema: `contracts/telemetry.schema.json`.
+- [23:45] [B-William] glTFast negates X on import: in Unity and telemetry +X is the patient's left, +Y superior, +Z posterior. Nobody adds another flip.
+- [23:45] [B-William] `drop` is written only when an object leaves reach and cannot be retrieved. Peg `task_start` is the first grasp; no Enter key.
+- [23:55] [A-devin] Curated MRI cases now allowed (4.6): case_003 has `"modality":"MR"`. B and C: show a low-confidence notice for any non-CT case.
+- [00:16] [A-devin] OR is per site: load `<site_id>/manifest.json` + `environment.glb` (contracts/environment.md). Trainee phone scans go in git-ignored `sites/`. B: load the room by site_id, not a fixed path.
