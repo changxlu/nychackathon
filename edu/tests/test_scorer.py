@@ -1,0 +1,244 @@
+"""Scorer tests. Run from the repo root:
+
+    python -m unittest discover -s edu/tests -t .
+"""
+import json
+import tempfile
+import unittest
+from pathlib import Path
+
+from edu.scorer import ScoringError, entrustment_level, load_task, score_file
+from edu.tools import make_fake_session
+
+REPO = Path(__file__).resolve().parents[2]
+PEG_TASK = REPO / "contracts" / "tasks" / "fls_peg_transfer.json"
+OVERLAY = REPO / "edu" / "fixtures" / "fake_peg.overlay.jsonl"
+FIXTURE_ASSETS = REPO / "edu" / "fixtures" / "assets"  # holds the placeholder case_000
+
+HEADER = {"schema_version": 1, "session_id": "s_t", "user_id": "u_t", "task_id": "fls_peg_transfer",
+          "case_id": None, "mode": "practice"}
+# A minimal complete attempt: 40 s, both steps done, no drops.
+COMPLETE = [
+    {"t": 0.0, "event": "task_start"},
+    {"t": 20.0, "event": "step_complete:transfer_out"},
+    {"t": 39.0, "event": "step_complete:transfer_back"},
+    {"t": 40.0, "event": "task_end"},
+]
+
+
+def pose(t, tool="grasper_L", pos=(0.0, 0.0, 0.0), **extra):
+    line = {"t": t, "tool": tool, "pos": list(pos), "rot": [0, 0, 0, 1], "jaw": 0.8, "contact": None, "force": None}
+    line.update(extra)
+    return line
+
+
+class ScorerCase(unittest.TestCase):
+    def setUp(self):
+        self._tmp = tempfile.TemporaryDirectory()
+        self.tmp = Path(self._tmp.name)
+        self.addCleanup(self._tmp.cleanup)
+
+    def write(self, lines, name="s_t.jsonl", header=None, **header_changes):
+        head = dict(header or HEADER, **header_changes)
+        path = self.tmp / name
+        body = sorted(lines, key=lambda line: line["t"])
+        path.write_text("".join(json.dumps(line) + "\n" for line in [head] + body), encoding="utf-8")
+        return path
+
+    def score(self, lines, **header_changes):
+        return score_file(self.write(lines, **header_changes), assets_dir=FIXTURE_ASSETS)
+
+
+class FakeSessions(ScorerCase):
+    def test_practice_session_matches_contract_example(self):
+        result = score_file(REPO / "sessions" / "fake_peg.jsonl", overlay_log_path=OVERLAY)
+        self.assertEqual(
+            list(result),
+            ["schema_version", "session_id", "task_id", "metrics", "mode", "assists", "quiz",
+             "pass", "entrustment_level", "flags", "feedback"],
+        )
+        self.assertEqual(result["metrics"]["time_s"], 52.1)
+        self.assertEqual(result["metrics"]["drops"], 0)
+        self.assertEqual(result["assists"], 2)
+        self.assertEqual(result["quiz"], {"asked": 3, "correct": 2})
+        self.assertIs(result["pass"], False)  # 52.1 s is over the 48 s target
+        self.assertEqual(result["flags"], [])
+
+    def test_assessed_session_passes(self):
+        result = score_file(REPO / "sessions" / "fake_peg_assessed.jsonl")
+        self.assertEqual(result["metrics"]["time_s"], 44.6)
+        self.assertIs(result["pass"], True)
+        self.assertEqual(result["assists"], 0)
+
+    def test_rescoring_gives_identical_output(self):
+        first = json.dumps(score_file(REPO / "sessions" / "fake_peg.jsonl", overlay_log_path=OVERLAY))
+        second = json.dumps(score_file(REPO / "sessions" / "fake_peg.jsonl", overlay_log_path=OVERLAY))
+        self.assertEqual(first, second)
+
+    def test_committed_fake_files_match_the_generator(self):
+        for rel, build in make_fake_session.SESSIONS.items():
+            self.assertEqual((REPO / rel).read_text(encoding="utf-8"), make_fake_session.to_jsonl(build()), rel)
+
+
+class Metrics(ScorerCase):
+    def test_path_length_is_summed_per_tool_inside_the_task_window(self):
+        lines = COMPLETE + [
+            pose(-1.0, pos=(9, 9, 9)),            # before task_start: ignored
+            pose(1.0, pos=(0, 0, 0)),             # first pose is not at t=0
+            pose(2.0, pos=(0.03, 0.04, 0)),       # 0.05 m
+            pose(3.0, pos=(0.03, 0.04, 0.12)),    # 0.12 m
+            pose(1.0, tool="grasper_R", pos=(1, 1, 1)),
+            pose(2.0, tool="grasper_R", pos=(1, 1.2, 1)),  # 0.2 m, not joined to grasper_L
+            pose(41.0, pos=(5, 5, 5)),            # after task_end: ignored
+        ]
+        self.assertEqual(self.score(lines)["metrics"]["path_m"], 0.37)
+
+    def test_time_runs_from_task_start_to_task_end(self):
+        self.assertEqual(self.score(COMPLETE)["metrics"]["time_s"], 40.0)
+
+    def test_a_drop_fails_the_attempt(self):
+        result = self.score(COMPLETE + [{"t": 12.0, "event": "drop", "tool": "grasper_L"}])
+        self.assertEqual(result["metrics"]["drops"], 1)
+        self.assertIs(result["pass"], False)
+        self.assertIn("over_max:drops", result["flags"])
+
+    def test_null_force_is_fine_and_numeric_force_is_accepted(self):
+        result = self.score(COMPLETE + [pose(1.0), pose(2.0, force=1.2)])
+        self.assertIs(result["pass"], True)
+
+
+class Completeness(ScorerCase):
+    def test_no_task_end_is_incomplete_and_never_passes(self):
+        result = self.score(COMPLETE[:-1] + [pose(39.5)])
+        self.assertIs(result["pass"], False)
+        self.assertIn("no_task_end", result["flags"])
+
+    def test_missing_step_never_passes(self):
+        result = self.score([COMPLETE[0], COMPLETE[1], COMPLETE[3]])
+        self.assertIs(result["pass"], False)
+        self.assertIn("missing_step:transfer_back", result["flags"])
+
+    def test_line_cut_short_by_a_crash_is_tolerated_and_flagged(self):
+        path = self.write(COMPLETE)
+        with open(path, "a", encoding="utf-8") as fh:
+            fh.write('{"t":40.03,"tool":"grasper_L","pos":[0.0,0.')
+        result = score_file(path)
+        self.assertIn("truncated_last_line", result["flags"])
+        self.assertEqual(result["metrics"]["time_s"], 40.0)
+
+    def test_broken_line_in_the_middle_is_an_error(self):
+        path = self.write(COMPLETE)
+        text = path.read_text(encoding="utf-8").splitlines()
+        text.insert(2, "{not json")
+        path.write_text("\n".join(text) + "\n", encoding="utf-8")
+        with self.assertRaises(ScoringError):
+            score_file(path)
+
+
+class FailLoudly(ScorerCase):
+    def assertRejected(self, lines, text, **header_changes):
+        with self.assertRaises(ScoringError) as caught:
+            self.score(lines, **header_changes)
+        self.assertIn(text, str(caught.exception))
+
+    def test_unknown_structure_in_contact(self):
+        self.assertRejected(COMPLETE + [pose(1.0, contact="cystic_ductt")], "cystic_ductt", case_id="case_000")
+
+    def test_structure_from_the_case_manifest_is_accepted(self):
+        result = self.score(COMPLETE + [pose(1.0, contact="cystic_duct"),
+                                        {"t": 1.1, "event": "critical_contact:cystic_duct", "tool": "hook"}],
+                            case_id="case_000")
+        self.assertEqual(result["metrics"]["critical_contacts"], 1)
+
+    def test_structure_is_unknown_without_its_case(self):
+        self.assertRejected(COMPLETE + [pose(1.0, contact="cystic_duct")], "unknown structure")
+
+    def test_unknown_event(self):
+        self.assertRejected(COMPLETE + [{"t": 5.0, "event": "fumble"}], "unknown event")
+
+    def test_unknown_tool(self):
+        self.assertRejected(COMPLETE + [pose(1.0, tool="grasper_left")], "unknown tool")
+
+    def test_unknown_step(self):
+        self.assertRejected(COMPLETE + [{"t": 5.0, "event": "step_complete:transfer_sideways"}], "unknown step")
+
+    def test_wrong_task_file_for_the_session(self):
+        with self.assertRaises(ScoringError) as caught:
+            score_file(self.write(COMPLETE, task_id="chole_cvs"), load_task(PEG_TASK))
+        self.assertIn("task file is 'fls_peg_transfer'", str(caught.exception))
+
+    def test_session_for_a_task_with_no_task_file(self):
+        self.assertRejected(COMPLETE, "no task file", task_id="chole_cvs")
+
+    def test_wrong_schema_version(self):
+        with self.assertRaises(ScoringError):
+            score_file(self.write(COMPLETE, schema_version=2), load_task(PEG_TASK))
+
+
+class Honesty(ScorerCase):
+    def task_file(self, metrics):
+        path = self.tmp / "task.json"
+        path.write_text(json.dumps({"schema_version": 1, "task_id": "fls_peg_transfer",
+                                    "steps": ["transfer_out", "transfer_back"], "metrics": metrics}))
+        return path
+
+    def test_every_target_in_the_peg_task_names_a_source(self):
+        for name, spec in load_task(PEG_TASK)["metrics"].items():
+            if "target" in spec or "max" in spec:
+                self.assertTrue(spec.get("source", "").strip(), name)
+
+    def test_target_without_a_source_gets_no_pass_line(self):
+        task = self.task_file({"time_s": {"target": 10}, "drops": {"max": 0, "source": "a published source"}})
+        result = score_file(self.write(COMPLETE), task)
+        self.assertIn("unsourced_target:time_s", result["flags"])
+        self.assertIs(result["pass"], True)  # 40 s is over 10 s, but that target has no source
+
+    def test_no_sourced_targets_means_no_verdict(self):
+        result = score_file(self.write(COMPLETE), self.task_file({"time_s": {"target": 10}, "path_m": {}}))
+        self.assertIsNone(result["pass"])
+        self.assertIsNone(result["entrustment_level"])
+
+    def test_unknown_metric_in_task_file_is_an_error(self):
+        with self.assertRaises(ScoringError):
+            score_file(self.write(COMPLETE), self.task_file({"economy_of_motion": {}}))
+
+    def test_quiz_is_not_guessed_without_the_overlay_log(self):
+        result = self.score(COMPLETE + [{"t": 5.0, "event": "overlay_answer", "id": "q_001", "choice": 1}])
+        self.assertEqual(result["quiz"], {"asked": 1, "correct": None})
+        self.assertIn("quiz_unscored_no_overlay_log", result["flags"])
+
+    def test_hints_and_spoken_answers_count_as_assists_in_practice(self):
+        log = self.tmp / "o.jsonl"
+        log.write_text(json.dumps({"cmd": "overlay_show", "id": "h_1", "kind": "hint", "text": "x"}) + "\n")
+        session = self.write(COMPLETE + [{"t": 5.0, "event": "talk_start"}, {"t": 7.0, "event": "talk_end"}])
+        self.assertEqual(score_file(session, overlay_log_path=log)["assists"], 2)
+
+    def test_quiz_card_in_assessed_mode_is_flagged(self):
+        result = score_file(self.write(COMPLETE, mode="assessed"), overlay_log_path=OVERLAY)
+        self.assertIn("hint_or_quiz_in_assessed_mode", result["flags"])
+
+
+class Entrustment(ScorerCase):
+    def test_mapping(self):
+        self.assertIsNone(entrustment_level([]))
+        self.assertEqual(entrustment_level([False, False]), 1)
+        self.assertEqual(entrustment_level([True, False, False]), 2)
+        self.assertEqual(entrustment_level([True, True, False]), 3)
+        self.assertEqual(entrustment_level([True]), 3)  # one pass is not enough for the top level
+        self.assertEqual(entrustment_level([True, True, True, True, False]), 4)
+
+    def test_history_never_mixes_practice_and_assessed(self):
+        history = self.tmp / "history"
+        history.mkdir()
+        fail = COMPLETE[:3] + [{"t": 90.0, "event": "task_end"}]
+        for n, (mode, lines) in enumerate([("assessed", COMPLETE), ("assessed", COMPLETE), ("practice", fail), ("practice", fail)]):
+            head = dict(HEADER, session_id=f"s_{n}", mode=mode)
+            (history / f"s_{n}.jsonl").write_text("".join(json.dumps(x) + "\n" for x in [head] + lines))
+        current = self.write(COMPLETE, mode="assessed", session_id="s_now")
+        self.assertEqual(score_file(current, history_dir=history)["entrustment_level"], 4)  # 3 of 3 assessed passes
+        current = self.write(COMPLETE, mode="practice", session_id="s_now")
+        self.assertEqual(score_file(current, history_dir=history)["entrustment_level"], 2)  # 1 of 3 practice passes
+
+
+if __name__ == "__main__":
+    unittest.main()
