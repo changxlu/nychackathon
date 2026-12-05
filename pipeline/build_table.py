@@ -9,11 +9,53 @@ import json
 from pathlib import Path
 
 import numpy as np
+from PIL import Image
+from scipy import ndimage
 import trimesh
 from trimesh.visual.material import PBRMaterial
 
-STEEL = PBRMaterial(name="steel", baseColorFactor=[0.72, 0.74, 0.76, 1.0], metallicFactor=1.0, roughnessFactor=0.35)
-PAD = PBRMaterial(name="pad", baseColorFactor=[0.06, 0.06, 0.07, 1.0], metallicFactor=0.0, roughnessFactor=0.8)
+TILE_M = 0.25  # one texture tile covers this much surface
+
+
+def as_image(array):
+    return Image.fromarray(np.round(np.clip(array, 0, 1) * 255).astype(np.uint8))
+
+
+def normal_map(height, strength):
+    du = (np.roll(height, -1, 1) - np.roll(height, 1, 1)) * strength
+    dv = (np.roll(height, -1, 0) - np.roll(height, 1, 0)) * strength
+    normal = np.dstack([-du, -dv, np.ones_like(du)])
+    return as_image(normal / np.linalg.norm(normal, axis=2, keepdims=True) * 0.5 + 0.5)
+
+
+def materials(size=256):
+    """Generated, tileable surface detail: brushed steel and grained vinyl pads."""
+    rng = np.random.default_rng(0)
+    brush = ndimage.gaussian_filter(rng.standard_normal((size, size)), [0.6, 24], mode="wrap")
+    brush /= np.abs(brush).max()
+    grain = ndimage.gaussian_filter(rng.standard_normal((size, size)), 1.2, mode="wrap")
+    grain /= np.abs(grain).max()
+    # glTF packs roughness in green and metalness in blue.
+    steel_rough = np.dstack([np.zeros((size, size)), 0.35 + 0.12 * brush, np.ones((size, size))])
+    pad_rough = np.dstack([np.zeros((size, size)), 0.75 + 0.1 * grain, np.zeros((size, size))])
+    steel = PBRMaterial(name="steel", baseColorFactor=[0.72, 0.74, 0.76, 1.0], metallicFactor=1.0, roughnessFactor=1.0,
+                        metallicRoughnessTexture=as_image(steel_rough), normalTexture=normal_map(brush, 0.6))
+    pad = PBRMaterial(name="pad", baseColorFactor=[0.06, 0.06, 0.07, 1.0], metallicFactor=1.0, roughnessFactor=1.0,
+                      metallicRoughnessTexture=as_image(pad_rough), normalTexture=normal_map(grain, 0.7))
+    return steel, pad
+
+
+def box_mapped(mesh):
+    """Give every triangle texture coordinates from its two flattest axes, keeping the smooth normals."""
+    faces = mesh.faces
+    vertices = mesh.vertices[faces].reshape(-1, 3)
+    normals = np.array(mesh.vertex_normals)[faces].reshape(-1, 3)
+    axis = np.repeat(np.abs(mesh.face_normals).argmax(axis=1), 3)
+    keep = np.array([[1, 2], [0, 2], [0, 1]])[axis]
+    uv = np.take_along_axis(vertices, keep, axis=1) / TILE_M
+    mapped = trimesh.Trimesh(vertices, np.arange(len(vertices)).reshape(-1, 3), vertex_normals=normals, process=False)
+    return mapped, uv
+
 
 WIDTH = 0.52  # table top without rails
 FRAME, MATTRESS, GAP = 0.05, 0.07, 0.012
@@ -57,10 +99,10 @@ def build_table(out_dir, column_top):
             group.append(board)
 
     scene = trimesh.Scene()
-    for name, parts, material in (("table_frame", frame, STEEL), ("table_pads", pads, PAD)):
-        mesh = trimesh.util.concatenate(parts)
-        mesh = trimesh.Trimesh(mesh.vertices, mesh.faces, vertex_normals=mesh.vertex_normals, process=False)
-        mesh.visual = trimesh.visual.TextureVisuals(material=material)
+    steel, pad = materials()
+    for name, parts, material in (("table_frame", frame, steel), ("table_pads", pads, pad)):
+        mesh, uv = box_mapped(trimesh.util.concatenate(parts))
+        mesh.visual = trimesh.visual.TextureVisuals(uv=uv, material=material)
         scene.add_geometry(mesh, node_name=name, geom_name=name)
     out_dir.mkdir(parents=True, exist_ok=True)
     scene.export(out_dir / "operating_table.glb", include_normals=True)
