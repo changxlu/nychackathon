@@ -14,9 +14,14 @@ namespace SurgSim
     /// right reads "Moving close to the right hepatic artery". The card stays while the tip is close and for at least
     /// MinShowS, then fades once the tip is back past ClearGapM, so a quick touch-and-go is still read.
     ///
-    /// Practice mode only: assessed runs get no help (AGENTS.md Contract 4). Computed each frame from the tip spheres
-    /// and the vessel's own capsule colliders (the shapes contact uses). Writes no telemetry and changes no score; a
-    /// real touch is still reported by the tools as critical_contact.
+    /// A visual safety cue, not a hint (AGENTS.md 2.6, Contract 4): it states where the tip is relative to a structure
+    /// that must not be touched, in the same way contact with a critical structure is shown, and gives no instruction,
+    /// no step advice and no answer. It is therefore not counted as an assist. The card reads as a warning, never as
+    /// advice, and is tagged "Safety warning", not as the attending or supervisor.
+    ///
+    /// Practice mode only: assessed runs show nothing. Computed each frame from the tip spheres and the vessel's own
+    /// capsule colliders (the shapes contact uses). Writes no telemetry and changes no score; a real touch is still
+    /// reported by the tools as critical_contact.
     /// </summary>
     [DefaultExecutionOrder(60)] // after the tools and the rack (50) have moved this frame
     public sealed class ProximityWarning : MonoBehaviour
@@ -27,6 +32,8 @@ namespace SurgSim
         public const float ClearGapM = 0.0045f;
         const float MinShowS = 1.5f;
         const string Owner = "proximity_warning";
+        /// <summary>The card's tag: a warning label, not a voice that advises.</summary>
+        public const string Tag = "Safety warning";
 
         /// <summary>Structures that are never approached in chole_cvs, with the words the card uses.</summary>
         static readonly string[] Watched = { Ids.RightHepaticArtery };
@@ -236,7 +243,7 @@ namespace SurgSim
             barImg.raycastTarget = false;
             UiKit.At(bar, 0f, 14f, 4f, 50f);
 
-            Text tag = UiKit.Label(_card, "Supervisor", DextraTheme.SizeTag, Red);
+            Text tag = UiKit.Label(_card, Tag, DextraTheme.SizeTag, Red);
             UiKit.At(tag.rectTransform, 20f, 10f, 400f, 20f);
             _line = UiKit.Label(_card, Line(StructureId), DextraTheme.SizeSecondary, DextraTheme.Ink);
             UiKit.At(_line.rectTransform, 20f, 34f, 404f, 34f);
@@ -254,7 +261,7 @@ namespace SurgSim
             Color was = GUI.color;
             GUI.color = new Color(1f, 1f, 1f, _alpha);
             float w = 420f, h = 56f;
-            GUI.Box(new Rect(Screen.width - w - 16f, Screen.height - h - 16f, w, h), "Supervisor\n" + Line(StructureId), _guiStyle);
+            GUI.Box(new Rect(Screen.width - w - 16f, Screen.height - h - 16f, w, h), Tag + "\n" + Line(StructureId), _guiStyle);
             GUI.color = was;
         }
     }
