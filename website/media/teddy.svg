@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 280" role="img" aria-label="Teddy bear mascot in a scrub cap">
+  <style>
+    .m { transform-box: fill-box; }
+    .all { transform-origin: 50% 100%; animation: bounce 3.6s cubic-bezier(.45,0,.55,1) infinite; }
+    .head { transform-origin: 50% 95%; animation: tilt 7.2s cubic-bezier(.45,0,.55,1) infinite; }
+    .lid { transform-origin: 50% 0%; transform: scaleY(0); animation: blink 5s ease-in-out infinite; }
+    .pupil { animation: look 9s ease-in-out infinite; }
+    .ear-l { transform-origin: 80% 90%; animation: twitch 6s ease-in-out infinite 1.5s; }
+    .ear-r { transform-origin: 20% 90%; animation: twitch 6s ease-in-out infinite; }
+    .arm-r { transform-origin: 50% 86%; animation: wave 7.2s cubic-bezier(.45,0,.55,1) infinite; }
+    .ties { transform-origin: 0% 0%; animation: sway 3.6s ease-in-out infinite; }
+    .talk { display: none; transform-origin: 50% 0%; }
+    .talking .talk { display: inline; animation: talk 1.7s ease-in-out infinite; }
+    .talking .smile { display: none; }
+    @keyframes bounce { 0%, 100% { transform: scale(1, 1); } 50% { transform: scale(1.02, 0.975); } }
+    @keyframes tilt { 0%, 100% { transform: rotate(-3deg); } 50% { transform: rotate(3deg) translateY(-2px); } }
+    @keyframes blink { 0%, 92%, 100% { transform: scaleY(0); } 95.5% { transform: scaleY(1); } }
+    @keyframes look { 0%, 40%, 100% { transform: translate(0, 0); } 48%, 62% { transform: translate(4px, 1px); } 70%, 84% { transform: translate(-3px, 0); } }
+    @keyframes twitch { 0%, 84%, 100% { transform: rotate(0); } 88% { transform: rotate(12deg); } 92% { transform: rotate(-4deg); } 96% { transform: rotate(6deg); } }
+    @keyframes wave { 0%, 8%, 44%, 100% { transform: rotate(0); } 14%, 26%, 38% { transform: rotate(16deg); } 20%, 32% { transform: rotate(-10deg); } }
+    @keyframes sway { 50% { transform: rotate(-9deg); } }
+    @keyframes talk { 0%, 100% { transform: scaleY(0.3); } 12% { transform: scaleY(1); } 25% { transform: scaleY(0.45); } 38% { transform: scaleY(0.95); } 52% { transform: scaleY(0.3); } 66% { transform: scaleY(0.85); } 80% { transform: scaleY(0.35); } }
+    @media (prefers-reduced-motion: reduce) { .m { animation: none !important; } }
+  </style>
+  <ellipse cx="130" cy="268" rx="76" ry="8" fill="#000" opacity="0.16"/>
+  <g class="m all">
+    <rect x="74" y="238" width="48" height="30" rx="15" fill="#8E5B36"/><rect x="138" y="238" width="48" height="30" rx="15" fill="#8E5B36"/>
+    <path d="M130 150 C 178 150, 192 196, 190 226 C 188 256, 160 262, 130 262 C 100 262, 72 256, 70 226 C 68 196, 82 150, 130 150 Z" fill="#B67C4B"/>
+    <path d="M130 184 C 154 184, 162 208, 161 228 C 160 248, 147 255, 130 255 C 113 255, 100 248, 99 228 C 98 208, 106 184, 130 184 Z" fill="#F7E4C9"/>
+    <rect x="62" y="180" width="28" height="50" rx="14" fill="#8E5B36" transform="rotate(16 76 205)"/>
+    <g transform="rotate(38 190 176)"><rect class="m arm-r" x="176" y="150" width="28" height="52" rx="14" fill="#8E5B36"/></g>
+    <g class="m head">
+      <g class="m ear-l"><circle cx="42" cy="58" r="27" fill="#8E5B36"/><circle cx="44" cy="60" r="14" fill="#E9B49A"/></g>
+      <g class="m ear-r"><circle cx="218" cy="58" r="27" fill="#8E5B36"/><circle cx="216" cy="60" r="14" fill="#E9B49A"/></g>
+      <path d="M130 30 C 186 30, 216 70, 216 108 C 216 152, 178 174, 130 174 C 82 174, 44 152, 44 108 C 44 70, 74 30, 130 30 Z" fill="#B67C4B"/>
+      <path d="M60 150 C 84 170, 176 170, 200 150 C 186 168, 160 174, 130 174 C 100 174, 74 168, 60 150 Z" fill="#A46C3F"/>
+      <g class="m ties"><path d="M200 68 C 216 64, 228 72, 232 86" fill="none" stroke="#1E3A6B" stroke-width="6.5" stroke-linecap="round"/><path d="M200 70 C 212 76, 217 86, 215 99" fill="none" stroke="#1E3A6B" stroke-width="6.5" stroke-linecap="round"/><circle cx="201" cy="69" r="6.5" fill="#1E3A6B"/></g>
+      <path d="M57 75 C 46 50, 52 26, 76 15 C 92 6, 112 9, 130 7 C 150 5, 172 6, 187 17 C 209 29, 213 52, 203 75 C 166 59, 94 59, 57 75 Z" fill="#2F5596"/>
+      <path d="M187 17 C 209 29, 213 52, 203 75 C 192 70, 180 66.500, 167 64 C 180 50, 186 33, 187 17 Z" fill="#234378"/>
+      <path d="M76 15 C 92 6, 112 9, 130 7 C 108 14, 86 26, 70 50 C 60 44, 62 24, 76 15 Z" fill="#4A72B8" opacity="0.7"/>
+      <path d="M57 75 C 94 59, 166 59, 203 75" fill="none" stroke="#1E3A6B" stroke-width="10" stroke-linecap="round"/>
+      <path d="M62 70.500 C 96 56, 164 56, 198 70.500" fill="none" stroke="#5C84C8" stroke-width="2" stroke-linecap="round" opacity="0.8"/>
+      <ellipse cx="130" cy="134" rx="44" ry="29" fill="#F7E4C9"/>
+      <g>
+        <ellipse cx="98" cy="98" rx="20" ry="22" fill="#fff"/>
+        <g class="m pupil"><circle cx="102" cy="100" r="11.2" fill="#2B1D2E"/><circle cx="106" cy="95" r="4" fill="#fff"/></g>
+        <ellipse class="m lid" cx="98" cy="98" rx="20.5" ry="22.5" fill="#B67C4B"/>
+      </g>
+      <g>
+        <ellipse cx="162" cy="98" rx="20" ry="22" fill="#fff"/>
+        <g class="m pupil"><circle cx="158" cy="100" r="11.2" fill="#2B1D2E"/><circle cx="162" cy="95" r="4" fill="#fff"/></g>
+        <ellipse class="m lid" cx="162" cy="98" rx="20.5" ry="22.5" fill="#B67C4B"/>
+      </g>
+      <path d="M116 119 Q130 111 144 119 Q142 134 130 135 Q118 134 116 119 Z" fill="#2B1D2E"/><ellipse cx="125" cy="119.500" rx="5" ry="2.200" fill="#fff" opacity="0.35"/>
+      <path class="smile" d="M108 139 Q119 153 130 141 Q141 153 152 139" fill="none" stroke="#2B1D2E" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <g class="m talk"><path d="M111 140 Q130 145 149 140 Q146 162 130 162 Q114 162 111 140 Z" fill="#2B1D2E"/><ellipse cx="130" cy="156.500" rx="9.500" ry="4.500" fill="#FF7A7A"/></g>
+    </g>
+  </g>
+</svg>

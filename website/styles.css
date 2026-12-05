@@ -106,9 +106,9 @@ h1 { font: 400 clamp(2.4rem, 5.4vw, 3.75rem)/1.08 var(--serif); letter-spacing: 
 .text-link { display: inline-flex; gap: 0.5rem; margin-top: 2rem; padding-bottom: 0.15rem; border-bottom: 1.5px solid var(--accent); }
 .text-link span { transition: transform 0.25s var(--ease); }
 .text-link:hover span { transform: translateX(4px); }
-/* The mascot: a quokka that guides and talks. The drawing animates itself (media/quokka.svg). */
+/* The mascot: a teddy bear that guides and talks. The drawing animates itself (media/teddy.svg). */
 .guide { display: grid; grid-template-columns: minmax(0, 15rem) minmax(0, 1fr); align-items: center; gap: clamp(2rem, 6vw, 4.5rem); padding-block: clamp(1rem, 4vh, 2.5rem) clamp(3.5rem, 10vh, 6rem); }
-.guide .quokka { display: block; width: 100%; height: auto; }
+.guide .mascot { display: block; width: 100%; height: auto; }
 .guide div > p:not(.hello):not(.bubble) { color: var(--muted); max-width: 32rem; }
 .bubble { position: relative; display: inline-block; margin-top: 1.75rem; padding: 0.8rem 1.15rem; border-radius: 16px; background: var(--paper); color: #191919; font-weight: 500; max-width: 26rem; min-height: 3rem; }
 .bubble::before { content: ""; position: absolute; left: -9px; top: 50%; width: 18px; height: 18px; margin-top: -9px; background: inherit; transform: rotate(45deg); border-radius: 3px; }
@@ -180,7 +180,7 @@ h1 { font: 400 clamp(2.4rem, 5.4vw, 3.75rem)/1.08 var(--serif); letter-spacing: 
   .how li::before { margin-bottom: 1.25rem; }
   .steps li > .clip { grid-column: 2; grid-row: auto; margin: 1rem 0 0; }
   .guide { grid-template-columns: 1fr; }
-  .guide .quokka { max-width: 11rem; }
+  .guide .mascot { max-width: 11rem; }
   .bubble::before { left: 2rem; top: -8px; margin-top: 0; }
   .steps li { grid-template-columns: 2.5rem minmax(0, 1fr); }
   .need > * { margin-left: 2.5rem; }
