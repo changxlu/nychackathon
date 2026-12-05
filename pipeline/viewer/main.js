@@ -12,7 +12,7 @@ const picker = document.querySelector('#case-select');
 const layers = document.querySelector('#layers');
 const reset = document.querySelector('#reset');
 const sourceSlice = document.querySelector('#source-slice');
-const colors = { liver: 0xbb655e, gallbladder: 0x9bbf68 };
+const colors = { liver: 0xbb655e, gallbladder: 0x9bbf68, cystic_duct: 0xe0c341, cystic_artery: 0xd92c2c };
 
 function addLayer(entry, object, material) {
   const name = entry.id.replaceAll('_', ' ');
