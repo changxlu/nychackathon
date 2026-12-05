@@ -1,0 +1,145 @@
+{
+  "reference_pin": "1a3191f2f9a827593aa061f896d4e989dba5c05e",
+  "sampled_main": "022329e8b68292cb21cda15ffbb95b5f36e4437c",
+  "sampled_main_url": "https://github.com/changxlu/nychackathon/commit/022329e8b68292cb21cda15ffbb95b5f36e4437c",
+  "comparison_url": "https://github.com/changxlu/nychackathon/compare/1a3191f2f9a827593aa061f896d4e989dba5c05e...022329e8b68292cb21cda15ffbb95b5f36e4437c",
+  "earlier_remote_main_sample": "3938e50b55c0f1e7ab6cf0e9ebe25d5da5b09188",
+  "pr_147_head_before": "759708f4aec2a2b7e97b97acbeb28f33fddf5df2",
+  "checked_paths": 66,
+  "checked_path_list": [
+    "assets/case_001/body.glb",
+    "assets/case_001/centerlines.json",
+    "assets/case_001/colon.glb",
+    "assets/case_001/common_bile_duct.glb",
+    "assets/case_001/common_hepatic_duct.glb",
+    "assets/case_001/cystic_artery.glb",
+    "assets/case_001/cystic_duct.glb",
+    "assets/case_001/cystic_plate.glb",
+    "assets/case_001/duodenum.glb",
+    "assets/case_001/gallbladder.glb",
+    "assets/case_001/hepatocystic_fat.glb",
+    "assets/case_001/liver.glb",
+    "assets/case_001/manifest.json",
+    "assets/case_001/pancreas.glb",
+    "assets/case_001/portal_vein_and_splenic_vein.glb",
+    "assets/case_001/right_hepatic_artery.glb",
+    "assets/case_001/step_targets.json",
+    "assets/case_001/stomach.glb",
+    "assets/case_004/body.glb",
+    "assets/case_004/centerlines.json",
+    "assets/case_004/colon.glb",
+    "assets/case_004/common_bile_duct.glb",
+    "assets/case_004/common_hepatic_duct.glb",
+    "assets/case_004/cystic_artery.glb",
+    "assets/case_004/cystic_duct.glb",
+    "assets/case_004/cystic_plate.glb",
+    "assets/case_004/duodenum.glb",
+    "assets/case_004/gallbladder.glb",
+    "assets/case_004/hepatocystic_fat.glb",
+    "assets/case_004/liver.glb",
+    "assets/case_004/manifest.json",
+    "assets/case_004/pancreas.glb",
+    "assets/case_004/portal_vein_and_splenic_vein.glb",
+    "assets/case_004/right_hepatic_artery.glb",
+    "assets/case_004/step_targets.json",
+    "assets/case_004/stomach.glb",
+    "assets/instruments/clip_applier/clip_applier.glb.zip",
+    "assets/instruments/clip_applier/companion/clip_applier_contact_reference.json",
+    "assets/instruments/clip_applier/companion/clip_applier_frames.json",
+    "assets/instruments/clip_applier/frames.json",
+    "contracts/ids.json",
+    "contracts/tasks/chole_cvs.json",
+    "edu/data/rubrics/chole_cvs.json",
+    "edu/scorer/score.py",
+    "pipeline/README.md",
+    "pipeline/step_targets.py",
+    "unity/Assets/Scripts/InstrumentLibrary/InstrumentDimensions.cs",
+    "unity/Assets/Scripts/Runtime/AnatomyStructure.cs",
+    "unity/Assets/Scripts/Runtime/CaseLoader.cs",
+    "unity/Assets/Scripts/Runtime/Chole/CholeConfig.cs",
+    "unity/Assets/Scripts/Runtime/Chole/CholeCvsTask.cs",
+    "unity/Assets/Scripts/Runtime/Chole/CholeHud.cs",
+    "unity/Assets/Scripts/Runtime/Chole/CholeScene.cs",
+    "unity/Assets/Scripts/Runtime/Chole/ContactProbe.cs",
+    "unity/Assets/Scripts/Runtime/Chole/ContextOrganClearance.cs",
+    "unity/Assets/Scripts/Runtime/Chole/CriticalContactLatch.cs",
+    "unity/Assets/Scripts/Runtime/Chole/GallbladderRetraction.cs",
+    "unity/Assets/Scripts/Runtime/Chole/ICholePart.cs",
+    "unity/Assets/Scripts/Runtime/Chole/TubeModel.cs",
+    "unity/Assets/Scripts/Runtime/Instruments/ClipApplier.cs",
+    "unity/Assets/Scripts/Runtime/Instruments/InstrumentBase.cs",
+    "unity/Assets/Scripts/Runtime/Instruments/Scissors.cs",
+    "unity/Assets/Scripts/Runtime/Instruments/ToolModel.cs",
+    "unity/Assets/Scripts/Runtime/Instruments/ToolModelLoader.cs",
+    "unity/Assets/Scripts/Runtime/Instruments/ToolSpec.cs",
+    "unity/docs/instruments/grasper-model-hook.md"
+  ],
+  "changed_paths": {
+    "assets/case_001/centerlines.json": {
+      "pin_blob": "da17aaa3b876a9ef81f0d42c4e76dde454916246",
+      "sampled_blob": "3bb96dc0bf239d6092bb2fa2cf7cfe21bc862e0b"
+    },
+    "assets/case_001/cystic_artery.glb": {
+      "pin_blob": "f252a6962ac34b82eb870b9372e10639f87ac2fa",
+      "sampled_blob": "8d33fe8c9645793d0ecf52e62a271c34287a311f"
+    },
+    "assets/case_001/cystic_duct.glb": {
+      "pin_blob": "c282227a166cef36fef4c0fca6bdc5e2b0be9b0b",
+      "sampled_blob": "a544d035d25ace09e6291f8adf5060a67b209913"
+    },
+    "assets/case_001/hepatocystic_fat.glb": {
+      "pin_blob": "27eb157fea12bcf756a95a6db512276df591335c",
+      "sampled_blob": "d3cee3bc1963f900336792c2816efb1c3dc8fb0c"
+    },
+    "assets/case_001/right_hepatic_artery.glb": {
+      "pin_blob": "fa1848c74c322e18d00d51f0a94d7b8551370ebf",
+      "sampled_blob": "b16251b79c297c79e0098bf1cfb8a8f8649965a8"
+    },
+    "assets/case_001/step_targets.json": {
+      "pin_blob": "0aedf8551d3e520b4ac506961c129e56de04882f",
+      "sampled_blob": "2974b8c7ccc70b59a8d6e9086f03b6c03ad8aa43"
+    },
+    "assets/case_004/centerlines.json": {
+      "pin_blob": "e02c2d82cb558b859450dfd759310c273874ad2f",
+      "sampled_blob": "08e7f56ce2012de365ba499864500a854f617b0b"
+    },
+    "assets/case_004/cystic_artery.glb": {
+      "pin_blob": "58146f1b191a728adbebc44ffe36507ef0ce552d",
+      "sampled_blob": "43baed32e5a5dbd4bf5fdf84843835c938c97b73"
+    },
+    "assets/case_004/hepatocystic_fat.glb": {
+      "pin_blob": "d664a17ab1e398b2855ddc9f9cef11791fc134c5",
+      "sampled_blob": "7e398389c8803485d67b33c208546e29e4e1e35a"
+    },
+    "assets/case_004/right_hepatic_artery.glb": {
+      "pin_blob": "6b659b13e2f84c8e23b8d51e78e66e0bcea90d36",
+      "sampled_blob": "17e9f0382626e8c4380c0a2dbab95239e9e3d0a5"
+    },
+    "assets/case_004/step_targets.json": {
+      "pin_blob": "c48d1b68d453c1babeb2dc3c623af74b5c600acf",
+      "sampled_blob": "9139f77aed6db50bac1c39d60acb4621e578b68b"
+    },
+    "pipeline/README.md": {
+      "pin_blob": "6ef986525e273f2dfb249f6e1cc06de7452295ab",
+      "sampled_blob": "55de10f570a7af95ae0cbceb901137d4c52f1557"
+    },
+    "pipeline/step_targets.py": {
+      "pin_blob": "052a4392a38477fa216bf45fc2508234e1e9a55b",
+      "sampled_blob": "4c13d9fc6b8c9c1432286a1f4ad8bbcaf141b8ed"
+    },
+    "unity/Assets/Scripts/Runtime/Chole/ContextOrganClearance.cs": {
+      "pin_blob": "fd2e63bd8e20e60f97fe2b7842fb4b76123dbff0",
+      "sampled_blob": "c3dfef7dd857a47e1560a644c08f5d5a20cc3392"
+    },
+    "unity/Assets/Scripts/Runtime/Chole/GallbladderRetraction.cs": {
+      "pin_blob": "78e1eaeb0e6d9aa9290c55a154662bb97e82848c",
+      "sampled_blob": "d0532c8182b0fb55fd2cb93cccb40ddc7e4493d3"
+    },
+    "unity/Assets/Scripts/Runtime/Instruments/InstrumentBase.cs": {
+      "pin_blob": "f3cc25afa8ecbc6e2e5f005806c0bb481f779044",
+      "sampled_blob": "69a83599b3e5516179fdaf1f2333b31ccacd9a32"
+    }
+  },
+  "changed_case_files": 11,
+  "decision": "Historical cohort only. Changed anatomy/playback requires new fitting and tests before applying any pose or stock prediction to later main. Branch head is separate from this case-data pin."
+}
