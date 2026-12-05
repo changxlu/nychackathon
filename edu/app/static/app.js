@@ -349,6 +349,19 @@ async function attemptPage(sessionId) {
     return [main, source];
   });
 
+  // Described, never judged: no published target exists for smoothness on these tasks.
+  const reasons = { too_few_samples: 'too little movement recorded', uneven_sample_rate: 'recording rate was not steady', tool_did_not_move: 'tool did not move' };
+  const smooth = Object.entries((a.motion && a.motion.smoothness) || {});
+  const motionBlock = smooth.length ? [
+    el('h2', {}, 'How smooth the movement was'),
+    el('p', { class: 'small' }, 'Spectral arc length of each tool\u2019s speed over the whole attempt. Values are negative; closer to zero is smoother. No published target exists for this task, so there is no pass line and it does not count toward the result.'),
+    el('div', { class: 'table-wrap' }, el('table', { class: 'metrics' },
+      el('thead', {}, el('tr', {}, el('th', {}, 'Tool'), el('th', { class: 'num' }, 'Smoothness (SPARC)'))),
+      el('tbody', {}, smooth.map(([tool, m]) => el('tr', {}, el('th', { scope: 'row' }, tool),
+        m.sparc === null ? el('td', { class: 'num quiet' }, `Not measured: ${reasons[m.not_measured] || m.not_measured}`) : el('td', { class: 'num value' }, m.sparc.toFixed(2))))))),
+    el('details', { class: 'small' }, el('summary', {}, 'Where this measure comes from'), el('p', {}, a.motion.source)),
+  ] : [];
+
   const quiz = score.quiz.asked
     ? (score.quiz.correct === null ? `${score.quiz.asked} answered, not marked` : `${score.quiz.correct} of ${score.quiz.asked} correct`)
     : 'No quiz cards';
@@ -369,6 +382,7 @@ async function attemptPage(sessionId) {
     el('div', { class: 'table-wrap' }, el('table', { class: 'metrics' },
       el('thead', {}, el('tr', {}, el('th', {}, 'Measure'), el('th', { class: 'num' }, 'This attempt'), el('th', { class: 'num' }, 'Target'), el('th', { class: 'num' }, 'Limit'))),
       el('tbody', {}, metricRows))),
+    ...motionBlock,
     el('h2', {}, 'Help used'),
     el('p', {}, `Assists: ${score.assists}. Quiz: ${quiz}. `, el('span', { class: 'quiet' }, assistNote)),
     score.flags.length ? [el('h2', {}, 'Notes on this recording'), el('ul', { class: 'notes' }, score.flags.map((f) => el('li', {}, flagText(f))))] : null);
