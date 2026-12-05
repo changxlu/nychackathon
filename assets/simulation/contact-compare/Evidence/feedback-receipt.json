@@ -1,0 +1,7 @@
+{
+  "phase_families": 5,
+  "input_sha256": "af7c8c00b6c6b101cd7d9430e7f226f30e70013e840b273b2c7cd168f68ebbcd",
+  "accepted_csharp_sha256": "6b74aee4a8b56866b6540adf714bc9d98435f47a0f7ea412f7a26cff4c524bed",
+  "dll_sha256": "0fc050f1d6eeda05114ab2ef6d1efc62884984ec43a3d603e0e4b6f651cc1043",
+  "note": "t/marks are per-phase; dt-integrated coroutine scheduler, stock open-loop writebacks are replayed to both arms; no visual/native capture"
+}

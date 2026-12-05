@@ -1,0 +1,4 @@
+trial,mode,t,target,accepted_jaw,root_to_authored_mm,between_grid_points,inside_between_count,deepest_between_sdf_mm,nearest_landA_mm,nearest_landB_mm
+divide_feedback_60,stock,5.383333,cystic_artery,1.0,0.0,1463,241,-1.154207,1.597919,-1.321717
+divide_feedback_60,filtered,5.383333,cystic_artery,1.0,68.981734,1463,0,59.141903,58.387048,65.698233
+divide_feedback_60,raw_engine,5.383333,cystic_artery,1.0,68.984883,1463,0,59.145048,58.390188,65.701409

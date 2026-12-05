@@ -1,0 +1,16 @@
+trial,mode,frames,unsafe,coverage_pct,desired_travel_mm,progress_pct,marks_hit,marks_total,p95_lag_mm,peak_lag_mm,last_error_mm,slide_progress_pct,hold_rms_mm,noise_rms_mm,slide_residual_vel_jump_rms_mm_s,peak_velocity_jump_mm_s,peak_forbidden_depth_mm,worst_interval_bound_mm,peak_raw_depth_mm,crossing_mid_only,uncertain_leaves,assessed_intervals,mid_evals,worst_region,statuses
+divide_feedback_30,stock,162,0,100.0,79.328848,92.835655,2,2,4.058068,4.275637,0.0,,,,,9.694059,12.30066,13.059508,12.30066,0,3,161,118,liver:0,model:162
+divide_feedback_30,filtered,162,0,100.0,79.328848,19.471721,0,2,68.987936,68.98943,68.986319,,,,,153.257876,0,0,0,0,0,161,453,liver:0,Blocked:4;Clear:12;Sliding:146
+divide_feedback_30,raw_engine,162,0,100.0,79.328848,20.007681,0,2,68.987916,69.001023,68.983332,,,,,153.497603,0,0,0,0,0,161,485,liver:0,Blocked:4;Clear:11;Sliding:147
+divide_feedback_60,stock,324,0,100.0,79.260217,92.983747,2,2,4.016946,4.219405,0.0,,,,,8.69539,12.299404,12.634888,12.299404,0,3,323,69,liver:0,model:324
+divide_feedback_60,filtered,324,0,100.0,79.260217,20.395729,0,2,68.985944,68.987693,68.981734,,,,,309.682732,0,0,0,0,0,323,850,liver:0,Blocked:5;Clear:23;Sliding:296
+divide_feedback_60,raw_engine,324,0,100.0,79.260217,20.381711,0,2,68.986244,69.00075,68.984883,,,,,308.124199,0,0,0,0,0,323,761,liver:0,Blocked:18;Clear:22;Sliding:284
+divide_feedback_90,stock,486,0,100.0,79.191227,93.083556,2,2,3.97843,4.180522,0.0,,,,,12.392986,12.298162,12.54178,12.298162,0,0,485,16,liver:0,model:486
+divide_feedback_90,filtered,486,0,100.0,79.191227,17.743863,0,2,68.608774,68.608774,68.608774,,,,,504.578655,0,0,0,0,0,485,647,liver:0,Blocked:170;Clear:34;Sliding:282
+divide_feedback_90,raw_engine,486,0,100.0,79.191227,21.815022,0,2,68.940311,68.958487,68.939155,,,,,462.931774,0,0,0,0,0,485,1136,liver:0,Blocked:15;Clear:33;Sliding:438
+divide_feedback_spike,stock,319,0,100.0,79.258709,92.983964,2,2,4.022593,4.2188,0.0,,,,,7.396553,12.299404,12.634844,12.299404,0,3,318,77,liver:0,model:319
+divide_feedback_spike,filtered,319,0,100.0,79.258709,16.396185,0,2,68.580428,68.580428,68.580428,,,,,206.78382,0,0,0,0,0,318,409,liver:0,Blocked:114;Clear:23;Sliding:182
+divide_feedback_spike,raw_engine,319,0,100.0,79.258709,16.967639,0,2,68.577296,68.577296,68.577296,,,,,205.561807,0,0,0,0,0,318,413,liver:0,Blocked:116;Clear:22;Sliding:181
+clip_feedback_60,stock,720,0,100.0,106.375184,87.633956,4,6,4.197993,5.155106,0.0,,,,,30.112206,12.325579,13.104385,12.325579,0,0,719,62,liver:0,model:720
+clip_feedback_60,filtered,720,0,100.0,106.375184,31.454287,0,6,70.109849,70.1154,66.487404,,,,,407.600789,0,0,0,0,0,719,3260,liver:0,Blocked:44;Clear:19;Sliding:657
+clip_feedback_60,raw_engine,720,0,100.0,106.375184,33.801737,0,6,70.11061,70.16651,66.487366,,,,,501.268277,0,0,0,0,0,719,3491,liver:0,Blocked:18;Clear:18;Sliding:684

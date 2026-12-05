@@ -1,0 +1,49 @@
+trial,mode,time,anatomy,side,geometry,material_triangles_intersect,outside_gap_mm,closest_sample_signed_mm,samples,sample_points_inside
+divide_60,stock,5.4,cystic_artery,1,"actual procedural terminal box, not diagonal capsule",False,1.791054,1.791054,1178,0
+divide_60,stock,5.4,cystic_artery,-1,"actual procedural terminal box, not diagonal capsule",True,0,-1.073901,1178,304
+divide_60,filtered,5.4,cystic_artery,1,"actual procedural terminal box, not diagonal capsule",False,58.650527,58.650527,1178,0
+divide_60,filtered,5.4,cystic_artery,-1,"actual procedural terminal box, not diagonal capsule",False,65.859133,65.859133,1178,0
+divide_60,raw_engine,5.4,cystic_artery,1,"actual procedural terminal box, not diagonal capsule",False,58.951697,58.951697,1178,0
+divide_60,raw_engine,5.4,cystic_artery,-1,"actual procedural terminal box, not diagonal capsule",False,66.137293,66.137293,1178,0
+retract_60,stock,2.0,gallbladder,1,full actual fenestrated GLB jaw mesh,False,13.488567,13.488567,3343,0
+retract_60,stock,2.0,gallbladder,-1,full actual fenestrated GLB jaw mesh,False,8.630576,8.630576,3343,0
+retract_60,filtered,2.0,gallbladder,1,full actual fenestrated GLB jaw mesh,False,8.790143,8.792346,3343,0
+retract_60,filtered,2.0,gallbladder,-1,full actual fenestrated GLB jaw mesh,False,4.392047,4.39357,3343,0
+retract_60,raw_engine,2.0,gallbladder,1,full actual fenestrated GLB jaw mesh,False,8.793209,8.795495,3343,0
+retract_60,raw_engine,2.0,gallbladder,-1,full actual fenestrated GLB jaw mesh,False,4.401483,4.402966,3343,0
+retract_60,stock,2.5,gallbladder,1,full actual fenestrated GLB jaw mesh,False,13.473217,13.473217,3343,0
+retract_60,stock,2.5,gallbladder,-1,full actual fenestrated GLB jaw mesh,False,8.661406,8.661406,3343,0
+retract_60,filtered,2.5,gallbladder,1,full actual fenestrated GLB jaw mesh,False,8.816811,8.81881,3343,0
+retract_60,filtered,2.5,gallbladder,-1,full actual fenestrated GLB jaw mesh,False,4.396107,4.397329,3343,0
+retract_60,raw_engine,2.5,gallbladder,1,full actual fenestrated GLB jaw mesh,False,8.816843,8.818841,3343,0
+retract_60,raw_engine,2.5,gallbladder,-1,full actual fenestrated GLB jaw mesh,False,4.396094,4.397315,3343,0
+retract_60,stock,6.0,gallbladder,1,full actual fenestrated GLB jaw mesh,False,9.057154,9.059069,3343,0
+retract_60,stock,6.0,gallbladder,-1,full actual fenestrated GLB jaw mesh,False,1.834857,1.837172,3343,0
+retract_60,filtered,6.0,gallbladder,1,full actual fenestrated GLB jaw mesh,False,10.596303,10.596303,3343,0
+retract_60,filtered,6.0,gallbladder,-1,full actual fenestrated GLB jaw mesh,False,3.485124,3.485985,3343,0
+retract_60,raw_engine,6.0,gallbladder,1,full actual fenestrated GLB jaw mesh,False,10.596076,10.596076,3343,0
+retract_60,raw_engine,6.0,gallbladder,-1,full actual fenestrated GLB jaw mesh,False,3.485122,3.485983,3343,0
+intent_bilateral_30,stock,1.5,cystic_artery,1,"actual procedural terminal box, not diagonal capsule",True,0,-1.198796,1178,494
+intent_bilateral_30,stock,1.5,cystic_artery,-1,"actual procedural terminal box, not diagonal capsule",True,0,-1.198429,1178,495
+intent_bilateral_30,filtered,1.5,cystic_artery,1,"actual procedural terminal box, not diagonal capsule",True,0,-0.177367,1178,30
+intent_bilateral_30,filtered,1.5,cystic_artery,-1,"actual procedural terminal box, not diagonal capsule",True,0,-0.082883,1178,9
+intent_bilateral_30,raw_engine,1.5,cystic_artery,1,"actual procedural terminal box, not diagonal capsule",True,0,-0.176986,1178,30
+intent_bilateral_30,raw_engine,1.5,cystic_artery,-1,"actual procedural terminal box, not diagonal capsule",True,0,-0.083608,1178,9
+intent_bilateral_nopermit_30,stock,1.5,cystic_artery,1,"actual procedural terminal box, not diagonal capsule",True,0,-1.198796,1178,494
+intent_bilateral_nopermit_30,stock,1.5,cystic_artery,-1,"actual procedural terminal box, not diagonal capsule",True,0,-1.198429,1178,495
+intent_bilateral_nopermit_30,filtered,1.5,cystic_artery,1,"actual procedural terminal box, not diagonal capsule",False,0.408885,0.408885,1178,0
+intent_bilateral_nopermit_30,filtered,1.5,cystic_artery,-1,"actual procedural terminal box, not diagonal capsule",False,0.520974,0.520974,1178,0
+intent_bilateral_nopermit_30,raw_engine,1.5,cystic_artery,1,"actual procedural terminal box, not diagonal capsule",False,0.408719,0.408719,1178,0
+intent_bilateral_nopermit_30,raw_engine,1.5,cystic_artery,-1,"actual procedural terminal box, not diagonal capsule",False,0.520836,0.520836,1178,0
+intent_grasp_60,stock,1.6,gallbladder,1,full actual fenestrated GLB jaw mesh,False,5.227212,5.227212,3343,0
+intent_grasp_60,stock,1.6,gallbladder,-1,full actual fenestrated GLB jaw mesh,True,0,-0.115109,3343,24
+intent_grasp_60,filtered,1.6,gallbladder,1,full actual fenestrated GLB jaw mesh,False,3.393878,3.393878,3343,0
+intent_grasp_60,filtered,1.6,gallbladder,-1,full actual fenestrated GLB jaw mesh,False,3.386878,3.386905,3343,0
+intent_grasp_60,raw_engine,1.6,gallbladder,1,full actual fenestrated GLB jaw mesh,False,3.394159,3.394159,3343,0
+intent_grasp_60,raw_engine,1.6,gallbladder,-1,full actual fenestrated GLB jaw mesh,False,3.412925,3.412948,3343,0
+intent_grasp_nopermit_60,stock,1.6,gallbladder,1,full actual fenestrated GLB jaw mesh,False,5.227212,5.227212,3343,0
+intent_grasp_nopermit_60,stock,1.6,gallbladder,-1,full actual fenestrated GLB jaw mesh,True,0,-0.115109,3343,24
+intent_grasp_nopermit_60,filtered,1.6,gallbladder,1,full actual fenestrated GLB jaw mesh,False,3.393878,3.393878,3343,0
+intent_grasp_nopermit_60,filtered,1.6,gallbladder,-1,full actual fenestrated GLB jaw mesh,False,3.386878,3.386905,3343,0
+intent_grasp_nopermit_60,raw_engine,1.6,gallbladder,1,full actual fenestrated GLB jaw mesh,False,3.394159,3.394159,3343,0
+intent_grasp_nopermit_60,raw_engine,1.6,gallbladder,-1,full actual fenestrated GLB jaw mesh,False,3.412925,3.412948,3343,0

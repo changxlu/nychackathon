@@ -1,0 +1,11 @@
+trial,mode,frame,bracket_from_s,first_limited_s,status,nearest_organ,part,accepted_gap_mm,desired_pose_proxy_gap_mm,next_different_part_gap_mm,axial_mm_from_tip,shaft_axis_to_surface_mm,radius_mm,visible_or_accepted
+divide_feedback_30,filtered,12,0.366667,0.4,Sliding,liver,0,0.33825,-0.214374,28.610874,92.7,2.338263,2.0,True
+divide_feedback_30,raw_engine,11,0.333333,0.366667,Blocked,liver,0,0.338254,0.267599,28.716867,92.7,2.338256,2.0,True
+divide_feedback_60,filtered,23,0.366667,0.383333,Sliding,liver,0,0.338173,0.03021,28.693863,92.7,2.338175,2.0,True
+divide_feedback_60,raw_engine,22,0.35,0.366667,Blocked,liver,0,0.338187,0.267599,28.716778,92.7,2.338189,2.0,True
+divide_feedback_90,filtered,34,0.366667,0.377778,Blocked,liver,0,0.329316,0.110155,28.713674,92.7,2.329317,2.0,True
+divide_feedback_90,raw_engine,33,0.355556,0.366667,Blocked,liver,0,0.338173,0.267599,28.716754,92.7,2.338174,2.0,True
+divide_feedback_spike,filtered,23,0.366667,0.383333,Sliding,liver,0,0.338173,0.03021,28.693863,92.7,2.338175,2.0,True
+divide_feedback_spike,raw_engine,22,0.35,0.366667,Blocked,liver,0,0.338187,0.267599,28.716778,92.7,2.338189,2.0,True
+clip_feedback_60,filtered,19,0.3,0.316667,Sliding,liver,0,0.338189,-0.099514,28.933163,92.65,2.339383,2.0,True
+clip_feedback_60,raw_engine,18,0.283333,0.3,Sliding,liver,0,0.338196,0.198428,28.952794,92.8,2.339386,2.0,True
