@@ -1,0 +1,116 @@
+{
+  "result": "PASS",
+  "node_version": "v25.9.0",
+  "three_revision": "180",
+  "three_npm_version": "0.180.0",
+  "loader": "GLTFLoader.parseAsync",
+  "player": "AnimationMixer; LoopOnce, clampWhenFinished",
+  "frozen_glb_sha256": "742323c70b0350ac61045e561854599f7ca0724a432688e70e6b00025bbc195e",
+  "animated_glb_sha256": "99b1452c74a25bff18eec8b6eb65b288510329f2a2f29beb26837f7b45fbdc5e",
+  "node_graph_parent_names_match": true,
+  "position_normal_and_index_arrays_match": true,
+  "python_three_all_index_streams_match": true,
+  "materials": [
+    {
+      "instance": "grasper_shaft",
+      "loaded_material": "grasper_shaft_surface",
+      "metalness": 0.62,
+      "roughness": 0.38,
+      "opaque": true,
+      "front_side": true
+    },
+    {
+      "instance": "grasper_hinge",
+      "loaded_material": "grasper_hinge_surface",
+      "metalness": 0.6,
+      "roughness": 0.42,
+      "opaque": true,
+      "front_side": true
+    },
+    {
+      "instance": "grasper_jaw_left",
+      "loaded_material": "grasper_jaw_left_surface",
+      "metalness": 0.51,
+      "roughness": 0.32,
+      "opaque": true,
+      "front_side": true
+    },
+    {
+      "instance": "grasper_jaw_right",
+      "loaded_material": "grasper_jaw_right_surface",
+      "metalness": 0.51,
+      "roughness": 0.32,
+      "opaque": true,
+      "front_side": true
+    },
+    {
+      "instance": "grasper_handle",
+      "loaded_material": "grasper_handle_surface",
+      "metalness": 0.08,
+      "roughness": 0.54,
+      "opaque": true,
+      "front_side": true
+    }
+  ],
+  "tracks": [
+    {
+      "name": "grasper_jaw_left.quaternion",
+      "keys": 61,
+      "type": "quaternion"
+    },
+    {
+      "name": "grasper_jaw_right.quaternion",
+      "keys": 61,
+      "type": "quaternion"
+    }
+  ],
+  "time_samples": 121,
+  "vertex_entries_crosschecked": 544500,
+  "unit_normal_entries_crosschecked": 544500,
+  "worst_python_to_three_position_delta_m": 5.503684227714122e-10,
+  "worst_python_to_three_unit_normal_delta": 2.31930067510487e-8,
+  "worst_python_to_three_local_jaw_angle_delta_deg": 1.4225204125750679e-8,
+  "worst_python_to_three_marker_gap_delta_mm": 0.0000010390466940179977,
+  "endpoint_comparisons_entirely_within_three_loader": [
+    {
+      "time_s": 0,
+      "drawn_corners": 27024,
+      "position_entries": 4500,
+      "max_frozen_to_animated_position_error_m": 0,
+      "max_frozen_to_animated_unit_normal_error": 0
+    },
+    {
+      "time_s": 2,
+      "drawn_corners": 27024,
+      "position_entries": 4500,
+      "max_frozen_to_animated_position_error_m": 0,
+      "max_frozen_to_animated_unit_normal_error": 0
+    }
+  ],
+  "example_poses": [
+    {
+      "time_s": 0,
+      "left_deg": 0,
+      "right_deg": 0,
+      "marker_gap_mm": 0,
+      "python_world_position_max_error_m": 0,
+      "python_world_normal_max_error": 1.6653345369377348e-16
+    },
+    {
+      "time_s": 1,
+      "left_deg": 25.00000062745074,
+      "right_deg": -25.00000062745074,
+      "marker_gap_mm": 18.933298636499686,
+      "python_world_position_max_error_m": 3.496398159612826e-11,
+      "python_world_normal_max_error": 1.4704041679196765e-9
+    },
+    {
+      "time_s": 2,
+      "left_deg": 0,
+      "right_deg": 0,
+      "marker_gap_mm": 0,
+      "python_world_position_max_error_m": 0,
+      "python_world_normal_max_error": 1.6653345369377348e-16
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "asset_sha256": {
+    "grasper_closed.glb": "742323c70b0350ac61045e561854599f7ca0724a432688e70e6b00025bbc195e",
+    "grasper_animated.glb": "99b1452c74a25bff18eec8b6eb65b288510329f2a2f29beb26837f7b45fbdc5e"
+  },
+  "full_issue_lists_identical": true,
+  "grouped_issues_by_code": {
+    "frozen": {
+      "BUFFER_VIEW_TARGET_MISSING": 14,
+      "NODE_EMPTY": 5
+    },
+    "animated": {
+      "BUFFER_VIEW_TARGET_MISSING": 14,
+      "NODE_EMPTY": 5
+    }
+  },
+  "negative_control": {
+    "fixture": "temporary non-deliverable copy: restored a matrix on the left animation target",
+    "expected_validator_exit_code": 1,
+    "actual_validator_exit_code": 1,
+    "error_messages": [
+      {
+        "code": "ANIMATION_CHANNEL_TARGET_NODE_MATRIX",
+        "message": "Animation channel cannot target TRS properties of a node with defined matrix.",
+        "severity": 0,
+        "pointer": "/animations/0/channels/0/target"
+      }
+    ]
+  }
+}

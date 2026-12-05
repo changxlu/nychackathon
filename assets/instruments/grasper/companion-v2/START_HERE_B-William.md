@@ -1,5 +1,15 @@
 # @B-William | Grasper collision & contact reference v2
 
+## New in the frames handoff
+
+| Open first | What to check |
+|---|---|
+| [Frame definitions](grasper_frames.json) and [annotated overlay](tool-frames/frame_overlay.png) | Six authored-root poses. The trocar station slides as the instrument advances. The ring attachment is not a calibrated OpenXR pose. |
+| [Motion, port and render audit](motion-render/README.md) | Drive the signed jaw rotations **or** play the separate baked `grasper_animated.glb`, never both. See the per-part insertion envelope before treating a nominal 5 mm shaft as a port-fit guarantee. |
+| [Native case reach](case-reach/README.md) | Read the two case-specific surrogate ports, target definitions, measured path clearance and limits of the anatomy test. |
+
+The new ZIP includes the accepted contact data and real `proxy_reference.glb`, not a Git LFS pointer. The accepted contact-only archive remains available separately. Use `sha256sum -c SHA256SUMS.txt` after extraction. All checks here are offline unless explicitly stated otherwise.
+
 **Keep the accepted zero-gap closure. Use 0.30 mm per participating collider, including tissue. Ignore only the 25 opposite-jaw pairs within each instrument; keep tissue and the other instrument eligible.** The [finite-slab comparison](contact-refinement/README.md) supports this choice without adding clearance, a minimum jaw angle or colliders on the gold labels.
 
 Use this offline companion with the separately supplied, frozen `grasper_closed.glb` for `grasper_L` and `grasper_R`. It is not a Unity package. Nothing here changes a visual node, case mesh, manifest, input binding or controller. @B-William owns runtime setup, collision filtering and grasp decisions.
