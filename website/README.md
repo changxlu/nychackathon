@@ -21,7 +21,7 @@ python3 -m http.server 8080 --directory website   # then open http://localhost:8
 | `media/` | `operate.mp4` and `anatomy.mp4` (silent 8 s loops, with `.jpg` posters): case_001 meshes and the grasper model rendered offline, not recorded in Unity. `peg-transfer.jpg`: a crop of B's Unity screenshot `unity/docs/ui-review/shots/02_midtask_quiz.png`. |
 | `tools/broll/` | How the clips were rendered: a three.js page (`index.html`) and a Playwright frame grabber (`shoot.py`). Needs three.js 0.160 under `lib/`, a link to `/assets`, a local web server on port 8091, then `python shoot.py operate 192` and ffmpeg. |
 | `motion.js` | Adds `.reveal` / `.in` to blocks as they scroll into view, `.scrolled` to `<html>` for the sticky top bar, and pauses the clips while reduced motion is on. |
-| `styles.css` | All styling for both pages. Warm near-black (no blue), one peach accent, serif headings, and a hand-drawn suture thread as the recurring motif. Colours, fonts, widths and easing are variables at the top of the file. Motion is CSS only and turns off under `prefers-reduced-motion`. |
+| `styles.css` | All styling for both pages. Dark blue with white bands (`.band`) that set the feature list and the steps apart, one peach accent, serif headings, and a hand-drawn suture thread as the recurring motif. Colours, fonts, widths and easing are variables at the top of the file. Motion is CSS only and turns off under `prefers-reduced-motion`. |
 
 ## Rules the copy follows
 

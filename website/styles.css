@@ -1,13 +1,15 @@
 /* Dextra website. Change the look here: colours, fonts and spacing are variables. */
 :root {
-  --bg: #121211;
-  --bg-deep: #0B0B0A;
-  --ink: #F2F0EB;
-  --muted: #A7A9AD;
-  --faint: #8D9097;
-  --rule: rgba(255, 255, 255, 0.11);
+  --bg: #0C1728;
+  --bg-deep: #08101D;
+  --glow: #13294B;            /* soft light behind the thread */
+  --ink: #EEF2F8;
+  --muted: #A3AFC2;
+  --faint: #8C99AF;
+  --rule: rgba(190, 210, 240, 0.14);
   --focus: #F3B79A;
-  --bar: rgba(11, 11, 10, 0.92);  /* top bar once the page is scrolled */
+  --bar: rgba(8, 16, 29, 0.92);  /* top bar once the page is scrolled */
+  --paper: #F7F8FA;           /* the white bands that separate parts of a page */
   --warm: #F3B79A;            /* the human colour: thread, underline, small accents */
   --font: "Inter", system-ui, -apple-system, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
   --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
@@ -21,7 +23,7 @@ html { -webkit-text-size-adjust: 100%; background: var(--bg-deep); }
 body {
   margin: 0; min-height: 100svh; display: flex; flex-direction: column;
   color: var(--ink); font: 400 1.0625rem/1.65 var(--font); -webkit-font-smoothing: antialiased;
-  background: radial-gradient(ellipse 60% 50% at 78% 18%, rgba(243, 183, 154, 0.07) 0%, transparent 70%), linear-gradient(var(--bg), var(--bg-deep)) fixed;
+  background: radial-gradient(ellipse 60% 50% at 78% 18%, var(--glow) 0%, transparent 70%), linear-gradient(var(--bg), var(--bg-deep)) fixed;
 }
 main { flex: 1; }
 h1, h2, p, ol { margin: 0; padding: 0; }
@@ -67,13 +69,20 @@ h1 { font: 400 clamp(2.4rem, 6vw, 4.25rem)/1.08 var(--serif); letter-spacing: -0
 
 /* Pictures and clips */
 .clip { margin: 0; }
-.clip video, .clip img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 14px; border: 1px solid var(--rule); background: #0D0D0C; transition: border-color 0.3s var(--ease), transform 0.4s var(--ease); }
+.clip video, .clip img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 14px; border: 1px solid var(--rule); background: #081223; transition: border-color 0.3s var(--ease), transform 0.4s var(--ease); }
 .clip:hover video, .clip:hover img { border-color: rgba(243, 183, 154, 0.4); }
 .clip .still { display: none; }
 .clip figcaption { margin-top: 0.7rem; font-size: 0.85rem; line-height: 1.5; color: var(--faint); }
 .film { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 4rem); align-items: center; padding-block: 0 clamp(3rem, 9vh, 5.5rem); }
 .context h2 { font: 400 clamp(1.7rem, 3vw, 2.2rem)/1.2 var(--serif); letter-spacing: -0.01em; margin-bottom: 1rem; }
 .context p:last-child { color: var(--muted); }
+
+/* White bands: a full-width light strip that sets one part of the page apart.
+   Colours inside flip by redefining the variables. */
+.band {
+  --ink: #0E1A2C; --muted: #46546A; --faint: #5C6A80; --rule: rgba(14, 26, 44, 0.14); --warm: #B0512B; --focus: #B0512B;
+  color: var(--ink); background: var(--paper); box-shadow: 0 0 0 100vmax var(--paper); clip-path: inset(0 -100vmax);
+}
 
 /* Stitched divider */
 .stitch { display: block; height: 24px; overflow: visible; }
@@ -82,10 +91,10 @@ h1 { font: 400 clamp(2.4rem, 6vw, 4.25rem)/1.08 var(--serif); letter-spacing: -0
 .stitch .ticks { stroke: rgba(243, 183, 154, 0.55); stroke-width: 1.25; }
 
 /* Home: features and note */
-.features { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(2rem, 5vw, 3.5rem); padding-block: clamp(3rem, 9vh, 5rem); }
+.features { margin-top: clamp(2.5rem, 7vh, 4rem); display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(2rem, 5vw, 3.5rem); padding-block: clamp(3rem, 9vh, 5rem); }
 .features h2, .steps h2, .need h2 { font: 400 1.45rem/1.25 var(--serif); letter-spacing: -0.01em; margin-bottom: 0.6rem; }
 .features p, .steps p, .need p { color: var(--muted); }
-.note { padding-block: clamp(2rem, 6vh, 3.5rem) clamp(4rem, 10vh, 6rem); }
+.note { padding-block: clamp(3.5rem, 9vh, 5.5rem) clamp(4rem, 10vh, 6rem); }
 .note p:first-child { font: italic 400 clamp(1.5rem, 3.2vw, 2.1rem)/1.35 var(--serif); max-width: 26ch; }
 .sign { margin-top: 1rem; color: var(--warm); font: italic 400 1.05rem var(--serif); }
 
@@ -94,7 +103,8 @@ h1 { font: 400 clamp(2.4rem, 6vw, 4.25rem)/1.08 var(--serif); letter-spacing: -0
 .page-head > * { animation: rise 0.8s var(--ease) both; }
 .page-head > :nth-child(2) { animation-delay: 0.08s; }
 .page-head > :nth-child(3) { animation-delay: 0.18s; }
-.steps { list-style: none; counter-reset: step; padding-block: clamp(2.5rem, 7vh, 4rem) 0; }
+.steps { list-style: none; counter-reset: step; padding-block: clamp(2rem, 6vh, 3.5rem); margin-top: clamp(2.5rem, 7vh, 4rem); }
+.steps li:last-child::after { display: none; }
 .steps li { counter-increment: step; display: grid; grid-template-columns: 3.5rem minmax(0, 1fr) minmax(0, 19rem); column-gap: 0; align-items: start; position: relative; padding-block: 1.6rem; }
 .steps li::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: var(--rule); transform-origin: left; }
 .steps li::before { content: counter(step); grid-row: span 2; font: italic 400 1.6rem/1.2 var(--serif); color: var(--warm); transition: transform 0.3s var(--ease); }
