@@ -9,7 +9,7 @@
     { "$ref": "#/$defs/event" }
   ],
   "$defs": {
-    "tool_id": { "enum": ["grasper_L", "grasper_R", "scissors", "clip_applier", "hook"] },
+    "tool_id": { "enum": ["grasper_L", "grasper_R", "scissors", "clip_applier", "hook", "liver_retractor", "retrieval_bag", "suction_irrigator", "scope"] },
     "task_id": { "enum": ["fls_peg_transfer", "fls_pattern_cut", "chole_cvs"] },
     "structure_id": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" },
     "header": {

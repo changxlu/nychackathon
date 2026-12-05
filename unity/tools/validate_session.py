@@ -41,7 +41,8 @@ STRUCTURE_IDS = {"liver", "gallbladder", "cystic_duct", "cystic_artery", "common
                  "stomach", "colon", "duodenum", "pancreas", "portal_vein_and_splenic_vein"}
 
 # AGENTS.md 2.3. <contracts>/ids.json may add more under an optional "tools" list.
-TOOL_IDS = {"grasper_L", "grasper_R", "scissors", "clip_applier", "hook"}
+TOOL_IDS = {"grasper_L", "grasper_R", "scissors", "clip_applier", "hook",
+            "liver_retractor", "retrieval_bag", "suction_irrigator", "scope"}
 TASK_IDS = {"fls_peg_transfer", "fls_pattern_cut", "chole_cvs"}
 MODES = {"practice", "assessed"}
 

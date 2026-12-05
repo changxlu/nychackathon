@@ -10,6 +10,10 @@ namespace SurgSim.Core
         public const string Scissors = "scissors";
         public const string ClipApplier = "clip_applier";
         public const string Hook = "hook";
+        public const string LiverRetractor = "liver_retractor";
+        public const string RetrievalBag = "retrieval_bag";
+        public const string SuctionIrrigator = "suction_irrigator";
+        public const string Scope = "scope";
 
         // Task IDs
         public const string FlsPegTransfer = "fls_peg_transfer";
@@ -64,12 +68,14 @@ namespace SurgSim.Core
         public static string Cut(string structureId) { return CutPrefix + structureId; }
 
         /// <summary>
-        /// True for exactly the five tool IDs of AGENTS.md 2.3 (the tool_id enum in
-        /// contracts/telemetry.schema.json). Case-sensitive, no trimming; null is false.
+        /// True for exactly the nine tool IDs of AGENTS.md 2.3 (the tool_id enum in
+        /// contracts/telemetry.schema.json and the "tools" list in contracts/ids.json). Case-sensitive,
+        /// no trimming; null is false.
         /// </summary>
         public static bool IsValidTool(string tool)
         {
-            return tool == GrasperL || tool == GrasperR || tool == Scissors || tool == ClipApplier || tool == Hook;
+            return tool == GrasperL || tool == GrasperR || tool == Scissors || tool == ClipApplier || tool == Hook
+                || tool == LiverRetractor || tool == RetrievalBag || tool == SuctionIrrigator || tool == Scope;
         }
 
         /// <summary>

@@ -37,7 +37,7 @@ Nobody edits another owner's folder. Need a change there? Ask the owner in chat.
 
 ### 2.3 Names
 - Structure IDs: TotalSegmentator label names where one exists (`liver`, `gallbladder`), lowercase with underscores. New IDs go in `/contracts/ids.json` first.
-- Tool IDs: `grasper_L`, `grasper_R`, `scissors`, `clip_applier`, `hook`.
+- Tool IDs: `grasper_L`, `grasper_R`, `scissors`, `clip_applier`, `hook`, `liver_retractor`, `retrieval_bag`, `suction_irrigator`, `scope`.
 - Task IDs: `fls_peg_transfer`, `fls_pattern_cut`, `chole_cvs`. Case IDs: `case_001`, ...
 - Events, closed list: `task_start`, `task_end`, `step_complete:<step>`, `drop`, `critical_contact:<structure_id>`, `clip_placed:<structure_id>`, `cut:<structure_id>`, `overlay_answer`, `talk_start`, `talk_end`. No free text. New event types need B's approval.
 
@@ -263,3 +263,4 @@ Paste this at the start of each agent session:
 - [03:00] [C-Yohan] Contract 4 adds the `task_launch` reply (accepted, or refused with a closed reason; mid-task is refused, not ignored) and `contracts/commands.schema.json`. Socket only, never in session files. No schema_version bump.
 - [03:30] [A-devin] case_001 manifest adds optional `step_targets` (step_targets.json: grasp, sweep, clip and cut points per chole_cvs step, for scripted playback). Reference only, not scored. case_004 has none: its cystic duct lies too close to the bile duct.
 - [03:50] [A-devin] New structure IDs `common_hepatic_duct` and `right_hepatic_artery` (ids.json, case_001 and case_004 manifests, critical, hand_modeled). `common_bile_duct` now ends at the cystic duct junction; above it is `common_hepatic_duct`. B: contact there now reports the new ID. C: scorer and rubric must accept both.
+- [09:41] [B-William] New tool IDs liver_retractor, retrieval_bag, suction_irrigator, scope (ids.json, telemetry schema, Ids.cs). No schema_version bump. C: scorer reads them from ids.json; A may model them.

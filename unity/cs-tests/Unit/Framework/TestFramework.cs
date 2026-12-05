@@ -4,7 +4,7 @@
 // Writing a test:
 //   namespace SurgSim.UnitTests {
 //     public static class IdsTests {
-//       [Test, Rule("AGENTS.md 2.3", "Tool IDs are the closed list grasper_L, grasper_R, scissors, clip_applier, hook")]
+//       [Test, Rule("AGENTS.md 2.3", "Tool IDs are the closed list in AGENTS.md 2.3 (grasper_L ... hook, liver_retractor, retrieval_bag, suction_irrigator, scope)")]
 //       public static void Tool_ids_are_the_closed_list() { Check.True(Ids.IsTool("hook"), "hook is a tool"); }
 //     }
 //   }
