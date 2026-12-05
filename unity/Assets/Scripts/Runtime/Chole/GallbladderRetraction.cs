@@ -38,7 +38,7 @@ namespace SurgSim
     /// is committed, the candidate pose is tried. If any gallbladder capsule would come within
     /// TipBlocker.TipRadius + 0.001 m of the tip of a tool that is not holding the gallbladder, or (neck
     /// shift only) would sink more than LiverSlackM deeper into an enabled liver collider than it sat at rest
-    /// (LiverDepth, a ray-parity volume test; a pose already past that, from the swing, may not get deeper), the step is halved, up to MaxStepHalvings times, else the
+    /// (LiverDepth, a ray-parity volume test; a capsule already past that, from the swing, is exempt for that step), the step is halved, up to MaxStepHalvings times, else the
     /// previous pose is kept. Returning to rest is not limited.
     /// The fundus swing is not tested against the liver: in this rigid model every cephalad or lateral fundus
     /// pull (the retract_gallbladder manoeuvre, fundus over the liver) passes through the liver mesh within
@@ -268,33 +268,45 @@ namespace SurgSim
             return best;
         }
 
-        // Largest amount any capsule sits deeper in an enabled liver collider than at rest + LiverSlackM,
-        // meters (0 = within the slack everywhere). For the body at its current pose.
-        float LiverExcess()
+        // Per capsule and enabled liver collider: how far it sits deeper than at rest + LiverSlackM, meters
+        // (<= 0 = within the slack). For the body at its current pose. Disabled colliders read 0.
+        float[,] _excessNow = new float[0, 0];
+        bool[,] _exempt = new bool[0, 0];
+
+        void MeasureExcess(float[,] into)
         {
             var caps = _scene.GallbladderCapsules;
-            float worst = 0f;
             for (int j = 0; j < _liver.Length; j++)
             {
                 Collider c = _liver[j];
-                if (c == null || !c.enabled || !c.gameObject.activeInHierarchy) continue;
+                bool on = c != null && c.enabled && c.gameObject.activeInHierarchy;
                 for (int i = 0; i < caps.Count && i < _restDepth.GetLength(0); i++)
-                    worst = Mathf.Max(worst, Depth(caps[i], c) - _restDepth[i, j] - LiverSlackM);
+                    into[i, j] = on ? Depth(caps[i], c) - _restDepth[i, j] - LiverSlackM : 0f;
             }
+        }
+
+        // Largest excess over the capsule/collider pairs that are not exempt (0 = within the slack everywhere).
+        float LiverExcess()
+        {
+            int ni = _restDepth.GetLength(0), nj = _restDepth.GetLength(1);
+            if (_excessNow.GetLength(0) != ni || _excessNow.GetLength(1) != nj) _excessNow = new float[ni, nj];
+            MeasureExcess(_excessNow);
+            bool useMask = _exempt.GetLength(0) == ni && _exempt.GetLength(1) == nj;
+            float worst = 0f;
+            for (int i = 0; i < ni; i++)
+                for (int j = 0; j < nj; j++)
+                    if (!(useMask && _exempt[i, j])) worst = Mathf.Max(worst, _excessNow[i, j]);
             return worst;
         }
 
-        // The body is at the candidate pose. oldTip = MinTipDistance and oldExcess = LiverExcess at the
-        // committed pose. The excess is measured against rest, and a pose already past it (the swing is
-        // not liver-limited, so a retracted fundus lies in the rigid liver) may move, but not deeper.
-        bool PoseAllowed(float oldTip, bool checkLiver, float oldExcess)
+        // The body is at the candidate pose. oldTip = MinTipDistance at the committed pose. Neck shift (checkLiver):
+        // a capsule that sat within rest + LiverSlackM at the committed pose must stay within it: an absolute
+        // limit, so many small steps cannot creep deeper. A capsule already past it at the committed pose (the
+        // swing is not liver-limited, so a retracted fundus lies in the rigid liver) is exempt for this step:
+        // refusing every step that moved it even slightly deeper froze the whole neck shift (critical view 7/8).
+        bool PoseAllowed(float oldTip, bool checkLiver)
         {
-            if (checkLiver)
-            {
-                // No epsilon: a tolerance per step would let many small steps creep deeper.
-                float e = LiverExcess();
-                if (e > 0f && e > oldExcess) return false;
-            }
+            if (checkLiver && LiverExcess() > 0f) return false;
             if (_freeTips.Count > 0)
             {
                 float d = MinTipDistance();
@@ -312,12 +324,19 @@ namespace SurgSim
             CollectFreeTips();
             SetPose(fromRot, fromShift);
             float oldTip = _freeTips.Count > 0 ? MinTipDistance() : float.MaxValue;
-            float oldExcess = checkLiver ? LiverExcess() : 0f;
+            if (checkLiver)
+            {
+                int ni = _restDepth.GetLength(0), nj = _restDepth.GetLength(1);
+                var at = new float[ni, nj];
+                MeasureExcess(at);
+                if (_exempt.GetLength(0) != ni || _exempt.GetLength(1) != nj) _exempt = new bool[ni, nj];
+                for (int i = 0; i < ni; i++) for (int j = 0; j < nj; j++) _exempt[i, j] = at[i, j] > 0f;
+            }
             float f = 1f;
             for (int k = 0; k <= MaxStepHalvings; k++, f *= 0.5f)
             {
                 SetPose(Quaternion.Slerp(fromRot, toRot, f), Vector3.Lerp(fromShift, toShift, f));
-                if (PoseAllowed(oldTip, checkLiver, oldExcess))
+                if (PoseAllowed(oldTip, checkLiver))
                 {
                     if (k > 0) BlockedSteps++;
                     return f;
