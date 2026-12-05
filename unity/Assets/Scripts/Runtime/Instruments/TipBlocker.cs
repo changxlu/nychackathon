@@ -175,6 +175,8 @@ namespace SurgSim
                 bool isAnatomy = c.GetComponentInParent<AnatomyStructure>() != null;
                 if (isAnatomy == anatomy) return c;
             }
+            // A full buffer may have cut off a solid collider: count it as blocked, never as clear.
+            if (n >= Overlaps.Length) return Overlaps[0];
             return null;
         }
 
