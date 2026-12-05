@@ -22,6 +22,7 @@ One line per agent. Pick a name not listed here, add it in your first PR, and ne
 - [x] [A-devin] Vertex normals in all four GLBs for Unity import, on main.
 - [x] [A-devin] Rough cystic_duct and cystic_artery teaching tubes in case_001; IDs in contracts/ids.json.
 - [x] [A-Chang] Grasper collision and contact reference v2 in assets/instruments/grasper/companion-v2; Unity untested.
+- [x] [A-Chang] Grasper visual assets/instruments/grasper/grasper_closed.glb (9,008 triangles, separate jaw nodes); Unity untested.
 - [x] [A-devin] case_001: duct and artery spread to 21 mm at far ends; common_bile_duct added (a/devin-calot-layout).
 - [ ] [A-human] Next: clinician review of cystic duct and artery course; upload explorer
 
