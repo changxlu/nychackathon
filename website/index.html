@@ -10,53 +10,58 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+  <a class="skip" href="#main">Skip to content</a>
   <header class="top">
-    <a class="wordmark" href="index.html">Dextra</a>
+    <a class="wordmark" href="index.html"><svg aria-hidden="true" viewBox="0 0 38 38" width="32" height="32" fill="none"><circle cx="19" cy="19" r="17" stroke="currentColor"/><path d="M5 24c10 1 9-14 17-14 5 0 5 5 2 8-3 4-7 3-7 0 0-3 5-3 8 0l7 6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>Dextra</a>
     <nav aria-label="Main">
-      <a href="index.html" aria-current="page">Home</a>
-      <a href="simulation.html">The simulation</a>
+      <a href="index.html" aria-current="page">Overview</a>
+      <a href="simulation.html">Simulation guide</a>
     </nav>
   </header>
 
-  <main>
+  <main id="main" tabindex="-1">
     <section class="hero">
       <div class="hero-text">
-        <p class="hello">For students and residents</p>
-        <h1>Rehearse the case
-          <span class="underlined">before the case.
-            <svg viewBox="0 0 300 18" preserveAspectRatio="none" aria-hidden="true">
-              <path pathLength="1" d="M3 11 C 50 4, 95 15, 150 9 S 250 5, 297 10"/>
-            </svg>
-          </span>
-        </h1>
-        <p class="lede">Practise an operation in VR, on anatomy built from a real, de-identified CT scan. Make your mistakes here, where they cost nothing.</p>
-        <a class="more" href="simulation.html">See the simulation <span aria-hidden="true">&rarr;</span></a>
+        <p class="eyebrow"><span class="dash"></span> Surgical rehearsal</p>
+        <h1>Rehearse the case<br><em>before the case.</em></h1>
+        <p class="lede">Practise on anatomy built from de-identified scans. Work through a case in VR or on desktop, then review what your hands did.</p>
+        <div class="hero-actions"><a class="more" href="simulation.html">Rehearsal guide <span aria-hidden="true">&rarr;</span></a><a class="quiet-link" href="#first-operation">About the case</a></div>
       </div>
-      <figure class="clip hero-clip">
-        <video controls autoplay muted loop playsinline preload="metadata" poster="media/operate.jpg" aria-label="Two graspers working beside a gallbladder under the liver">
-          <source src="media/operate.mp4" type="video/mp4">
-        </video>
-        <img class="still" src="media/operate.jpg" alt="Two graspers working beside a gallbladder under the liver" loading="lazy">
-        <figcaption>One of our cases, with two graspers. Rendered from the case files, not recorded in the headset. The duct and artery are modelled by hand for teaching.</figcaption>
+      <figure class="clip hero-clip" aria-labelledby="plate-title">
+        <div class="plate-head"><span class="eyebrow">Case atlas</span><span class="plate-id">CASE / 001</span></div>
+        <div class="plate-frame">
+          <video controls autoplay muted loop playsinline preload="metadata" poster="media/operate.jpg" aria-label="Two graspers beside the gallbladder">
+            <source src="media/operate.mp4" type="video/mp4">
+          </video>
+          <img class="still" src="media/operate.jpg" alt="Two graspers beside the gallbladder" width="960" height="540">
+        </div>
+        <figcaption>
+          <strong id="plate-title">Gallbladder rehearsal</strong>
+          <div class="plate-switch" role="group" aria-label="Case render view" hidden>
+            <button type="button" data-view="operate" aria-pressed="true">Instruments</button>
+            <button type="button" data-view="anatomy" aria-pressed="false">Anatomy</button>
+          </div>
+          <p>Case-file render, not headset footage. The duct and artery are hand-modelled for teaching.</p>
+        </figcaption>
       </figure>
     </section>
 
-    <ul class="facts" role="list">
+    <ul class="facts band" role="list">
       <li>
-        <h2>It&rsquo;s a real person&rsquo;s anatomy</h2>
-        <p>Every case is built from a CT scan, so no two are quite the same.</p>
+        <p class="index-label">01 / Anatomy</p><h2>Start with a scan</h2>
+        <p>Each training case starts with its own de-identified scan.</p>
       </li>
       <li>
-        <h2>You see how it went</h2>
-        <p>Each attempt is measured against published training targets, not a gut feeling.</p>
+        <p class="index-label">02 / Feedback</p><h2>Review your attempt</h2>
+        <p>See your time, movement and contacts. Targets appear only where a published source sets one.</p>
       </li>
       <li>
-        <h2>There&rsquo;s someone to ask</h2>
-        <p>An AI attending answers your questions and coaches you while you operate.</p>
+        <p class="index-label">03 / Guidance</p><h2>Ask the attending</h2>
+        <p>Ask a question while you practise. The AI attending coaches; it doesn’t set your score.</p>
       </li>
     </ul>
 
-    <section class="film band">
+    <section class="film band" id="first-operation">
       <div class="context">
         <p class="hello">The first operation</p>
         <h2>Taking out a gallbladder</h2>

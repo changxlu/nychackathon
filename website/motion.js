@@ -22,6 +22,33 @@
     if (reduce.matches) applyMotion();
   }
 
+  // Keep the primary case usable without JS; the second view also exists below.
+  var selector = document.querySelector('.plate-switch');
+  if (selector) {
+    var plate = selector.closest('figure');
+    var player = plate.querySelector('video');
+    var poster = plate.querySelector('.still');
+    var views = { operate: 'Two graspers beside the gallbladder', anatomy: 'Liver, gallbladder, ducts and vessels of case 001' };
+    selector.hidden = false;
+    selector.addEventListener('click', function (event) {
+      var button = event.target.closest('button[data-view]');
+      if (!button || button.getAttribute('aria-pressed') === 'true') return;
+      var view = button.dataset.view;
+      var resume = !player.paused && !(reduce && reduce.matches);
+      var base = 'media/' + view;
+      poster.src = player.poster = base + '.jpg';
+      poster.alt = views[view];
+      player.setAttribute('aria-label', views[view]);
+      player.autoplay = false; // Respect a visitor who paused the previous view.
+      player.querySelector('source').src = base + '.mp4';
+      player.load();
+      if (resume) player.play().catch(function () {});
+      selector.querySelectorAll('button').forEach(function (item) {
+        item.setAttribute('aria-pressed', String(item === button));
+      });
+    });
+  }
+
   // Blocks ease in as they scroll into view (styles under ".js .reveal").
   var blocks = document.querySelectorAll('.film .clip, .film .context, .guide > *, .facts li, .how > h2, .how li, .trust > h2, .trust li, .faq details, .stitch, .note, .steps li, .need');
   blocks.forEach(function (el) { el.classList.add('reveal'); });

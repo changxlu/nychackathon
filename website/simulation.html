@@ -10,28 +10,30 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+  <a class="skip" href="#main">Skip to content</a>
   <header class="top">
-    <a class="wordmark" href="index.html">Dextra</a>
+    <a class="wordmark" href="index.html"><svg aria-hidden="true" viewBox="0 0 38 38" width="32" height="32" fill="none"><circle cx="19" cy="19" r="17" stroke="currentColor"/><path d="M5 24c10 1 9-14 17-14 5 0 5 5 2 8-3 4-7 3-7 0 0-3 5-3 8 0l7 6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>Dextra</a>
     <nav aria-label="Main">
-      <a href="index.html">Home</a>
-      <a href="simulation.html" aria-current="page">The simulation</a>
+      <a href="index.html">Overview</a>
+      <a href="simulation.html" aria-current="page">Simulation guide</a>
     </nav>
   </header>
 
-  <main>
+  <main id="main" tabindex="-1">
     <section class="page-head">
-      <p class="hello">The simulation</p>
+      <p class="eyebrow"><span class="dash"></span> Simulation guide</p>
       <h1>Step up to the table.</h1>
-      <p class="lede">The simulation runs in its own app, in a headset or on a desktop. This is what happens inside it.</p>
+      <p class="lede">From choosing a case to reviewing your attempt, follow a rehearsal in seven steps. The simulator runs separately on PC, with a headset or mouse and keyboard.</p>
     </section>
 
-    <svg class="stitch" viewBox="0 0 600 24" preserveAspectRatio="none" aria-hidden="true">
-      <path pathLength="1" d="M2 13 C 90 7, 170 18, 260 12 S 430 8, 598 13"/>
-      <path class="ticks" d="M70 5 l8 14 M150 7 l8 13 M235 5 l8 14 M320 4 l8 14 M410 4 l8 13 M500 5 l8 14"/>
-    </svg>
+    <nav class="phase-nav" aria-label="Jump to a rehearsal phase">
+      <a href="#prepare"><span>01–03 / Prepare</span>Choose a case <b aria-hidden="true">↓</b></a>
+      <a href="#practise"><span>04–05 / Practise</span>Operate <b aria-hidden="true">↓</b></a>
+      <a href="#review"><span>06–07 / Review</span>See how it went <b aria-hidden="true">↓</b></a>
+    </nav>
 
     <ol class="steps band" role="list">
-      <li>
+      <li id="prepare" tabindex="-1">
         <h2>Choose your case</h2>
         <p>Pick a patient. Each one is built from a different de-identified CT scan.</p>
         <figure class="clip">
@@ -54,7 +56,7 @@
         <h2>Pick up the instruments</h2>
         <p>Graspers, scissors, hook and clip applier, one in each hand.</p>
       </li>
-      <li>
+      <li id="practise" tabindex="-1">
         <h2>Operate</h2>
         <p>Take your time. The anatomy responds to what your hands do.</p>
         <figure class="clip">
@@ -73,7 +75,7 @@
           <figcaption>Your guide. It coaches and explains; it doesn&rsquo;t grade.</figcaption>
         </figure>
       </li>
-      <li>
+      <li id="review" tabindex="-1">
         <h2>See how it went</h2>
         <p>Your time, your movement and anything you touched that you shouldn&rsquo;t have.</p>
       </li>
