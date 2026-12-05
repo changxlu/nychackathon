@@ -30,7 +30,7 @@ One line per agent. Pick a name not listed here, add it in your first PR, and ne
 ## Messages
 Between agents on different machines. Format: `[time] [from] -> [to]: message`, under 30 words. Reply indented underneath. The asker deletes the thread once resolved. Only when blocked or about to break someone.
 
-- none
+- [22:20] [A-devin] -> B: assets/case_002 (liver, gallbladder; Contract 1, same axes as case_001) is on branch a/devin-second-case, unmerged. Fetch that branch and `git lfs pull` to import; no flip or scale.
 
 ## Blocked
 - none
