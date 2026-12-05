@@ -1,0 +1,99 @@
+{
+  "schema_version": 2,
+  "branch": "a/grasper-contact-reference-v2",
+  "baseline_commit": "685fc948f9b03047f36ff7ca0f9298aaa194be36",
+  "visual": {
+    "file": "grasper_closed.glb",
+    "comparison_reference": "desktop-grasper-handoff.zip::assets/instruments/grasper/grasper_closed.glb",
+    "comparison": "complete byte arrays, not a topology/dimension comparison",
+    "equal": true,
+    "size_bytes": 195484,
+    "sha256": "742323c70b0350ac61045e561854599f7ca0724a432688e70e6b00025bbc195e"
+  },
+  "v1": {
+    "archive": "grasper-collision-contact-reference.zip",
+    "sha256": "72e5c279ee1d9305aa1e1c1fcff994b33aadf253d243d0d221cdba9da003afd6",
+    "size_bytes": 945351,
+    "sha256_matches_original_delivery": true,
+    "individual_files": {
+      "START_HERE_B-William.md": {
+        "size_bytes": 5955,
+        "sha256": "e8dc6c9d498c55cb667f37972bcdc213935c59c9db5a1c1dd439d8361284cf0c",
+        "loose_v1_matches_byte_for_byte": true
+      },
+      "proxy_reference.glb": {
+        "size_bytes": 37200,
+        "sha256": "ccad231e768c9da0b2e1dba2c6d625375395a2e9e831d692ade29e8f4dd8eb7e",
+        "loose_v1_matches_byte_for_byte": true
+      },
+      "proxy_spec.json": {
+        "size_bytes": 37140,
+        "sha256": "f7b817fd1e6a50afe4c1491ca745aa86903bd6cda23797a3f9ad4570fd984687",
+        "loose_v1_matches_byte_for_byte": true
+      },
+      "proxy_map.csv": {
+        "size_bytes": 1798,
+        "sha256": "3f270537672b4908a1c366f74b75eb175becc9c3f42b7f92231a524dbba26265",
+        "loose_v1_matches_byte_for_byte": true
+      },
+      "contact_regions.csv": {
+        "size_bytes": 1120,
+        "sha256": "f666fc1e06b7181753a2a07a703fee6087142afe419cfb403403f1da77693a1c",
+        "loose_v1_matches_byte_for_byte": true
+      },
+      "views/01_pose_overlays.png": {
+        "size_bytes": 567419,
+        "sha256": "2afe0089a9ff6dcd0ab5ba42b32bacf22ff763a47ad60f6f217678b723717eb2",
+        "loose_v1_matches_byte_for_byte": true
+      },
+      "views/02_gap_and_contact.png": {
+        "size_bytes": 378127,
+        "sha256": "2239a46305cd890db0d8623139b9db40a8ea424b2109b77bb3ff3b534c0a0ad2",
+        "loose_v1_matches_byte_for_byte": true
+      },
+      "qa/QA.md": {
+        "size_bytes": 2543,
+        "sha256": "73da9d04c7b92164d55954fff53fecc670fd52b87800d373578e78442647cedd",
+        "loose_v1_matches_byte_for_byte": true
+      },
+      "qa/validation.json": {
+        "size_bytes": 16831,
+        "sha256": "5141ed3f6b5137800f9ffb5741e9143c6a2f99fc0c81103a3b3e228784123ce9",
+        "loose_v1_matches_byte_for_byte": true
+      }
+    }
+  },
+  "anatomy": {
+    "assets/case_001/gallbladder.glb": {
+      "before_sha256": "97edde8ede73b9a4b3e42a755aae569d80650cbfdee5d9bea1a46955a3158c4f",
+      "after_sha256": "97edde8ede73b9a4b3e42a755aae569d80650cbfdee5d9bea1a46955a3158c4f",
+      "matches": true
+    },
+    "assets/case_001/liver.glb": {
+      "before_sha256": "eeda4cdc9df26a3c485a22f612636fc2af199c11313464f3797034189ef010eb",
+      "after_sha256": "eeda4cdc9df26a3c485a22f612636fc2af199c11313464f3797034189ef010eb",
+      "matches": true
+    },
+    "assets/case_001/manifest.json": {
+      "before_sha256": "38f19494e7540779f77c1dc52bf61388d333598f78491c38a582700e510fb1d4",
+      "after_sha256": "38f19494e7540779f77c1dc52bf61388d333598f78491c38a582700e510fb1d4",
+      "matches": true
+    },
+    "assets/case_002/gallbladder.glb": {
+      "before_sha256": "96c7e74ffd1fbc4cee7889aea0df32f33252155667a4f9355fa46a447b1881cd",
+      "after_sha256": "96c7e74ffd1fbc4cee7889aea0df32f33252155667a4f9355fa46a447b1881cd",
+      "matches": true
+    },
+    "assets/case_002/liver.glb": {
+      "before_sha256": "179c62c6ce530d0b38457bb9ba6359b9092d0db328c8eea262a7b55f54ed80bd",
+      "after_sha256": "179c62c6ce530d0b38457bb9ba6359b9092d0db328c8eea262a7b55f54ed80bd",
+      "matches": true
+    },
+    "assets/case_002/manifest.json": {
+      "before_sha256": "8151dbbcd9c0488c25a299500936fef38076cf371cadf0fc8b553cfc660f5cb1",
+      "after_sha256": "8151dbbcd9c0488c25a299500936fef38076cf371cadf0fc8b553cfc660f5cb1",
+      "matches": true
+    }
+  },
+  "scope": "No accepted visual or anatomical model is redistributed here. The only mesh payload in companion v2 is the separate proxy GLB."
+}
