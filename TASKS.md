@@ -20,6 +20,7 @@ One line per agent. Pick a name not listed here, add it in your first PR, and ne
 - [x] [A-devin] case_002 (s0325) bundle, CT reference and viewer case selector, on main.
 - [x] [A-devin] Vertex normals in all four GLBs for Unity import, on main.
 - [x] [A-devin] Rough cystic_duct and cystic_artery teaching tubes in case_001; IDs in contracts/ids.json.
+- [x] [A-devin] case_001: duct and artery spread to 21 mm at far ends; common_bile_duct added (a/devin-calot-layout).
 - [ ] [A-human] Next: clinician review of cystic duct and artery course; upload explorer
 
 ## B: physics and interaction

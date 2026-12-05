@@ -65,13 +65,21 @@ Import at native scale (meters) with no additional axis flip. The desktop viewer
 
 ## Cystic duct and artery (teaching models)
 
-TotalSegmentator does not label the cystic duct or cystic artery, so `case_001` carries two rough tubes marked `"origin": "hand_modeled"` and `"critical": true`. They are generated, not reconstructed from the scan:
+TotalSegmentator does not label the cystic duct, cystic artery or bile duct, so `case_001` carries three rough tubes marked `"origin": "hand_modeled"` and `"critical": true`. They are generated, not reconstructed from the scan:
 
 ```sh
 cd pipeline && python model_cystic.py /path/outside/repo/s0306/mask.nii.gz ../assets/case_001
 ```
 
-Both start at the gallbladder neck (the end nearest the portal vein label) and run toward the portal vein. The duct is 21 mm long and 4 mm wide, the artery 30 mm long and 2.5 mm wide; these are typical textbook sizes, not measurements of this patient. Each is 600 triangles, watertight, with normals, and shares the case origin. Their course has not been reviewed by a clinician, and the far end of the artery overlaps the portal vein label. `case_002` has none: placed the same way, both tubes fall inside its liver surface.
+Rerunning replaces the three tubes. They are placed from the case's own labels:
+
+| ID | Course | Length | Width |
+|---|---|---|---|
+| `common_bile_duct` | Straight, 14 mm in front and to the right of the main portal vein axis, from the pancreas up to the liver hilum. The part above the cystic duct junction stands for the common hepatic duct. | 62 mm | 6 mm |
+| `cystic_duct` | From the gallbladder neck to the bile duct. | 31 mm | 4 mm |
+| `cystic_artery` | From a point beside the bile duct, 20 mm above the junction, to the gallbladder neck. | 20 mm | 2.5 mm |
+
+The cystic duct and artery are 8 mm apart at the gallbladder and 21 mm apart at their far ends, so the three tubes and the liver edge bound an open hepatocystic triangle. Sizes are typical textbook values, not measurements of this patient. Each tube is 600 triangles, watertight, with normals, and shares the case origin. No tube vertex lies inside the liver surface and no tube centerline crosses the portal vein label; about 12 mm of the bile duct near its lower end lies in the pancreas label, and the cystic duct and artery start inside the gallbladder so they join its surface. The course has not been reviewed by a clinician. There is no hepatic artery, so the cystic artery's far end is free. `case_002` has none of the three.
 
 ## Geometry and attribution
 
