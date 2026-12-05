@@ -1,0 +1,340 @@
+{
+  "schema": "grasper_companion_v2_geometry_verification/1",
+  "verdict": "PASS under stated numerical tolerances; physical shaft is analytic and jaw colliders are convex hulls.",
+  "validation_scope": "Offline glTF geometry. No Unity runtime, import, cooked collision topology, force, event or tissue behavior tested.",
+  "fingerprints_sha256": {
+    "accepted_visual_grasper_closed.glb": "742323c70b0350ac61045e561854599f7ca0724a432688e70e6b00025bbc195e",
+    "frozen_v1_zip": "72e5c279ee1d9305aa1e1c1fcff994b33aadf253d243d0d221cdba9da003afd6",
+    "frozen_v1_proxy_reference.glb": "ccad231e768c9da0b2e1dba2c6d625375395a2e9e831d692ade29e8f4dd8eb7e",
+    "proxy_spec.json": "f7b817fd1e6a50afe4c1491ca745aa86903bd6cda23797a3f9ad4570fd984687",
+    "proxy_reference.glb": "f0a0b3f3de877d22a7aa417237e643739b467171c2af7b3741c6a3a12602ce0d"
+  },
+  "preserved": {
+    "frozen_visual_sha256_before_and_after": true,
+    "frozen_v1_zip_sha256_before_and_after": true,
+    "v1_spec_identical_bytes": true,
+    "proxy_node_objects_and_parent_links_identical": true,
+    "unchanged_proxy_scene_mesh_material_records": true,
+    "jaw_primitive_POSITION_NORMAL_indices_raw_bytes_equal": 10,
+    "v1_proxy_sha256_verified_against_archive": true,
+    "accepted_visual_nodes": 11,
+    "accepted_visual_triangles": 9008,
+    "v1_reference_triangles": 1240,
+    "v2_reference_triangles": 664,
+    "shafts_have_identical_float32_AABB_extrema_including_axial_poles": true,
+    "v1_shaft_display_triangles": 768,
+    "v2_shaft_display_triangles": 192
+  },
+  "tolerances": {
+    "raw_triangle_convexity_max_plane_residual_m": 1e-09,
+    "new_shaft_max_plane_residual_m": 1e-12,
+    "max_hull_mesh_abs_volume_difference_m3": 5e-16,
+    "max_display_to_nominal_size_or_midpoint_error_m": 5e-09,
+    "manifold_solid_difference_or_intersection_limit_mm3": 1e-06,
+    "max_ray_or_inverse_error_m": 2e-12,
+    "max_label_proxy_area_difference_mm2": 5e-06
+  },
+  "body_checks": {
+    "px_shaft_distal": {
+      "authored_vertices": 98,
+      "authored_triangles": 192,
+      "independent_hull_vertices": 98,
+      "independent_hull_triangles": 192,
+      "all_finite_closed_oriented_genus_zero": true,
+      "max_vertex_outside_own_triangle_plane_m": 3.469446951953614e-18,
+      "raw_mesh_volume_m3": 1.0857857152943952e-06,
+      "independent_hull_volume_m3": 1.0857857152943963e-06,
+      "abs_hull_minus_mesh_volume_m3": 1.0587911840678754e-21,
+      "actual_display_bounds_m": [
+        [-0.002469999948516488, -0.002469999948516488, 0.26545000076293945],
+        [0.002469999948516488, 0.002469999948516488, 0.32545000314712524]
+      ],
+      "actual_display_size_m": [0.004939999897032976, 0.004939999897032976, 0.06000000238418579],
+      "display_minus_actual_visual_volume_mm3": 0.0,
+      "rebuilt_hull_minus_actual_visual_volume_mm3": 0.0,
+      "nominal_v1_point_hull_minus_visual_volume_mm3": null
+    },
+    "px_left_rail_xpos": {
+      "authored_vertices": 20,
+      "authored_triangles": 36,
+      "independent_hull_vertices": 20,
+      "independent_hull_triangles": 36,
+      "all_finite_closed_oriented_genus_zero": true,
+      "max_vertex_outside_own_triangle_plane_m": 1.0842021724855044e-19,
+      "raw_mesh_volume_m3": 1.8256310741897647e-08,
+      "independent_hull_volume_m3": 1.8256310741897647e-08,
+      "abs_hull_minus_mesh_volume_m3": 0.0,
+      "actual_display_bounds_m": [
+        [0.0011699999449774623, -0.0012150000547990203, 0.005200000014156103],
+        [0.002199999988079071, 0.0, 0.02160000056028366]
+      ],
+      "actual_display_size_m": [0.0010300000431016088, 0.0012150000547990203, 0.016400000546127558],
+      "display_minus_actual_visual_volume_mm3": 0.0,
+      "rebuilt_hull_minus_actual_visual_volume_mm3": 0.0,
+      "nominal_v1_point_hull_minus_visual_volume_mm3": 0.0
+    },
+    "px_left_rail_xneg": {
+      "authored_vertices": 20,
+      "authored_triangles": 36,
+      "independent_hull_vertices": 20,
+      "independent_hull_triangles": 36,
+      "all_finite_closed_oriented_genus_zero": true,
+      "max_vertex_outside_own_triangle_plane_m": 1.0842021724855044e-19,
+      "raw_mesh_volume_m3": 1.8256310741897644e-08,
+      "independent_hull_volume_m3": 1.8256310741897644e-08,
+      "abs_hull_minus_mesh_volume_m3": 0.0,
+      "actual_display_bounds_m": [
+        [-0.002199999988079071, -0.0012150000547990203, 0.005200000014156103],
+        [-0.0011699999449774623, 0.0, 0.02160000056028366]
+      ],
+      "actual_display_size_m": [0.0010300000431016088, 0.0012150000547990203, 0.016400000546127558],
+      "display_minus_actual_visual_volume_mm3": 0.0,
+      "rebuilt_hull_minus_actual_visual_volume_mm3": 0.0,
+      "nominal_v1_point_hull_minus_visual_volume_mm3": 0.0
+    },
+    "px_left_heel": {
+      "authored_vertices": 40,
+      "authored_triangles": 76,
+      "independent_hull_vertices": 40,
+      "independent_hull_triangles": 76,
+      "all_finite_closed_oriented_genus_zero": true,
+      "max_vertex_outside_own_triangle_plane_m": 1.2921541310897955e-10,
+      "raw_mesh_volume_m3": 1.1327455685788998e-08,
+      "independent_hull_volume_m3": 1.1327455702815563e-08,
+      "abs_hull_minus_mesh_volume_m3": 1.702656496042209e-17,
+      "actual_display_bounds_m": [
+        [-0.002199999988079071, -0.0012150000547990203, 0.00279999990016222],
+        [0.002199999988079071, 0.0, 0.005200000014156103]
+      ],
+      "actual_display_size_m": [0.004399999976158142, 0.0012150000547990203, 0.002400000113993883],
+      "display_minus_actual_visual_volume_mm3": 0.0,
+      "rebuilt_hull_minus_actual_visual_volume_mm3": 0.0,
+      "nominal_v1_point_hull_minus_visual_volume_mm3": 0.0
+    },
+    "px_left_nose": {
+      "authored_vertices": 36,
+      "authored_triangles": 68,
+      "independent_hull_vertices": 36,
+      "independent_hull_triangles": 68,
+      "all_finite_closed_oriented_genus_zero": true,
+      "max_vertex_outside_own_triangle_plane_m": 7.400133263330347e-10,
+      "raw_mesh_volume_m3": 5.039203082307878e-09,
+      "independent_hull_volume_m3": 5.0392032376408305e-09,
+      "abs_hull_minus_mesh_volume_m3": 1.5533295257095327e-16,
+      "actual_display_bounds_m": [
+        [-0.0020607614424079657, -0.0012150000547990203, 0.02160000056028366],
+        [0.0020607614424079657, 0.0, 0.023099999874830246]
+      ],
+      "actual_display_size_m": [0.004121522884815931, 0.0012150000547990203, 0.001499999314546585],
+      "display_minus_actual_visual_volume_mm3": 0.0,
+      "rebuilt_hull_minus_actual_visual_volume_mm3": 0.0,
+      "nominal_v1_point_hull_minus_visual_volume_mm3": 0.0
+    },
+    "px_left_neck": {
+      "authored_vertices": 12,
+      "authored_triangles": 20,
+      "independent_hull_vertices": 12,
+      "independent_hull_triangles": 20,
+      "all_finite_closed_oriented_genus_zero": true,
+      "max_vertex_outside_own_triangle_plane_m": 0.0,
+      "raw_mesh_volume_m3": 1.3059499366113073e-09,
+      "independent_hull_volume_m3": 1.3059499366113076e-09,
+      "abs_hull_minus_mesh_volume_m3": 2.0679515313825692e-25,
+      "actual_display_bounds_m": [
+        [-0.0011500000255182385, -0.0009500000160187483, 0.0010000000474974513],
+        [-0.0001500000071246177, -0.00016999999934341758, 0.00279999990016222]
+      ],
+      "actual_display_size_m": [0.0010000000183936208, 0.0007800000166753307, 0.0017999998526647687],
+      "display_minus_actual_visual_volume_mm3": 0.0,
+      "rebuilt_hull_minus_actual_visual_volume_mm3": 0.0,
+      "nominal_v1_point_hull_minus_visual_volume_mm3": 0.0
+    },
+    "px_right_rail_xneg": {
+      "authored_vertices": 20,
+      "authored_triangles": 36,
+      "independent_hull_vertices": 20,
+      "independent_hull_triangles": 36,
+      "all_finite_closed_oriented_genus_zero": true,
+      "max_vertex_outside_own_triangle_plane_m": 1.0842021724855044e-19,
+      "raw_mesh_volume_m3": 1.8256310741897647e-08,
+      "independent_hull_volume_m3": 1.8256310741897644e-08,
+      "abs_hull_minus_mesh_volume_m3": 3.308722450212111e-24,
+      "actual_display_bounds_m": [
+        [-0.002199999988079071, 0.0, 0.005200000014156103],
+        [-0.0011699999449774623, 0.0012150000547990203, 0.02160000056028366]
+      ],
+      "actual_display_size_m": [0.0010300000431016088, 0.0012150000547990203, 0.016400000546127558],
+      "display_minus_actual_visual_volume_mm3": 0.0,
+      "rebuilt_hull_minus_actual_visual_volume_mm3": 0.0,
+      "nominal_v1_point_hull_minus_visual_volume_mm3": 0.0
+    },
+    "px_right_rail_xpos": {
+      "authored_vertices": 20,
+      "authored_triangles": 36,
+      "independent_hull_vertices": 20,
+      "independent_hull_triangles": 36,
+      "all_finite_closed_oriented_genus_zero": true,
+      "max_vertex_outside_own_triangle_plane_m": 1.0842021724855044e-19,
+      "raw_mesh_volume_m3": 1.8256310741897644e-08,
+      "independent_hull_volume_m3": 1.8256310741897644e-08,
+      "abs_hull_minus_mesh_volume_m3": 0.0,
+      "actual_display_bounds_m": [
+        [0.0011699999449774623, 0.0, 0.005200000014156103],
+        [0.002199999988079071, 0.0012150000547990203, 0.02160000056028366]
+      ],
+      "actual_display_size_m": [0.0010300000431016088, 0.0012150000547990203, 0.016400000546127558],
+      "display_minus_actual_visual_volume_mm3": 0.0,
+      "rebuilt_hull_minus_actual_visual_volume_mm3": 0.0,
+      "nominal_v1_point_hull_minus_visual_volume_mm3": 0.0
+    },
+    "px_right_heel": {
+      "authored_vertices": 40,
+      "authored_triangles": 76,
+      "independent_hull_vertices": 40,
+      "independent_hull_triangles": 76,
+      "all_finite_closed_oriented_genus_zero": true,
+      "max_vertex_outside_own_triangle_plane_m": 1.2921541310897955e-10,
+      "raw_mesh_volume_m3": 1.1327455685788998e-08,
+      "independent_hull_volume_m3": 1.1327455702815557e-08,
+      "abs_hull_minus_mesh_volume_m3": 1.702655834297719e-17,
+      "actual_display_bounds_m": [
+        [-0.002199999988079071, 0.0, 0.00279999990016222],
+        [0.002199999988079071, 0.0012150000547990203, 0.005200000014156103]
+      ],
+      "actual_display_size_m": [0.004399999976158142, 0.0012150000547990203, 0.002400000113993883],
+      "display_minus_actual_visual_volume_mm3": 0.0,
+      "rebuilt_hull_minus_actual_visual_volume_mm3": 0.0,
+      "nominal_v1_point_hull_minus_visual_volume_mm3": 0.0
+    },
+    "px_right_nose": {
+      "authored_vertices": 36,
+      "authored_triangles": 68,
+      "independent_hull_vertices": 36,
+      "independent_hull_triangles": 68,
+      "all_finite_closed_oriented_genus_zero": true,
+      "max_vertex_outside_own_triangle_plane_m": 7.400133263330347e-10,
+      "raw_mesh_volume_m3": 5.039203082307878e-09,
+      "independent_hull_volume_m3": 5.03920323764083e-09,
+      "abs_hull_minus_mesh_volume_m3": 1.5533295174377266e-16,
+      "actual_display_bounds_m": [
+        [-0.0020607614424079657, 0.0, 0.02160000056028366],
+        [0.0020607614424079657, 0.0012150000547990203, 0.023099999874830246]
+      ],
+      "actual_display_size_m": [0.004121522884815931, 0.0012150000547990203, 0.001499999314546585],
+      "display_minus_actual_visual_volume_mm3": 0.0,
+      "rebuilt_hull_minus_actual_visual_volume_mm3": 0.0,
+      "nominal_v1_point_hull_minus_visual_volume_mm3": 0.0
+    },
+    "px_right_neck": {
+      "authored_vertices": 12,
+      "authored_triangles": 20,
+      "independent_hull_vertices": 12,
+      "independent_hull_triangles": 20,
+      "all_finite_closed_oriented_genus_zero": true,
+      "max_vertex_outside_own_triangle_plane_m": 0.0,
+      "raw_mesh_volume_m3": 1.3059499366113073e-09,
+      "independent_hull_volume_m3": 1.3059499366113076e-09,
+      "abs_hull_minus_mesh_volume_m3": 2.0679515313825692e-25,
+      "actual_display_bounds_m": [
+        [0.0001500000071246177, 0.00016999999934341758, 0.0010000000474974513],
+        [0.0011500000255182385, 0.0009500000160187483, 0.00279999990016222]
+      ],
+      "actual_display_size_m": [0.0010000000183936208, 0.0007800000166753307, 0.0017999998526647687],
+      "display_minus_actual_visual_volume_mm3": 0.0,
+      "rebuilt_hull_minus_actual_visual_volume_mm3": 0.0,
+      "nominal_v1_point_hull_minus_visual_volume_mm3": 0.0
+    }
+  },
+  "patch_checks": {
+    "inner_left_rail_xpos": {
+      "body_triangle_count": 3,
+      "metadata_triangle_count": 3,
+      "polygon_area_mm2": 5.937266454999998,
+      "proxy_face_symmetric_difference_mm2": 4.168461784948094e-07,
+      "label_outside_visual_flat_mm2": 0.0
+    },
+    "inner_left_rail_xneg": {
+      "body_triangle_count": 3,
+      "metadata_triangle_count": 3,
+      "polygon_area_mm2": 5.937266454999999,
+      "proxy_face_symmetric_difference_mm2": 4.1684617799920435e-07,
+      "label_outside_visual_flat_mm2": 0.0
+    },
+    "inner_left_heel": {
+      "body_triangle_count": 8,
+      "metadata_triangle_count": 8,
+      "polygon_area_mm2": 7.8002403765953305,
+      "proxy_face_symmetric_difference_mm2": 4.296353338281175e-07,
+      "label_outside_visual_flat_mm2": 0.0
+    },
+    "inner_left_nose": {
+      "body_triangle_count": 7,
+      "metadata_triangle_count": 7,
+      "polygon_area_mm2": 2.810703235073717,
+      "proxy_face_symmetric_difference_mm2": 3.3644389898125644e-06,
+      "label_outside_visual_flat_mm2": 0.0
+    },
+    "inner_right_rail_xneg": {
+      "body_triangle_count": 3,
+      "metadata_triangle_count": 3,
+      "polygon_area_mm2": 5.937266454999998,
+      "proxy_face_symmetric_difference_mm2": 4.1684617799920435e-07,
+      "label_outside_visual_flat_mm2": 0.0
+    },
+    "inner_right_rail_xpos": {
+      "body_triangle_count": 3,
+      "metadata_triangle_count": 3,
+      "polygon_area_mm2": 5.937266454999999,
+      "proxy_face_symmetric_difference_mm2": 4.168461776954633e-07,
+      "label_outside_visual_flat_mm2": 0.0
+    },
+    "inner_right_heel": {
+      "body_triangle_count": 8,
+      "metadata_triangle_count": 8,
+      "polygon_area_mm2": 7.8002403765953305,
+      "proxy_face_symmetric_difference_mm2": 4.296353336031244e-07,
+      "label_outside_visual_flat_mm2": 0.0
+    },
+    "inner_right_nose": {
+      "body_triangle_count": 7,
+      "metadata_triangle_count": 7,
+      "polygon_area_mm2": 2.810703235073717,
+      "proxy_face_symmetric_difference_mm2": 3.364438989812564e-06,
+      "label_outside_visual_flat_mm2": 0.0
+    }
+  },
+  "shaft": {
+    "analytic_capsule_visual_min_side_margin_m": 2.633344023223426e-05,
+    "analytic_capsule_visual_distal_plane_margin_m": 4.998164176939213e-05,
+    "analytic_capsule_visual_proximal_plane_margin_m": 0.26544999999999996,
+    "analytic_capsule_axial_tip_z_m": [0.26544999999999996, 0.32545],
+    "analytic_capsule_volume_m3": 1.1184316503690876e-06,
+    "display_volume_shortfall_vs_analytic_percent": 2.9189030070741584,
+    "display_axial_tip_residual_vs_nominal_m": [7.629394893626795e-10, 3.1471252270875993e-09],
+    "display_vertices_max_outside_analytic_due_to_float32_m": 3.147125254409494e-09
+  },
+  "travel": {
+    "station_defs": "distal, heel, positive-X mid-rail, negative-X mid-rail; in each jaw pivot frame",
+    "pose_rows": 101,
+    "independent_surface_rays": 1616,
+    "max_proxy_visual_gap_error_m": 3.469446951953614e-18,
+    "max_ray_hit_to_transformed_witness_m": 1.734723475976807e-18,
+    "max_measured_gap_minus_sine_law_m": 3.469446951953614e-18,
+    "min_ray_hit_normal_dot_expected": 0.9999999999999998,
+    "inverse_rows": 37,
+    "max_inverse_roundtrip_ray_error_m": 3.469446951953614e-18,
+    "offset_per_collider_m": 0.0003,
+    "offset_pair_m": 0.0006,
+    "min_distance_from_exact_offset_foot_to_finite_patch_boundary_m": 0.00018000000000000004,
+    "same_tool_all_hull_pairs_closed": 55,
+    "max_closed_intersection_mm3": 1.3322676295501878e-15,
+    "opposing_compounds_tested_poses": 101,
+    "max_compound_intersection_mm3": 0.0,
+    "continuous_separation_proof": "Both moving jaw proxies have sign*y_local <= 0 and z >= z_min > 0. For 0 < theta <= 25 deg, sign*y_world <= -z_min*sin(theta) < 0. Same-carrier relative poses never change; the shaft stays separated by the conservative Z bound. This proves physical separation, not solver behavior.",
+    "z_min_jaw_local_m": 0.0010000000474974513,
+    "max_abs_y_jaw_local_m": 0.0012150000547990203,
+    "max_signed_y_jaw_local_m": 0.0,
+    "min_shaft_to_jaws_axial_clearance_bound_m": 0.0049428234717847075,
+    "whole_proxy_threshold_per_jaw_deg": 6.150640048096738
+  }
+}

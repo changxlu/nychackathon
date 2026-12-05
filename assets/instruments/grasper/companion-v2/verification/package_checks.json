@@ -1,0 +1,323 @@
+{
+  "schema": "grasper_companion_v2/package_acceptance/1",
+  "status": "PASS",
+  "material_findings": [],
+  "scope": "Independent, offline review of the combined companion package data, scripts and instructions. Tests ran from a new disposable copy using explicit frozen inputs. No changes to source geometry, past deliveries, case files, or engine project; final archive assembly and archive-wide integrity are outside this check.",
+  "reproduction": {
+    "setup": "Current working directory was the disposable companion root. The frozen visual and historical archives were separate sibling inputs. No network, Git, Unity, or fresh package downloads were used. Replays used installed dependencies, not a clean-install test.",
+    "python": "3.13.5",
+    "tested_dependencies": {
+      "numpy": "2.5.5",
+      "trimesh": "5.2.2",
+      "matplotlib": "3.11.2",
+      "scipy": "1.18.1",
+      "shapely": "2.2.0",
+      "manifold3d": "3.5.5",
+      "rtree": "1.4.1"
+    },
+    "commands": [
+      {
+        "command": "python -B probes/probe_contacts.py --visual ../grasper_closed.glb --out ../probe_replay",
+        "exit": 0,
+        "comparison": "confusion.json and shots.jsonl byte-identical; regenerated PNG same dimensions and RGB pixels."
+      },
+      {
+        "command": "python -B geometry/check_csv_rays.py --visual ../grasper_closed.glb",
+        "exit": 0,
+        "comparison": "1,616 first-hit rays / 808 proxy and visual gap cells; max difference from rounded CSV 4.9454e-11 mm."
+      },
+      {
+        "command": "python -B geometry/rebuild.py --visual ../grasper_closed.glb --v1-zip ../grasper-collision-contact-reference.zip --accepted-zip ../desktop-grasper-handoff.zip",
+        "exit": 0,
+        "comparison": "Default compare-only mode: seven generated assets byte-matched; the numeric verification report matched within its serializer comparison tolerance. Recomputed solid/hull/containment and 101-pose overlap gates passed."
+      },
+      {
+        "command": "python -B slabs/slab_contact.py --visual ../grasper_closed.glb --out ../slab_replay",
+        "exit": 0,
+        "comparison": "slab_results.json and slab_areas_by_patch.csv byte-identical; regenerated PNG same dimensions and RGB pixels. Full-visual nonpenetration check passed."
+      }
+    ]
+  },
+  "manifest_and_frozen_geometry": {
+    "accepted_visual_bytes": 195484,
+    "accepted_visual_sha256": "742323c70b0350ac61045e561854599f7ca0724a432688e70e6b00025bbc195e",
+    "visual_equal_to_prior_delivery_bytes": true,
+    "source_visual_node_count": 11,
+    "sidecar_node_count": 15,
+    "accepted_v1_archive_sha256": "72e5c279ee1d9305aa1e1c1fcff994b33aadf253d243d0d221cdba9da003afd6",
+    "v1_proxy_spec_byte_identical": true,
+    "v2_proxy_glb_sha256": "f0a0b3f3de877d22a7aa417237e643739b467171c2af7b3741c6a3a12602ce0d",
+    "manifest_sha256": "b3796907859d0dd52921fc3cf91206f06666372d0570c625d446e39e67888a14",
+    "distinct_records": 19,
+    "bodies": 11,
+    "gold_labels": 8,
+    "actual_carriers": 3,
+    "exact_parent_path_checks": 19,
+    "path_convention": "Slash-joined authored scene-node names, not filesystem paths. Both files have no authored world node. No phantom gold node; binding_node_path resolves to the real physical owner.",
+    "identical_moving_POSITION_NORMAL_and_index_arrays": 10,
+    "all_8_gold_perimeters_preserved": true,
+    "identical_v1_v2_scene_node_hierarchy": true,
+    "triangles_by_body": {
+      "px_shaft_distal": 192,
+      "px_left_rail_xpos": 36,
+      "px_left_rail_xneg": 36,
+      "px_left_heel": 76,
+      "px_left_nose": 68,
+      "px_left_neck": 20,
+      "px_right_rail_xneg": 36,
+      "px_right_rail_xpos": 36,
+      "px_right_heel": 76,
+      "px_right_nose": 68,
+      "px_right_neck": 20
+    },
+    "glb_triangles": 664,
+    "metadata_only_triangles": 42,
+    "native_shaft_analytic": true,
+    "largest_jaw_triangles": 76,
+    "largest_display_triangles": 192,
+    "max_body_size_error_m": 2.384185793236071e-09,
+    "max_body_center_error_m": 1.9550323582251394e-09,
+    "max_patch_centroid_error_m": 2.1933486277214698e-11,
+    "max_patch_bbox_extent_error_m": 1.0000000003410059e-10,
+    "max_gold_vs_real_planar_triangles_symmetric_difference_mm2": 3.3644389898125644e-06,
+    "max_outward_face_halfspace_excess_m": 7.400133249235719e-10,
+    "max_relative_volume_difference_vs_qhull": 3.0824904297124165e-08,
+    "closure_and_budget": "Every physical display mesh is a positive-volume closed two-face-per-edge hull within the recorded float32 tolerance. All 11 are below 255 triangles; analytic capsule and eight metadata-only faces are distinct.",
+    "evidence": [
+      "grasper_contact_reference.json",
+      "proxy_reference.glb",
+      "proxy_spec.json",
+      "geometry/verification.json",
+      "verification/frozen_inputs.json"
+    ]
+  },
+  "travel_and_offsets": {
+    "pose_rows": 101,
+    "inverse_rows": 37,
+    "grid_degrees": "0 through 25 inclusive by 0.25 per jaw; signed/included columns verified.",
+    "inverse_grid_mm": "0 through 18 inclusive by 0.5; blank is not reachable.",
+    "reachable_inverse_rows_by_station": {
+      "distal": 37,
+      "heel": 7,
+      "mid_rail_xpos": 23,
+      "mid_rail_xneg": 23
+    },
+    "max_table_formula_error_mm": 4.945532872113745e-11,
+    "max_inverse_roundtrip_error_mm": 3.802291814736236e-11,
+    "max_offset_formula_error_mm": 4.945510667653252e-11,
+    "offset_model": {
+      "per_collider_m": 0.0003,
+      "pair_sum_m": 0.0006,
+      "closed_signed_margin_mm": -0.6,
+      "global_positive_grid_rows": 76,
+      "first_global_positive_sample_deg": 6.25,
+      "decision": "Zero physical gap retained. All nonzero grid stations physically open; all-pose predictive clearance is impossible at any positive offset; ignore the 25 opposing jaw pairs only within the same instrument.",
+      "global_physical_gap_at_zero_deg_mm": 0,
+      "whole_pair_numerical_tangency_deg": 6.1506400481,
+      "station_same_line_plane_tangency_per_jaw_deg": {
+        "distal": 0.7674459791,
+        "heel": 4.2074840424,
+        "mid_rail_xpos": 1.2831703478,
+        "mid_rail_xneg": 1.2831703478
+      },
+      "first_positive_sample_by_station_deg": {
+        "distal": 1,
+        "heel": 4.25,
+        "mid_rail_xpos": 1.5,
+        "mid_rail_xneg": 1.5
+      }
+    },
+    "station_hinge_distance_z_mm": {
+      "distal": 22.4,
+      "heel": 4.1,
+      "mid_rail_xpos": 13.4,
+      "mid_rail_xneg": 13.4
+    },
+    "opposed_station_x_m": {
+      "distal": 0,
+      "heel": 0,
+      "mid_rail_xpos": 0.00168,
+      "mid_rail_xneg": -0.00168
+    },
+    "evidence": [
+      "geometry/pose_gaps.csv",
+      "geometry/inverse_gaps.csv",
+      "geometry/contact_offset_margins.csv",
+      "geometry/contact_offset_thresholds.csv",
+      "geometry/METHODS.md"
+    ]
+  },
+  "finite_radius_probes": {
+    "planned": 354,
+    "fixture_scope": "Both jaws × 1, 2, 4 mm radii × isolated and full-open. Inner, back, both sides, axial nose and rim shots present in every stratum; each isolated radius/jaw has scored hits on all four of its labels.",
+    "analytic_fixture_checks": 214,
+    "witnesses_reconstructed_by_type": {
+      "proxy": 606,
+      "visual": 450
+    },
+    "max_witness_to_sphere_radial_error_mm": 8.143130614257643e-10,
+    "max_world_center_minus_surface_minus_radius_normal_error_mm": 3.1012764751558516e-09,
+    "proxy_vs_gold": {
+      "TP": 102,
+      "FP": 0,
+      "FN": 0,
+      "TN": 184,
+      "excluded": {
+        "skip_pred_miss": 16,
+        "skip_mixed_reference": 12,
+        "skip_pred_occluded": 18,
+        "skip_pred_start_overlap": 22
+      }
+    },
+    "proxy_vs_entire_visual_flat": {
+      "TP": 102,
+      "FP": 0,
+      "FN": 88,
+      "TN": 92,
+      "excluded": {
+        "skip_pred_miss": 16,
+        "skip_mixed_reference": 12,
+        "skip_pred_occluded": 18,
+        "skip_pred_start_overlap": 22,
+        "skip_truth_occluded": 2,
+        "skip_truth_start_overlap": 2
+      }
+    },
+    "facet_only_false_positives": 116,
+    "gold_coverage_of_true_planar_visual_surface": {
+      "left": {
+        "gold_mm2": 22.4854769,
+        "visual_planar_mm2": 27.405998905129998,
+        "gold_percent": 82.04582134676744
+      },
+      "right": {
+        "gold_mm2": 22.4854769,
+        "visual_planar_mm2": 27.405998905129998,
+        "gold_percent": 82.04582134676744
+      }
+    },
+    "shot_exclusions_note": "Excluded paths are not negatives; the different truth target yields a different denominator. Zero scored gold errors is not general classifier validation.",
+    "scored_shots_against_gold": 286,
+    "scored_shots_against_entire_visual_flat": 282,
+    "overlay_path": "probes/results/first_contact_overlay.png",
+    "evidence": [
+      "probes/probe_contacts.py",
+      "probes/ccd.py",
+      "probes/README.md",
+      "probes/results/shots.jsonl",
+      "probes/results/confusion.json"
+    ]
+  },
+  "slabs": {
+    "rows": 16,
+    "full_labels_each_pose": 8,
+    "exact_area_mm2_all_rows": 0,
+    "example_per_nose_patch": [
+      {
+        "slab_thickness_mm": 2.0,
+        "touch_line_length_mm": 2.0950009492445942,
+        "finite_rigid_contact_area_mm2": 0.0,
+        "within_band_patch_area_mm2": 0.4941317616075309,
+        "within_fine_band_patch_area_mm2": 0.3941832451622424
+      },
+      {
+        "slab_thickness_mm": 4.0,
+        "touch_line_length_mm": 2.0950009492445942,
+        "finite_rigid_contact_area_mm2": 0.0,
+        "within_band_patch_area_mm2": 0.4941317616075309,
+        "within_fine_band_patch_area_mm2": 0.21586668591394825
+      }
+    ],
+    "max_reclip_band_error_mm2": 5.551115123125783e-17,
+    "max_touch_length_error_mm": 0.0,
+    "interpretation": "Finite centered distal seating: a transverse line on each nose, no positive area. Geometric proximity and projected/penetrating areas are not loaded contact.",
+    "overlay_path": "slabs/slab_stop_overlay.png",
+    "evidence": [
+      "slabs/slab_results.json",
+      "slabs/slab_areas_by_patch.csv",
+      "slabs/README.md"
+    ]
+  },
+  "anatomy": {
+    "method": "Reconciled native file and pointer hashes, per-case manifest labels, CSV/JSON counts, rigid bases, 100 finite segment endpoints and stored entry certificates. Did not repeat the search or re-certify swept collision geometry.",
+    "verified_registered_inputs": 6,
+    "calipers": 198,
+    "search_groups": 46,
+    "recorded_exact_candidate_tests": 11454,
+    "retained": 16,
+    "witness_chords": 100,
+    "max_chord_endpoint_or_closure_residual_mm": 7.105427357601002e-15,
+    "clear_straight_entries": 10,
+    "per_case": {
+      "case_001": {
+        "subject": "s0306",
+        "central_third_min_Feret_range_mm": [
+          27.959294126956998,
+          30.965233419199862
+        ],
+        "S50_min_Feret_mm": 30.582352936362035,
+        "S1_min_Feret_mm": 4.513023012997303,
+        "S3_min_Feret_mm": 8.348142338989614,
+        "S3_max_Feret_mm": 9.26435965016074
+      },
+      "case_002": {
+        "subject": "s0325",
+        "central_third_min_Feret_range_mm": [
+          24.968606384180028,
+          32.26749329025124
+        ],
+        "S50_min_Feret_mm": 29.26292187404978,
+        "S1_min_Feret_mm": 6.261081216395148,
+        "S3_min_Feret_mm": 10.7681233628117,
+        "S3_max_Feret_mm": 20.40463064637901
+      }
+    },
+    "clinical_scope": "Whole central-third sections exceed the 19.241809 mm maximum gold opening in both cases. Case 001 inferior S1–3 and its midbody local margin have recorded clear entries; case 002 S1 had 102 witnessed placements and no GB-clear whole bracket; its retained midbody margin overlaps liver. These are sampled geometric surrogates and not contacts or grasp claims. Neither case manifest identifies Hartmann’s pouch or clinically reviewed fundus/body boundaries.",
+    "overlay_path": "anatomy/case_profiles_and_poses.png",
+    "evidence": [
+      "anatomy/METHODS.md",
+      "anatomy/case_fit.json",
+      "anatomy/section_calipers.csv",
+      "anatomy/pose_search.csv",
+      "anatomy/bracketed_poses.csv",
+      "verification/frozen_inputs.json"
+    ]
+  },
+  "readiness": {
+    "importer_reference_revisions": [
+      "release/6.20.0",
+      "release/2.25.1"
+    ],
+    "groups": 3,
+    "reflected_centroids_and_normals": 8,
+    "pose_witnesses": 24,
+    "pose_normals": 6,
+    "reference_basis": "Mirror X once, preserve local +/-Y for the authored gold normals. Recomputed both jaws at 0, 12.5 and 25 degrees; no loader or engine run.",
+    "ccd_scope": "Sizing and speculative-vs-discrete recommendation under explicit speed/step assumptions; hull CCD, cooker, self-filter and runtime contacts remain to validate.",
+    "policy_scope": "Opposite-jaw self-pair exclusions are per tool, not across tools or tissue. Recommended per-collider offset also applies to the participating tissue; no positive offset physically separates coincident faces.",
+    "evidence": [
+      "readiness/import_expectations.json",
+      "readiness/README.md",
+      "grasper_contact_reference.json"
+    ]
+  },
+  "package_paths_and_handoff": {
+    "python_scripts_parsed": 12,
+    "local_markdown_links_resolved": 12,
+    "distributable_GLBS": [
+      "proxy_reference.glb"
+    ],
+    "no_source_anatomy_or_visual_or_engine_payload": true,
+    "machine_specific_filesystem_defaults_detected": false,
+    "sibling_input_resolution": "Required external visual/anatomy/v1 inputs passed explicitly. Standard sidecar JSON/GLB and optional output defaults are derived from the script location; no private home directory, environment setting or remote is needed to execute the sphere/station tests with dependencies installed. Output overrides avoid replacing shipped baselines.",
+    "entry_guide_reviewed_for": "Changes from v1, wiring, classifier denominator, offset limits, physical slab area vs bands, case-specific limitations, verification and reproductions. Archive-wide digest or packaging checks are outside this record.",
+    "evidence_sheets": "Three existing sheets reviewed for legibility; panels distinguish misses, overlaps, proximity and geometric surrogates from physical or clinical success.",
+    "external_visual_guard": "Supplying a different file caused both probe_contacts.py and check_csv_rays.py to reject it (nonzero exit)."
+  },
+  "not_verified": [
+    "Actual imported or cooked geometry, runtime self-filter, CCD, solver margin, callbacks or grasp logic. Same-instrument ignore is an integration recommendation, not an engine verification.",
+    "True loaded tissue area, force, deformation, friction, gross operative access or retention.",
+    "Annotated named anatomical regions or pouch presence. Case integrity, joins and recorded witnesses/certificates were reviewed; no new full anatomy placement sweep.",
+    "The final ZIP, checksum inventory and eventual publishing state are deliberately not attested here."
+  ]
+}
