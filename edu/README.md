@@ -126,3 +126,14 @@ Off by default. With `--live` the Practice page shows "Start in the simulator" f
     python -m edu.app --live
 
 With the key set, the score page asks Claude to word the coaching (`GET /api/attempts/<id>/coaching`) and typed questions in practice mode are answered by Claude (`edu/judge/claude.py`, standard library only). `EDU_MODEL` changes the model. Every reply goes through the judge's word filter first: a reply holding a number, a verdict or official-sounding wording is dropped and the fixed tip or fixed FAQ answer is shown instead. The same happens with no key, no network or a slow reply. Assessed mode never uses the model. Scores, pass and levels are computed before the model is asked and it cannot change them.
+
+## Voice: push-to-talk
+
+With `--live`, the Practice page has an "Ask the attending" panel. Keep that page open in Chrome or Edge on the demo PC and click "Allow microphone" once.
+
+- The learner holds the talk button in the simulator. B sends `talk_start`; the page starts listening. On `talk_end` it stops, sends the words to `POST /api/ask` with `"spoken": true`, speaks the answer and shows it as a caption, and the same text goes to the headset as a `caption` card.
+- The task never waits for the answer.
+- Speech to text and text to speech are the browser's own (Web Speech API): no extra key. Chrome sends the audio to its speech service, so the PC needs a network connection. A browser without it, a blocked microphone or no network leaves the typed box, which uses the same path.
+- A spoken question is counted as an assist by the scorer from `talk_start`. A typed one is counted when its answer is a `hint`.
+
+Tested with a stand-in simulator and a stand-in speech recogniser. Not yet tested with a real microphone or with Unity.
