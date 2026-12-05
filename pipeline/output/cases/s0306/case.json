@@ -1,0 +1,135 @@
+{
+ "id": "s0306",
+ "source": {
+  "dataset": "TotalSegmentator CT (University Hospital Basel)",
+  "license": "CC BY 4.0",
+  "mirror": "huggingface.co/datasets/YongchengYAO/TotalSegmentator-CT-Lite",
+  "deidentified": true
+ },
+ "imaging": {
+  "age": 51.0,
+  "sex": "m",
+  "study": "ct abdomen-pelvis",
+  "scanner": "somatom definition as+"
+ },
+ "units": "metres; origin = gallbladder centroid; +x patient right, +y superior, +z posterior (right-handed, three.js/glTF compatible)",
+ "gallbladder": {
+  "neck": [
+   -0.012,
+   0.0077,
+   0.0208
+  ],
+  "fundus": [
+   0.0132,
+   -0.0095,
+   -0.0223
+  ],
+  "volume_ml": 36.7
+ },
+ "hilum": [
+  -0.0792,
+  0.0263,
+  0.0272
+ ],
+ "meshes": {
+  "liver": {
+   "file": "liver.glb",
+   "faces": 30000,
+   "centroid": [
+    -0.0067,
+    0.027,
+    0.0213
+   ]
+  },
+  "gallbladder": {
+   "file": "gallbladder.glb",
+   "faces": 6000,
+   "centroid": [
+    0.0002,
+    -0.0001,
+    -0.0002
+   ]
+  },
+  "stomach": {
+   "file": "stomach.glb",
+   "faces": 10000,
+   "centroid": [
+    -0.1049,
+    0.0269,
+    0.0013
+   ]
+  },
+  "duodenum": {
+   "file": "duodenum.glb",
+   "faces": 5000,
+   "centroid": [
+    -0.0468,
+    -0.0221,
+    0.0239
+   ]
+  },
+  "pancreas": {
+   "file": "pancreas.glb",
+   "faces": 4240,
+   "centroid": [
+    -0.0534,
+    -0.0058,
+    0.0125
+   ]
+  },
+  "colon": {
+   "file": "colon.glb",
+   "faces": 12000,
+   "centroid": [
+    -0.0813,
+    -0.0666,
+    0.0013
+   ]
+  },
+  "small_bowel": {
+   "file": "small_bowel.glb",
+   "faces": 12000,
+   "centroid": [
+    -0.0785,
+    -0.1048,
+    0.0181
+   ]
+  },
+  "portal_vein": {
+   "file": "portal_vein.glb",
+   "faces": 4000,
+   "centroid": [
+    -0.0792,
+    0.0263,
+    0.0272
+   ]
+  },
+  "ivc": {
+   "file": "ivc.glb",
+   "faces": 3000,
+   "centroid": [
+    -0.0525,
+    -0.0154,
+    0.0414
+   ]
+  },
+  "aorta": {
+   "file": "aorta.glb",
+   "faces": 3000,
+   "centroid": [
+    -0.0825,
+    -0.0048,
+    0.0501
+   ]
+  },
+  "kidney_right": {
+   "file": "kidney_right.glb",
+   "faces": 4000,
+   "centroid": [
+    0.0031,
+    -0.017,
+    0.0793
+   ]
+  }
+ }
+}
