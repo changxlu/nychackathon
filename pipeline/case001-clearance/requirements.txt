@@ -1,0 +1,7 @@
+# Tested with CPython 3.13; install from your normal trusted wheel cache.
+numpy==2.5.5
+scipy==1.18.1
+trimesh==5.2.2
+python-fcl==0.7.0.11
+vtk==9.7.2
+rtree==1.4.1
