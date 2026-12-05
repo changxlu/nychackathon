@@ -110,7 +110,7 @@ def upright(mesh, ceiling):
         turn = trimesh.transformations.rotation_matrix(np.arccos(np.clip(up[1], -1, 1)), axis)
     mesh.transform(turn)
     heights = (np.asarray(mesh.vertices)[faces].mean(axis=1))[:, 1]
-    level = np.abs(normals @ up) > 0.9
+    level = np.abs(np.asarray(mesh.triangle_normals)[:, 1]) > 0.9  # the normals turned with the mesh
     # floor and ceiling: the largest level surface in the lower half and in the upper half of the room
     low, high = np.percentile(heights[level], [1, 99])
     share, edges = np.histogram(heights[level], bins=60, range=(low, high), weights=area[level])
