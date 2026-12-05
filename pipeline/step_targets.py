@@ -23,8 +23,8 @@ STOPS = (("clip", 0.16), ("cut", 0.40), ("clip", 0.64), ("clip", 1.0))
 USABLE_MAX_M = 0.0125
 GRASP_CLEAR_OF_LIVER_M = 0.008
 MIN_CLIP_GAP_M = 0.004          # B's MinDivideGap between two neighbouring clips
-KEEP_FROM_BILE_DUCT_M = 0.004   # last duct clip to the common bile duct wall
-KEEP_FROM_END_M = 0.002         # last artery clip to the modelled end of the artery
+KEEP_FROM_PARENT_M = 0.004      # last clip to the wall of the duct or artery the tube joins
+HOOK_CLEAR_M = 0.0025           # hook stations to any tube wall: B's 1.5 mm tip sphere and 1 mm
 SWEEP_AT = (0.1, 0.26, 0.42, 0.58, 0.74, 0.9)
 PLATE_POINTS = 5
 # glTF = (R, S, -A): +x patient right, +y head, +z back.
@@ -45,7 +45,13 @@ def resample(path, count=200):
     return np.stack([np.interp(at, length, path[:, axis]) for axis in range(3)], axis=1), at
 
 
-def tube_stops(path, gallbladder, view, bile=None):
+def wall_gap(points, tubes):
+    """Distance from each point to the nearest wall of the given tubes."""
+    return np.min([np.linalg.norm(line[None] - np.atleast_2d(points)[:, None], axis=2).min(axis=1)
+                   - radius for line, radius in tubes], axis=0)
+
+
+def tube_stops(path, gallbladder, view, parent):
     """Clip and cut stops along one tube, gallbladder end first."""
     points, length = resample(path)
     total = length[-1]
@@ -59,10 +65,8 @@ def tube_stops(path, gallbladder, view, bile=None):
                 "tangent": np.round(tangent, 4).tolist(),
                 "approach": np.round(unit(view - (view @ tangent) * tangent), 4).tolist()}
 
-    limit = total - KEEP_FROM_END_M
-    if bile is not None:
-        clear = np.linalg.norm(bile[0][None] - points[:, None], axis=2).min(axis=1) - bile[1]
-        limit = length[np.flatnonzero((clear < KEEP_FROM_BILE_DUCT_M) & (length > exit_at))[0]]
+    near = (wall_gap(points, parent) < KEEP_FROM_PARENT_M) & (length > exit_at)
+    limit = length[np.flatnonzero(near)[0]]
     usable = min(limit - exit_at, USABLE_MAX_M)
     if usable * (STOPS[3][1] - STOPS[2][1]) < MIN_CLIP_GAP_M:
         raise ValueError(f"only {usable * 1000:.1f} mm of tube for three clips and a cut")
@@ -88,10 +92,10 @@ def step_targets(case_dir):
     # The cystic duct joins where the common bile duct becomes the common hepatic duct.
     main_duct = [tubes[name] for name in ("common_bile_duct", "common_hepatic_duct")
                  if name in tubes]
-    duct_stops, duct_exit = tube_stops(
-        duct, gallbladder, normal,
-        (np.concatenate([points for points, _ in main_duct]), main_duct[0][1]))
-    artery_stops, artery_exit = tube_stops(artery, gallbladder, normal)
+    duct_stops, duct_exit = tube_stops(duct, gallbladder, normal, main_duct)
+    # The cystic artery ends on the right hepatic artery.
+    artery_stops, artery_exit = tube_stops(artery, gallbladder, normal,
+                                           [tubes["right_hepatic_artery"]])
 
     # Retraction: bite the gallbladder wall a third of the way from the neck to the
     # far end, on the front where the liver is not in the way, and pull to the patient's right and toward the feet.
@@ -123,8 +127,12 @@ def step_targets(case_dir):
         if len(hits) < 2:
             continue  # this station is inside the gallbladder wall or outside the cover
         depth = (hits - mid) @ normal
-        sweep.append({"s": at, "front": np.round(hits[np.argmax(depth)], 6).tolist(),
-                      "back": np.round(hits[np.argmin(depth)], 6).tolist()})
+        # Each face point, moved off the cover until an energised hook there touches no tube.
+        faces = [next(point for point in hits[pick(depth)] + away * normal * np.arange(
+            0, 0.01, 0.00025)[:, None] if wall_gap(point, tubes.values())[0] >= HOOK_CLEAR_M)
+            for pick, away in ((np.argmax, 1), (np.argmin, -1))]
+        sweep.append({"s": at, "front": np.round(faces[0], 6).tolist(),
+                      "back": np.round(faces[1], 6).tolist()})
     if len(sweep) < 3:
         raise ValueError("fat cover does not span the triangle")
 
@@ -142,7 +150,8 @@ def step_targets(case_dir):
         "schema_version": 1, "case_id": manifest["case_id"], "task_id": "chole_cvs",
         "units": "m",
         "about": "Instrument target points per step for scripted playback. Case space, glTF "
-                 "axes (+x patient right, +y head, +z back). Computed from the case meshes "
+                 "axes (+x patient right, +y head, +z back); in Unity negate x of every "
+                 "point and direction, as the glTF importer does. Computed from the case meshes "
                  "and centerlines.json. Reference only, not scored. Clip layout is an "
                  "assumption. No clinician review. Not for clinical use.",
         "triangle": {"center": points(middle), "normal_front": np.round(normal, 4).tolist()},
