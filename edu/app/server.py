@@ -416,7 +416,13 @@ class Handler(BaseHTTPRequestHandler):
             cases = [case["case_id"] for case in self.library.cases_for(command["task_id"])]
             if cases and command["case_id"] not in cases:
                 return self._json({"error": f"{command['task_id']} needs a case with the structures it uses: {', '.join(cases)}."}, 400)
-            if not self.live.launch(command):
+            from edu.attending.guide import GuideError, settings_for
+            level, overrides = body.get("level"), body.get("settings")
+            try:
+                settings_for(command["mode"], level, overrides)
+            except GuideError as err:
+                return self._json({"error": str(err)}, 400)
+            if not self.live.launch(command, level=level, overrides=overrides):
                 return self._json({"error": "The simulator is not connected. Start it, then try again."}, 503)
             self._json({"sent": command})
         except BrokenPipeError:

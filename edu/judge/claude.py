@@ -86,6 +86,29 @@ class ClaudeResponder:
         return {"text": complete(prompt, ATTENDING_SYSTEM, max_tokens=120, opener=self.opener), "topic": "model"}
 
 
+TAG_SYSTEM = (
+    "You label one sentence a surgical trainee said aloud during a SIMULATED task. "
+    "Reply with a JSON list holding zero or more of the tag names you are given, and nothing else. "
+    "Use a tag only when the sentence clearly does what the tag describes."
+)
+
+
+def tag_words(text: str, opener=urllib.request.urlopen):
+    """Tags a model gives to one spoken sentence, or None with no key.
+
+    The reply is cut down to the closed list in edu/attending/tags.py, so the
+    model can only choose among labels; code does the counting."""
+    if not have_key():
+        return None
+    from edu.attending.tags import TAGS, only_known
+    prompt = "Tags:\n" + json.dumps(TAGS) + "\n\nSentence: " + json.dumps(text[:500])
+    reply = complete(prompt, TAG_SYSTEM, max_tokens=60, opener=opener)
+    try:
+        return only_known(json.loads(reply[reply.index("["):reply.rindex("]") + 1]))
+    except ValueError:
+        return []
+
+
 def responder(faq=(), opener=urllib.request.urlopen):
     """A ClaudeResponder, or None when no key is set."""
     return ClaudeResponder(faq, opener) if have_key() else None

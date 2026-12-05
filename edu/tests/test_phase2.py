@@ -135,7 +135,11 @@ class QuizBanks(Tmp):
             for card in bank["cards"]:
                 self.assertLess(len(card["text"].split()), 12, card["id"])
                 trigger = card["on"].split(":")[0]
-                self.assertIn(trigger, ("step_complete", "critical_contact", "drop"), card["id"])
+                # telemetry events, plus follow-ups to a wrong answer or to a tag on spoken words
+                self.assertIn(trigger, ("step_complete", "critical_contact", "drop", "wrong", "tag"), card["id"])
+                if trigger == "tag":
+                    from edu.attending.tags import TAGS
+                    self.assertIn(card["on"].split(":")[1], TAGS, card["id"])
 
     def test_bank_triggers_use_real_step_names(self):
         for path in QUIZ.glob("*.json"):
@@ -168,7 +172,7 @@ class AttendingEngine(Tmp):
                    for t, card in ((22.0, "q_cvs_triangle"), (32.0, "q_cvs_plate"), (42.0, "q_cvs_two_structures"))]
         attending, sent = self.run_session(chole(answers, mode="practice"))
         shows = [c for _, c in sent if c["cmd"] == "overlay_show"]
-        self.assertEqual([c["id"] for c in shows], ["q_cvs_triangle", "q_cvs_plate", "q_cvs_two_structures", "c_cvs_pause"])
+        self.assertEqual([c["id"] for c in shows], ["q_cvs_triangle", "q_cvs_plate", "q_cvs_two_structures", "d_pause"])
         two = shows[2]
         self.assertEqual((two["anchor"], two["highlight"]), ("cystic_duct", ["cystic_duct", "cystic_artery"]))
         for command in shows:
@@ -178,7 +182,7 @@ class AttendingEngine(Tmp):
     def test_a_card_that_waited_too_long_is_dropped_not_shown_late(self):
         _, sent = self.run_session(chole([], mode="practice"))  # no quiz is answered, so each holds for its ttl
         shows = [(round(t), c["id"]) for t, c in sent if c["cmd"] == "overlay_show"]
-        self.assertEqual(shows, [(10, "q_cvs_triangle"), (30, "q_cvs_plate"), (50, "c_cvs_pause")])
+        self.assertEqual(shows, [(10, "q_cvs_triangle"), (30, "q_cvs_plate"), (50, "d_pause")])
         self.assertNotIn("q_cvs_two_structures", [card for _, card in shows])  # queued at 30, still waiting at 48
 
     def test_odd_lines_do_not_crash_or_move_the_clock(self):

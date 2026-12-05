@@ -63,6 +63,29 @@
       "anchor": "cystic_artery",
       "highlight": ["cystic_artery"],
       "ttl_s": 15
+    },
+    {
+      "id": "h_follow_two_structures",
+      "kind": "hint",
+      "on": "wrong:q_cvs_two_structures",
+      "text": "Two structures only: the cystic duct and the cystic artery.",
+      "ttl_s": 8
+    },
+    {
+      "id": "h_follow_not_yet",
+      "kind": "hint",
+      "on": "wrong:d_pause",
+      "text": "Keep dissecting until all three criteria are clear.",
+      "ttl_s": 8
+    },
+    {
+      "id": "q_follow_unclear",
+      "kind": "quiz",
+      "on": "tag:reports_problem",
+      "text": "The anatomy is unclear. What is the safest next move?",
+      "options": ["Image the ducts or get help", "Clip and see", "Cut to check"],
+      "answer": 0,
+      "ttl_s": 18
     }
   ],
   "faq": [
