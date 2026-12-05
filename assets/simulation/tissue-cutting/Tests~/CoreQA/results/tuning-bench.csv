@@ -1,0 +1,4 @@
+preset,stretch_m_per_N,bend_m_per_N,grip_m_per_N,damping_per_s,iterations,target_dx_mm,loaded_dx_mm,grip_lag_mm,max_abs_edge_strain_pct,min_dx_first_1s_mm,residual_dx_at_0p5s_mm,cut_sites,stretch_before,stretch_after,bend_before,bend_after,mesh_components
+Firm,0.002,0.12,0.032,14,6,4.0000,1.49941,2.50059,44.5352,-0.16697,-0.01221,16,592,608,560,544,2
+Balanced,0.018,0.12,0.032,14,6,4.0000,1.74227,2.25773,39.7250,-0.21910,-0.01663,16,592,608,560,544,2
+Soft,0.12,0.12,0.032,14,6,4.0000,2.38986,1.61014,50.2308,-0.28064,-0.01968,16,592,608,560,544,2

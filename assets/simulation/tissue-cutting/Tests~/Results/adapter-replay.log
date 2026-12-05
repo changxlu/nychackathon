@@ -1,0 +1,34 @@
+PASS intact tug Firm
+METRIC intact_tug Firm centre_excursion_mm=6.302313
+PASS intact tug Soft
+METRIC intact_tug Soft centre_excursion_mm=6.7025847
+PASS same input measurably distinguishes Firm/Soft
+PASS nine one-time splits: Balanced actual=9
+PASS real changed topology, triangles retained
+PASS independent held vertices 31 / 85
+METRIC Balanced gap_mm=5.591412 contacts=10 grip_count=2 left_pull_mm=0.7136594
+PASS visible independent bank motion
+PASS release one hand only
+PASS park/lost host releases remaining hand
+PASS nine one-time splits: Firm actual=9
+PASS real changed topology, triangles retained
+PASS independent held vertices 31 / 85
+METRIC Firm gap_mm=5.4508586 contacts=10 grip_count=2 left_pull_mm=0.3362567
+PASS visible independent bank motion
+PASS release one hand only
+PASS park/lost host releases remaining hand
+PASS nine one-time splits: Soft actual=9
+PASS real changed topology, triangles retained
+PASS independent held vertices 31 / 85
+METRIC Soft gap_mm=5.9133606 contacts=10 grip_count=2 left_pull_mm=1.3948473
+PASS visible independent bank motion
+PASS release one hand only
+PASS park/lost host releases remaining hand
+PASS near but outside transverse lands
+PASS shaft-only rejects
+PASS passing only one edge rejects
+PASS opening never cuts
+PASS opposed nose
+PASS fenestration is empty
+PASS beside closed face rejects
+PASS already-closed first sample cannot catch

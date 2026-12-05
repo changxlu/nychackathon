@@ -1,0 +1,8 @@
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:00.84
+finite grasper + severed tube: right-hand captured vertex 160, commanded 5 mm; free bank mean dx 4.5492 mm, other bank max drift 0.000E+000 m, opening released the attachment.
+finite-land adapter + tube core: first registered bite split 1/16 sites (still one component); 12 bites -> 16/16, 2 components, 224 vertices, all 384 triangles retained. Synthetic landmark replay; no editor/GLB execution.

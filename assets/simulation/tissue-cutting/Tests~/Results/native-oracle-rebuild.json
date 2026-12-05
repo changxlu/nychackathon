@@ -1,0 +1,18 @@
+{
+  "compiler": "c++ (Debian 14.2.0-19) 14.2.0",
+  "datasets": {
+    "chain_convergence.csv": {
+      "max_abs_delta": 0.0,
+      "rows": 6,
+      "sha256": "5f93e47d29c7fb3487573e938fd0a4aae038e3b4378af42db9f10fd5f3b12ac4"
+    },
+    "distance_vectors.csv": {
+      "max_abs_delta": 0.0,
+      "rows": 13,
+      "sha256": "2f635d0bcf8e3becae993b756d14744ea4c0f0b8cae17d7b2e045ab5db4cb967"
+    }
+  },
+  "mode": "verified",
+  "original_solver_calls": 61,
+  "source_sha": "10a70bc146a97873dc3c8fef372f5217e010542e"
+}

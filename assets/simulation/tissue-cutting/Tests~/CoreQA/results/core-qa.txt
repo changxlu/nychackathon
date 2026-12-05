@@ -1,0 +1,13 @@
+fork distance: all 13 rows; max per-axis correction error 4.3730229E-010 m, max lambda error 3.0882657E-010 kg m; tolerance 2e-7 per quantity
+coupled chain: 6 snapshots, max absolute position-component or multiplier error 1.7992843E-009 (m or kg m)
+import: cloned indexed surface and custom authored bank seam; invalid inputs rejected, no Unity dependencies
+contact: 14 negative controls preserve the original indices; valid paired closing site accepted once
+time/handles: 60 vs 120 Hz = 240 fixed steps, max coordinate difference 0.000E+000 m; 1s hitch accepted 8 steps, dropped 0.966667 s
+sheet: V 117->126, F 192->192; stretch 308->316, bend 268->260; components 1/1/2 (intact/partial/full). Partial lip gap 4.0110 mm; free bank mean dx 4.9992 mm, other max drift 0.000E+000 m; mass 0.05760000 kg
+tube: V 208->224, F 384->384; stretch 592->608, bend 560->544; components 1/1/2 (intact/partial/full). Partial lip gap 2.9653 mm; free bank mean dx 4.3164 mm, other max drift 0.000E+000 m; mass 0.04494881 kg
+pull replay: Firm,0.002,0.12,0.032,14,6,4.0000,1.49941,2.50059,44.5352,-0.16697,-0.01221,16,592,608,560,544,2
+pull replay: Balanced,0.018,0.12,0.032,14,6,4.0000,1.74227,2.25773,39.7250,-0.21910,-0.01663,16,592,608,560,544,2
+pull replay: Soft,0.12,0.12,0.032,14,6,4.0000,2.38986,1.61014,50.2308,-0.28064,-0.01968,16,592,608,560,544,2
+control: only stretch compliance varied across presets; Balanced grip compliance alone 0.032 -> 0.15 m/N changed grip lag 2.2577 -> 3.5301 mm
+timing only: Balanced tube, 208 particles/1152 links, 6 passes; 21 x 120 fixed-substep batches: median 0.0973 ms/substep, p95 0.0985; 0 measured managed B in Step (.NET CPU; not Unity FPS)
+PASS: 746 assertions including public surface and isolated upstream-reference checks; CPU only, no Unity Play Mode.

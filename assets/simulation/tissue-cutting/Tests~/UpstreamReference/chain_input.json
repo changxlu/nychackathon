@@ -1,0 +1,11 @@
+{
+  "schema": "nych-xpbd-chain/v1",
+  "description": "Original synthetic four-node graph; no anatomy, patient, scan, or copied mesh.",
+  "xyz_m": [[0,0,0],[0.011,0.004,0],[0.021,0.008,0.003],[0.032,0.007,0.002]],
+  "inverse_mass_1_per_kg": [0,1.5,0.75,2],
+  "edges_in_solver_order": [[0,1],[1,2],[2,3]],
+  "rest_m": [0.01,0.01,0.01],
+  "compliance_m_per_N": [0.00002,0.00003,0.00001],
+  "dt_s": 0.01,
+  "record_after_sweeps": [0,1,2,4,8,16]
+}
