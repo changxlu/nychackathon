@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dextra — Ask the attending</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 44rem; margin: 2rem auto; padding: 0 1rem; color: #1b2430; }
+    h1 { font-size: 1.4rem; margin-bottom: 0; }
+    h2 { font-size: 1.1rem; }
+    form { display: inline; }
+    button { font: inherit; padding: 0.3rem 0.8rem; }
+    input[type=text] { font: inherit; padding: 0.3rem; }
+    .caption { font-size: 1.1rem; padding: 0.6rem; border-left: 3px solid #4a7fb5; background: #f2f6fa; min-height: 1.5rem; }
+    .small { font-size: 0.85rem; }
+    .quiet { color: #66707d; }
+    .notice { font-weight: bold; }
+    ul { padding-left: 1.2rem; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Dextra</h1>
+    <p class="notice">Simulated training. Not for clinical use.</p>
+    <div id="panel">
+      <noscript>This panel needs JavaScript. Typed questions also work through POST /api/ask.</noscript>
+    </div>
+    <p class="small quiet">Keep this page open in Chrome or Edge on the demo PC and click “Allow microphone” once.
+       Speech-to-text and speech synthesis are the browser’s own; Chrome sends the audio to its speech service,
+       so the PC needs a network connection. Without one, the typed box uses the same path. <a href="/">Home</a>.</p>
+  </main>
+  <script src="/static/voice.js"></script>
+</body>
+</html>

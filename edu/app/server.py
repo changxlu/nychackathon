@@ -371,6 +371,8 @@ class Handler(BaseHTTPRequestHandler):
         try:
             if route in ("/", "/index.html"):
                 return self._file(STATIC / "index.html")
+            if route == "/voice":
+                return self._file(STATIC / "voice.html")
             if route.startswith("/static/"):
                 return self._static(route[len("/static/"):])
             if route == "/api/catalog":
