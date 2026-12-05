@@ -88,7 +88,18 @@ namespace SurgSim
             root.AddComponent<SurgSim.Room.SiteRoomStage>();
 
             // Dextra shell (Home, HUD, Dex, menus, debrief), unless "-legacyHud" keeps the old IMGUI text.
-            if (!RepoPaths.HasFlag(SurgSim.Shell.AppShell.LegacySwitch)) InstallShell(root, hub, overlay, task, chole, view, input, launch);
+            // On this comparison branch DemoFlow's home screen is the default; "-shell" or any launch switch gives main's behaviour. One home screen at a time.
+            if (DemoFlow.Wanted())
+            {
+                // Home screen and the spacebar-stepped scripted demonstration ("-noHome" skips it). Writes no session.
+                var demo = root.AddComponent<DemoFlow>();
+                demo.Chole = chole;
+                demo.DesktopInput = input;
+                demo.Left = left;
+                demo.Right = right;
+                demo.Cam = cam;
+            }
+            else if (!RepoPaths.HasFlag(SurgSim.Shell.AppShell.LegacySwitch)) InstallShell(root, hub, overlay, task, chole, view, input, launch);
         }
 
         static void InstallShell(GameObject root, TelemetryHub hub, OverlayRenderer overlay, PegTransferTask peg,

@@ -77,6 +77,8 @@ namespace SurgSim
         public CholeConfig Config = new CholeConfig();
         /// <summary>A step condition must hold this long to count, seconds (design section 3, HoldS).</summary>
         public float HoldS = 1.0f;
+        /// <summary>While true no part and no retraction is ticked: DemoFlow plays the scene itself.</summary>
+        public bool PartsPaused;
 
         // ---- read access for parts ----
         /// <summary>The scene while it is shown, else null.</summary>
@@ -184,7 +186,7 @@ namespace SurgSim
 
         void LateUpdate()
         {
-            if (!Active) return;
+            if (!Active || PartsPaused) return;
             float dt = Time.unscaledDeltaTime;
 
             if (Retraction != null)
