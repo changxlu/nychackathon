@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "task_id": "fls_peg_transfer",
+  "cards": [
+    {
+      "id": "q_peg_handoff",
+      "kind": "quiz",
+      "on": "step_complete:transfer_out",
+      "text": "Where must each object change hands?",
+      "options": ["In mid-air", "On the board", "On a peg"],
+      "answer": 0,
+      "ttl_s": 15
+    },
+    {
+      "id": "c_peg_drop",
+      "kind": "caption",
+      "on": "drop",
+      "text": "Leave an object you cannot reach and carry on.",
+      "ttl_s": 6
+    }
+  ],
+  "faq": [
+    {"topic": "controls", "keywords": ["switch", "grasper", "hand", "which"], "answer": "Press Tab to switch graspers. Q selects the left one, E the right."},
+    {"topic": "controls", "keywords": ["jaw", "close", "open", "grab", "pick"], "answer": "Left click or Space closes and opens the jaws. They turn yellow when you can pick up."},
+    {"topic": "controls", "keywords": ["start", "begin", "restart"], "answer": "Your first grasp starts the task. Press R to restart."},
+    {"topic": "safety", "keywords": ["clinical", "patient", "real"], "answer": "This is simulated training. It is not for clinical use."},
+    {"topic": "technique", "keywords": ["transfer", "pass", "handoff", "hand-off", "mid-air"], "answer": "Lift with one hand, pass to the other in mid-air, then place it on the far side."},
+    {"topic": "technique", "keywords": ["drop", "dropped", "fell"], "answer": "Pick a dropped object up with the hand that dropped it. If it is out of reach, leave it."},
+    {"topic": "technique", "keywords": ["time", "fast", "faster", "target"], "answer": "Bring the receiving grasper to the middle early. Smooth beats rushed."}
+  ]
+}
