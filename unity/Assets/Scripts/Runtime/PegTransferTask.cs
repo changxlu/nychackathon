@@ -128,6 +128,14 @@ namespace SurgSim
             }
         }
 
+        /// <summary>Sets practice or assessed, only before the task starts. False when refused.</summary>
+        public bool SetMode(string mode)
+        {
+            if (Current != Phase.Idle || (mode != Ids.ModePractice && mode != Ids.ModeAssessed)) return false;
+            Mode = mode;
+            return true;
+        }
+
         public void ToggleMode()
         {
             if (Current != Phase.Idle) return;

@@ -248,6 +248,15 @@ namespace SurgSim
             State = TaskState.Done;
         }
 
+        /// <summary>Sets practice or assessed, only before the task starts. False when refused.</summary>
+        public bool SetMode(string mode)
+        {
+            if (State != TaskState.Idle || (mode != Ids.ModePractice && mode != Ids.ModeAssessed)) return false;
+            Mode = mode;
+            ApplyModeToUi();
+            return true;
+        }
+
         /// <summary>Practice or assessed, only before the task starts.</summary>
         public void ToggleMode()
         {
@@ -305,7 +314,10 @@ namespace SurgSim
         /// scene, moves camera, ports, homes and reach box, equips the right hand's start tool and
         /// builds every part. False (with one error logged) when it could not; the peg board stays.
         /// </summary>
-        public async Task<bool> Enter()
+        public Task<bool> Enter() { return Enter(null); }
+
+        /// <summary>Enter on this case (task_launch); null uses "-case" with "-task chole_cvs", else CholeConfig.CaseId.</summary>
+        public async Task<bool> Enter(string caseId)
         {
             if (Active || Busy) return Active;
             if (View == null) { Debug.LogError("[CholeCvsTask] no CaseView wired; chole_cvs cannot open."); return false; }
@@ -313,7 +325,7 @@ namespace SurgSim
             if (hub != null && hub.TaskRunning) { Debug.LogWarning("[CholeCvsTask] a task is running; finish it before opening chole_cvs."); return false; }
 
             string caseArg = RequestedOnCommandLine ? RepoPaths.Arg("-case") : null;
-            CaseId = !string.IsNullOrEmpty(caseArg) ? caseArg : Config.CaseId;
+            CaseId = !string.IsNullOrEmpty(caseId) ? caseId : !string.IsNullOrEmpty(caseArg) ? caseArg : Config.CaseId;
 
             Busy = true;
             try
