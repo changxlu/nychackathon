@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "zip_sha256": "ee3e1cbecd29b3a5b2c46801f22835f81d181d02863d522d71c57c3c627a3863",
+  "members": {
+    "camera/scope/frames.json": "fcc88a3a843ceff7a05100e2d3b60bc411e2ff737e4b0adb4757c93378e85895",
+    "camera/scope/scope.glb": "5bbd37e38d3ae5d51e5f7aab33404bf7dccb6d1028e3c88dc2210141b2cf4788",
+    "camera/scope/tool.json": "25172491cc6bd5f80481c1ff59d6f3ec534dbe80a5018d40d5714a406da1b8cf",
+    "handheld/retrieval_bag/frames.json": "7da6a46415ab49e7b37dce53b0f4afc734682d8eabd936ee65af8ddcacf06989",
+    "handheld/retrieval_bag/retrieval_bag.glb": "e61e6177092b9cf72d4948568a23d8cfb5716db1f86aba5b15b853a5850d9ed9",
+    "handheld/retrieval_bag/tool.json": "79c828720c1fa40162f57da2833843b45f0dd7d698ea302799ada66c4aa48dd1",
+    "handheld/suction_irrigator/frames.json": "b6eaf109e2e9f9480818561c1488029d2a627ff6f5cf15b151876657b7c2730b",
+    "handheld/suction_irrigator/suction_irrigator.glb": "4a8f2c4268e1c98c2d7886bfef493ef2d8396c7fd156fac72578782d6e8c4cc9",
+    "handheld/suction_irrigator/tool.json": "9b2b0d98c4a5f055f64e15bc47ed870814fa1a8d2212a31ae5f336132faf88ae",
+    "parked-support/liver_retractor/frames.json": "bca3fc25d33367bc67618ee476715262fae5a03415409604fae0592cdba23235",
+    "parked-support/liver_retractor/liver_retractor.glb": "e7ef9dc8de82aea6f5e8473c7ae2e1925c1a39a38d51d29c04933e93ff668cd6",
+    "parked-support/liver_retractor/tool.json": "e6df70ce7f7141c0a706a9249907ebef1d3ee244eab025c66ec4f74df1eb9dad"
+  }
+}

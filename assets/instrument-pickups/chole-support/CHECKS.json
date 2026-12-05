@@ -1,0 +1,180 @@
+{
+  "schema_version": 1,
+  "zip_sha256": "ee3e1cbecd29b3a5b2c46801f22835f81d181d02863d522d71c57c3c627a3863",
+  "size_bytes": 22092,
+  "geometry": {
+    "scope": {
+      "scenes": {
+        "neutral": {
+          "mesh_instances": 8,
+          "triangles": 684,
+          "bounds_m": [
+            [
+              -0.016,
+              -0.016,
+              -0.05
+            ],
+            [
+              0.016,
+              0.027,
+              0.3145799
+            ]
+          ],
+          "stock_bounds_tip_overhang_mm": 2.5799
+        }
+      },
+      "source_node_instances_checked": 10
+    },
+    "liver_retractor": {
+      "scenes": {
+        "folded": {
+          "mesh_instances": 19,
+          "triangles": 1404,
+          "bounds_m": [
+            [
+              -0.005,
+              -0.005,
+              -0.0005
+            ],
+            [
+              0.005,
+              0.005,
+              0.373
+            ]
+          ],
+          "stock_bounds_tip_overhang_mm": 0.0
+        },
+        "fanned": {
+          "mesh_instances": 19,
+          "triangles": 1404,
+          "bounds_m": [
+            [
+              -0.0468406,
+              -0.005,
+              -0.0005
+            ],
+            [
+              0.0468406,
+              0.005,
+              0.373
+            ]
+          ],
+          "stock_bounds_tip_overhang_mm": 0.0
+        }
+      },
+      "source_node_instances_checked": 48
+    },
+    "retrieval_bag": {
+      "scenes": {
+        "stowed": {
+          "mesh_instances": 4,
+          "triangles": 384,
+          "bounds_m": [
+            [
+              -0.005,
+              -0.005,
+              -0.0
+            ],
+            [
+              0.005,
+              0.005,
+              0.35
+            ]
+          ],
+          "stock_bounds_tip_overhang_mm": 0.0
+        },
+        "open": {
+          "mesh_instances": 23,
+          "triangles": 1128,
+          "bounds_m": [
+            [
+              -0.0206099,
+              -0.06,
+              -0.0
+            ],
+            [
+              0.0206099,
+              0.005,
+              0.3506099
+            ]
+          ],
+          "stock_bounds_tip_overhang_mm": 0.6099
+        },
+        "cinched": {
+          "mesh_instances": 23,
+          "triangles": 1128,
+          "bounds_m": [
+            [
+              -0.0095,
+              -0.06,
+              -0.0
+            ],
+            [
+              0.0095,
+              0.005,
+              0.3506099
+            ]
+          ],
+          "stock_bounds_tip_overhang_mm": 0.6099
+        }
+      },
+      "source_node_instances_checked": 56
+    },
+    "suction_irrigator": {
+      "scenes": {
+        "rest": {
+          "mesh_instances": 12,
+          "triangles": 1152,
+          "bounds_m": [
+            [
+              -0.00265,
+              -0.00265,
+              -0.0
+            ],
+            [
+              0.00265,
+              0.00265,
+              0.33005
+            ]
+          ],
+          "stock_bounds_tip_overhang_mm": 0.05
+        }
+      },
+      "source_node_instances_checked": 12
+    }
+  },
+  "stock_discovery": {
+    "kit_root": [],
+    "camera": [
+      "scope"
+    ],
+    "handheld": [
+      "retrieval_bag",
+      "suction_irrigator"
+    ],
+    "parked-support": [
+      "liver_retractor"
+    ],
+    "separate_cutoff_stock": [
+      "grasper_L",
+      "grasper_R"
+    ],
+    "combined_temp_only": [
+      "clip_applier",
+      "grasper_L",
+      "grasper_R",
+      "hook",
+      "liver_retractor",
+      "retrieval_bag",
+      "scissors",
+      "scope",
+      "suction_irrigator"
+    ]
+  },
+  "negative_controls": [
+    "inferred legacy ID",
+    "explicit wrong ID",
+    "duplicate ID"
+  ],
+  "native_unity": "not run"
+}
