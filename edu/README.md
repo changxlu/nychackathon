@@ -11,7 +11,7 @@ From the repo root:
 python -m edu.scorer sessions/fake_peg.jsonl --overlay-log edu/fixtures/fake_peg.overlay.jsonl
 python -m edu.scorer sessions/fake_peg_assessed.jsonl --overlay-log edu/fixtures/fake_peg_assessed.overlay.jsonl --history sessions --out /tmp/fake_peg_assessed.score.json
 
-# Web app on http://localhost:3000 (Practice, Courses, score page with replay)
+# Web app server on http://localhost:3000 (API only for now; the pages were removed for a rebuild)
 python -m edu.app
 
 # Tests
@@ -43,6 +43,8 @@ Exit code 0 means scored (pass or fail). Exit code 2 means an input broke a cont
 | `edu/tests/` | 105 tests covering the rules in AGENTS.md 2.6 and section 4, unreadable inputs, the web app, and Phase 2. |
 
 ## Web app
+
+**The pages were removed for a rebuild.** `edu/app/static/` holds only a placeholder `index.html`. The server and every `/api/...` route below still work; the page descriptions in this file (Practice, score page, Program, Insurer report, Skill record, Your OR, voice panel) describe the old pages and say what the new ones must cover.
 
 `python -m edu.app` serves three screens. There is no quiz tab: quizzes live in the task overlay (AGENTS.md 4.15).
 
