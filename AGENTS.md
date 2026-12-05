@@ -105,6 +105,7 @@ Each owner fills in their line in their first PR and keeps it true.
 ```
 `tissue` is one of `soft`, `duct`, `vessel`, `bone`, `rigid`. `origin` is `auto` or `hand_modeled`.
 Optional `"surfaces":[{"id":"body","mesh":"body.glb","origin":"auto","back_z_m":0.19}]`: display-only meshes in case space (the patient's skin). Not structures: no collider, no contact events, no scoring. `back_z_m` is the back of the patient, the plane that rests on the table.
+Optional `"dissection":[{"id":"hepatocystic_fat","mesh":"hepatocystic_fat.glb","origin":"hand_modeled"},{"id":"cystic_plate","mesh":"cystic_plate.glb","origin":"auto"}]` and `"centerlines":"centerlines.json"`: the tissue a `chole_cvs` learner clears or exposes, and each tube's path (`{"tubes":[{"id","radius_m","points":[[x,y,z],...]}]}`, case space, meters). Not structures; B decides how to use them.
 
 ### Contract 2: telemetry (B to C)
 First line of every session:
@@ -255,3 +256,4 @@ Paste this at the start of each agent session:
 - [00:16] [A-devin] OR is per site: load `<site_id>/manifest.json` + `environment.glb` (contracts/environment.md). Trainee phone scans go in git-ignored `sites/`. B: load the room by site_id, not a fixed path.
 - [00:50] [C-Yohan] Contract 4 adds `task_launch` (task_id, case_id, mode, user_id), approved by Yohan. No schema_version bump: no file format changed. B: implement behind a flag, ignore mid-task.
 - [00:53] [A-devin] Case manifests may list display-only `surfaces` (body.glb, the skin). B: never give a surface a collider or report contact with it; structures are unchanged.
+- [02:50] [A-devin] case_001 and case_004 manifests add optional `dissection` (hepatocystic_fat, cystic_plate meshes) and `centerlines` (tube paths). Loaders reading only `structures` are unaffected. case_004 cystic_artery.glb moved.
