@@ -16,12 +16,12 @@ python3 -m http.server 8080 --directory website   # then open http://localhost:8
 
 | File | What |
 |---|---|
-| `index.html` | Home: headline, three features, one line on why we are building it, disclaimer. |
+| `index.html` | Home: headline with a clip, three facts, the gallbladder operation, how it works in three steps, what it is built on, questions, one line on why we are building it, disclaimer. |
 | `simulation.html` | Headings for the simulation page: the steps a learner goes through inside the Unity app, and what they need. The copy under each heading is placeholder. The simulation itself does not run here. |
 | `media/` | `operate.mp4` and `anatomy.mp4` (silent 8 s loops, with `.jpg` posters): case_001 meshes and the grasper model rendered offline, not recorded in Unity. `peg-transfer.jpg`: a crop of B's Unity screenshot `unity/docs/ui-review/shots/02_midtask_quiz.png`. |
 | `tools/broll/` | How the clips were rendered: a three.js page (`index.html`) and a Playwright frame grabber (`shoot.py`). Needs three.js 0.160 under `lib/`, a link to `/assets`, a local web server on port 8091, then `python shoot.py operate 192` and ffmpeg. |
 | `motion.js` | Adds `.reveal` / `.in` to blocks as they scroll into view, `.scrolled` to `<html>` for the sticky top bar, and pauses the clips while reduced motion is on. |
-| `styles.css` | All styling for both pages. Dark blue with white bands (`.band`) that set the feature list and the steps apart, one peach accent, serif headings, and a hand-drawn suture thread as the recurring motif. Colours, fonts, widths and easing are variables at the top of the file. Motion is CSS only and turns off under `prefers-reduced-motion`. |
+| `styles.css` | All styling for both pages. Dark blue with neutral white bands (`.band`) that alternate with the dark sections. Peach is the thread, underline and small labels on dark; teal marks links and other things you can click, and replaces peach inside the white bands. Serif headings, and a hand-drawn suture thread as the recurring motif. Colours, fonts, widths and easing are variables at the top of the file. Motion is CSS only and turns off under `prefers-reduced-motion`. |
 
 ## Rules the copy follows
 

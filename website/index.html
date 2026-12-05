@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0B0B0A">
+  <meta name="theme-color" content="#08101D">
   <title>Dextra</title>
   <meta name="description" content="Practise an operation in VR on anatomy built from real, de-identified CT scans.">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%277%27 fill=%27%23121211%27/%3E%3Cpath d=%27M6 21C11 9 16 25 26 11%27 fill=%27none%27 stroke=%27%23F3B79A%27 stroke-width=%272.5%27 stroke-linecap=%27round%27/%3E%3C/svg%3E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%277%27 fill=%27%2308101D%27/%3E%3Cpath d=%27M6 21C11 9 16 25 26 11%27 fill=%27none%27 stroke=%27%23F3B79A%27 stroke-width=%272.5%27 stroke-linecap=%27round%27/%3E%3C/svg%3E">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -32,27 +32,102 @@
         <p class="lede">Practise an operation in VR, on anatomy built from a real, de-identified CT scan. Make your mistakes here, where they cost nothing.</p>
         <a class="more" href="simulation.html">See the simulation <span aria-hidden="true">&rarr;</span></a>
       </div>
-
-      <svg class="thread" viewBox="0 0 420 420" aria-hidden="true">
-        <path class="thread-line" pathLength="1" d="M20 380 C 70 250, 150 330, 170 240 C 190 150, 90 150, 120 90 C 150 30, 260 60, 262 140 C 264 210, 200 220, 215 270 C 232 326, 320 300, 345 235"/>
-        <path class="needle" d="M345 235 C 362 190, 392 150, 404 96"/>
-        <circle class="eye" cx="347" cy="229" r="2.2"/>
-      </svg>
-    </section>
-
-    <section class="film">
-      <figure class="clip">
+      <figure class="clip hero-clip">
         <video controls autoplay muted loop playsinline preload="metadata" poster="media/operate.jpg" aria-label="Two graspers working beside a gallbladder under the liver">
           <source src="media/operate.mp4" type="video/mp4">
         </video>
         <img class="still" src="media/operate.jpg" alt="Two graspers working beside a gallbladder under the liver" loading="lazy">
-        <figcaption>One of our cases: liver, gallbladder, ducts and artery, with two graspers. Rendered from the case files, not recorded in the headset. The duct and artery are modelled by hand for teaching.</figcaption>
+        <figcaption>One of our cases, with two graspers. Rendered from the case files, not recorded in the headset. The duct and artery are modelled by hand for teaching.</figcaption>
       </figure>
+    </section>
+
+    <ul class="facts">
+      <li>
+        <h2>It&rsquo;s a real person&rsquo;s anatomy</h2>
+        <p>Every case is built from a CT scan, so no two are quite the same.</p>
+      </li>
+      <li>
+        <h2>You see how it went</h2>
+        <p>Each attempt is measured against published training targets, not a gut feeling.</p>
+      </li>
+      <li>
+        <h2>There&rsquo;s someone to ask</h2>
+        <p>An AI attending answers your questions and coaches you while you operate.</p>
+      </li>
+    </ul>
+
+    <section class="film band">
       <div class="context">
         <p class="hello">The first operation</p>
         <h2>Taking out a gallbladder</h2>
         <p>It&rsquo;s one of the first operations a surgical resident learns, done through small cuts with long instruments and a camera. Before anything is clipped or cut, you have to find and clear two things: the cystic duct and the cystic artery. That&rsquo;s the step you rehearse here.</p>
       </div>
+      <figure class="clip">
+        <video controls autoplay muted loop playsinline preload="metadata" poster="media/anatomy.jpg" aria-label="Liver, gallbladder, ducts and vessels of one case, turning slowly">
+          <source src="media/anatomy.mp4" type="video/mp4">
+        </video>
+        <img class="still" src="media/anatomy.jpg" alt="Liver, gallbladder, ducts and vessels of one case, turning slowly" loading="lazy">
+        <figcaption>Liver, gallbladder, ducts and vessels of one case. Rendered from the case files.</figcaption>
+      </figure>
+    </section>
+
+    <section class="how">
+      <p class="hello">How it works</p>
+      <h2>Three things, as often as you like</h2>
+      <ol>
+        <li>
+          <h3>Choose a case</h3>
+          <p>Pick a patient and a task, from basic skills up to the gallbladder.</p>
+        </li>
+        <li>
+          <h3>Operate</h3>
+          <p>An instrument in each hand, in a headset or on a desktop. Ask the attending when you&rsquo;re stuck.</p>
+        </li>
+        <li>
+          <h3>See how it went</h3>
+          <p>Your time, your movement and anything you touched that you shouldn&rsquo;t have.</p>
+        </li>
+      </ol>
+      <a class="text-link" href="simulation.html">Every step of the simulation <span aria-hidden="true">&rarr;</span></a>
+    </section>
+
+    <section class="trust band">
+      <p class="hello">What it&rsquo;s built on</p>
+      <h2>Where it all comes from</h2>
+      <ul>
+        <li>
+          <h3>Public, de-identified scans</h3>
+          <p>The anatomy comes from an open CT dataset. No patient can be identified from it.</p>
+        </li>
+        <li>
+          <h3>Published targets</h3>
+          <p>A pass line is only shown where a published training source sets one.</p>
+        </li>
+        <li>
+          <h3>Practice, not a credential</h3>
+          <p>It&rsquo;s simulated training. It doesn&rsquo;t certify you and it isn&rsquo;t for clinical use.</p>
+        </li>
+      </ul>
+    </section>
+
+    <section class="faq">
+      <h2>Questions</h2>
+      <details>
+        <summary>Do I need a headset?</summary>
+        <p>No. It runs on a PC with a tethered VR headset, or with just a mouse and keyboard.</p>
+      </details>
+      <details>
+        <summary>Which operations can I practise?</summary>
+        <p>Basic skills like peg transfer, and the key step of gallbladder removal. That&rsquo;s where we&rsquo;re starting.</p>
+      </details>
+      <details>
+        <summary>Is the anatomy from real patients?</summary>
+        <p>It&rsquo;s built from public, de-identified CT scans. The cystic duct and artery are modelled by hand for teaching.</p>
+      </details>
+      <details>
+        <summary>Does it count towards anything?</summary>
+        <p>No. It&rsquo;s practice. It isn&rsquo;t a certification or an official assessment.</p>
+      </details>
     </section>
 
     <svg class="stitch" viewBox="0 0 600 24" preserveAspectRatio="none" aria-hidden="true">
@@ -60,24 +135,10 @@
       <path class="ticks" d="M70 5 l8 14 M150 7 l8 13 M235 5 l8 14 M320 4 l8 14 M410 4 l8 13 M500 5 l8 14"/>
     </svg>
 
-    <section class="features band">
-      <article>
-        <h2>It&rsquo;s a real person&rsquo;s anatomy</h2>
-        <p>Every case is built from a CT scan, so no two are quite the same.</p>
-      </article>
-      <article>
-        <h2>You see how it went</h2>
-        <p>Each attempt is measured against published training targets, not a gut feeling.</p>
-      </article>
-      <article>
-        <h2>There&rsquo;s someone to ask</h2>
-        <p>An AI attending answers your questions and coaches you while you operate.</p>
-      </article>
-    </section>
-
     <section class="note">
       <p>&ldquo;The first time your hands try something shouldn&rsquo;t be the time it counts.&rdquo;</p>
       <p class="sign">Why we&rsquo;re building this</p>
+      <a class="more" href="simulation.html">See the simulation <span aria-hidden="true">&rarr;</span></a>
     </section>
   </main>
 

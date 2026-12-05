@@ -23,7 +23,7 @@
   }
 
   // Blocks ease in as they scroll into view (styles under ".js .reveal").
-  var blocks = document.querySelectorAll('.film .clip, .film .context, .stitch, .features article, .note, .steps li, .need');
+  var blocks = document.querySelectorAll('.film .clip, .film .context, .facts li, .how > h2, .how li, .trust > h2, .trust li, .faq details, .stitch, .note, .steps li, .need');
   blocks.forEach(function (el) { el.classList.add('reveal'); });
   if ('IntersectionObserver' in window) {
     var seen = new IntersectionObserver(function (entries) {
