@@ -88,8 +88,20 @@ static async Task MoveTool(InstrumentBase inst, Vector3 to, float secs)
 
 // Puts the instrument's TipPosition (its probe centre) on 'want'. The probe sits off the transform
 // origin and the shaft turns with TargetPosition, so the offset is read again after each move.
+// Like a hand: pull back toward the port, line up 25 mm out from the target along the port-to-target
+// line, then go in along the shaft, so the tip does not drag across tissue between targets.
 static async Task PlaceTip(InstrumentBase inst, Vector3 want, float secs)
 {
+    Vector3 toPort = inst.Pivot - want;
+    if (toPort.sqrMagnitude > 1e-8f)
+    {
+        Vector3 standoff = want + toPort.normalized * 0.025f;
+        Vector3 off0 = inst.TipPosition - inst.transform.position;
+        Vector3 back = inst.TipPosition + (inst.Pivot - inst.TipPosition).normalized * 0.015f;
+        await MoveTool(inst, back - off0, secs * 0.25f);
+        await MoveTool(inst, standoff - off0, secs * 0.35f);
+        secs *= 0.4f;
+    }
     for (int k = 0; k < 3; k++)
     {
         Vector3 offset = inst.TipPosition - inst.transform.position;

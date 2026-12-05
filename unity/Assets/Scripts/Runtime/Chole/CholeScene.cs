@@ -401,6 +401,12 @@ namespace SurgSim
 
             LeftPivot = Target + Config.LeftPivotOffset;
             RightPivot = Target + Config.RightPivotOffset;
+            if (Config.PortsBesideCamera)
+            {
+                Vector3 p;
+                if (ClearPort(-1f, right, up, out p)) LeftPivot = p;
+                if (ClearPort(1f, right, up, out p)) RightPivot = p;
+            }
             ReachMin = Target - Config.ReachHalfExtents;
             ReachMax = Target + Config.ReachHalfExtents;
 
@@ -410,6 +416,23 @@ namespace SurgSim
 
             LeftHome = Home(Config.LeftHomeInView, right, up, fwd);
             RightHome = Home(Config.RightHomeInView, right, up, fwd);
+        }
+
+        // The widest port beside the camera (side -1 = screen left, +1 = right) whose straight lines to
+        // Target and to samples along both cystic tubes the liver does not block.
+        bool ClearPort(float side, Vector3 right, Vector3 up, out Vector3 port)
+        {
+            port = Vector3.zero;
+            if (Config.PortSpreadM == null || Config.PortLiftM == null) return false;
+            foreach (float spread in Config.PortSpreadM)
+                foreach (float lift in Config.PortLiftM)
+                {
+                    Vector3 p = CameraPosition + right * (side * spread) + up * lift;
+                    if (LiverBlocks(p, Target) || BlockedSamples(p) > 0) continue;
+                    port = p;
+                    return true;
+                }
+            return false;
         }
 
         // A start position in camera axes; if it sits within HomeClearance of anatomy it moves toward
