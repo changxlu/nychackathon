@@ -274,27 +274,11 @@ namespace SurgSim
             return mat;
         }
 
-        // Display colours only. They carry no clinical meaning.
+        // Display colours only. They carry no clinical meaning. Data: unity/config/structure_colours.json
+        // (by structure ID, then by tissue), read by StructureColours.
         static Color ColorFor(AnatomyStructure st)
         {
-            switch (st.Id)
-            {
-                case "liver": return new Color(0.52f, 0.20f, 0.17f);
-                case "gallbladder": return new Color(0.36f, 0.56f, 0.30f);
-                case "stomach": return new Color(0.82f, 0.60f, 0.56f);
-                case "colon": return new Color(0.70f, 0.50f, 0.40f);
-                case "duodenum": return new Color(0.80f, 0.64f, 0.48f);
-                case "pancreas": return new Color(0.88f, 0.76f, 0.44f);
-                case "portal_vein_and_splenic_vein": return new Color(0.30f, 0.34f, 0.66f);
-            }
-            switch (st.Tissue)
-            {
-                case "duct": return new Color(0.80f, 0.72f, 0.28f);
-                case "vessel": return new Color(0.78f, 0.16f, 0.16f);
-                case "bone": return new Color(0.90f, 0.88f, 0.80f);
-                case "rigid": return new Color(0.60f, 0.62f, 0.66f);
-                default: return new Color(0.78f, 0.55f, 0.52f);
-            }
+            return SurgSim.Visual.StructureColours.For(st.Id, st.Tissue);
         }
 
         void OnDestroy()
