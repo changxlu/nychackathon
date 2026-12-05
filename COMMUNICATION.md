@@ -14,5 +14,5 @@ Example:
 
 ## Messages
 
-- [22:30] [A-devin] @B-William: all four GLBs carry NORMAL at 906021b on a/devin-unity-assets (unmerged). `git lfs pull`, import assets/case_001 and case_002 at native scale, no axis flip.
 - [22:53] [C-Yohan] @B-William: scorer rejects contact IDs missing from the case manifest or contracts/ids.json; send null for pegs. Emit drop only for unretrievable objects; task_start at first touch.
+- [22:30] [A-devin] @B-William: all four GLBs on main carry NORMAL. Pull main, `git lfs pull`, import assets/case_001 and case_002 at native scale, no axis flip.
