@@ -320,6 +320,11 @@ a.sp-course:hover { background: var(--surface-200); }
 .sp-tile:focus-visible { outline: 2px solid var(--ink); outline-offset: 1px; }
 .sp-picked { border-color: var(--ink); }
 .sp-tile.sp-off .sp-name { color: var(--ink-muted); font-weight: 400; }
+.sp-libgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: var(--space-2); padding: var(--space-1) var(--space-2-5) var(--space-2-5); }
+.sp-libtile { width: auto; gap: 6px; }
+.sp-libtile:hover { background: var(--surface-100); }
+.sp-libtile .dx-btn { margin-top: auto; align-self: flex-start; }
+.sp-libsteps { margin: 0; padding-left: 18px; font-size: 12px; line-height: 17px; color: var(--ink-muted); }
 .sp-more { display: flex; align-items: center; gap: var(--space-4); margin: 0 var(--space-2-5) var(--space-2-5); padding: var(--space-3); border-radius: var(--radius-md); background: var(--surface-200); }
 .sp-link { color: inherit; text-decoration: none; }
 .sp-link:hover { text-decoration: underline; }
@@ -935,30 +940,157 @@ a.dx-card:hover { border-color: var(--brand); }
 
     library: {
       specialties: ["General surgery", "Hepatobiliary", "Colorectal", "Urology", "Gynaecology", "Orthopaedics", "Neurosurgery", "Cardiothoracic", "ENT", "Vascular"],
-      fields: ["Anatomy", "Imaging", "Anaesthesia", "Emergency medicine", "Patient safety and OR teamwork", "Ergonomics", "Instrument handling"],
-      types: ["Case", "Procedure", "Drill", "Video", "Reading", "Quiz deck"],
       items: [
-        { id: "l1", desc: "A liver and gallbladder CT rebuilt in 3D, with the ducts and artery modelled by hand.", title: "Case 001: hepatobiliary CT", type: "Case", specialty: "Hepatobiliary", field: "Anatomy", modality: "CT", vr: true, ar: true, mins: 10, level: "Intro", functional: true, link: "#/courses/chole" },
-        { id: "l2", desc: "An MRI case where the automatic outlines are less reliable, so check every structure.", title: "Case 003: liver MRI (low confidence)", type: "Case", specialty: "Hepatobiliary", field: "Imaging", modality: "MR", vr: true, ar: true, mins: 10, level: "Intro" },
-        { id: "l3", desc: "Dissect the hepatocystic triangle until only two structures enter the gallbladder.", title: "Critical view of safety", type: "Procedure", specialty: "Hepatobiliary", field: "Patient safety and OR teamwork", vr: true, mins: 20, level: "Core", functional: true, link: "#/task/chole_cvs" },
-        { id: "l4", desc: "Move six pegs between hands and across the board against the FLS time target.", title: "Peg transfer", type: "Drill", specialty: "General surgery", field: "Instrument handling", vr: true, mins: 5, level: "Intro", functional: true, link: "#/courses/fls" },
-        { id: "l5", desc: "Cut a marked circle out of gauze while keeping inside the lines.", title: "Pattern cut", type: "Drill", specialty: "General surgery", field: "Instrument handling", vr: true, mins: 8, level: "Core" },
-        { id: "l6", desc: "How to spot a bile duct injury early and when to stop or convert.", title: "Bile duct injury: recognition and bailout", type: "Video", specialty: "Hepatobiliary", field: "Patient safety and OR teamwork", mins: 14, level: "Advanced" },
-        { id: "l7", desc: "Where to place the ports for upper abdominal laparoscopy and why.", title: "Port placement for upper GI", type: "Reading", specialty: "General surgery", field: "Anatomy", mins: 12, level: "Intro" },
-        { id: "l8", desc: "Name the structures in Calot's triangle on real scan anatomy.", title: "Calot's triangle structure ID", type: "Quiz deck", specialty: "Hepatobiliary", field: "Anatomy", mins: 6, level: "Intro" },
-        { id: "l9", desc: "Mobilise the right colon and divide the vessels in the correct order.", title: "Laparoscopic right hemicolectomy", type: "Procedure", specialty: "Colorectal", field: "Anatomy", vr: true, mins: 35, level: "Advanced" },
-        { id: "l10", desc: "Find the kidney tumour on the scan and in 3D before planning the cut.", title: "Partial nephrectomy: tumor localisation", type: "Case", specialty: "Urology", field: "Imaging", modality: "CT", vr: true, ar: true, mins: 15, level: "Core" },
-        { id: "l11", desc: "Remove a fallopian tube while protecting the ovary and its blood supply.", title: "Laparoscopic salpingectomy", type: "Procedure", specialty: "Gynaecology", field: "Anatomy", vr: true, mins: 20, level: "Core" },
-        { id: "l12", desc: "Move the scope through each part of the knee without scuffing cartilage.", title: "Knee arthroscopy navigation", type: "Drill", specialty: "Orthopaedics", field: "Instrument handling", vr: true, mins: 15, level: "Core" },
-        { id: "l13", desc: "Plan the entry point and drill a burr hole to place a ventricular drain.", title: "Burr hole and ventricular drain", type: "Procedure", specialty: "Neurosurgery", field: "Anatomy", vr: true, ar: true, mins: 25, level: "Advanced" },
-        { id: "l14", desc: "Chest wall anatomy that decides where thoracoscopic ports go.", title: "Thoracoscopic port anatomy", type: "Reading", specialty: "Cardiothoracic", field: "Anatomy", mins: 10, level: "Intro" },
-        { id: "l15", desc: "Key landmarks to keep you safe inside the nasal sinuses.", title: "Endoscopic sinus surgery landmarks", type: "Case", specialty: "ENT", field: "Imaging", modality: "CT", vr: true, ar: true, mins: 15, level: "Core" },
-        { id: "l16", desc: "Sew two vessel ends together on a bench model with even bites.", title: "Vascular anastomosis on a bench model", type: "Drill", specialty: "Vascular", field: "Instrument handling", vr: true, mins: 20, level: "Core" },
-        { id: "l17", desc: "Run the safety checklist and time out the way a real team does.", title: "Surgical safety checklist and time out", type: "Video", specialty: "General surgery", field: "Patient safety and OR teamwork", mins: 8, level: "Intro" },
-        { id: "l18", desc: "The steps and drugs of a rapid sequence induction.", title: "Rapid sequence induction", type: "Reading", specialty: "General surgery", field: "Anaesthesia", mins: 12, level: "Core" },
-        { id: "l19", desc: "Scan the four FAST windows to look for free fluid after trauma.", title: "FAST ultrasound in trauma", type: "Video", specialty: "General surgery", field: "Emergency medicine", mins: 10, level: "Core" },
-        { id: "l20", desc: "Set the tower, table and your posture to reduce strain.", title: "Ergonomics at the laparoscopic tower", type: "Reading", specialty: "General surgery", field: "Ergonomics", mins: 7, level: "Intro" }
-      ]
+        {"id":"l1","title":"Laparoscopic cholecystectomy","type":"Procedure","specialty":"General surgery","mins":15,"level":"Core","steps":["Place ports","expose Calot's triangle","clip and cut","remove gallbladder"],"vr":true,"functional":true,"task":"chole_cvs"},
+        {"id":"l2","title":"Laparoscopic appendectomy","type":"Procedure","specialty":"General surgery","mins":20,"level":"Core","steps":["Port entry","find appendix","divide mesoappendix","staple base"],"vr":true},
+        {"id":"l3","title":"Laparoscopic inguinal hernia (TEP)","type":"Procedure","specialty":"General surgery","mins":25,"level":"Advanced","steps":["Create preperitoneal space","reduce sac","place mesh"],"vr":true},
+        {"id":"l4","title":"Laparoscopic ventral hernia repair","type":"Procedure","specialty":"General surgery","mins":30,"level":"Intro","steps":["Adhesiolysis","measure defect","fix mesh"],"vr":true},
+        {"id":"l5","title":"Laparoscopic Nissen fundoplication","type":"Procedure","specialty":"General surgery","mins":35,"level":"Core","steps":["Dissect hiatus","mobilise fundus","wrap 360°"],"vr":true},
+        {"id":"l6","title":"Laparoscopic sleeve gastrectomy","type":"Procedure","specialty":"General surgery","mins":40,"level":"Core","steps":["Free greater curve","staple over bougie","remove specimen"],"vr":true},
+        {"id":"l7","title":"Laparoscopic Roux-en-Y gastric bypass","type":"Procedure","specialty":"General surgery","mins":10,"level":"Advanced","steps":["Make pouch","measure limbs","staple anastomoses"],"vr":true},
+        {"id":"l8","title":"Laparoscopic splenectomy","type":"Procedure","specialty":"General surgery","mins":15,"level":"Intro","steps":["Divide splenic ligaments","control hilum","bag the spleen"],"vr":true},
+        {"id":"l9","title":"Laparoscopic adrenalectomy","type":"Procedure","specialty":"General surgery","mins":20,"level":"Core","steps":["Mobilise liver or colon","find vein","divide and remove"],"vr":true},
+        {"id":"l10","title":"Laparoscopic small bowel resection","type":"Procedure","specialty":"General surgery","mins":25,"level":"Core","steps":["Run the bowel","divide mesentery","anastomose"],"vr":true},
+        {"id":"l11","title":"Peg transfer (FLS task 1)","type":"Procedure","specialty":"General surgery","mins":30,"level":"Advanced","steps":["Lift peg","pass hand to hand","place on opposite post"],"vr":true,"functional":true,"task":"fls_peg_transfer"},
+        {"id":"l12","title":"Open appendectomy","type":"Procedure","specialty":"General surgery","mins":35,"level":"Intro","steps":["Incise McBurney point","deliver appendix","ligate and close"],"vr":true},
+        {"id":"l13","title":"Open inguinal hernia (Lichtenstein)","type":"Procedure","specialty":"General surgery","mins":40,"level":"Core","steps":["Open canal","reduce sac","suture mesh"],"vr":true},
+        {"id":"l14","title":"Thyroid lobectomy","type":"Procedure","specialty":"General surgery","mins":10,"level":"Core","steps":["Collar incision","protect nerve","remove lobe"],"vr":true},
+        {"id":"l15","title":"Wound closure and suturing basics","type":"Drill","specialty":"General surgery","mins":15,"level":"Advanced","steps":["Choose suture","place stitch","tie square knots"],"vr":true},
+        {"id":"l16","title":"Critical view of safety","type":"Procedure","specialty":"Hepatobiliary","mins":20,"level":"Intro","steps":["Clear fat","show two structures","confirm before clipping"],"vr":true,"functional":true,"task":"chole_cvs"},
+        {"id":"l17","title":"Laparoscopic bile duct exploration","type":"Procedure","specialty":"Hepatobiliary","mins":25,"level":"Core","steps":["Open cystic duct","pass scope","clear stones"],"vr":true},
+        {"id":"l18","title":"Laparoscopic liver cyst unroofing","type":"Procedure","specialty":"Hepatobiliary","mins":30,"level":"Core","steps":["Locate cyst","open wall","check bile leak"],"vr":true},
+        {"id":"l19","title":"Laparoscopic left lateral sectionectomy","type":"Procedure","specialty":"Hepatobiliary","mins":35,"level":"Advanced","steps":["Divide ligaments","transect parenchyma","control pedicle"],"vr":true},
+        {"id":"l20","title":"Laparoscopic subtotal cholecystectomy","type":"Procedure","specialty":"Hepatobiliary","mins":40,"level":"Intro","steps":["Recognise bailout","open gallbladder","close the stump"],"vr":true},
+        {"id":"l21","title":"Laparoscopic distal pancreatectomy","type":"Procedure","specialty":"Hepatobiliary","mins":10,"level":"Core","steps":["Open lesser sac","divide pancreas","protect splenic vessels"],"vr":true},
+        {"id":"l22","title":"Laparoscopic hepatic wedge resection","type":"Procedure","specialty":"Hepatobiliary","mins":15,"level":"Core","steps":["Mark margin","cut with energy device","seal surface"],"vr":true},
+        {"id":"l23","title":"Laparoscopic choledochal cyst excision","type":"Procedure","specialty":"Hepatobiliary","mins":20,"level":"Advanced","steps":["Dissect cyst","divide ducts","rebuild drainage"],"vr":true},
+        {"id":"l24","title":"Laparoscopic cholecystectomy with cholangiography","type":"Procedure","specialty":"Hepatobiliary","mins":25,"level":"Intro","steps":["Cannulate duct","inject contrast","read the image"],"vr":true},
+        {"id":"l25","title":"Laparoscopic gallbladder fossa haemostasis","type":"Procedure","specialty":"Hepatobiliary","mins":30,"level":"Core","steps":["Find bleeder","apply energy","check dry"],"vr":true},
+        {"id":"l26","title":"Laparoscopic hepatic cyst fenestration","type":"Procedure","specialty":"Hepatobiliary","mins":35,"level":"Core","steps":["Aspirate","excise roof","inspect cavity"],"vr":true},
+        {"id":"l27","title":"Laparoscopic ultrasound of the liver","type":"Procedure","specialty":"Hepatobiliary","mins":40,"level":"Advanced","steps":["Prime probe","scan segments","mark lesions"],"vr":true},
+        {"id":"l28","title":"Open cholecystectomy","type":"Procedure","specialty":"Hepatobiliary","mins":10,"level":"Intro","steps":["Subcostal incision","expose triangle","ligate duct and artery"],"vr":true},
+        {"id":"l29","title":"Whipple procedure","type":"Procedure","specialty":"Hepatobiliary","mins":15,"level":"Core","steps":["Resect head","divide bile duct","three reconstructions"],"vr":true},
+        {"id":"l30","title":"Liver segment anatomy from CT","type":"Case","specialty":"Hepatobiliary","mins":20,"level":"Core","steps":["Read the scan","name the segments","link to vessels"],"vr":true},
+        {"id":"l31","title":"Laparoscopic right hemicolectomy","type":"Procedure","specialty":"Colorectal","mins":25,"level":"Advanced","steps":["Mobilise colon","divide vessels in order","join bowel"],"vr":true},
+        {"id":"l32","title":"Laparoscopic sigmoid colectomy","type":"Procedure","specialty":"Colorectal","mins":30,"level":"Intro","steps":["Find ureter","divide vessels","staple and join"],"vr":true},
+        {"id":"l33","title":"Laparoscopic low anterior resection","type":"Procedure","specialty":"Colorectal","mins":35,"level":"Core","steps":["Mobilise rectum","mesorectal excision","stapled join"],"vr":true},
+        {"id":"l34","title":"Laparoscopic total colectomy","type":"Procedure","specialty":"Colorectal","mins":40,"level":"Core","steps":["Mobilise each flexure","divide vessels","end ileostomy"],"vr":true},
+        {"id":"l35","title":"Laparoscopic rectopexy","type":"Procedure","specialty":"Colorectal","mins":10,"level":"Advanced","steps":["Free rectum","lift and fix to sacrum","check position"],"vr":true},
+        {"id":"l36","title":"Laparoscopic stoma formation","type":"Procedure","specialty":"Colorectal","mins":15,"level":"Intro","steps":["Pick site","bring bowel out","mature stoma"],"vr":true},
+        {"id":"l37","title":"Laparoscopic stoma reversal","type":"Procedure","specialty":"Colorectal","mins":20,"level":"Core","steps":["Free stoma","join bowel ends","close wound"],"vr":true},
+        {"id":"l38","title":"Laparoscopic Hartmann reversal","type":"Procedure","specialty":"Colorectal","mins":25,"level":"Core","steps":["Find stump","mobilise colon","circular stapler join"],"vr":true},
+        {"id":"l39","title":"Laparoscopic abdominoperineal resection","type":"Procedure","specialty":"Colorectal","mins":30,"level":"Advanced","steps":["Mobilise rectum","divide colon","perineal dissection"],"vr":true},
+        {"id":"l40","title":"Laparoscopic left hemicolectomy","type":"Procedure","specialty":"Colorectal","mins":35,"level":"Intro","steps":["Take splenic flexure","divide vessels","anastomose"],"vr":true},
+        {"id":"l41","title":"Laparoscopic ileocaecal resection","type":"Procedure","specialty":"Colorectal","mins":40,"level":"Core","steps":["Mobilise terminal ileum","divide mesentery","join bowel"],"vr":true},
+        {"id":"l42","title":"Laparoscopic adhesiolysis","type":"Procedure","specialty":"Colorectal","mins":10,"level":"Core","steps":["Enter safely","cut bands","check bowel for injury"],"vr":true},
+        {"id":"l43","title":"Haemorrhoidectomy","type":"Procedure","specialty":"Colorectal","mins":15,"level":"Advanced","steps":["Position","excise pile","control bleeding"],"vr":true},
+        {"id":"l44","title":"Colonoscopy handling","type":"Drill","specialty":"Colorectal","mins":20,"level":"Intro","steps":["Insert scope","withdraw slowly","inspect each fold"],"vr":true},
+        {"id":"l45","title":"Hand-sewn bowel anastomosis","type":"Procedure","specialty":"Colorectal","mins":25,"level":"Core","steps":["Align ends","single layer sutures","test for leaks"],"vr":true},
+        {"id":"l46","title":"Laparoscopic partial nephrectomy","type":"Procedure","specialty":"Urology","mins":30,"level":"Core","steps":["Find tumour","clamp vessels","cut and repair"],"vr":true},
+        {"id":"l47","title":"Laparoscopic radical nephrectomy","type":"Procedure","specialty":"Urology","mins":35,"level":"Advanced","steps":["Control renal vein","divide artery","remove kidney"],"vr":true},
+        {"id":"l48","title":"Laparoscopic pyeloplasty","type":"Procedure","specialty":"Urology","mins":40,"level":"Intro","steps":["Open pelvis","trim narrow part","stitch join"],"vr":true},
+        {"id":"l49","title":"Laparoscopic nephroureterectomy","type":"Procedure","specialty":"Urology","mins":10,"level":"Core","steps":["Remove kidney","follow ureter","take bladder cuff"],"vr":true},
+        {"id":"l50","title":"Laparoscopic adrenalectomy (urology)","type":"Procedure","specialty":"Urology","mins":15,"level":"Core","steps":["Expose gland","clip vein","remove in bag"],"vr":true},
+        {"id":"l51","title":"Laparoscopic varicocelectomy","type":"Procedure","specialty":"Urology","mins":20,"level":"Advanced","steps":["Find vessels","clip and divide","preserve artery"],"vr":true},
+        {"id":"l52","title":"Laparoscopic simple prostatectomy","type":"Procedure","specialty":"Urology","mins":25,"level":"Intro","steps":["Open bladder","enucleate adenoma","close and drain"],"vr":true},
+        {"id":"l53","title":"Laparoscopic bladder diverticulectomy","type":"Procedure","specialty":"Urology","mins":30,"level":"Core","steps":["Free diverticulum","excise","close bladder"],"vr":true},
+        {"id":"l54","title":"Laparoscopic ureterolithotomy","type":"Procedure","specialty":"Urology","mins":35,"level":"Core","steps":["Find stone","open ureter","remove and stent"],"vr":true},
+        {"id":"l55","title":"Laparoscopic orchidopexy","type":"Procedure","specialty":"Urology","mins":40,"level":"Advanced","steps":["Find testis","free cord","fix in scrotum"],"vr":true},
+        {"id":"l56","title":"Laparoscopic renal cyst decortication","type":"Procedure","specialty":"Urology","mins":10,"level":"Intro","steps":["Expose cyst","excise roof","check for leak"],"vr":true},
+        {"id":"l57","title":"Laparoscopic pelvic lymph node dissection","type":"Procedure","specialty":"Urology","mins":15,"level":"Core","steps":["Open peritoneum","clear nodes","protect nerve"],"vr":true},
+        {"id":"l58","title":"Cystoscopy basics","type":"Drill","specialty":"Urology","mins":20,"level":"Core","steps":["Insert scope","survey bladder","find ureteric openings"],"vr":true},
+        {"id":"l59","title":"Transurethral resection of prostate","type":"Procedure","specialty":"Urology","mins":25,"level":"Advanced","steps":["Set up","resect lobes","control bleeding"],"vr":true},
+        {"id":"l60","title":"Ureteroscopy and stone basket","type":"Procedure","specialty":"Urology","mins":30,"level":"Intro","steps":["Pass wire","advance scope","capture stone"],"vr":true},
+        {"id":"l61","title":"Laparoscopic salpingectomy","type":"Procedure","specialty":"Gynaecology","mins":35,"level":"Core","steps":["Lift tube","seal mesosalpinx","remove in bag"],"vr":true},
+        {"id":"l62","title":"Laparoscopic ovarian cystectomy","type":"Procedure","specialty":"Gynaecology","mins":40,"level":"Core","steps":["Open cortex","peel cyst","control bleeding"],"vr":true},
+        {"id":"l63","title":"Laparoscopic hysterectomy","type":"Procedure","specialty":"Gynaecology","mins":10,"level":"Advanced","steps":["Divide ligaments","control uterine vessels","remove uterus"],"vr":true},
+        {"id":"l64","title":"Laparoscopic myomectomy","type":"Procedure","specialty":"Gynaecology","mins":15,"level":"Intro","steps":["Incise uterus","shell out fibroid","close in layers"],"vr":true},
+        {"id":"l65","title":"Laparoscopic oophorectomy","type":"Procedure","specialty":"Gynaecology","mins":20,"level":"Core","steps":["Free ovary","seal ligament","bag and remove"],"vr":true},
+        {"id":"l66","title":"Laparoscopic ectopic pregnancy","type":"Procedure","specialty":"Gynaecology","mins":25,"level":"Core","steps":["Find site","open tube","remove tissue"],"vr":true},
+        {"id":"l67","title":"Laparoscopic endometriosis excision","type":"Procedure","specialty":"Gynaecology","mins":30,"level":"Advanced","steps":["Map lesions","excise","protect ureter"],"vr":true},
+        {"id":"l68","title":"Laparoscopic sacrocolpopexy","type":"Procedure","specialty":"Gynaecology","mins":35,"level":"Intro","steps":["Dissect vagina","place mesh","fix to sacrum"],"vr":true},
+        {"id":"l69","title":"Laparoscopic tubal ligation","type":"Procedure","specialty":"Gynaecology","mins":40,"level":"Core","steps":["Identify tubes","apply clip","confirm placement"],"vr":true},
+        {"id":"l70","title":"Laparoscopic ovarian drilling","type":"Drill","specialty":"Gynaecology","mins":10,"level":"Core","steps":["Steady ovary","apply diathermy","limit depth"],"vr":true},
+        {"id":"l71","title":"Laparoscopic supracervical hysterectomy","type":"Procedure","specialty":"Gynaecology","mins":15,"level":"Advanced","steps":["Divide ligaments","amputate uterus","morcellate safely"],"vr":true},
+        {"id":"l72","title":"Laparoscopic pelvic adhesiolysis","type":"Procedure","specialty":"Gynaecology","mins":20,"level":"Intro","steps":["Enter safely","cut bands","restore anatomy"],"vr":true},
+        {"id":"l73","title":"Hysteroscopy basics","type":"Drill","specialty":"Gynaecology","mins":25,"level":"Core","steps":["Dilate","enter cavity","survey and sample"],"vr":true},
+        {"id":"l74","title":"Caesarean section","type":"Procedure","specialty":"Gynaecology","mins":30,"level":"Core","steps":["Open layers","deliver baby","close uterus"],"vr":true},
+        {"id":"l75","title":"Dilation and curettage","type":"Procedure","specialty":"Gynaecology","mins":35,"level":"Advanced","steps":["Dilate cervix","curette","check complete"],"vr":true},
+        {"id":"l76","title":"Knee arthroscopy navigation","type":"Procedure","specialty":"Orthopaedics","mins":40,"level":"Intro","steps":["Enter portals","survey compartments","probe cartilage"],"vr":true},
+        {"id":"l77","title":"Arthroscopic meniscectomy","type":"Procedure","specialty":"Orthopaedics","mins":10,"level":"Core","steps":["Find tear","trim with shaver","smooth edge"],"vr":true},
+        {"id":"l78","title":"ACL reconstruction","type":"Procedure","specialty":"Orthopaedics","mins":15,"level":"Core","steps":["Harvest graft","drill tunnels","fix graft"],"vr":true},
+        {"id":"l79","title":"Shoulder arthroscopy","type":"Procedure","specialty":"Orthopaedics","mins":20,"level":"Advanced","steps":["Posterior portal","inspect joint","clear bursa"],"vr":true},
+        {"id":"l80","title":"Rotator cuff repair","type":"Procedure","specialty":"Orthopaedics","mins":25,"level":"Intro","steps":["Prepare bone","place anchors","pass sutures"],"vr":true},
+        {"id":"l81","title":"Total knee replacement","type":"Procedure","specialty":"Orthopaedics","mins":30,"level":"Core","steps":["Cut femur","cut tibia","balance and cement"],"vr":true},
+        {"id":"l82","title":"Total hip replacement","type":"Procedure","specialty":"Orthopaedics","mins":35,"level":"Core","steps":["Expose hip","ream socket","seat stem"],"vr":true},
+        {"id":"l83","title":"Hip fracture fixation","type":"Procedure","specialty":"Orthopaedics","mins":40,"level":"Advanced","steps":["Reduce","guide wire","nail or screws"],"vr":true},
+        {"id":"l84","title":"Distal radius plating","type":"Procedure","specialty":"Orthopaedics","mins":10,"level":"Intro","steps":["Expose","reduce","plate and screw"],"vr":true},
+        {"id":"l85","title":"Tibial intramedullary nailing","type":"Procedure","specialty":"Orthopaedics","mins":15,"level":"Core","steps":["Reduce","ream canal","lock nail"],"vr":true},
+        {"id":"l86","title":"Carpal tunnel release","type":"Procedure","specialty":"Orthopaedics","mins":20,"level":"Core","steps":["Mark","divide ligament","protect nerve"],"vr":true},
+        {"id":"l87","title":"Pedicle screw placement","type":"Procedure","specialty":"Orthopaedics","mins":25,"level":"Advanced","steps":["Find entry","probe tract","place screw"],"vr":true},
+        {"id":"l88","title":"Cast and splint application","type":"Procedure","specialty":"Orthopaedics","mins":30,"level":"Intro","steps":["Pad","mould","check circulation"],"vr":true},
+        {"id":"l89","title":"Drilling and screw feel drill","type":"Drill","specialty":"Orthopaedics","mins":35,"level":"Core","steps":["Select bit","drill steadily","stop on exit"],"vr":true},
+        {"id":"l90","title":"Fracture reduction on a bench model","type":"Procedure","specialty":"Orthopaedics","mins":40,"level":"Core","steps":["Align","hold","confirm on X-ray"],"vr":true},
+        {"id":"l91","title":"Burr hole and ventricular drain","type":"Procedure","specialty":"Neurosurgery","mins":10,"level":"Advanced","steps":["Plan entry","drill burr hole","place drain"],"vr":true},
+        {"id":"l92","title":"Craniotomy for subdural haematoma","type":"Procedure","specialty":"Neurosurgery","mins":15,"level":"Intro","steps":["Flap","open dura","evacuate clot"],"vr":true},
+        {"id":"l93","title":"External ventricular drain","type":"Procedure","specialty":"Neurosurgery","mins":20,"level":"Core","steps":["Mark landmarks","pass catheter","confirm CSF"],"vr":true},
+        {"id":"l94","title":"Endoscopic third ventriculostomy","type":"Procedure","specialty":"Neurosurgery","mins":25,"level":"Core","steps":["Enter ventricle","find floor","perforate"],"vr":true},
+        {"id":"l95","title":"Lumbar microdiscectomy","type":"Procedure","specialty":"Neurosurgery","mins":30,"level":"Advanced","steps":["Expose","retract root","remove fragment"],"vr":true},
+        {"id":"l96","title":"Cervical laminectomy","type":"Procedure","specialty":"Neurosurgery","mins":35,"level":"Intro","steps":["Expose","drill laminae","decompress cord"],"vr":true},
+        {"id":"l97","title":"Transsphenoidal pituitary approach","type":"Procedure","specialty":"Neurosurgery","mins":40,"level":"Core","steps":["Open sinus","enter sella","resect tumour"],"vr":true},
+        {"id":"l98","title":"Brain tumour resection planning","type":"Case","specialty":"Neurosurgery","mins":10,"level":"Core","steps":["Review MRI","plan corridor","mark margins"],"vr":true},
+        {"id":"l99","title":"Aneurysm clipping basics","type":"Drill","specialty":"Neurosurgery","mins":15,"level":"Advanced","steps":["Open fissure","expose neck","place clip"],"vr":true},
+        {"id":"l100","title":"Carotid endarterectomy","type":"Procedure","specialty":"Neurosurgery","mins":20,"level":"Intro","steps":["Expose","clamp","clear plaque"],"vr":true},
+        {"id":"l101","title":"Ventriculoperitoneal shunt","type":"Procedure","specialty":"Neurosurgery","mins":25,"level":"Core","steps":["Place catheter","tunnel","connect distal end"],"vr":true},
+        {"id":"l102","title":"Lumbar puncture","type":"Procedure","specialty":"Neurosurgery","mins":30,"level":"Core","steps":["Position","find space","collect CSF"],"vr":true},
+        {"id":"l103","title":"Neuronavigation set-up","type":"Procedure","specialty":"Neurosurgery","mins":35,"level":"Advanced","steps":["Register patient","check accuracy","plan trajectory"],"vr":true},
+        {"id":"l104","title":"Intracranial pressure bolt","type":"Procedure","specialty":"Neurosurgery","mins":40,"level":"Intro","steps":["Drill","seat bolt","connect monitor"],"vr":true},
+        {"id":"l105","title":"Spine anatomy from CT","type":"Case","specialty":"Neurosurgery","mins":10,"level":"Core","steps":["Read scan","name levels","find pedicles"],"vr":true},
+        {"id":"l106","title":"Thoracoscopic port anatomy","type":"Case","specialty":"Cardiothoracic","mins":15,"level":"Core","steps":["Find intercostal space","place ports","inspect pleura"],"vr":true},
+        {"id":"l107","title":"Thoracoscopic lobectomy","type":"Procedure","specialty":"Cardiothoracic","mins":20,"level":"Advanced","steps":["Divide vein","divide artery","staple bronchus"],"vr":true},
+        {"id":"l108","title":"Thoracoscopic wedge resection","type":"Procedure","specialty":"Cardiothoracic","mins":25,"level":"Intro","steps":["Locate nodule","staple margin","bag"],"vr":true},
+        {"id":"l109","title":"Thoracoscopic pleurodesis","type":"Procedure","specialty":"Cardiothoracic","mins":30,"level":"Core","steps":["Drain fluid","abrade pleura","check expansion"],"vr":true},
+        {"id":"l110","title":"Thoracoscopic sympathectomy","type":"Procedure","specialty":"Cardiothoracic","mins":35,"level":"Core","steps":["Find chain","divide ganglion","check result"],"vr":true},
+        {"id":"l111","title":"Thoracoscopic thymectomy","type":"Procedure","specialty":"Cardiothoracic","mins":40,"level":"Advanced","steps":["Enter chest","free gland","remove en bloc"],"vr":true},
+        {"id":"l112","title":"Thoracoscopic oesophagectomy","type":"Procedure","specialty":"Cardiothoracic","mins":10,"level":"Intro","steps":["Mobilise oesophagus","divide vessels","remove"],"vr":true},
+        {"id":"l113","title":"Chest drain insertion","type":"Procedure","specialty":"Cardiothoracic","mins":15,"level":"Core","steps":["Find triangle","incise","place and secure drain"],"vr":true},
+        {"id":"l114","title":"Coronary artery bypass","type":"Procedure","specialty":"Cardiothoracic","mins":20,"level":"Core","steps":["Harvest graft","open chest","sew anastomoses"],"vr":true},
+        {"id":"l115","title":"Aortic valve replacement","type":"Procedure","specialty":"Cardiothoracic","mins":25,"level":"Advanced","steps":["Cannulate","open aorta","seat valve"],"vr":true},
+        {"id":"l116","title":"Sternotomy and closure","type":"Procedure","specialty":"Cardiothoracic","mins":30,"level":"Intro","steps":["Divide sternum","retract","wire closure"],"vr":true},
+        {"id":"l117","title":"Cardiopulmonary bypass set-up","type":"Procedure","specialty":"Cardiothoracic","mins":35,"level":"Core","steps":["Prime circuit","cannulate","start flow"],"vr":true},
+        {"id":"l118","title":"Pericardial window","type":"Procedure","specialty":"Cardiothoracic","mins":40,"level":"Core","steps":["Incise","drain fluid","sample tissue"],"vr":true},
+        {"id":"l119","title":"Bronchoscopy basics","type":"Drill","specialty":"Cardiothoracic","mins":10,"level":"Advanced","steps":["Insert scope","name airways","sample"],"vr":true},
+        {"id":"l120","title":"Heart anatomy from CT","type":"Case","specialty":"Cardiothoracic","mins":15,"level":"Intro","steps":["Read scan","name chambers","trace coronaries"],"vr":true},
+        {"id":"l121","title":"Endoscopic sinus surgery landmarks","type":"Procedure","specialty":"ENT","mins":20,"level":"Core","steps":["Find uncinate","open ostium","protect skull base"],"vr":true},
+        {"id":"l122","title":"Functional endoscopic sinus surgery","type":"Procedure","specialty":"ENT","mins":25,"level":"Core","steps":["Remove uncinate","open ethmoids","clear the frontal"],"vr":true},
+        {"id":"l123","title":"Septoplasty","type":"Procedure","specialty":"ENT","mins":30,"level":"Advanced","steps":["Incise","lift flaps","straighten septum"],"vr":true},
+        {"id":"l124","title":"Tonsillectomy","type":"Procedure","specialty":"ENT","mins":35,"level":"Intro","steps":["Grasp tonsil","dissect fossa","stop bleeding"],"vr":true},
+        {"id":"l125","title":"Tracheostomy","type":"Procedure","specialty":"ENT","mins":40,"level":"Core","steps":["Incise","expose trachea","place tube"],"vr":true},
+        {"id":"l126","title":"Thyroidectomy (ENT approach)","type":"Procedure","specialty":"ENT","mins":10,"level":"Core","steps":["Collar incision","find nerve","remove lobe"],"vr":true},
+        {"id":"l127","title":"Parotidectomy","type":"Procedure","specialty":"ENT","mins":15,"level":"Advanced","steps":["Find nerve trunk","dissect branches","remove gland"],"vr":true},
+        {"id":"l128","title":"Myringotomy and grommet","type":"Procedure","specialty":"ENT","mins":20,"level":"Intro","steps":["View drum","incise","insert tube"],"vr":true},
+        {"id":"l129","title":"Mastoidectomy","type":"Procedure","specialty":"ENT","mins":25,"level":"Core","steps":["Drill cortex","follow air cells","protect nerve"],"vr":true},
+        {"id":"l130","title":"Direct laryngoscopy","type":"Procedure","specialty":"ENT","mins":30,"level":"Core","steps":["Position","lift epiglottis","view cords"],"vr":true},
+        {"id":"l131","title":"Epistaxis control","type":"Procedure","specialty":"ENT","mins":35,"level":"Advanced","steps":["Find source","pack or cauterise","recheck"],"vr":true},
+        {"id":"l132","title":"Nasal polypectomy","type":"Procedure","specialty":"ENT","mins":40,"level":"Intro","steps":["Visualise","grasp polyp","remove and check"],"vr":true},
+        {"id":"l133","title":"Neck dissection planning","type":"Case","specialty":"ENT","mins":10,"level":"Core","steps":["Mark levels","protect nerve","list vessels"],"vr":true},
+        {"id":"l134","title":"Flexible nasendoscopy","type":"Procedure","specialty":"ENT","mins":15,"level":"Core","steps":["Pass scope","survey pharynx","view larynx"],"vr":true},
+        {"id":"l135","title":"Temporal bone anatomy","type":"Case","specialty":"ENT","mins":20,"level":"Advanced","steps":["Read scan","find canal","trace the nerve"],"vr":true},
+        {"id":"l136","title":"Vascular anastomosis on a bench model","type":"Procedure","specialty":"Vascular","mins":25,"level":"Intro","steps":["Clamp","open vessel","sew with even bites"],"vr":true},
+        {"id":"l137","title":"Abdominal aortic aneurysm repair","type":"Procedure","specialty":"Vascular","mins":30,"level":"Core","steps":["Expose aorta","clamp","sew graft"],"vr":true},
+        {"id":"l138","title":"Endovascular aneurysm repair","type":"Procedure","specialty":"Vascular","mins":35,"level":"Core","steps":["Access femoral","deliver graft","seal zones"],"vr":true},
+        {"id":"l139","title":"Femoral artery exposure","type":"Procedure","specialty":"Vascular","mins":40,"level":"Advanced","steps":["Incise","find artery","control with loops"],"vr":true},
+        {"id":"l140","title":"Embolectomy","type":"Procedure","specialty":"Vascular","mins":10,"level":"Intro","steps":["Expose","pass catheter","withdraw clot"],"vr":true},
+        {"id":"l141","title":"Femoral-popliteal bypass","type":"Procedure","specialty":"Vascular","mins":15,"level":"Core","steps":["Harvest vein","tunnel","sew ends"],"vr":true},
+        {"id":"l142","title":"Varicose vein stripping","type":"Procedure","specialty":"Vascular","mins":20,"level":"Core","steps":["Mark","ligate junction","remove vein"],"vr":true},
+        {"id":"l143","title":"Arteriovenous fistula creation","type":"Procedure","specialty":"Vascular","mins":25,"level":"Advanced","steps":["Pick vessels","join","check thrill"],"vr":true},
+        {"id":"l144","title":"Carotid stenting","type":"Procedure","specialty":"Vascular","mins":30,"level":"Intro","steps":["Access","place filter","deploy stent"],"vr":true},
+        {"id":"l145","title":"Amputation: below knee","type":"Procedure","specialty":"Vascular","mins":35,"level":"Core","steps":["Flap design","divide bone","close stump"],"vr":true},
+        {"id":"l146","title":"Central line insertion","type":"Procedure","specialty":"Vascular","mins":40,"level":"Core","steps":["Ultrasound","needle","wire and catheter"],"vr":true},
+        {"id":"l147","title":"Doppler ultrasound basics","type":"Drill","specialty":"Vascular","mins":10,"level":"Advanced","steps":["Place probe","read waveform","measure index"],"vr":true},
+        {"id":"l148","title":"Angioplasty and balloon","type":"Procedure","specialty":"Vascular","mins":15,"level":"Intro","steps":["Wire lesion","inflate balloon","check flow"],"vr":true},
+        {"id":"l149","title":"Vascular clamp handling","type":"Drill","specialty":"Vascular","mins":20,"level":"Core","steps":["Choose clamp","apply gently","release slowly"],"vr":true},
+        {"id":"l150","title":"Vessel anatomy from CT","type":"Case","specialty":"Vascular","mins":25,"level":"Core","steps":["Read scan","trace aorta branches","note variants"],"vr":true}]
     },
 
     /* matches the shape of C's GET /api/attempts rows */
@@ -1380,31 +1512,31 @@ window.DXMascot = {idle: 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3
 
   /* ---------- Library: one collapsible section per specialty, cards in a row ---------- */
   function LibSection(p) {
-    var open = useState(p.first), pick = useState(null);
-    var sel = p.items.filter(function (i) { return i.id === pick[0]; })[0];
+    var open = useState(p.first);
     var id = "lib-" + p.name.replace(/\W+/g, "");
+    function enter(i) {
+      if (i.functional) A.openLaunch({ task: i.task || "chole_cvs" });
+      else A.toast("Module not installed in this build");
+    }
     return h("section", { className: "dx-card sp-lib" },
       h("button", { type: "button", className: "sp-row sp-lib-head", "aria-expanded": String(open[0]), "aria-controls": id, onClick: function () { open[1](!open[0]); } },
         h("span", { className: "sp-grow sp-name" }, p.name),
-        h("span", { className: "dx-meta dx-num" }, p.items.length),
+        h("span", { className: "dx-meta dx-num" }, p.items.length + " procedures"),
         h("span", { className: "sp-caret", "aria-hidden": "true" }, open[0] ? "\u2212" : "+")),
-      open[0] ? h("div", { id: id },
-        h("div", { className: "sp-strip", role: "list" }, p.items.map(function (i) {
-          return h("button", { key: i.id, type: "button", role: "listitem", className: "sp-tile" + (pick[0] === i.id ? " sp-picked" : "") + (i.functional ? "" : " sp-off"), "aria-pressed": String(pick[0] === i.id), onClick: function () { pick[1](pick[0] === i.id ? null : i.id); } },
-            h("span", { className: "dx-meta" }, i.type + " \u00B7 " + i.mins + " min"),
-            h("span", { className: "sp-name" }, i.title));
-        })),
-        sel ? h("div", { className: "sp-more" },
-          h("div", { className: "sp-grow" }, h("span", { className: "sp-name" }, sel.title), h("span", { className: "dx-meta" }, sel.desc)),
-          sel.functional ? h(D.Button, { variant: "primary", onClick: function () { location.hash = sel.link; } }, "Open now")
-            : h("span", { className: "dx-meta" }, "Coming soon")) : null) : null);
+      open[0] ? h("div", { id: id, className: "sp-libgrid", role: "list" }, p.items.map(function (i) {
+        return h("div", { key: i.id, role: "listitem", className: "sp-tile sp-libtile" + (i.functional ? "" : " sp-off") },
+          h("span", { className: "dx-meta" }, i.type + " \u00B7 " + i.level + " \u00B7 " + i.mins + " min" + (i.vr ? " \u00B7 VR" : "")),
+          h("span", { className: "sp-name" }, i.title),
+          h("ol", { className: "sp-libsteps" }, i.steps.map(function (st, k) { return h("li", { key: k }, st); })),
+          h(D.Button, { variant: i.functional ? "primary" : undefined, onClick: function () { enter(i); } }, "Enter"));
+      })) : null);
   }
   function Library() {
     var lib = data.library;
     var groups = lib.specialties.map(function (sp) { return { name: sp, items: lib.items.filter(function (i) { return i.specialty === sp; }) }; }).filter(function (g) { return g.items.length; });
     return h("div", null,
       h(Head, { title: "Library" }),
-      h(Body, null, groups.map(function (g, gi) { return h(LibSection, { key: g.name, name: g.name, items: g.items, first: gi < 2 }); })));
+      h(Body, null, groups.map(function (g, gi) { return h(LibSection, { key: g.name, name: g.name, items: g.items, first: gi < 3 }); })));
   }
 
   /* ---------- Skill acquisition: practice and assessed kept apart ---------- */
