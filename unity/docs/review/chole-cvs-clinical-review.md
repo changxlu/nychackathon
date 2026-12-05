@@ -1,220 +1,324 @@
 # chole_cvs clinical review: laparoscopic cholecystectomy and the critical view of safety
 
-Reviewed by AI agents in reviewer roles (surgeon, product design). Not a clinician sign-off. Not for clinical use. Code references are to main at commit a3fa0a5 unless stated.
+Reviewed by AI agents in reviewer roles (surgeon, product design). Not a clinician sign-off. Not for clinical use.
 
-Scope: B's paper design `unity/docs/chole-cvs-design.md` ("design" below, 166 lines, same file in checkouts pr23 and out), judged against published sources and against the code and assets on main. Unity code: checkout pr23 (a3fa0a5). Assets, contracts, AGENTS.md, COMMUNICATION.md, pipeline: checkout out (main at cb63cd3). C's scorer: checkouts c-scorer (PR #13, 1032285) and c-web (PR #26), not on main. Unity was not run. There is no chole scene code on main (`grep -rnE 'critical_view|TrianglePatch|PlatePatch' unity/Assets/Scripts` returns nothing), so the design is checked on paper only.
+Base: main at **f507f4c** (PR #112). "Main" below means f507f4c. Main has since moved to ffee2b9; see the status block below and "Changed on main since f507f4c" after section 1. Re-based from b63c420 (PR #106), where PR #69 had brought B's chole task code and the instrument rewrite to main. Every chole and instrument file cited here has the same blob on b63c420 and f507f4c except `Chole/CholeHud.cs`, which gained one line at :64 (camera help): its :65-73 is now :66-74 and :97-106 is now :98-107; :16, :25 and :27 are unchanged. Other cited files that changed: `pipeline/README.md` (lines moved; this version cites f507f4c lines), `COMMUNICATION.md` (:29 unchanged, new :35), `assets/case_001/pancreas.glb` (loose slivers dropped, f2e4981). When this review ran, the checkout `out` was on another session's branch (b/progress-0100, 8a631de, an ancestor of f507f4c), so main was read with `git -C out show f507f4c:<path>`. Scripts ran on files in `out`; those are blob-identical to f507f4c except `pancreas.glb` (the b63c420 version), `body.glb` (older than main's b72cbcf) and `case_001/manifest.json` (differs only in the body's `back_z_m`). Neither newer GLB was analysed. Design doc: `unity/docs/chole-cvs-design.md` ("design"), blob 6b36773, identical in pr23 a3fa0a5 and on main. Older pr23 line numbers appear only where a defect is now fixed. Unity was not run. All code checks are by reading, plus one-off python3 runs.
 
-Geometry commands below use worker scripts in scratch (may be cleared): `S=/private/tmp/claude-501/s/144203843085/scratchpad/lane3/design-audit`, run from `/Users/williamshiu/Projects/nychackathon-lane3/out`.
+Scratch folders (on the review machine only, not in the repo, may be cleared; `<scratch>` is the review lane's local scratch folder): `S=design-audit`, `C2=chole-supervisor2`, `C3=chole-supervisor3`, `CAM=camera-los`, `VOC=cvs-event-vocab`, `ANA=anatomy-source`, `BR=branch-fix-check`, `X=chole-camera-duodenum`, `E=chole-editor`. Scratch paths are evidence only. Key outputs are copied into this document, and every Verify under "Changes for code owners" is an in-repo command or a Play-mode step.
+
+**Status on main ffee2b9 (checked 02:45, 5 Dec):**
+- Item 1, "No part registers": no longer true. PR #126 registers a chole part (`ContextOrganClearance.cs:28`), but it writes no step. Steps 2 to 8 are still not written, so item 1 stands.
+- Item 1, "catalog lists chole as `coming_soon`": no longer true. Chole is `available` on case_001 and case_004, and C's server can send `task_launch`. Unity does not accept it yet. Item 1 is now more urgent.
+- Item 2, "every other organ keeps an opaque mesh and a MeshCollider" and "Do not hide it": main now hides each blocking non-critical organ, not drawn and no collider (`ContextOrganClearance.cs:152-158`). The colon should no longer block today's camera (not run). The S1 camera move still stands.
+- Duodenum rows, not runnable as written if main hides the duodenum: item 2's see-through spec, section 6 "Energy near the duodenum", section 10 rows 13-14, and the Changes rows "See-through duodenum" (its `contact:duodenum` Verify fails) and "`contact:duodenum` ... raw count". They now ask B to change `ContextOrganClearance`, not to add new code.
+- Section 9, "a see-through duodenum is labelled on screen": main meets the rule another way. The HUD names hidden organs in both modes (`CholeHud.cs:66-70` on ffee2b9).
+- Changes row "Left start position sits inside the colon": a colon around the left start is now hidden with its collider off. The start point itself is unchanged.
+- Changes row "Sight test against every structure ...": partly changed. A second test against all context organs exists, but it hides organs instead of moving the camera. `PlaceCamera` is still liver-only.
+- Changes row "Do not demo chole on case_004": partly met. The app marks case_004 untested, for another reason (one closure can log `critical_contact` for both duct and artery). The camera and sight check is still not done.
+- Header: `out` is now on b/review-docs-v3 at ffee2b9.
+- Line numbers still cite f507f4c. Moved on ffee2b9: `CholeHud.cs` after :65 (+6), `Grasper.cs`, `COMMUNICATION.md:35` (now :33), `pipeline/README.md:155` (now :156).
+- Every other finding was re-checked on ffee2b9 and still holds; the code and data it cites are unchanged. Not re-read: the pitch deck pages (file unchanged since f507f4c).
+
+How the evidence was judged:
+- Supervising agent read on b63c420 (same blobs on f507f4c except CholeHud.cs): CholeCvsTask.cs, CholeConfig.cs, CholeScene.cs, CholeHud.cs, GallbladderRetraction.cs (key lines), Hook.cs, Grasper.cs, InstrumentBase.cs, Scissors.cs, ClipApplier.cs, CriticalContactLatch.cs, CaseLoader.cs:249, edu/scorer/score.py:425-529 and :636-658, the chole task file, rubric and quiz file, edu/app/catalog.json, AGENTS.md, COMMUNICATION.md.
+- Supervising agent ran once: `python3 -I $C3/score_main.py` (main's scorer on five sessions; output `$C3/score-main/out.txt`, copied in section 7).
+- Follow-ups accepted: event vocabulary (`$VOC`), camera and line of sight (`$CAM`), branch fix check (`$BR`), camera and duodenum (`$X`). Anatomy follow-up (`$ANA`) came back not fully confirmed: the supervising agent re-opened ZHU24 full text and the REN21, DAN16, SCH25, LUC25 and TAY87 abstracts; the rest stays (W).
+- Citation checks (three checker agents, 15 sources): all supported except MAJ20 (partly: positioning and camera-port wording corrected below), MSG20 Q2 as support for "stop" (partly), TG18 "steps 2 to 6" for clip and divide (partly), and GJ19 "two graspers" (partly). All corrected below.
+- Editing pass on f507f4c (this version): blob comparison of every cited file, the CholeHud.cs diff, the cited lines of CholeScene.cs, CholeConfig.cs, ContactProbe.cs, InstrumentBase.cs, InstrumentRack.cs, CaseLoader.cs, SuctionIrrigator.cs, OverlayHighlighter.cs, GraphicsSettings.asset, pipeline/README.md, PLAN.md, AGENTS.md, business-model.md, and the pitch deck text (pypdf). Re-opened MAJ20, JOMI and HUN91. Ran once, output in `$E`: `python3 unity/tools/gen_chole_session.py` (seed 1, clean) and `python3 -m edu.scorer` on a copy with steps 2 to 8 removed.
 
 ## Sources
 
-(S) = re-opened by the supervisor on 2026-12-05. (W) = read by a worker only. Abstract-level items are according to PubMed. One verbatim quote is used in this document; all other wording is paraphrase.
+(S) opened by the supervising agent this run. (C) opened by a citation-checker or follow-up agent this run. (E) re-opened by the editing agent in this pass. (W) read by a worker agent only. At most one short verbatim quote; the rest is paraphrase.
 
 | Key | Source | Read as |
 |---|---|---|
-| SAGES | SAGES Safe Cholecystectomy Program, https://www.sages.org/safe-cholecystectomy-program/ | (S) whole page in a browser. Plain fetch returns 403 |
-| SB10 | Strasberg, Brunt. J Am Coll Surg 2010;211:132-138. PMID 20610259, https://doi.org/10.1016/j.jamcollsurg.2010.02.053 | (S) full text passages via the Ovid journal page |
-| MSG20 | Brunt et al. Multi-society guideline. Surg Endosc 2020;34:2827-2855. PMID 32399938, https://doi.org/10.1007/s00464-020-07568-7. Copy: https://www.sages.org/publications/guidelines/safe-cholecystectomy-multi-society-practice-guideline/ | (S) questions 1, 2, 3, 13, 16 and keyword search |
-| TG18 | Wakabayashi et al. Tokyo Guidelines 2018 safe steps. PMID 29095575, https://doi.org/10.1002/jhbp.517 | (S) abstract. (W) passages for the six safe steps |
-| GJ19 | Gupta, Jain. World J Gastrointest Surg 2019;11:62-84. PMID 30842813, https://doi.org/10.4240/wjgs.v11.i2.62 (PMC6397793) | (S) passages on retraction, energy, stopping rules |
-| SS14 | Sanford, Strasberg. Doublet photography. PMID 24440064, https://doi.org/10.1016/j.jamcollsurg.2013.11.003 | (S) abstract. (W) Table 2 |
-| MA20 | Mascagni et al. Surg Endosc 2020;34:2709-2714. PMID 31583466, https://doi.org/10.1007/s00464-019-07149-3 | (S) abstract |
-| WAY03 | Way et al. Ann Surg 2003;237:460-469. PMID 12677139, https://doi.org/10.1097/01.SLA.0000060680.92690.E9 | (S) abstract only |
-| WAU08 | Wauben et al. World J Surg 2008;32:613-620. PMID 18224485, https://doi.org/10.1007/s00268-007-9323-9 | (S) abstract. (W) full text |
-| DEAL17 | Deal et al. Surg Endosc 2017;31:5094-5100. PMID 28444497, https://doi.org/10.1007/s00464-017-5574-1 | (S) abstract |
-| ST19 | Strasberg. J Hepatobiliary Pancreat Sci 2019;26:123-127. PMID 30828991, https://doi.org/10.1002/jhbp.616 | (S) abstract |
-| NIJ15 | Nijssen et al. World J Surg 2015;39:1798-1803. PMID 25711485, https://doi.org/10.1007/s00268-015-2993-9 | (S) abstract |
+| SAGES | SAGES Safe Cholecystectomy Program, https://www.sages.org/safe-cholecystectomy-program/ | (S)(C) full page in a browser; plain fetch returns 403 (again in this pass). (E) search snippets agree on strategies 5 (halt, finish by a safe method) and 6 (help from another surgeon) |
+| SB10 | Strasberg SM, Brunt LM. J Am Coll Surg 2010;211:132-138. PMID 20610259, doi:10.1016/j.jamcollsurg.2010.02.053 | (S)(C) full text (Ovid; one checker used a third-party PDF copy with the same DOI) |
+| MSG20 | Brunt LM et al. Surg Endosc 2020;34:2827-2855. PMID 32399938, doi:10.1007/s00464-020-07568-7. Copy: https://www.sages.org/publications/guidelines/safe-cholecystectomy-multi-society-practice-guideline/ | (S)(C) SAGES-hosted full text. (W) Springer copy |
+| TG18 | Wakabayashi G et al. J Hepatobiliary Pancreat Sci 2018;25:73-86. PMID 29095575, doi:10.1002/jhbp.517 | (S)(C) full text. The six steps are its Q4 (Level D), written for acute cholecystitis |
+| GJ19 | Gupta V, Jain G. World J Gastrointest Surg 2019;11:62-84. PMID 30842813, doi:10.4240/wjgs.v11.i2.62 (PMC6397793) | (S)(C) full text |
+| MAJ20 | Majumder A, Altieri MS, Brunt LM. Ann Laparosc Endosc Surg 2020;5:15. doi:10.21037/ales.2020.02.06, https://ales.amegroups.org/article/view/5766/html | (S)(C) full text. (E) re-opened: Hasson cannula at the umbilicus (T1); the text names a camera port only for obese patients |
+| SS14 | Sanford DE, Strasberg SM. J Am Coll Surg 2014;218:170-178. PMID 24440064, doi:10.1016/j.jamcollsurg.2013.11.003 | (S) abstract. (C) full text |
+| MA20 | Mascagni P et al. Surg Endosc 2020;34:2709-2714. PMID 31583466, doi:10.1007/s00464-019-07149-3 | (S)(C) abstract |
+| WAY03 | Way LW et al. Ann Surg 2003;237:460-469. PMID 12677139, doi:10.1097/01.SLA.0000060680.92690.E9 | (S)(C) abstract |
+| WAU08 | Wauben LS et al. World J Surg 2008;32:613-620. PMID 18224485, doi:10.1007/s00268-007-9323-9 | (C) full text PMC2267858 |
+| END25 | Mascagni P et al. Sci Data 2025;12:331. PMID 40000637, doi:10.1038/s41597-025-04642-4 | (C) full text PMC11861586 |
+| GUP23 | Gupta V. Ann Hepatobiliary Pancreat Surg 2023;27(2):201-210. PMID 36793183, doi:10.14701/ahbps.22-064 | (C) full text PMC10201064 |
+| NIJ15 | Nijssen MAJ et al. World J Surg 2015;39:1798-1803. PMID 25711485, doi:10.1007/s00268-015-2993-9 | (C) abstract |
+| DEAL17 | Deal SB et al. Surg Endosc 2017;31:5094-5100. PMID 28444497, doi:10.1007/s00464-017-5574-1 | (C) abstract |
+| ZHU24 | Zhu JH et al. World J Gastrointest Surg 2024;16:307-317. PMID 38463380, doi:10.4240/wjgs.v16.i2.307 | (S) full text PMC10921219 |
+| REN21 | Renzulli M et al. J Gastrointest Surg 2021;25:2268-2279. PMID 33269458, doi:10.1007/s11605-020-04852-8 | (S) abstract. (W) full text PMC8484130 |
+| DAN16 | Dandekar U, Dandekar K. Anat Res Int 2016:7201858. PMID 27822387, doi:10.1155/2016/7201858 | (S) abstract. (W) full text PMC5086348 |
+| SCH25 | Schiewe JA et al. Arq Bras Cir Dig 2025;38:e1880. PMID 40366990, doi:10.1590/0102-67202025000011e1880 | (S) abstract. (W) full text PMC12077571 |
+| LUC25 | Lucius C et al. Diagnostics 2025;15(7):919. PMID 40218269, doi:10.3390/diagnostics15070919 | (S) abstract. (W) full text PMC11988351 |
+| TAY87 | Taylor TV, Armstrong CP. BMJ 1987;294:1320-1322. PMID 3109635, doi:10.1136/bmj.294.6583.1320 | (S) abstract |
+| JOMI | Sell N, Gee DW. Laparoscopic Cholecystectomy. J Med Insight 2022. doi:10.24296/jomi/251, https://jomi.com/article/251/laparoscopic-cholecystectomy/transcript | (C) transcript. (E) re-opened: camera port around the umbilicus; reverse Trendelenburg and roll to the left so other organs fall away from the gallbladder |
+| HUN91 | Hunter JG. Am J Surg 1991;162:71-76. PMID 1829588, doi:10.1016/0002-9610(91)90207-t | (C)(E) abstract via PubMed: routine 30 degree forward-oblique telescope, one author's first 180 cases |
 
-## 1. What to change tonight
+## 1. What to change tonight (ranked)
 
-| # | Change | Why (evidence) | Owner |
+| # | Change | Why (evidence on main f507f4c) | Owner |
 |---|---|---|---|
-| 1 | The hook must not write `cut:<id>`. Only scissors divide. | `unity/Assets/Scripts/Runtime/Instruments/Hook.cs:54-60` writes `cut` for every structure the energised hook touches. Under design :106 and :108 that is "cut before the critical view" and "wrong structure cut". Hook work on the gallbladder wall is the plane the sources ask for (GJ19: stay close to the gallbladder wall), so correct technique would be flagged as an error, and two hook touches could end the task (design :75). | B-main |
-| 2 | `critical_contact` only for an energised hook or a closing grasper. Report hook energised state. | `InstrumentBase.cs:272-278` fires on any touch by any tool. A correct scissor division of duct and artery adds two critical contacts (`Scissors.cs:11-12`), and C counts every one (`edu/scorer/score.py:367`, c-scorer). Hook `Jaw` is always 0 (`InstrumentBase.cs:64`, `Hook.cs:10`), so design :99 and :113 cannot work. | B-main |
-| 3 | Rebuild the scene numbers from the meshes on main. | A replaced the tubes after the design was written. Design :13-14 coordinates are stale. On main 5 of 6 midline patches reach neither tube (bare tubes from the start, so no "clip while covered" error), and proxy 3 cannot become true at rest: tube starts are inside the gallbladder mesh and the duct far point is inside the bile duct mesh. Run `python3 -I $S/patch_gap.py assets/case_001` and `python3 -I $S/los_check.py assets/case_001`. | B-main |
-| 4 | Emit `step_complete:critical_view` only on a deliberate confirm by the learner while the three proxies hold. Label proxy 3 "front view only". | Design :67 emits it automatically after 1 s. SAGES strategy 4, SB10 (a pause treated like a second timeout), MSG20 question 13 (expert opinion) and TG18 all put a deliberate stop before clipping. SB10 and SAGES ask for the view from front and back; SS14: single photos satisfactory in 76.8%, doublets in 96.4%. | B-main, C |
-| 5 | Treat `common_bile_duct` as a first-class structure: clips and cuts on it are recorded, legend names it, CVS proxies ignore it. | It is on main (`assets/case_001/manifest.json:35-41`, `contracts/ids.json:8`). Design :9, :19, :109 and :124 still assume two tubes. The classic injury is the common duct taken for the cystic duct and cut on purpose (WAY03, class III, 61% of 252 injuries). SAGES: the common ducts do not have to be exposed. | B-main |
-| 6 | Write `contracts/tasks/chole_cvs.json` with steps as a set, no targets, and a "stopped without division" outcome. | File exists in no checkout. C's reply says "in this order" (`COMMUNICATION.md:21`). Sources give no fixed duct or artery order (SB10 divides the artery first by habit; WAU08: order differed between hospital protocols). No source for time or clip-count targets (design :143). `score.py:402-403` sets pass false on any missing step, so a correct stop (SAGES strategy 5) reads as a fail. | C |
-| 7 | Wording: no claim that a simulated CVS result predicts or lowers bile duct injury. | MSG20 question 1: no direct comparative evidence for CVS itself. Question 16: no recommendation on simulation training, evidence insufficient. SB10: no Level I evidence. `PLAN.md:19` and :61 promise insurers a competence record. | C, D, lead |
+| 1 | Until B writes steps 2 to 8, no chole session should be judged. Either B-main keeps scissors (X) and clip applier (C) unequippable in chole and drops X from the key line, or C keeps chole `pass` null and out of entrustment. One instruction for B-main: today H, X and C all act in chole (product-review.md section 0, row "Tool keys useless on main"); in chole H stays and X and C wait for `critical_view`. product-review.md item 8 covers the peg board. | The only step writer is `CholeCvsTask.cs:190` (`retract_gallbladder`). No part registers (`git -C out grep -n 'RegisterPart(' f507f4c -- unity` finds only the definition at `CholeCvsTask.cs:55` and a doc example at `ICholePart.cs:9`). B says so at `COMMUNICATION.md:29`. H and X are rack entries (`InstrumentRack.cs:54-55`), C registers itself (`ClipApplier.cs:39-40`), and the rack equips any entry while a hand is active (`InstrumentRack.cs:338-343`). The chole key line lists G, H and X, not C (`CholeHud.cs:27`). Scissors still write `cut` (`Scissors.cs:86`, `:92`). Main's scorer on a clean session with every step but the first removed: pass false, 7 `missing_step`, `rule_broken:cvs_before_clip_or_cut` (section 7; reproduced in this pass with the in-repo generator, Changes row 2). After three such attempts the simulated entrustment level is 1 (`score.py:649-653`). C's catalog lists chole as `coming_soon` (`edu/app/catalog.json:29`), so the app does not launch it yet; the scorer still scores it by hand. Nothing writes `clip_placed` on main: ClipApplier leaves that to a `TubeClips` handler (`ClipApplier.cs:11-14`) that is not on main. | B-main, C |
+| 2 | Move the chole camera to subumbilical pose S1 and test sight against every organ. Draw the duodenum see-through: keep its collider and contact reporting, leave it out of the sight test only, and show "Duodenum shown see-through for this view (teaching view)" on the HUD. Do not hide it. | `CholeConfig.cs:37` uses design :17's offset (0.05, -0.10, -0.05). That camera sits inside the colon and sees 0 of 10 sight points (table below). A reports the colon between the default camera and the tubes in case_001 and case_004 (`COMMUNICATION.md:35`). `CholeScene.cs:334-392` tests only the liver (`LiverBlocks`, `:174-191`); every other organ keeps an opaque mesh and a MeshCollider (`CaseLoader.cs:249-250`). The duodenum surface lies 2.5 to 4.3 mm from the duct centreline at d7 to d20 (`$X/c4_tips.out`); A notes the duct grazes the duodenum label for about 3 mm (`pipeline/README.md:126`). Of 991 cameras within a 30 degree scope angle of 36 test ports around the umbilicus, the duodenum alone blocks 3 or more of duct points d7, d11, d16, d20 in 986; with every organ drawn the best sees 2 of 10 at rest and 6 of 10 at any pose (`$X/c2_analyse.out`, `c3_detail.out`). So no subumbilical camera works with the duodenum opaque. Hiding it would remove a structure that section 6 ("Energy near the duodenum") and section 10 rows 13-14 treat as a safety case, and learners would rehearse a field without it. See-through keeps it in view, and contact stays because contact is collider-only (`ContactProbe.cs:36`, `:42`; `InstrumentBase.cs:285`). Camera A, proposed in the previous version, needs a 57 degree scope angle from the nearest test port; HUN91 describes routine use of a 30 degree telescope. | B-main |
+| 3 | Build `critical_view` as a learner declaration: write it only on a confirm press while all three proxies hold. Ask C for a `declare_cvs` step written on the first press. Label proxy 3 "front view only". | Design :67 writes it automatically after `HoldS`. SB10: affirm the view at a pause, like a second timeout. SAGES strategy 4: consider a momentary pause and confirm with the doublet (front and back) view. MSG20 Q13 and TG18 Q3: a pause or timeout before clipping. SS14: single views satisfactory in 76.8%, doublets in 96.4%. NIJ15: notes claimed the view in 80% of 65 complicated cases, video showed 10.8%. Without `declare_cvs`, a refused false declaration leaves no trace: main's scorer gives S3 the same result as the clean S1 (pass null, section 7). `CholeCvsTask.cs:225-229` refuses a step name not in C's file, so B cannot write `declare_cvs` until C adds it. No Contract 2 change is needed: with a 9-step task file the validator exits 0 on the follow-up's S9a (3314 pose lines, 17 events; `$VOC/run_output.txt`). | B-main, C |
+| 4 | A stop before any clip or cut must not score like clipping without the view. Coaching must name stopping. | Main's scorer gives the stop (S5) and clip-without-view (S2) the same pass false (`score.py:497-498`), and both count toward entrustment (`:507-510`). Only `rule_broken` tells them apart. A clean run is now pass null (`:499-501`), which is right. Basis for stopping: SAGES 5 (halt, finish by a safe method: subtotal cholecystectomy, cholecystostomy tube or conversion); SB10 (halt CVS attempts; cholangiography, conversion or a colleague). The sim models none of those bail-outs, so label the outcome "stopped before clipping", never "bailed out safely". Coaching says check "from two views" (`edu/data/rubrics/chole_cvs.json:23`) and, for a structure the learner cannot name, "keep dissecting" (`:24`), which has no stop condition. The quiz FAQ repeats "two views" (`edu/data/quiz/chole_cvs.json:73`). The sim has one front view. Replacement text: Changes row "Coaching". | C |
+| 5 | Proxy sight points must lie outside every mesh, and the swing limit must not bury the artery. | Duct bins 0 to 2 sit in the gallbladder and 21 to 23 in the bile duct; artery bins 0 to 6 sit in the gallbladder at rest (`$CAM/s1_stats.out`). The gallbladder turns about the neck while the tubes stay fixed (`GallbladderRetraction.cs:16-18`, `MaxSwingDeg` 60 at `:35`). At 60 degrees cephalad, artery bins 0 to 18 are inside the gallbladder; only the distal 3.7 mm stays outside (`$CAM/s5_bins.out`). Use duct bins 3, 7, 11, 16, 20 and artery bins 19 to 23, or recompute per pose; ignore the target tube's own collider. | B-main |
+| 6 | In chole, scissors should cut the tube inside the probe, as the clip applier does. | Scissors cut `ContactStructure`, the nearest surface (`Scissors.cs:71`), and cut liver and gallbladder on purpose (`Scissors.cs:11-14`, design :87). ClipApplier already prefers a tube when the liver is "a hair closer" (`ClipApplier.cs:93-111`). The proximal duct runs inside the gallbladder mesh, so a correct division near the neck may be logged `cut:gallbladder`, which C flags (`rubric :13-19`). Not checked in Play mode. | B-main |
+| 7 | Regenerate the synthetic chole samples in Unity world space, with the plate step on the gallbladder. | `unity/tools/gen_chole_session.py:42-46` (same blob on main) uses glTF centroids with X not negated: duct, artery and bile duct anchors have x -0.0243, -0.0098, -0.0409 (`:43-45`), where Unity space gives +0.0243, +0.0098, +0.0409 against the gallbladder's -0.0023. So they sit lateral to the gallbladder instead of medial (`python3 -I $C2/centroids.py out/assets/case_001`, re-run in this pass; `AGENTS.md:252`). `:192-201` run the plate step on a liver anchor: in this pass (seed 1, clean), 439 of 8972 hook pose lines have a contact, and every one of them is the liver, none the gallbladder. `:11` still says C has not accepted the steps; C accepted them (c-comm = branch origin/c/comm-replies, 14e7499, `COMMUNICATION.md:20-21`; main's task file lists the same eight names, `contracts/tasks/chole_cvs.json:4-13`). | B-main |
 
-## 2. The critical view of safety as published
+**Item 2 key results (case_001 only; numpy ray tests on GLB vertices with X negated; Unity not run).** Sight points: duct bins 3, 7, 11, 16, 20 and artery bins 19 to 23 (item 5). Poses: rest, then the gallbladder swung 20, 40 and 60 degrees toward +Y, -X+Y and +Y-Z. FOV 40 at 16:9 (`CholeConfig.cs:38`, `CholeScene.cs:375-377`). Scope angle: between the shaft (port to camera) and the camera's line to Target. Ports: 36 points around an umbilicus estimated from the decimated skin mesh (x 0.058, 0.068, 0.078; y -0.06 to -0.12; on the skin and lifted 2 and 4 cm to stand for gas inflation). All sight results are for the camera's home pose. The trainee can pan and zoom it (`Runtime/ScopeCamera.cs:32-36`: pan up to 0.6, in 0.6, out 0.8 of the focus distance); that range was not tested.
 
-| Criterion | SAGES (S) | SB10 (S) |
-|---|---|---|
-| 1 | Hepatocystic triangle cleared of fat and fibrous tissue. Triangle = cystic duct, common hepatic duct, inferior liver edge. Common bile duct and common hepatic duct need not be exposed. | Uses the older name, triangle of Calot. Same clearance. Common bile duct need not be exposed. |
-| 2 | Lower one third of the gallbladder separated from the liver to expose the cystic plate (the liver bed). | Lowest part of the gallbladder off the cystic plate. No fixed fraction: about a centimeter can be enough with mild inflammation, more with worse inflammation. |
-| 3 | "Two and only two structures should be seen entering the gallbladder." | Two and only two, seen all the way round (360 degrees), from the front and from behind (reverse Calot view). |
+| Camera (offset from Target, m) | Fit to an umbilical port | Every organ drawn | Duodenum see-through: rest; +Y 20/40/60; -X+Y 20/40/60; +Y-Z 20/40/60 |
+|---|---|---|---|
+| Today (0.05, -0.10, -0.05), 122 mm | Sight line meets the skin 1.8 cm left of midline, about 6 to 7 cm below the umbilicus estimate; camera inside the colon | 0/10 every pose | 0/10 every pose (colon) |
+| A (0.068, -0.024, -0.035), 80 mm | Sight line meets the skin 9.6 cm left of midline; 57 degree scope angle; 0 of 36 ports within 30 degrees | 0/10 every pose | 10; 10/10/10; 10/10/10; 10/10/8 |
+| **S1 (0.0477, -0.0613, -0.0454), 90 mm** | 17 degrees from port (0.078, -0.12, -0.073), 1 cm left of midline, 3 to 4 cm below the umbilicus; 9 of 36 ports within 30 degrees; nearest mesh 15 mm | 0/10 every pose | 9 (d3 behind gallbladder); 10/10/8; 10/10/10; 9/8/4 |
+| S2 (0.0497, -0.0487, -0.0395), 80 mm | 26 degrees; 4 of 36 ports within 30 degrees | 0/10 every pose | 9; 10/10/9; 10/10/10; 9/9/5 |
 
-Other published points a trainer must respect:
-- All three are required. Two windows alone do not meet the view, because the cystic plate is not identified (SB10 Figure 3).
-- The view is a way to identify the two structures, not a way to dissect. It is confirmed at a pause with no dissection going on (SB10; ST19 abstract).
-- SAGES confirms the view with a doublet view (one anterior, one posterior image) and defines the pre-clip pause as a stop to confirm it.
-- If the view cannot be reached: stop. Options named are cholangiography, conversion, help from a colleague (SB10), subtotal cholecystectomy or cholecystostomy tube (SAGES strategy 5). TG18 abstract: choose a bail-out when scarring prevents the view.
-- Evidence level: expert opinion. MSG20 question 1 and SB10 both say there is no direct comparative or Level I evidence.
-- Rating data: binary per criterion (achieved or not) had higher rater agreement than the 6 point doublet score, kappa 0.75 vs 0.54 for overall CVS (MA20). The SS14 pass mark (5 of 6) rates photos by human raters. Do not reuse it as a telemetry pass line.
-- High technical skill ratings did not imply a complete view: 16 top-rated videos, 12.5% satisfactory CVS (DEAL17). Time and path metrics are not evidence of safe identification.
+From `$X/c6_verify.out` (S1, S2, A), `$X/c3_detail.out` (skin exit points) and `$CAM/s10_verify.out` (today). The camera placement check must not count the gallbladder at rest: it covers d3, and `PlaceCamera` (`CholeScene.cs:336-379`) would move the camera away. Spec for B-main (design only, not run): copy the duodenum's `Anatomy_duodenum` material (`CaseLoader.cs:261-275`) and switch it to Standard Fade as `SuctionIrrigator.cs:362-372` does, alpha about 0.35 (a display choice with no source), shadows off; put the saved materials back in `Dispose` (`CholeScene.cs:166-172`) because the V view reuses the loaded case; never call `DisableMeshColliders` (`:329-332`) on it. The project uses the built-in pipeline (`unity/ProjectSettings/GraphicsSettings.asset:40`). The overlay highlight keeps the material's alpha (`OverlayHighlighter.cs:145-148`).
 
-Paraphrase that is safe to show in the product:
+## Changed on main since f507f4c (ffee2b9, by reading, not run)
+
+- PR #126 adds a chole part, `Chole/ContextOrganClearance.cs`. When the scene is built, it hides each non-critical organ other than the liver and gallbladder that lies between the camera and the tubes, gallbladder points or tool start points. It tests the home pose and the edge of the pan and zoom range. Hidden means not drawn and no collider until the scene is left. The HUD names the hidden organs in both modes (`CholeHud.cs:66-70` on ffee2b9). On case_001 the colon and duodenum are `critical:false`, so either can be hidden. Which organs it hides on case_001 was not run.
+  - Item 1: a part now registers, but it writes no step. Steps 2 to 8 are still not written.
+  - Item 2, section 6 "Energy near the duodenum", section 9 (see-through label), section 10 rows 13-14, and the Changes rows on the see-through duodenum, the left start position and `contact:duodenum`: main took the hide path these advise against. A hidden duodenum has no collider, so `contact:duodenum` cannot be written. A hidden colon should no longer block today's camera. The case for see-through still stands; the Changes row now means changing `ContextOrganClearance` for the duodenum. The camera offset (`CholeConfig.cs:37`) and the liver-only `PlaceCamera` are unchanged, so the S1 move still stands.
+- Item 1: C's catalog now lists chole_cvs as `available` on cases with the cystic duct and artery (`edu/app/catalog.json:26-35`). C's server can send `task_launch` for it (`POST /api/launch`, `--live` only; `COMMUNICATION.md`, C at 02:20). Unity does not accept `task_launch` yet (B at 02:22). Item 1 is more urgent.
+- Changes row on case_004: the catalog marks chole_cvs on case_004 untested, for a different reason (one jaw closure near the neck can log `critical_contact` for both duct and artery). Its camera and sight points are still not checked.
+- PR #131 moves organ colours to `unity/config/structure_colours.json`. No finding here depends on colour.
+
+## 2. Fixed on main by PR #69 (by reading, not run)
+
+Blob hashes of these files on b63c420 equal the WIP commit 29a989e (`$BR/blob-compare.txt`) and are unchanged on f507f4c (`git rev-parse <commit>:<path>`), except CholeHud.cs (one line added at :64).
+
+| Earlier finding (pr23 lines) | State on f507f4c |
+|---|---|
+| Hook wrote `cut` on every structure (Hook.cs:54-60) | Fixed. `Hook.cs:16`: no cut event. Tick at `:57-72` never calls LogCut. Only `Scissors.cs:86`, `:92` call LogCut in the registered instruments |
+| `critical_contact` on any touch by any tool (InstrumentBase.cs:271-278) | Fixed. `InstrumentBase.cs:17-18`, `:281-286` write nothing. Writers: energised hook (`Hook.cs:57-72`) and a closing grasper (`Grasper.cs:217-236`), both through `CriticalContactLatch.cs:54-80` (0.25 s gap, `:23`) |
+| Grasper could not hold or report anatomy (Grasper.cs:46, :125-137) | Partly fixed. Contact is the held structure or the nearest within 3 mm (`Grasper.cs:87-95`). The gallbladder is held through `GallbladderRetraction` calling `HoldStructure` (`Grasper.cs:185-188`). `FindCandidate` still finds only PegObject (`:238-251`) |
+| Scissors cut every structure in the probe (Scissors.cs:51-63) | Fixed to one structure per closing (`Scissors.cs:70-93`). See item 6 |
+| Hook jaw always 0 (Hook.cs:10) | Fixed: 0 while energised, 1 otherwise (`Hook.cs:29`). Schema still says "Jaw opening fraction" (`contracts/telemetry.schema.json:41`) |
+| b-clip clip applier wrote `critical_contact` on approach | Replaced. Main's ClipApplier writes none (`ClipApplier.cs:17-18`) |
+| Hard-coded tube points and NeckPivot (design :13-14) | Code derives NeckPivot at load (`CholeScene.cs:149`). Design text still stale |
+| Legend omitted the bile duct (design :19) | Code builds the legend from the manifest (`CholeHud.cs:98-107`) |
+| Reach box too high for the fundus | Chole sets a box of Target ± (0.06, 0.05, 0.06) (`CholeConfig.cs:48`, `CholeCvsTask.cs:456`) |
+
+C must still answer design C3 and C4 (`design :140-141`): the narrower `critical_contact` changes the `critical_contacts` metric (`score.py:449`), and quiz cards fire on it (`edu/data/quiz/chole_cvs.json:46-66`). No reply found in COMMUNICATION.md on main or in c-comm.
+
+## 3. The critical view of safety as published
+
+| Criterion | SAGES | SB10 | TG18 |
+|---|---|---|---|
+| 1 | Hepatocystic triangle cleared of fat and fibrous tissue. Triangle: cystic duct, common hepatic duct, inferior liver edge. Common bile duct and common hepatic duct need not be exposed. | Triangle cleared for a 360 degree view around duct and artery. Common duct need not be seen. | Step 6 creates the view. Q3: all three criteria, noted in a timeout, before clipping or cutting. |
+| 2 | Lower one third of the gallbladder off the liver to expose the cystic plate. | No fixed amount. About a centimeter of plate in mild inflammation; more with more inflammation, up to the fundus if in doubt. | Step 5: at least one third of the lower gallbladder bed. |
+| 3 | "Two and only two structures should be seen entering the gallbladder." | Same, from front and from behind (reverse Calot view). | Same three criteria. |
+
+Other published points:
+- All three are required. Two windows without the cystic plate exposed is not the view (SB10 Fig. 3; GUP23).
+- The view identifies; it is not a dissection technique. Affirm it at a pause, ideally agreed by the surgeon and an assistant if present (SB10).
+- Confirm with front and back images, the doublet view (SAGES strategies 1 and 4). Strategy 4 says "consider" a momentary pause: a suggestion.
+- If the view cannot be reached: halt and finish by a safe method (SAGES 5); get help from another surgeon (SAGES 6); cholangiography, conversion or a colleague (SB10); subtotal over fundus-first when imaging cannot define the anatomy (MSG20 Q2, expert opinion); bail out when scarring prevents the view (TG18). GJ19 lists aborting, conversion, cholecystostomy, subtotal and fundus-first. All end in an operation the sim does not model.
+- Evidence level: MSG20 Q1 found no direct comparative evidence; its guideline development group judged the pooled single-arm figures (2 per million with the view, 1.5 per 1000 infundibular) high risk of bias. SB10: no Level I evidence. TG18's six steps are Level D.
+- Rater agreement depends on method. MA20: overall CVS kappa 0.75 binary vs 0.54 doublet scale, two raters, 60 s clips; per criterion binary 0.62, 0.77, 0.79. END25: frame-level binary kappa 0.38 overall, one frame per 5 s, view present in 6.1% of frames; not comparable with MA20. SS14's pass mark (mean 5 of 6) came from two raters scoring photos from elective cases where the surgeon had reached the view. Never reuse it as a telemetry pass line.
+- Skill is not safe identification: of 16 top-skill videos, 12.5% reached a satisfactory view (DEAL17).
+- Attainability is never a target. MSG20 SAGES copy: 90 to 95% of attempted cases. GUP23 quotes 85 to 95% citing MSG20. MA20: 41% of 78 attempts.
+
+Paraphrase proposed for the product (not reviewed by a clinician):
 
 > Simulated critical view of safety. Teaching proxies, not a clinical assessment.
 > 1. The hepatocystic triangle is cleared of covering tissue. (Simulated tissue patches.)
 > 2. The lower part of the gallbladder is freed from its liver bed, the cystic plate. (Simulated: the model does not separate.)
-> 3. Two structures, and only two, are seen entering the gallbladder. (Checked from the front view only.)
-> The common bile duct does not need to be seen. Confirm the view at a pause before any clip or cut. If the view cannot be reached, stop.
+> 3. Two structures, and only two, enter the gallbladder. (Checked from the front view only.)
+> The common bile duct does not need to be seen. Pause and confirm before any clip or cut. If you cannot reach this view, stop dissecting and get help. A real operation then finishes by a safe method this simulator does not model.
 > Sources: SAGES Safe Cholecystectomy Program; Strasberg and Brunt 2010.
 
-Sourced quiz items for C: name the three criteria (SAGES); must the common bile duct be seen: no (SAGES, SB10); are two windows enough: no (SB10); what if the view cannot be reached: stop, image, get help, bail out (SAGES 3, 5, 6); a medium-large clip that does not close the duct is a stop sign (GJ19).
+Sourced quiz items for C: the three criteria (SAGES); must the common bile duct be seen: no (SAGES, SB10); are two windows enough: no (SB10, GUP23); fundus-only traction lines the common duct up with the cystic duct (GJ19 Fig. 9); the classic injury is the common duct taken for the cystic duct and cut on purpose (WAY03: class III, 61% of 252 injuries; a visual illusion was the primary cause in 97% of all 252); if the view cannot be reached: stop, image, get help, bail out (SAGES 3, 5, 6). C's quiz on main is consistent with these, except the FAQ wording in item 4 and the retraction answer (`edu/data/quiz/chole_cvs.json:74`), which omits "down": GJ19 pulls the infundibulum inferolaterally, MAJ20 lateral and inferior.
 
-## 3. Claim by claim: B's design doc
+## 4. Claim by claim: B's design doc
 
-Lines are `unity/docs/chole-cvs-design.md:<line>` in checkout pr23.
+Lines are `unity/docs/chole-cvs-design.md:<n>` (same on pr23, b63c420 and f507f4c).
 
-| Claim or number (line) | Verdict | Source | Fix |
+| Claim (line) | Verdict | Evidence | Fix |
 |---|---|---|---|
-| Three criteria, credited to SAGES, "from memory" (:5) | correct | SAGES (S): wording matches the page | Delete the "from memory" caveat. Add SB10 as second source |
-| Nothing here is a clinical threshold (:3) | needs wording | :49 and :64-71 decide `step_complete`; `score.py:402-403` fails on a missing step | Say: simulation parameters that decide step events |
-| Scene has four structures (:9) | wrong (stale) | `assets/case_001/manifest.json:7-41` has five | Add `common_bile_duct` to scene, colliders, legend, events |
-| Gallbladder bounds and 62 mm axis (:12) | correct | `python3 -I $S/glb_measure.py assets/case_001`: 61.3 mm | none |
-| Tube coordinates, "converge to the same far point", NeckPivot (:13-14) | wrong (stale) | Same command: 8.7 mm apart at the gallbladder, 21.9 mm at far ends, pivot (0.0088, 0.0085, 0.0203) | Derive from meshes at load. No hard-coded points |
-| Camera has a clear line to tube midpoints (:17) | needs wording | `los_check.py`: liver is clear, gallbladder crosses the line to the artery at s 0.3 to 0.7 (rest pose) | Re-test against all meshes with retraction applied |
-| Pivots and reach box are layout proxies (:16, :18) | unsourced, stated as such | Right shaft line crosses the liver twice (`los_check.py`). Code clamp is the peg box (`DesktopInput.cs:27-28`) | New reach box for the case. Keep "not clinical port sites" |
-| Legend: duct and artery are hand-modeled (:19) | needs wording | `manifest.json:40`: bile duct is hand modeled too | Name all three |
-| One tool per stage: grasper, hook, clip applier, scissors (:23-28) | needs wording | A common pattern, not a rule. WAU08: instrument descriptions differ between protocols | Label "one common sequence" |
-| One grasper, any pull direction, angle 20 degrees for 1 s (:30, :39, :49, :64) | unsourced | GJ19 (S) gives directions, no angle: fundus to the right shoulder, infundibulum down and to the patient's right. Fundus pull alone lines the common duct up with the cystic duct | Label "simplified retraction". Attending must not coach it as correct traction |
-| Six midline patches cover both tubes (:45-46) | wrong on main | `patch_gap.py`: centrelines 5.1 to 10.3 mm from the midline, patch radius 6 mm | One patch chain per tube |
-| Hook energised while held, 1.5 s dwell, no decay (:48) | needs wording | SB10 and GJ19 (S): low power, small bites, short bursts of 2 to 3 s. Author advice, not a threshold | Never reward or coach continuous activation |
-| `MaxClips` 6 (:52) | unsourced | Two on the patient side plus one on the specimen side, on both tubes, uses all six. One stray clip blocks completion | Raise the cap or remove it |
-| Only tubes take clips, wrong-structure clip "cannot occur" (:52, :109) | wrong (stale) | `manifest.json:35-41`; WAY03 | Clip applier accepts `common_bile_duct` |
-| Clipping while covered is the error to catch (:53) | correct | SAGES strategy 4; MSG20 question 13 | Keep. Depends on the patch fix above |
-| `critical_view` emitted automatically after `HoldS` (:67, :126) | needs wording | SAGES 4; SB10; MSG20 question 13 | Explicit confirm (section 1, item 4) |
-| At least 2 clips, 4 mm apart (:68-69) | unsourced | No "clip" count in MSG20 (S, text search of the SAGES copy) or GJ19 (S). WAU08: protocols vary | Show count raw. On screen: "simulation rule" |
-| One clip each side before the cut, "not a clinical standard" (:70-73) | correct as labelled, unsourced | Same | Carry the label into UI and feedback |
-| Steps in any order, pairs unordered (:73) | correct | SB10: artery first is the authors' own practice. WAU08: order differed | C must not enforce list order |
-| Task ends on both cut, Enter, or timeout (:75) | needs wording | SAGES 5: stopping is a valid outcome. Enter starts the task today (`DesktopInput.cs:61`) | Separate "stopped without division". Pick an end key |
-| `critical_contact` only for energised hook or closing grasper (:85, :92, :110-111) | wrong against code | `InstrumentBase.cs:272-278`; `Grasper.cs:46` (contact always null) | Section 1, item 2 |
-| `cut` only by scissors, one structure, tubes once (:56-58, :87) | wrong against code | `Hook.cs:59`; `Scissors.cs:59-62` cuts everything in a 4 mm probe (`Scissors.cs:26`) | Section 1, item 1. One structure per closing |
-| `drop` means retraction slipped (:88, :112) | needs wording | B told the team `drop` means an object left reach (`COMMUNICATION.md:34-35`) | Emit nothing. C reads retraction from `grasper_L` pose lines |
-| Hook `jaw` 0 while energised (:99, :113) | wrong against code | `InstrumentBase.cs:64` | Implement, or drop the claim |
-| UI label "Simulated CVS proxies (SAGES criteria)" (:118) | correct | `AGENTS.md:60` | Keep |
-| Proxies 1 and 2 with stated limits (:122-123) | correct as labelled | SAGES; SB10 gives no fixed fraction | Show the limits on screen |
-| Proxy 3: one camera; "SAGES also describes anterior and posterior views"; "only two tubular structures exist" (:124) | first two correct, third wrong | SAGES doublet view (S); `manifest.json:35-41` | Label "front view only". Reword the reason |
-| Triangle at least 15 mm wide at the far end (:131) | unsourced | A delivered about 21 mm, "typical textbook values", no citation (`pipeline/README.md:82`) | Needs clinician review |
-| No published source for time or clip-count targets (:143) | correct for the sources opened | Not an exhaustive search | Raw metrics only |
+| Nothing here is a clinical threshold (:3) | needs wording | `HoldS` and `RetractMinDeg` decide `step_complete` (`CholeCvsTask.cs:78`, `:188-190`; `GallbladderRetraction.cs:43`); a missing step fails the attempt (`score.py:497-498`) | Say: simulation parameters that decide step events |
+| Three criteria, "paraphrased from memory" (:5) | correct | SAGES wording matches | Delete the caveat; add SB10, TG18 |
+| Four structures (:9) | stale | 10 structures plus a display-only `surfaces` body on main (`assets/case_001/manifest.json`; `AGENTS.md:107`) | Name all; say which block sight |
+| Tube points and NeckPivot (:13-14) | stale text | Code derives them (`CholeScene.cs:149`) | Replace numbers with "derived at load" |
+| Camera sees the tubes (:17) | wrong on main | Used at `CholeConfig.cs:37`; inside the colon (item 2 table); only the liver tested (`CholeScene.cs:334-392`) | Item 2 |
+| Legend: duct and artery hand-modeled (:19) | stale text | Bile duct is hand_modeled too; code already names it (`CholeHud.cs:98-107`) | Match the code |
+| Grasp, hook, clip, scissors per stage (:23-28) | needs wording | MAJ20: traction on fundus and infundibulum, L-hook dissection, clips, hook scissors for the artery. One institution | Label "one common sequence" |
+| One grasper, any pull direction, 20 degrees (:30, :39, :49, :64) | unsourced | GJ19: fundus toward the right shoulder, infundibulum inferolaterally; two retraction points. No source gives an angle | Label "simplified retraction, direction not checked" |
+| FixedUpdate, deterministic (:34) | wrong against code | Task ticks in LateUpdate on `Time.unscaledDeltaTime` (`CholeCvsTask.cs:179-182`); hook and latch use `Time.unscaledTime` | Fix the time base, or say step times depend on frame timing (rule 2.6) |
+| Gallbladder turns about the neck, tubes fixed, 60 degrees (:39, :42) | conflicts with anatomy | `GallbladderRetraction.cs:16-18`, `:35`; artery bins 0 to 18 inside the gallbladder at 60 degrees (`$CAM/s5_bins.out`) | Item 5 |
+| Six midline patches cover both tubes (:45-46) | wrong on main (W) | Half the tube gap grows 4.4 to 11 mm; patch radius 6 mm | One patch chain per tube |
+| Hook energised while held, 1.5 s dwell (:48) | needs wording | GJ19: 30 W or less to avoid arcing to the bile duct, bursts at 2 to 3 s intervals. SB10: bursts of 2 to 3 s or less | Never reward continuous activation |
+| `MaxClips` 6 (:52) | unsourced | MAJ20: 2 proximal plus 1 specimen-side clip per structure, which uses all six | Raise or drop the cap |
+| Clipping while covered is the error (:53) | correct | SAGES 4; MSG20 Q13; TG18 Q3 | Keep |
+| `critical_view` automatic after `HoldS` (:67, :126) | needs change | SB10; SAGES 4; MSG20 Q13; NIJ15 | Item 3 |
+| At least 2 clips, 4 mm apart; one each side (:68-73) | unsourced, labelled | No clip count in MSG20 or GJ19 (text search); WAU08: protocols vary | Show raw; "simulation rule" on screen |
+| Steps in any order (:73) | correct | SB10: artery first is the authors' practice. WAU08: 3 of 10 protocols artery first, 5 duct first | C must not enforce list order |
+| Task ends on both cut, End key, timeout (:75) | needs wording | Code: Enter ends (`CholeCvsTask.cs:175`); R and F1 abort with no `task_end` (`:263-267`, `:385`); no timeout because `time_s` has no max (task file :15) | Say "End before any clip or cut = stopped before clipping" |
+| `critical_contact` gated (:85, :92, :110-111) | correct on main | Section 2 | Keep |
+| `cut` by scissors, liver and gallbladder included (:87) | conflicts with C's rule | `Scissors.cs:11-14`, `:71`; rubric :13-19 | Item 6 |
+| `drop` on a retraction slip (:88, :112) | conflicts with log | Written at `GallbladderRetraction.cs:180`; `AGENTS.md:253`: drop only when an object leaves reach and cannot be retrieved | Log the chole meaning or write nothing; chole has no drops metric (task file :14-18) |
+| Hook `jaw` 0 while energised (:99, :113) | correct on main | `Hook.cs:29` | Schema text (`telemetry.schema.json:41`) |
+| Proxies 1 and 2 with limits (:122-123) | correct as labelled | SAGES, TG18 "at least one third"; SB10 no fraction | Show limits on screen |
+| Proxy 3 from one camera (:124) | correct as limited | SAGES doublet view | "Front view only" |
+| Proxy 3: "only two tubular structures exist" (:124) | wrong | Bile duct and portal vein on main; samples inside other meshes (item 5) | Reword; exclude target collider |
+| Triangle at least 15 mm (:131) | unsourced | Model 21.9 mm at far ends; README says typical values (`pipeline/README.md:126`) | Needs clinician review |
+| No published time or clip targets (:143) | correct for sources opened | Not exhaustive | Raw only |
+| Build CVS now, H3 open (:149, :154-166) | owner decision | `TASK.md:25` asks for teaching review before a CVS exercise | Keep "teaching shapes, not reviewed" on screen |
 
-## 4. Step list review
+## 5. Step list review
 
-Order: retract, clear, expose, confirm view, clip, divide agrees with the sources at one point only: nothing is clipped or cut before the view is confirmed (SAGES 4, SB10, TG18 abstract). Inside the pairs there is no published order. Naming: keep the eight IDs, C accepted them (`COMMUNICATION.md:20-21`). UI text for `clear_triangle` should say "hepatocystic triangle". Missing from the list: the pause (fold into `critical_view` as a confirm) and the bail-out (no step: see section 5).
+The first four items (retract, clear, expose, confirm) match TG18 steps 2 to 6. Clip and divide after the timeout come from TG18 Q3, not from the six steps. Every source shares one rule: nothing is clipped or cut before the view is confirmed (SAGES 4, SB10, MSG20 Q13, TG18 Q3). No source fixes an order inside the clip and divide pairs. Main's scorer flags missing steps plus the sourced rules, not order; keep it so. The practice HUD lists steps as a checklist (`CholeHud.cs:66-74`); assessed mode hides it (`:66`; class comment `:15-16`). C accepted the eight names (c-comm `COMMUNICATION.md:20-21`).
 
-| Step | Meaning in the sources | What a rigid-body sim detects | Honest status |
+| Step | Meaning in the sources | What the sim can detect | State on main |
 |---|---|---|---|
-| `retract_gallbladder` | Fundus toward the right shoulder, infundibulum down and to the patient's right (GJ19) | Grasper closed on the gallbladder, swing angle at least 20 degrees for 1 s. No direction, no second grasper | Partly real: the angle is a fact. Exposure is a proxy |
-| `clear_triangle` | Criterion 1 | Hook dwell on B-placed primitives | Proxy only. No tissue exists in the case |
-| `expose_cystic_plate` | Criterion 2 | Hook dwell on 3 primitives on the neck-side third | Proxy only. No plate. Gallbladder does not separate |
-| `critical_view` | All three criteria, confirmed at a pause, front and back | Two patch counts plus line of sight from one camera | Proxy of proxies. Tests visibility, not identification |
-| `clip_duct`, `clip_artery` | Occlude each structure before division. No published count | `clip_placed:<id>` is a fact of the sim | Detectable. The "2 clips, 4 mm" rule is unsourced |
-| `divide_duct`, `divide_artery` | Divide between clips, either structure first | `cut:<id>` with tool scissors is a fact of the sim | Detectable once item 1 is fixed. "Clip each side" is a simulation rule |
+| `retract_gallbladder` | Fundus toward the right shoulder, infundibulum down and lateral (GJ19, MAJ20) | Gallbladder held and swung 20 degrees for 1 s (`CholeCvsTask.cs:188-190`) | Written. One grasper, any direction |
+| `clear_triangle` | Criterion 1 | Hook dwell on B primitives | Not written: no part |
+| `expose_cystic_plate` | Criterion 2; TG18 step 5 | Hook dwell on neck-side primitives | Not written: no part |
+| `declare_cvs` (proposed) | The pause and affirmation (SB10, SAGES 4) | First confirm press | Needs C's task file |
+| `critical_view` | All three, affirmed at a pause, front and back | Proxies true at a confirm press | Not written: no part |
+| `clip_duct`, `clip_artery` | Occlude before division; no count in the sources opened (section 4, row :68-73) | `clip_placed:<id>` | Not written: no `TubeClips` |
+| `divide_duct`, `divide_artery` | Divide between clips (MAJ20 clip layout), either first (SB10, WAU08) | `cut:<id>` with `"tool":"scissors"` | Not written as steps; `cut` lines are |
 
-Steps 1 to 4 cannot be recomputed by C from pose lines: patches have no ID and `contact` is null on them (design :98). The `step_complete` line is the only record, and its thresholds live in Unity code, not in the task file.
+Steps 2 to 4 cannot be recomputed by C from pose lines: patches have no ID, and thresholds live in Unity code. Under rule 2.6 they are records of what Unity decided.
 
-## 5. Safety and error cases on the closed event list
+## 6. Safety and error cases on the closed event list
 
-Events are from `AGENTS.md:42`. No new names.
+Events from `AGENTS.md:42`. No new names.
 
 | Case | Basis | Expressed by | State on main |
 |---|---|---|---|
-| Clip before the view is confirmed | SAGES 4; MSG20 q13; TG18 abstract | `clip_placed:*` earlier than `step_complete:critical_view`, or that step absent | No clip applier (`InstrumentRack.cs:41-45`) |
-| Division before the view is confirmed | Same | `cut:cystic_duct` or `cut:cystic_artery` with `"tool":"scissors"` before that step | Hook also writes `cut` (item 1) |
-| Clip or cut on the common bile duct | WAY03; GJ19: common duct misidentified in 65% | `clip_placed:common_bile_duct`, `cut:common_bile_duct` | ID exists. Design does not handle it |
-| Energised hook on duct, artery or bile duct | SB10, GJ19: thermal spread and arcing | `critical_contact:<id>` with `"tool":"hook"` | Fires on any touch (item 2) |
-| Dissecting down to the cystic duct to bile duct junction | GJ19: do not aim to expose the junction | `critical_contact:common_bile_duct` with `"tool":"hook"` | Same |
-| Scissor cut on liver or gallbladder | Design :108 | `cut:liver`, `cut:gallbladder` with `"tool":"scissors"` | Works, but a 4 mm probe also reports neighbours (`python3 -I $S/probe_overlap.py assets/case_001`: 2 of 24 artery stations touch the artery alone) |
-| Grasper closing on a critical structure | Design :111 | `critical_contact:<id>` with `"tool":"grasper_L"` | Not implemented (`Grasper.cs:46`, :132) |
-| Long continuous hook activation | SB10, GJ19: bursts of 2 to 3 s | Hook `jaw` on pose lines, shown raw | Not possible: hook jaw is always 0 |
-| Stopped without reaching the view | SAGES 5; SB10; MSG20 q2 | `task_end` with no `clip_placed`, no scissor `cut`, no `critical_view` | Scored as a fail today (`score.py:402-403`) |
-| Retraction lost | Design :112 | No event. Derive from `grasper_L` `jaw` and `contact` on pose lines | `drop` would clash with `COMMUNICATION.md:34-35` |
-| Dissection below the safe line (segment 4 to Rouviere's sulcus) | TG18 abstract | Not expressible: no such landmark in the case | Caption only |
-| Clip under hard traction (tenting) | SB10 mentions tenting injury | Not expressible in a rigid model | Caption only |
-| Learner declares the view while proxies are false | NIJ15: notes claimed the view in 80% of 65 videos, reviewers found it in 10.8% | No closed-list event fits. Open question for B and C | Undecided |
+| Clip or cut before the view | SAGES 4; MSG20 Q13; TG18 Q3 | `clip_placed:*` or scissors `cut:*` before `step_complete:critical_view` | Every scissors cut breaks it, since `critical_view` is never written (item 1) |
+| Clip or cut on the common bile duct | WAY03; GJ19: common duct taken for the cystic duct in 65% (secondary, its ref 16) | `cut:common_bile_duct`, `clip_placed:common_bile_duct` | Scissors can cut it; rubric flags it |
+| Energised hook on duct, artery or bile duct | GJ19: low power to avoid arcing to the bile duct | `critical_contact:<id>`, hook | Correct on main |
+| Grasper closing on a critical structure | Design :111 | `critical_contact:<id>`, grasper | Correct on main |
+| Hook on liver, off the gallbladder plane | TG18 step 4 | Pose lines `"contact":"liver","jaw":0` | Expressible on main; raw count only |
+| Energy near the duodenum | MAJ20: avoid energy near an adherent duodenum | Pose lines `"contact":"duodenum","jaw":0` | Expressible only while the duodenum keeps its collider (item 2: see-through, never hidden). Duodenum is `critical:false`. Tips are placed with no collision (`InstrumentBase.cs:267`), and every straight path from the right start position to the 10 sight points crosses the duodenum for cameras S1, S2 and A (`$X/c4_tips.out`). So `contact:duodenum` appears in normal work on case_001: raw count only, never an error |
+| Long continuous activation | GJ19, SB10: short bursts | Energised run length from `jaw` | Expressible, raw |
+| Stopped before any clip or cut | SAGES 5; SB10 | `task_end` (Enter) with no `clip_placed`, no `cut` | Scored like S2 (item 4). Not a bail-out |
+| Declaration while proxies are false | NIJ15 | `declare_cvs` earlier than `critical_view`, or `critical_view` missing | Needs C's step. Only the first declaration is timed (a step cannot repeat) |
+| Retraction lost | Design :112 | `drop` with `grasper_L` | Written; conflicts with `AGENTS.md:253` |
+| Dissection below the segment 4 to Rouviere's sulcus line | TG18 Q3 | No landmark | Caption only |
+| Tenting injury at clipping | SB10: clip and divide so as to avoid tenting injury | Rigid model | Caption only |
 
-## 6. Metrics and thresholds in the design doc
+## 7. Main's scorer on the follow-up sessions
 
-| Metric, threshold or pass line | Line | Status |
+`python3 -I $C3/score_main.py` (sessions from `$VOC`, scorer and rubric from `out`, blob-identical to b63c420 and f507f4c). One attempt each, so no entrustment level (needs 3, `score.py:636`, `:649-650`). The S_mainnow row was reproduced in this pass with in-repo files only (Changes row 2).
+
+| Session | pass | Flags |
 |---|---|---|
-| Three CVS criteria (definition) | :5, :118-124 | has source (SAGES, SB10). The proxies themselves have none |
-| "Lower third" for criterion 2 | :123 | has source (SAGES). SB10 gives no fraction |
-| Clip or cut before `critical_view` is an error | :105-106 | has source for the rule (SAGES 4; MSG20 q13, expert opinion). A flag, not a number |
-| `time_s` target and `max`, timeout | :75, :143-144 | needs source, show raw only |
-| Clip count per tube (at least 2), `MinDivideGap` 4 mm | :68-69 | needs source, show raw only |
-| One clip each side of the cut | :70-73 | needs source, show raw only. Doc already says simulation rule |
-| `MaxClips` 6, `MinClipSpacing` 2 mm | :52 | needs source. Simulation parameter |
-| `RetractMinDeg` 20, `HoldS` 1.0 s | :49, :64, :67 | needs source. Decides two step events |
-| `MaxSwingDeg` 60, `SlipDistance` 15 mm, swing and return speeds | :39-41 | needs source. Simulation parameter |
-| `PatchDwellS` 1.5 s, patch radius 6 mm, 6 plus 3 patches | :45-48 | needs source. Decides two step events |
-| Tip radii 1.5 mm and 3 mm; debounce 0.25 s and 0.5 s | :48, :52, :56, :85, :87 | needs source. Simulation parameter |
-| Triangle width 15 mm | :131 | needs source |
-| Count of `critical_contact`, `drop`, wrong-structure `cut` | :85-88, :108 | no target in the doc. Show raw only |
-| Time from `critical_view` to first clip (pause) | not in doc | Proposed raw metric. MSG20 q13 gives no duration. Show raw only |
-| Pass line for the task | none in doc | `score.py:402-406`: fail on a missing step, else null without sourced targets. Keep null for chole |
+| S1 clean, 8 steps, clips after the view | null | `no_sourced_targets` |
+| S2 false confirm refused, then clips | false | `missing_step` x2, `rule_broken:cvs_before_clip_or_cut` |
+| S3 false confirm refused, then fixed | null | same as S1: the false confirm is invisible |
+| S5 stop before any clip | false | `missing_step` x5 |
+| S_mainnow (S1 with only step 1, as main writes) | false | `missing_step` x7, `rule_broken:cvs_before_clip_or_cut` |
 
-## 7. What the simulation must not claim
+The follow-up ran the same sessions on c-phase2 82320a8, where S1 gave pass true; main's scorer changed that to null.
 
-- No certification, no ABS assessment, no clinical clearance (`AGENTS.md:60`, :182-183).
-- Not "critical view achieved". Say "simulated CVS proxies met" and name the three proxies.
+## 8. Metrics and thresholds in the design doc
+
+| Metric or threshold | Line | Status |
+|---|---|---|
+| Three CVS criteria | :5, :118-124 | has source (SAGES, SB10, TG18). The proxies have none |
+| "Lower third" for criterion 2 | :123 | has source (SAGES; TG18 "at least one third"). SB10 sets no fraction |
+| Clip or cut before `critical_view` is an error | :105-106 | has source (SAGES 4; MSG20 Q13, expert opinion; TG18 Q3). A flag, not a number |
+| `time_s` target, max, timeout | :75, :143-144 | needs source, show raw only |
+| 2 clips per tube, 4 mm gap, one each side | :68-73 | needs source, show raw only |
+| `MaxClips` 6, `MinClipSpacing` 2 mm | :52 | needs source, show raw only |
+| `RetractMinDeg` 20, `HoldS` 1.0 s | :49, :64, :67 | needs source, show raw only (decide step events; `GallbladderRetraction.cs:43`, `CholeCvsTask.cs:78`) |
+| `MaxSwingDeg` 60, `SlipDistance` 15 mm | :39-41 | needs source, show raw only (`GallbladderRetraction.cs:35`, `:39`) |
+| `PatchDwellS` 1.5 s, patch radius 6 mm | :45-48 | needs source, show raw only |
+| Tip radii, debounce 0.25 and 0.5 s | :48, :52, :56, :85, :87 | needs source, show raw only |
+| Triangle width 15 mm | :131 | needs source, show raw only |
+| Counts of `critical_contact`, wrong-structure `cut` | :85-87, :108 | needs source, show raw only |
+| Task pass line | none | none in the sources opened; main gives null for a clean run (`score.py:499-501`) |
+| Pause length, declaration to first clip | not in the doc | needs source, show raw only (MSG20 Q13 gives no duration) |
+
+## 9. What the simulation must not claim
+
+- No certification, ABS assessment or clinical clearance (`AGENTS.md:60`). No entrustment level from chole runs while steps 2 to 8 cannot be written; the mapping has no published source (`score.py:639-658` says so).
+- Not "critical view achieved". Say "simulated CVS proxies met" and name them.
 - Not "identified the cystic duct". Proxy 3 is a visibility check from one front camera.
-- Not that a score predicts or lowers bile duct injury, or that simulation training does (MSG20 q1, q16; SB10).
-- Not that the clip rule, clip count, retraction angle or hook dwell are clinical standards.
-- Duct, artery and bile duct are hand-modeled teaching shapes, not this patient's anatomy (`pipeline/README.md:68`, :82). Covering tissue is a B primitive.
-- No attainability figure as a target. MSG20 reports the view reachable in 90 to 95% of attempted cases (S); video reviews find far lower (MA20: 41% of 78; NIJ15: 10.8% of 65 complicated cases).
-- Every case screen keeps "Not for clinical use" (`AGENTS.md:11`).
+- Not "bailed out safely". Say "stopped before clipping".
+- Not that a score or simulated CVS training predicts or lowers bile duct injury, harm or premiums. MSG20 Q16: no recommendation on simulation, no evidence for injury or its proxies. Q1: no direct comparative evidence. SB10: no Level I evidence. Never show the 2 per million figure as a benefit. `PLAN.md:11` (insurer-facing competence record), `:19` (premiums) and `:61` (insurer report): keep as hypotheses; `PLAN.md:21` already says that evidence is still to be built. On main f507f4c, `docs/business/pitch-deck.pdf` p.1 says the rehearsal "lowers risk and premiums" and p.3 says rehearsal before surgery prevents harm (under "Our hypothesis"); p.1 carries no such label.
+- Not rehearsal on a real patient before surgery. Deck p.4 ("Rehearse before you operate"; a patient's CT or MRI goes in; surgeons rehearse their own patients) and `docs/business/business-model.md:7` (surgeons rehearse on their own patients' scans) describe clinical use. They break `PLAN.md:12`, `AGENTS.md:11` and 2.8 (`AGENTS.md:68`).
+- Not that clip count, clip rule, retraction angle or hook dwell are clinical standards.
+- Duct, artery and bile duct are hand-modeled teaching shapes, not this patient, course not clinician-reviewed (`pipeline/README.md:126`). Covering tissue and plate are B primitives.
+- Not a clear field where the model shows one: a see-through duodenum is labelled on screen (item 2).
+- No attainability figure as a target.
+- Coaching never tells a learner who cannot identify a structure only to keep dissecting.
+- "Not for clinical use" on every case screen (`AGENTS.md:11`; chole HUD has it at `CholeHud.cs:25`).
 
-## 8. Anatomy notes for owner A
+## 10. Anatomy notes for owner A
 
-Measured on `assets/case_001` in checkout out (files identical in a-calot, so PR #24 is on main). Unity world: +X patient left, +Y superior, +Z posterior. Every row: needs clinician review.
+Measured on `out/assets/case_001` (structure GLBs match the LFS oids on f507f4c; main's newer `pancreas.glb` was not re-measured). Unity world: +X patient left, +Y superior, +Z posterior. Scripts: `$ANA/measure.py`, `angles.py`, `duo.py`; `$CAM/s1_stats.py`; `$X/c4_tips.py`, `c7_shift.py`. Lengths differ by method: cystic duct 30.6 mm centreline (32.6 by end points, about 27.6 mm outside the gallbladder), artery 20.1 to 20.6 mm. Every verdict needs clinician review. case_004 is not covered (section 11).
 
-| # | Measured | Why it matters |
-|---|---|---|
-| 1 | Cystic artery far end is free, 3.4 to 3.9 mm from the bile duct surface. No hepatic artery (`pipeline/README.md:82`) | The learner sees an artery that begins in mid air. Needs a parent stub (new ID in `ids.json` first) or a hidden end. needs clinician review |
-| 2 | `common_bile_duct` is one straight tube, 62 mm long, 6 mm wide, 62 degrees off the superior axis. From hilum end to lower end it runs 51 mm to the patient's left, 29 mm down, 19 mm anterior. It is set parallel to the portal vein (`pipeline/model_cystic.py:26`, :110-116) | Whether the lower half should be steeper and more posterior was not checked against an anatomy source. needs clinician review |
-| 3 | The cystic duct joins at 56% of that tube. The upper 27 mm stands for the common hepatic duct (`pipeline/README.md:78`) | SAGES defines the triangle by the common hepatic duct. A label calling the whole tube "common bile duct" names the border wrong. Label both parts. needs clinician review |
-| 4 | Cystic duct: 31 mm, 4 mm wide, meets the bile duct at about 55 degrees, gap 0.7 mm | One fixed shape. SAGES strategy 2 and GJ19 stress variation (short duct, parallel course). Label "one example". needs clinician review |
-| 5 | Cystic artery: 20 mm, 2.5 mm wide. Its centreline runs within 2.2 mm of the liver surface | Shorter than the duct, as SB10 describes. So tight that a 3 mm probe on the centreline also touches gallbladder or liver on 16 of 24 stations (`probe_overlap.py`). needs clinician review |
-| 6 | Duct and artery start inside the gallbladder mesh (3 and 7 of 24 stations), 8.7 mm apart | B rotates the gallbladder about one point (design :39). Fixed tubes will pull out of it. A and B need one agreed neck point. needs clinician review |
-| 7 | No covering fat, no cystic plate, no Rouviere's sulcus, no segment 4 mark (`contracts/ids.json:3-9`) | Criteria 1 and 2 and the TG18 safe line can only be captions or B primitives. A's README says a CVS rehearsal needs more structures and a reviewed scene (`pipeline/README.md:86`). needs clinician review |
-| 8 | At rest the fundus lies to the patient's right, below and in front of the neck (supine CT pose) | Not the operative pose. Judge camera and sight lines with retraction applied. needs clinician review |
+| # | Model | Published | Verdict |
+|---|---|---|---|
+| 1 | Bile duct 6 mm wide | Ultrasound reference 5 to 9 mm (LUC25, S abstract) | Within range |
+| 2 | Bile duct 62 mm, straight, parallel to the portal trunk (`pipeline/model_cystic.py:116-117`, `:128-129`); lower end 23.0 mm from the duodenum, in the pancreas label | Extrahepatic duct runs to the duodenal papilla (REN21, S abstract); median 76 mm, IQR 68 to 85 (REN21, W) | Short; never reaches the duodenum. Bend the lower end toward the duodenum or document the truncation |
+| 3 | Bile duct 61.8 degrees off vertical, 51 mm medial, 29 mm down | No published numeric norm found | UNVERIFIED |
+| 4 | Cystic duct about 31 mm, straight | Median 23.4 mm, IQR 17.3 to 29.8; only 39% linear, 61% tortuous (ZHU24, S) | Upper quartile; a straight duct is one variant. Label "one example" |
+| 5 | Cystic duct 4 mm wide | Normal cystic duct 4 mm or less (TAY87, S abstract) | At the upper normal limit |
+| 6 | Cystic duct joins from the right, slightly posterior | Right side in 88.3% (ZHU24, S) | Matches the common pattern |
+| 7 | Cystic duct to common hepatic duct angle 51 degrees in 3D, 54 to 56 in coronal projection | Median 31.6 degrees, IQR 21.8 to 45.7, on 2D MRCP, n=300 (ZHU24, S) | Above the upper quartile; full range not reported |
+| 8 | Artery about 20 mm long, 2.5 mm wide | Mean 16.9 mm (2 to 55), mean 1.6 mm (1 to 5), 82 cadavers (DAN16, S abstract) | Within range |
+| 9 | Artery far end free, no parent artery (`pipeline/README.md:126`) | From the right hepatic artery in 79.3% (DAN16, S abstract) | Parent missing. Needs a stub (new ID in ids.json first) or a hidden end |
+| 10 | Artery end 2.6 mm in front of the common hepatic duct axis | Usual course behind the common hepatic duct (SCH25, S abstract); crosses it in front in 26.8%, behind in 6.1% (DAN16, S abstract) | Within described variants |
+| 11 | Upper part of the bile duct stands for the common hepatic duct (`pipeline/README.md:122`); no `common_hepatic_duct` in `contracts/ids.json` | SAGES defines the triangle by the common hepatic duct | Labels and quiz name that border wrong |
+| 12 | Tubes start inside the gallbladder; 60 degree swing buries the artery | `$CAM/s5_bins.out` | A and B agree one neck point |
+| 13 | Duodenum 2.5 to 4.3 mm from the duct centreline, in front of it from every subumbilical camera; colon fills the space of today's camera (item 2) | JOMI: camera port around the umbilicus; head-up tilt and roll to the left so other organs fall away from the gallbladder. MAJ20: Hasson cannula at the umbilicus (T1), supine with left arm tucked; the text names a camera port only for obese patients, about 15 cm below the xiphoid | Supine CT, by inference not insufflated (UNVERIFIED). B: see-through duodenum with collider kept (item 2), not hidden. Option for A, no source gives a size: moving the duodenum 2 cm caudal and 2 cm to the patient's left lets 116 to 151 of 991 cameras see 10/10 at the -X+Y poses with every organ drawn (`$X/c7_shift.out`); overlap of the moved mesh with other meshes not checked |
+| 14 | Duodenum `critical:false` | MAJ20: avoid energy near an adherent duodenum | Keep the collider so hook-on-duodenum shows as raw pose lines (section 6). If A flags it critical (C must agree), an energised hook touching it writes `critical_contact:duodenum` (`Hook.cs:68-70`), and tips cross it on a normal approach on case_001 |
+| 15 | No fat, cystic plate, Rouviere's sulcus or segment 4 mark (`contracts/ids.json`) | TG18 Q3 safe line | B primitives or captions only (`pipeline/README.md:155`: a CVS rehearsal needs a reviewed teaching scene) |
 
-Commands: `python3 -I $S/glb_measure.py assets/case_001`; angles from `/private/tmp/claude-501/s/144203843085/scratchpad/lane3/chole-supervisor/angles.py`.
+## 11. Unverified items and what was not checked
 
-## 9. Unverified items and what was not checked
-
-- UNVERIFIED: exact text of the 1995 paper that named the view (PMID 8000648). Not available. Known through SB10 only.
-- UNVERIFIED: MSG20 attainability "85 to 95%" reported by one worker from a postprint. The SAGES copy says 90 to 95%.
-- UNVERIFIED: TG18 ranking of bail-out options (Iwashita 2017, https://doi.org/10.1002/jhbp.503): table fragments only.
-- UNVERIFIED: expected course, length and width of the bile duct, cystic duct and artery. No anatomy source was opened. Section 8 reports measurements and questions only.
-- Worker-read only, not re-opened: TG18 six safe steps, SS14 Table 2, WAU08 full text (3 protocols artery first, 5 duct first), Strasberg 2002, Davidoff 1992, rater-agreement studies other than MA20.
-- WAY03, MA20, DEAL17, ST19, SS14, TG18: abstract only for the supervisor.
-- No search for published time, path or pass targets for a simulated CVS task. Another session owns metric sources.
-- Geometry checks are rest pose, raw GLB vertices, single-ray tests. Retraction was not simulated. Unity's importer and PhysX were not exercised.
-- Not read: other B branches, C's web app code beyond `catalog.json` and one keyword search, D's wireframes, case_002, case_003, grasper assets.
-- `PLAN.md:19` insurer precedent (CRICO) was not checked.
-- Checkout out was at cb63cd3, not 2b859cb as briefed. The design doc and instrument files are identical in out and pr23.
+- UNVERIFIED: text of the 1995 paper that named the view (PMID 8000648). Known through SB10 only.
+- UNVERIFIED: MSG20 "85 to 95%" in the Springer copy (worker read; Springer asked for a login). GUP23 quotes 85 to 95%; the SAGES copy says 90 to 95%.
+- UNVERIFIED: TG18 ranking of bail-out options (Iwashita 2017); not opened.
+- UNVERIFIED: a published norm for the bile duct's angle to the body axes; the retroduodenal course (NCBI Bookshelf bot check, Europe PMC 403, Radiopaedia 402). StatPearls NBK448145 (port placement) was blocked by a captcha.
+- (W) only: REN21 medians, LUC25, DAN16, SCH25 full texts. The supervising agent read their abstracts.
+- UNVERIFIED: that the public CT was not insufflated (inferred).
+- UNVERIFIED: the umbilicus position. It is estimated from the decimated skin mesh in `out`, which is older than main's `body.glb` (b72cbcf).
+- UNVERIFIED: that Standard's `_ALPHABLEND_ON` variant may be stripped from a player build. The repo says so (`SuctionIrrigator.cs:338`); the Unity docs page the follow-up opened did not cover it. Play mode in the Editor is unaffected.
+- UNVERIFIED: that a tip probe fully inside the non-convex duodenum or colon MeshCollider reports nothing (search snippets only). This decides whether `contact:duodenum` shows mid-crossing and whether `Home` (`CholeScene.cs:417-429`) sees the left start position inside the colon.
+- UNVERIFIED: what "right" means on screen in a laparoscopic view. The caption fix uses the sources' "patient's right shoulder".
+- Every camera, port and sight-bin number in this document covers case_001 only. case_004 landed on main with f507f4c (PR #103; commit f2e4981, "artery outside the gallbladder") and is not reviewed: no camera, sight, anatomy or scoring check was run on it. A reports the colon between the default chole camera and the tubes in both cases (`COMMUNICATION.md:35`).
+- Not run: Unity, Play mode, PhysX queries. Camera and sight results are numpy ray tests on GLB vertices with X negated. Whether the colon shows when the camera sits inside it (back-face culling) was not checked, and the camera-in-colon ray result was not re-run in this pass. Not checked: rendering of the Fade material; whether the gallbladder capsule colliders block the same lines as the gallbladder mesh; main's newer `pancreas.glb` and `body.glb`. Item 6 (scissors near the neck) is a code reading. Build checks: not run, build checks are run later by the lead, serially.
+- Not read: C's web app pages, D's wireframes, case_002, case_003, unregistered InstrumentLibrary drafts beyond the cautery cut lines, the CRICO precedent in `PLAN.md:19`, pitch deck pages 2, 5 and 6 beyond a text extract.
 
 ## Changes for code owners
 
-| Change | File and line | Owner | Verify |
+| Change | File and line (main f507f4c) | Owner | Verify |
 |---|---|---|---|
-| Hook stops writing `cut` | `unity/Assets/Scripts/Runtime/Instruments/Hook.cs:54-60` | B-main | Record a hook session. `grep '"cut:' <session>.jsonl` shows no `"tool":"hook"` |
-| `critical_contact` gated to energised hook or closing grasper, with the 0.25 s gap of design :85 | `Instruments/InstrumentBase.cs:249-260`, :272-278 | B-main | Touch the duct with open scissors: no `critical_contact` line |
-| Hook reports energised state on `jaw` (design :99) or the design drops it | `InstrumentBase.cs:64`, `Hook.cs:10` | B-main | Hook pose lines show both `jaw` values in one session |
-| Scissors cut one structure per closing (nearest) | `Instruments/Scissors.cs:59-62`, :26 | B-main | Close on the artery mid-length: one `cut` line |
-| Pose `contact` picks the nearest structure, not critical first | `InstrumentBase.cs:279-282` | B-main | Tip on the gallbladder body near the neck reports `gallbladder` |
-| Chole design: five structures, per-tube patches, derived pivot, sight points outside other meshes | `unity/docs/chole-cvs-design.md:9`, :13-14, :45-46, :124 | B-main | `patch_gap.py` and `los_check.py` on the new layout |
-| `critical_view` on learner confirm; proxy 3 labelled front view only | design :67, :118, :124 | B-main | No `critical_view` line without the confirm input |
-| Clip applier and legend handle `common_bile_duct`; raise `MaxClips` | design :19, :52, :109 | B-parallel | `clip_placed:common_bile_duct` appears when clipped |
-| No `drop` for a retraction slip; name a start trigger and an end key | design :75, :83, :88; `Runtime/DesktopInput.cs:61` | B-main | Session has one `task_start`, no `drop` on slip |
-| Reach box for the case | `Runtime/DesktopInput.cs:27-28`, `Instruments/InstrumentRack.cs:52-53` | B-main | Tip reaches y = -0.012 at the fundus |
-| Validator knows `common_bile_duct` and chole steps | `unity/tools/validate_session.py:27`, :44 | B-main | Validate a chole session without `--manifest` |
-| Add `contracts/tasks/chole_cvs.json`: steps as a set, no targets, sources named | `contracts/tasks/` (absent) | C | Score one artery-first and one duct-first session: same result |
-| Division counted only from `"tool":"scissors"`; pass stays null; "stopped without division" outcome | `edu/scorer/score.py:357-367`, :402-406 (c-scorer) | C | Score a session with `task_end` and no clip or cut: not a fail |
-| Quiz cards on `critical_contact` only after the gating fix | `COMMUNICATION.md:24-25` | C | One card per energised contact, not per touch |
-| Catalog and reports: "simulated proxies", no injury or outcome claim | `edu/app/catalog.json:27-30` (c-web), `PLAN.md:19`, :61 | C, D, lead | `grep -rniE 'injur|predict|certif' edu docs` |
-| Tube ends, bile duct label, artery parent, source for sizes | `pipeline/model_cystic.py:22-29`, `pipeline/README.md:76-82` | A | Rerun `glb_measure.py`; README names a source or says illustrative |
+| Write steps 2 to 8, or keep scissors (X) and clip applier (C) unequippable in chole until `critical_view` exists and drop X from the key line (same instruction as product-review.md section 0; peg is its item 8) | `unity/Assets/Scripts/Runtime/Chole/CholeCvsTask.cs:190`; `Runtime/Instruments/InstrumentRack.cs:54-55`, `:338-343`; `Runtime/Instruments/ClipApplier.cs:39-40`; `Chole/CholeHud.cs:27` | B-main | Play F2, full run: `grep -c '"step_complete:' sessions/<session_id>.jsonl` gives 8, or 9 once C adds `declare_cvs` (row "Add `declare_cvs`"); the HUD prints the path (`CholeHud.cs:88-89`). Until then: Play F2, press X and C with the active hand: the tool does not change |
+| Chole `pass` null and no entrustment while the sim cannot write all steps | `edu/scorer/score.py:497-498`, `:507-510` | C | `python3 unity/tools/gen_chole_session.py --out /tmp/c.jsonl`; `grep -v '"event":"step_complete:[^r]' /tmp/c.jsonl > /tmp/now.jsonl` (keeps only `retract_gallbladder`); `python3 -m edu.scorer /tmp/now.jsonl`. Today: pass false, 7 `missing_step`, `rule_broken:cvs_before_clip_or_cut` (run in this pass). After: pass not false |
+| Stop before clipping not scored like clipping without the view; flags `stopped_before_clip_or_cut`, `cvs_declared_before_proxies` | `edu/scorer/score.py:438-443`, `:497-498` | C | Play F2 (practice): retract, press Enter before any clip or cut, then `python3 -m edu.scorer sessions/<session_id>.jsonl`: flag `stopped_before_clip_or_cut`, and the result differs from section 7's S2 beyond `rule_broken` |
+| Camera S1 offset (0.0477, -0.0613, -0.0454) | `unity/Assets/Scripts/Runtime/Chole/CholeConfig.cs:37` | B-main | Play F2: in the log line at `CholeScene.cs:159`, camera minus target equals S1, and no warning or error from `PlaceCamera` (`:365-369`). Expected sight counts: item 2 table |
+| See-through duodenum: Fade copy of its material, shadows off, saved materials restored on Dispose; collider and contact kept; HUD line "Duodenum shown see-through for this view (teaching view)" | `Chole/CholeScene.cs:107-163`, `:166-172`, `:329-332`; model `InstrumentLibrary/SuctionIrrigator.cs:362-372`; `Runtime/CaseLoader.cs:249-250`, `:261-275`; `Chole/CholeHud.cs:44-45` | B-main | Play F2: duct visible through the duodenum and the HUD line shows; hook tip on the duodenum writes `"contact":"duodenum"` (`grep -c '"contact":"duodenum"' sessions/<session_id>.jsonl` above 0); press V: the duodenum is opaque again |
+| Sight test against every structure except the target tube's own colliders, the gallbladder at rest and see-through structures; item 5 points instead of `s = i/(n-1)` | `Chole/CholeScene.cs:174-191`, `:381-392` | B-main | Play F2: no warning or error from `PlaceCamera` (`:365-369`) |
+| Left start position sits inside the colon for S1, S2 and A (nearest colon vertex 8 to 16 mm, above `HomeClearance` 6 mm) | `Chole/CholeScene.cs:411`, `:417-429`; `Chole/CholeConfig.cs:50`, `:54` | B-main | Play F2, then the Scene view: the left tip starts outside the colon mesh and is visible in the Game view |
+| `critical_view` only on a confirm press while proxies hold; `declare_cvs` on the first press; proxy HUD hidden in assessed mode | design :67, :118, :160 (new chole part) | B-main | Play F2 without the confirm key: `grep -c '"step_complete:critical_view"' sessions/<session_id>.jsonl` gives 0 |
+| Add `declare_cvs` before `critical_view` | `contracts/tasks/chole_cvs.json:8` | C | `python3 unity/tools/validate_session.py sessions/<session_id>.jsonl` exits 0 on a Play session with `step_complete:declare_cvs` (today an unknown step is an error). Follow-up result with a 9-step file: exit 0 (item 3) |
+| Sight points outside all meshes; lower swing limit or per-pose points | design :39, :42, :124; `Chole/GallbladderRetraction.cs:35` | B-main | Play F2 (practice), once the proxy part exists: swing the gallbladder to its limit toward the head; proxy 3 does not count a point inside the gallbladder (item 5 numbers) |
+| Scissors cut the tube inside the probe in chole | `Runtime/Instruments/Scissors.cs:71` (see `ClipApplier.cs:93-111`) | B-main | Play: close scissors on the duct 2 mm from the gallbladder: `cut:cystic_duct` |
+| Synthetic chole samples: X negated, plate step on the gallbladder, header updated | `unity/tools/gen_chole_session.py:11`, `:42-46`, `:192-201` | B-main | Read `:43-45`: x is +0.0243, +0.0098, +0.0409. `python3 unity/tools/gen_chole_session.py --out /tmp/c.jsonl; grep -c '"tool":"hook","pos".*"contact":"liver"' /tmp/c.jsonl` near 0 (today 439) |
+| Coaching: rubric `:23` "Stop before the first clip. Check the three criteria, then go on." Rubric `:24` "Name each structure aloud before you clip it. Do not clip or cut what you cannot name. If you cannot reach the view, stop and get help." (SAGES 5 and 6, SB10, section 3). Quiz `:73` "Not until the critical view is confirmed. Pause and check the three criteria first. This simulator shows the front view only." Quiz `:74` "Lift the fundus up toward the patient's right shoulder, then pull the neck down and out to the side to open the triangle." (GJ19, MAJ20) | `edu/data/rubrics/chole_cvs.json:23-24`; `edu/data/quiz/chole_cvs.json:73-74` | C | `grep -n -e 'two views' -e 'keep dissecting' edu/data/rubrics/chole_cvs.json edu/data/quiz/chole_cvs.json` returns nothing |
+| `contact:duodenum` during an approach is a raw count, never an error, for case_001 | `edu/scorer/score.py` (chole rules); `edu/data/rubrics/chole_cvs.json` | C | `python3 -m edu.scorer sessions/<session_id>.jsonl` on a Play session from the see-through row: no flag names the duodenum |
+| Answer design C3 and C4 (narrower `critical_contact`, hook jaw) | design :140-141 | C | Reply in COMMUNICATION.md |
+| Do not register library cautery tools for chole while they write `cut` on liver and gallbladder | `unity/Assets/Scripts/InstrumentLibrary/JHookCautery.cs:9-10`, `:184`; `SpatulaCautery.cs:40-42`, `:204` | B-parallel | `git grep -n -e JHookCautery -e SpatulaCautery -- unity/Assets/Scripts` finds no registration outside InstrumentLibrary |
+| Decide `drop` on a retraction slip against the logged rule | `Chole/GallbladderRetraction.cs:23-25`, `:180`; `AGENTS.md:253` | B-main, lead | Play F2: grasp the gallbladder and pull until it slips; `grep -c '"event":"drop"' sessions/<session_id>.jsonl` gives 0, or a Decision log line covers it |
+| Schema text for hook jaw | `contracts/telemetry.schema.json:41` | B-main | Read the description |
+| Design text: :3, :5, :9, :13-14, :17, :19, :34, :75, :87-88 updated to the code | `unity/docs/chole-cvs-design.md` | B-main | Read each line against section 4 |
+| Caption "toward the patient's right shoulder" | `unity/Assets/Scripts/Overlay/OverlayDebugKeys.cs:45`; `unity/Assets/Scripts/Overlay/README.md:31` | B-main | `grep -rn 'up and to the right' unity` returns nothing |
+| Same caption in the Contract 4 example | `AGENTS.md:143` | C | `grep -n 'up and to the right' AGENTS.md` returns nothing |
+| SAGES wording: the third refers to the gallbladder, not the plate | `TASK.md:39` | A | Read against SAGES strategy 1 |
+| Name size sources; label the common hepatic duct part; artery parent or hidden end; bile duct lower end | `pipeline/README.md:122`, `:126`; `pipeline/model_cystic.py:116-117`, `:125`, `:128-129` | A | Play, press V to case_001: the bile duct's lower end meets the duodenum (today 23.0 mm short, section 10 row 2); README names its sources |
+| Optional: move the duodenum off the duct (2 cm caudal, 2 cm to the patient's left; no source gives a size) | `pipeline/add_context.py:20`; `pipeline/README.md:126`, `:130` | A | Play F2 with the duodenum opaque: duct and artery visible at the -X+Y retraction poses |
+| Do not demo chole on case_004 until its camera and sight points are checked | `Chole/CholeConfig.cs:32-33`; `assets/case_004/manifest.json` | B-main | Play with `-task chole_cvs -case case_004`: log line at `CholeScene.cs:159` and no `PlaceCamera` warning or error |
+| No injury, outcome or premium claim from simulated CVS results; insurer value stays a hypothesis | `PLAN.md:11`, `:19`, `:61` | D, lead | `grep -ni -e injur -e predict -e premium -e insurer-facing PLAN.md`, read each hit |
+| No rehearsal on a real patient's scan before surgery: deck p.4 ("Rehearse before you operate", a patient's CT or MRI goes in, surgeons rehearse their own patients) and business model "own patients' scans" break `PLAN.md:12`, `AGENTS.md:11`, `AGENTS.md:68` | `docs/business/pitch-deck.pdf` p.4; `docs/business/business-model.md:7` | D | `grep -n 'own patients' docs/business/business-model.md` returns nothing; open the deck: p.4 names only the de-identified case library |
+| Outcome claims stated as hypotheses to test: deck p.1 "lowers risk and premiums", p.3 "Rehearsal before surgery prevents harm" (MSG20 Q16, Q1; SB10; `PLAN.md:21`) | `docs/business/pitch-deck.pdf` p.1, p.3 | D | Open the deck: p.1 and p.3 label harm and premium effects as hypotheses not yet shown |
