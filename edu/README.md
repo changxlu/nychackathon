@@ -1,6 +1,6 @@
-# /edu: scoring engine (owner C)
+# /edu: scoring engine and web app (owner C)
 
-Scores a recorded session from telemetry alone. Python 3.9 or later, standard library only, tested on 3.13.
+Scores a recorded session from telemetry alone, and serves the learner-facing web app. Python 3.9 or later, standard library only, tested on 3.13.
 
 ## Run
 
@@ -10,6 +10,9 @@ From the repo root:
 # Score a session (prints the score output from AGENTS.md section 3)
 python -m edu.scorer sessions/fake_peg.jsonl --overlay-log edu/fixtures/fake_peg.overlay.jsonl
 python -m edu.scorer sessions/fake_peg_assessed.jsonl --overlay-log edu/fixtures/fake_peg_assessed.overlay.jsonl --history sessions --out /tmp/fake_peg_assessed.score.json
+
+# Web app on http://localhost:3000 (Practice, Courses, score page with replay)
+python -m edu.app
 
 # Tests
 python -m unittest discover -s edu/tests -t .
@@ -32,7 +35,18 @@ Exit code 0 means scored (pass or fail). Exit code 2 means an input broke a cont
 | `edu/fixtures/assets/case_999/manifest.json` | Placeholder case manifest (liver, gallbladder, cystic duct, cystic artery). Not scan-derived. Use it with `--assets edu/fixtures/assets`. Its four sphere GLBs are not committed, because GLBs go through Git LFS (AGENTS.md 2.7); `python edu/tools/make_placeholder_case.py` writes them. |
 | `edu/scorer/` | The scorer. `SessionScorer` takes lines one at a time, so the WebSocket path can reuse it. |
 | `edu/tools/` | Generators for the fake sessions and the placeholder case. |
-| `edu/tests/` | 48 tests covering the rules in AGENTS.md 2.6 and section 4, and unreadable inputs. |
+| `edu/app/` | The web app: a standard-library server plus static pages, no build step and no network needed. |
+| `edu/tests/` | 65 tests covering the rules in AGENTS.md 2.6 and section 4, unreadable inputs, and the web app. |
+
+## Web app
+
+`python -m edu.app` serves three screens. There is no quiz tab: quizzes live in the task overlay (AGENTS.md 4.15).
+
+- **Practice:** what is ready to practice, and every recorded attempt found in `sessions/` and `unity/tools/samples/`, scored on request. Add folders with `--sessions DIR`.
+- **Courses:** all tracks, most marked "Coming soon". Edit `edu/app/catalog.json` to change them, the product name, or the note shown on a recording.
+- **Attempt:** the verdict and feedback from the scorer, each measure beside its target and published source, and a replay of the tool-tip paths with every recorded event to jump to.
+
+The pages never compute a score. Each request runs the scorer on the raw session file, so the screen, `/api/attempts/<id>/score` and the command line always agree. A recording that cannot be scored is listed with the reason. The replay draws only what the telemetry holds (tool-tip positions and jaw state) with a scale bar; it does not draw the board or pegs.
 
 ## How a score is produced
 
