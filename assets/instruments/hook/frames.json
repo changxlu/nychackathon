@@ -1,0 +1,132 @@
+{
+  "schema_version": 1,
+  "model": "hook",
+  "asset_sha256": "7b47ea4c072eca259ae7d6bf1fef5c3a02a370ef9d04b8638804702bb410ee85",
+  "cad_unit": "mm",
+  "glb_unit": "m",
+  "frame": "Right-handed glTF: +Z distal, +Y up, +X transverse. Model root at shaft centre/handle junction. Unity importer converts handedness once.",
+  "root": "hook_root",
+  "rest_pose": "fixed",
+  "hinge_center_mm": null,
+  "hinge_axis": null,
+  "left_range_x_deg": null,
+  "right_range_x_deg": null,
+  "joint": null,
+  "fixed_distal_datum_mm": [
+    0,
+    0,
+    330
+  ],
+  "closed_tip_ref_mm": [
+    0,
+    -1.9,
+    353.2
+  ],
+  "active_tip_root_m": [
+    0.0,
+    -0.0019,
+    0.3532
+  ],
+  "active_tip_ref_mm": [
+    0,
+    -1.9,
+    353.2
+  ],
+  "axial_reach_ref_mm": [
+    0,
+    0,
+    353.2
+  ],
+  "free_end_pole_root_mm": [
+    0,
+    -2.45,
+    352.65
+  ],
+  "datum_note": "closed_tip_ref_mm is a compatibility alias of the physical fixed active rim, NOT a closed-jaw state. The free-end pole and projected axial reach are distinct.",
+  "rotation_local_to_root_xyzw": [
+    0,
+    0,
+    0,
+    1
+  ],
+  "triangles": 7968,
+  "parts": {
+    "hook_handle": {
+      "origin_mm": [
+        0,
+        0,
+        0
+      ],
+      "min_root_mm": [
+        -10.9376917,
+        -12.8,
+        -126.0
+      ],
+      "max_root_mm": [
+        10.9376917,
+        10.4,
+        0.0
+      ],
+      "triangles": 5280,
+      "role": "fixed handpiece; incidental only"
+    },
+    "hook_shaft": {
+      "origin_mm": [
+        0,
+        0,
+        0
+      ],
+      "min_root_mm": [
+        -2.5,
+        -2.5,
+        0.0
+      ],
+      "max_root_mm": [
+        2.5,
+        2.5,
+        325.5
+      ],
+      "triangles": 192,
+      "role": "straight insulated shaft; inactive"
+    },
+    "hook_neck": {
+      "origin_mm": [
+        0,
+        0,
+        325.5
+      ],
+      "min_root_mm": [
+        -2.5,
+        -2.5,
+        325.5
+      ],
+      "max_root_mm": [
+        2.5,
+        2.5,
+        343.5
+      ],
+      "triangles": 704,
+      "role": "insulated fixed transition, inactive"
+    },
+    "hook_electrode": {
+      "origin_mm": [
+        0,
+        1.3,
+        343.5
+      ],
+      "min_root_mm": [
+        -0.55,
+        -2.45,
+        343.5
+      ],
+      "max_root_mm": [
+        0.55,
+        1.85,
+        353.2
+      ],
+      "triangles": 1792,
+      "role": "fixed metal; only the indexed contact patch is eligible"
+    }
+  },
+  "detailed_frames_member": "hook_frames.json"
+}

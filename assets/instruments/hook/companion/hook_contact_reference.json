@@ -1,0 +1,132 @@
+{
+  "schema_version": 1,
+  "reference_type": "simulation eligibility labels; no operating parameters or effects",
+  "tool_instance_ids": [
+    "hook"
+  ],
+  "intended_owner": "B-William",
+  "asset_fingerprints_sha256": {
+    "hook.glb": "7b47ea4c072eca259ae7d6bf1fef5c3a02a370ef9d04b8638804702bb410ee85",
+    "proxy_reference.glb": "47508479f7e51f2c0da7e166ff3e19fe90a3bfa5e039a9017ba34de4a821a3f7",
+    "proxy_spec.json": "3c5eea6c74b0af690611f82e930443367fceebd89944dc47d3a9418eaa83e769"
+  },
+  "reference_root": "hook_root",
+  "coordinates": "Right-handed glTF: +Z distal, +Y up, +X transverse. Model root at shaft centre/handle junction. Unity importer converts handedness once.",
+  "pose": "fixed",
+  "hinge_root_m": null,
+  "active_tip_root_m": [
+    0.0,
+    -0.0019,
+    0.3532
+  ],
+  "regions": [
+    {
+      "id": "active_inner_limb_and_terminal",
+      "visual_node_path": "hook_root/hook_electrode",
+      "geometry_frame": "hook_electrode",
+      "local_origin_in_root_m": [
+        0,
+        0.0013,
+        0.3435
+      ],
+      "primitive_index": 0,
+      "triangle_id_encoding": "zero-based [start,end) ranges into the indexed TRIANGLES primitive, in original accessor order; bind only to the matching visual SHA. triangle ordinal i uses indices[3*i:3*i+3].",
+      "triangle_ranges": [
+        [
+          488,
+          504
+        ],
+        [
+          552,
+          568
+        ],
+        [
+          616,
+          632
+        ],
+        [
+          680,
+          696
+        ],
+        [
+          744,
+          760
+        ],
+        [
+          808,
+          824
+        ],
+        [
+          872,
+          888
+        ],
+        [
+          936,
+          952
+        ],
+        [
+          1000,
+          1016
+        ],
+        [
+          1064,
+          1080
+        ],
+        [
+          1128,
+          1144
+        ],
+        [
+          1192,
+          1208
+        ],
+        [
+          1256,
+          1272
+        ],
+        [
+          1320,
+          1336
+        ],
+        [
+          1344,
+          1728
+        ],
+        [
+          1760,
+          1792
+        ]
+      ],
+      "triangle_count": 640,
+      "area_mm2": 5.41571813,
+      "area_method": "sum of Euclidean areas of the indexed rendered triangles; not a guessed circle or proxy area",
+      "boundary": "Inner 90-degree azimuth sector from 30 degrees along heel through limb; entire final 0.45 mm band and rounded free-end dome. Other faces are ineligible.",
+      "active_tip_marker": "hook_active_tip",
+      "local_tip_m": [
+        0.0,
+        -0.0032,
+        0.0097
+      ]
+    }
+  ],
+  "bend": {
+    "angle_deg": 90,
+    "cross_section_radius_m": 0.00055,
+    "centerline_radius_m": 0.00145,
+    "inner_radius_m": 0.0009,
+    "center_of_arc_root_m": [
+      0,
+      -0.00015,
+      0.3512
+    ],
+    "discrete_arc_step_deg": 5,
+    "inner_polygon_apothem_m": 0.000899143399
+  },
+  "incidental": [
+    "hook_handle",
+    "hook_shaft",
+    "hook_neck",
+    "all hook_electrode triangles outside the named ranges"
+  ],
+  "eligibility": "Only a hit inside a labelled triangle is a geometric candidate. A whole rigid mesh, proxy overlap, proximity to marker, disabled simulation state or material colour grants no action. Runtime owns input, events and effects."
+}
