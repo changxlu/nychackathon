@@ -62,7 +62,7 @@ MUTATIONS = [
     {
         "id": "baseline.unity_recording",
         "family": "baseline",
-        "description": "unity/tools/samples/s_20261205_040314.jsonl, byte for byte: what the Unity build wrote in Play mode.",
+        "description": "unity/tools/samples/s_20261205_052700.jsonl, byte for byte: what the Unity build wrote in Play mode.",
         "contract_ref": C2,
         "expect": "valid",
         "make": unity_recording,
