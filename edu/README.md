@@ -99,10 +99,10 @@ Unknown tool, structure, step or event IDs stop the run, and so does a `case_id`
 
 ## Decisions made here that C can change
 
-1. **Simulated entrustment level.** Pass rate over one learner's attempts at one task in one mode: no passes is 1, under 50% is 2, under 80% or fewer than three attempts is 3, otherwise 4. A placeholder for the demo, in `entrustment_level()`.
+1. **Simulated entrustment level.** Pass rate over one learner's attempts at one task in one mode: fewer than three judged attempts give no level; then no passes is 1, under 50% is 2, under 80% is 3, otherwise 4. The cut points are this project's own, with no published source, and the feedback line says so. A placeholder for the demo, in `entrustment_level()`.
 2. **What counts as an assist.** In practice mode: each `hint` card plus each push-to-talk question (`talk_start`), counted when asked even if the task ends before the answer. `label` and `caption` cards are not counted. In assessed mode spoken questions are not assists, and any hint or quiz card raises the flag `hint_or_quiz_in_assessed_mode`.
 3. **Overlay log.** Quiz results need to know what C sent, which is not in B's telemetry. The scorer reads a `.jsonl` whose first line names the session (`{"schema_version":1,"session_id":"..."}`), followed by the `overlay_show` commands C sent, each with a private `t` and, on quiz lines, a private `answer` (index of the correct option). A log for a different session is rejected, and cards outside the task window are not counted. Without a log, hints cannot be counted: the score carries `hints_uncounted_no_overlay_log`, and if answers exist `quiz.correct` is `null` with `quiz_unscored_no_overlay_log`.
-4. **No sourced targets.** If a task file has no sourced target at all, `pass` and `entrustment_level` are `null`.
+4. **No sourced targets.** If a task file has no sourced target at all, `pass` and `entrustment_level` are `null`. A broken sourced rubric rule still fails the attempt, but following the rules is not a pass on its own (`chole_cvs` today).
 5. **No limit on `critical_contacts` for peg transfer.** The Contract 3 example in AGENTS.md shows `{"max":0}` with no source. Under 2.6 that gets no pass line, so the task file leaves it as a raw metric.
 
 ## Open questions for the other owners
@@ -119,3 +119,10 @@ Nothing here touches another owner's folder. The placeholder case sits under `/e
     python -m edu.app --live            # simulator at ws://localhost:8765; --sim-url to change
 
 Off by default. With `--live` the Practice page shows "Start in the simulator" for each ready task. It sends the Contract 4 `task_launch` command, the attending runs on the incoming telemetry and writes `sessions/<session_id>.overlay.jsonl`, and the score page opens when `task_end` arrives. The score is still computed from the session file the simulator wrote, so the app and the simulator must share the `sessions` folder. With no simulator the button reports "not connected" and recorded attempts work as before. Tested against a stand-in socket server only (`edu/tests/test_live.py`); not yet run against Unity.
+
+## Claude for coaching and questions
+
+    export ANTHROPIC_API_KEY=...        # never commit it
+    python -m edu.app --live
+
+With the key set, the score page asks Claude to word the coaching (`GET /api/attempts/<id>/coaching`) and typed questions in practice mode are answered by Claude (`edu/judge/claude.py`, standard library only). `EDU_MODEL` changes the model. Every reply goes through the judge's word filter first: a reply holding a number, a verdict or official-sounding wording is dropped and the fixed tip or fixed FAQ answer is shown instead. The same happens with no key, no network or a slow reply. Assessed mode never uses the model. Scores, pass and levels are computed before the model is asked and it cannot change them.
