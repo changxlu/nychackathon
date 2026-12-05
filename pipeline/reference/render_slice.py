@@ -1,4 +1,4 @@
-"""Render the case_001 reference slice from the original s0306 CT and binary masks."""
+"""Render a case's reference slice from its source CT and binary liver and gallbladder masks."""
 import argparse
 from pathlib import Path
 
@@ -8,7 +8,7 @@ from PIL import Image, ImageDraw, ImageFont
 from scipy.ndimage import binary_erosion
 
 
-def render(case_dir, output):
+def render(case_dir, output, case_id):
     ct = nib.as_closest_canonical(nib.load(case_dir / "ct.nii.gz"))
     masks = {}
     for name in ("liver", "gallbladder"):
@@ -48,7 +48,7 @@ def render(case_dir, output):
         draw.text((x + 8, 45), "R", font=label, stroke_width=1, stroke_fill="black")
         draw.text((x + width - 20, 45), "L", font=label, stroke_width=1, stroke_fill="black")
     y = height + 47
-    draw.text((12, y), f"case_001  /  s0306  /  axial slice {z} (RAS array, zero-based)", font=label)
+    draw.text((12, y), f"{case_id}  /  {case_dir.name}  /  axial slice {z} (RAS array, zero-based)", font=label)
     draw.text((504, y), "Liver", fill=colors["liver"], font=label)
     draw.text((571, y), "Gallbladder", fill=colors["gallbladder"], font=label)
     draw.text((12, y + 24), "TotalSegmentator v2.0.1, Wasserthal et al.  /  CC BY 4.0  /  Not for clinical use", font=label)
@@ -59,5 +59,6 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("case_dir", type=Path)
     parser.add_argument("output", type=Path)
+    parser.add_argument("--case-id", default="case_001")
     args = parser.parse_args()
-    render(args.case_dir, args.output)
+    render(args.case_dir, args.output, args.case_id)

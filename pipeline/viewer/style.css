@@ -21,3 +21,6 @@ button { padding: .5rem .8rem; color: inherit; border: 1px solid #577780; border
 a { color: #8edacc; }
 
 .slice { display: block; width: 100%; height: auto; margin-bottom: .4rem; }
+
+.case-picker { display: flex; align-items: center; gap: .6rem; font-weight: 580; }
+select { flex: 1; padding: .45rem .5rem; color: inherit; border: 1px solid #577780; border-radius: 4px; background: #193039; }

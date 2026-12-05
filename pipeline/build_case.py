@@ -36,6 +36,14 @@ def organ_mesh(mask, affine, origin_ras_mm, face_limit):
     return mesh
 
 
+def export_glb(mesh, path):
+    """Write POSITION, NORMAL and indices so importers need not derive shading."""
+    normals = mesh.vertex_normals
+    if not np.allclose(np.linalg.norm(normals, axis=1), 1, atol=1e-4):
+        raise ValueError(f"Degenerate vertex normal in {path}")
+    mesh.export(path, include_normals=True)
+
+
 def build_case(mask_path, destination, source):
     if not re.fullmatch(r"case_[0-9]{3,}", destination.name):
         raise ValueError("Choose a case directory such as assets/case_001")
@@ -61,7 +69,7 @@ def build_case(mask_path, destination, source):
         for name, label, limit in STRUCTURES:
             mesh = organ_mesh(data == label, image.affine, origin, limit)
             filename = name + ".glb"
-            mesh.export(folder / filename)
+            export_glb(mesh, folder / filename)
             manifest["structures"].append({"id": name, "mesh": filename, "critical": False,
                                            "tissue": "soft", "origin": "auto"})
             print(f"{name}: {len(mesh.faces)} triangles")

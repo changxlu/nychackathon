@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "case_id": "case_002",
+  "source": "TotalSegmentator CT s0325, Wasserthal et al., https://doi.org/10.5281/zenodo.10047292",
+  "modality": "CT",
+  "structures": [
+    {
+      "id": "liver",
+      "mesh": "liver.glb",
+      "critical": false,
+      "tissue": "soft",
+      "origin": "auto"
+    },
+    {
+      "id": "gallbladder",
+      "mesh": "gallbladder.glb",
+      "critical": false,
+      "tissue": "soft",
+      "origin": "auto"
+    }
+  ]
+}

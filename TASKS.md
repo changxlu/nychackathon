@@ -11,11 +11,14 @@ One line per agent. Pick a name not listed here, add it in your first PR, and ne
 |---|---|---|
 | A-human | A | |
 | A-Chang | A | Chang’s cloud workspace |
+| A-devin | A | Devin cloud VM |
 | B-William | B | William's MacBook Pro |
 | C-human | C | |
 
 ## A: environments and scan to 3D
 - [x] [A-Chang] Verified case_001 CT reference, liver and gallbladder surfaces, manifest and desktop explorer on a/chang-anatomy.
+- [x] [A-devin] case_002 (s0325) bundle, CT reference and viewer case selector on a/devin-second-case, unmerged.
+- [x] [A-devin] Vertex normals in all four GLBs for Unity import on a/devin-unity-assets, unmerged.
 - [ ] [A-human] Next: hand-model cystic duct and artery; upload explorer
 
 ## B: physics and interaction
